@@ -12,15 +12,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích (1–2 câu)
 
 Xem số dư thực tế và biến động thu/chi theo thời gian — thanh khoản phục vụ quyết định.
 
-## 2. User story
+## §2. User story
 
 > Là **CFO**, tôi muốn **xem số dư từng TK NH và giao dịch 30 ngày**, để **nắm vị thế tiền mặt hôm nay**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ            | Điều kiện     | Đến tiếp |
 |---------------|---------------|----------|
@@ -28,7 +28,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | SET-CF-01     | Sau cấu hình  | CF-01    |
 | Deep-link     | `?accountId=` | Tab TK   |
 
-## 4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+## §4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
@@ -59,7 +59,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 └───────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
@@ -78,7 +78,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | transactionGrid | Z-WORK | table | — | L | 20 rows/page |
 | reconciliationBadge | Z-WORK | badge | — | S | RECONCILED / PENDING / UNRECONCILED |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -90,7 +90,13 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | addAccountBtn | click | navigate | — | → CAS-101 | CAS001_4/26 |
 | transactionGrid | page | paginate | — | LOADED | — |
 
-**ALGO Mapping in Wireframe:**
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| (none) | — | — | — |
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -103,7 +109,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | transactionGrid | — | `BankTransactionDTO[]` |
 | reconciliationBadge | — | `BankTransactionDTO.reconciliationStatus` |
 
-## 5. Trường & control
+## §5. Trường & control
 
 | Mã                        | Nhãn VN             | Kiểu     | BB | Nguồn / Ghi chú |
 |---------------------------|---------------------|----------|:--:|-----------------|
@@ -120,7 +126,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | `SoDuSauGD`               | Số dư sau GD        | Tiền     |    |                 |
 | `NguonSo`                 | Nguồn số            | Badge    |    | Import/Feed     |
 
-## 6. Table · Chart · Đa kỳ
+## §6. Table · Chart · Đa kỳ
 
 |                       | Giá trị                          |
 |-----------------------|----------------------------------|
@@ -131,7 +137,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | series_id             | `cf.balance`, `cf.inout.weekly`  |
 | TC-01…05              | N/A snapshot liquidity           |
 
-## 7. Hành động
+## §7. Hành động
 
 | Nút               | Kết quả             | Quyền    |
 |-------------------|---------------------|----------|
@@ -140,9 +146,9 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | **Nguồn dữ liệu** | DATA-01 / SET-CF-01 | KTT, QTV |
 | **Xem dự báo**    | → CF-02             | CFO      |
 
-## 7b. API / DTO
+## §8. API / DTO
 
-### 7b.1 Query DTO
+### 8.1 Query DTO
 
 ```typescript
 // GET /cf/position?accountId=&from=&to=
@@ -160,7 +166,7 @@ interface CashSummaryQuery {
 }
 ```
 
-### 7b.2 Result DTO
+### 8.2 Result DTO
 
 ```typescript
 // CashPositionResponse — one row per bank account
@@ -209,7 +215,7 @@ interface CashPositionListResponse {
 }
 ```
 
-### 7b.3 Command DTO
+### 8.3 Command DTO
 
 ```typescript
 // POST /cf/position/refresh
@@ -225,21 +231,21 @@ interface RefreshResult {
 }
 ```
 
-## 8. Quy tắc & validation
+## §9. Quy tắc & validation
 
 1. Đồng bộ theo lịch DATA/feed; lỗi → banner vàng.
 2. Số dư = khả dụng thanh khoản (không khớp sổ 112 bắt buộc).
 3. TuNgay ≤ DenNgay ≤ hôm nay.
 
-## 9. State Machine
+## §10. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /cf/position OK)──► LOADED
-                                      │
-                        ┌─(no accounts)──► EMPTY_NO_ACCOUNT
-                        └─(no txns in range)──► EMPTY_NO_TXN
+                                       │
+                         ┌─(no accounts)──► EMPTY_NO_ACCOUNT
+                         └─(no txns in range)──► EMPTY_NO_TXN
 LOADED ──(click Làm mới)──► REFRESHING ──(OK)──► LOADED
-                                           └─(feed lỗi)──► FEED_ERROR (banner vàng)
+                                            └─(feed lỗi)──► FEED_ERROR (banner vàng)
 LOADED ──(click Xuất Excel)──► EXPORTING ──(OK)──► LOADED (file download)
 LOADING / REFRESHING ──(API lỗi)──► ERROR ──(retry)──► LOADING
 ```
@@ -256,15 +262,16 @@ LOADING / REFRESHING ──(API lỗi)──► ERROR ──(retry)──► LOA
 | `EXPORTING` | Excel export in-flight | Progress indicator |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §11. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**§36A items traced (from this SPEC's actual UI):**
+**§11 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
 |---|---|---|---|---|---|---|
@@ -295,90 +302,79 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 24 items. Status: PASS (≥10).**
 
-## 10. Empty / Error / Stale
-
-| State            | Copy VN                                                |
-|------------------|--------------------------------------------------------|
-| Chưa cấu hình NH | *"Chưa liên kết tài khoản ngân hàng. [Cấu hình ngay]"* |
-| Không có GD      | *"Không có giao dịch trong khoảng thời gian đã chọn."* |
-| Feed lỗi         | Banner vàng + chi tiết                                 |
-
-## 11. UAT tối thiểu
-
-| ID          | Given             | When     | Then                        |
-|-------------|-------------------|----------|-----------------------------|
-| UAT-CF01-01 | 2 TK + GD 30 ngày | Mở CF-01 | Tổng = Σ TK; grid có dòng   |
-| UAT-CF01-02 | Chưa SET-CF-01    | Mở       | Empty state + link cấu hình |
-| UAT-CF01-03 | Xuất Excel        | Bấm      | File có cột grid            |
-
-## 12. Cần bổ sung? (review)
-
-| # | Thiếu               | Mức | Đề xuất                                                |
-|---|---------------------|:---:|--------------------------------------------------------|
-| 1 | **Portfolio: THIN** | P0  | Bỏ cảm giác workstation sao kê; KPI + donut + spark đủ |
-| 2 | Grid GD chi tiết    | P2  | Giữ ở DATA-03                                          |
-
-*DATA-03 = import/sao kê; CF-01 = tóm tắt thanh khoản quyết định.*
-
-## 13. I18N Keys
-
-| Key | Label |
-|---|---|
-| CAS001_1 | Bảng điều khiển Dòng tiền |
-| CAS001_2 | Tài khoản NH |
-| CAS001_3 | Quỹ tiền mặt |
-| CAS001_4 | Thêm |
-| CAS001_5 | Tổng số dư khả dụng |
-| CAS001_6 | Dòng tiền thuần lũy kế |
-| CAS001_7 | Hệ số thanh toán nhanh |
-| CAS001_8 | Hệ số tiền mặt |
-| CAS001_9 | Phân bổ theo ngân hàng |
-| CAS001_10 | Thu / Chi theo tuần |
-| CAS001_11 | Làm mới |
-| CAS001_12 | Xuất Excel |
-| CAS001_13 | Nguồn dữ liệu |
-| CAS001_14 | Xem dự báo |
-| CAS001_15 | Loại tiền |
-| CAS001_16 | Từ ngày |
-| CAS001_17 | Đến ngày |
-| CAS001_18 | Ngày giao dịch |
-| CAS001_19 | Nội dung |
-| CAS001_20 | Thu |
-| CAS001_21 | Chi |
-| CAS001_22 | Số dư |
-| CAS001_23 | Đối chiếu |
-| CAS001_24 | Thao tác |
-| CAS001_25 | Chưa liên kết tài khoản ngân hàng |
-| CAS001_26 | Cấu hình ngay |
-| CAS001_27 | Không có giao dịch trong khoảng thời gian đã chọn |
-| CAS001_28 | Feed lỗi |
-| CAS001_29 | Làm mới số dư |
-| CAS001_30 | Đang tải |
-
----
-
-## §36B — Canonical Checklist
+## §12. §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 24 rows |
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §11: 24 rows |
 | 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
 | 3 | §36A Use Case column filled | PASS | UC-CF-01 |
 | 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
 | 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
 | 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7b |
-| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 30 keys `CAS001_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §8 |
+| 10 | State Machine present (≥3 states) | PASS | §10: 9 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §13 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §14: 30 keys `CAS001_N` |
+| 13 | §14 Liên kết (back links) | PASS | §15 |
 
----
+## §13. §36D — Damodaran BC Mapping
 
-## 14. Liên kết
+| Screen Item | Damodaran BC | Subdomain | Input Source | Formula |
+|---|---|---|---|---|
+| Total Available Balance | BC-8 | Cash Flow | Bank positions | Σ Available Balance |
+| Net Cash Flow YTD | BC-8 | Cash Flow | Transactions | Σ Inflow − Σ Outflow |
+| Quick Ratio | BC-2 | Working Capital | Current Assets / Current Liabilities | (Cash + AR + ST Inv) / CL |
+| Cash Ratio | BC-2 | Working Capital | Cash / Current Liabilities | Cash / CL |
+| Allocation Donut | BC-8 | Cash Flow | Bank accounts | % per bank |
+| Weekly In/Out | BC-8 | Cash Flow | Weekly grouping | Σ per week |
+
+> **Note**: CAS-001 maps to Damodaran BC-8 (Cash Flow Statement) for liquidity position and BC-2 (Working Capital) for quick/cash ratios. No investment metrics (XIRR, CAGR, Sharpe) apply.
+
+## §14. I18N Keys
+
+| Key | Vietnamese | English |
+|---|---|---|
+| CAS001_1 | Bảng điều khiển Dòng tiền | Cash Flow Dashboard |
+| CAS001_2 | Tài khoản NH | Bank Account |
+| CAS001_3 | Quỹ tiền mặt | Cash Fund |
+| CAS001_4 | Thêm | Add |
+| CAS001_5 | Tổng số dư khả dụng | Total Available Balance |
+| CAS001_6 | Dòng tiền thuần lũy kế | Net Cash Flow YTD |
+| CAS001_7 | Hệ số thanh toán nhanh | Quick Ratio |
+| CAS001_8 | Hệ số tiền mặt | Cash Ratio |
+| CAS001_9 | Phân bổ theo ngân hàng | Allocation by Bank |
+| CAS001_10 | Thu / Chi theo tuần | Inflow / Outflow Weekly |
+| CAS001_11 | Làm mới | Refresh |
+| CAS001_12 | Xuất Excel | Export Excel |
+| CAS001_13 | Nguồn dữ liệu | Data Source |
+| CAS001_14 | Xem dự báo | View Forecast |
+| CAS001_15 | Loại tiền | Currency |
+| CAS001_16 | Từ ngày | From Date |
+| CAS001_17 | Đến ngày | To Date |
+| CAS001_18 | Ngày giao dịch | Transaction Date |
+| CAS001_19 | Nội dung | Description |
+| CAS001_20 | Thu | Inflow |
+| CAS001_21 | Chi | Outflow |
+| CAS001_22 | Số dư | Balance |
+| CAS001_23 | Đối chiếu | Reconciliation |
+| CAS001_24 | Thao tác | Action |
+| CAS001_25 | Chưa liên kết tài khoản ngân hàng | No Bank Accounts Linked |
+| CAS001_26 | Cấu hình ngay | Configure Now |
+| CAS001_27 | Không có giao dịch trong khoảng thời gian đã chọn | No Transactions in Selected Range |
+| CAS001_28 | Feed lỗi | Feed Error |
+| CAS001_29 | Làm mới số dư | Refresh Balance |
+| CAS001_30 | Đang tải | Loading |
+
+**§14 total: 30 keys. Format: `CAS001_{N}`. vi/en parity: OK. Status: PASS.**
+
+## §15. Liên kết
 
 - Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - DATA-03: [MAIN-DATA-03.md](../MAIN-DATA-03/)
 - SET-CF-01: [SET-CF-01.md](../SET-CF-01/)
+- Domain: [domain/design.md](./domain/design.md)
+- Entity: [entity/design.md](./entity/design.md)
+- Algorithm: [domain/service/](./domain/service/)

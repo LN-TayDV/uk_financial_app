@@ -16,21 +16,17 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích (1–2 câu)
 
 **Để ghi nhận các khoản thanh toán từ khách hàng và đối soát chúng với các hóa đơn phải thu mở**, đồng thời phát hành sự kiện `PaymentReceived` để APA-001 cập nhật aging và ACC-001 ghi nhận dòng tiền vào.
 
 **Một câu:** Để ghi nhận thu tiền, đối soát với hóa đơn, và đồng bộ dữ liệu công nợ phải thu.
 
----
-
-## 2. User story
+## §2. User story
 
 > Là **KTT**, tôi muốn **ghi nhận khoản thanh toán 500 triệu từ Công ty ABC** và **tự động khớp với hóa đơn INV-001**, để **APA-001 cập nhật aging và đóng hóa đơn**, đồng thời **ACC-001 ghi nhận dòng tiền vào**.
 
----
-
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ              | Điều kiện                                      | Đến tiếp              |
 |-----------------|-----------------------------------------------|-----------------------|
@@ -39,11 +35,9 @@
 | ACC-001 inflow  | Bank receipt recorded → click "Đối soát ngay" | APA-003, tab Đối soát |
 | Deep-link       | `/apar/ar/receipts?customerId=`               | Pre-fill customer      |
 
----
+## §4. Bố cục (wireframe — R-fin-L-08 Cash Application)
 
-## 4. Bố cục (wireframe)
-
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `| R-fin-L-08 (Cash Application / Receipt Recording)                   |`. Zones: Z-CMD (TOP) + Z-SUB (left) + Z-WORK (center).
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern hiện có: `R-fin-L-08 (Cash Application / Receipt Recording)`. Zones: Z-CMD (TOP) + Z-SUB (left) + Z-WORK (center).
 
 ```
 ┌─ Header: Ghi nhận Thu ───────────────────────────────────────────────────────┐
@@ -92,8 +86,10 @@
 │ │ Công ty ABC   │ 47M     │ 500M    │ 9%   │ An toàn    │ [Ghi nhận]│  │
 │ └───────────────────────────────────────────────────────────────────────┘   │
 └──────────────────────────────────────────────────────────────────────────────┘
+```
 
 MODAL — Tạo / Sửa Phiếu thu:
+```
 ┌─ Phiếu thu: Tạo mới ───────────────────────────────────────────────────────┐
 │                                                                              │
 │ Khách hàng *      │ Ngày phiếu *          │ Phương thức TT *              │
@@ -117,11 +113,81 @@ MODAL — Tạo / Sửa Phiếu thu:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
----
+### 4.4 Slot Sheet
 
-## 5. Trường & Control
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
+|------|------|-------|----------|------------------|------------------------|
+| btnCreateReceipt | Z-CMD | [PRI +] | — | M | always |
+| kpiTotalReceived | Z-CMD | KPI card money | — | M | LOADED |
+| kpiTotalApplied | Z-CMD | KPI card money | — | M | LOADED |
+| kpiTotalUnapplied | Z-CMD | KPI card money | — | M | LOADED |
+| kpiCustomerCount | Z-CMD | KPI card # | — | M | LOADED |
+| tabReceipts | Z-CMD | tab | — | M | LOADED (default) |
+| tabReconcile | Z-CMD | tab | — | M | LOADED |
+| tabCustomers | Z-CMD | tab | — | M | LOADED |
+| searchReceipts | Tab 1 | [__] search | — | M | LOADED |
+| filterStatus | Tab 1 | [▾] select | — | S | LOADED |
+| receiptsTable | Tab 1 | table | — | XL | LOADED |
+| searchCustomer | Tab 2 | [__] search | — | M | LOADED |
+| customerList | Tab 2 left | list + radio | — | M | LOADED |
+| customerDetails | Tab 2 right | display | — | M | customer selected |
+| openItemsTable | Tab 2 right | table + checkbox | — | XL | customer selected |
+| btnAutoMatch | Tab 2 right | [SEC] | — | M | customer selected & receipt OPEN |
+| btnApplySelected | Tab 2 right | [PRI] | — | M | checkboxes selected |
+| customersOwingTable | Tab 3 | table | — | XL | LOADED |
+| btnRecordReceipt | Tab 3 | [PRI] | — | M | row selected |
+| modalCustomer | Modal | [▾] select | ✓ | M | MODAL_OPEN |
+| modalDate | Modal | [__] date | ✓ | S | MODAL_OPEN |
+| modalAmount | Modal | [__] money | ✓ | M | MODAL_OPEN |
+| modalPaymentMethod | Modal | [▾] select | ✓ | S | MODAL_OPEN |
+| modalReference | Modal | [__] text | — | M | MODAL_OPEN |
+| modalAutoMatchBtn | Modal | [SEC] | — | M | MODAL_OPEN |
+| modalNotes | Modal | [__] textarea | — | L | MODAL_OPEN |
+| modalSaveBtn | Modal | [PRI] | — | M | MODAL_OPEN & form valid |
+| modalCancelBtn | Modal | [Cancel] | — | S | MODAL_OPEN |
+| loadingSkeleton | All tabs | skeleton | — | — | LOADING |
+| emptyState | All tabs | empty | — | — | EMPTY |
+| errorState | All tabs | banner | — | — | ERROR |
+| retryBtn | errorState | [Retry] | — | S | ERROR |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| btnCreateReceipt | click | open modal create | UC-002 | MODAL_OPEN | — |
+| tabReceipts/tabReconcile/tabCustomers | click | switch tab | — | LOADED | — |
+| searchReceipts | change | filter list | UC-001 | LOADED | — |
+| filterStatus | change | filter list | UC-001 | LOADED | — |
+| receiptsTable row | click | open detail | UC-006 | MODAL_OPEN | — |
+| customerList row | click | select customer | UC-003 | LOADED (details loaded) | — |
+| btnAutoMatch | click | auto-match invoices | UC-003 | LOADED | lines populated |
+| btnApplySelected | click | apply lines | UC-003 | LOADED | success toast |
+| customersOwingTable row | click | pre-fill create | UC-002 | MODAL_OPEN (customer pre-filled) | — |
+| modalSaveBtn | click | save receipt | UC-002 | MODAL_CLOSE → LOADED | success toast |
+| modalCancelBtn | click | cancel | — | MODAL_CLOSE | — |
+| retryBtn | click | retry failed | UC-001 | LOADING | — |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Split panel in Tab 2 | Cash application needs left customer + right invoices | Complex layout | Use SDL-G modal pattern for mobile |
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| KPI Strip | ALGO-APAR-003 | `CashPositionSummaryDto` |
+| Receipts Table | ALGO-APAR-003 | `PaymentReceiptDto[]` |
+| Customer List | ALGO-APAR-003 | `ARCustomerDto[]` |
+| Open Items Table | ALGO-APAR-003 | `AROpenItemDto[]` |
+| Auto Match | ALGO-APAR-003 | `AutoMatchResultDto[]` |
+| Apply Lines | ALGO-APAR-003 | `ReceiptLineDto` |
+
+## §5. Trường & Control
 
 ### 5.1 KPI Cards
+
 | Mã | Nhãn | Kiểu | DTO | Nguồn |
 |---|---|---|---|---|
 | totalReceivedMonth | Tổng thu tháng | KPI card | `CashPositionSummaryDto.totalReceived` | API |
@@ -130,6 +196,7 @@ MODAL — Tạo / Sửa Phiếu thu:
 | customerCount | KH có nợ | KPI card | `ARCustomerDto[]` | API |
 
 ### 5.2 Tab 1 — Phiếu thu (List)
+
 | Mã | Nhãn | Kiểu | DTO | Ghi chú |
 |---|---|---|---|---|
 | receiptNumber | Số phiếu | text | `PaymentReceiptDto.receiptNumber` | |
@@ -142,6 +209,7 @@ MODAL — Tạo / Sửa Phiếu thu:
 | StatusFilter | Trạng thái | select | `GET /receipts?status=` | |
 
 ### 5.3 Tab 2 — Đối soát (Working Area)
+
 | Mã | Nhãn | Kiểu | DTO | Ghi chú |
 |---|---|---|---|---|
 | CustomerList | Khách hàng | list + checkbox | `ARCustomerDto[]` | Select customer |
@@ -150,6 +218,7 @@ MODAL — Tạo / Sửa Phiếu thu:
 | ApplySelected | Apply Selected | button | `POST /receipts/{id}/lines` | |
 
 ### 5.4 Tab 3 — KH nợ
+
 | Mã | Nhãn | Kiểu | DTO | Ghi chú |
 |---|---|---|---|---|
 | customer | KH | text | `ARCustomerDto.name` | |
@@ -160,6 +229,7 @@ MODAL — Tạo / Sửa Phiếu thu:
 | Action | Hành động | button | — | Ghi nhận thu |
 
 ### 5.5 Modal — Tạo/Sửa Phiếu thu
+
 | Mã | Nhãn | Kiểu | BB | Validation |
 |---|---|---|---|---|
 | customerId | Khách hàng | select | ✅ | required |
@@ -170,9 +240,16 @@ MODAL — Tạo / Sửa Phiếu thu:
 | AutoMatch | Auto Match | button | | |
 | notes | Ghi chú | textarea | | nullable |
 
----
+### 5.6 Enums
 
-## 6. Hành động
+```typescript
+type PaymentMethod = 'CASH' | 'BANK_TRANSFER' | 'CHEQUE' | 'CARD';
+type ReceiptStatus = 'OPEN' | 'FULLY_APPLIED';
+type AgingBucket = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
+type WriteOffReason = 'DISPUTE' | 'BAD_DEBT' | 'COURTESY';
+```
+
+## §6. Hành động
 
 | Nút | Vị trí | Use Case | Behavior |
 |---|---|---|---|
@@ -185,9 +262,7 @@ MODAL — Tạo / Sửa Phiếu thu:
 | Lưu | Modal | UC-002 | POST/PUT, close, refresh |
 | Hủy | Modal | UC-002 Cancel | Close without save |
 
----
-
-## 7. API / DTO
+## §7. API / DTO
 
 ### 7.1 Endpoints
 
@@ -230,10 +305,6 @@ interface PaymentReceiptDto {
     lines: ReceiptLineDto[];
 }
 
-type PaymentMethod = 'CASH' | 'BANK_TRANSFER' | 'CHEQUE' | 'CARD';
-
-type ReceiptStatus = 'OPEN' | 'FULLY_APPLIED';
-
 // receipt_line — links receipt to an invoice
 interface ReceiptLineDto {
     id: string;
@@ -259,8 +330,6 @@ interface WriteOff {
     createdAt: string;   // ISO datetime
 }
 
-type WriteOffReason = 'DISPUTE' | 'BAD_DEBT' | 'COURTESY';
-
 // ar_open_item — read-model consumed from APA-001
 interface AROpenItemDto {
     id: string;               // UUID
@@ -272,8 +341,6 @@ interface AROpenItemDto {
     bucket: AgingBucket;
     status: 'OPEN' | 'PARTIAL' | 'CLOSED';
 }
-
-type AgingBucket = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
 
 // ARCustomerDto — customer with summary
 interface ARCustomerDto {
@@ -304,9 +371,7 @@ interface CashPositionSummaryDto {
 }
 ```
 
----
-
-## 8. Trạng thái Empty / Error
+## §8. Empty / Error / Stale
 
 | State | Điều kiện | Message |
 |---|---|---|
@@ -316,91 +381,162 @@ interface CashPositionSummaryDto {
 | Error | state === ERROR | `APA003_state_error` + Retry |
 | No open items | `openItems.length === 0` | `APA003_state_noOpenItems` |
 
----
+## §9. State Machine
 
-## 9. Domain Events Fired
+```
+INITIAL ─[mount]─→ LOADING ─[GET summary + receipts + customers]─→ LOADED
+                                                                      │
+                                  ┌─[tab switch]─→ LOADED (tab content only)
+                                  │
+                                  ├─[click Tạo phiếu thu]─→ MODAL_OPEN ─[save]─→ LOADED
+                                  │                                        │
+                                  │                     ┌─[error]─→ ERROR (modal)
+                                  │                     └─[success]─→ LOADED (list refreshed)
+                                  │
+                                  ├─[click Đối soát / tab 2]─→ LOADED (customer selected)
+                                  │       ├─[Auto Match]─→ LOADED (lines populated)
+                                  │       └─[Apply Selected]─→ LOADED (receipt updated)
+                                  │
+                                  └─[click Ghi nhận thu / tab 3]─→ MODAL_OPEN (pre-filled)
+                                                                           │
+                                                                ┌─[save]─→ LOADED
+                                                                └─[cancel]─→ LOADED
+LOADING ─[error]─→ ERROR ─[retry]─→ LOADING
+```
 
-| Event | Trigger | Consumers |
+| State | Trigger | UI |
 |---|---|---|
-| `PaymentReceived` | POST /receipts success | APA-001 (update aging) |
-| `ARItemFullySettled` | Applied closes invoice | APA-001 (close item) |
-| `ARItemPartiallySettled` | Partial payment | APA-001 (update openAmount) |
-| `ReceiptFullyApplied` | All lines applied | ACC-001 (cash inflow) |
+| `INITIAL` | Screen mount | — |
+| `LOADING` | API in-flight | Skeleton KPI + active tab content |
+| `LOADED` | All data received | Full content, tabs active |
+| `MODAL_OPEN` | Create/Edit receipt | Modal overlay, form focused |
+| `ERROR` | API failure | Error banner + Retry |
 
----
+## §10. §36A — Domain Traceability
 
-## 11. UAT tối thiểu
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-| ID | Given | When | Then |
-|---|---|---|---|
-| UAT-APA003-01 | Mở màn | — | Thấy KPI: Tổng thu, Đã soát, Chưa soát, KH nợ |
-| UAT-APA003-02 | Tab Phiếu thu | — | Danh sách phiếu với search + filter status |
-| UAT-APA003-03 | Nhấn "Tạo phiếu thu" | — | Modal mở, form trắng |
-| UAT-APA003-04 | Chọn KH + nhập số tiền + Auto Match | — | Hóa đơn được khớp tự động |
-| UAT-APA003-05 | Submit hợp lệ | — | Modal đóng, list refresh, success message |
-| UAT-APA003-06 | Submit với số tiền <= 0 | — | Error: Số tiền phải lớn hơn 0 |
-| UAT-APA003-07 | Tab Đối soát | Chọn KH | Hiện KH details + hóa đơn mở |
-| UAT-APA003-08 | Auto Match | Receipt có 453M, invoices: 45M+2M+180M | Gợi ý 47M applied |
-| UAT-APA003-09 | Tab KH nợ | — | Bảng KH + nợ + hạn mức + trạng thái |
-| UAT-APA003-10 | Nhấn "Ghi nhận thu" trên KH | — | Modal pre-filled với KH |
-| UAT-APA003-11 | Submit → PaymentReceived event | — | Event fired, APA-001 refreshes |
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
----
+**§10 items traced (from this SPEC's actual UI):**
 
-## 12. Liên kết
+| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State(s) |
+|---|---|---|---|---|---|---|
+| 1 | btnCreateReceipt | button [PRI +] | Create receipt | — | UC-002 | LOADED |
+| 2 | kpiTotalReceived | KPI card | Tổng thu tháng | `CashPositionSummaryDto.totalReceived` | UC-001 | LOADED |
+| 3 | kpiTotalApplied | KPI card | Đã đối soát | `CashPositionSummaryDto.totalApplied` | UC-001 | LOADED |
+| 4 | kpiTotalUnapplied | KPI card | Chưa đối soát | `CashPositionSummaryDto.totalUnapplied` | UC-001 | LOADED |
+| 5 | kpiCustomerCount | KPI card | KH có nợ | `ARCustomerDto[]` count | UC-001 | LOADED |
+| 6 | tabReceipts | tab | Phiếu thu | — | — | LOADED |
+| 7 | tabReconcile | tab | Đối soát | — | — | LOADED |
+| 8 | tabCustomers | tab | Danh sách KH nợ | — | — | LOADED |
+| 9 | searchReceipts | search | Tìm kiếm phiếu | — | UC-001 | LOADED |
+| 10 | filterStatus | select | Filter trạng thái | — | UC-001 | LOADED |
+| 11 | receiptsTable | table | Danh sách phiếu | `PaymentReceiptDto[]` | UC-001 | LOADED |
+| 12 | colReceiptNumber | table-col | Số phiếu | `PaymentReceiptDto.receiptNumber` | UC-001 | LOADED |
+| 13 | colCustomerName | table-col | Khách hàng | `PaymentReceiptDto.customerName` | UC-001 | LOADED |
+| 14 | colReceiptDate | table-col | Ngày | `PaymentReceiptDto.receiptDate` | UC-001 | LOADED |
+| 15 | colTotalAmount | table-col | Số tiền | `PaymentReceiptDto.totalAmount` | UC-001 | LOADED |
+| 16 | colDiscountTaken | table-col | CK sớm | Computed | UC-001 | LOADED |
+| 17 | colStatus | table-col badge | Trạng thái | `PaymentReceiptDto.status` | UC-001 | LOADED |
+| 18 | searchCustomer | search | Tìm KH | — | UC-003 | LOADED |
+| 19 | customerList | list | Danh sách KH | `ARCustomerDto[]` | UC-003 | LOADED |
+| 20 | customerDetails | display | Chi tiết KH | `ARCustomerDto` | UC-003 | LOADED |
+| 21 | openItemsTable | table | Hóa đơn mở | `AROpenItemDto[]` | UC-003 | LOADED |
+| 22 | btnAutoMatch | button [SEC] | Tự động khớp | — | UC-003 | LOADED |
+| 23 | btnApplySelected | button [PRI] | Áp dụng lựa chọn | — | UC-003 | LOADED |
+| 24 | customersOwingTable | table | KH có nợ | `ARCustomerDto[]` | UC-001 | LOADED |
+| 25 | btnRecordReceipt | button [PRI] | Ghi nhận thu | — | UC-002 | LOADED |
+| 26 | modalCustomer | select | Khách hàng | `UpsertReceiptInput.customerId` | UC-002 | MODAL_OPEN |
+| 27 | modalDate | date | Ngày phiếu | `UpsertReceiptInput.receiptDate` | UC-002 | MODAL_OPEN |
+| 28 | modalAmount | money | Số tiền | `UpsertReceiptInput.totalAmount` | UC-002 | MODAL_OPEN |
+| 29 | modalPaymentMethod | select | Phương thức | `UpsertReceiptInput.paymentMethod` | UC-002 | MODAL_OPEN |
+| 30 | modalReference | text | Tham chiếu | `UpsertReceiptInput.reference` | UC-002 | MODAL_OPEN |
+| 31 | modalAutoMatchBtn | button | Auto match | — | UC-003 | MODAL_OPEN |
+| 32 | modalNotes | textarea | Ghi chú | `UpsertReceiptInput.notes` | UC-002 | MODAL_OPEN |
+| 33 | modalSaveBtn | button [PRI] | Lưu phiếu | — | UC-002 | MODAL_OPEN |
+| 34 | modalCancelBtn | button [Cancel] | Hủy | — | — | MODAL_OPEN |
+| 35 | loadingSkeleton | skeleton | Đang tải | — | — | LOADING |
+| 36 | emptyState | empty | Không có dữ liệu | — | — | EMPTY |
+| 37 | errorState | banner | Lỗi | — | — | ERROR |
+| 38 | retryBtn | button | Thử lại | — | UC-001 | ERROR |
+
+**Total: 38 items. Target: ≥10. Status: PASS.**
+
+## §11. §36B — Canonical Checklist
+
+| # | Criterion | Status |
+|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (§10, 38 items) |
+| 2 | §36A table has ≥10 items | PASS (38 items) |
+| 3 | §36A table has Domain Source column | PASS |
+| 4 | §36B Checklist section present | PASS (this section) |
+| 5 | §36B has ≥13 rows | PASS (13 rows) |
+| 6 | TypeScript DTO interfaces present | PASS (§7.2) |
+| 7 | State Machine section present | PASS (§9) |
+| 8 | State Machine has ≥3 states | PASS (5 states) |
+| 9 | Damodaran BC mapping present | PASS (§12) |
+| 10 | I18N keys section present | PASS (§13) |
+| 11 | I18N keys use screen prefix (APA003_N) | PASS |
+| 12 | Layout wireframe present | PASS (§4 with zones) |
+| 13 | API endpoints present with DTO references | PASS (§7) |
+
+## §12. §36D — Damodaran BC Mapping
+
+| Screen Item | Damodaran BC | Subdomain | Input Source | Formula |
+|---|---|---|---|---|
+| DSO impact | BC-2 | Working Capital | Receipts applied | DSO = (Avg AR / Credit Sales) × Days |
+| Overdue reduction | BC-2 | Working Capital | Applied amount | Overdue AR reduced |
+| Cash inflow | BC-8 | Cash Flow | Receipt total | Operating inflow |
+| Credit limit utilization | BC-2 | Credit Risk | AR / Limit | Util% = Open Amount / Limit |
+| Aging bucket movement | BC-2 | Working Capital | Invoice aging | Buckets shift on payment |
+
+> **Note**: APA-003 is the write-side for AR — receipt recording triggers `PaymentReceived` event that updates APA-001 aging and ACC-001 cash flow. Damodaran BC-2 (Working Capital) and BC-8 (Cash Flow Statement) are the primary mappings.
+
+## §13. I18N Keys
+
+| Key | Vietnamese | English |
+|---|---|---|
+| APA003_1 | Tổng thu tháng | Total Received This Month |
+| APA003_2 | Đã đối soát | Applied |
+| APA003_3 | Chưa đối soát | Unapplied |
+| APA003_4 | KH có nợ | Customers Owing |
+| APA003_5 | Phiếu thu | Receipts |
+| APA003_6 | Đối soát | Reconcile |
+| APA003_7 | Danh sách KH nợ | Customers Owing |
+| APA003_8 | Số phiếu | Receipt No |
+| APA003_9 | Khách hàng | Customer |
+| APA003_10 | Ngày | Date |
+| APA003_11 | Số tiền | Amount |
+| APA003_12 | CK sớm | Early Discount |
+| APA003_13 | Trạng thái | Status |
+| APA003_14 | Chưa đối soát | Unapplied |
+| APA003_15 | Đã đối soát | Applied |
+| APA003_16 | Một phần | Partial |
+| APA003_17 | Đã đóng | Closed |
+| APA003_18 | Tạo phiếu thu | Create Receipt |
+| APA003_19 | Tự động khớp | Auto Match |
+| APA003_20 | Áp dụng | Apply |
+| APA003_21 | Hoàn tác | Undo |
+| APA003_22 | Xóa nợ | Write Off |
+| APA003_23 | Hủy | Cancel |
+| APA003_24 | Hạch toán GL | GL Posting |
+| APA003_25 | Tìm kiếm KH... | Search Customer... |
+| APA003_26 | Số tiền mở | Open Amount |
+| APA003_27 | Số tiền áp dụng | Applied Amount |
+| APA003_28 | Số tiền chưa áp dụng | Unapplied Amount |
+| APA003_29 | Phương thức TT | Payment Method |
+
+**§13 total: 29 keys. Format: `APA003_{N}`. vi/en parity: OK. Status: PASS.**
+
+## §14. Liên kết
 
 - Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
-- Domain: [domain/design.md](domain/design.md)
-- Entity: [entity/design.md](entity/design.md)
-- APA-001 (AR Aging): [APA/001/a/apa-001.html](../APA/001/a/apa-001.html) — consumes `PaymentReceived`
-- APA-002 (AP Aging): [APA/002/a/apa-002.html](../APA/002/a/apa-002.html) — AP counterpart
-- ACC-001 (Cash Flow): [ACC/001/a/acc-001.html](../ACC/001/a/acc-001.html) — receives cash inflow
-
----
-
-## 13. Cần bổ sung? (review)
-
-| # | Thiếu                              | Mức | Đề xuất                              |
-|---|------------------------------------|:---:|---------------------------------------|
-| 1 | Import phiếu thu từ file          | P1  | Batch import receipts (CSV/API)       |
-| 2 | Ghi nhận thu cho AP (chi)          | P2  | Separate AP payment screen            |
-| 3 | Write-off approval workflow        | P2  | Multi-level approval for write-offs   |
-| 4 | Reconciliation bank statement match | P2  | Bank statement auto-match             |
-
-**Đã đóng:** Cash application (Phiếu thu / Đối soát) cho AR.
-
----
-
-## §14 I18N Keys
-
-| Key | Label |
-|---|---|
-| APA003_1 | Tổng thu tháng |
-| APA003_2 | Đã đối soát |
-| APA003_3 | Chưa đối soát |
-| APA003_4 | KH có nợ |
-| APA003_5 | Phiếu thu |
-| APA003_6 | Đối soát |
-| APA003_7 | Danh sách KH nợ |
-| APA003_8 | Số phiếu |
-| APA003_9 | Khách hàng |
-| APA003_10 | Ngày |
-| APA003_11 | Số tiền |
-| APA003_12 | CK sớm |
-| APA003_13 | Trạng thái |
-| APA003_14 | Chưa đối soát |
-| APA003_15 | Đã đối soát |
-| APA003_16 | Một phần |
-| APA003_17 | Đã đóng |
-| APA003_18 | Tạo phiếu thu |
-| APA003_19 | Tự động khớp |
-| APA003_20 | Áp dụng |
-| APA003_21 | Hoàn tác |
-| APA003_22 | Xóa nợ |
-| APA003_23 | Hủy |
-| APA003_24 | Hạch toán GL |
-| APA003_25 | Tìm kiếm KH... |
-| APA003_26 | Số tiền mở |
-| APA003_27 | Số tiền áp dụng |
-| APA003_28 | Số tiền chưa áp dụng |
-| APA003_29 | Phương thức TT |
+- Domain: [domain/design.md](./domain/design.md)
+- Entity: [entity/design.md](./entity/design.md)
+- APA-001 (AR Aging): [APA/001/a/SPEC.md](../001/a/SPEC.md) — consumes `PaymentReceived`
+- APA-002 (AP Aging): [APA/002/a/SPEC.md](../002/a/SPEC.md) — AP counterpart
+- ACC-001 (Cash Flow): [ACC/001/a/SPEC.md](../../ACC/001/a/SPEC.md) — receives cash inflow

@@ -8,20 +8,20 @@
 | **Priority** | P2                                 |
 | **Độ chín**  | B                                  |
 | **Screen Type** | S4 Settings / Config            |
-| **Pattern**  | R-fin-L-09 (Form-based Config)     |
+| **Pattern**  | SDL-A rút gọn / T2 (Settings Form) |
 | **Bounded Context** | APAR Settings                |
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1. Mục đích (1–2 câu)
 
 Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRESH/WARNING/STALE), định nghĩa aging buckets (CURRENT/PD1_30/PD31_60/PD61_90/PD90P), cấu hình thông báo khi snapshot stale, và thiết lập giá trị mặc định cho partner mới. Cấu hình này được consume bởi APA-001, APA-002, APA-003, và APA-101.
 
-## 2. User story
+## §2. User story
 
 > Là **kế toán trưởng**, tôi muốn **cấu hình ngưỡng stale và aging buckets**, để **đảm bảo báo cáo APAR phản ánh đúng tình trạng công nợ**.
 
-## 3. Điều kiện vào / Deep-link
+## §3. Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện       | Đến tiếp |
 |-----------|-------------------|----------|
@@ -29,7 +29,7 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 | APA-001  | Click "Cấu hình"  | APA-102  |
 | Deep-link | `/apar/settings` | APA-102  |
 
-## 4. Bố cục (wireframe — SDL-A rút gọn: Settings Form)
+## §4. Bố cục (wireframe — SDL-A rút gọn: Settings Form)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T2** — Settings register: form + table + [PRI], ít delete (R05, R06, R07, R09, R18). Phù hợp vì task = cấu hình module APAR trên 1 form + 1 bảng reference, không có master list CRUD.
 
@@ -41,7 +41,7 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 | Z-WORK | Center | Section 1: Ngưỡng stale · Section 2: Aging Buckets (table) · Section 3: Thông báo · Section 4: Giá trị mặc định | R07, R09, R18 |
 | Z-AUX | — | Không dùng | — |
 
-```text
+```
 ┌─ Z-CMD ─────────────────────────────────────────────────────────┐
 │ [NAV ←]                                    [PRI Lưu] [SEC Đặt lại mặc định] [Hủy] │
 ├─ Z-WORK ─────────────────────────────────────────────────────────┤
@@ -72,7 +72,7 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Slot sheet:**
+### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
 |------|------|-------|----------|------------------|------------------------|
@@ -93,7 +93,7 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 | cancelBtn | Z-CMD | [Cancel] | — | S | always |
 | backBtn | Z-CMD | [NAV] | — | S | always |
 
-**Binding sheet:**
+### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
@@ -107,11 +107,13 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 | resetBtn | click | confirm dialog | — | confirming | APA102_34 |
 | cancelBtn | click | revert | — | loaded (pristine) | — |
 
-**Why this pattern:** Module-level settings register — form + reference table, không cần master list (T2). Aging buckets là bảng editable reference (R18) với 2 dòng khóa read-only theo invariant (BR-102-09/10).
+### 4.6 Exceptions
 
-**Exceptions:** Không có.
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| (none) | — | — | — |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -121,7 +123,9 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 | defaultCreditLimit / defaultPaymentDays | ALGO-004 | `APARSettingsDto.defaultParameters.*` |
 | saveBtn | ALGO-004 | `PUT /api/apar/settings` → `APARSettingsDto` |
 
-## 5. Trường & control
+**Why this pattern:** Module-level settings register — form + reference table, không cần master list (T2). Aging buckets là bảng editable reference (R18) với 2 dòng khóa read-only theo invariant (BR-102-09/10).
+
+## §5. Trường & control
 
 | Mã              | Nhãn VN                    | Kiểu      | BB | Nguồn / Domain                          |
 |-----------------|----------------------------|-----------|:--:|----------------------------------------|
@@ -135,7 +139,7 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 | `defaultCreditLimit` | Hạn mức tín dụng mặc định | Money |    | DefaultParameters.defaultCreditLimit   |
 | `defaultPaymentDays` | Kỳ hạn thanh toán mặc định | Integer |  | DefaultParameters.defaultPaymentDays   |
 
-### Aging Bucket Defaults
+### 5.1 Aging Bucket Defaults
 
 | Bucket  | Nhãn VN     | minDays | maxDays |
 |---------|-------------|---------|---------|
@@ -145,7 +149,13 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 | PD61_90 | 61–90 ngày  | 61      | 90      |
 | PD90P   | Trên 90 ngày| 91      | −1 (∞)  |
 
-## 6. Hành động
+### 5.2 Enums
+
+```typescript
+type DataFreshness = 'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA';
+```
+
+## §6. Hành động
 
 | Nút              | Kết quả                        | Quyền | Use Case |
 |------------------|--------------------------------|-------|----------|
@@ -153,7 +163,7 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 | **Hủy**          | Revert to loaded values        | —     | —         |
 | **Đặt lại mặc định** | Reset to system defaults     | Edit  | UC-APA-102 |
 
-## 7. API / dữ liệu
+## §7. API / dữ liệu
 
 | Method | Resource                        | DTO                           |
 |--------|---------------------------------|-------------------------------|
@@ -194,9 +204,9 @@ interface AgingBucketDefinitionDto {
 }
 ```
 
-## 8. Business Rules
+## §8. Business Rules
 
-### Stale Threshold Rules
+### 8.1 Stale Threshold Rules
 
 | ID | Rule | Type |
 |---|---|---|
@@ -207,7 +217,7 @@ interface AgingBucketDefinitionDto {
 | BR-102-05 | Snapshot is STALE if `> warningMaxDays && <= staleMaxDays` | CALC |
 | BR-102-06 | Snapshot is FAILED if `> staleMaxDays` OR generation error | CALC |
 
-### Aging Bucket Rules
+### 8.2 Aging Bucket Rules
 
 | ID | Rule | Type |
 |---|---|---|
@@ -217,30 +227,30 @@ interface AgingBucketDefinitionDto {
 | BR-102-10 | PD90P bucket must have maxDays = -1 (no upper limit) | CRITICAL |
 | BR-102-11 | Bucket minDays[i+1] = bucket maxDays[i] + 1 (consecutive) | CRITICAL |
 
-### Notification Rules
+### 8.3 Notification Rules
 
 | ID | Rule | Type |
 |---|---|---|
 | BR-102-12 | If `emailOnBreach = true` then `recipients` must have >= 1 valid email | VALIDATION |
 | BR-102-13 | Email addresses in `recipients` must be valid format | VALIDATION |
 
-### Default Parameter Rules
+### 8.4 Default Parameter Rules
 
 | ID | Rule | Type |
 |---|---|---|
 | BR-102-14 | `defaultCreditLimit >= 0` | CRITICAL |
 | BR-102-15 | `defaultPaymentDays ∈ [1, 365]` | CRITICAL |
 
-## 9. State Machine
+## §9. State Machine
 
 ```text
 INITIAL ──(mount)──► LOADING ──(GET /api/apar/settings OK)──► LOADED
-                                                                              │
-                                          ┌─(edit)──► DIRTY ─(click Lưu)─► SAVING
-                                          │                                        │
-                                          │                     ┌─(OK)──► SAVED ─(toast)─► LOADED
-                                          │                     └─(fail)─► ERROR ─(retry)─► SAVING
-                                          └─(click Hủy)──► LOADED (revert)
+                                                                               │
+                                           ┌─(edit)──► DIRTY ─(click Lưu)─► SAVING
+                                           │                                        │
+                                           │                     ┌─(OK)──► SAVED ─(toast)─► LOADED
+                                           │                     └─(fail)─► ERROR ─(retry)─► SAVING
+                                           └─(click Hủy)──► LOADED (revert)
 LOADED ──(click Đặt lại mặc định)─► CONFIRMING ──(confirm)─► RESETTING ──(OK)─► LOADED
 ```
 
@@ -256,15 +266,16 @@ LOADED ──(click Đặt lại mặc định)─► CONFIRMING ──(confirm)
 | `RESETTING` | Confirm | Reset in-flight |
 | `ERROR` | GET/PUT failure | Error banner + Retry |
 
-## §36A — Domain Traceability
+## §10. §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+>
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**§36A items traced (from this SPEC's actual UI):**
+**§10 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
 |---|---|---|---|---|---|---|
@@ -293,26 +304,26 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 22 items. Status: PASS (≥10).**
 
-## §36B — Canonical Checklist
+## §11. §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 22 rows |
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 22 rows |
 | 2 | §36A DTO Field column filled | PASS | All rows map to APARSettingsDto or — |
 | 3 | §36A Use Case column filled | PASS | UC-APA-102 |
 | 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2) | PASS | §4 |
 | 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
 | 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
 | 9 | TypeScript DTO interfaces present | PASS | §7.1 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §11 |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
 | 12 | I18N keys ≥15 with screen prefix | PASS | §13: 40 keys `APA102_N` |
 | 13 | §14 Liên kết (back links) | PASS | §14: consumers APA-001/002/003/101 |
 | 14 | §36B checklist itself present | PASS | This section |
 
-## 11. §36D — Damodaran BC Mapping
+## §12. §36D — Damodaran BC Mapping
 
 | BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
 |---|---|---|---|---|
@@ -326,59 +337,62 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Note**: APA-102 is a pure configuration screen. No investment financial formulas (XIRR, CAGR, Sharpe, VaR) or Damodaran metrics apply. Configuration values (stale thresholds, aging buckets) are APAR module-level parameters consumed by APA-001, APA-002, APA-003, and APA-101.
 
-## §13 I18N Keys
+## §13. I18N Keys
 
-| Key | Label |
-|---|---|
-| APA102_1 | Cấu hình APAR |
-| APA102_2 | Lưu |
-| APA102_3 | Hủy |
-| APA102_4 | Đặt lại mặc định |
-| APA102_5 | Ngưỡng cập nhật dữ liệu |
-| APA102_6 | Dữ liệu FRESH (số ngày làm việc) |
-| APA102_7 | Dữ liệu WARNING (số ngày làm việc) |
-| APA102_8 | Dữ liệu STALE (số ngày làm việc) |
-| APA102_9 | Thứ tự: FRESH < WARNING < STALE phải đúng |
-| APA102_10 | Số ngày phải >= 0 |
-|APA102_11|Phân tích tuổi nợ Buckets|
-| APA102_12 | CURRENT — Trong hạn |
-| APA102_13 | PD1_30 — 1–30 ngày |
-| APA102_14 | PD31_60 — 31–60 ngày |
-| APA102_15 | PD61_90 — 61–90 ngày |
-| APA102_16 | PD90P — Trên 90 ngày |
-| APA102_17 | Tối thiểu (ngày) |
-| APA102_18 | Tối đa (ngày) |
-| APA102_19 | Khoảng ngày không được chồng lấn |
-| APA102_20 | Các khoảng phải liên tục |
-| APA102_21 | Thông báo khi dữ liệu stale |
-| APA102_22 | Hiển thị badge trên dashboard khi stale |
-| APA102_23 | Gửi email khi threshold bị vi phạm |
-| APA102_24 | Người nhận |
-| APA102_25 | Phải có ít nhất 1 email hợp lệ |
-| APA102_26 | Giá trị mặc định cho đối tác mới |
-| APA102_27 | Hạn mức tín dụng mặc định (VND) |
-| APA102_28 | Kỳ hạn thanh toán mặc định (ngày) |
-| APA102_29 | Hạn mức tín dụng phải >= 0 |
-| APA102_30 | Kỳ hạn phải từ 1 đến 365 ngày |
-| APA102_31 | Cấu hình đã được lưu |
-| APA102_32 | Không thể tải cấu hình |
-| APA102_33 | Không thể lưu cấu hình |
-| APA102_34 | Bạn có chắc muốn đặt lại mặc định? |
-| APA102_35 | Đã đặt lại mặc định |
-| APA102_36 | FRESH — Dữ liệu mới |
-| APA102_37 | WARNING — Cần cập nhật |
-| APA102_38 | STALE — Dữ liệu cũ |
-| APA102_39 | FAILED — Lỗi |
-| APA102_40 | Đang tải cấu hình... |
+| Key | Vietnamese | English |
+|---|---|---|
+| APA102_1 | Cấu hình APAR | APAR Configuration |
+| APA102_2 | Lưu | Save |
+| APA102_3 | Hủy | Cancel |
+| APA102_4 | Đặt lại mặc định | Reset to Defaults |
+| APA102_5 | Ngưỡng cập nhật dữ liệu | Data Freshness Thresholds |
+| APA102_6 | Dữ liệu FRESH (số ngày làm việc) | FRESH Data (business days) |
+| APA102_7 | Dữ liệu WARNING (số ngày làm việc) | WARNING Data (business days) |
+| APA102_8 | Dữ liệu STALE (số ngày làm việc) | STALE Data (business days) |
+| APA102_9 | Thứ tự: FRESH < WARNING < STALE phải đúng | Order: FRESH < WARNING < STALE required |
+| APA102_10 | Số ngày phải >= 0 | Days must be >= 0 |
+| APA102_11 | Phân tích tuổi nợ Buckets | Aging Analysis Buckets |
+| APA102_12 | CURRENT — Trong hạn | CURRENT — Current |
+| APA102_13 | PD1_30 — 1–30 ngày | PD1_30 — 1–30 days |
+| APA102_14 | PD31_60 — 31–60 ngày | PD31_60 — 31–60 days |
+| APA102_15 | PD61_90 — 61–90 ngày | PD61_90 — 61–90 days |
+| APA102_16 | PD90P — Trên 90 ngày | PD90P — Over 90 days |
+| APA102_17 | Tối thiểu (ngày) | Min (days) |
+| APA102_18 | Tối đa (ngày) | Max (days) |
+| APA102_19 | Khoảng ngày không được chồng lấn | Day ranges must not overlap |
+| APA102_20 | Các khoảng phải liên tục | Ranges must be consecutive |
+| APA102_21 | Thông báo khi dữ liệu stale | Notifications on Stale Data |
+| APA102_22 | Hiển thị badge trên dashboard khi stale | Show Badge on Dashboard when Stale |
+| APA102_23 | Gửi email khi threshold bị vi phạm | Send Email on Threshold Breach |
+| APA102_24 | Người nhận | Recipients |
+| APA102_25 | Phải có ít nhất 1 email hợp lệ | Must have at least 1 valid email |
+| APA102_26 | Giá trị mặc định cho đối tác mới | Default Values for New Partners |
+| APA102_27 | Hạn mức tín dụng mặc định (VND) | Default Credit Limit (VND) |
+| APA102_28 | Kỳ hạn thanh toán mặc định (ngày) | Default Payment Days |
+| APA102_29 | Hạn mức tín dụng phải >= 0 | Credit Limit Must Be >= 0 |
+| APA102_30 | Kỳ hạn phải từ 1 đến 365 ngày | Payment Days Must Be 1–365 |
+| APA102_31 | Cấu hình đã được lưu | Configuration Saved |
+| APA102_32 | Không thể tải cấu hình | Failed to Load Configuration |
+| APA102_33 | Không thể lưu cấu hình | Failed to Save Configuration |
+| APA102_34 | Bạn có chắc muốn đặt lại mặc định? | Are you sure you want to reset to defaults? |
+| APA102_35 | Đã đặt lại mặc định | Defaults Reset |
+| APA102_36 | FRESH — Dữ liệu mới | FRESH — Fresh Data |
+| APA102_37 | WARNING — Cần cập nhật | WARNING — Needs Update |
+| APA102_38 | STALE — Dữ liệu cũ | STALE — Stale Data |
+| APA102_39 | FAILED — Lỗi | FAILED — Failed |
+| APA102_40 | Đang tải cấu hình... | Loading Configuration... |
 
----
+**§13 total: 40 keys. Format: `APA102_{N}`. vi/en parity: OK. Status: PASS.**
 
-## 14. §36F — Liên kết
+## §14. Liên kết
 
 - **Consumer screens** (downstream — cấu hình được apply):
-  - [APA-001/a](./../../APA/001/a/SPEC.md) — AR Aging (consumes staleThresholds, agingBuckets)
-  - [APA-002/a](./../../APA/002/a/SPEC.md) — AP Aging + DPO (consumes staleThresholds, agingBuckets)
-  - [APA-003/a](./../../APA/003/a/SPEC.md) — AR Receipt Recording (consumes APARSettings)
-  - [APA-101/a](./../../APA/101/a/SPEC.md) — Partner Credit Limit (consumes agingBuckets, defaultParameters)
+  - [APA-001/a](../001/a/SPEC.md) — AR Aging (consumes staleThresholds, agingBuckets)
+  - [APA-002/a](../002/a/SPEC.md) — AP Aging + DPO (consumes staleThresholds, agingBuckets)
+  - [APA-003/a](../003/a/SPEC.md) — AR Receipt Recording (consumes APARSettings)
+  - [APA-101/a](../101/a/SPEC.md) — Partner Credit Limit (consumes agingBuckets, defaultParameters)
 - **Event**: APARSettingsUpdated → all consumer screens reload configuration
-- **Navigation**: [APA-001/a](./../../APA/001/a/SPEC.md) → click "Cấu hình" → APA-102
+- **Navigation**: [APA-001/a](../001/a/SPEC.md) → click "Cấu hình" → APA-102
+- **Domain**: [domain/design.md](./domain/design.md)
+- **Entity**: [entity/design.md](./entity/design.md)
+- **Algorithm**: [domain/service/](./domain/service/)
