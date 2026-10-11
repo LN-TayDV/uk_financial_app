@@ -51,92 +51,47 @@ So sánh kỳ theo 4 chế độ — COMPARE_2 (2 kỳ tùy chọn), YoY (cùng 
 | Z-WORK | BẢNG SO SÁNH (Metric × values theo mode) + delta status | comparisonTable, metricNameCol, valueACol, valueBCol, deltaCol, deltaPctCol, cagrCol, ttmCol, positiveDelta, negativeDelta |
 | Z-FB | Title + loading + error | comparisonTitle, loadingState, errorState |
 
-### 4.3 ASCII wireframe
+### 4.3 Wireframe
 
 ```
-┌─ Mode: [So 2 kỳ ▼] [YoY] [TTM] [CAGR]   Chỉ tiêu: [chọn ▼]   Độ mịn: [Q ▼] ─┐
-├─ (So 2 kỳ) Kỳ A [▼] Kỳ B [▼]    (YoY/CAGR) Từ kỳ [▼] Đến kỳ [▼] ───────────────┤
-├─ BẢNG SO SÁNH: Metric | Kỳ A | Kỳ B | Δ | Δ% | CAGR | TTM (cột theo mode) ───────┐
-│   ROE      │ 2026-Q1 │ 2025-Q1 │ +2.1 │ +8.4% │ —    │ —                          │
-│   DSO      │ 45.2    │ 41.8    │ +3.4 │ +8.1% │ 5.2% │ 43.1                       │
-│   (Δ%: A=0 → N/A · CAGR disable nếu dải <3 kỳ BR-TSX-002 · TTM disable grain Q/Y)  │
-└─ [Xuất Excel]   [→ TSX-001 Workspace] ─────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / D2 — Analytical density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Xuat Excel]  [Luu preset]                                                  │
+│ Pack: [Sinh loi ▼]   Ky: [2026-Q2 ▼] vs [2025-Q2 ▼]   [QoQ ▼]          │
+│        ↑ base period       ↑ compare period       ↑ mode: QoQ / YoY / CAGR    │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ COMPARISON TABLE (scroll ngang) ──────────────────────────────────────┐    │
+│ │ Chỉ tiêu        │ 25-Q2    │ 26-Q2    │ QoQ    │ YoY    │ CAGR 3Y │    │
+│ │──────────────────┼───────────┼───────────┼────────┼─────────┼───────────│    │
+│ │ ROE             │   18.5%  │   17.2%  │  -1.3% │  -1.3%  │  +0.8%  │    │
+│ │                  │           │           │ 🔴      │ 🔴       │  ✅      │    │
+│ │ DSO             │     45    │     42    │   -3   │   -3    │   +1.2  │    │
+│ │                  │           │           │ ✅      │ ✅       │  ✅      │    │
+│ │ NPM             │   12.3%  │   12.1%  │  -0.2% │  -0.2%  │  +0.3%  │    │
+│ │                  │           │           │ 🟡      │ 🟡       │  ✅      │    │
+│ │ Bien LN rong    │   11.5%  │   11.0%  │  -0.5% │  -0.5%  │  +0.2%  │    │
+│ │                  │           │           │ 🟡      │ 🟡       │  ✅      │    │
+│ │ Vong quay TS    │   1.50x  │   1.52x  │  +0.02 │  +0.02  │  +0.05  │    │
+│ │                  │           │           │ ✅      │ ✅       │  ✅      │    │
+│ │ 🔴 = decline · 🟡 = marginal change · ✅ = improvement                   │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ CAGR 3Y = ((26-Q2 / 23-Q2)^(1/3) - 1) × 100                                │
+│ QoQ = (current - prev quarter) / |prev| × 100                                 │
+│ YoY = (current - same quarter prior year) / |prior year| × 100              │
+│                                                                              │
+│ Click row → drill to TSX-001 chart for that metric                            │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet (21 slots — domain §6.1)
-
-| # | Slot | Type | Zone |
-|---|---|---|---|
-| 1 | comparisonTitle | DISPLAY | Z-FB |
-| 2 | metricSelector | COMMAND | Z-CMD |
-| 3 | comparisonTypeSelector | COMMAND | Z-CMD |
-| 4 | periodASelector | COMMAND | Z-CMD |
-| 5 | periodBSelector | COMMAND | Z-CMD |
-| 6 | fromPeriodInput | INPUT | Z-CMD |
-| 7 | toPeriodInput | INPUT | Z-CMD |
-| 8 | grainSelector | COMMAND | Z-CMD |
-| 9 | comparisonTable | TABLE | Z-WORK |
-| 10 | metricNameCol | DISPLAY | Z-WORK |
-| 11 | valueACol | DISPLAY | Z-WORK |
-| 12 | valueBCol | DISPLAY | Z-WORK |
-| 13 | deltaCol | DISPLAY | Z-WORK |
-| 14 | deltaPctCol | DISPLAY | Z-WORK |
-| 15 | cagrCol | DISPLAY | Z-WORK |
-| 16 | ttmCol | DISPLAY | Z-WORK |
-| 17 | positiveDelta | STATUS | Z-WORK |
-| 18 | negativeDelta | STATUS | Z-WORK |
-| 19 | exportBtn | COMMAND | Z-CMD |
-| 20 | loadingState | FEEDBACK | Z-FB |
-| 21 | errorState | FEEDBACK | Z-FB |
-
-### 4.5 Binding Sheet
-
-| Slot | Binds to | Direction | Source |
-|---|---|---|---|
-| comparisonTitle | Page title | ← | Static — "So sánh kỳ" |
-| metricSelector | CompareQuery.metrics | ↕ | string[] 1..8 (entity invariant); domain §6.1 says "CompareQuery.metricIds" — inconsistency flagged (§7) |
-| comparisonTypeSelector | CompareQuery.mode | ↕ | CompareMode enum COMPARE_2/YOY/TTM/CAGR; domain §6.1 says "CompareQuery.type" — inconsistency flagged (§7); click → re-fetch |
-| periodASelector | CompareQuery.kyA | ↕ | PeriodId — COMPARE_2 only; invariant kyA < kyB |
-| periodBSelector | CompareQuery.kyB | ↕ | PeriodId — COMPARE_2 only; invariant kyA < kyB |
-| fromPeriodInput | CompareQuery.from | ↕ | PeriodId — YOY/CAGR range start |
-| toPeriodInput | CompareQuery.to | ↕ | PeriodId — YOY/CAGR range end; CAGR requires ≥3 kỳ (BR-TSX-002) |
-| grainSelector | CompareQuery.grain | ↕ | Grain M/Q/Y; TTM requires M (BR-TSX-003) |
-| comparisonTable | CompareResult[] | ← | GET /analytics/compare — ALGO-TSX003-001 comparePeriods |
-| metricNameCol | CompareResult.metricId | ← | KPI code (BCTC B01..B05 + VAS 10/2006-BTC) |
-| valueACol | CompareResult.valueA | ← | nullable — COMPARE_2 |
-| valueBCol | CompareResult.valueB | ← | nullable — COMPARE_2 |
-| deltaCol | CompareResult.delta | ← | B − A (BC-5) |
-| deltaPctCol | CompareResult.deltaPct | ← | (B−A)/\|A\| × 100; A=0 → N/A (BC-5) |
-| cagrCol | CompareResult.cagr | ← | (Vf/Vi)^(1/n) − 1 (BC-3) — ALGO-TSX003-002 calculateCagr |
-| ttmCol | CompareResult.ttm | ← | Σ monthly_value[i], i = −11..0 (BC-3) — grain M only |
-| positiveDelta | CompareResult.delta > 0 | ← | xanh |
-| negativeDelta | CompareResult.delta < 0 | ← | đỏ |
-| exportBtn | — | → | Export XLSX (UC-TSX-004 — stale ref, flagged §14) |
-| loadingState | — | ← | LOADING |
-| errorState | — | ← | ERROR + retry |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | metricSelector #2 + comparisonTable #9 + metricNameCol #10 | BC-5 Performance KPIs | Metric multi-select 1..8 → CompareResult[] grid — KPI comparison across BCTC B01..B05 + VAS 10/2006-BTC |
-| 2 | valueACol/valueBCol #11/#12 | BC-5 Performance KPIs | Period values A/B per metric (COMPARE_2) |
-| 3 | deltaCol/deltaPctCol #13/#14 | BC-5 Performance KPIs | Δ = B − A; Δ% = (B−A)/\|A\| × 100; A=0 → N/A — KPI variance |
-| 4 | positiveDelta/negativeDelta #17/#18 | BC-5 Performance KPIs | Delta sign coloring — xanh/đỏ |
-| 5 | comparisonTypeSelector #3 | BC-3 Time Spine | YoY/TTM/CAGR mode selection — time-series comparison modes |
-| 6 | periodASelector/periodBSelector #4/#5 | BC-3 Time Spine | COMPARE_2 period pair — PeriodId VO (year/quarter/label); invariant kyA < kyB |
-| 7 | fromPeriodInput/toPeriodInput #6/#7 | BC-3 Time Spine | YOY/CAGR range — CAGR requires ≥3 kỳ (BR-TSX-002) |
-| 8 | grainSelector #8 | BC-3 Time Spine | Grain M/Q/Y — TTM requires M (BR-TSX-003) |
-| 9 | cagrCol #15 | BC-3 Time Spine | CAGR = (Vf/Vi)^(1/n) − 1, n = số kỳ trong dải — ALGO-TSX003-002 |
-| 10 | ttmCol #16 | BC-3 Time Spine | TTM = Σ monthly_value[i], i = −11..0 — grain M only — UC-TSX-032 |
-| 11 | comparisonTitle #1 | BC-3 Time Spine | Page title anchor |
-| 12 | exportBtn #19 | Internal policy | XLSX export of comparison table (UC-TSX-004 stale ref) |
-| 13 | — (format row) | Internal policy | Nullable handling: valueA/valueB/delta/deltaPct/cagr/ttm nullable → "—" display; metricIds 1..8 validation |
-
-
+**Behavior annotations:**
+- 🔴 = decline (negative delta)
+- 🟡 = marginal change (0-2% delta)
+- ✅ = improvement (positive delta > 2%)
+- — = not applicable (first period, no comparison)
+- CERT badge per period: ✅ CERT OK · ⏳ draft
+- Period spine from TSX-102
 
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (19 keys per file)

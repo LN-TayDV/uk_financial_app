@@ -44,91 +44,52 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 | Z-AUX | — | Không dùng | — |
 | Z-SUB | — | Không dùng | — |
 
-### 4.3 ASCII Wireframe
+### 4.3 Wireframe
+
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────┐
-│ [NAV ← Quay lại]    Giao dịch NAP-20261009-XXXX         │
-│                       [Nạp tiền] [Hoàn thành]              │
-├─ Z-WORK ─────────────────────────────────────────────────┤
-│ ┌─ SECTION 1: THÔNG TIN GIAO DỊCH ─────────────────┐ │
-│ │ Mã giao dịch    NAP-20261009-XXXX                        │ │
-│ │ Mã tham chiếu   NAP_20261009_1234                        │ │
-│ │ Tài khoản         1234567890 - VietinBank                │ │
-│ └────────────────────────────────────────────────────────────┘ │
-│ ┌─ SECTION 2: SỐ TIỀN ─────────────────────────────────┐ │
-│ │ Số tiền gốc        +10.000.000 đ                          │ │
-│ │ Phí giao dịch       0 đ                                      │ │
-│ │ Số tiền thực nhận  +10.000.000 đ                          │ │
-│ │ Số dư trước        40.000.000 đ                          │ │
-│ │ Số dư sau           50.000.000 đ                          │ │
-│ │ ✓ Số dư reconcile đúng                                     │ │
-│ └────────────────────────────────────────────────────────────┘ │
-│ ┌─ SECTION 3: THÔNG TIN NGÂN HÀNG (chỉ khi có bankCode) ┐ │
-│ │ Mã giao dịch NH    VTB-XXXX                                │ │
-│ │ Ngân hàng            VietinBank                            │ │
-│ │ STK người nhận      1234 **** **** 3210                   │ │
-│ │ Tên người nhận      NGUYEN VAN A                          │ │
-│ │ Phương thức         Chuyển khoản ngân hàng                │ │
-│ └────────────────────────────────────────────────────────────┘ │
-│ ┌─ SECTION 4: TIMELINE ─────────────────────────────────┐ │
-│ │ Tạo         10/09/2026 09:00                              │ │
-│ │ Xử lý       10/09/2026 09:01   ── Thời gian xử lý: 1 phút │ │
-│ │ Hoàn thành  10/09/2026 09:02                              │ │
-│ └────────────────────────────────────────────────────────────┘ │
-│ ┌─ SECTION 5: MÔ TẢ ─────────────────────────────────────┐ │
-│ │ NAP_20261009_1234                                          │ │
-│ └────────────────────────────────────────────────────────────┘ │
-└────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / T1 / D1 — Detail density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Trang chu]  "Chi tiet giao dich GD-001"     [Nap tien]  [Rut tien]      │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ So TK: 1121 - Tien gui VND   |   Ngay: 30/06/2026   |   So du: 188.5M   │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ TRANSACTION DETAIL ──────────────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ Ma giao dich: GD-001                                                  │    │
+│ │ Ngay: 30/06/2026                                                     │    │
+│ │ So tai khoan: 1234567890 (TK Chinh VND)                             │    │
+│ │                                                                          │    │
+│ │ Loai: [Thu vao ▼]                                                    │    │
+│ │ Ma ke toan: 1121                                                   │    │
+│ │ Nhan: Tien gui ngan hang                                            │    │
+│ │                                                                          │    │
+│ │ So tien: +50.000.000 VND                                          │    │
+│ │                                                                          │    │
+│ │ Ngan hang: Vietcombank                                              │    │
+│ │ Ma ngan hang: VCB                                                    │    │
+│ │ So chung tu: NH-20260630-001                                        │    │
+│ │                                                                          │    │
+│ │ Trang thai: Da ghi nhan ✅                                         │    │
+│ │                                                                          │    │
+│ │ So du truoc: 138.500.000                                            │    │
+│ │ So tien: +50.000.000                                                │    │
+│ │ So du sau: 188.500.000                                              │    │
+│ │                                                                          │    │
+│ │ Ghi chu: Thanh toan tu khach hang ABC                                │    │
+│ │                                                                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [Quay lai danh sach] ← back button                                         │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| backBtn | Z-CMD | [NAV] | — | S | always |
-| typeBadge | Z-CMD | badge | — | S | always |
-| statusBadge | Z-CMD | badge | — | S | always |
-| transactionId | Z-WORK | display mono | — | M | always |
-| reference | Z-WORK | display | — | M | always |
-| accountNumber | Z-WORK | display | — | M | always |
-| amount | Z-WORK | display money | — | M | always |
-| fee | Z-WORK | display money | — | S | always |
-| netAmount | Z-WORK | display money | — | M | always |
-| balanceBefore | Z-WORK | display money | — | M | always |
-| balanceAfter | Z-WORK | display money | — | M | always |
-| balanceCheck | Z-WORK | display check | — | S | always (INV-TXN-V-004) |
-| bankInfoSection | Z-WORK | section | — | L | visible iff bankCode present |
-| bankTransactionId | Z-WORK | display | — | M | conditional |
-| bankCode | Z-WORK | display | — | S | conditional |
-| bankAccountNumber | Z-WORK | display masked | — | M | conditional (security) |
-| bankAccountName | Z-WORK | display | — | M | conditional |
-| paymentMethod | Z-WORK | display | — | M | conditional |
-| timeline | Z-WORK | timeline | — | L | always |
-| processingDuration | Z-WORK | display | — | S | always (computed) |
-| description | Z-WORK | display | — | L | always |
-
-### 4.5 Binding Sheet
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| backBtn | click | navigate | — | → ACC-002 | — |
-| screen mount | load | UC-ACC-102 GetTransactionDetail | Transaction read model | LOADING → LOADED | 404 if not found |
-| balanceCheck | render | compute | INV-TXN-V-004 reconcile check | LOADED | "Số dư reconcile đúng" |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| transactionId / reference / account | ALGO-001 | `TransactionDetailDto.transactionId` / `.reference` / `.accountNumber` |
-| amount / fee / netAmount | ALGO-001 | `TransactionDetailDto.amount` / `.fee` / `.netAmount` |
-| balanceBefore / balanceAfter | ALGO-001 | `TransactionDetailDto.balanceBefore` / `.balanceAfter` |
-| balanceCheck | ALGO-001 | computed: `balanceAfter = balanceBefore + amount` (INV-TXN-V-004) |
-| bankInfoSection | ALGO-001 | `TransactionDetailDto.bankTransactionId` / `.bankCode` / ... |
-| timeline | ALGO-001 | `TransactionDetailDto.createdAt` / `.processedAt` / `.completedAt` |
-| processingDuration | ALGO-001 | computed: `completedAt − createdAt` |
-
-
+**Behavior annotations:**
+- ✅ Da ghi nhan = POSTED (immutable)
+- ⏳ Cho duyet = PENDING_APPROVAL (can be edited/cancelled)
+- 🔴 Da huy = CANCELLED (struck through)
+- So du = So du truoc + So tien (Thu vao + / Chi ra -)
+- Read-only for POSTED transactions
 
 
 ## §5. Fields & Controls

@@ -48,65 +48,37 @@ SDL-B / T2 — Forecast drivers: filter (tab Lịch vay / Chi định kỳ) + mu
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD: Tab: [Lịch vay] [Chi định kỳ]  [Tải mẫu JSON] [Import] [Thêm dòng] [Publish] ─┐
-├─ Z-SUB: Validate: V-DRV-01…04 · số dòng lỗi ──────────────────────────────────────────────┤
-├─ Z-WORK: Grid theo tab ──────────────────────────────────────────────────────────────────────┤
-├─ Z-WORK: Preview 13W: Tổng chi chắc | Từ vay | Từ định kỳ | bar theo tuần ──────────────────┤
-├─ Z-CMD (actions) ──────────────────────────────────────────────────────────────────────────────┤
-│ [Xem trên CF-02]                                                                                │
-└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Import]  [Xem truoc]  [Save assumptions]  [Publish]  [Xuat loi]       │
+│ Ky: [Q2-2026 ▼]   Che do: TT99                                         │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ ASSUMPTIONS GRID (nts-t-grid) ────────────────────────────────────────┐    │
+│ │ Ma  | Nhan VN       | Gia tri           | Don vi | Nguon      | Loi      │
+│ │─────┼────────────────┼───────────────────┼────────┼─────────────┼──────────┤    │
+│ │ DSO | So ngay thu   | [____45____]      | ngay   │ Estimated  │          │    │
+│ │ DPO | So ngay chi   | [____30____]      | ngay   │ Estimated  │          │    │
+│ │ DIO | So ngay ton   | [____60____]      | ngay   │ Manual     │          │    │
+│ │ CCC | Chu ky tien   | 135 ngay (auto)   | ngay   │ Computed   │          │    │
+│ │     │ (= DSO+DPO+DIO)|                   │        │            │          │    │
+│ │ 🔴 = value out of expected range (BR-DAT-005-03)                        │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ CCC = DSO + DPO + DIO (auto-computed, readonly)                           │
+│                                                                              │
+│ Reference values from prior period: DSO=42 · DPO=28 · DIO=55              │
+│ → Suggested values auto-populated from prior period                          │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Wire khóa theo mock HTML + schema IMPORT §6.*
+**Behavior annotations:**
+- 🔴 = value out of expected range (BR-DAT-005-03)
+- CCC = DSO + DPO + DIO (auto-computed, readonly display)
+- Suggested values auto-populated from prior period
+- Manual override allowed (DIO only; DSO/DPO from historical)
+- Publish requires all 🔴 resolved
 
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| driverTabs | Z-CMD | tab strip | ✓ | M | Lịch vay default |
-| templateBtn | Z-CMD | [SEC] | — | M | KTT |
-| importBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
-| addRowBtn | Z-CMD | [PRI] | — | M | KTT, CFO |
-| publishBtn | Z-CMD | [PRI] | — | M | KTT |
-| viewOnCf02Btn | Z-CMD | [NAV] | — | M | CFO |
-| validationSummary | Z-SUB | text | — | L | V-DRV-01…04 + lỗi count |
-| loanGrid | Z-WORK | table | — | L | tab Lịch vay; rows = LoanDriverDTO[] |
-| loanRow | Z-WORK | row | — | L | — |
-| loanId / bankName / dueDate / principal / interest / status | Z-WORK | columns | ✓ | M/S | — |
-| recurringGrid | Z-WORK | table | — | L | tab Chi định kỳ; rows = RecurringDriverDTO[] |
-| recurringRow | Z-WORK | row | — | L | — |
-| name / amount / dayOfMonth / active | Z-WORK | columns | ✓ | M/S | — |
-| preview13w | Z-WORK | chart bar | — | L | grain W |
-| totalChiChan / tuVay / tuDinhKy | Z-WORK | KPI | — | M | readonly |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| driverTabs | select | switch tab | — | LOADED (tab view) | DAT005_1/2 |
-| templateBtn | click | download | GET template | — | DAT005_3 |
-| importBtn | click | import + validate | POST /data/drivers/import | IMPORTING → IMPORT_RESULT | DAT005_4 |
-| addRowBtn | click | add row | — | EDITING (new row) | DAT005_5 |
-| publishBtn | click | publish draft | POST /data/drivers/publish-draft | PUBLISHING → LOADED | DAT005_6 |
-| viewOnCf02Btn | click | navigate | — | → MAIN-CF-02 | — |
-| preview13w | mount/change | preview | GET /data/drivers/preview-13w | PREVIEWING | DAT005_18/19/20 |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| loanGrid | ALGO-DAT005-001 (getDrivers) | `LoanDriverDTO[]` |
-| recurringGrid | ALGO-DAT005-001 (getDrivers) | `RecurringDriverDTO[]` |
-| preview13w bars | ALGO-DAT005-001 (getDrivers) | `Preview13WDTO.weeks[]` |
-| totalChiChan / tuVay / tuDinhKy | ALGO-DAT005-001 (getDrivers) | `Preview13WDTO.totalChiChan / tuVay / tuDinhKy` |
-| statusBadge | ALGO-DAT005-001 (getDrivers) | `LoanDriverDTO.status` (Due/Paid; Paid không vào preview 13W — quy tắc 9.5) |
-| importBtn action | ALGO-DAT005-003 (importDrivers) | `DriverImportResult` |
-| publishBtn action | ALGO-DAT005-004 (publishDraft) | `PublishResult` |
-| addRowBtn action | ALGO-DAT005-002 (updateDriver) | `ForecastDriverDTO` |
 
 ## §5. Trường & control
 

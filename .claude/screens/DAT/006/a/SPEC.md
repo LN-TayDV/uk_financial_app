@@ -46,71 +46,45 @@ SDL-B / T2 — Bulk history load: filter (Nguồn + Grain đích + Dải spine) 
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD: Nguồn: [File Excel đa sheet / JSON periods[] / API kéo dải] ────────────────┐
-│ Grain đích: ( ) M (•) Q ( ) Y   Dải spine: 2021-Q1 → 2026-Q2                          │
-│ [Tải mẫu đa kỳ] [Upload] [Preview ma trận kỳ×field]                                      │
-├─ Z-WORK: Kết quả preview ────────────────────────────────────────────────────────────────┤
-│ Kỳ      | DT | LNST | TS | VCSH | … | Validate | Trùng version?                          │
-│ 2026-Q2 | ✓  | ✓    | ✓  | ✓    |   | OK       | Ghi đè nháp?                            │
-│ 2026-Q1 | ✓  | ✗    | ✓  | ✓    |   | Thiếu LNST| —                                    │
-│ 2024-Q3 | —  | —    | —  | —    |   | Trống    | Bỏ qua / đánh dấu lỗ                  │
-├─ Z-CMD (actions) ──────────────────────────────────────────────────────────────────────────┤
-│ [Publish nháp từng kỳ đạt] [Publish tất cả OK] [Tạo lỗ kỳ trống trên spine]                │
-└──────────────────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Import bulk]  [Xem truoc]  [Save & Certify]  [Xuat loi]               │
+│ DN: [Cty TNHH ABC ▼]   Che do: TT99                                     │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ BULK IMPORT PREVIEW TABLE ──────────────────────────────────────────┐    │
+│ │ Ky       | Trang thai     | Rows   | Loi   | Actions                     │
+│ │──────────┼────────────────┼────────┼───────┼─────────────────────────────│    │
+│ │ 2024-Q1  | ✅ Certified  │  234   │   0   │ [Re-import]               │    │
+│ │ 2024-Q2  | ✅ Certified  │  234   │   0   │ [Re-import]               │    │
+│ │ 2024-Q3  | ⏳ Draft      │  230   │   4   │ [Review loi] [Import]    │    │
+│ │ 2024-Q4  | 🔴 Failed     │    0   │ 234   │ [View errors]            │    │
+│ │ 2025-Q1  | ⏳ Draft      │    0   │   0   │ [Import]                 │    │
+│ │ ✅ = Certified (GOV-001) · ⏳ = Draft (pending cert) · 🔴 = Failed          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Tien do: 4/6 ky da nap  ·  Loi: 4 rows (Q3-2024)                          │
+│                                                                              │
+│ ┌─ ERROR DETAIL (click "View errors" or "Review loi") ─────────────────┐    │
+│ │ Row | Field    | Error message                                         │    │
+│ │─────┼──────────┼─────────────────────────────────────────────────────│    │
+│ │  47 │ DT       │ Value must be > 0                                    │    │
+│ │  89 │ LNST     │ Negative value not allowed for this metric            │    │
+│ │ 112 │ TS       │ Balance check failed: TS ≠ NQ + VCSH                 │    │
+│ │ 201 │ DSO      │ Value out of expected range (0-365 days)             │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Bulk import = zip of JSON files per period (BR-DAT-006-02)                 │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- ✅ Certified = GOV-001 certified (green)
+- ⏳ Draft = pending (amber)
+- 🔴 Failed = validation failed (red)
+- Re-import available for certified periods (creates new draft)
+- Bulk = zip of JSON per period (BR-DAT-006-02)
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| sourceSelector | Z-CMD | [▼] dropdown | ✓ | L | Excel / JSON / API |
-| grainRadio | Z-CMD | ( ) radio | ✓ | M | Q default; max SET-TS-02 (quy tắc 9.3) |
-| dateRange | Z-CMD | [__]→[__] period | ✓ | L | Dải spine |
-| templateBtn | Z-CMD | [SEC] | — | M | KTT |
-| uploadBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
-| previewBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
-| publishPartialBtn | Z-CMD | [PRI] | — | M | KTT; enabled khi ≥1 kỳ đạt |
-| publishAllBtn | Z-CMD | [PRI] | — | M | KTT; enabled khi tất cả OK |
-| createGapBtn | Z-CMD | [SEC] | — | M | KTT |
-| previewMatrix | Z-WORK | grid kỳ×field | — | L | rows = periodId |
-| periodRow | Z-WORK | row | — | L | — |
-| fieldCell | Z-WORK | cell | — | S | ✓/✗/— |
-| trangThaiKy | Z-WORK | column badge | — | M | OK/Thiếu/Trống |
-| trungVersion | Z-WORK | column badge | — | M | Trùng CERT → chặn (quy tắc 9.5) |
-| ghiDeNhap | Z-WORK | column checkbox | — | S | chỉ nháp |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| sourceSelector | change | set source | — | LOADED | DAT006_10 |
-| grainRadio | change | set grain | — | LOADED | DAT006_2 |
-| dateRange | change | set range | — | LOADED | DAT006_3 |
-| templateBtn | click | download | GET /data/bulk/template | — | DAT006_4 |
-| uploadBtn | click | parse + preview | POST /data/bulk/preview | UPLOADING → PREVIEW_RESULT | DAT006_5 |
-| previewBtn | click | preview matrix | POST /data/bulk/preview | PREVIEWING → PREVIEW_RESULT | DAT006_6 |
-| publishPartialBtn | click | partial publish | POST /data/bulk/publish (dryRun=false, ok only) | PUBLISHING → LOADED | DAT006_7 |
-| publishAllBtn | click | bulk publish | POST /data/bulk/publish | PUBLISHING → LOADED | DAT006_8 |
-| createGapBtn | click | flag gaps | — | LOADED (spine gap flag) | DAT006_9 |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| previewMatrix | ALGO-DAT006-002 (previewBulk) | `BulkImportResult` (preview/dryRun) |
-| periodRow | ALGO-DAT006-002 (previewBulk) | `BulkImportResult.importedPeriods[]` |
-| trangThaiKy | ALGO-DAT006-006 (mapKyToSpine) | `BulkBatchDetailDTO.rows[].status` (OK/ERROR/SKIP/GAP) |
-| trungVersion | ALGO-DAT006-007 (validateRow) | `BulkErrorDTO` (H-05 trùng CERT) |
-| batchHistory (tab) | ALGO-DAT006-003 (getHistory) | `BulkHistoryDTO[]` |
-| batchDetail | ALGO-DAT006-004 (getBatchDetail) | `BulkBatchDetailDTO` |
-| uploadBtn action | ALGO-DAT006-001 (importBulk) | `BulkImportResult` |
-| publishPartialBtn action | ALGO-DAT006-001 (importBulk) | `BulkImportResult` |
-| publishAllBtn action | ALGO-DAT006-001 (importBulk) | `BulkImportResult` |
-| createGapBtn action | ALGO-DAT006-006 (mapKyToSpine) | Gap flags |
 
 ## §5. Trường & control
 

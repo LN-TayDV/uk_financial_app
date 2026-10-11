@@ -51,124 +51,38 @@ Trang tổng quan các danh mục đầu tư — hiển thị KPI strip (tổng 
 | Z-WORK | Center | Master list table + pagination | R07, R29-R32 |
 | Z-AUX | Inside Z-WORK | Toolbar: [Tìm kiếm] [Trạng thái ▾] [Tiền tệ ▾] [Làm mới] | R12, R27 |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+### 4.3 Wireframe
 
-```text
-┌─ Z-CMD ─────────────────────────────────────────────────────┐
-│ [NAV ←]  Danh mục đầu tư                    [PRI + Tạo mới] │
-├─ Z-SUB ─────────────────────────────────────────────────────┤
-│ [Tổng giá trị (NAV)] [Tổng lãi/lỗ (P&L)] [Số danh mục] [Lệnh chờ] │
-├─ Z-WORK ─────────────────────────────────────────────────────┤
-│ Z-AUX: [Tìm kiếm...] [Trạng thái ▾] [Tiền tệ ▾] [Làm mới] │
-│ ☐ │ Tên │ Giá trị (NAV) │ Lãi/Lỗ │ % │ Trạng thái │ Hành động │
-│ ☐ │ Danh mục chính │ 1.250.000.000 đ │ +125.000.000 đ │ +10% │ ACTIVE │ [Xem] [Sửa] │
-│ ☐ │ Danh mục rủi ro │ 500.000.000 đ │ -25.000.000 đ │ -5% │ ACTIVE │ [Xem] [Sửa] │
-│ [Trang 1/3] [Trước] [1] [2] [3] [Tiếp] │
-└──────────────────────────────────────────────────────────────┘
+```
+FULL SCREEN (SDL-A / T1 / D1 — List density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Trang chu]  "Danh muc dau tu"          [+ Tao danh muc]  [Export]        │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ PORTFOLIOS TABLE (nts-t-grid) ────────────────────────────────────────┐    │
+│ │ Ten          | NAV         | Lai/Lo    | % | Lenh choi | Cap phan thinh |    │
+│ │──────────────┼─────────────┼────────────┼────┼────────────┼──────────────────│    │
+│ │ Danh muc A  |  10.234 Ty  | +1.823 Ty  |+18.5%│   3     │  52.3%        │    │
+│ │ Danh muc B  |   5.678 Ty  │  -456 Ty   │ -7.9%│   1     │  38.2% 🔴     │    │
+│ │ Danh muc C  |   3.210 Ty  │  +320 Ty   │+10.1%│   0     │  45.0%        │    │
+│ │ 🔴 = Cap phan thinh < 40% (BR-PFL-001-05)                                  │    │
+│ │ 🔴 P&L negative = value red                                                 │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ KPI strip: [Tong NAV: 19.122 Ty] [Tong P&L: +1.687 Ty] [Tong drift: +3.2%]   │
+│                                                                              │
+│ Click row → navigate to PFL-002 detail                                         │
+│ [+] Tao danh muc → open PFL-002B modal                                        │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 P&L negative → value red
+- 🔴 Cap phan thinh < 40% → red (BR-PFL-001-05)
+- 🟢 P&L positive → value green
+- Lenh choi = count of pending orders (from ORD-001)
+- Cap phan thinh = equity % of total NAV
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| backBtn | Z-CMD | [NAV] | — | S | always |
-| pageTitle | Z-CMD | display | — | M | always |
-| createBtn | Z-CMD | [PRI +] | — | M | enabled iff user has Edit right (UC-PFL-001) |
-| kpiTotalValue | Z-SUB | KPI card money | — | M | LOADED |
-| kpiTotalGainLoss | Z-SUB | KPI card signed money | — | M | LOADED |
-| kpiPortfolioCount | Z-SUB | KPI card number | — | S | LOADED |
-| kpiPendingOrderCount | Z-SUB | KPI card number | — | S | LOADED |
-| searchInput | Z-AUX | [__] search | — | M | always |
-| statusFilter | Z-AUX | [▾] select | — | S | always |
-| currencyFilter | Z-AUX | [▾] select | — | S | always |
-| refreshBtn | Z-AUX | [Refresh] | — | S | always |
-| portfoliosTable | Z-WORK | table | — | XL | LOADED |
-| rowCheckbox | Z-WORK | ☐ | — | S | LOADED (reserved for future batch — SDL-E) |
-| rowName | Z-WORK | row link | — | M | LOADED (click → PFL-002) |
-| colTotalValue | Z-WORK | cell money | — | M | LOADED |
-| colGainLoss | Z-WORK | cell signed money | — | M | LOADED |
-| colGainLossPercent | Z-WORK | cell percentage | — | S | LOADED |
-| colStatus | Z-WORK | badge enum | — | S | LOADED |
-| viewBtn | Z-WORK | [View] row action | — | S | LOADED (UC-PFL-002) |
-| editBtn | Z-WORK | [Edit] row action | — | S | LOADED (UC-PFL-003, Edit right) |
-| pagination | Z-WORK | pager | — | M | result > page size |
-| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING |
-| emptyState | Z-WORK | empty | — | — | LOADED & empty |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| createBtn | click | open modal | UC-PFL-001 | MODAL (PFL-002b, mode=CREATE) | — |
-| searchInput | input | filter list | GET /api/portfolios?search= | LOADING → LOADED | — |
-| statusFilter | change | filter list | GET /api/portfolios?status= | LOADING → LOADED | — |
-| currencyFilter | change | filter list | GET /api/portfolios?currency= | LOADING → LOADED | — |
-| refreshBtn | click | refetch | GET /api/portfolios + GET /api/portfolios/summary | LOADING → LOADED | — |
-| rowName / rowClick | click | navigate | — | PFL-002 (portfolioId) | — |
-| viewBtn | click | navigate | UC-PFL-002 | PFL-002 (portfolioId) | — |
-| editBtn | click | open modal | UC-PFL-003 | MODAL (PFL-002b, mode=EDIT) | — |
-| retryBtn | click | refetch | GET /api/portfolios | LOADING | — |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| KPI: Tổng giá trị (NAV) | ALGO-PFL-001 | `PortfolioAggregateDTO.totalValue` |
-| KPI: Tổng lãi/lỗ (P&L) | ALGO-PFL-001 | `PortfolioAggregateDTO.totalGainLoss` |
-| KPI: Số danh mục | ALGO-PFL-001 | `PortfolioAggregateDTO.portfolioCount` |
-| KPI: Lệnh chờ | ALGO-PFL-002 | `PortfolioAggregateDTO.pendingOrderCount` |
-| Table: portfolios[] | ALGO-PFL-001 | `PortfolioSummaryDTO[]` |
-| Table: colName | ALGO-PFL-001 | `PortfolioSummaryDTO.name` |
-| Table: colTotalValue | ALGO-PFL-001 | `PortfolioSummaryDTO.totalValue` |
-| Table: colGainLoss | ALGO-PFL-001 | `PortfolioSummaryDTO.gainLoss` |
-| Table: colGainLossPercent | ALGO-PFL-001 | `PortfolioSummaryDTO.gainLossPercent` |
-| Table: colStatus | ALGO-PFL-001 | `PortfolioSummaryDTO.status` |
-| Table: colActions | ALGO-PFL-003 | `UC-PFL-002` (Xem), `UC-PFL-003` (Sửa) |
-| Toolbar: Search | ALGO-PFL-004 | `PortfolioFilters.search` |
-| Toolbar: Status Filter | ALGO-PFL-004 | `PortfolioFilters.status` |
-| Toolbar: Currency Filter | ALGO-PFL-004 | `PortfolioFilters.currency` |
-| Toolbar: Refresh | ALGO-PFL-001 | Re-fetch aggregate + list |
-| Create Button | ALGO-PFL-005 | `POST /api/portfolios` |
-| Pagination | ALGO-PFL-001 | `pagination` |
-
-
-
-### Domain Alignment Notes (§ 4.3 --> domain/design.md)
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| KPI: Tong gia tri (NAV) | PortfolioAggregate.totalValue | NAV = sum(qty x price) per holding -- BC-14 |
-| KPI: Tong lai/lo (P&L) | PortfolioAggregate.totalGainLoss | Unrealized = NAV - CostBasis -- BC-14 |
-| KPI: So danh muc | PortfolioAggregate.portfolioCount | Count of active portfolios |
-| KPI: Lenh choi | pendingOrderCount | ORD domain -- pending order count |
-| Table: Name | PortfolioSummary.name | Portfolio entity name |
-| Table: Gia tri (NAV) | PortfolioSummary.totalValue | NAV of single portfolio |
-| Table: Lai/Lo | PortfolioSummary.gainLoss | Unrealized P&L per portfolio |
-| Table: % | gainLossPercent | (NAV - CostBasis) / CostBasis x 100 |
-| Table: Trang thai | PortfolioSummary.status | ACTIVE / ARCHIVED / PENDING |
-| statusFilter | PortfolioFilters.status | Filter by status enum |
-| currencyFilter | PortfolioFilters.currency | Filter by currency |
-| [PRI + Tao moi] | UC-PFL-001 | Create new portfolio -> PFL-002b modal |
-| [Xem] -> PFL-002 | UC-PFL-002 | Portfolio detail navigation |
-| [Sua] -> PFL-002b (mode=EDIT) | UC-PFL-003 | Portfolio edit |
-
-### § 4.3 --> § 5 field mapping:
-| § 4.3 Zone | § 5 Field | Domain Source |
-|---|---|---|
-| Tong gia tri (NAV) | totalValue | PortfolioAggregateDTO.totalValue |
-| Tong lai/lo (P&L) | totalGainLoss | PortfolioAggregateDTO.totalGainLoss |
-| So danh muc | portfolioCount | PortfolioAggregateDTO.portfolioCount |
-| Lenh choi | pendingOrderCount | PortfolioAggregateDTO.pendingOrderCount |
-| Table rows | portfolios[] | PortfolioSummaryDTO[] |
-| Name column | portfolios[].name | PortfolioSummaryDTO.name |
-| NAV column | portfolios[].totalValue | PortfolioSummaryDTO.totalValue |
-| Lai/Lo column | portfolios[].gainLoss | PortfolioSummaryDTO.gainLoss |
-| % column | portfolios[].gainLossPercent | PortfolioSummaryDTO.gainLossPercent |
-| Status column | portfolios[].status | PortfolioSummaryDTO.status |
 
 ## 5. Trường & control
 

@@ -46,76 +46,44 @@ SDL-A / T2 — Cấu hình nguồn dữ liệu: master list (tài khoản đã l
 ### 4.3 Wireframe
 
 ```
-┌─ Z-WORK: Master — Danh sách tài khoản liên kết ──────────────────────────┐
-│ NH      | Số TK        | TK KT | Trạng thái | Đồng bộ cuối    | [Sửa][Xóa] │
-├─ Z-WORK: Detail — Form thêm / sửa ──────────────────────────────────────────┤
-│ Ngân hàng * | Số TK * | Tên chủ TK * | Mã API * | TK kế toán ánh xạ *      │
-├─ Z-CMD ───────────────────────────────────────────────────────────────────┤
-│ [Kiểm tra kết nối]  [Lưu]  [Hủy]                                          │
-└──────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Luu]  [Huy]  [Kiem tra ket noi]                                          │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ BANK ACCOUNTS TABLE ──────────────────────────────────────────────────┐    │
+│ │ So TK     | Ten TK           | Loai   | TK ke toan | Trang thai     | Lan dong bo cuoi |    │
+│ │───────────┼──────────────────┼────────┼─────────────┼──────────────────┼─────────────────│    │
+│ │ 1234567890│ TK Chinh VND    │ TK chinh│ 1121       │ HOAT DONG 🟢  | 30/06/2026 10:00│    │
+│ │ 0987654321│ TK Phu VND      │ TK phu  │ 1121       │ HOAT DONG 🟢  | 30/06/2026 10:00│    │
+│ │ 5678901234│ TK USD          │ TK ngoai| 1122       │ LOI 🔴       | 28/06/2026 14:23│    │
+│ │ 🟢 = HOAT DONG (connected) · 🔴 = LOI (connection error) · ⏳ = CHUA KET NOI   │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [+ Them tai khoan] ← PRI button                                              │
+│                                                                              │
+│ ┌─ ADD/EDIT BANK ACCOUNT FORM ────────────────────────────────────────────┐    │
+│ │ So tai khoan *: [_______________]  (10-20 digits · unique per DN)      │    │
+│ │ Ten tai khoan *: [____________________]                                │    │
+│ │ Loai: [TK chinh ▼] [TK phu] [TK ngoai te]                             │    │
+│ │ TK ke toan anh xa *: [Chon ▼]                                          │    │
+│ │   → 1111 = Tien mat VND · 1121 = Tien gui VND · 1122 = Tien gui USD   │    │
+│ │                                                                              │    │
+│ │ Trang thai ket noi: [Kiem tra ket noi] → result shown inline              │    │
+│ │ HOAT DONG = connected · LOI = error · CHUA KET NOI = never tested        │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [Kiem tra ket noi] = test before save (recommended, BR-CAS-101-02)           │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| accountList | Z-WORK | table | — | L | always; empty → EMPTY |
-| editBtn | Z-WORK | [SEC] row action | — | S | per row |
-| deleteBtn | Z-WORK | [DES] row action | — | S | QTV only; gated by confirm dialog |
-| addAccountBtn | Z-WORK | [PRI] | — | S | opens empty form |
-| bankName | Z-WORK | [▼] dropdown | ✓ | M | VCB, TCB, BIDV… |
-| accountNumber | Z-WORK | [__] text | ✓ | M | 10–20 số; unique per DN |
-| accountHolderName | Z-WORK | [__] text | ✓ | M | khớp sao kê |
-| apiKey | Z-WORK | [__] password | ✓ | M | Open Banking |
-| mappedLedgerAccount | Z-WORK | [▼] dropdown | ✓ | S | 1111, 1121… |
-| connectionStatus | Z-WORK | badge | — | S | HOAT_DONG / LOI / CHUA_KET_NOI |
-| lastSync | Z-WORK | datetime | — | S | readonly |
-| testConnectionBtn | Z-CMD | [SEC] | — | M | validates before save (khuyến nghị) |
-| saveBtn | Z-CMD | [PRI] | — | M | enabled when form valid (R36) |
-| cancelBtn | Z-CMD | [Cancel] | — | S | always |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| addAccountBtn | click | open form | — | EDITING | CAS101_16 |
-| editBtn | click | load row → form | — | EDITING | CAS101_15 |
-| deleteBtn | click | confirm dialog | — | DELETE_CONFIRMING | CAS101_13 |
-| testConnectionBtn | click | test connection | POST /settings/cf/accounts/test-connection | TESTING → EDITING | CAS101_11/18 |
-| saveBtn | click | upsert | POST/PUT /settings/cf/accounts | SAVING → LOADED | CAS101_12 |
-| cancelBtn | click | discard | — | LOADED | CAS101_14 |
-| accountNumber | change | validate | unique-per-DN check | valid/invalid | CAS101_20 |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| accountList | — | `BankAccountListDTO.accounts[]` |
-| bankName / accountNumber / accountHolderName | — | `CreateBankAccountCommand.*` |
-| apiKey | — | `CreateBankAccountCommand.maAPI` |
-| mappedLedgerAccount | — | `CreateBankAccountCommand.taiKhoanKeToan` |
-| connectionStatus / lastSync | — | `BankAccountDTO.trangThaiKetNoi / lanDongBoCuoi` |
-| testConnectionBtn | — | `TestConnectionCommand` → `TestConnectionResult` |
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Bank account list | BankAccountVO[] | Connected bank accounts with GL mapping |
-| So TK | BankAccountVO.accountNumber | 10-20 digits; unique per DN (BR-CAS-101-03) |
-| TK ke toan anh xa | LedgerAccountVO | GL account mapping: 1111 (Tien mat VND), 1121 (Tien gui) |
-| Trang thai ket noi | ConnectionStatus enum | HOAT_DONG / LOI / CHUA_KET_NOI |
-| Lan dong bo cuoi | BankAccountVO.lastSync | Readonly; timestamp of last successful sync |
-| Kiem tra ket noi | BR-CAS-101-02 | Test connection before first save (recommended) |
-| Connection affects CAS-001 | domain §9 | Bank accounts drive cash feed in CAS-001 (ACC-001) |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Bank account list | accounts[] | BankAccountVO[] |
-| So TK | accountNumber | BankAccountVO.accountNumber |
+**Behavior annotations:**
+- 🟢 HOAT DONG = connected successfully
+- 🔴 LOI = connection error (show error detail)
+- ⏳ CHUA KET NOI = never tested
+- So TK unique per DN (BR-CAS-101-03)
+- Lan dong bo cuoi = readonly timestamp (last successful sync)
+- Bank account connects to CAS-001 cash feed (domain §9)
 
 
 ## §5. Trường & control

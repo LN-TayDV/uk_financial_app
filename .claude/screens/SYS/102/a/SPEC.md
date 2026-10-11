@@ -49,100 +49,49 @@ Cài đặt thuế TNDN cho mô hình WACC `(1−T)` và meta VAT tham chiếu. 
 | Z-WORK | Center | Form: Thuế TNDN (%) + PP VAT (tham chiếu) + Kỳ kê khai VAT (tham chiếu) + info tooltips | R07 |
 | Z-AUX | — | Không dùng | — |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+### 4.3 Wireframe
 
-```text
-┌─ Z-CMD ───────────────────────────────────────────────────────────┐
-│ Thuế suất cho mô hình phân tích                                              │
-│ Chi phí vốn bình quân = (E/V)×Re + (D/V)×Rd×(1−T)        [Lưu] [Hủy] │
-├─ Z-WORK ───────────────────────────────────────────────────────────┤
-│ ▸ Thuế suất mô hình                                                          │
-│   Thuế TNDN (%) *   [ 20  ] %                                        │
-│       Hệ số sau thuế: (1 − T) = 0.80  ← ALGO-SYS102-003          │
-│   PP VAT (tham chiếu)      [Trực tiếp ▼]  ℹ️                                │
-│       Phương pháp trực tiếp: tính thuế trên giá trị gia tăng          │
-│   Kỳ kê khai VAT (tham chiếu)  [Hàng tháng ▼]  ℹ️                          │
-│       Kỳ kê khai thuế GTGT                                                    │
-│   ℹ️ Cài đặt này chỉ ảnh hưởng mô hình Chi phí vốn bình quân và NPV  │
-└──────────────────────────────────────────────────────────────────────────────┘
-
-DEFAULT: 20% nếu chưa lưu (BR-SYS102-02)
-OUT OF RANGE: "Thuế suất phải từ 0 đến 50%" (BR-SYS102-01)
-ERROR: "Đã xảy ra lỗi khi lưu. [Thử lại]"
-SAVED: "Đã lưu cài đặt thuế" → WACC trên CFN-001 được tính lại (BR-SYS102-03)
+```
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ "Thue suat cho mo hinh phan tich"     Chi phi von BQ = (E/V)×Re + (D/V)×Rd×(1−T) │
+│                                                   [Luu]  [Huy]               │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ TAX RATE FORM ───────────────────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ Thue suat mo hinh (%) *                                                 │    │
+│ │ [____20____] %  ← editable · range: 0-50%                             │    │
+│ │                                                                          │    │
+│ │ He so sau thue: (1 - T) = 0.80 ← ALGO-SYS102-003                      │    │
+│ │     (auto-computed, readonly display)                                    │    │
+│ │                                                                          │    │
+│ │────────────────────────────────────────────────────────────────────────────│    │
+│ │                                                                          │    │
+│ │ PP VAT (tham chieu):                                                    │    │
+│ │ [Truc tiep ▼]                                                          │    │
+│ │   → Phuong phap truc tiep: tinh thue tren gia tri gia tang               │    │
+│ │                                                                          │    │
+│ │ Ky ke khai VAT (tham chieu):                                            │    │
+│ │ [Hang thang ▼]                                                         │    │
+│ │   → Ky ke khai thue GTGT                                               │    │
+│ │                                                                          │    │
+│ │ ℹ️ Cai dat nay chi anh huong mo hinh Chi phi von BQ va NPV              │    │
+│ │                                                                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Default: 20% if not saved (BR-SYS102-02)                                    │
+│ Out of range: "Thuế suất phải từ 0 đến 50%" (BR-SYS102-01)               │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Nguồn trường:**
-- `ThueSuatTNDN`: WACC model input — feeds `(1 − T)` in cost of debt formula (BC-12)
-- `PhuongPhapVAT`: meta reference only, không tính toán (BR-SYS102-04)
-- `KyKeKhaiVAT`: meta reference only (BR-SYS102-04)
-
-
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Ty le thue TNDN | TaxRateVO.rate | Tax rate 0-50%; downstream: CFN-001 WACC tab (1-T factor) |
-| afterTaxFactorHint = (1 - rate/100) | ALGO-SYS102-003 | LIVE computed hint -- not static; shows current after-tax factor |
-| Default = 20% if no saved value | TaxRateVO default | If no TaxRate saved, default to 20% |
-| VAT method | VatMethodVO | Inclusion / Exclusion |
-| VAT reporting period | VatPeriodVO | Monthly / Quarterly |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Ty le thue TNDN | TaxRateVO.rate | TaxRateVO |
-| afterTaxFactorHint | (1 - rate/100) | ALGO-SYS102-003 |
-| VAT method | VatMethodVO | VatMethodVO |
-| VAT reporting period | VatPeriodVO | VatPeriodVO |
-
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| headerTitle | Z-CMD | display | — | L | LOADED |
-| waccFormulaHint | Z-CMD | hint | — | L | LOADED |
-| saveBtn | Z-CMD | [Primary] | — | S | DIRTY |
-| cancelBtn | Z-CMD | [Secondary] | — | S | DIRTY |
-| taxForm | Z-WORK | form | — | XL | LOADED |
-| thueSuatTNDNInput | Z-WORK | number (%) | required | S | LOADED |
-| thueSuatTNDNLabel | Z-WORK | display | — | S | LOADED (label % hiện tại) |
-| afterTaxFactorHint | Z-WORK | hint | — | M | LOADED/DIRTY ((1−T) live) |
-| phuongPhapVATDropdown | Z-WORK | dropdown | — | M | LOADED |
-| vatMethodInfo | Z-WORK | tooltip ℹ️ | — | M | LOADED |
-| kyKeKhaiVATDropdown | Z-WORK | dropdown | — | M | LOADED |
-| vatPeriodInfo | Z-WORK | tooltip ℹ️ | — | M | LOADED |
-| referenceNote | Z-WORK | hint | — | L | LOADED |
-| rangeValidationError | Z-WORK | error text | — | M | DIRTY (out of range) |
-| loadingState | Z-WORK | skeleton | — | — | LOADING |
-| savedIndicator | Z-WORK | indicator | — | — | SAVED |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| thueSuatTNDNInput | change | bind + validate 0–50 | TaxModelSettings.taxRate (BR-SYS102-01) | DIRTY | `rangeValidationError` if out of range |
-| thueSuatTNDNInput | change | recompute (1−T) | ALGO-SYS102-003 getAfterTaxCostFactor | DIRTY | `afterTaxFactorHint` = (1 − taxRate/100) |
-| phuongPhapVATDropdown | change | bind (reference only) | TaxModelSettings.vatMethod (BR-SYS102-04) | DIRTY | — |
-| kyKeKhaiVATDropdown | change | bind (reference only) | TaxModelSettings.vatPeriod (BR-SYS102-04) | DIRTY | — |
-| saveBtn | click | PUT config | UC-SYS102-002 saveTaxModelSettings | SAVING → SAVED | `TaxModelSaved` + `TaxRateChanged` → WACC recalculated on CFN-001 (BR-SYS102-03) |
-| cancelBtn | click | discard changes | — | LOADED | — |
-| retryBtn | click | refetch | UC-SYS102-001 getTaxModelSettings | LOADING | `TaxModelLoaded` |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| taxForm (load) | ALGO-SYS102-001 getTaxModelSettings | `TaxModelSettingsDTO` |
-| saveBtn (save) | ALGO-SYS102-002 saveTaxModelSettings | `UpdateTaxModelSettingsDTO` → `TaxModelSettingsDTO` |
-| afterTaxFactorHint (live (1−T)) | ALGO-SYS102-003 getAfterTaxCostFactor | `number` = (1 − taxRate/100) |
-| waccFormulaHint | Damodaran BC-12 | — (formula display) |
-
-
+**Behavior annotations:**
+- Thue suat: editable, range 0-50%
+- (1-T) = auto-computed readonly
+- PP VAT = VAT method reference (not editable here)
+- Ky VAT = VAT declaration period (reference)
+- ℹ️ = info tooltip explaining impact
+- Saved → WACC on CFN-001 recomputed (BR-SYS102-03)
 
 
 ## 5. Trường & control

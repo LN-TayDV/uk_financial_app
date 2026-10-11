@@ -53,87 +53,55 @@ Cấu hình hệ thống spine kỳ: giới hạn lịch sử (60M/20Q/10Y), th�
 | Z-FORM-S3 | Quy tắc hiển thị | allowFutureActualCheckbox, showUncertifiedCheckbox, uncertifiedPreview |
 | Z-FB | Title + validation + warnings + feedback | headerTitle, reductionWarning, rangeValidation, loadingState, savedIndicator, errorState |
 
-### 4.3 ASCII wireframe
+### 4.3 Wireframe
 
 ```
-┌─ KỲ BÁO CÁO SPINE & DẢI KỲ HỆ THỐNG ────────────────────────────────────┐
-│ §1 GIỚI HẠN LỊCH SỬ                                                      │
-│   Max tháng lịch sử: [60 ▮] (3–120, mặc định 60)                          │
-│   Max năm lịch sử:   [10 ▮] (1–20, mặc định 10)                           │
-│   Tương đương: ~20 quý · effective ~20 quý (min(months/3, years×4))        │
-│ §2 NĂM TÀI CHÍNH                                                           │
-│   Tháng NT bắt đầu: [Tháng 1 ▼]  ✓ Đã đồng bộ từ SYS-101 (read-only)      │
-│ §3 QUY TẮC HIỂN THỊ                                                        │
-│   ☐ Cho phép actual tương lai (default false)                              │
-│   ☑ Hiện nháp CFO (default true)   Xem trước: [NHÁP] badge                 │
-│ ⚠ Một số view có thể bị cắt dải (khi giảm max < dữ liệu hiện có)           │
-│ [Lưu] [Hủy]                                     (DIRTY → CHECKING → SAVING) │
-└──────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ "Ky phan tich & Bao cao"   [Luu]  [Huy]  [Kiem tra trung lap]          │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ PERIOD SPINE SETTINGS ─────────────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ Grain: [Quy ▼]  (Quarterly — most common for financial analysis)        │    │
+│ │                                                                          │    │
+│ │ Dải ky:                                                                 │    │
+│ │ Bat dau: [Q1-2020 ▼]                                                    │    │
+│ │ Ket thuc: [Q2-2026 ▼]                                                   │    │
+│ │                                                                          │    │
+│ │ → 26 quarters (2020-Q1 through 2026-Q2)                                 │    │
+│ │                                                                          │    │
+│ │────────────────────────────────────────────────────────────────────────────│    │
+│ │                                                                          │    │
+│ │ Ky thuoc (horizon): [12 Quy ▼]  → 3 năm ahead projection              │    │
+│ │                                                                          │    │
+│ │ Ky he thong:                                                             │    │
+│ │ • 26 ky lich su (Q1-2020 → Q2-2026) ← solid in spine                 │    │
+│ │ • 12 ky du bao (Q3-2026 → Q2-2029) ← dashed / projection            │    │
+│ │                                                                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ PERIOD VISUAL TIMELINE ──────────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░|─────────|-----------|           │    │
+│ │ Q1-20                                    Q2-26      Q3-26  Q2-29    │    │
+│ │ ██ = lich su (solid)  ─── = du bao (dashed)                           │    │
+│ │ 🔴 = CERT missing (gap in certification)                                │    │
+│ │ ✅ = CERT OK (GOV-001)                                                 │    │
+│ │                                                                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Grain affects all analytics screens (TSX-001/002/003) + TSX-101 presets   │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet (16 slots — domain §6.1)
-
-| # | Slot | Type | Zone |
-|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Z-FB |
-| 2 | maxHistoryMonthsInput | INPUT | Z-FORM-S1 |
-| 3 | maxHistoryYearsInput | INPUT | Z-FORM-S1 |
-| 4 | fiscalYearStartMonthDropdown | SELECT | Z-FORM-S2 |
-| 5 | fiscalYearSyncIndicator | STATUS | Z-FORM-S2 |
-| 6 | allowFutureActualCheckbox | CHECKBOX | Z-FORM-S3 |
-| 7 | showUncertifiedCheckbox | CHECKBOX | Z-FORM-S3 |
-| 8 | uncertifiedPreview | DISPLAY | Z-FORM-S3 |
-| 9 | horizonInfo | DISPLAY | Z-FORM-S1 |
-| 10 | reductionWarning | STATUS | Z-FB |
-| 11 | saveBtn | COMMAND | Z-CMD |
-| 12 | cancelBtn | COMMAND | Z-CMD |
-| 13 | rangeValidation | STATUS | Z-FB |
-| 14 | loadingState | FEEDBACK | Z-FB |
-| 15 | savedIndicator | FEEDBACK | Z-FB |
-| 16 | errorState | FEEDBACK | Z-FB |
-
-### 4.5 Binding Sheet
-
-| Slot | Binds to | Direction | Source |
-|---|---|---|---|
-| headerTitle | Page title | ← | Static — "Kỳ báo cáo spine & Dải kỳ hệ thống" |
-| maxHistoryMonthsInput | SystemSpineConfig.maxHistoryMonths | ↕ | MaxHistoryMonthsVO — 1..120 (BR-TSX102-001 CRITICAL), default 60; change → DIRTY |
-| maxHistoryYearsInput | SystemSpineConfig.maxHistoryYears | ↕ | 1..20 (BR-TSX102-002 CRITICAL), default 10; change → DIRTY |
-| fiscalYearStartMonthDropdown | SystemSpineConfig.fiscalYearStartMonth | ↕ | 1..12 — synced from SYS-101/a on every load (BR-TSX102-006); read-only if SYS-101 locked (entity) |
-| fiscalYearSyncIndicator | FiscalYearSyncVO | ← | "Đã đồng bộ từ SYS-101" — UC-TSX102-004 |
-| allowFutureActualCheckbox | SpineDisplayRulesVO.allowFutureActual | ↕ | default false; toggle → DIRTY |
-| showUncertifiedCheckbox | SpineDisplayRulesVO.showUncertified | ↕ | default true + badge; toggle → DIRTY; false hides draft periods from TSX-001/TSX-002 users (BR-TSX102-008) |
-| uncertifiedPreview | UncertifiedBadgeVO | ← | preview badge "NHÁP" |
-| horizonInfo | computed | ← | maxHistoryQuarters = floor(maxHistoryMonths/3) (BR-TSX102-007); effectiveMaxQuarters = min(maxHistoryMonths/3, maxHistoryYears×4) (domain §5) |
-| reductionWarning | ReductionImpactVO | ← | warning khi giảm max < dữ liệu hiện có (BR-TSX102-004) — UC-TSX102-003 checkDataImpact |
-| saveBtn | — | → | PUT /settings/ts/spine — check impact first (DIRTY → CHECKING → SAVING → SAVED) — SpineConfigSaved + SpineConfigChanged |
-| cancelBtn | — | → | DiscardChanges — revert to LOADED |
-| rangeValidation | ValidationErrorVO | ← | inline error: months 3..120 / years 1..20 / months ≥ years×12 (BR-TSX102-001/002/003) |
-| loadingState | — | ← | LOADING — GET /settings/ts/spine |
-| savedIndicator | — | ← | SAVED — "Cấu hình đã được lưu" |
-| errorState | — | ← | ERROR — save/load error + retry |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | maxHistoryMonthsInput #2 + horizonInfo #9 | BC-3 Time Spine | MaxHistoryMonthsVO 1..120 default 60; maxHistoryQuarters = floor(months/3) (BR-TSX102-007); effectiveMaxQuarters = min(months/3, years×4) — time spine horizon limit |
-| 2 | maxHistoryYearsInput #3 | BC-3 Time Spine | MaxHistoryYearsVO 1..20 default 10 — year-based horizon limit |
-| 3 | fiscalYearStartMonthDropdown #4 + fiscalYearSyncIndicator #5 | BC-3 Time Spine | FiscalYearStartMonthVO 1..12 — synced from SYS-101/a company settings on every load (BR-TSX102-006); fiscal year anchor for the spine |
-| 4 | allowFutureActualCheckbox #6 | BC-3 Time Spine | SpineDisplayRulesVO.allowFutureActual default false — future-period actual entries on the spine |
-| 5 | showUncertifiedCheckbox #7 + uncertifiedPreview #8 | BC-3 Time Spine | SpineDisplayRulesVO.showUncertified default true + "NHÁP" badge preview; false hides draft periods from TSX-001/TSX-002 users (BR-TSX102-008) |
-| 6 | reductionWarning #10 | BC-3 Time Spine | ReductionImpactVO — horizon reduction may cut existing data views (BR-TSX102-004): affectedViewCount/affectedPeriodCount/oldestAvailablePeriod/newOldestAvailablePeriod/warnings[] |
-| 7 | rangeValidation #13 | BC-3 Time Spine | Range validation on the spine config: months 3..120 / years 1..20 / months ≥ years×12 (BR-TSX102-001/002/003) |
-| 8 | saveBtn #11 + cancelBtn #12 | Internal policy | Save/discard spine config — DIRTY→CHECKING→SAVING→SAVED (UC-TSX102-002); save triggers global SpineConfigChanged affecting all TS analytics screens |
-| 9 | headerTitle #1 | — | Page title anchor |
-| 10 | loadingState #14 + savedIndicator #15 + errorState #16 | — | Async feedback states — LOADING/SAVED/ERROR |
-| 11 | — (DATA-06 validation row) | Internal policy | DATA-06 upload exceeding maxHistory → rejected (BR-TSX102-005, DATA-06 H-03) |
-| 12 | — (format row) | Internal policy | Audit fields updatedAt/updatedBy (ISO 8601); configId AR identity; defaults 60M/10Y |
-
-
+**Behavior annotations:**
+- 🔴 = CERT missing (no GOV-001 cert for that period)
+- ✅ = CERT OK (GOV-001 certified)
+- ─── dashed = projection/future period
+- ███ solid = historical/actual data
+- Grain = Quy / Thang / Nam (affects all TSX screens)
+- Horizon = 12Q default (3-year forward projection)
 
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (27 keys per file)

@@ -52,87 +52,51 @@ SDL-A rút gọn / T2 — Formula editor: form soạn thảo công thức (Z-WOR
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD ──────────────────────────────────────────────────────────────┐
-│ [NAV ←]  "Soạn thảo Công thức"   [PRI Lưu & K.A.] [SEC Lưu nháp] [SEC Hủy] │
-├─ Z-SUB: Thư viện biến ──────────┬─ Z-WORK: Form soạn thảo ──────────┤
-│ (List)                              │ Tên công thức* [______]              │
-│ • DoanhThu  (B02)                   │ Mã             [__]                  │
-│ • LNST      (B03)                   │ Nhóm*          [▼____]               │
-│ • VCSH      (B04)                   │ Trạng thái     [▼____]               │
-│ • TS        (B05)                   │                                        │
-│ • NO        (B06)                   │ Biểu thức*     [........]            │
-│ [Chọn biến để chèn]                 │ [Kiểm tra cú pháp]                     │
-│                                        │ Mô tả nghiệp vụ [........]           │
-│                                        │ [Chạy thử → FRM-101]                 │
-└────────────────────────────────────────┴──────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [← Thu vien]  "Soan thao Cong thuc"   [Kiem tra]  [Luu]  [Huy]           │
+│ Formula: [#30 ROE ▼]  ← dropdown search from FRM-001 catalog               │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ FORM LEFT: Formula definition ──┬─ FORM RIGHT: Test case ───────────┐    │
+│ │                                     │                                      │    │
+│ │ Ten (VN) *                         │ Vi du (test case):                  │    │
+│ │ [ROE — Ty suat loi nhuan tren von] │                                     │    │
+│ │                                     │ Nam: [2025 ▼]  Ky: [Q2 ▼]         │    │
+│ │ Nhom (Ross) *                      │                                     │    │
+│ │ [BCTC & Ross ▼]                    │ ┌─ INPUT VALUES ─────────────────┐ │    │
+│ │                                     │ │ NetIncome: 1,234 Ty         │ │    │
+│ │ LaTeX:                             │ │ ShareholdersEquity: 6,678 Ty │ │    │
+│ │ [ROE = {NetIncome \over          │ └────────────────────────────────┘ │    │
+│ │  ShareholdersEquity}]              │                                     │    │
+│ │   rendered inline preview          │ Ket qua:                             │    │
+│ │                                     │ ┌─ RESULT ──────────────────────┐ │    │
+│ │ Bien dau vao:                      │ │ ROE = 1,234 / 6,678        │ │    │
+│ │ • NetIncome (#31)                  │ │     = 18.48%              ✅ │ │    │
+│ │ • ShareholdersEquity (#50)          │ │                             │ │    │
+│ │                                     │ │ ✅ PASS (18.48% in expected) │ │    │
+│ │ Phu thuoc:                         │ └─────────────────────────────┘ │    │
+│ │ • #31 (NetIncome)                  │                                     │    │
+│ │ • #50 (ShareholdersEquity)         │ [Kiem tra] ← execute formula       │    │
+│ │                                     │ (POST /formulas/{id}/evaluate)     │    │
+│ │ Bieu thuc logic:                   │                                     │    │
+│ │ [NetIncome / ShareholdersEquity]   │ Status: ✅ PASS / 🔴 FAIL          │    │
+│ │                                     │ 🔴 = result outside expected range │    │
+│ │                                     │                                     │    │
+│ └─────────────────────────────────────┴──────────────────────────────────────┘    │
+│                                                                              │
+│ [LaTeX preview]: rendered math inline (no image)                             │
+│ [Dependency graph]: expandable tree of upstream formulas                       │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| navBack | Z-CMD | [NAV] | — | S | always → FRM-001 |
-| saveActiveBtn | Z-CMD | [PRI] | ✓ | M | enabled khi biểu thức hợp lệ + tên không trống |
-| saveDraftBtn | Z-CMD | [SEC] | — | M | enabled khi biểu thức hợp lệ + tên không trống |
-| cancelBtn | Z-CMD | [SEC] | — | S | always → FRM-001 |
-| variableList | Z-SUB | (List) | — | M | biến từ SET-FORM-01 |
-| inputTen | Z-WORK | [______] | ✓ | M | max 255 ký tự |
-| inputMa | Z-WORK | [__] | — | S | max 50 ký tự; auto-gen nếu trống |
-| selectNhom | Z-WORK | [▼____] | ✓ | M | options từ FormulaGroup |
-| selectTrangThai | Z-WORK | [▼____] | — | S | DRAFT / ACTIVE |
-| editorBieuThuc | Z-WORK | [........] | ✓ | L | syntax highlighting |
-| validateBtn | Z-WORK | [SEC] | — | S | gọi UC-FRM-002 |
-| textareaMoTa | Z-WORK | [........] | — | L | max 1000 ký tự |
-| testRunBtn | Z-WORK | [RUN] | — | M | → FRM-101 với biểu thức hiện tại |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| variableList | click | insert text | — | DIRTY | — |
-| inputTen / inputMa / selectNhom / selectTrangThai / editorBieuThuc / textareaMoTa | change | mark dirty | — | DIRTY | — |
-| validateBtn | click | validate syntax | POST /api/formulas/validate-syntax | VALIDATING → LOADED | frm002_error_syntax / frm002_error_var_missing |
-| saveDraftBtn | click | save | POST/PUT /api/formulas → status DRAFT | SAVING_DRAFT → SUCCESS | frm002_saving |
-| saveActiveBtn | click | save + activate | POST/PUT /api/formulas → status ACTIVE | SAVING_ACTIVE → SUCCESS | frm002_saving |
-| testRunBtn | click | navigate | — | → FRM-101 | — |
-| cancelBtn / navBack | click | navigate | — | → FRM-001 | — |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Variable list | ALGO-FRM002-001 | `FormulaGroupDTO[]` |
-| Formula fields | ALGO-FRM002-001 | `CreateFormulaDTO` / `UpdateFormulaDTO` |
-| Validate button | ALGO-FRM002-002 | `ValidateSyntaxDTO` → `ValidateResult` |
-| Save buttons | ALGO-FRM002-003 | `CreateFormulaDTO` → `FormulaDTO` |
-| Test run button | ALGO-FRM002-004 | Navigate → FRM-101 |
-
-**UI detail (field-level):**
-
-- **Z-CMD**: [NAV] luôn enabled; [PRI Lưu & K.A.] và [SEC Lưu nháp] disabled khi biểu thức có lỗi cú pháp hoặc tên trống (R36/R37).
-- **Z-SUB**: mỗi mục biến hiển thị tên (DoanhThu) + mã (B01, B02…); click chèn tên biến tại vị trí con trỏ trong editor.
-- **Z-WORK**: editor hiển thị lỗi cú pháp inline (gạch đỏ dưới text lỗi) khi validation fails.
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Formula name | Formula.name | Vietnamese name from formula catalog |
-| Formula expression | Formula.expression | LaTeX expression from fn-formula.md SSOT |
-| Variable inputs | Formula.variables[] | Required input KPIs (e.g., Revenue, NetIncome) |
-| Test case | Formula.testCase | Example numeric evaluation |
-| [Kiem tra] -> execute | POST /formulas/{id}/evaluate | Real-time formula execution |
-| Formula catalog SSOT | fn-formula.md #1-521 | Python FormulaCatalog is authoritative |
-| Dependency graph | fn-formula.md §dependency | Formula depends on other formulas (e.g., ROE depends on NPM, AT) |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Formula name | name | FormulaDTO.name |
-| Formula expression | expression | FormulaDTO.expression |
-| Variables | variables[] | FormulaDTO.variables[] |
+**Behavior annotations:**
+- ✅ PASS = test case result within expected range
+- 🔴 FAIL = test case result outside expected range
+- [Kiem tra] → execute POST /formulas/{id}/evaluate
+- LaTeX preview = inline rendered math (KaTeX or MathJax)
+- Dependency graph = fn-formula.md §dependency tree
+- Catalog SSOT = fn-formula.md Python FormulaCatalog (#1-521)
 
 
 ## 5. Trường & control

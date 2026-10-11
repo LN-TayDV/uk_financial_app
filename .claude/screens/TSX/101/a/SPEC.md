@@ -52,93 +52,48 @@ Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack 
 | Z-FORM-S2 | Preset packs | presetPacksGrid, presetPackName, presetPackMetrics, presetPackDefault |
 | Z-FB | Title + validation + loading/saving/saved/error | headerTitle, horizonValidationError, loadingState, savingIndicator, savedIndicator, errorState |
 
-### 4.3 ASCII wireframe
+### 4.3 Wireframe
 
 ```
-┌─ CÀI ĐẶT VIEW & PRESET ───────────────────────────────────────────────────┐
-│ §1 MẶC ĐỊNH WORKSPACE                                                      │
-│   Grain mặc định: [Quý ▼]   Dải kỳ lùi: [12Q ▼]   Mode mở: [Dải ▼]       │
-│   Chỉ tiêu yêu thích: [chọn ▼]  [ROE ×] [DSO ×] [ROA ×]  (tối đa 20)      │
-│ §2 PRESET PACKS                                                            │
-│   │ Tên gói      │ Chỉ tiêu        │ Mặc định │                            │
-│   │ Sinh lời     │ ROE, ROA, EPS    │ [✓]      │                            │
-│   │ Thanh khoản  │ DSO, DPO, CCC    │ [ ]      │ [Xóa]                     │
-│   [Tạo gói mới]                                                            │
-│ [Lưu] [Hủy] [Khôi phục mặc định]          (DIRTY → Lưu available)          │
-└──────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ "Bo metric yeu thich & dai ky mac dinh"    [Luu]  [Huy]  [Dat lai mac dinh] │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ SECTION 1: MAC DINH WORKSPACE ────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ Grain mac dinh: [Quy ▼]   Dải ky lui: [12 Quy ▼]   Mode mo: [Dai ▼]  │    │
+│ │                                                                          │    │
+│ │ Chi tieu yeu thich:                                                       │    │
+│ │ [ROE ×] [DSO ×] [ROA ×] [+ Them]  ← chip selector (max 20)           │    │
+│ │  ↑ selected (blue) ·  🔴 = at limit (20)                                │    │
+│ │                                                                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ SECTION 2: PRESET PACKS ─────────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ ┌─ PRESET PACKS TABLE ──────────────────────────────────────────────┐  │    │
+│ │ │ Ten goi       | Chi tieu (comma-separated)              | Mac dinh |  │    │
+│ │ │───────────────┼─────────────────────────────────────────┼──────────│  │    │
+│ │ │ Sinh loi     │ ROE, ROA, EPS, NPM, P/E, P/B           |    [✓]   │  │    │
+│ │ │ Thanh khoan  │ DSO, DPO, CCC, Current Ratio, Quick     |    [ ]   │  │    │
+│ │ │ Rui ro       │ Beta, VaR, Sharpe, Max DD, Sortino      |    [ ]   │  │    │
+│ │ │ ✅ = default active preset · [✓] = checkbox to set as default        │  │    │
+│ │ └───────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                          │    │
+│ │ [+ Tao goi moi] ← add new preset pack                                    │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Dirty state: [Luu] enabled · Success: "Luu thanh cong"                        │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet (20 slots — domain §6.1)
-
-| # | Slot | Type | Zone |
-|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Z-FB |
-| 2 | defaultGrainDropdown | SELECT | Z-FORM-S1 |
-| 3 | defaultHorizonBackDropdown | SELECT | Z-FORM-S1 |
-| 4 | openModeDropdown | SELECT | Z-FORM-S1 |
-| 5 | favoriteMetricsSelector | MULTI-SELECT | Z-FORM-S1 |
-| 6 | favoriteMetricChip | DISPLAY | Z-FORM-S1 |
-| 7 | presetPacksGrid | TABLE | Z-FORM-S2 |
-| 8 | presetPackName | TABLE-COL | Z-FORM-S2 |
-| 9 | presetPackMetrics | TABLE-COL | Z-FORM-S2 |
-| 10 | presetPackDefault | TABLE-COL | Z-FORM-S2 |
-| 11 | createPresetPackBtn | COMMAND | Z-CMD |
-| 12 | deletePresetPackBtn | COMMAND | Z-CMD |
-| 13 | saveBtn | COMMAND | Z-CMD |
-| 14 | cancelBtn | COMMAND | Z-CMD |
-| 15 | resetBtn | COMMAND | Z-CMD |
-| 16 | horizonValidationError | STATUS | Z-FB |
-| 17 | loadingState | FEEDBACK | Z-FB |
-| 18 | savingIndicator | FEEDBACK | Z-FB |
-| 19 | savedIndicator | FEEDBACK | Z-FB |
-| 20 | errorState | FEEDBACK | Z-FB |
-
-### 4.5 Binding Sheet
-
-| Slot | Binds to | Direction | Source |
-|---|---|---|---|
-| headerTitle | Page title | ← | Static — "Cài đặt View & Preset" |
-| defaultGrainDropdown | UserWorkspaceSettings.defaultGrain | ↕ | DefaultGrainVO 'M'\|'Q'\|'Y' (Q default); change → DIRTY; grain change → horizon recomputed vs TSX-102 max (BR-TSX101-005) |
-| defaultHorizonBackDropdown | UserWorkspaceSettings.defaultHorizonBack | ↕ | DefaultHorizonBackVO {value, unit} — 12Q/24M/5Y; ≤ SET-TS-02 (TSX-102) maxHistoryMonths/3 (BR-TSX101-001) |
-| openModeDropdown | UserWorkspaceSettings.openMode | ↕ | OpenModeVO RANGE/YTD/QTD/MTD/CAGR (RANGE default); CAGR requires grain=Y (BR-TSX101-006) |
-| favoriteMetricsSelector | UserWorkspaceSettings.favoriteMetricIds | ↕ | FavoriteMetricVO[] — max 20 KPI codes (BR-TSX101-004); UC-TSX101-004 |
-| favoriteMetricChip | FavoriteMetricVO | ← | chip per selected metric; click → remove (FavoriteMetricRemoved) |
-| presetPacksGrid | UserWorkspaceSettings.presetPacks | ← | PresetPackVO[] — UC-TSX101-005 |
-| presetPackName | PresetPackVO.packName | ← | unique per user (BR-TSX101-002) |
-| presetPackMetrics | PresetPackVO.metricIds | ← | 1..8 KPI codes (BR-TSX101-003) |
-| presetPackDefault | PresetPackVO.isDefault | ↕ | toggle → set default pack (auto-load when TS hub opens) |
-| createPresetPackBtn | — | → | createPresetPack(packName, metricIds) — PresetPackCreated |
-| deletePresetPackBtn | — | → | deletePresetPack(packId) — PresetPackDeleted |
-| saveBtn | — | → | PUT /settings/ts/views — WorkspaceSettingsSaved (DIRTY → SAVING → SAVED) |
-| cancelBtn | — | → | DiscardChanges — revert to LOADED state |
-| resetBtn | — | → | resetToDefaults() — WorkspaceSettingsReset (LOADED → RESETTING → LOADED) |
-| horizonValidationError | ValidationErrorVO | ← | warning khi horizon vượt TSX-102 max (BR-TSX101-001/005) |
-| loadingState | — | ← | LOADING — GET /settings/ts/views |
-| savingIndicator | — | ← | SAVING — PUT in-flight |
-| savedIndicator | — | ← | SAVED — brief success indicator |
-| errorState | — | ← | ERROR — save/load error + retry |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | defaultGrainDropdown #2 | BC-3 Time Spine | DefaultGrainVO M/Q/Y — Q quarterly standard reporting default; grain = time spine resolution |
-| 2 | defaultHorizonBackDropdown #3 | BC-3 Time Spine | DefaultHorizonBackVO {value, unit} — 12Q/24M/5Y lookback; ≤ SET-TS-02 (TSX-102) maxHistoryMonths/3 (BR-TSX101-001) |
-| 3 | openModeDropdown #4 + horizonValidationError #16 | BC-3 Time Spine | OpenModeVO RANGE/YTD/QTD/MTD/CAGR — period-window open modes; CAGR requires grain=Y (BR-TSX101-006); horizon validation vs TSX-102 (BR-TSX101-001/005) |
-| 4 | favoriteMetricsSelector #5 + favoriteMetricChip #6 | Internal policy | FavoriteMetricVO[] — user KPI quick-access, max 20 codes (BR-TSX101-004); add/remove/reorder (UC-TSX101-004) |
-| 5 | presetPacksGrid #7 + presetPackName #8 + presetPackMetrics #9 | Internal policy | PresetPackVO[] — saved metric groupings; unique names (BR-TSX101-002), 1..8 KPI codes per pack (BR-TSX101-003) |
-| 6 | presetPackDefault #10 | Internal policy | isDefault toggle — auto-load pack when TS hub opens |
-| 7 | createPresetPackBtn #11 + deletePresetPackBtn #12 | Internal policy | PresetPack lifecycle — PresetPackCreated/PresetPackDeleted events (UC-TSX101-005) |
-| 8 | saveBtn #13 + cancelBtn #14 | Internal policy | Save/discard workspace settings — DIRTY→SAVING→SAVED (UC-TSX101-002, WorkspaceSettingsSaved) |
-| 9 | resetBtn #15 | Internal policy | Factory defaults reset — WorkspaceSettingsReset (UC-TSX101-003) |
-| 10 | headerTitle #1 | — | Page title anchor |
-| 11 | loadingState #17 + savingIndicator #18 + savedIndicator #19 + errorState #20 | — | Async feedback states — LOADING/SAVING/SAVED/ERROR |
-| 12 | — (format row) | Internal policy | System default fallback 8Q RANGE khi chưa lưu; PresetPackVO createdAt/updatedAt timestamps |
-
-
+**Behavior annotations:**
+- 🔴 Chi tieu = at limit (20 metrics max)
+- ✅ = default active preset (only one can be default)
+- Grain: Quy / Thang / Nam
+- Dải kỳ lùi: 4Q / 8Q / 12Q / 16Q / 20Q
+- Mode mo: Dai / Don ky / So sanh 2 ky
 
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)

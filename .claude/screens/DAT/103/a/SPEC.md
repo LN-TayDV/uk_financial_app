@@ -45,59 +45,43 @@ lặng**.
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
-│ [NAV ← Back]  "Ngưỡng stale & cảnh báo"   [Primary Lưu] [SEC Hủy] [SEC Test]   │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ Z-WORK:                                                                        │
-│ ┌─ SECTION 1: NGƯỠNG STALE THEO NGUỒN ───────────────────────────────────────┐ │
-│ │ Stale BCTC (ngày) *  [__]  Mặc định: 30 quý / 7 tháng                      │ │
-│ │ Stale NH (ngày) *    [__]  Mặc định: 2                                     │ │
-│ │ Stale AR/AP (ngày) * [__]  Mặc định: 3                                     │ │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │
-│ ┌─ SECTION 2: NGƯỠNG LỆCH & CẢNH BÁO ────────────────────────────────────────┐ │
-│ │ Lệch BCTC–NH (%) *  [__]  Warn ngưỡng                                       │ │
-│ │ Email cảnh báo *    [____________]  (multi, comma-separated)                │ │
-│ │ Kênh cảnh báo       [▼____]  EMAIL / IN_APP / SMS (multi-select)            │ │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [NAV ← Back]  "Nguong stale & canh bao"   [Luu]  [Huy]  [Kiem tra]   │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ SECTION 1: NGUONG STALE ─────────────────────────────────────────────┐    │
+│ │ Nguong stale BCTC (ngay) *   [____30____]   Mặc định: 30 quý / 7 tháng│    │
+│ │ Nguong stale NH (ngay) *     [_____2_____]   Mặc định: 2 ngày         │    │
+│ │ Nguong stale AR/AP (ngay) * [_____3_____]   Mặc định: 3 ngày         │    │
+│ │                                                                          │    │
+│ │ 🔴 = value out of allowed range                                          │    │
+│ │ Stale = data not refreshed within threshold days (BR-DAT-103-02)        │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ SECTION 2: NGUONG LECH & CANH BAO ─────────────────────────────────┐    │
+│ │ lech BCTC-NH (%) *  [_____5.0_____]   (threshold for BCTC-NH mismatch) │    │
+│ │                                                                          │    │
+│ │ Email canh bao *  [nguyenvana@company.com, b @company.com]            │    │
+│ │     (comma-separated, validated as email format)                          │    │
+│ │                                                                          │    │
+│ │ Kenh canh bao *  [☑ Email]  [☑ In-app]  [□ SMS]                     │    │
+│ │     (multi-select)                                                       │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Stale → yellow badge on DATA-001 dashboard                                   │
+│ lech → warning on DATA-001 when BCTC ≠ NH bank statement                    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 = out of allowed range
+- Stale BCTC default: 30 quý / 7 tháng (BR-DAT-103-02)
+- Stale NH default: 2 ngày (daily sync)
+- Stale AR/AP default: 3 ngày (weekly cycle)
+- Email = comma-separated, validated format
+- Kenh: multi-select Email / In-app / SMS
 
-| Slot | Zone | Glyph | Required | Width | Enable Rule | Ghi chú |
-|---|---|---|---|---|---|---|
-| SoNgayStale_BCTC | Z-WORK | — | ✓ | M | LOADED | — Stale BCTC (ngày) |
-| SoNgayStale_BANK | Z-WORK | — | ✓ | M | LOADED | — Stale NH (ngày) |
-| SoNgayStale_ARAP | Z-WORK | — | ✓ | M | LOADED | — Stale AR/AP (ngày) |
-| NguongLechTienBctcNh | Z-WORK | — | ✓ | M | LOADED | — Lệch BCTC–NH |
-| EmailCanhBao | Z-WORK | — | ✓ | M | LOADED | — Email cảnh báo |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain (Use Case) | Next UI State |
-|---|---|---|---|---|
-| l_u | click | Áp dụng ngưỡng | UC-DAT-011 | LOADED (quyền: QTV, KTT) |
-| h_y | click | Discard | — | LOADED (quyền: QTV) |
-| g_i_email_th | click | Test notification | UC-DAT-011 | LOADED (quyền: QTV) |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Stale BCTC input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.soNgayStaleBCTC` |
-| Stale BANK input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.soNgayStaleBANK` |
-| Stale ARAP input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.soNgayStaleARAP` |
-| Lệch BCTC-NH input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.nguongLechTienBctcNh` |
-| Email input | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.emailCanhBao` |
-| Kênh cảnh báo multi | ALGO-DAT103-001 | `UpdateStaleThresholdDTO.kenhCanhBao` |
-| Save button | ALGO-DAT103-002 | `PUT /settings/data/stale-thresholds` |
-| Test button | ALGO-DAT103-003 | `POST /settings/data/stale-thresholds/test` |
-
-*Wire §4 — SDL-A rút gọn compliant.*
 
 ## §5. Trường & control
 

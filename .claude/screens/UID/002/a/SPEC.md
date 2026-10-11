@@ -82,106 +82,42 @@ UID-002 is a **leaf component** — it has no child screens and does not navigat
 
 ### 4.3 Wireframe
 
-### Layout structure (per LAW.md §Precedence)
-
-```text
-UID-002 PERIOD SELECTOR BAR
-  ┌─ Grain Row ───────────────────────────────────────────────────────┐
-  │ Grain: [M] [Q] [Y]                                                │
-  ├─ Period Nav Row ──────────────────────────────────────────────────┤
-  │ Period: [◀] [2026-Q2 ▼] [▶]                                      │
-  ├─ Presets Row ────────────────────────────────────────────────────┤
-  │ Presets: [YTD] [QTD] [MTD] [1Y] [3Y] [5Y] [Custom]             │
-  ├─ Custom Range Row (conditional — shown when Custom active) ───────┤
-  │ Range: From: [2025-Q1]  To: [2026-Q2]                            │
-  ├─ Compare Row (conditional — shown when compare enabled) ──────────┤
-  │ Compare: [☐ Compare] [◀] [2025-Q2 ▼] [▶]                        │
-  └───────────────────────────────────────────────────────────────────┘
+```
+FULL SCREEN (SDL-A / S2 / D1 — Analytics density, embedded component)
+┌─ Z-WORK ───────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│ ┌─ GRAIN ROW ──────────────────────────────────────────────────────────┐    │
+│ │ [Quy]  [Thang]  [Nam]  ← grain toggle (radio)                        │    │
+│ │   ↑ active = blue underline · default = Quy                              │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ PERIOD NAV ROW ─────────────────────────────────────────────────────┐    │
+│ │ [← Q1-2025]  [Q2-2025]  [Q3-2025]  [Q4-2025]  [Q1-2026]  [→ Q2-2026] │    │
+│ │            ↑ selected = blue/bold                                           │    │
+│ │ Click ←/→ to navigate previous/next period                               │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ PRESETS ROW ────────────────────────────────────────────────────────┐    │
+│ │ [Q nay] [Q cuoi] [6Q] [12Q] [20Q]  ← period range presets           │    │
+│ │     ↑ active = blue bg                                                   │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ COMPARE ROW (optional — shown when mode = COMPARE_2) ──────────────┐    │
+│ │ So sanh voi: [Q1-2025 ▼]   ← base period selector                   │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Period bar emits: Grain, fromPeriodId, toPeriodId, comparePeriodId          │
+│ Child component receives: onPeriodChange(periodQuery)                        │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Spatial grammar
+**Behavior annotations:**
+- Grain = Quy / Thang / Nam (affects all downstream analytics)
+- Period nav = ←/→ arrows move one period at a time
+- Presets = Q nay / Q cuoi / 6Q / 12Q / 20Q (quick range selection)
+- Compare = optional COMPARE_2 mode (shown conditionally)
+- Emits: Grain, fromPeriodId, toPeriodId, comparePeriodId
 
-- Bar renders inside parent screen's `CONTEXT ZONE (L0)` or dedicated slot
-- Horizontal layout, `display: flex; flex-wrap: wrap; gap: 8px; align-items: center`
-- `--uk-app-gap: 15px` between major row groups
-- Grain buttons: toggle group (radio behavior — 1 active at a time)
-- Period nav: single-select dropdown + prev/next arrows
-- Preset buttons: toggle group (radio behavior — 1 active at a time)
-- Custom range: shown only when `analysisMode === 'CUSTOM'`
-- Compare row: checkbox toggle → shows/hides compare period nav
-- Compact mode: all rows collapsed to 1 line (grain + from/to + presets in compact chip row)
-- `max-width: 100%` — bar fills parent container width
-
----
-
-
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Grain selector | GrainVO | Month / Quarter / Year |
-| Horizon presets | HorizonPresetVO | 8Q, 12Q, 4Q recent, YTD, LTM, QTD, MTD |
-| From/To period | PeriodId range | Bounds from DAT period spine (TSX-102) |
-| Period validation | ValidationErrorVO | 12 business rules; period must be on spine |
-| State machine | PeriodQueryVO | INITIAL -> VALID -> APPLYING -> APPLIED / CALENDAR_UNAVAILABLE |
-| State: VALID | Validated | All BR checks pass |
-| State: APPLYING | Applying | Broadcasting PeriodSelected to parent |
-| State: APPLIED | Applied | Period confirmed, parent screen updated |
-| State: CALENDAR_UNAVAILABLE | Error | Selected period not on DAT spine |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Grain selector | grain | PeriodQueryVO.grain |
-| Horizon presets | horizon | HorizonPresetVO |
-| From period | fromPeriodId | PeriodQueryVO.from |
-| To period | toPeriodId | PeriodQueryVO.to |
-| Validation errors | validationErrors[] | ValidationErrorVO[] |
-
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width | Enable Rule |
-|---|---|---|---|---|---|
-| grainToggle | Z-WORK | [M][Q][Y] radio group | ✓ | M | always |
-| periodPrevBtn / periodNextBtn | Z-WORK | [◀] [▶] | ✓ | S | always |
-| periodDropdown | Z-WORK | [▼] select | ✓ | M | always |
-| presetGroup | Z-WORK | [YTD][QTD][MTD][1Y][3Y][5Y][Custom] | ✓ | L | presets available per grain |
-| customFromDropdown / customToDropdown | Z-WORK | [▼] select | conditional | S | analysisMode=CUSTOM |
-| compareCheckbox | Z-WORK | [☐] checkbox | — | S | grain supports compare |
-| compareNav | Z-WORK | [◀] [▼] [▶] | conditional | S | compare enabled |
-| scenarioDropdown | Z-WORK | [▼] select | — | S | parent enables scenario |
-| certBadge | Z-CMD | badge | — | S | certOnly=true |
-| calendarWarning | Z-WORK | warning | — | M | CALENDAR_UNAVAILABLE |
-| loadingSkeleton | All | skeleton | — | — | INITIAL |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State |
-|---|---|---|---|---|
-| grainToggle | click | set grain, reset presets, emit | resolvePreset (ALGO-UID2-001) | VALID |
-| periodPrevBtn / periodNextBtn | click | decrement/increment period, emit | shiftPeriod (ALGO-UID2-003) | VALID |
-| periodDropdown | select | set toPeriodId, emit | validateRange (ALGO-UID2-002) | VALID |
-| presetGroup | click | set analysisMode/horizonPreset, emit | resolvePreset + isPresetAvailable (ALGO-UID2-005) | VALID |
-| customFromDropdown / customToDropdown | select | set from/toPeriodId, emit | validateRange (ALGO-UID2-002) | VALID (inline error if from>to) |
-| compareCheckbox | toggle | show/hide compare row, emit | computeComparePeriod (ALGO-UID2-004) | VALID |
-| scenarioDropdown | select | set scenario, emit | — | VALID |
-| (auto) | apply | emit PeriodQuery to parent | parent re-render | APPLIED (brief flash) |
-
-### 4.6 Exceptions
-
-| Exception | Reason | Impact | Alternative |
-|---|---|---|---|
-| Compact mode | Parent width constrained | All rows collapse to 1 line | Compact chip row (grain + from/to + presets) |
-| Calendar unavailable | SET-SYS-05 chưa cấu hình lịch phân tích | Controls disabled + warning | Hiện calendarUnavailableWarning, không emit query |
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Preset buttons | ALGO-UID2-001 resolvePreset | `PeriodQueryVO.analysisMode/horizonPreset` |
-| Custom range row | ALGO-UID2-002 validateRange | `ValidationErrorVO[]` |
-| Period nav [◀][▶] | ALGO-UID2-003 shiftPeriod | `PeriodQueryVO.toPeriodId` |
-| Compare row | ALGO-UID2-004 computeComparePeriod | `PeriodQueryVO.comparePeriodId` |
-| Preset disabled state | ALGO-UID2-005 isPresetAvailable | `HorizonPresetVO.available` |
 
 ## §5. Trường & control
 

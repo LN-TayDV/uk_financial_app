@@ -47,65 +47,41 @@ SDL-B / T2 — BCTC data: filter (tab BCTC statement + Kỳ + TT) + multi result
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD: Tab [Bộ chỉ tiêu phẳng] [B01 CDKT] [B02 KQHĐ] [B03 LCTT] [Lịch sử version] ──┐
-│ Kỳ: [2026-Q2 ▼]  TT99  [Import JSON/Excel] [Xem trước] [So với kỳ trước] [Publish nháp BCTC] │
-├─ Z-WORK: Grid ──────────────────────────────────────────────────────────────────────────┤
-│ Mã | Nhãn VN | Giá trị | Đơn vị | Bắt buộc pack | Nguồn cột | Lỗi                     │
-│ DT | Doanh thu thuần | 180.000.000.000 | ₫ | Dupont,DSO | col_DT |                    │
-└──────────────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ Tab: [Bo chi tieu phang ▼] [B01 CDKT] [B02 KQHD] [B03 LCTT] [Lich su version] │
+│ Ky: [Q2-2026 ▼]  Che do: TT99   [Import JSON/Excel]  [Xem truoc]  │
+│ [So voi ky truoc]  [Publish nhap BCTC]                                   │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ BCTC ITEM GRID (nts-t-grid) ──────────────────────────────────────────┐    │
+│ │ Ma | Nhan VN         | Gia tri           | Don vi | Bat buoc | Nguon cot | Loi   │
+│ │────┼──────────────────┼───────────────────┼────────┼────────────┼────────────┼──────│    │
+│ │ DT | Doanh thu thuan  | 180.000.000.000  | VND   │ Dupont,DSO│ col_DT    │       │    │
+│ │ LN | Loi nhuan sau thue|  25.000.000.000  | VND   │ Dupont    │ col_LNST  │       │    │
+│ │ TS | Tong tai san      | 500.000.000.000  | VND   │ B01       │ col_TS    │       │    │
+│ │ NQ | No phai tra       | 150.000.000.000  | VND   │ B01       │ col_NQ    │ 🔴   │    │
+│ │   │                    │                   │        │           │           │       │    │
+│ │ 🔴 = validation error (required field missing or value out of range)         │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ So luong: 12 items · Loi: 1 · Trang thai: Nhap (draft)                    │
+│ [Publish nhap BCTC] ← disabled if errors > 0 (BR-DAT-002-09)             │
+│                                                                              │
+│ VALIDATION RULES (BR-DAT-002):                                               │
+│ • TS = NQ + VCSH (B01 check)                                              │
+│ • DT > 0 · LN can be negative (loss)                                      │
+│ • All required pack items must be present                                    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 = validation error (required field missing or out of range)
+- ✅ = valid item
+- Publish nhap BCTC disabled if any 🔴 errors
+- Trang thai: Nhap (draft) · Da publish (certified)
+- B01/CDKT = Balance Sheet · B02/KQHD = Income Statement · B03/LCTT = Cash Flow
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| statementTabs | Z-CMD | tab strip | ✓ | L | Bộ chỉ tiêu phẳng default |
-| periodSelector | Z-CMD | [▼] dropdown | ✓ | M | — |
-| accountingStandard | Z-CMD | label | — | S | TT99/TT200/TT133 (SET-SYS-01) |
-| importBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
-| previewBtn | Z-CMD | [SEC] | — | M | KTT |
-| compareBtn | Z-CMD | [SEC] | — | M | KTT, CFO |
-| publishBtn | Z-CMD | [PRI] | — | M | KTT; disabled khi có lỗi validate (quy tắc 9.2) |
-| itemGrid | Z-WORK | table | — | L | rows = BCTCItemDTO[] |
-| itemRow | Z-WORK | row | — | L | — |
-| maChiTieu / nhanVN | Z-WORK | column text | — | M | — |
-| giaTri | Z-WORK | column money/number | conditional | M | bắt buộc theo pack |
-| donVi | Z-WORK | column label | — | S | ₫ |
-| packBatBuoc | Z-WORK | column badge | — | M | Dupont, Z… |
-| nguonCotFile | Z-WORK | column text | — | M | — |
-| loiValidate | Z-WORK | column text | — | M | V-BCTC-* |
-| deltaKyTruoc | Z-WORK | column % | — | S | readonly (khi So kỳ trước) |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| statementTabs | select | switch statement | — | LOADING → LOADED | DAT002_12/13/14 |
-| periodSelector | change | reload | — | LOADING → LOADED | DAT002_1 |
-| importBtn | click | import + validate | POST /data/bctc/import | IMPORTING → IMPORT_RESULT | DAT002_15 |
-| previewBtn | click | preview | — | PREVIEWING | DAT002_16 |
-| compareBtn | click | compare vs prev | GET /data/bctc/{id}/compare | COMPARING → LOADED (Δ%) | DAT002_17 |
-| publishBtn | click | publish draft | POST /data/bctc/{id}/publish-draft | PUBLISHING → LOADED | DAT002_18 |
-| itemGrid row (Lịch sử tab) | click | view version | — | VERSION_HISTORY | — |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| itemGrid | ALGO-DAT002-001 (getBCTC) | `BCTCDTO.items[]` |
-| giaTri (DT, LNST, EBIT, TS, VCSH, NO…) | ALGO-DAT002-001 (getBCTC) | `BCTCItemDTO.giaTri` |
-| packBatBuoc | ALGO-DAT002-001 (getBCTC) | `BCTCItemDTO.packBatBuoc[]` |
-| loiValidate | ALGO-DAT002-006 (validateRow) | `BCTCItemDTO.loiValidate` |
-| deltaKyTruoc | ALGO-DAT002-005 (compare) | `BCTCItemDTO.deltaKyTruoc` |
-| versionHistoryTab | ALGO-DAT002-004 (getVersions) | `BCTCVersionDTO[]` |
-| importErrorTable | ALGO-DAT002-002 (importBCTC) | `BCTCImportResult.errors[]` |
-| importBtn action | ALGO-DAT002-002 (importBCTC) | `BCTCImportResult` |
-| publishBtn action | ALGO-DAT002-003 (publishDraft) | `PublishResult` |
-| compareBtn action | ALGO-DAT002-005 (compare) | `CompareDTO` |
 
 ## §5. Trường & control
 

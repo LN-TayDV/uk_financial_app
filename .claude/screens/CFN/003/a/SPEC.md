@@ -42,164 +42,62 @@ SDL-G / T2 — Evaluation form: form thông tin dự án + kết quả tự tín
 | Z-CMD | Bottom | [Tính toán] [Lưu dự án] [So sánh dự án] [? Explain] | R06 |
 | Z-WORK | Center | Pane 1: Thông tin dự án (form) · Pane 2: Kết quả (NPV/IRR/Payback/Kết luận) · Grid dòng tiền dự kiến | R07, R09, R18 |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+### 4.3 Wireframe
 
 ```
-FULL SCREEN (SDL-B / T2 -- project evaluation form, D2 density)
-Domain grain: InvestmentProject (CFN-003 Aggregate Root)
-BC: CFO Analytics (BC-3) -- Investment Appraisal sub-domain
-VPs: TenDuAn, ChiPhiDauTu, DongTienNamN, NPV, IRR, ThoiGianHoanVon, KetLuan, LaiSuatChietKhau
-Discount rate defaults to WACC from SET-CFN-101 per domain BR-2
-
-Z-CMD:
-  [Tính toán] [Lưu dự án] [So sánh dự án] [? Explain]
-  [Tính toán] = [PRI] (primary action)
-  [Lưu dự án] = [SEC] (save persisted project)
-  [So sánh] = [SEC] (navigate to comparison view, requires >= 2 saved projects)
-
-Z-WORK:
-  ┌─ FORM LEFT: Thông tin dự án ──┬─ FORM RIGHT: Kết quả ────────────────┐
-  │                                   │                                                │
-  │ Tên dự án *                      │ ┌─ RESULT CARDS ─────────────────────────┐ │
-  │ [____________]                   │ │ NPV:   +3,2 tỷ đ      [PASS]         │ │
-  │                                   │ │ IRR:   22,5%          [PASS]         │ │
-  │ Mô tả (optional)                 │ │ Thời gian hoàn vốn:  3,2 năm        │ │
-  │ [____________]                   │ └─────────────────────────────────────────┘ │
-  │                                   │                                                │
-  │ Chi phí đầu tư ban đầu *        │ Khuyến nghị:                                │
-  │ [_____________] (tỷ đ)           │ ┌─────────────────────────────────────────┐ │
-  │                                   │ │ [Nên đầu tư]  <- green badge           │ │
-  │ Lãi suất chiết khấu *            │ │ (NPV > 0 AND IRR > discount rate)     │ │
-  │ [WACC 12% ▼]  (dropdown + manual) │ └─────────────────────────────────────────┘ │
-  │   dropdown: WACC / Ke / Kd / Manual│                                             │
-  │   if manual: numeric input editable│ Recommendation logic (domain BR-5):          │
-  │                                   │ IF NPV > 0 AND IRR > LaiSuatChietKhau       │
-  │ Năm dự kiến khai thác:           │   THEN: "Nên đầu tư" (green)               │
-  │ [2026_________________]           │ ELIF NPV > 0 OR IRR > LaiSuatChietKhau      │
-  │                                   │   THEN: "Cân nhắc" (yellow)                │
-  │                                   │ ELSE: "Không nên" (red)                     │
-  │                                   │                                                │
-  ├──────────────────────────────────┴─────────────────────────────────────────────┤
-  │ DÒNG TIỀN DỰ KIẾN (Cash Flow Grid -- PRIMARY INPUT)                           │
-  │ ┌─ CASH FLOW GRID (nts-t-grid, editable, full-width) ──────────────────────┐ │
-  │ │ Năm | Dòng tiền ròng (tỷ đ) | Hệ số chiết khấu | PV (tỷ đ) | Tích lũy | │
-  │ │   0  |      -10,000        |      1.000      |  -10.000  |  -10.000   | │
-  │ │   1  |       +3,500         |      0.893      |   +3.125  |   -6.875   | │
-  │ │   2  |       +4,000         |      0.797      |   +3.188  |   -3.687   | │
-  │ │   3  |       +4,500         |      0.712      |   +3.204  |   -0.483   | │
-  │ │   4  |       +5,000         |      0.636      |   +3.180  |   +2.697   │ │
-  │ │   5  |       +5,500         |      0.567      |   +3.119  |   +5.816   | │
-  │ │ [+ Thêm năm]                                                              │ │
-  │ └────────────────────────────────────────────────────────────────────────────┘ │
-  │   Năm 0 = t=0 investment (negative, = -ChiPhiDauTu)                        │
-  │   Năm 1..N = operating cash flows (can be negative in loss years)          │
-  │   Hệ số chiết khấu = 1 / (1 + r)^t  where r = LaiSuatChietKhau           │
-  │   PV = DongTien_ròng × Hệ số chiết khấu                                   │
-  │   Tích lũy = Σ PV from Năm 0 to current                                   │
-  │   Payback = first year where Tích lũy >= 0 (linear interpolation)         │
-  │   [+ Thêm năm] appends a new editable row                                   │
-  │   NPV = Σ PV = Tích lũy(last year) -- if last year is positive = project viable │
-  │   IRR = rate r* such that NPV(r*) = 0 (Newton-Raphson; null if not converged)│
-  └──────────────────────────────────────────────────────────────────────────────
-
-  SCHEDULE TABLE (expandable, below cash flow grid):
-  ┌─ CHI TIẾT CHIẾT KHẤU ──────────────────────────────────────────────────────┐
-  │ Năm | Dòng tiền | Hệ số ((1+r)^t) | PV               | Tích lũy            │ │
-  │   0 | -10.000 tỷ | 1.000000       | -10.000 tỷ      | -10.000 tỷ         │ │
-  │   1 |  +3.500 tỷ | 1.120000       |  +3.125 tỷ      |  -6.875 tỷ         │ │
-  │   ...                                                                         │ │
-  └──────────────────────────────────────────────────────────────────────────────┘
-  Shows all calculation steps for transparency and audit
-
-  COMPARISON VIEW (triggered by [So sánh dự án], requires >= 2 saved):
-  ┌─ SO SÁNH DỰ ÁN ──────────────────────────────────────────────────────────────┐
-  │ Tên DA | Chi phí | NPV    | IRR    | Payback | Khuyến nghị |              │
-  │ DA-A    | 10 tỷ  | +3.2T | 22.5%  | 3.2 năm | Nên         | [Chọn]     │
-  │ DA-B    |  8 tỷ  | +2.1T | 18.0%  | 3.8 năm | Nên         | [Chọn]     │
-  │ (sorted by NPV descending per domain BR-6)                                    │
-  └──────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / T2 / D2 — Analytical density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Tinh toan]  [Luu du an]  [So sanh du an]  [? Explain]  [Xuat PDF]        │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ FORM LEFT: Thong tin du an ─────────┬─ FORM RIGHT: Ket qua ────────────┐    │
+│ │                                       │                                      │    │
+│ │ Ten du an *                          │ ┌─ RESULT CARDS ──────────────┐  │    │
+│ │ [Du an A ________________]          │ │ NPV:  +3,245 Ty       ✅ │  │    │
+│ │                                       │ │ IRR:    22.5%         ✅ │  │    │
+│ │ Mo ta (optional)                     │ │ Thoi gian hoan von: 3.2 nam │  │    │
+│ │ [Du an dau tu mo rong nha may ______]│ │                                  │  │    │
+│ │                                       │ └─────────────────────────────┘  │    │
+│ │ Chi phi dau tu ban dau *              │                                      │    │
+│ │ [____3,500_____] (ty dong)           │ Khuyen nghi:                        │    │
+│ │   CF0 at t=0 (BR-CFN-003-05)       │ ┌─────────────────────────────┐  │    │
+│ │                                       │ │ [Nen dau tu]  ← green badge │  │    │
+│ │ Thoi gian hoat dong *                 │ │ (NPV > 0 AND IRR > r)      │  │    │
+│ │ [____5_____] nam                     │ └─────────────────────────────┘  │    │
+│ │   Project duration (1-30 nam)        │                                      │    │
+│ │                                       │ NPV > 0 = green (chap nhan)       │    │
+│ │ Dong tien nam 1..5 *                 │ NPV < 0 = red (tu choi)         │    │
+│ │ ┌───────────────────────────────┐    │ IRR > WACC = green (chap nhan)  │    │
+│ │ │ Nam │ Thu     | Chi     | CF net │    │ IRR < WACC = red (tu choi)       │    │
+│ │ │─────┼─────────┼─────────┼────────│    │                                      │    │
+│ │ │  1  │ +2,500  | -1,200  | +1,300 │    │ WACC = from CFN-101 (GOV-001)     │    │
+│ │ │  2  │ +2,800  | -1,350  | +1,450 │    │                                      │    │
+│ │ │  3  │ +3,000  | -1,500  | +1,500 │    │                                      │    │
+│ │ │  4  │ +3,200  │ -1,600  | +1,600 │    │                                      │    │
+│ │ │  5  │ +3,500  │ -1,700  | +1,800 │    │                                      │    │
+│ │ └───────────────────────────────┘    │                                      │    │
+│ │                                       │                                      │    │
+│ │ Lai suat chiet khau *                 │                                      │    │
+│ │ [WACC 10.2% ▼] (dropdown + manual)  │                                      │    │
+│ │   WACC from CFN-101 · manual allowed │                                      │    │
+│ │   Range [1%, 50%] (BR-CFN-003-07)  │                                      │    │
+│ │                                       │                                      │    │
+│ │ [Tinh toan] ← PRI button            │                                      │    │
+│ └───────────────────────────────────────┴──────────────────────────────────────┘    │
+│                                                                              │
+│ NPV = CF0 + Σ CFt / (1+r)^t for t=1..n                                   │
+│ IRR = solve NPV(r) = 0 via Newton-Raphson (BR-CFN-003-04)               │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Domain alignment notes (§ 4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Chi phí đầu tư ban đầu | ChiPhiDauTu | CapEx at t=0; must be > 0 (BR-001) |
-| Lãi suất chiết khấu [WACC 12%] | LaiSuatChietKhau | Discount rate; defaults to WACC from SET-CFN-101 (BR-002) |
-| WACC chain | Ke + Kd + (1-T) | WACC = E/V × Ke + D/V × Kd × (1-T) per fn-formula.md §2a |
-| Hệ số chiết khấu = 1/(1+r)^t | DiscountFactor | Year t's PV factor; r = LaiSuatChietKhau |
-| PV = DongTien × Hệ số | PV (derived) | Present value of each cash flow |
-| Tích lũy | Cumulative PV | Running sum of PV; payback = first year >= 0 |
-| NPV = Σ PV | NPV VO | Net Present Value; NPV > 0 = project creates value |
-| IRR = NPV(r*) = 0 | IRR VO | Internal Rate of Return; Newton-Raphson (BR-003) |
-| Payback = first year Tích lũy >= 0 | ThoiGianHoanVon VO | Undiscounted payback; linear interpolation |
-| Khuyến nghị | KetLuan VO | Nên/Cân nhắc/Không nên per BR-005 |
-| IRR warning | BR-003 | IRR = null + warning if Newton-Raphson not converged |
-| Năm 0 row | ChiPhiDauTu | Investment outflow at t=0 (negative) |
-| No WACC banner | domain UC-CFO-031 | Banner if SET-CFN-101 has no WACC configured |
-| Compare sorted by NPV desc | BR-006 | Comparison requires >= 2 projects; sorted by NPV descending |
+**Behavior annotations:**
+- ✅ NPV > 0 + IRR > WACC → green recommendation badge "Nên đầu tư"
+- 🔴 NPV < 0 OR IRR < WACC → red badge "Không nên đầu tư" (BR-CFN-004-02)
+- WACC readonly from CFN-101 (GOV-001 certified)
+- IRR Newton-Raphson iteration (BR-CFN-003-04)
+- CF0 must be > 0 (BR-CFN-003-05)
+- Thời gian 1-30 năm (BR-CFN-003-06)
 
-### § 4.3 --> § 5 field mapping:
-| § 4.3 Zone | § 5 Field | Domain Source |
-|---|---|---|
-| Tên dự án | TenDuAn | TenDuAn VO |
-| Chi phí đầu tư ban đầu | ChiPhiDauTu | ChiPhiDauTu VO (positive VND) |
-| Lãi suất chiết khấu | LaiSuatChietKhau | LaiSuatChietKhau VO; defaults to SET-CFN-101 WACC |
-| Năm dự kiến khai thác | SoNamHoatDong | TenDuAn.lifetime |
-| NPV result | NPV | NPV VO; formula: ∑ CF_t / (1+r)^t |
-| IRR result | IRR | IRR VO; Newton-Raphson; null if not converged |
-| Payback result | ThoiGianHoanVon | Undiscounted cumulative; linear interpolation |
-| Khuyến nghị | KetLuan | KetLuan VO (green/yellow/red) |
-| Cash flow grid rows | DongTienNamN[] | DongTienNamN VO array; N >= 1 per BR-001 |
-| Hệ số chiết khấu col | DiscountFactor | 1 / (1 + r)^t per domain BR-004 |
-| PV col | PV | DongTien_ròng × DiscountFactor per year |
-| Tích lũy col | CumulativePV | Running sum; payback = first year >= 0 |
-| Schedule table | DiscountSchedule[] | Detailed calculation steps per year |
-
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| tenDuAn | Z-WORK | [__] text | ✓ | L | — |
-| moTaDuAn | Z-WORK | [__] textarea | — | L | — |
-| chiPhiDauTu | Z-WORK | [__] money | ✓ | M | CapEx |
-| laiSuatChietKhau | Z-WORK | [__] % + [▼ WACC] | ✓ | M | default WACC (SET-CFO-01); override được (quy tắc 8b.2) |
-| waccSelector | Z-WORK | [▼] dropdown | — | M | từ SET-CFO-01 |
-| cashFlowGrid | Z-WORK | grid năm×dòng tiền | ✓ | L | N ≥ 1 (quy tắc 8b.3) |
-| cashFlowRow | Z-WORK | row | — | L | — |
-| npvResult | Z-WORK | label money | — | M | auto; xanh nếu > 0 (quy tắc 8b.1) |
-| irrResult | Z-WORK | label % | — | M | auto |
-| paybackResult | Z-WORK | label năm | — | M | auto |
-| ketLuanLabel | Z-WORK | label | — | M | Nên / Cân nhắc / Không nên |
-| calculateBtn | Z-CMD | [PRI] | — | M | CFO |
-| saveBtn | Z-CMD | [PRI] | — | M | CFO |
-| compareBtn | Z-CMD | [SEC] | — | M | CFO; ≥1 dự án đã lưu |
-| explainBtn | Z-CMD | [?] | — | S | CFO |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| waccSelector | select | prefill discount rate | — | LOADED (rate filled) | — |
-| cashFlowGrid | change | validate | N ≥ 1 | valid/invalid | CFN003_12 |
-| calculateBtn | click | evaluate | POST /cfo/projects/evaluate | EVALUATING → EVALUATED | CFN003_1 |
-| saveBtn | click | persist | POST/PUT /cfo/projects | SAVING → SAVED | CFN003_2 |
-| compareBtn | click | compare | GET /cfo/projects | COMPARING | CFN003_3 |
-| explainBtn | click | explain | UI-EXPLAIN WACC + NPV lineage | EXPLAIN panel | CFN003_4 |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| npvResult | NPV = Σ CFt/(1+r)^t − CapEx | `EvaluateResult.npv` |
-| irrResult | IRR solve | `EvaluateResult.irr` |
-| paybackResult | cumulative CF | `EvaluateResult.paybackPeriod` |
-| ketLuanLabel | quy tắc 8b.1 | `EvaluateResult.conclusion` |
-| cashFlowGrid (PV/cumulative) | — | `EvaluateResult.cashFlowSchedule[]` |
-| laiSuatChietKhau default | — | `WACCDTO.wacc` (GET /settings/cfo/wacc) |
 
 ## §5. Trường & control
 

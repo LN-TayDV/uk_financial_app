@@ -42,62 +42,44 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | Z-DLG-BODY | Upper | Radio nhóm định dạng · date range · record estimate · (success: file info + download link) | R33-R35 |
 | Z-DLG-CMD | Bottom | [PRI Bắt đầu xuất] [Cancel Hủy] | R25 |
 
-### 4.3 ASCII Wireframe
+### 4.3 Wireframe
+
 ```
-┌─ Z-DLG-BODY ─────────────────────────────────────────────────────────┐
-│ Xuất báo cáo dòng tiền                                           ✕   │
-│                                                                        │
-│ Định dạng *                                                           │
-│ ○ PDF   ○ Excel (.xlsx)   ○ CSV   ○ JSON                             │
-│                                                                        │
-│ Khoảng ngày (tùy chọn)                                               │
-│ [Từ ngày __]  [Đến ngày __]   ← hint: chọn trong cùng kỳ tài chính  │
-│                                                                        │
-│ Ước tính: ~{n} bản ghi                                               │
-│                                                                        │
-│ ── (success state) ───────────────────────────────────────────────    │
-│ File sẵn sàng: report_Q3-2026.xlsx — 1.240 bản ghi                  │
-│ Link hết hạn sau: 1 giờ                                              │
-├─ Z-DLG-CMD ──────────────────────────────────────────────────────────┤
-│                    [PRI Bắt đầu xuất]  [Cancel Hủy]                  │
-└────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-G / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Xem truoc]  [Tai xuong]  [In]                                          │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ PREVIEW AREA ────────────────────────────────────────────────────────┐    │
+│ │                                                                              │    │
+│ │                   CHI TIET DONG TIEN - THANG 06/2026                     │    │
+│ │                   Cty TNHH ABC                                             │    │
+│ │                   So TK: 1121 - Tien gui VND                             │    │
+│ │                                                                              │    │
+│ │ BCTC PERIOD: 01/06/2026 - 30/06/2026  |  Don vi: VND               │    │
+│ │                                                                              │    │
+│ │ ┌─ CASH FLOW TABLE ──────────────────────────────────────────────────┐  │    │
+│ │ │ Chỉ tiêu              │ Ky nay    │ Cùng ky nam truoc │         │  │    │
+│ │ │─────────────────────────┼───────────┼───────────────────┼─────────────│  │    │
+│ │ │ I. Tiền đầu kỳ     │ 138.000.000│  125.000.000     │ +10.4%    │  │    │
+│ │ │ II. Thu tiền         │  45.500.000│   42.000.000     │  +8.3%    │  │    │
+│ │ │ III. Chi tiền        │  12.300.000│   11.500.000     │  +7.0%    │  │    │
+│ │ │ IV. Tiền cuối kỳ   │  170.000.000│  155.500.000     │  +9.3% 🔴│  │    │
+│ │ └────────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                              │  │    │
+│ │ 🔴 = YoY < 0% (dòng tiền giảm so với cùng kỳ năm trước)                │  │    │
+│ │ Chi tiết theo tài khoản: 1121 - Chi tiết → xem riêng từng TK              │  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [Tai xuong PDF] ← download · [In] ← browser print                          │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| formatRadio | Z-DLG-BODY | ○ radio group (4) | ✓ | M | always enabled; default PDF |
-| dateFrom | Z-DLG-BODY | [__] date | — | S | always enabled |
-| dateTo | Z-DLG-BODY | [__] date | — | S | enabled after dateFrom (R28) |
-| recordEstimate | Z-DLG-BODY | display | — | S | computed on date change |
-| downloadLink | Z-DLG-BODY | link | — | L | visible only in success state |
-| exportBtn | Z-DLG-CMD | [PRI] | — | M | enabled when format selected (errors.isEmpty, R36) |
-| cancelBtn | Z-DLG-CMD | [Cancel] | — | S | always enabled (R25: PRI trước Cancel) |
-| closeBtn | Z-DLG-BODY | ✕ | — | S | always enabled |
-
-### 4.5 Binding Sheet
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| formatRadio | change | UI state | — | format selected | — |
-| dateFrom/dateTo | change | estimate records | — | estimate updated | INV-EXP-002 if dateFrom > dateTo |
-| exportBtn | click | UC-ACC-003 ExportCashFlow | CashFlowStatement[] → file | GENERATING → SUCCESS | ACC003_20 on failure |
-| downloadLink | click | download signed URL | — | download started | ACC003_22 |
-| cancelBtn/closeBtn | click/Esc | close modal | — | CLOSED | — |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| formatRadio | ALGO-004 | `ExportRequest.format` |
-| dateFrom / dateTo | ALGO-004 | `ExportRequest.dateFrom` / `dateTo` |
-| recordEstimate | ALGO-001 | `ExportResponse.recordCount` (estimated) |
-| downloadLink | ALGO-004 | `ExportResponse.downloadUrl` (signed, 1h expiry) |
-| exportBtn | ALGO-004 | `POST /api/acc/cashflow/export` → `ExportResponse` |
-
-
+**Behavior annotations:**
+- 🔴 YoY < 0% → value red (dòng tiền giảm so với cùng kỳ năm trước)
+- 🟢 YoY > 0% → value green (dòng tiền tăng)
+- Preview always renders before download
+- Export: PDF always → luôn xuất file .pdf
 
 
 ## §5. Fields & Controls

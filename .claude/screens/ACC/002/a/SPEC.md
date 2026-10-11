@@ -42,132 +42,56 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 | Z-WORK | Center | Tabs {Tất cả|Nạp tiền|Rút tiền|Lịch sử} + Table | R09, R18 |
 | Z-AUX | Inside Z-WORK | Filter bar: [Kỳ ▼] [Loại ▼] [Tìm kiếm...] [Áp dụng] [Xóa] | R12 |
 
-### 4.3 ASCII Wireframe
+### 4.3 Wireframe
+
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
-│ [NAV ← Back] "Tài khoản chính"        [PRI Nạp tiền] [PRI Rút tiền] │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-SUB:                                                               │
-│ ┌─ BALANCE CARD ──────────────────────────────────────────────────┐ │
-│ │ [Tiền khả dụng 50.000.000 đ] [Tiền đang xử lý 5.000.000 đ]     │ │
-│ │ [Tổng số dư 55.000.000 đ]                                      │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ ACCOUNT INFO ──────────────────────────────────────────────────┐ │
-│ │ Số TK: 1234567890  |  Ngân hàng: VietinBank  |  Loại: Chính    │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-WORK:                                                              │
-│ ┌─ TABS ──────────────────────────────────────────────────────────┐ │
-│ │ {Tất cả} | Nạp tiền | Rút tiền | Lịch sử                       │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Tất cả (default active) ─────────────────────────────────┐ │
-│ │ Z-AUX: FILTER BAR                                              │ │
-│ │ [Kỳ ▼] [Loại ▼] [Tìm kiếm...] [Áp dụng] [Xóa]                 │ │
-│ │                                                                  │ │
-│ │ ┌─ TABLE ─────────────────────────────────────────────────────┐ │ │
-│ │ │ Ngày │ Loại │ Số tiền │ Phí │ Thực nhận │ Trạng thái │      │ │
-│ │ │ 19/09│ Nạp  │+10.000K │ 0   │ +10.000K │ Hoàn thành │      │ │
-│ │ └────────────────────────────────────────────────────────────────┘ │
-│ │                                                                  │ │
-│ │ [Trang 1/5] [Trước] [1] [2] [3] [4] [5] [Tiếp]                  │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Nạp tiền ─────────────────────────────────────────────────┐ │
-│ │ (Filtered table — type=DEPOSIT)                                  │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Rút tiền ─────────────────────────────────────────────────┐ │
-│ │ (Filtered table — type=WITHDRAW)                                 │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Lịch sử ──────────────────────────────────────────────────┐ │
-│ │ (Full table with all types)                                      │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / T1 / D1 — Detail density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Trang chu]  "Chi tiet giao dich"       [Nap tien]  [Rut tien]  [Xuat Excel] │
+│ So TK: [1121 - Tien gui VND ▼]                                                      │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ KPI STRIP:                                                                     │
+│ [Tong thu vao: 127.5 Ty] [Tong chi ra: 89.0 Ty] [Can doi: 38.5 Ty]     │
+├─ Z-WORK Tabs ──────────────────────────────────────────────────────────────────┤
+│ [Danh sach ▼] | [Phan bo] | [Xu huong]                    ← tab strip      │
+│                                                                              │
+│ ┌─ TAB: DANH SACH (default) ────────────────────────────────────────────┐    │
+│ │                                                                              │    │
+│ │ Z-AUX (filter bar):                                                         │    │
+│ │ Ky: [Q3-2026 ▼] [← Q2-2026] [Q4-2026 →]                              │    │
+│ │ Dn: [Tat ca ▼]  Trang thai: [Tat ca ▼]  Loai: [Tat ca ▼]             │    │
+│ │ Tu ngay: [__]  Den ngay: [__]  [Ap dung]  [Xoa]                     │    │
+│ │                                                                              │    │
+│ │ ┌─ TRANSACTIONS TABLE (nts-t-grid, scroll ngang) ───────────────────┐  │    │
+│ │ │ Ngay    | Ma KT | Nhan VN        | Doi tuong       | Thu   | Chi  | So du | Trang thai   | Chung tu |    │    │
+│ │ │─────────┼────────┼─────────────────┼─────────────────┼────────┼────────┼────────┼───────────────┼──────────│    │    │
+│ │ │ 30/06/26│ 1121  │ Tien gui ngan hang │ NH Vietcombank│ +50.0M│      │+188.5M│ Da ghi nhan│ GD-001  │    │    │
+│ │ │ 28/06/26│ 1121  │ Thanh toan KH    │ Cty TNHH ABC  │       │-10.0M │+138.5M│ Cho duyet │  ⏳    │    │    │
+│ │ │ 25/06/26│ 1121  │ Chi tra NCC     │ NCC-X          │       │ -5.0M │+148.5M│ Da ghi nhan│ GD-002  │    │    │
+│ │ │ 20/06/26│ 1121  │ Thu hoan BH    │ Bao hiem BHV  │+15.0M │       │+153.5M│ Da ghi nhan│ GD-003  │    │    │
+│ │ └─────────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                              │    │
+│ │ 🔴 Chi tra = red (money out) · 🟢 Thu vao = green (money in)             │    │    │
+│ │ ⏳ Cho duyet = PENDING_APPROVAL · ✅ Da ghi nhan = POSTED               │    │    │
+│ │ Click row → open GD-102 (ACC-002A) transaction detail modal                  │    │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: PHAN BO ───────────────────────────────────────────────────────┐    │
+│ │ Stacked bar: thu vao / chi ra per category over time                       │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: XU HUONG ───────────────────────────────────────────────────────┐    │
+│ │ Line chart: so du over time                                              │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| backBtn | Z-CMD | [NAV] | — | S | always |
-| pageTitle | Z-CMD | display | — | M | always |
-| depositBtn | Z-CMD | [PRI] | — | M | enabled iff user has Edit right (UC-ACC-002b) |
-| withdrawBtn | Z-CMD | [PRI] | — | M | enabled iff user has Edit right (UC-ACC-002c) |
-| refreshBtn | Z-CMD | [SEC] | — | S | always |
-| balanceCard | Z-SUB | KPI card money | — | M | LOADED |
-| pendingBalanceCard | Z-SUB | KPI card money | — | M | LOADED |
-| totalBalanceCard | Z-SUB | KPI card money | — | M | LOADED |
-| accountNumberDisplay | Z-SUB | display | — | M | LOADED |
-| bankNameDisplay | Z-SUB | display | — | M | LOADED |
-| accountTypeBadge | Z-SUB | badge enum | — | S | LOADED |
-| tabAll | Z-WORK | tab | — | M | LOADED |
-| tabDeposit | Z-WORK | tab | — | M | LOADED |
-| tabWithdraw | Z-WORK | tab | — | M | LOADED |
-| tabHistory | Z-WORK | tab | — | M | LOADED |
-| periodFilter | Z-AUX | [▼] select | — | S | LOADED |
-| typeFilter | Z-AUX | [▼] select | — | S | LOADED |
-| searchInput | Z-AUX | [__] search | — | M | LOADED |
-| filterApplyBtn | Z-AUX | [PRI] | — | S | LOADED |
-| filterClearBtn | Z-AUX | [SEC] | — | S | LOADED |
-| txnTable | Z-WORK | table | — | XL | LOADED |
-| colDate | Z-WORK | table-col | — | M | LOADED |
-| colType | Z-WORK | table-col badge | — | M | LOADED |
-| colAmount | Z-WORK | table-col signed money | — | M | LOADED |
-| colFee | Z-WORK | table-col money | — | M | LOADED |
-| colNet | Z-WORK | table-col signed money | — | M | LOADED |
-| colStatus | Z-WORK | table-col badge | — | S | LOADED |
-| pagination | Z-WORK | pager | — | M | result > pageSize |
-| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING |
-| emptyState | Z-WORK | empty | — | — | LOADED & empty |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| backBtn | click | navigate | — | ACC-001 | — |
-| depositBtn | click | open modal | UC-ACC-002b | MODAL (ACC-002b) | — |
-| withdrawBtn | click | open modal | UC-ACC-002c | MODAL (ACC-002c) | — |
-| refreshBtn | click | refetch | GET /api/accounts/:id + GET /api/accounts/:id/transactions | LOADING → LOADED | ACC002A_26 |
-| tabAll/tabDeposit/tabWithdraw/tabHistory | click | filter list | GET /api/accounts/:id/transactions?type= | LOADING → LOADED | — |
-| periodFilter/typeFilter/searchInput | change | filter list | GET /api/accounts/:id/transactions?filters= | LOADING → LOADED | — |
-| filterApplyBtn | click | refetch with filters | GET /api/accounts/:id/transactions | LOADING → LOADED | ACC002A_18 |
-| filterClearBtn | click | clear filters | GET /api/accounts/:id/transactions | LOADING → LOADED | ACC002A_19 |
-| pagination | click | load page | GET /api/accounts/:id/transactions?page= | LOADING → LOADED | — |
-| retryBtn | click | refetch | GET /api/accounts/:id + transactions | LOADING | ACC002A_28 |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Balance Card: Tiền khả dụng | ALGO-001 | `AccountSummary.availableBalance` |
-| Balance Card: Tiền đang xử lý | ALGO-001 | `AccountSummary.pendingBalance` |
-| Balance Card: Tổng số dư | ALGO-001 | `AccountSummary.totalBalance` |
-| Account Info: Số tài khoản | ALGO-001 | `AccountSummary.accountNumber` |
-| Account Info: Ngân hàng | ALGO-001 | `AccountSummary.bankName` |
-| Account Info: Loại tài khoản | ALGO-001 | `AccountSummary.type` |
-| Table: transactions | ALGO-001 | `Transaction[]` |
-| Table: colDate | ALGO-001 | `Transaction.createdAt` |
-| Table: colType | ALGO-001 | `Transaction.type` |
-| Table: colAmount | ALGO-001 | `Transaction.amount` |
-| Table: colFee | ALGO-001 | `Transaction.fee` |
-| Table: colNet | ALGO-001 | `Transaction.netAmount` |
-| Table: colStatus | ALGO-001 | `Transaction.status` |
-| Filter: Kỳ | ALGO-003 | `TransactionFilters.periodId` |
-| Filter: Loại | ALGO-003 | `TransactionFilters.type` |
-| Filter: Tìm kiếm | ALGO-003 | `TransactionFilters.reference` |
-| Pagination | ALGO-001 | `pagination` |
-| Deposit Button | ALGO-002 | `POST /api/accounts/:id/deposit` |
-| Withdraw Button | ALGO-002 | `POST /api/accounts/:id/withdraw` |
-| Back Button | ALGO-004 | `UC-ACC-002` (navigate back) |
-
-
-
+**Behavior annotations:**
+- 🔴 Chi ra (negative) → value red
+- 🟢 Thu vao (positive) → value green
+- ⏳ Cho duyet = PENDING_APPROVAL → amber row tint
+- ✅ Da ghi nhan = POSTED → no tint
+- Click row → open GD-102 (ACC-002A) transaction detail modal
 
 
 ## §5. Fields & Controls

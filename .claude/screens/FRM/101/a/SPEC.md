@@ -46,108 +46,43 @@ SDL-A / T1 — Quản lý biến số: list master (grid Mã biến | Tên | Ki�
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD ────────────────────────────────────────────────────────────┐
-│ [NAV ←]  "Quản lý Biến số Hệ thống"   [PRI Thêm biến]        │
-├─ Z-SUB: Filter + Grid master ────────────────────────────────────┤
-│ Loại [▼____]   Nguồn [▼____]   Tìm kiếm [________]   [RUN Filter] │
-│ ┌─ Grid ─────────────────────────────────────────────────────────┐  │
-│ │ Mã biến | Tên hiển thị | Kiểu | Nguồn | Đơn vị | Công thức │  │
-│ │ Giá trị HT | Kỳ HT | [Sửa] [Xóa]                                  │  │
-│ │ ○ {DoanhThu} | Doanh thu   | Số  | BCTC | VND | — | 1,000 | 2024 │  │
-│ │ ● {LNST}     | Lợi nhuận ST | Tiền | BCTC | VND | — | 200   | 2024 │  │
-│ │ ○ {CA}       | Tài sản ngắn | Số  | BCTC | VND | — | 500   | 2024 │  │
-│ └────────────────────────────────────────────────────────────────────┘  │
-├─ Z-WORK: Form thêm/sửa (slide-in panel) ────────────────────────────┤
-│ Mã biến* [____]    Tên hiển thị* [________]                     │
-│ Kiểu* [▼____]       Nguồn* [▼____]     Đơn vị* [▼____]          │
-│ Công thức [....................]   Mô tả [....................]      │
-│ [PRI Lưu]   [SEC Hủy]                                                       │
-└───────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [NAV ←]  "Quan ly Bien so He thong"   [Them bien]  [Nhap tu Excel]     │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ Loai: [Tat ca ▼]   Nguon: [Tat ca ▼]   Tim kiem: [______________]     │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ VARIABLES GRID (nts-t-grid) ──────────────────────────────────────────┐    │
+│ │ Ma bien | Ten hien thi     | Loai  | Nguon | Don vi | Gia tri HT | Ky HT | Actions │
+│ │─────────┼─────────────────┼────────┼────────┼────────┼─────────────┼────────┼─────────│    │
+│ │ {DoanhThu}| Doanh thu     | So    │ BCTC  │ VND   │ 1,000.000  │ 2025  │[Sua][Xoa]│    │
+│ │ {LNST}   | Loi nhuan ST   | Tien  │ BCTC  │ VND   │ 200.000.000 │ 2025  │[Sua][Xoa]│    │
+│ │ {CA}     | Tai san ngan han| So    │ BCTC  │ VND   │ 500.000.000 │ 2025  │[Sua][Xoa]│    │
+│ │ {DSO}    │ So ngay thu   │ So    │ Manual │ ngay  │      45     │ 2025  │[Sua][Xoa]│    │
+│ │ ● = active in formula (used by FRM-001) · ○ = available               │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ ADD/EDIT VARIABLE FORM (slide-in panel) ──────────────────────────────┐    │
+│ │ Ma bien *: [__]  (e.g. {DoanhThu})                                     │    │
+│ │ Ten hien thi *: [____________________]                                  │    │
+│ │ Loai *: [So ▼] [Tien ▼] [Phan tram ▼]                                │    │
+│ │ Nguon *: [BCTC ▼] [Manual ▼] [WACC ▼]                                 │    │
+│ │ Don vi *: [VND ▼] [Ty dong ▼] [ngay ▼] [% ▼]                         │    │
+│ │ Gia tri hien tai: [______________]  Ky: [2025 ▼]                     │    │
+│ │                                                  [Luu]  [Huy]          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ● = used in active formula → [Xoa] disabled (BR-FRM-101-05)              │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- ● = used by active formula (FRM-001) → cannot delete
+- ○ = available (not used) → can delete
+- Manual = user-entered · BCTC = from financial statements
+- Gia tri HT = current period value · Ky HT = current period
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| navBack | Z-CMD | [NAV] | — | S | always |
-| addVariableBtn | Z-CMD | [PRI] | ✓ | M | QTV → CREATE_MODE |
-| filterLoai | Z-SUB | [▼____] | — | S | options LoaiBienSo |
-| filterNguon | Z-SUB | [▼____] | — | S | options NguonDuLieu |
-| searchInput | Z-SUB | [__] | — | M | debounce 300ms |
-| filterRunBtn | Z-SUB | [RUN] | — | S | áp dụng filter |
-| variableGrid | Z-SUB | table | ✓ | L | 20 rows/page; ○/● selection |
-| colMaBienSo | Z-SUB | grid-col | ✓ | S | readonly |
-| colTenBienSo | Z-SUB | grid-col | ✓ | M | readonly |
-| colLoai | Z-SUB | grid-col | ✓ | S | readonly |
-| colNguon | Z-SUB | grid-col | ✓ | S | readonly |
-| colDonVi | Z-SUB | grid-col | ✓ | S | readonly |
-| colCongThuc | Z-SUB | grid-col | — | M | readonly; CALCULATED only |
-| colGiaTri | Z-SUB | grid-col | — | S | readonly; giaTriHienTai |
-| colKy | Z-SUB | grid-col | — | S | readonly; kyHienTai |
-| rowEditBtn | Z-SUB | [SEC] per-row | — | S | QTV, CFO → EDIT_MODE |
-| rowDeleteBtn | Z-SUB | [DES] per-row | — | S | QTV; gated: not in-use + confirm |
-| formMaBienSo | Z-WORK | [__] | ✓ | S | edit (USER only) |
-| formTenBienSo | Z-WORK | [______] | ✓ | M | edit |
-| formLoai | Z-WORK | [▼____] | ✓ | S | select (USER only) |
-| formNguon | Z-WORK | [▼____] | ✓ | M | select (USER only) |
-| formDonVi | Z-WORK | [▼____] | ✓ | S | select |
-| formCongThuc | Z-WORK | [........] | — | L | edit (CALCULATED) |
-| formMoTa | Z-WORK | [........] | — | L | edit |
-| formSaveBtn | Z-WORK | [PRI] | ✓ | M | enabled khi valid |
-| formCancelBtn | Z-WORK | [SEC] | — | S | discard → LOADED |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| filterLoai / filterNguon | change | filter | VariableQuery.loaiBienSo / nguonDuLieu | LOADED (filtered) | — |
-| searchInput | input | filter (debounce) | VariableQuery.q | LOADED (filtered) | — |
-| filterRunBtn | click | apply filter | GET /settings/form/variables | LOADING → LOADED | — |
-| variableGrid | select | load | — | EDIT_MODE (prefill) | — |
-| addVariableBtn | click | create mode | — | CREATE_MODE | — |
-| rowEditBtn | click | edit mode | — | EDIT_MODE | — |
-| rowDeleteBtn | click | delete | DELETE /settings/form/variables/:maBienSo | confirm → LOADED | frm101_error_in_use |
-| formSaveBtn | click | save | POST/PUT /settings/form/variables | SAVING → LOADED | frm101_saving |
-| formCancelBtn | click | discard | — | LOADED | — |
-
-**UI detail (field-level):**
-
-- Selection trong Z-SUB grid → EDIT_MODE, bind dữ liệu vào Z-WORK form (R29: single selection → load/edit).
-- [PRI Thêm biến] (Z-CMD) → CREATE_MODE, clear form Z-WORK.
-- [PRI Lưu] / [SEC Hủy] (Z-WORK) → quay về LOADED, refresh grid Z-SUB.
-- [PRI Lưu] disabled khi validation fails (trùng mã biến, thiếu trường bắt buộc).
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|-----------------|-------------|------------------|
-| Filter: Loại select | ALGO-FRM101-001 | `VariableQuery.loaiBienSo` |
-| Filter: Nguồn select | ALGO-FRM101-002 | `VariableQuery.nguonDuLieu` |
-| Filter: Tìm kiếm input | ALGO-FRM101-003 | `VariableQuery.q` |
-| Filter: RUN Filter button | ALGO-FRM101-004 | `GET /settings/form/variables` (trigger filter) |
-| Grid: Mã biến column | ALGO-FRM101-005 | VariableDTO.maBienSo |
-| Grid: Tên hiển thị column | ALGO-FRM101-006 | VariableDTO.tenBienSo |
-| Grid: Kiểu column | ALGO-FRM101-007 | VariableDTO.loaiBienSo |
-| Grid: Nguồn column | ALGO-FRM101-008 | VariableDTO.nguonDuLieu |
-| Grid: Đơn vị column | ALGO-FRM101-009 | VariableDTO.donVi |
-| Grid: Công thức column | ALGO-FRM101-010 | VariableDTO.congThucNguon |
-| Grid: Giá trị hiện tại column | ALGO-FRM101-011 | VariableDTO.giaTriHienTai |
-| Grid: Kỳ hiện tại column | ALGO-FRM101-012 | VariableDTO.kyHienTai |
-| Form: Mã biến input | ALGO-FRM101-013 | CreateVariableCommand.maBienSo |
-| Form: Tên hiển thị input | ALGO-FRM101-014 | CreateVariableCommand.tenBienSo |
-| Form: Kiểu select | ALGO-FRM101-015 | CreateVariableCommand.loaiBienSo |
-| Form: Nguồn select | ALGO-FRM101-016 | CreateVariableCommand.nguonDuLieu |
-| Form: Đơn vị select | ALGO-FRM101-017 | CreateVariableCommand.donVi |
-| Form: Công thức input | ALGO-FRM101-018 | CreateVariableCommand.congThucNguon |
-| Form: Mô tả input | ALGO-FRM101-019 | CreateVariableCommand.moTa |
-| Thêm biến btn | ALGO-FRM101-020 | Create mode |
-| Sửa btn (row) | ALGO-FRM101-021 | Edit mode → UpdateVariableCommand |
-| Xóa btn (row) | ALGO-FRM101-022 | DeleteVariableCommand |
-| Refresh btn | ALGO-FRM101-023 | POST /settings/form/variables/refresh |
 
 ## 5. Trường & control
 

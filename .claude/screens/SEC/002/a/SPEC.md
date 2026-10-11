@@ -50,145 +50,68 @@ Xem chi tiết một chứng khoán — KPI strip (giá, thay đổi, KLGD, vố
 | Z-WORK | Center | Tab bar (Tổng quan/Biểu đồ/Thống kê/Sự kiện DN) + tab panels | R07 |
 | Z-AUX | — | Không dùng | — |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+### 4.3 Wireframe
 
-```text
-┌─ Z-CMD ─────────────────────────────────────────────────────┐
-│ [← Back] "VNM — Vinamilk"   [HOSE] [FMCG] [Cổ phiếu]   [☆ Watchlist] │
-├─ Z-SUB ─────────────────────────────────────────────────────┤
-│ [Giá 85.000] [Thay đổi +0.59%] [KLGD 2.5M] [Vốn hóa 45.2T]        │
-│ Bid 84.900 / Ask 85.100 · Beta 0.95 · 52W: 72.000–98.500 · Cổ tức 4.2% │
-├─ Z-WORK ─────────────────────────────────────────────────────┤
-│ [Tổng quan] [Biểu đồ] [Thống kê] [Sự kiện DN]        ← tab bar  │
-│ ┌─ TAB: TỔNG QUAN (default) ────────────────────────────┐ │
-│ │ Key Statistics Grid:                                    │ │
-│ │ [Mở cửa 84.500] [Cao nhất 85.500] [Thấp nhất 84.200]  │ │
-│ │ [KLGD 2.5M] [KLGD TB 3.1M] [Vốn hóa 45.2T]            │ │
-│ │ [P/E 18.5] [P/B 3.2] [P/S 2.1] [EV/EBITDA 12.4]       │ │
-│ │ [EPS 4.594] [Cổ tức 4.2%] [Beta 0.95] [52W 72.000–98.500] │ │
-│ │ Giới thiệu: Vinamilk là công ty sữa lớn nhất Việt Nam... │ │
-│ └──────────────────────────────────────────────────────────────┘ │
-│ Tab Biểu đồ → SEC-002b (price chart, lazy-loaded)                  │
-│ Tab Thống kê: Valuation (P/E, P/B, P/S, EV/EBITDA) + Profitability (biên LN, ROE, ROA, ROIC) + Financial health (Nợ/Vốn, hệ số thanh toán) │
-│ Tab Sự kiện DN: Cổ tức · Tách CP · Quyền mua · Sáp nhập · Tách DN (CorporateActionType) │
-└──────────────────────────────────────────────────────────────────────────┘
-
-EMPTY STATE: "Không tìm thấy chứng khoán" (security not found)
-ERROR STATE: "Đã xảy ra lỗi. [Thử lại]"
-LOADING STATE: Skeleton KPI strip (4 cards) + tab bar skeleton
+```
+FULL SCREEN (SDL-A / T2 / D1 — Detail density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [← Quay lai]  "VNM — Vinamilk"        [HOSE] [FMCG] [Co phieu]  [☆ Watchlist] │
+│   ↑ badges · ★ = in watchlist · ☆ = not in watchlist                          │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ KPI STRIP:                                                                     │
+│ [Gia: 85.000] [Thay doi: +0.59% 🟢] [KLGD: 2.5M] [Von hoa: 45.2T]      │
+│ Bid 84.900 / Ask 85.100  ·  Beta 0.95  ·  52W: 72.000–98.500  ·  Co tuc 4.2% │
+│ 🟢 = positive change · 🔴 = negative change                                    │
+├─ Z-WORK Tabs ──────────────────────────────────────────────────────────────────┤
+│ [Tong quan ▼] | [Bieu do] | [Thong ke] | [Su kien DN]    ← tab strip      │
+│                                                                              │
+│ ┌─ TAB: TONG QUAN (default) ──────────────────────────────────────────────┐    │
+│ │                                                                              │    │
+│ │ Key Statistics Grid:                                                          │    │
+│ │ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐     │    │
+│ │ │ Mo cua       │ │ Cao nhat     │ │ Thap nhat   │ │ Gia cua     │     │    │
+│ │ │  84.500     │ │  85.500     │ │  84.200     │ │  84.450     │     │    │
+│ │ └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘     │    │
+│ │ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐     │    │
+│ │ │ KLGD         │ │ KLGD TB      │ │ Von hoa     │ │ P/E         │     │    │
+│ │ │  2.5M       │ │  3.1M       │ │  45.2T     │ │  18.5x     │     │    │
+│ │ └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘     │    │
+│ │ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐     │    │
+│ │ │ P/B          │ │ P/S          │ │ EV/EBITDA   │ │ EPS         │     │    │
+│ │ │   3.2x      │ │   2.1x      │ │  12.4x     │ │  4.594     │     │    │
+│ │ └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘     │    │
+│ │                                                                              │    │
+│ │ Gioi thieu: Vinamilk la cong ty sua lon nhat Viet Nam...                      │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: BIEU DO ──────────────────────────────────────────────────────────┐    │
+│ │ SEC-002b (lazy-loaded) → see SEC-002B SPEC                             │    │
+│ │ Price chart: candlestick / line · time range: 1D/1W/1M/3M/6M/1Y/All │    │
+│ │ Chart tab loaded on demand (not on parent mount)                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: THONG KE ────────────────────────────────────────────────────────┐    │
+│ │ Valuation: P/E · P/B · P/S · EV/EBITDA                                   │    │
+│ │ Profitability: Bien LN rong · ROE · ROA · ROIC                           │    │
+│ │ Financial Health: No/Von · He so thanh toan                                │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: SU KIEN DN ──────────────────────────────────────────────────────┐    │
+│ │ [Cot tuc ▼] [Tach CP] [Quyen mua] [Sap nhap] [Tach DN]                │    │
+│ │ CorporateActionType filter chips                                           │    │
+│ │ List: Ngay | Loai | Chi tiet | Ma thuc hien | Gia tri                   │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Tab structure (4 tabs, default = Tổng quan) — domain §6.1 #17–20:**
-
-| Tab | Content | Child Screen | DTO |
-|-----|---------|--------------|-----|
-| Tổng quan (default) | Key statistics grid (OHLC, volume, valuation) + About Company | inline (SEC-002a) | `SecurityDetailDTO` |
-| Biểu đồ | Price chart + period returns | SEC-002b (lazy) | `PriceHistoryDTO[]` |
-| Thống kê | Valuation + Profitability + Financial health | inline (SEC-002a) | `SecurityStatisticsDTO`, `ValuationMetricsDTO` |
-| Sự kiện DN | Corporate actions (Cổ tức/Tách CP/Quyền mua/Sáp nhập/Tách DN) | inline (SEC-002a) | `CorporateActionDTO[]` |
-
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| backBtn | Z-CMD | [← NAV] | — | S | always |
-| securityHeader | Z-CMD | display | — | M | LOADED |
-| symbolBadge | Z-CMD | badge | — | S | LOADED |
-| exchangeBadge | Z-CMD | badge | — | S | LOADED |
-| sectorBadge | Z-CMD | badge | — | S | LOADED |
-| assetClassBadge | Z-CMD | badge | — | S | LOADED |
-| watchlistToggle | Z-CMD | [☆]/[★] | — | S | LOADED, Edit right (UC-SEC-001/002) |
-| kpiStrip | Z-SUB | KPI group | — | L | LOADED |
-| kpiCurrentPrice | Z-SUB | KPI card money | — | M | LOADED |
-| kpiDayChange | Z-SUB | KPI card signed money | — | M | LOADED |
-| kpiDayChangePercent | Z-SUB | KPI card signed % | — | M | LOADED (color +/-) |
-| kpiVolume | Z-SUB | KPI card number | — | M | LOADED |
-| kpiMarketCap | Z-SUB | KPI card money | — | M | LOADED |
-| bidAskDisplay | Z-SUB | display | — | M | LOADED |
-| betaKpi | Z-SUB | display | — | S | LOADED |
-| week52Range | Z-SUB | display | — | M | LOADED |
-| dividendYieldKpi | Z-SUB | display | — | S | LOADED |
-| tabBar | Z-WORK | [Tabs] | — | M | always |
-| tabTongQuan | Z-WORK | tab panel | — | XL | LOADED (default) |
-| tabBieuDo | Z-WORK | tab panel | — | XL | LOADED (→ SEC-002b) |
-| tabThongKe | Z-WORK | tab panel | — | XL | LOADED (inline) |
-| tabSuKienDN | Z-WORK | tab panel | — | XL | LOADED (inline) |
-| openPrice | Z-WORK | metric | — | S | LOADED (Tổng quan) |
-| highPrice | Z-WORK | metric | — | S | LOADED (Tổng quan) |
-| lowPrice | Z-WORK | metric | — | S | LOADED (Tổng quan) |
-| volumeKpi | Z-WORK | metric | — | S | LOADED (Tổng quan) |
-| marketCapKpi | Z-WORK | metric | — | S | LOADED (Tổng quan) |
-| peKpi | Z-WORK | metric | — | S | LOADED (Thống kê) |
-| pbKpi | Z-WORK | metric | — | S | LOADED (Thống kê) |
-| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING |
-| emptyState | Z-WORK | empty | — | — | NOT_FOUND |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| backBtn | click | navigate | — | SEC-001 | — |
-| watchlistToggle | click | add/remove | UC-SEC-001 / UC-SEC-002 (Watchlist AR — SEC-001 domain) | LOADED | BR-SEC-005 duplicate warning |
-| tabBar | click | switch tab | UC-SEC002A-001/002/003 | TAB_SWITCHING → LOADED | — |
-| tabBieuDo | click | lazy load chart | UC-SEC002A-002 (getPriceHistory) | TAB_SWITCHING → LOADED (SEC-002b) | — |
-| bidAskDisplay | live | subscribe quote | UC-SEC002A-006 (subscribeQuote) | PRICE_UPDATING | — |
-| retryBtn | click | refetch | UC-SEC002A-001 | LOADING | — |
-
-### 4.6 Exceptions
-
-
-
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Price | PriceQuoteVO.currentPrice | Must be > 0 (BR-SEC002A-01) |
-| Bid/Ask spread | QuoteVO.bid/ask | bid < ask enforced per BR-SEC002A-02 |
-| Volume | OHLCVBarVO.volume | Today's trading volume |
-| Market Cap | ValuationMetricsVO.marketCap | shares × price |
-| P/E ratio | ValuationMetricsVO.peRatio | price / EPS per BC-6 |
-| P/B ratio | ValuationMetricsVO.pbRatio | price / bookValue per BC-6 |
-| P/S ratio | ValuationMetricsVO.psRatio | price / revenuePerShare per BC-6 |
-| EV/EBITDA | ValuationMetricsVO.evEbitda | enterpriseValue / EBITDA per BC-6 |
-| EPS | ValuationMetricsVO.eps | earningsPerShare per BC-6 |
-| Dividend Yield | ValuationMetricsVO.dividendYield | dividend / price × 100 per BC-6 |
-| Beta | SecurityStatisticsVO.beta | Cov(Rp,Rm)/Var(Rm) per BC-15 |
-| 52W range | PriceQuoteVO.high52w / low52w | 52-week high/low |
-| Watchlist toggle | SEC-003 Watchlist AR | Add/remove from watchlist |
-| Corporate actions tab | CorporateActionVO | Dividend, stock split, rights issue, M&A, spin-off |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Price | currentPrice | SecurityDetailDTO.currentPrice |
-| Bid/Ask | bid/ask | QuoteDTO.bid/ask |
-| Market Cap | marketCap | ValuationMetricsDTO.marketCap |
-| P/E | peRatio | ValuationMetricsDTO.peRatio |
-| P/B | pbRatio | ValuationMetricsDTO.pbRatio |
-| EV/EBITDA | evEbitda | ValuationMetricsDTO.evEbitda |
-| Beta | beta | SecurityDetailDTO.beta |
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Header (symbol/name/badges) | ALGO-SEC-002 | `SecurityDetailDTO.symbol/name/exchangeId/sectorId/assetClassId` |
-| KPI: Giá | ALGO-SEC-002 | `SecurityDetailDTO.currentPrice` (BC-6, BR-SEC002A-01) |
-| KPI: Thay đổi | ALGO-SEC-002 | `SecurityDetailDTO.dayChange` / `dayChangePercent` (BR-SEC002A-07) |
-| KPI: KLGD | ALGO-SEC-002 | `SecurityDetailDTO.volume` (BR-SEC002A-04) |
-| KPI: Vốn hóa | ALGO-SEC-004 | `ValuationMetricsDTO.marketCap` (BR-SEC002A-06) |
-| Bid/Ask display | ALGO-SEC-002 | `QuoteDTO.bid/ask/bidSize/askSize` (BR-SEC002A-02) |
-| Beta KPI | ALGO-SEC-002 | `SecurityDetailDTO.beta` (BC-15, BR-SEC002A-08) |
-| 52W Range | ALGO-SEC-002 | `SecurityDetailDTO.week52High/week52Low` |
-| Cổ tức KPI | ALGO-SEC-002 | `SecurityDetailDTO.dividendYield/annualDividend/payoutRatio` |
-| Tab Tổng quan: OHLC + valuation grid | ALGO-SEC-002 / ALGO-SEC-004 | `SecurityDetailDTO` (open/high/low, pe/pb/ps/eps/evEbitda) |
-| Tab Biểu đồ | ALGO-SEC-003 | `PriceHistoryDTO[]` (OHLCV → SEC-002b) |
-| Tab Thống kê | ALGO-SEC-004 | `SecurityStatisticsDTO` + `ValuationMetricsDTO` |
-| Tab Sự kiện DN | ALGO-SEC-005 | `CorporateActionDTO[]` |
-| Watchlist toggle | ALGO-SEC-004/005 (SEC-001 domain) | POST/DELETE /api/watchlist |
-
-
+**Behavior annotations:**
+- 🟢 Thay doi positive → green
+- 🔴 Thay doi negative → red
+- ★ = in watchlist · ☆ = not in watchlist → toggle on click
+- Bid/Ask spread = visible always
+- 52W = high/low over 52 weeks
+- P/E, P/B, P/S = market multiples (BC-6)
+- Chart tab = SEC-002B (lazy loaded, separate SPEC)
 
 
 ## 5. Result DTO / View Model

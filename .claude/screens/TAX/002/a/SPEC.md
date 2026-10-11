@@ -56,127 +56,53 @@ Xem báo cáo thuế theo năm — tổng hợp giá bán chứng khoán và thu
 | Z-WORK | Tax Lots Summary table (8 cột) | taxLotsTable + lotSymbol…lotHoldingTerm |
 | Z-FB | Loading / error feedback | loadingState, errorState |
 
-### 4.3 ASCII wireframe
+### 4.3 Wireframe
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ Header: "Báo cáo thuế"   Năm: [2026 ▼] [Tạo báo cáo] [Xuất PDF] [Xuất Excel] │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ KPI Summary (TT 111/2013 Điều 11.b.2 — 0.1% on gross proceeds)             │
-│ ┌────────────────┬────────────────┬──────────────┬────────────┬────────────┐ │
-│ │ Tổng giá bán   │ Tổng giá mua   │ Thuế TNCN    │ Thuế đã nộp│ Còn phải  │ │
-│ │ 10.000.000.000 │ 9.500.000.000  │  10.000.000  │  5.000.000 │ 5.000.000 │ │
-│ └────────────────┴────────────────┴──────────────┴────────────┴────────────┘ │
-│ Công thức: TNCN = Σ(Giá bán) × 0.1% — TT 111/2013 Điều 11.b.2              │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ Tax Lots Summary (TT 111/2013 Điều 10 — holding term classification)        │
-│ ┌────────┬────────────┬────────────┬─────────┬────────────┬────────────┬───────────┬──────────┐ │
-│ │ Mã CK  │ Ngày mua   │ Ngày bán   │ Số lượng│ Giá vốn   │ Giá bán    │ Lãi/Lỗ    │ Kỳ hạn   │ │
-│ ├────────┼────────────┼────────────┼─────────┼────────────┼────────────┼───────────┼──────────┤ │
-│ │ VNM    │ 15/01/2026 │ 10/03/2026 │ 1.000   │ 95.000.000 │100.000.000 │ +5.000.000│ Ngắn hạn │ │
-│ └────────┴────────────┴────────────┴─────────┴────────────┴────────────┴───────────┴──────────┘ │
-│ (empty state: "Chưa có dữ liệu" khi không có lot nào đã bán trong năm)        │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ [loadingState: Đang tải...] / [errorState: Đã xảy ra lỗi + Thử lại]          │
-└──────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ "Bao cao thue"   [Tai]  [In]  [Xuat PDF]                                │
+│ Ky: [Q2-2026 ▼]   DN: [Cty TNHH ABC ▼]                                  │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ TAX REPORT PREVIEW ──────────────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │                    BAO CAO QUYET TOAN THUE THU NHAP DOANH NGHIEP          │    │
+│ │                         Ky Q2-2026 (01/04 - 30/06/2026)                   │    │
+│ │                         Cty TNHH ABC — MST: 0123456789                    │    │
+│ │                                                                          │    │
+│ │ ┌─ PART A: TAX LIABILITY ─────────────────────────────────────────────┐  │    │
+│ │ │ Tong doanh thu:              |  500.000.000.000 VND                 │  │    │
+│ │ │ Tong chi phi:               | (350.000.000.000) VND                │  │    │
+│ │ │ Loi nhuan truoc thue:       |  150.000.000.000 VND                │  │    │
+│ │ │ Thue suat (%):             |       20%                            │  │    │
+│ │ │───────────────────────────────────────────────────────────────────│  │    │
+│ │ │ Thue TNDN phai nap:        |   30.000.000.000 VND                │  │    │
+│ │ │ Da nop:                   |  (25.000.000.000) VND                │  │    │
+│ │ │───────────────────────────────────────────────────────────────────│  │    │
+│ │ │ Con phai nap:               |    5.000.000.000 VND 🔴             │  │    │
+│ │ │ 🔴 = con phai nap > 0 (must pay additional tax)                   │  │    │
+│ │ └────────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                          │    │
+│ │ ┌─ PART B: TAX WITHHOLDING ────────────────────────────────────────┐  │    │
+│ │ │ TNCN da khau tru:          |   2.000.000.000 VND                │  │    │
+│ │ │ TNCN da nop:               |  (1.500.000.000) VND               │  │    │
+│ │ │ Con phai nap:               |     500.000.000 VND                │  │    │
+│ │ └────────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ 🔴 = con phai nap > 0 (additional tax due)                                  │
+│ ✅ = da nop > thue phai nap (overpaid, refund possible)                     │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**KPI nguồn (per domain §4 TaxReportVO + BR-TAX002A-01):**
-- `Tổng giá bán` (totalGrossProceeds): Σ(gia trị bán) — gross proceeds
-- `Tổng giá mua` (totalCostBasis): Σ(giá trị mua) — cost basis
-- `Thuế TNCN` (taxLiability): Σ(proceeds) × 0.1% — TT 111/2013 Điều 11.b.2 (on gross proceeds, NOT gains)
-- `Thuế đã nộp` (paidTax): từ TaxPayment
-- `Còn phải nộp` (outstandingTax): taxLiability − paidTax
+**Behavior annotations:**
+- 🔴 Con phai nap > 0 = additional tax due
+- ✅ Da nop > Thue phai nap = overpaid, refund possible
+- Part A = TNDN · Part B = TNCN withholding
+- Thue TNDN = (Doanh thu - Chi phi) × 20% (or model rate from SYS-102)
 
-### 4.4 Slot Sheet (23 slots — matches domain §6.1)
-
-| # | Slot | Type | Zone | Label vi |
-|---|---|---|---|---|
-| 1 | taxReportForm | FORM | Z-CMD | Form báo cáo (cụm year + generate) |
-| 2 | taxYearSelect | SELECT | Z-CMD | Năm thuế |
-| 3 | generateReportBtn | COMMAND | Z-CMD | Tạo báo cáo |
-| 4 | reportSummary | DISPLAY | Z-KPI | Tổng hợp báo cáo |
-| 5 | totalGrossProceeds | DISPLAY | Z-KPI | Tổng giá bán |
-| 6 | totalCostBasis | DISPLAY | Z-KPI | Tổng giá mua |
-| 7 | taxLiability | DISPLAY | Z-KPI | Thuế phải nộp |
-| 8 | taxLiabilityFormula | DISPLAY | Z-KPI | Công thức thuế |
-| 9 | paidTax | DISPLAY | Z-KPI | Thuế đã nộp |
-| 10 | outstandingTax | DISPLAY | Z-KPI | Thuế còn phải nộp |
-| 11 | taxLotsTable | TABLE | Z-WORK | Bảng lô thuế |
-| 12 | lotSymbol | TABLE-COL | Z-WORK | Mã CK |
-| 13 | lotAcquisitionDate | TABLE-COL | Z-WORK | Ngày mua |
-| 14 | lotDisposalDate | TABLE-COL | Z-WORK | Ngày bán |
-| 15 | lotQuantity | TABLE-COL | Z-WORK | Số lượng |
-| 16 | lotCostBasis | TABLE-COL | Z-WORK | Giá vốn |
-| 17 | lotProceeds | TABLE-COL | Z-WORK | Giá bán |
-| 18 | lotCapitalGain | TABLE-COL | Z-WORK | Lãi/Lỗ |
-| 19 | lotHoldingTerm | TABLE-COL | Z-WORK | Kỳ hạn (Badge) |
-| 20 | exportPdfBtn | COMMAND | Z-CMD | Xuất PDF |
-| 21 | exportXlsxBtn | COMMAND | Z-CMD | Xuất Excel |
-| 22 | loadingState | FEEDBACK | Z-FB | Đang tải |
-| 23 | errorState | FEEDBACK | Z-FB | Lỗi + retry |
-
-### 4.5 Binding Sheet
-
-| Slot | Binds to | Direction | Source |
-|---|---|---|---|
-| taxYearSelect | TaxReportDTO.taxYear | ↕ | year param — ReportPeriodSelected event |
-| generateReportBtn | POST /api/tax/report/generate | → | UC-TAX002A-001 → TaxReportGenerated |
-| reportSummary | TaxReportDTO | ← | GET /api/tax/report?year= |
-| totalGrossProceeds | TaxReportDTO.totalGrossProceeds | ← | Σ(proceeds) |
-| totalCostBasis | TaxReportDTO.totalCostBasis | ← | Σ(cost basis) |
-| taxLiability | TaxReportDTO.taxLiability | ← | totalProceeds × 0.001 (BR-TAX002A-01) |
-| taxLiabilityFormula | — (static display) | — | "TNCN = Σ(Giá bán) × 0.1%" |
-| paidTax | TaxReportDTO.paidTax | ← | TaxPayment |
-| outstandingTax | TaxReportDTO.outstandingTax | ← | taxLiability − paidTax |
-| taxLotsTable | TaxLotSummaryDTO[] | ← | GET /api/tax/lots?year= (UC-TAX002A-002) |
-| lotSymbol…lotHoldingTerm | TaxLotSummaryDTO.{symbol,acquisitionDate,disposalDate,quantity,costBasis,proceeds,capitalGain,holdingTerm} | ← | 8 cột |
-| exportPdfBtn | GET /api/tax/report/{reportId}/export/pdf | → | UC-TAX002A-003 → TaxReportExported |
-| exportXlsxBtn | GET /api/tax/report/{reportId}/export/xlsx | → | UC-TAX002A-004 → TaxReportExported |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | totalGrossProceeds #5 | BC-12 Tax / Cost of Capital | Gross proceeds base — TT 111/2013 Điều 11.b.2 tax base (Σ proceeds), BR-TAX002A-01 |
-| 2 | taxLiability #7 + taxLiabilityFormula #8 | BC-12 + TT 111/2013/TT-BTC Điều 11.b.2 | taxLiability = totalProceeds × 0.001 — 0.1% securities tax on gross proceeds (NOT gains) |
-| 3 | paidTax #9 + outstandingTax #10 | BC-12 / internal policy | Tax payment tracking; outstandingTax = taxLiability − paidTax |
-| 4 | lotCostBasis #16 + lotProceeds #17 + lotCapitalGain #18 | BC-12 | Per-lot capital gain = proceeds − cost basis (TT 111/2013 Điều 11.b.2 lineage) |
-| 5 | lotHoldingTerm #19 | BC-12 + TT 111/2013 Điều 10 | SHORT_TERM < 12 tháng / LONG_TERM ≥ 12 tháng (classification — domain §4 note: không áp dụng cho VN CK) |
-| 6 | taxLotsTable #11 | BC-12 / internal policy | Scope filters: listed-only (BR-TAX002A-02), closed-only (BR-TAX002A-03/07); wash sale disallowance (BR-TAX002A-04) |
-| 7 | exportPdfBtn #20 + exportXlsxBtn #21 | BC-12 / internal policy | Export artifacts for tax filing submission |
-| 8 | — (regulation row) | TT 111/2013/TT-BTC | Điều 11.b.2: TNCN 0.1% trên tổng giá trị bán chứng khoán (verified via CORRECTION 2026-10-06); Điều 10: holding term classification |
-
-
-
-
-
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Tong gia ban (totalGrossProceeds) | TaxReportVO.totalGrossProceeds | Σ(gia tri ban) -- gross proceeds per TT 111/2013 |
-| Tong gia mua (totalCostBasis) | TaxReportVO.totalCostBasis | Σ(gia tri mua) -- cost basis |
-| Thue TNCN | TaxLiabilityVO | Σ(proceeds) × 0.001 -- 0.1% on gross proceeds (NOT gains), TT 111/2013 Đieu 11.b.2 |
-| Thue da nop | paidTax | From TaxPayment entity |
-| Con phai nop | outstandingTax | taxLiability - paidTax |
-| Lot holding term | HoldingTerm enum | SHORT_TERM < 12 months; LONG_TERM >= 12 months |
-| Export PDF / Excel | TaxReport aggregate | Generate from closed tax lots for selected year |
-| Wash sale disallowed | BR-TAX002A-04 | Losses on wash sale positions are disallowed |
-| Scope: listed securities only | BR-TAX002A-02 | Only listed securities subject to TNCN |
-| Scope: closed lots only | BR-TAX002A-03/07 | Only lots disposed in the selected year |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Tong gia ban | totalGrossProceeds | TaxReportDTO.totalGrossProceeds |
-| Tong gia mua | totalCostBasis | TaxReportDTO.totalCostBasis |
-| Thue TNCN | taxLiability | TaxReportDTO.taxLiability = totalProceeds × 0.001 |
-| Thue da nop | paidTax | TaxReportDTO.paidTax |
-| Con phai nop | outstandingTax | TaxReportDTO.outstandingTax = taxLiability - paidTax |
-| Lot: Ky han | holdingTerm | TaxLotSummaryDTO.holdingTerm |
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (33 keys per file)
 

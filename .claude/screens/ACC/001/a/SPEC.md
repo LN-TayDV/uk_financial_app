@@ -59,144 +59,59 @@ Mục tiêu: Cho phép nhà phân tích tài chính và quản lý tiền mặt 
 
 > **Rationale (SDL R05/R27):** Period selector và filter controls thuộc **Work/Aux** vì chúng phục vụ việc lọc dữ liệu trong Z-WORK (table/charts), không phải command-level action. Z-CMD chỉ chứa các hành động screen-level: điều hướng, xuất, làm mới.
 
-### 4.3 ASCII Wireframe
+### 4.3 Wireframe
+
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
-│ [NAV Trang chủ]                                    [PRI Xuất Excel] [SEC Làm mới] │
-├─ Z-SUB ─────────────────────────────────────────────────────────────┤
-│ [Tiền vào 127.5 tỷ] [Tiền ra 89.0 tỷ] [Cân đối 38.5 tỷ] [Ngưỡng an toàn 120 tỷ]  │
-│ Tooltip Ngưỡng: "Mức tiền mặt tối thiểu theo chính sách rủi ro"                │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-WORK:                                                              │
-│                                                                      │
-│ ┌─ TABS ──────────────────────────────────────────────────────────┐ │
-│ │ {Danh sách} | Phân bổ | Xu hướng                               │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Danh sách (default active) ──────────────────────────────┐ │
-│ │ Z-AUX: FILTER BAR                                              │ │
-│ │ Period: [Q3-2026 ▼]  [← Trước] [Tiếp →]                        │ │
-│ │ [Danh mục ▼] [Trạng thái ▼] [Loại ▼] [Từ ngày] [Đến ngày]     │ │
-│ │ [Tất cả] [Hoàn thành] [Chờ xử lý] [Vi phạm] [Thất bại] ← chips │ │
-│ │ [Áp dụng] [Xóa]                                                │ │
-│ │                                                                  │ │
-│ │ ┌─ TABLE ─────────────────────────────────────────────────────┐ │ │
-│ │ │ □ │ Ngày │ Mã CT │ Loại │ Danh mục │ Số tiền │ Ròng │ Tích lũy │ Trạng thái │ Hành động │ │
-│ │ │ ☑ │2026-08│NAP-001│Vào │ HĐ │ +45.0 │ +45 │ 145.2 │ Hoàn thành │ [Sửa] │ │
-│ │ │ □ │2026-08│WIT-001│Ra │ ĐT │ -12.5 │ -12 │ 132.7 │ Chờ xử lý │ [Sửa] │ │
-│ │ │ ☐ │2026-08│NAP-002│Vào │ Tài chính │ +22.0 │ +22 │ 154.7 │ Hoàn thành │ [Sửa] │ │
-│ │ └──────────────────────────────────────────────────────────────────┘ │
-│ │                                                                  │ │
-│ │ [Trang 1/5] [⏮ Đầu] [Trước] [1] [2] [3] [4] [5] [Tiếp] [⏭ Cuối] [Kích thước: 50 ▼] │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Phân bổ (stacked bar chart) ─────────────────────────────┐ │
-│ │ Z-AUX: [Chế độ xem ▼: Stacked/Grouped] [Chỉ inflow/outflow]    │ │
-│ │ Chart: Stacked bar — Operating / Investing / Financing         │ │
-│ │ Legend: INFLOW (xanh) / OUTFLOW (đỏ) per category              │ │
-│ │ Tooltip: category + inflow + outflow + net + % total           │ │
-│ │ Click bar → filter table Tab Danh sách to that category        │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TAB: Xu hướng (line chart) ────────────────────────────────────┐ │
-│ │ Chart: Line — cumulative balance over time + safety threshold   │ │
-│ │ Red markLine at breach date (25/08/2026) + breach depth label   │ │
-│ │ Tooltip: date + inflow + outflow + cumulative + breach status   │ │
-│ │ Zoom/pan enabled; reset zoom button                              │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / T1 / D1 — Master-detail density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Trang chu]  "Chi tiet tai khoan"       [Nap tien]  [Rut tien]  [Xuat Excel] │
+│ So TK: [1121 - Tien gui VND ▼]                                                      │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ KPI STRIP:                                                                     │
+│ [Tong thu vao: 127.5 Ty] [Tong chi ra: 89.0 Ty] [Can doi: 38.5 Ty] [Nguong AT: 120 Ty] │
+│ 🔴 Can doi < Nguong → red badge (BR-ACC-001-09)                              │
+├─ Z-WORK Tabs ──────────────────────────────────────────────────────────────────┤
+│ [Danh sach ▼] | [Phan bo] | [Xu huong]                    ← tab strip      │
+│                                                                              │
+│ ┌─ TAB: DANH SACH (default) ────────────────────────────────────────────┐    │
+│ │                                                                              │    │
+│ │ Z-AUX (filter bar inside Z-WORK):                                         │    │
+│ │ Ky: [Q3-2026 ▼] [← Q2-2026] [Q4-2026 →]   Dn: [Tat ca ▼]  [Trang thai: Tat ca ▼]  [Loai: Tat ca ▼]  [Tu ngay] [Den ngay]  [Ap dung] [Xoa] │    │
+│ │                                                                              │    │
+│ │ ┌─ TRANSACTIONS TABLE (nts-t-grid, scroll ngang) ───────────────────┐  │    │
+│ │ │ Ngay    | Ma KT | Nhan VN        | Doi tuong       | Thu   | Chi  | So du | Trang thai   | Chung tu |    │    │
+│ │ │─────────┼────────┼─────────────────┼─────────────────┼────────┼────────┼────────┼───────────────┼──────────│    │    │
+│ │ │ 30/06/26│ 1121  │ Tien gui ngan hang │ NH Vietcombank│ +50.0M│      │+188.5M│ Da ghi nhan│ GD-001  │    │    │
+│ │ │ 28/06/26│ 1121  │ Thanh toan KH    │ Cty TNHH ABC  │       │-10.0M │+138.5M│ Da ghi nhan│ GD-002  │    │    │
+│ │ │ 25/06/26│ 1121  │ Chi tra nha cung │ NCC-X          │       │ -5.0M │+148.5M│ Cho duyet │  ⏳    │    │    │
+│ │ │ 20/06/26│ 1121  │ Thu hoan BH      │ Bao hiem BHV  │+15.0M │       │+153.5M│ Da ghi nhan│ GD-003  │    │    │
+│ │ └─────────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                              │    │
+│ │ 🔴 Chi tra = red (money out) · 🟢 Thu vao = green (money in)             │    │    │
+│ │ ⏳ Cho duyet = pending approval (amber) · ✅ Da ghi nhan = posted          │    │    │
+│ │ Click row → open GD-102 detail modal (ACC-002A)                             │    │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: PHAN BO ───────────────────────────────────────────────────────┐    │
+│ │ Stacked bar: thu vao / chi ra per category over time                       │    │
+│ │ X-axis: months · Y-axis: Tỷ dong · Color: thu (green) / chi (red)       │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: XU HUONG ───────────────────────────────────────────────────────┐    │
+│ │ Line chart: so du over time + threshold line (Nguong an toan)              │    │
+│ │ 🔴 below threshold → red zone                                               │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| navHomeBtn | Z-CMD | [NAV] | ✓ | S | Always |
-| exportBtn | Z-CMD | [PRI] | ✓ | S | Always (CFO, GD) |
-| refreshBtn | Z-CMD | [SEC] | ✓ | S | Always |
-| kpiInflow | Z-SUB | KPI số | — | M | LOADED |
-| kpiOutflow | Z-SUB | KPI số | — | M | LOADED |
-| kpiNetFlow | Z-SUB | KPI số | — | M | LOADED |
-| kpiThreshold | Z-SUB | KPI số | — | M | LOADED |
-| kpiThresholdTooltip | Z-SUB | tooltip | — | S | Hover |
-| tabs | Z-WORK | {Tabs} | ✓ | L | LOADED |
-| periodSelector | Z-AUX | [▼____] | ✓ | M | Tab Danh sách active |
-| prevPeriodBtn | Z-AUX | [NAV] | — | S | Has prev period |
-| nextPeriodBtn | Z-AUX | [NAV] | — | S | Has next period |
-| categoryFilter | Z-AUX | [▼____] multi | — | M | Tab Danh sách active |
-| statusFilter | Z-AUX | [▼____] multi | — | M | Tab Danh sách active |
-| typeFilter | Z-AUX | [▼____] multi | — | M | Tab Danh sách active |
-| dateFrom | Z-AUX | [__] | — | M | Tab Danh sách active |
-| dateTo | Z-AUX | [__] | — | M | Tab Danh sách active |
-| filterChips | Z-AUX | chip group | — | M | Tab Danh sách active |
-| filterApplyBtn | Z-AUX | [PRI] | — | S | Any filter changed |
-| filterClearBtn | Z-AUX | [SEC] | — | S | Any filter active |
-| movementsTable | Z-WORK | TABLE | — | L | Tab Danh sách active + LOADED |
-| tableRowSelect | Z-WORK | ☐ | — | — | Row clickable |
-| colDate | Z-WORK | [__] | — | S | — |
-| colReference | Z-WORK | [______] | — | M | — |
-| colType | Z-WORK | [▼____] | — | S | — |
-| colCategory | Z-WORK | [______] | — | M | — |
-| colAmount | Z-WORK | [__] | — | M | — |
-| colNetAmount | Z-WORK | [__] | — | M | — |
-| colCumulative | Z-WORK | [__] | — | M | — |
-| colStatus | Z-WORK | badge | — | S | — |
-| colActionEdit | Z-WORK | [SEC] | — | S | Row selected + permission |
-| pagination | Z-WORK | pagination | — | L | Total pages > 1 |
-| pageSizeSelector | Z-WORK | [▼] | — | S | Total pages > 1 |
-| categoryChart | Z-WORK | chart | — | L | Tab Phân bổ active |
-| chartViewMode | Z-AUX | [▼] | — | S | Tab Phân bổ active |
-| chartInflowOutflowToggle | Z-AUX | [⟷] | — | S | Tab Phân bổ active |
-| trendChart | Z-WORK | chart | — | L | Tab Xu hướng active |
-| trendZoomPan | Z-WORK | interaction | — | — | Tab Xu hướng active |
-| trendResetZoomBtn | Z-AUX | [SEC] | — | S | Tab Xu hướng active + zoomed |
-
-### 4.5 Binding Sheet
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| periodSelector | change | GET /api/cashflow/statement | CashFlowQuery.FindByPeriod | LOADING → LOADED | ACC001_7 |
-| prevPeriodBtn | click | GET /api/cashflow/statement | CashFlowQuery.FindPrevPeriod | LOADING → LOADED | — |
-| nextPeriodBtn | click | GET /api/cashflow/statement | CashFlowQuery.FindNextPeriod | LOADING → LOADED | — |
-| refreshBtn | click | GET /api/cashflow/statement | CashFlowQuery.Refresh | LOADING → LOADED | ACC001_13 |
-| filterApplyBtn | click | GET /api/cashflow/statement | CashFlowQuery.Filter | LOADING → LOADED | ACC001_28 |
-| filterClearBtn | click | GET /api/cashflow/statement | CashFlowQuery.ClearFilters | LOADED | ACC001_29 |
-| filterChips | click | GET /api/cashflow/statement | CashFlowQuery.FilterByStatus | LOADING → LOADED | — |
-| tabs | click | (client) | — | LOADED (tab switch) | — |
-| movementsTable row | click | GET /api/cashflow/movement/{id} | CashMovementQuery.FindById | LOADED → open ACC-002b | — |
-| colActionEdit | click | GET /api/cashflow/movement/{id} | CashMovementQuery.FindForEdit | LOADED → open ACC-004 | — |
-| exportBtn | click | POST /api/cashflow/export | ExportCommand.Execute | EXPORTING → LOADED | ACC001_12 |
-| pagination | click | GET /api/cashflow/statement | CashFlowQuery.Page | LOADING → LOADED | — |
-| pageSizeSelector | change | GET /api/cashflow/statement | CashFlowQuery.PageSize | LOADING → LOADED | — |
-| categoryChart bar | click | GET /api/cashflow/statement | CashFlowQuery.FilterByCategory | LOADING → LOADED (tab switch to Danh sách) | — |
-| chartViewMode | change | (client) | — | LOADED (chart re-render) | — |
-| chartInflowOutflowToggle | change | (client) | — | LOADED (chart re-render) | — |
-| trendChart | pan/zoom | (client) | — | LOADED | — |
-| trendResetZoomBtn | click | (client) | — | LOADED | — |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| KPI: Tiền vào | ALGO-001 | `CashFlowResponse.totalInflow` |
-| KPI: Tiền ra | ALGO-001 | `CashFlowResponse.totalOutflow` |
-| KPI: Cân đối | ALGO-001 | `CashFlowResponse.netFlow` |
-| KPI: Ngưỡng an toàn | ALGO-001 | `CashFlowResponse.safetyThreshold` |
-| KPI: Breach indicator | ALGO-001 | `CashFlowResponse.breachDate` |
-| Table: movementsTable | ALGO-001 | `CashFlowResponse.statements[]` |
-| Table: colCumulative | ALGO-001 + ALGO-010 | `CashFlowStatement.cumulative` |
-| Table: breachHighlight | ALGO-001 + ALGO-011 | `CashFlowStatement.isBreachDate` |
-| Tab: Phân bổ chart | ALGO-002 | `CategoryBreakdownVM.categories[]` |
-| Tab: Xu hướng chart | ALGO-003 | `CashTrendVM.points[]` |
-| Export button | ALGO-004 | `ExportPayload` (download) |
-| Drill-down from HOM | ALGO-005 | `DrillDownResult` (auto-scroll) |
-| Filter chips (status) | ALGO-001 | `CashFlowQuery.FilterByStatus` |
-| Chart view mode | ALGO-002 | `CategoryBreakdownVM.viewMode` |
-| Chart inflow/outflow toggle | ALGO-002 | `CategoryBreakdownVM.showInflowOutflow` |
-
-
-
+**Behavior annotations:**
+- 🔴 Chi ra (negative) → value red
+- 🟢 Thu vao (positive) → value green
+- ⏳ Cho duyet = PENDING_APPROVAL → amber row tint
+- ✅ Da ghi nhan = POSTED → no tint
+- 🔴 Can doi < Nguong an toan → red badge + 🔴 threshold line in chart
+- Click row → open GD-102 (ACC-002A) transaction detail modal
+- Sort by Ngay descending (newest first)
 
 
 ## §5. Fields & Controls

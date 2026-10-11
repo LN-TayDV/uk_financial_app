@@ -47,63 +47,41 @@
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD ────────────────────────────────────────────────────────────────────────┐
-│ [NAV ← Back]  "Mapping chỉ tiêu & quy tắc validate"   [Primary Lưu] [SEC Hủy]  │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ Z-SUB (Tabs):  [Bảng map BCTC]  [Pack field rules]                              │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ Z-WORK (Tab 1 - Bảng map):                                                    │
-│ ┌─ Grid: Mã nội bộ* [__] | Nhãn [______] | Cột file* [__] | Mã dòng TT [__] │ │
-│ │ □ DT     | Doanh thu      | col_A       | 01          | Dupont/Z           │ │
-│ │ □ LNST   | Lợi nhuận ST   | col_B       | 02          | Dupont/Z           │ │
-│ │ □ WC     | Vốn lưu động   | col_C       | 03          | Dupont             │ │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │
-│ Z-AUX: [Import map]  ☑ Cho phép tính WC từ CA−CL                                │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│ Z-WORK (Tab 2 - Pack rules):                                                  │
-│ ┌─ Grid: Pack ID | Required Fields | Optional Fields                          │ │
-│ │ Dupont     | DT, LNST, VCS  | WC, ROE         │ │
-│ │ Z-Score    | DT, LNST, Nợ   | VCS             │ │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Luu]  [Huy]  [Nhap mapping]  [Xuat mapping]                            │
+├─ Z-AUX ───────────────────────────────────────────────────────────────────────┤
+│ Tim kiem: [____________]   Loai: [Tat ca ▼]   Trang thai: [Tat ca ▼]     │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ MAPPING GRID (nts-t-grid) ──────────────────────────────────────────┐    │
+│ │ Ma cot   | Nhan cot         | Domain item       | Loai  | Trang thai |    │
+│ │──────────┼──────────────────┼───────────────────┼────────┼─────────────│    │
+│ │ col_DT   | Doanh thu thuan  | DoanhThuThuan    │ Input │ Hoat dong ✅│    │
+│ │ col_LNST | Loi nhuan ST     | LNST             │ Input │ Hoat dong ✅│    │
+│ │ col_DSO  | So ngay thu     | DSO              │ Input │ Ngung dung ⏳│    │
+│ │ col_CF   | Dong tien        | CashFlowNet      │ Output│ Hoat dong ✅│    │
+│ │ 🔴 = validation error → Publish blocked                                 │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ ADD/MAP ITEM FORM ──────────────────────────────────────────────────┐    │
+│ │ Ma cot *: [_________]   Nhan cot *: [_____________________]         │    │
+│ │ Domain item *: [DoanhThuThuan ▼]   Loai: [Input ▼]                  │    │
+│ │ Validation rule: [_________________________]                          │    │
+│ │                                                 [Luu]  [Huy]          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ✅ = Hoat dong (active) · ⏳ = Ngung dung (inactive) · 🔴 = error        │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- ✅ = Hoat dong (active, used in import)
+- ⏳ = Ngung dung (inactive, ignored in import)
+- 🔴 = validation error → prevents publish
+- Domain item must exist in Formula Catalog (FRM-001)
+- Duplicate col code → error (BR-DAT-102-04)
 
-| Slot | Zone | Glyph | Required | Width | Enable Rule | Ghi chú |
-|---|---|---|---|---|---|---|
-| BangMapBCTC | Z-WORK | grid | ✓ | M | LOADED | — Bảng map BCTC |
-| MaNoiBo | Z-WORK | [__] text | ✓ | M | LOADED | — Mã nội bộ |
-| CotFile | Z-WORK | [__] text | ✓ | M | LOADED | — Cột file |
-| MaDongTT | Z-WORK | [__] text | — | M | LOADED | — Mã dòng thông tư |
-| PackFieldRules | Z-WORK | grid | ✓ | M | LOADED | — Field theo pack |
-| ChoPhepTinhWCTuCA_CL | Z-WORK | [☐] checkbox | — | M | LOADED | — Tính WC từ CA−CL |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain (Use Case) | Next UI State |
-|---|---|---|---|---|
-| l_u | click | Persist mapping | UC-DAT-010 | LOADED (quyền: QTV, KTT) |
-| h_y | click | Discard | — | LOADED (quyền: QTV) |
-| import_map | click | Upload map template | UC-DAT-010 | LOADED (quyền: QTV) |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Regime Tab | ALGO-DAT102-001 | `MappingQuery.regime` |
-| Mapping Grid (Tab 1) | ALGO-DAT102-001 | `MappingRowDTO[]` |
-| Pack Rules Grid (Tab 2) | ALGO-DAT102-001 | `PackFieldRulesDTO.rules` |
-| Import Map button | ALGO-DAT102-004 | `File → MappingRowDTO[]` |
-| Save button | ALGO-DAT102-002 | `UpdateMappingRequest → MappingRowDTO[]` |
-| Validate button | ALGO-DAT102-003 | `ValidationRequest → ValidationResultDTO` |
-| WC Auto checkbox | ALGO-DAT102-001 | `MappingRowDTO.choPhepTinhWCTuCA_CL` |
-
-*Wire §4 — SDL-A compliant.*
 
 ## §5. Trường & control
 

@@ -44,55 +44,40 @@ SDL-A / T2 — Covenant settings: master list (covenant theo NH cho vay) + detai
 ### 4.3 Wireframe
 
 ```
-┌─ Z-WORK: Master — Danh sách covenant theo NH cho vay ──────────────────────┐
-│ NH | ICR min | Nợ/EBITDA max | Current min | Ngưỡng CB % | [Sửa][Xóa]            │
-├─ Z-WORK: Detail — Form thêm/sửa ────────────────────────────────────────────────┤
-│ Ngân hàng cho vay * | ICR min * | Nợ/EBITDA max * | Current min * | Ngưỡng CB %  │
-├─ Z-CMD ───────────────────────────────────────────────────────────────────────────┤
-│ [Lưu] [Hủy] [Thêm covenant]                                                    │
-└──────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / D2 — Analytical density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Luu]  [Huy]  [Them kich ban]  [Xoa kich ban]                            │
+│ DN: [Cty TNHH ABC ▼]   Ky: [2025-Q2 ▼]                                    │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ SCENARIO MATRIX ──────────────────────────────────────────────────────┐    │
+│ │ KPI/Metric      | Co so   | Kich ban 1 | Kich ban 2 | Chenh lech       │    │
+│ │─────────────────┼─────────┼────────────┼─────────────┼───────────────────│    │
+│ │ ROE             |  18.5%  │   15.2%   │   12.1%   │    -6.4% (Ban1)│    │
+│ │ NPM             |  12.3%  │   10.5%   │    8.2%   │    -4.1% (Ban1)│    │
+│ │ Vong quay TS    |   1.50x  │    1.40x  │    1.30x  │    -0.20x (Ban1│    │
+│ │ Dong bay         |   1.00x  │    1.10x  │    1.20x  │    +0.20x (Ban2│    │
+│ │ WACC (CFN-101)  |  10.2%  │   11.5%   │   12.8%   │    +2.6% (Ban2)│    │
+│ │ Economic Spread  |   +8.3%  │    +3.7%  │    -0.7%  │    -9.0% (Ban2│    │
+│ │                                                                              │    │
+│ │ 🔴 Economic Spread < 0 → red (EBIT < WACC × capital)                       │    │
+│ │ 🟡 Economic Spread 0-2% → amber (marginal)                                  │    │
+│ │ ✅ Economic Spread > 2% → green (value creation)                            │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ KPI rows = MatrixRowVO[] · Scenario columns = ScenarioVO[]                      │
+│ Economic Spread = ROIC − WACC (BC-3)                                         │
+│ Click row → drill to CFN-001 time series chart                               │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 Economic Spread < 0 → row/cell red
+- 🟡 Economic Spread 0-2% → amber
+- ✅ Economic Spread > 2% → green
+- WACC from CFN-101 (GOV-001 certified, locked at cert time)
+- Chenh lech = diff from Co so scenario
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| covenantList | Z-WORK | table | — | L | always; empty → EMPTY |
-| covenantRow | Z-WORK | row | — | L | — |
-| tenNganHangVay | Z-WORK | [▼] dropdown | ✓ | M | unique active per NH (quy tắc 8b.1) |
-| icrToiThieu | Z-WORK | [__] số | ✓ | S | VD ≥ 2,0 |
-| noTrenEbitdaToiDa | Z-WORK | [__] số | ✓ | S | VD ≤ 3,5 |
-| heSoThanhToanToiThieu | Z-WORK | [__] số | ✓ | S | VD ≥ 1,2 |
-| nguongCanhBao | Z-WORK | [__] % | — | S | default 90% (quy tắc 8b.2) |
-| editBtn | Z-WORK | [SEC] row action | — | S | per row |
-| deleteBtn | Z-WORK | [DES] row action | — | S | QTV only; gated by confirm dialog |
-| addCovenantBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
-| saveBtn | Z-CMD | [PRI] | — | M | enabled when form valid (R36) |
-| cancelBtn | Z-CMD | [Cancel] | — | S | always |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| addCovenantBtn | click | open form | — | EDITING | CFN102_9 |
-| editBtn | click | load row → form | — | EDITING | CFN102_7 |
-| deleteBtn | click | confirm dialog | — | DELETE_CONFIRMING | CFN102_8 |
-| saveBtn | click | upsert | POST/PUT /settings/cfo/covenants | SAVING → LOADED | CFN102_10 |
-| cancelBtn | click | discard | — | LOADED | CFN102_11 |
-| nguongCanhBao | change | validate | default 90% | valid | CFN102_15 |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| covenantList | — | `CovenantListDTO.covenants[]` |
-| tenNganHangVay / icrToiThieu / noTrenEbitdaToiDa / heSoThanhToanToiThieu / nguongCanhBao | — | `CreateCovenantCommand.*` |
-| covenantStatusBadge (HOME widget) | — | `CovenantHeadroomDTO.status` (OK/WARNING/BREACH) |
-| deleteBtn | — | `DeleteCovenantCommand` |
 
 ## §5. Trường & control
 

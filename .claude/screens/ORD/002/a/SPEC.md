@@ -47,79 +47,50 @@ Xem chi tiết lệnh — thông tin lệnh, fills, status. BUY/SELL orders sinh
 
 ### 4.3 Wireframe
 
-```text
-┌─ Z-CMD ───────────────────────────────────────────────────────┐
-│ [NAV ←]  Lệnh ORD-001 · Mua VNM                    [Hủy lệnh] │
-├─ Z-WORK ───────────────────────────────────────────────────────┤
-│ ┌─ STATUS CARD ────────────────────────────────────────────┐ │
-│ │ Trạng thái: Khớp một phần   [██████████░░░░] 50%        │ │
-│ └─────────────────────────────────────────────────────────────┘ │
-│ [Details] [Fills]                                   ← tab bar  │
-│ ┌─ TAB: DETAILS ──────────────────────────────────────────┐ │
-│ │ Mã lệnh: ORD-001      Loại: Mua · Khớp giá thị trường │ │
-│ │ Mã CK: VNM             SL: 100 (Khớp: 50 · Còn: 50)    │ │
-│ │ Giá: 85.000            Tổng: 8.500.000 (Đã khớp: 4.250.000) │
-│ │ Phí: 21.250            Thời gian: 19/09/2026 10:30      │ │
-│ └─────────────────────────────────────────────────────────────┘ │
-│ ┌─ TAB: FILLS ────────────────────────────────────────────┐ │
-│ │ Thời gian │ Giá    │ Số lượng │ Tổng      │ Phí         │ │
-│ │ 10:30:05  │ 85.000 │ 50       │ 4.250.000 │ 21.250      │ │
-│ └─────────────────────────────────────────────────────────────┘ │
-└──────────────────────────────────────────────────────────────────┘
+```
+FULL SCREEN (SDL-A / T1 / D1 — Detail density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Quay lai]  "Chi tiet lenh GD-001"           [Sua]  [Huy lenh]  [Xuat]  │
+│ Trang thai: [Da khớp ✅] ← badge                                    │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ So TK: 1234567890 (TK Chinh VND)  |  So du: 188.5M  |  Han muc: 500M  │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ ORDER DETAIL ─────────────────────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ Ma lenh: GD-001                                                        │    │
+│ │ Ngay tao: 18/09/2026 10:23:00                                         │    │
+│ │                                                                          │    │
+│ │ Loai: [Mua ▼]                                                          │    │
+│ │ Ma chung khoan: [VNM ▼]  Vinamilk                                     │    │
+│ │                                                                          │    │
+│ │ So luong: [____100____]                                                │    │
+│ │ Gia: [__85.000__] VND  →  Thanh tien: 8.500.000 VND               │    │
+│ │                                                                          │    │
+│ │ Loai lenh: [Gia thi truong ▼]  (LO, MOK, MTL, ATO, PT)             │    │
+│ │                                                                          │    │
+│ │ Trang thai: Da khớp ✅                                                 │    │
+│ │ Gia khớp: 85.000 VND (avg)                                           │    │
+│ │ So luong khớp: 100 / 100                                              │    │
+│ │                                                                          │    │
+│ │ Thanh tien: 8.500.000 VND                                             │    │
+│ │ Phí giao dich: 8.500 VND (0.1%)                                       │    │
+│ │                                                                          │    │
+│ │ ✅ = Da khớp · ⏳ = Cho khớp · 🔴 = Da huy                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [Sua] ← enabled iff status = PENDING/PARTIAL (BR-ORD-002-03)              │
+│ [Huy lenh] ← enabled iff status = PENDING/PARTIAL (BR-ORD-002-04)        │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Tab structure (2 tabs, default = Details):**
+**Behavior annotations:**
+- ✅ = Da khớp (FILLED) — read-only
+- ⏳ = Cho khớp (PENDING/PARTIAL) — editable/cancellable
+- 🔴 = Da huy (CANCELLED) — read-only, struck through
+- Sua disabled if status ≠ PENDING/PARTIAL
+- Huy lenh disabled if status = FILLED/CANCELLED
 
-| Tab | Content | DTO |
-|-----|---------|-----|
-| Details | Order summary grid (ID, status, type/side, symbol, qty/filled/remaining, price, total, filled amount, fee, createdAt) | `OrderDTO` |
-| Fills | Fill history table (executedAt, price, quantity, amount, fee) | `FillDTO[]` |
-
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| backBtn | Z-CMD | [NAV] | — | S | always |
-| orderContext | Z-CMD | display | — | M | LOADED |
-| cancelBtn | Z-CMD | [Cancel] | — | M | enabled iff status = PENDING hoặc PARTIAL (UC-ORD-004) |
-| statusCard | Z-WORK | card | — | L | LOADED |
-| progressBar | Z-WORK | [████░░] | — | L | LOADED & status = PARTIAL |
-| tabBar | Z-WORK | [Tabs] | — | M | always (Details/Fills) |
-| detailsPanel | Z-WORK | tab panel | — | XL | LOADED (default tab) |
-| fillsTable | Z-WORK | table | — | XL | LOADED (Fills tab) |
-| loadingSkeleton | Z-WORK | skeleton | — | — | LOADING |
-| notFoundState | Z-WORK | empty | — | — | NOT_FOUND |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| backBtn | click | navigate | — | ORD-001 | — |
-| cancelBtn | click | UC-ORD-004 | PUT /api/orders/:id/cancel | CANCELLING → LOADED | cancel success / error toast |
-| tabBar | click | switch tab | — | LOADED (tab kept) | — |
-| fillsPanel | activate | refetch fills | GET /api/orders/:id/fills | LOADING → LOADED | — |
-| retryBtn | click | refetch | GET /api/orders/:id | LOADING | — |
-
-**Why this pattern:** Detail view tách từ master ORD-001 (SDL-A) — T2 (detail-centric, không có master list bên trong). Tab bar Details/Fills trong Z-WORK (R07). Status card + progress bar thể hiện PARTIAL lifecycle (R07). Action [Hủy lệnh] ở Z-CMD (R19-R24).
-
-### 4.6 Exceptions
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| orderContext | ALGO-ORD002-001 | — (static context) |
-| statusCard / progressBar | ALGO-ORD002-003 | `OrderDTO.status`, `filledQuantity` / `quantity` |
-| orderIdText / symbolText | ALGO-ORD002-002/004 | `OrderDTO.id`, `OrderDTO.securitySymbol` |
-| typeBadge / sideBadge | ALGO-ORD002-005 | `OrderDTO.type`, `OrderDTO.side` |
-| quantityText / filledText / remainingText | ALGO-ORD002-005 | `OrderDTO.quantity`, `filledQuantity`, `remainingQuantity` |
-| priceText / totalAmountText / filledAmountText / feeText | ALGO-ORD002-006/007 | `OrderDTO.price`, `totalAmount`, filled `amount`, `fee` |
-| fillsTable / fillRow | ALGO-ORD002-008/009 | `FillDTO[]` |
-| cancelBtn | ALGO-ORD002-011 | `PUT /api/orders/:id/cancel` (void) |
-| backBtn | ALGO-ORD002-013 | Navigation to ORD-001 |
-| loadingSkeleton / errorState / notFoundState | ALGO-ORD002-014 | UI state only |
 
 ## 5. Trường & control
 

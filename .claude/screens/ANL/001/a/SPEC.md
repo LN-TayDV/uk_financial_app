@@ -56,183 +56,79 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 | Z-WORK | Center | Tabs {Hiệu suất|Phân bổ|Rủi ro|Cân bằng lại} + Tab content (Chart/Table/KPI grid) | R09 |
 | Z-AUX | — | Không dùng | — |
 
-### 4.3 ASCII Wireframe
+### 4.3 Wireframe
+
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
-│ [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance]    │
-│ Period: [Q3-2026 ▼]                                                │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-SUB:                                                               │
-│ ┌─ KPI STRIP ────────────────────────────────────────────────────┐  │
-│ │ [Alpha +2.35%] [Beta 1.24] [Total Return +18.5%] [YTD +8.2%] │  │
-│ └─────────────────────────────────────────────────────────────────┘  │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-WORK:                                                              │
-│ ┌─ TABS ──────────────────────────────────────────────────────────┐  │
-│ │ {Hiệu suất} | Phân bổ | Rủi ro | Cân bằng lại                   │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-│                                                                      │
-│ ┌─ TAB: Hiệu suất (default active) ──────────────────────────────┐  │
-│ │ Period: [1W] [1M] [3M] [6M] [1Y] [3Y] [All]                   │  │
-│ │                                                                  │  │
-│ │ ┌─ CHART ────────────────────────────────────────────────────┐  │  │
-│ │ │ Line: Portfolio value vs Benchmark (VN-Index)             │  │  │
-│ │ │ X-axis: Date range · Y-axis: Normalized value             │  │  │
-│ │ └────────────────────────────────────────────────────────────┘  │  │
-│ │                                                                  │  │
-│ │ ┌─ HOLDINGS TABLE ──────────────────────────────────────────┐  │  │
-│ │ │ Symbol │ Name │ % Weight │ Value │ Gain/Loss │ Trend      │  │  │
-│ │ │ VNM    │ Vinamilk │ 15.2% │ 1.52B │ +230M │ ↗          │  │  │
-│ │ └────────────────────────────────────────────────────────────┘  │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-│                                                                      │
-│ ┌─ TAB: Phân bổ ─────────────────────────────────────────────────┐  │
-│ │ Chart: [Pie ▼] [Bar] — Sector / Asset Class / Security        │  │
-│ │                                                                  │  │
-│ │ ┌─ BREAKDOWN TABLE ────────────────────────────────────────┐  │  │
-│ │ │ Category │ Current % │ Target % │ Drift │ Value │ Count  │  │  │
-│ │ │ Financial │ 25.3% │ 20.0% │ +5.3% │ 2.53B │ 5      │  │  │
-│ │ └────────────────────────────────────────────────────────────┘  │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-│                                                                      │
-│ ┌─ TAB: Rủi ro ──────────────────────────────────────────────────┐  │
-│ │ ┌─ METRICS GRID ────────────────────────────────────────────┐  │  │
-│ │ │ [Volatility 18.2%] [VaR 95% -2.1%] [Sharpe 1.45]        │  │  │
-│ │ │ [Max DD -12.5%] [Sortino 1.82] [Tracking Error 4.2%]    │  │  │
-│ │ │ [CVaR 95% -3.1%] [Info Ratio 0.56] [Beta 1.24]         │  │  │
-│ │ └────────────────────────────────────────────────────────────┘  │  │
-│ │                                                                  │  │
-│ │ ┌─ DISTRIBUTION CHART ────────────────────────────────────┐  │  │
-│ │ │ Histogram: Portfolio returns vs Benchmark                │  │  │
-│ │ └────────────────────────────────────────────────────────────┘  │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-│                                                                      │
-│ ┌─ TAB: Cân bằng lại ────────────────────────────────────────────┐  │
-│ │ Summary: Total drift 8.7% | 3 positions exceed threshold       │  │
-│ │ [PRI + Rebalance] → Navigate to ANL-002                          │  │
-│ └──────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / S2 / D1 — Dashboard density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [NAV Portfolio ▼]  [Refresh]  [Export]  [+ Rebalance]  Ky: [Q3-2026 ▼]      │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ KPI STRIP:                                                                     │
+│ [Alpha: +2.35%] [Beta: 1.24] [Total Return: +18.5%] [YTD: +8.2%]      │
+│ 🔴 Alpha < 0 = red · 🟡 Alpha 0-1% = amber · ✅ Alpha > 1% = green       │
+├─ Z-WORK Tabs ──────────────────────────────────────────────────────────────────┤
+│ [Hieu suat ▼] | [Phan bo] | [Rui ro] | [Can bang lai]  ← tab strip      │
+│                                                                              │
+│ ┌─ TAB: HIEU SUAT (default) ────────────────────────────────────────────┐    │
+│ │ Period: [1W] [1M] [3M] [6M] [1Y ▼] [3Y] [All]   ← radio chips        │    │
+│ │         ↑ active = blue background · benchmark = VN-Index                   │    │
+│ │                                                                              │    │
+│ │ ┌─ LINE CHART (60% height) ──────────────────────────────────────────┐  │    │
+│ │ │ Portfolio (solid blue) vs VN-Index (dashed gray) normalized to 100     │  │    │
+│ │ │ X: Date range · Y: Normalized value                                   │  │    │
+│ │ │ Tooltip: Date │ Portfolio │ Benchmark │ Alpha                          │  │    │
+│ │ └───────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                              │  │    │
+│ │ ┌─ HOLDINGS TABLE ──────────────────────────────────────────────────────┐  │    │
+│ │ │ Ma  | Ten       | %Weight | Gia tri   | Lai/Lo   | %     | Trend      │  │    │
+│ │ │─────┼───────────┼──────────┼────────────┼───────────┼────────┼─────────────│  │    │
+│ │ │ VNM │ Vinamilk  │   15.2%  │  1.52 Ty   │ +230 M   │ +3.7%  │ ↗      │  │    │
+│ │ │ FPT │ FPT Corp  │   10.5%  │  1.05 Ty   │ +105 M   │ +9.1%  │ ↗      │  │    │
+│ │ │ VHM │ Vinhomes  │   12.0%  │  1.20 Ty   │  -60 M   │ -7.9%  │ ↘ 🔴  │  │    │
+│ │ │ VCB │ Vietcombank│   8.0%   │  0.80 Ty   │  +32 M   │ +4.0%  │ ↗      │  │    │
+│ │ 🔴 = P&L < -5% (vi the that lỗ)                                             │  │    │
+│ │ Trend: ↗ positive day · ↘ negative day · → flat (|Δ| < 0.1%)               │  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: PHAN BO ───────────────────────────────────────────────────────┐    │
+│ │ [Pie ▼] [Bar] chart toggle · Sector / Asset Class / Security              │    │
+│ │ ┌─ BREAKDOWN TABLE ─────────────────────────────────────────────────┐  │    │
+│ │ │ Category    │ Current% │ Target% │ Drift │ Gia tri  │ Count │           │  │    │
+│ │ │─────────────┼──────────┼─────────┼───────┼──────────┼───────┤           │  │    │
+│ │ │ Financial   │   25.3%  │  20.0%  │ +5.3% │  2.53 Ty │    5  │ 🟡    │  │    │
+│ │ │ Consumer   │   20.0%  │  20.0%  │  0.0% │  2.00 Ty │    4  │ ✅    │  │    │
+│ │ │ Real Estate│   15.0%  │  20.0%  │ -5.0% │  1.50 Ty │    3  │ 🟡    │  │    │
+│ │ 🟡 = Drift > threshold (ANL-002 rebalance trigger)                          │  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: RUI RO ────────────────────────────────────────────────────────┐    │
+│ │ ┌─ METRICS GRID ──────────────────────────────────────────────────────┐  │    │
+│ │ │ [Volatility 18.2%] [VaR 95% -2.1%] [Sharpe 1.45]                  │  │    │
+│ │ │ [Max DD -12.5%] [Sortino 1.82] [Tracking Error 4.2%]              │  │    │
+│ │ │ [CVaR 95% -3.1%] [Info Ratio 0.56] [Beta 1.24]                   │  │    │
+│ │ 🔴 Max DD < -20% = red (significant drawdown)                            │  │    │
+│ │ 🟡 VaR / CVaR approaching limit = amber                                 │  │    │
+│ │                                                                              │  │    │
+│ │ ┌─ DISTRIBUTION CHART ───────────────────────────────────────────────┐  │    │
+│ │ │ Histogram: Portfolio returns vs Benchmark (VN-Index)                   │  │    │
+│ │ └───────────────────────────────────────────────────────────────────────────┘  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: CAN BANG LAI ─────────────────────────────────────────────────┐    │
+│ │ Summary: Total drift 8.7% | 3 positions exceed threshold                 │    │
+│ │ [↺ Rebalance → ANL-002]  ← shown when Σ|drift| > 10% (ANL-002)       │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| portfolioSelector | Z-CMD | [▼] select | — | M | always |
-| periodSelector | Z-CMD | [▼] select | — | S | always |
-| refreshBtn | Z-CMD | [PRI] | — | S | always |
-| exportBtn | Z-CMD | [SEC] | — | S | always |
-| rebalanceBtn | Z-CMD | [PRI +] | — | M | always |
-| kpiAlpha | Z-SUB | KPI card | — | M | LOADED |
-| kpiBeta | Z-SUB | KPI card | — | M | LOADED |
-| kpiTotalReturn | Z-SUB | KPI card | — | M | LOADED |
-| kpiYtd | Z-SUB | KPI card | — | M | LOADED |
-| tabPerformance | Z-WORK | tab | — | M | LOADED (default) |
-| tabAllocation | Z-WORK | tab | — | M | LOADED |
-| tabRisk | Z-WORK | tab | — | M | LOADED |
-| tabRebalance | Z-WORK | tab | — | M | LOADED |
-| periodButtons | Z-WORK | [button group] | — | M | LOADED (Performance) |
-| performanceChart | Z-WORK | chart | — | XL | LOADED (Performance) |
-| holdingsTable | Z-WORK | table | — | XL | LOADED (Performance) |
-| allocationChartToggle | Z-WORK | [Pie]/[Bar] toggle | — | S | LOADED (Allocation) |
-| allocationChart | Z-WORK | chart | — | L | LOADED (Allocation) |
-| allocationBreakdown | Z-WORK | table | — | L | LOADED (Allocation) |
-| riskMetricsGrid | Z-WORK | KPI grid | — | XL | LOADED (Risk) |
-| riskDistributionChart | Z-WORK | chart | — | L | LOADED (Risk) |
-| rebalanceSummary | Z-WORK | display | — | M | LOADED (Rebalance) |
-| rebalanceCtaBtn | Z-WORK | [PRI +] | — | M | LOADED (Rebalance) |
-| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING |
-| emptyState | Z-WORK | empty | — | — | EMPTY |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | errorState | [Retry] | — | S | ERROR |
+**Behavior annotations:**
+- 🔴 P&L < -5% → value red · Alpha < 0 → Alpha KPI red
+- 🟡 Alpha 0-1% · VaR approaching limit · Drift > threshold → amber
+- ✅ Alpha > 1% · Drift within threshold → green
+- ↗ = positive day · ↘ = negative day · → = flat
+- [↺ Rebalance → ANL-002] shown when Σ|drift| > 10% (ANL-002)
+- NAV = Σ(qty × currentPrice) · P&L = NAV − CostBasis
 
-### 4.5 Binding Sheet
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| portfolioSelector | change | reload all tabs | UC-ANL-001 | LOADING → LOADED | — |
-| refreshBtn | click | reload all data | UC-ANL-001 | LOADING → LOADED | — |
-| exportBtn | click | export current view | UC-ANL-002 | — | download |
-| rebalanceBtn | click | navigate to ANL-002 | UC-ANL-003 | ANL-002 | — |
-| tabPerformance/tabAllocation/tabRisk/tabRebalance | click | switch tab | UC-ANL-001 | LOADED | — |
-| periodButtons | click | reload chart | UC-ANL-004 | LOADING → LOADED | — |
-| rebalanceCtaBtn | click | navigate to ANL-002 | UC-ANL-003 | ANL-002 | — |
-| retryBtn | click | retry failed requests | UC-ANL-001 | LOADING | — |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| KPI: Alpha | ALGO-ANL-001 | `PerformanceDTO.alpha` |
-| KPI: Beta | ALGO-ANL-001 | `PerformanceDTO.beta` |
-| KPI: Total Return | ALGO-ANL-001 | `PerformanceDTO.totalReturn` |
-| KPI: YTD | ALGO-ANL-001 | `PerformanceDTO.ytdReturn` |
-| Performance Chart | ALGO-ANL-001 | `PerformanceDTO.portfolioValues[]`, `benchmarkValues[]`, `dates[]` |
-| Holdings Table | ALGO-ANL-001 | `PerformanceDTO.holdings[]` |
-| Allocation Pie/Bar Chart | ALGO-ANL-002 | `AllocationDTO.bySector[]`, `byAssetClass[]`, `bySecurity[]` |
-| Allocation Breakdown Table | ALGO-ANL-002 | `AllocationDTO.bySector[]` (with drift) |
-| Risk Metrics Grid | ALGO-ANL-003 | `RiskDTO.volatility`, `var_95`, `sharpeRatio`, `maxDrawdown`, `sortinoRatio`, `trackingError`, `cvar_95`, `informationRatio`, `beta` |
-| Risk Distribution Chart | ALGO-ANL-003 | `RiskDTO` (returns distribution) |
-| Rebalance Summary | ALGO-ANL-004 | `RebalanceVM.driftSummary`, `proposedTrades[]` |
-| Portfolio Selector | ALGO-ANL-005 | `Portfolio[]` |
-| Period Buttons | ALGO-ANL-001 | `PerformanceRequest.period` |
-| Refresh Button | ALGO-ANL-001/002/003 | All three DTOs |
-| Export Button | ALGO-ANL-005 | `ExportPayload` (download) |
-| Rebalance Button | ALGO-ANL-004 | Navigate to ANL-002 |
-
-
-
-
-
-### Domain Alignment Notes (§ 4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| KPI: Alpha | Alpha = Rp - (Rf + Beta x ERP) | fn-formula.md §1 -- excess return vs CAPM benchmark |
-| KPI: Beta | Beta = Cov(Rp,Rm) / Var(Rm) | fn-formula.md §1 -- portfolio vs market sensitivity |
-| KPI: Total Return | totalReturn | cumulative return from inception to asOf date |
-| KPI: YTD | ytdReturn | year-to-date return (Jan 1 to asOf) |
-| Holdings Table: Qty | Holding.quantity | Number of shares held |
-| Holdings Table: Weight % | Holding.weightPct | marketValue / portfolio total NAV x 100 |
-| Holdings Table: Value | Holding.marketValue | qty x current price |
-| Holdings Table: Gain/Loss | UnrealizedGain = MkValue - CostBasis | qty x (currentPrice - avgCost) |
-| Tab2 Allocation: Current % vs Target % | AllocationComparison | current vs target allocation by sector/security |
-| Tab2 Allocation: Drift % | drift = actual_pct - target_pct | per BR-1 (same formula as ANL-002 rebalance) |
-| Tab3 Risk: Volatility | Volatility = StdDev(returns) | annualized standard deviation of returns |
-| Tab3 Risk: VaR 95% | VaR_95 | Portfolio value at risk at 95% confidence (1-tailed) |
-| Tab3 Risk: Sharpe ratio | Sharpe = (Rp - Rf) / StdDev(Rp) | risk-adjusted return per unit risk |
-| Tab3 Risk: Sortino ratio | Sortino = (Rp - Rf) / DownsideStdDev | downside risk-adjusted return |
-| Tab3 Risk: Max Drawdown | Max Drawdown | worst peak-to-trough decline |
-| Tab3 Risk: CVaR 95% | CVaR = E[Loss \| Loss > VaR] | Expected shortfall beyond VaR (tail risk) |
-| Tab3 Risk: Tracking Error | Tracking Error = StdDev(Rp - Rb) | active return volatility vs benchmark |
-| Tab3 Risk: Info Ratio | IR = Alpha / Tracking Error | skill measure per unit of active risk |
-| Tab4 Rebalance: Total drift | max(\|drift\|) across sectors | drives rebalance action |
-| Tab4 Rebalance: Positions exceed threshold | count(sectors where \|drift\| > threshold) | drives rebalance action |
-| RebalanceBtn -> ANL-002 | RebalanceAnalysis snapshot | ANL-002 consumes ANL-001 holdings + target model |
-
-### § 4.3 --> §5 field mapping:
-| § 4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Alpha | alpha | PortfolioMetrics.alpha |
-| Beta | beta | PortfolioMetrics.beta |
-| Total Return | totalReturn | PortfolioMetrics.totalReturn |
-| YTD | ytdReturn | PortfolioMetrics.ytdReturn |
-| Holdings: Qty | holdings[].quantity | Holding.quantity |
-| Holdings: Weight % | holdings[].weightPct | Holding.weightPct |
-| Holdings: Value | holdings[].marketValue | Holding.marketValue |
-| Holdings: Gain/Loss | holdings[].unrealizedGain | Holding.marketValue - CostBasis |
-| Allocation: Current % | allocations[].currentPct | AllocationComparison.currentPct |
-| Allocation: Target % | allocations[].targetPct | AllocationComparison.targetPct |
-| Allocation: Drift | allocations[].drift | AllocationComparison.drift = actual - target |
-| Volatility | volatility | PortfolioMetrics.volatility |
-| VaR 95% | var95 | PortfolioMetrics.var95 |
-| Sharpe | sharpeRatio | PortfolioMetrics.sharpeRatio |
-| Sortino | sortinoRatio | PortfolioMetrics.sortinoRatio |
-| Max DD | maxDrawdown | PortfolioMetrics.maxDrawdown |
-| CVaR 95% | cvar95 | PortfolioMetrics.cvar95 |
-| Tracking Error | trackingError | PortfolioMetrics.trackingError |
-| Rebalance drift | maxDrift | max(\|drift\|) across sectors |
-| Rebalance count | tradesNeeded | count(\|drift\| > threshold) |
 
 ## §5. Fields & Controls
 

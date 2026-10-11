@@ -55,118 +55,47 @@ Quản trị danh mục mã mô tả dùng chung cho báo cáo lưu tiền — �
 | Z-WORK | Panel | Panel header (resultSummary) → Bảng (codeTable) → Pagination | R07, R09 |
 | Z-SUB | (None) | No subject list — direct entry from ACC-001 | R08 |
 
-### 4.3 ASCII Wireframe
+### 4.3 Wireframe
+
 ```
-┌────────────────────────────────────────────────────────────────────────────┐
-│ Báo cáo lưu tiền / Danh mục mã mô tả                                      │  L0 header
-│ Để gắn đúng một mã có kiểm soát cho mỗi dòng tiền…                       │  ← LINT-L1
-├────────────────────────────────────────────────────────────────────────────┤
-│ [Thêm mới] [Sửa] [Ngưng dùng] [Kích hoạt lại]            [Xoá bộ lọc]     │  Z-CMD: L1 FA
-├────────────────────────────────────────────────────────────────────────────┤  FA-001
-│ [Tìm…__________] [Nhóm tổng hợp ▾] [Trạng thái ▾]                        │  Z-AUX: L1 criteria strip
-├────────────────────────────────────────────────────────────────────────────┤  ← trên result
-│ Danh mục mã mô tả dùng cho báo cáo lưu tiền     12 mã · 9 dùng · 3 ngưng │  Z-WORK: panel header
-│ ┌────────┬──────────────────────────┬──────────────┬────────┬───────────┐ │
-│ │ Mã     │ Tên mô tả                │ Nhóm tổng hợp│Trạng thái│Số lượt  │ │
-│ ├────────┼──────────────────────────┼──────────────┼────────┼───────────┤ │
-│ │ 0001   │ Chi phí cuối kỳ          │ HĐ kinh doanh│● Đang  │ 1 lượt 🔒 │ │
-│ │ 0004   │ Trả lương                │ HĐ kinh doanh│● Đang  │ 1 lượt 🔒 │ │
-│ │ 0008   │ Hoàn tất danh mục cũ      │ HĐ kinh doanh│○ Ngưng │ 0         │ │
-│ └────────┴──────────────────────────┴──────────────┴────────┴───────────┘ │
-│ ‹ Trang 1 / 1 ›                        [Số dòng mỗi trang: 20 ▾]        │  pagination
-└────────────────────────────────────────────────────────────────────────────┘
-
-VIEW CREATE (full-screen page):
-┌────────────────────────────────────────────────────────────────────────────┐
-│ Báo cáo lưu tiền / Thêm mã mô tả mới                                      │
-├────────────────────────────────────────────────────────────────────────────┤
-│ [Đăng ký]                                                    [Huỷ]         │  Z-CMD: FA-001
-├────────────────────────────────────────────────────────────────────────────┤
-│ ┌── Phiếu đăng ký ───────────────────────────────────────────────────────┐ │
-│ │ Mã *            [____]        ← 4 chữ số, người dùng tự nhập           │ │
-│ │ Tên mô tả *     [____________________________]                         │ │
-│ │ Nhóm tổng hợp * [— Chọn —  ▾]                                         │ │
-│ │                                                                    *   │ │  bắt buộc
-│ └────────────────────────────────────────────────────────────────────────┘ │
-└────────────────────────────────────────────────────────────────────────────┘
-
-EDIT MODAL (SDL-G):
-┌── Sửa mã mô tả ───────────────────────────────────────────────┐
-│ Mã 0001 · Chi phí cuối kỳ                                      │
-│                                                                 │
-│ Tên mô tả *      [Chi phí cuối kỳ________]                      │
-│ Nhóm tổng hợp    [Hoạt động kinh doanh ▾]  ← khoá             │
-│ ℹ Mã này đã dùng trong 1 lượt ghi nhận nên không thể đổi      │
-│   nhóm. Bạn vẫn có thể sửa tên mô tả.                         │
-│                                              [Huỷ] [Lưu]     │
-└─────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / S11 / D2 — Config density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ Bao cao luu tien / Danh muc ma mo ta    [Them moi]  [Sua]  [Ngung dung] │
+│                                        [Kich hoat lai]  [Xoa bo loc]     │
+├─ Z-AUX ───────────────────────────────────────────────────────────────────────┤
+│ Tim kiem: [____________________]   Nhom tong hop: [Tat ca ▼]   Trang thai: [Tat ca ▼] │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│ Danh muc ma mo ta dung cho Bao cao Luu tien     12 ma · 9 dung · 3 ngung   │
+│                                                                              │
+│ ┌─ CODE TABLE (nts-t-grid) ──────────────────────────────────────────────┐    │
+│ │ Ma  | Ten mo ta            | Nhom    | Trang thai  | Lan cap nhat | Hanh dong │
+│ │─────┼──────────────────────┼──────────┼──────────────┼──────────────┼──────────┤    │
+│ │ 001 │ Thu tu tien mat    │ LH-1111  │ Hoat dong ✅│ 30/06/2026  │ [Sua]   │    │
+│ │ 002 │ Thu tu tien gui    │ LH-1121  │ Hoat dong ✅│ 30/06/2026  │ [Sua]   │    │
+│ │ 003 │ Thu tu ban hang    │ LH-5111  │ Hoat dong ✅│ 30/06/2026  │ [Sua]   │    │
+│ │ 004 │ Chi tra nha cung cap│ LH-3311  │ Ngung dung ⏳│ 30/06/2026  │ [Sua]   │    │
+│ │ 005 │ Chi tra luong     │ LH-6421  │ Hoat dong ✅│ 30/06/2026  │ [Sua]   │    │
+│ │ ...                                                                         │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ✅ = Hoat dong (active) · ⏳ = Ngung dung (deactivated)                    │
+│                                                                              │
+│ ┌─ ADD/EDIT MODAL ───────────────────────────────────────────────────────┐    │
+│ │ Ma mo ta *: [_________]   Ten mo ta *: [_____________________]        │    │
+│ │ Nhom: [LH-1111 Tien mat ▼]  Trang thai: [Hoat dong ▼]             │    │
+│ │ TK ke toan: [1121 - Tien gui VND ▼]                                  │    │
+│ │ Mo ta: [________________________________________]                      │    │
+│ │                                          [Luu]  [Huy]                  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| btnCreate | Z-CMD | [PRI +] | — | M | always |
-| btnEdit | Z-CMD | [PRI] | — | M | has selection |
-| btnDeactivate | Z-CMD | [SEC] | — | M | has selection · status=ACTIVE · usageCount=0 |
-| btnReactivate | Z-CMD | [SEC] | — | M | has selection · status=INACTIVE · usageCount=0 |
-| btnResetFilters | Z-CMD | [SEC] | — | M | always |
-| filterSearch | Z-AUX | [__] search | — | M | always |
-| filterCategory | Z-AUX | [▾] select | — | S | always |
-| filterStatus | Z-AUX | [▾] select | — | S | always |
-| pageSizeSelect | Z-WORK | [▾] select | — | S | always |
-| codeTable | Z-WORK | table | — | XL | always |
-| tableRow | Z-WORK | row | — | M | click → select |
-| editModalLabel | Z-DLG-BODY | [__] text | ✓ | M | always |
-| editModalCategory | Z-DLG-BODY | [▾] select (locked if usageCount>0) | — | M | not locked |
-| btnModalSave | Z-DLG-CMD | [PRI] | — | M | form valid |
-| btnModalCancel | Z-DLG-CMD | [Cancel] | — | S | always |
-| createCodeInput | Z-WORK | [____] 4-digit | ✓ | S | always |
-| createLabelInput | Z-WORK | [____] text | ✓ | M | always |
-| createCategorySelect | Z-WORK | [▾] select | ✓ | M | always |
-| btnSaveCreate | Z-CMD | [PRI] | — | M | form valid |
-| btnCancelCreate | Z-CMD | [Cancel] | — | S | always |
-| loadingSkeleton | Z-WORK | skeleton | — | — | LOADING |
-| emptyState | Z-WORK | empty | — | — | EMPTY |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
-| resultSummary | Z-WORK | display | — | M | always |
-
-### 4.5 Binding Sheet
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| btnCreate | click | navigate view `create` | — | VIEW_CREATE | — |
-| btnEdit | click | open `editModal` | ALGO-103 | MODAL_OPEN | — |
-| btnDeactivate | click | confirm + deactivate | ALGO-104 | CONFIRMING → LOADED | toast B3 |
-| btnReactivate | click | confirm + reactivate | ALGO-106 | CONFIRMING → LOADED | toast B4 |
-| btnResetFilters | click | clear query | ALGO-101 | LOADED | — |
-| filterSearch / filterCategory / filterStatus | change | filter list | ALGO-101 | LOADING → LOADED | — |
-| pageSizeSelect | change | change page size | ALGO-101 | LOADING → LOADED | — |
-| tableRow | click | select row | — | SELECTED | — |
-| btnSaveCreate | click | create code | ALGO-102 | VIEW_LIST + refresh | toast B1 |
-| btnModalSave | click | save edit | ALGO-103 | MODAL_CLOSE + refresh | toast B2 |
-| btnRetry | click | refetch | ALGO-101 | LOADING → LOADED | — |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| codeTable | ALGO-101 | `DescriptionCodeListVM.items[]` |
-| resultSummary | ALGO-101 | `totalActive`, `totalInactive` |
-| filterSearch | ALGO-101 | `DescriptionCodeListQuery.search` |
-| filterCategory | ALGO-101 | `DescriptionCodeListQuery.category` |
-| filterStatus | ALGO-101 | `DescriptionCodeListQuery.status` |
-| createCodeInput | ALGO-102 | `CreateDescriptionCodeInput.id` |
-| createLabelInput | ALGO-102 | `CreateDescriptionCodeInput.label` |
-| createCategorySelect | ALGO-102 | `CreateDescriptionCodeInput.category` |
-| editModalLabel | ALGO-103 | `UpdateDescriptionCodePatch.label` |
-| editModalCategory | ALGO-103 | `UpdateDescriptionCodePatch.category` (locked if usageCount>0) |
-| btnDeactivate | ALGO-104 | `DELETE /api/acc/description-codes/{code}` |
-| btnReactivate | ALGO-106 | `POST /api/acc/description-codes/{code}/reactivate` |
-
-
+**Behavior annotations:**
+- ✅ Hoat dong = active, can be used in LINT
+- ⏳ Ngung dung = deactivated, cannot be used in LINT
+- Duplicate ma mo ta → error (BR-ACC-005-04)
+- Ngung dung = soft-delete (recoverable via Kich hoat lai)
+- Nhom = danh mục tổng hợp (ALGO-LINT-001)
 
 
 ## §5. Fields & Controls

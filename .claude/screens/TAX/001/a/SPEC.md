@@ -53,129 +53,53 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 | Z-WORK | Active tab content: Tax Lots table (7 cols) / Wash Sales table / Harvesting table | lotsTable, lotSymbol…lotWashStatus, washSalesTable, harvestingTable |
 | Z-FB | Loading skeleton, error banner + retry, empty states per tab | loadingSkeleton, errorState, emptyLots, emptyWashSales, emptyHarvesting |
 
-### 4.3 ASCII Wireframe
+### 4.3 Wireframe
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ Quản lý thuế                    [Tạo báo cáo] [Thu hoạch] [Xuất CSV] │
-├─────────────────────────────────────────────────────────────────┤
-│ KPI Summary (TT 111/2013/TT-BTC Điều 11.b.2 basis)                │
-│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐│
-│ │ Thuế phải nộp │ │ Đã thực hiện │ │ Chưa thực hiện│ │ Thuế đã nộp  ││
-│ │ Σ(proceeds×0.1%)│ │ Σ(realized)  │ │ Σ(unrealized) │ │ (TaxPayment) ││
-│ └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘│
-├─────────────────────────────────────────────────────────────────┤
-│ Tabs: [Tax Lots] [Wash Sales] [Harvesting] [Báo cáo]                │
-├─────────────────────────────────────────────────────────────────┤
-│ Tax Lots Table (TT 111/2013/TT-BTC — Điều 10/11)                    │
-│ ┌─────────┬──────┬──────────┬──────────┬──────────┬────────┬────────┐│
-│ │ Mã CK   │ SL   │ Giá mua  │ GT TT    │ Lãi/Lỗ   │ Kỳ hạn │ Wash?  ││
-│ ├─────────┼──────┼──────────┼──────────┼──────────┼────────┼────────┤│
-│ │ VNM     │ 100  │ 80.000   │ 85.000   │ +5.000   │ Dài hạn│ Chưa   ││
-│ └─────────┴──────┴──────────┴──────────┴──────────┴────────┴────────┘│
-│ (trạng thái rỗng: "Chưa có tax lots nào")                              │
-└─────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ "Quan ly thue"   [Tao bao cao]  [Thu hoach]  [Xuat CSV]               │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ KPI Summary (TT 111/2013/TT-BTC — Dieu 11.b.2 basis):                    │
+│ ┌───────────────┐ ┌───────────────┐ ┌───────────────┐ ┌───────────────┐    │
+│ │ Thue phai nap│ │ Da thuc hien  │ │ Chu thuc hien │ │ Thue da nap   │    │
+│ │  50.000.000  │ │  35.000.000  │ │  15.000.000  │ │  35.000.000  │    │
+│ │    VND      │ │    VND      │ │    VND      │ │    VND      │    │
+│ └───────────────┘ └───────────────┘ └───────────────┘ └───────────────┘    │
+│ 🔴 Chu thuc hien > 0 → red warning (tax liability not covered)                │
+├─ Z-WORK Tabs ──────────────────────────────────────────────────────────────────┤
+│ [Tax Lots ▼] | [Wash Sales] | [Thu hoach] | [Bao cao]    ← tab strip  │
+│                                                                              │
+│ ┌─ TAB: TAX LOTS (default) ──────────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ ┌─ TAX LOTS TABLE (nts-t-grid) ───────────────────────────────────────┐  │    │
+│ │ │ Ma CK  | SL     | Gia mua  | GT TT     | Lai/Lo   | Ky han  | Wash? |  │    │
+│ │ │────────┼────────┼──────────┼───────────┼──────────┼─────────┼────────│  │    │
+│ │ │ VNM   |  1,000 |  82.000  │  82.000.000 │  +3.000.000 | Q2-25 |  No  │  │    │
+│ │ │ FPT   |    500 | 110.000  │  55.000.000 │  +5.000.000 | Q2-25 |  No  │  │    │
+│ │ │ HPG   |  2,000 |  38.500  │  77.000.000 │  -5.000.000 | Q1-25 | 🔴  │  │    │
+│ │ │ 🔴 Wash Sale detected (FIFO violation, BR-TAX-001-05)                   │  │    │
+│ │ └────────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                          │    │
+│ │ Tax Lots = (proceeds × 0.1%) per TT 111/2013/TT-BTC (Dieu 10/11)     │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: WASH SALES ──────────────────────────────────────────────────────┐    │
+│ │ 🔴 = Wash sale detected (sold at loss, repurchased within 30 days)       │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: THU HOACH ───────────────────────────────────────────────────────┐    │
+│ │ Tax loss harvesting: sell positions at loss to offset capital gains          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 Chu thuc hien > 0 → KPI red (uncovered tax liability)
+- 🔴 Wash Sale = FIFO violation (sold at loss, repurchased within 30 days)
+- Tax rate: 0.1% of proceeds (TT 111/2013/TT-BTC Dieu 10/11)
+- Wash Sale → disallowed loss deduction (BR-TAX-001-05)
 
-| Slot | Zone | Type | §36A # |
-|---|---|---|---|
-| headerTitle | Z-TITLE | DISPLAY | #1 |
-| createReportBtn | Z-CMD | COMMAND | #2 |
-| kpiTaxLiabilities | Z-KPI | KPI | #3 |
-| kpiRealizedGains | Z-KPI | KPI | #4 |
-| kpiUnrealizedGains | Z-KPI | KPI | #5 |
-| kpiPaidTax | Z-KPI | KPI | #6 |
-| tabTaxLots | Z-TABS | NAVIGATION | #7 |
-| tabWashSales | Z-TABS | NAVIGATION | #8 |
-| tabHarvesting | Z-TABS | NAVIGATION | #9 |
-| tabReports | Z-TABS | NAVIGATION | #10 |
-| lotsTable | Z-WORK | TABLE | #11 |
-| lotSymbol | Z-WORK | TABLE-COL | #12 |
-| lotQuantity | Z-WORK | TABLE-COL | #13 |
-| lotCostBasis | Z-WORK | TABLE-COL | #14 |
-| lotMarketValue | Z-WORK | TABLE-COL | #15 |
-| lotGainLoss | Z-WORK | TABLE-COL | #16 |
-| lotHoldingTerm | Z-WORK | TABLE-COL | #17 |
-| lotWashStatus | Z-WORK | TABLE-COL | #18 |
-| washSalesTable | Z-WORK | TABLE | #19 |
-| harvestingTable | Z-WORK | TABLE | #20 |
-| harvestBtn | Z-CMD | COMMAND | #21 |
-| exportBtn | Z-CMD | COMMAND | #22 |
-| loadingSkeleton | Z-FB | FEEDBACK | #23 |
-| errorState | Z-FB | FEEDBACK | #24 |
-| emptyLots | Z-FB | FEEDBACK | #25 |
-| emptyWashSales | Z-FB | FEEDBACK | #26 |
-| emptyHarvesting | Z-FB | FEEDBACK | #27 |
-
-### 4.5 Binding Sheet
-
-| Slot | Bind | Source | API |
-|---|---|---|---|
-| kpiTaxLiabilities | `TaxSummaryDTO.taxLiabilities` = Σ(proceeds × 0.001) | TaxSummary | GET `/api/tax/summary` |
-| kpiRealizedGains | `TaxSummaryDTO.realizedGains` = Σ(realized gains from closed lots) | TaxSummary (PFL Transactions) | GET `/api/tax/summary` |
-| kpiUnrealizedGains | `TaxSummaryDTO.unrealizedGains` = Σ(unrealized from open lots) | TaxSummary (PFL Positions) | GET `/api/tax/summary` |
-| kpiPaidTax | `TaxSummaryDTO.paidTax` | TaxSummary (TaxPayment entity) | GET `/api/tax/summary` |
-| lotsTable | `TaxLotDTO[]` | TaxLot AR | GET `/api/tax/lots` |
-| washSalesTable | `WashSaleDTO[]` | WashSale entity | GET `/api/tax/wash-sales` |
-| harvestingTable | `HarvestingOpportunityDTO[]` | HarvestingOpportunityVO | GET `/api/tax/harvesting` |
-| createReportBtn | navigate → TAX-002 | — | — |
-| harvestBtn | executeHarvest(lotId, replacementSecurityId) | — | UC-TAX-006 |
-| exportBtn | export CSV | — | UC-TAX-003 |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Damodaran BC | §36A Item | Formula / Source | Regulation | Notes |
-|---|---|---|---|---|
-| BC-12 (Tax / Cost of Capital) | #3 `kpiTaxLiabilities` | Σ(proceeds) × 0.001 (TNCN securities, gross proceeds) | TT 111/2013/TT-BTC Điều 11.b.2 | Tax liability = 0.1% on gross proceeds — không phải trên lãi (BR-TAX-004) |
-| BC-12 (Tax / Cost of Capital) | #14 `lotCostBasis`, #16 `lotGainLoss` | Per-lot acquisition cost; gainLoss = marketValue − costBasis | TT 111/2013/TT-BTC Điều 11.b.2 | Cost basis tracking per acquisition lot |
-| BC-12 (Tax / Cost of Capital) | #17 `lotHoldingTerm` | acquisitionDate + 365 days vs today | TT 111/2013/TT-BTC Điều 10 | SHORT_TERM < 12 months / LONG_TERM ≥ 12 months (BR-TAX-001/001b) |
-| BC-12 (Tax / Cost of Capital) | #18 `lotWashStatus`, #19 `washSalesTable` | Disallowed loss = loss × (replaced qty / sold qty) | TT 111/2013/TT-BTC Điều 10/11 | Wash sale detection + disallowed loss (BR-TAX-002/003) |
-| Internal policy | #20 `harvestingTable`, #21 `harvestBtn` | Unrealized loss positions with tax benefit estimate | Internal policy | Tax-loss harvesting optimization (BR-TAX-010) |
-| Internal policy | #11 `lotsTable` | FIFO close unless specific ID | Internal policy | BR-TAX-005 — lot closing order |
-| Internal policy | #4 `kpiRealizedGains`, #5 `kpiUnrealizedGains` | Short-term losses offset short-term gains first; long-term offsets long-term | Internal policy | BR-TAX-006 — offset ordering |
-| Internal policy | #6 `kpiPaidTax` | outstandingTax = taxLiabilities − paidTax | Internal policy | Tax payment tracking (TaxPayment entity) |
-
-
-
-
-> **Domain inconsistency flagged (for step-2 resolution):** wash sale window stated as **61 days** (BR-TAX-002: "BUY within 61 days before/after SELL at loss") vs **365 days** (domain §2 `WashSaleDetected` event, §3 `WashSale` concept, BR-TAX-008: "365 days (61 days × 6)"). SPEC mirrors domain §6.1 as SoT; the 61-vs-365 contradiction must be resolved in domain/design.md before step-5 implementation.
-
----
-
-
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| KPI: Thue phai nop | TaxLiabilityVO | Σ(proceeds) × 0.001 -- TNCN 0.1% on gross proceeds (TT 111/2013 Đieu 11.b.2) |
-| KPI: Da thuc hien | realizedGains | Σ(realized capital gains) from closed tax lots |
-| KPI: Chua thuc hien | unrealizedGains | Σ(unrealized gains) from open tax lots |
-| KPI: Thue da nop | paidTax | From TaxPayment entity |
-| Tax Lots tab | TaxLot aggregate root | FIFO lot closing per BR-TAX-005; sourced from PFL transactions |
-| Lot: Wash? column | WashSale entity | Wash sale detected = disallowed loss per BR-TAX-002/003 |
-| Wash Sales tab | WashSale aggregate | BUY within 61 days before/after SELL at loss; disallowed = loss × (replaced qty / sold qty) |
-| Harvesting tab | HarvestingOpportunityVO | Unrealized loss positions with estimated tax benefit |
-| [Thu hoach] button | UC-TAX-006 | Execute tax-loss harvesting -- replace sold security with similar one |
-| Holding term: Ngan han / Dai han | HoldingTerm enum | < 12 months = SHORT_TERM; >= 12 months = LONG_TERM per BR-TAX-001/001b |
-| Wash sale window | BR-TAX-002/008 | NOTE: domain inconsistency -- BR says 61 days; WashSale concept says 365 days |
-| Lot closing order | BR-TAX-005 | FIFO unless specific lot ID specified |
-| Offset ordering | BR-TAX-006 | Short-term losses offset short-term gains first; long-term offsets long-term |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| KPI: Thue phai nop | taxLiabilities | TaxSummaryDTO.taxLiabilities |
-| KPI: Da thuc hien | realizedGains | TaxSummaryDTO.realizedGains |
-| KPI: Chua thuc hien | unrealizedGains | TaxSummaryDTO.unrealizedGains |
-| KPI: Thue da nop | paidTax | TaxSummaryDTO.paidTax |
-| Tax Lots table | TaxLotDTO[] | TaxLot AR |
-| Lot: Wash? | washStatus | WashSale.detected |
-| Wash Sales table | WashSaleDTO[] | WashSale entity |
-| Harvesting table | HarvestingOpportunityDTO[] | HarvestingOpportunityVO |
 
 ## 13. I18N Keys
 

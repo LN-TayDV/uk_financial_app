@@ -68,119 +68,54 @@ SDL-A rút gọn / T2 + wizard variant (S9) — Single mode: form chốt kỳ (Z
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD ────────────────────────────────────────────────────────────┐
-│ {Tabs}: [Chốt một kỳ] [Wizard dải kỳ]        [SEC Export báo cáo] │
-├─ Z-SUB: Chọn kỳ + Readiness checklist ────────────────────────────┤
-│ Period chips: [Q2/2026] [Q1/2026] [Q4/2025]                       │
-│ ┌─ Readiness Checklist (VAS compliance) ────────────────────────┐  │
-│ │ Import:   Q2 BCTC ✓ · AR/AP ✓ · NH ✓ · WACC ✓               │  │
-│ │ Validate: cân tổng NH ✓ · VAS-compliant ✓                   │  │
-│ │ Balance:  tổng khớp ✓                                       │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-├─ Z-WORK ──────────────────────────────────────────────────────────┤
-│ Status Badge: ● Đã chốt Q2/2026    Certification ID: CERT-2026-Q2-v1 │
-│ KPI strip: # Giao dịch | # Điều chỉnh | Cập nhật lần cuối | Trạng thái │
-│ [PRI Chốt kỳ]    [SEC Mở lại kỳ]                                   │
-└───────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / T2 / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ Tab: [Chot mot ky ▼] [Wizard dai ky]        [Export bao cao]             │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ Ky chips: [Q1-24] [Q2-24] [Q3-24] [Q4-24] [Q1-25] [Q2-25 ✓]     │
+│                                                           ↑ selected (amber)  │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ READINESS CHECKLIST ────────────────────────────────────────────────┐    │
+│ │ 1. BCTC Q2-2025 (B01/B02/B03): ✅ Present · ⏳ Draft · 🔴 Missing   │    │
+│ │ 2. BCTC chua CERT ky khac: ⏳ 1 ky (Q1-25) pending                     │    │
+│ │ 3. Nguong stale: ✅ OK · 🔴 STALE (DATA-103)                          │    │
+│ │ 4. Nguon du lieu: ✅ OK · 🔴 disconnected (DAT-101)                    │    │
+│ │ 5. WACC (CFN-101): ✅ 12.05% certified · 🔴 uncertified                │    │
+│ │ 6. Ty gia: ✅ 1 USD = 24,500 VND · 🔴 missing                         │    │
+│ │                                                                              │    │
+│ │ ✅ = OK · ⏳ = Warning · 🔴 = Blocker (cannot certify)                  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ CERTIFICATION PANEL (PRIMARY anchor) ────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ Certification ID: CERT-2025-Q2-001                                     │    │
+│ │ Period: Q2-2025                                                        │    │
+│ │ DN: Cty TNHH ABC                                                       │    │
+│ │ Che do: TT 99/2025                                                     │    │
+│ │                                                                          │    │
+│ │ Certified at: 30/06/2026 14:23:00                                    │    │
+│ │ Certified by: Nguyen Van A (KTT)                                       │    │
+│ │                                                                          │    │
+│ │ paramHash: sha256(cert_config) ← locked at cert time                  │    │
+│ │                                                                          │    │
+│ │ Status: [DA CERT ✅] ← green badge                                     │    │
+│ │                                                                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [Chot ky] ← PRI · disabled if any 🔴 blockers                              │
+│ [Mo lai ky] ← SEC · enabled for certified periods                          │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Wizard mode (3 steps):**
+**Behavior annotations:**
+- ✅ = OK (ready)
+- ⏳ = Warning (can still certify)
+- 🔴 = Blocker (cannot certify until resolved)
+- Chot ky disabled if any 🔴 blockers
+- paramHash locked at certification time (GOV-001)
+- Mo lai ky = reopen a certified period (creates new draft)
 
-```
-┌─ Z-CMD: [NAV] Step Indicator: [1. Chọn kỳ] → [2. Xác nhận] → [3. Kết quả] ─┐
-├─ Step 1: Chọn kỳ ─────────────────────────────────────────────────────────┤
-│ Grain: [Quý ▼]   From [__] To [__]   Preset chips: [8Q] [12Q] [4Q gần nhất] │
-├─ Step 2: Readiness matrix ────────────────────────────────────────────────┤
-│ Grid: Period × (BCTC | AR/AP | NH | WACC) → ☐ willCert per period        │
-├─ Step 3: Xác nhận & kết quả ──────────────────────────────────────────────┤
-│ Summary: {n} kỳ sẵn sàng · {m} warning   ☐ Chấp nhận nguồn cũ            │
-│ [PRI Chốt hàng loạt] → progress + result per period                      │
-└────────────────────────────────────────────────────────────────────────────┘
-```
-
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| modeTabs | Z-CMD | {Tabs} | ✓ | M | always; single / wizard |
-| exportBtn | Z-CMD | [SEC] | — | M | KTT, QTV |
-| periodChips | Z-SUB | chip strip | ✓ | M | options từ availablePeriods |
-| checklistGrid | Z-SUB | checklist grid | ✓ | L | import × validation × balance |
-| checklistItem | Z-SUB | check row | ✓ | M | click → DATA-001 (sourceRef) |
-| statusBadge | Z-WORK | badge | ✓ | M | CERTIFIED green / DRAFT amber / REOPENED red |
-| certIdText | Z-WORK | text | — | S | visible khi CERTIFIED |
-| kpiStrip | Z-WORK | KPI strip 4-col | ✓ | L | readonly |
-| certifyBtn | Z-WORK | [PRI] | ✓ | M | KTT/QTV; disabled khi CERTIFIED hoặc not_ready (GOV-02, GOV-05) |
-| reopenBtn | Z-WORK | [SEC] | — | M | KTT/QTV; enabled khi CERTIFIED |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| modeTabs | select | switch mode | — | LOADED (mode) | GOV001_2 / GOV001_3 |
-| periodChips | click | load period | GET /api/certifications?periodId= | LOADING → LOADED | GOV001_4 / GOV001_5 |
-| checklistItem | click | navigate | — | → DATA-001 | GOV001_10 |
-| certifyBtn | click | certify | POST /api/certifications (`CertifyRequest.periodId`) | PROCESSING → SUCCESS → LOADED | GOV001_23 / GOV001_25 |
-| reopenBtn | click | open dialog | — | DIALOG (reopen) | GOV001_17 |
-| reopenConfirm | submit | reopen | PUT /api/certifications/:id/reopen (`ReopenRequest.reason` ≥10 ký tự) | PROCESSING → SUCCESS → LOADED | GOV001_26 |
-| exportBtn | click | export | GET PDF export | PROCESSING | GOV001_9 |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Mode tabs | ALGO-GOV001-001 | `GovCertificationVM.mode` |
-| Period chips | ALGO-GOV001-001 | `ReportingPeriodOption[]` |
-| Checklist grid | ALGO-GOV001-008 | `ReadinessChecklistDTO.items[]` |
-| Status badge | ALGO-GOV001-002 | `CertificationDTO.status` |
-| Cert ID text | ALGO-GOV001-002 | `CertificationDTO.id` |
-| KPI strip | ALGO-GOV001-010 | `SummaryKPIDTO` |
-| Certify button | ALGO-GOV001-004 | `CertifyRequest` → `CertificationDTO` |
-| Reopen button | ALGO-GOV001-005 | `ReopenRequest` → `CertificationDTO` |
-| Wizard matrix | ALGO-GOV001-001 | `PeriodMatrixRow[]` |
-| Hash chain | ALGO-GOV001-003 | `CertificationDTO.paramHash` |
-
-**UI detail (field-level):**
-
-- Status badge: CERTIFIED green (`--uk-app-success`), DRAFT amber (`--uk-app-warning`), REOPENED red (`--uk-app-danger`).
-- [PRI Chốt kỳ] disabled khi `checklist.overallStatus = 'not_ready'` hoặc status = CERTIFIED (GOV-02, GOV-05).
-- Wizard Step 2: kỳ có checklist `missing` bị disabled checkbox (GOV-09).
-- Wizard Step 3: kỳ `warning` chỉ chốt khi `acceptStale = true` (GOV-03).
-
----
-
-
-
-### Domain Alignment Notes (�4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Mode tabs: Single / Wizard | GovCertificationVM.mode | Single = certify one period; Wizard = certify batch |
-| Readiness checklist | ReadinessChecklistDTO | BCTC / AR/AP / NH / WACC -- import + validation + balance |
-| Status badge | CertificationDTO.status | CERTIFIED (green) / DRAFT (amber) / REOPENED (red) |
-| Certification ID | certId | SHA-256 hash chain identifier |
-| KPI strip | SummaryKPIDTO | # Transactions / # Adjustments / Last Update / Status |
-| [Chot ky] button | UC-GOV-010 | Disabled when status=CERTIFIED or readiness=not_ready (BR-GOV-02/05) |
-| [Mo lai ky] button | UC-GOV-011/012 | Reopen certified period; requires reason >= 10 chars |
-| Wizard: WillCert checkbox | PeriodMatrixRow.willCert | Per-period certification flag |
-| Wizard: Chap nhan nguon cu | acceptStale | Allow stale data (BR-GOV-03) |
-| Hash chain (paramHash) | ALGO-GOV001-003 | SHA-256 of KPI parameters for tamper evidence |
-| WACC lock | BR-GOV-01 | WACC locked at certification time |
-| CERT prerequisites | BR-GOV-05 | 100% data readiness required |
-| Cascade reopen | domain �4 | Reopening one period may reopen downstream periods |
-
-### �4.3 --> �5 field mapping:
-| �4.3 Zone | �5 Field | Domain Source |
-|---|---|---|
-| Mode tabs | mode | GovCertificationVM.mode |
-| Readiness checklist | items[] | ReadinessChecklistDTO.items[] |
-| Status badge | status | CertificationDTO.status |
-| Certification ID | id | CertificationDTO.id |
-| KPI strip | SummaryKPIDTO | SummaryKPIDTO |
-| Period chips | reportingPeriodOptions[] | ReportingPeriodOption[] |
 
 ## 5. Trường & control
 

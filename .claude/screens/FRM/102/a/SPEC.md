@@ -46,111 +46,46 @@ SDL-A / T1 — Môi trường kiểm thử: list master (grid Tên case | Kỳ v
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD ────────────────────────────────────────────────────────────┐
-│ [NAV ←]   [SEC Chạy batch]   [SEC So sánh outputs]             │
-├─ Z-SUB: Test suite grid ─────────────────────────────────────────┤
-│ ┌─ Grid: Tên case | Kỳ vọng | Dung sai | Trạng thái | [Chạy] [Xóa] │
-│ │ ○ Test Case 1  | 12.0%  | ±0.5%  | PASS ✓  | [ ] [ ]            │
-│ │ ● Test Case 2  | 8.5%   | ±1.0%  | FAIL    | [ ] [ ]            │
-│ └──────────────────────────────────────────────────────────────────┘
-├─ Z-WORK: Form test ──────────────────────────────────────────────┤
-│ ┌─ SECTION 1: CHỌN CÔNG THỨC ────────────────────────────────┐  │
-│ │ Công thức* [#4 OCF ▼]                                            │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-│ ┌─ SECTION 2: NHẬP GIÁ TRỊ BIẾN (dynamic form) ──────────────┐  │
-│ │ {DoanhThu} [________]  {CA} [________]  {CL} [________]            │  │
-│ │ {Nợ} [________]                                                        │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-│ ┌─ SECTION 3: KỲ VỌNG & CHẠY ──────────────────────────────────┐  │
-│ │ Kỳ vọng [________]  Dung sai (±) [________]                      │  │
-│ │ [RUN Chạy thử]   [SEC Lưu test case]                                 │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-│ ┌─ SECTION 4: KẾT QUẢ ───────────────────────────────────────────┐  │
-│ │ Thực tế: [________] | Kỳ vọng: [________] | PASS/FAIL | Diff: [__] │
-│ └──────────────────────────────────────────────────────────────────┘  │
-│ ┌─ SECTION 5: NHẬT KÝ BƯỚC TÍNH (expandable) ─────────────────┐  │
-│ │ 1. NWC = CA − CL = 100 − 30 = 70                                  │  │
-│ │ 2. OCF = LNST + Depreciation − ΔNWC = 15 + 5 − 10 = 10          │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-└───────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [NAV ←]  "Moi truong Kiem thu Cong thuc"   [Them UC]  [Xuat ket qua]   │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ FORMULA SELECTOR ────────────────────────────────────────────────────┐    │
+│ │ Cong thuc: [#30 ROE ▼]  ← dropdown search from FRM-001 catalog           │    │
+│ │ Version: v1.0 · Status: Hoat dong ✅                                    │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TEST CASES TABLE ─────────────────────────────────────────────────────┐    │
+│ │ #   | Ky         | Input values                    | Ket qua   | Status |    │
+│ │──────┼────────────┼─────────────────────────────────┼────────────┼────────│    │
+│ │  1  | 2025-Q2  │ NetIncome=1.234T, Equity=6.678T │   18.48%  │ ✅    │    │
+│ │  2  | 2024-Q4  │ NetIncome=1.100T, Equity=6.000T │   18.33%  │ ✅    │    │
+│ │  3  | 2024-Q2  │ NetIncome=  950T, Equity=5.500T │   17.27%  │ ✅    │    │
+│ │  4  | 2023-Q4  │ NetIncome=  800T, Equity=5.200T │   15.38%  │ ✅    │    │
+│ │  5  | 2025-Q3  │ NetIncome=1.300T, Equity=7.000T │   18.57%  │ ⏳    │    │
+│ │  6  | 2023-Q2  │ NetIncome=  750T, Equity=5.000T │   15.00%  │ 🔴    │    │
+│ │ ✅ = PASS (within expected range) · ⏳ = PENDING · 🔴 = FAIL (out of range)│    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ RUN RESULT ──────────────────────────────────────────────────────────┐    │
+│ │ Ket qua: ROE = 1,234 / 6,678 = 18.48%                               │    │
+│ │ Expected: 18.0% - 19.0%  → ✅ PASS                                    │    │
+│ │                                                                          │    │
+│ │ [Chay tat ca UC] ← execute all test cases for selected formula         │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Status: ✅ = all pass · ⏳ = some pending · 🔴 = any fail                   │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- ✅ PASS = result within expected range
+- ⏳ PENDING = test case not yet run
+- 🔴 FAIL = result outside expected range
+- [Chay tat ca UC] → POST /formulas/{id}/evaluate-batch
+- Restore UC-FRM-102 = test case DTO (FRM-102 domain)
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| navBack | Z-CMD | [NAV] | — | S | always |
-| batchRunBtn | Z-CMD | [SEC] | — | M | KTT, CFO, QTV |
-| compareBtn | Z-CMD | [SEC] | — | M | KTT, CFO, QTV |
-| suiteGrid | Z-SUB | table | ✓ | L | test case list |
-| colCaseName | Z-SUB | grid-col | ✓ | M | readonly |
-| colExpected | Z-SUB | grid-col | ✓ | S | readonly |
-| colTolerance | Z-SUB | grid-col | ✓ | S | readonly |
-| colStatus | Z-SUB | grid-col badge | ✓ | S | PASS / FAIL / WARN / INCONCLUSIVE |
-| rowRunBtn | Z-SUB | [RUN] per-row | — | S | KTT, CFO, QTV |
-| rowDeleteBtn | Z-SUB | [DES] per-row | — | S | QTV; gated + confirm |
-| formulaSelector | Z-WORK | [▼] | ✓ | M | công thức cần test |
-| inputVariables | Z-WORK | [__] dynamic | ✓ | M | 1 field/biến của công thức |
-| expectedInput | Z-WORK | [__] | — | S | số |
-| toleranceInput | Z-WORK | [__] | — | S | ± số hoặc % |
-| runTestBtn | Z-WORK | [RUN] | ✓ | M | enabled khi đủ biến |
-| saveTestCaseBtn | Z-WORK | [SEC] | — | M | QTV |
-| actualDisplay | Z-WORK | display | — | S | sau khi chạy |
-| resultBadge | Z-WORK | badge | — | S | PASS / FAIL / WARN / INCONCLUSIVE |
-| diffDisplay | Z-WORK | display | — | S | sau khi chạy |
-| stepLogPanel | Z-WORK | panel (expandable) | — | L | sau khi chạy |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| suiteGrid | select | load test case | GET /formulas/test-cases | FORMULA_SEL (prefill SECTION 2-3) | — |
-| formulaSelector | change | load variables | — | FORMULA_SEL | frm102_empty_select_formula |
-| inputVariables | change | mark dirty | — | READY | frm102_error_missing_vars |
-| runTestBtn / rowRunBtn | click | run test | POST /formulas/{id}/test-run | RUNNING → RESULT | frm102_error_engine |
-| saveTestCaseBtn | click | save | POST /formulas/test-cases | SUITE_LOADED (refresh) | — |
-| rowDeleteBtn | click | delete | DELETE /formulas/test-cases/:id | confirm → SUITE_LOADED | — |
-| batchRunBtn | click | batch run | POST /formulas/test-cases/batch | BATCH_RUN → SUITE_LOADED | — |
-| compareBtn | click | compare | GET /formulas/test-history | SUITE_LOADED | — |
-
-**UI detail (field-level):**
-
-- Select row Z-SUB → EDIT_MODE, prefill SECTION 2-3 (R29). Result/log update sau khi chạy.
-- `[Chạy thử]` Z-WORK → RUNNING → RESULT (update SECTION 4, 5; trạng thái row Z-SUB).
-- `[Chạy batch]` Z-CMD → BATCH_RUN, cập nhật nhiều row.
-- `[Lưu test case]` → save to suite, refresh Z-SUB grid.
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|-----------------|-------------|------------------|
-| Z-CMD: [NAV ← Back] button | ALGO-FRM102-001 | Navigation to parent screen |
-| Z-CMD: [Chạy batch] button | ALGO-FRM102-002 | `POST /formulas/test-cases/batch` → `BatchTestCommand` |
-| Z-CMD: [So sánh outputs] button | ALGO-FRM102-003 | `GET /formulas/test-history` → `HistoryQuery` → `TestHistoryDTO[]` |
-| Z-SUB: Grid: Tên case column | ALGO-FRM102-004 | TestCaseDTO.tenCase |
-| Z-SUB: Grid: Kỳ vọng column | ALGO-FRM102-005 | TestCaseDTO.giaTriExpected |
-| Z-SUB: Grid: Dung sai column | ALGO-FRM102-006 | TestCaseDTO.tolerance |
-| Z-SUB: Grid: Trạng thái column | ALGO-FRM102-007 | TestCaseDTO.lastResult (from TestHistoryDTO) |
-| Z-SUB: Grid: [Chạy] button | ALGO-FRM102-008 | `POST /formulas/{id}/test-run` → `ExecuteTestCommand` |
-| Z-SUB: Grid: [Xóa] button | ALGO-FRM102-009 | `DeleteTestCaseCommand` |
-| Z-WORK: SECTION 1: Công thức dropdown | ALGO-FRM102-010 | `ExecuteTestCommand.maCongThuc` (for test run) / `TestSuiteDTO.maCongThuc` (for suite) |
-| Z-WORK: SECTION 2: {DoanhThu} input | ALGO-FRM102-011 | `ExecuteTestCommand.giaTriInput.DoanhThu` |
-| Z-WORK: SECTION 2: {CA} input | ALGO-FRM102-012 | `ExecuteTestCommand.giaTriInput.CA` |
-| Z-WORK: SECTION 2: {CL} input | ALGO-FRM102-013 | `ExecuteTestCommand.giaTriInput.CL` |
-| Z-WORK: SECTION 2: {Nợ} input | ALGO-FRM102-014 | `ExecuteTestCommand.giaTriInput.No` |
-| Z-WORK: SECTION 3: Kỳ vọng input | ALGO-FRM102-015 | `ExecuteTestCommand.giaTriExpected` |
-| Z-WORK: SECTION 3: Dung sai input | ALGO-FRM102-016 | `ExecuteTestCommand.tolerance` |
-| Z-WORK: SECTION 3: [Chạy thử] button | ALGO-FRM102-017 | `POST /formulas/{id}/test-run` → `ExecuteTestCommand` (same as Z-SUB grid [Chạy] button) |
-| Z-WORK: SECTION 3: [Lưu test case] button | ALGO-FRM102-018 | `SaveTestCaseCommand` → `TestCaseDTO` |
-| Z-WORK: SECTION 4: Thực tế display | ALGO-FRM102-019 | `TestResultDTO.actual` |
-| Z-WORK: SECTION 4: Kỳ vọng display | ALGO-FRM102-020 | `TestResultDTO.giaTriExpected` |
-| Z-WORK: SECTION 4: PASS/FAIL badge | ALGO-FRM102-021 | `TestResultDTO.result` |
-| Z-WORK: SECTION 4: Diff display | ALGO-FRM102-022 | `TestResultDTO.diff` |
-| Z-WORK: SECTION 5: Nhật ký bước tính panel | ALGO-FRM102-023 | `TestResultDTO.steps[]` |
 
 ## 5. Trường & control
 

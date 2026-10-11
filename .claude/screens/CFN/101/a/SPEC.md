@@ -45,82 +45,64 @@ SDL-G / T2 — Setting Form: 3 card nhóm tham số (CAPM / Cơ cấu & nợ / K
 ### 4.3 Wireframe
 
 ```
-┌─ Z-WORK: Tham số WACC & CAPM ────────────────────────────────────────────────┐
-│ Card «CAPM»                                                                      │
-│   Rf * (%) | Rm−Rf * (%) | Beta *                                                │
-│   [Lấy Rf từ thị trường — P1 SET-MKT]                                            │
-│ Card «Cơ cấu & nợ»                                                               │
-│   Nợ/(nợ+VCSH) * | Chi phí vay TT * | Thuế TNDN (SYS readonly)                   │
-│ Card «Kết quả»                                                                   │
-│   Re (auto) | Rd sau thuế (auto) | WACC (auto, lớn)                              │
-│   Tooltip: Re = Rf + β×(Rm−Rf); WACC = E/V×Re + D/V×Rd×(1−T)                     │
-├─ Z-CMD (sticky) ─────────────────────────────────────────────────────────────────┤
-│ [Lưu] [Hủy]                                                                      │
-└──────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Luu]  [Huy]  [Kiem tra ket noi]                                        │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ WACC INPUT FORM ─────────────────────────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ Rf (Risk-free rate) *                                                   │    │
+│ │ [____8.5____] %                                                          │    │
+│ │ ℹ️ Fetched from SET-MKT (P1) · Range: 0-30% · manual override allowed │    │
+│ │                                                                          │    │
+│ │ Equity premium (Rm - Rf) *                                              │    │
+│ │ [____5.5____] %                                                          │    │
+│ │ ℹ️ Historical spread · Range: 0-20%                                     │    │
+│ │                                                                          │    │
+│ │ Beta (levered) *                                                         │    │
+│ │ [____1.24____]                                                           │    │
+│ │ ℹ️ Range: 0-5 · ⚠ > 3 = high volatility (BR-CFN-101-08b.1)         │    │
+│ │                                                                          │    │
+│ │ Debt ratio (D/V) *                                                       │    │
+│ │ [____45____] %                                                           │    │
+│ │ ℹ️ Range: 0-80%                                                         │    │
+│ │                                                                          │    │
+│ │ Pre-tax cost of debt (Rd) *                                             │    │
+│ │ [____10.0____] %                                                         │    │
+│ │ ℹ️ Range: 0-30%                                                         │    │
+│ │                                                                          │    │
+│ │ Tax rate (readonly)                                                      │    │
+│ │ [____20.0____] % ← from SYS-102 (SET-SYS-02)                          │    │
+│ │                                                                          │    │
+│ │────────────────────────────────────────────────────────────────────────────│    │
+│ │                                                                          │    │
+│ │ COMPUTED RESULTS (auto-compute on input change):                         │    │
+│ │                                                                          │    │
+│ │ Re (Cost of equity) = Rf + Beta × (Rm - Rf)                           │    │
+│ │ Re = 8.5% + 1.24 × 5.5% = 15.32% ✅                                 │    │
+│ │                                                                          │    │
+│ │ WACC = E/V × Re + D/V × Rd × (1 - T)                                  │    │
+│ │ WACC = 55% × 15.32% + 45% × 10.0% × 80% = 12.05% ✅               │    │
+│ │                                                                          │    │
+│ │ (1 - T) = 0.80                                                         │    │
+│ │                                                                          │    │
+│ │ ⚠ Beta > 3 = high volatility warning (BR-CFN-101-08b.1)               │    │
+│ │                                                                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ paramHash: sha256(WACC_config) ← for GOV-001 certification audit trail  │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| rfInput | Z-WORK | [__] % | ✓ | S | 0–30% (7.3) |
-| equityPremiumInput | Z-WORK | [__] % | ✓ | S | 0–20% (7.3) |
-| betaInput | Z-WORK | [__] số | ✓ | S | 0–5; warn > 3 (quy tắc 8b.1) |
-| fetchRfBtn | Z-WORK | [SEC] | — | S | P1 SET-MKT |
-| debtRatioInput | Z-WORK | [__] % | ✓ | S | 0–80% (7.3); D/V, E/V = 1 − D/V |
-| preTaxCostInput | Z-WORK | [__] % | ✓ | S | 0–30% (7.3) |
-| taxRateLabel | Z-WORK | label % | — | S | readonly (SET-SYS-02) |
-| costOfEquityAuto | Z-WORK | label % | — | M | auto: Rf + β×(Rm−Rf) — không sửa tay (quy tắc 8b.2) |
-| afterTaxCostAuto | Z-WORK | label % | — | M | auto: Rd×(1−T) — không sửa tay (quy tắc 8b.2) |
-| waccAuto | Z-WORK | label % lớn | — | L | auto readonly |
-| formulaTooltip | Z-WORK | tooltip | — | M | Re / WACC formulas |
-| saveBtn | Z-CMD | [PRI] | — | M | enabled when form valid (R36) |
-| cancelBtn | Z-CMD | [Cancel] | — | S | hỏi confirm nếu dirty (quy tắc 8b.4) |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| rfInput / equityPremiumInput / betaInput / debtRatioInput / preTaxCostInput | change | preview | WACC formula | PREVIEWING (WACC đổi realtime) | CFN101_14/15 |
-| fetchRfBtn | click | prefill | SET-MKT feed (P1) | LOADED (Rf filled) | CFN101_11 |
-| saveBtn | click | upsert | PUT /settings/cfo/wacc | SAVING → SAVED | CFN101_12 |
-| cancelBtn | click | discard/revert | — | LOADED / CANCEL_CONFIRMING | CFN101_13 |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| rfInput / equityPremiumInput / betaInput | — | `UpdateWACCCommand.laiSuatPhiRuiRo / phanBuRuiRo / beta` |
-| debtRatioInput / preTaxCostInput | — | `UpdateWACCCommand.tyLeNoVCSH / chiPhiVayTruocThue` |
-| taxRateLabel | — | `WACCDTO.thueSuatTNDN` (SET-SYS-02) |
-| costOfEquityAuto | formula Re = Rf + β×(Rm−Rf) | `WACCPreviewDTO.chiPhiVonCoPhan` |
-| afterTaxCostAuto | formula Rd×(1−T) | `WACCPreviewDTO.chiPhiVaySauThue` |
-| waccAuto | formula E/V×Re + D/V×Rd×(1−T) | `WACCPreviewDTO.wacc` |
-| paramHash | — | `WACCDTO.paramHash` (GOV audit) |
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Rf (Risk-free rate) | RiskFreeRateVO | Fetched from SET-MKT (P1); or manually entered 0-30% |
-| Equity premium (Rm-Rf) | EquityRiskPremiumVO | Historical spread; 0-20% |
-| Beta | BetaVO | 0-5; warn > 3 (BR-CFN-101-08b.1) |
-| Debt ratio (D/V) | DebtToValueVO | 0-80% |
-| Pre-tax cost of debt | PreTaxCostOfDebtVO | 0-30% |
-| Tax rate | TaxRateVO | Readonly from SYS-102 (SET-SYS-02) |
-| Re (Cost of equity) | CostOfEquityVO | Re = Rf + Beta x (Rm-Rf); auto-computed |
-| WACC | WACCVO | WACC = E/V x Re + D/V x Rd x (1-T); auto-computed |
-| paramHash | WACCDTO.paramHash | SHA-256 for GOV-001 certification audit trail |
-| paramHash affects CFN-002 | domain §9 | WACC locked at certification time |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Rf input | rf | RiskFreeRateVO |
-| Beta | beta | BetaVO |
-| WACC | wacc | WACCVO |
+**Behavior annotations:**
+- ✅ green = within acceptable range
+- ⚠ amber = approaching limit (Beta > 3)
+- 🔴 red = out of range
+- Re = Rf + Beta × (Rm - Rf) — auto-computed
+- WACC = E/V × Re + D/V × Rd × (1-T) — auto-computed
+- Tax rate readonly from SYS-102
+- paramHash = SHA-256 for GOV-001 certification audit trail
 
 
 ## §5. Trường & control

@@ -50,72 +50,49 @@ Cấu hình kênh nạp dữ liệu (file/API/Excel), lịch nhắc theo cron, v
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD ───────────────────────────────────────────────────────────────┐
-│ [NAV ← Back] "Kết nối nguồn & lịch nạp"                               │
-│ [Primary Lưu] [Secondary Hủy] [Secondary Kiểm tra kết nối]            │
-├────────────────────────────────────────────────────────────────────────┤
-│ Z-SUB:                                                                 │
-│ ┌─ CONNECTION STATUS CARD ───────────────────────────────────────────┐ │
-│ │ [Hoạt động] Last sync: 2h trước | Rows: 150 | Errors: 0          │ │
-│ └──────────────────────────────────────────────────────────────────────┘ │
-│ ├──────────────────────────────────────────────────────────────────────┤
-│ │ Z-WORK:                                                              │
-│ │ ┌─ SECTION 1: KÊNH NẠP ───────────────────────────────────────────┐ │
-│ │ │ KenhNap * | Lịch nhắc (cron)                     │              │ │
-│ │ └────────────────────────────────────────────────────────────────────┘ │
-│ │ ┌─ SECTION 2: OWNER & ALERTS ─────────────────────────────────────┐ │
-│ │ │ Owner KKT * | Cho pép cảnh báo lỗi                          │ │
-│ │ └────────────────────────────────────────────────────────────────────┘ │
-│ │ ┌─ SECTION 3: HỆ THỐNG NGUỒN ───────────────────────────────────┐ │
-│ │ │ AllowedSourceSystems * (multi-select)                          │ │
-│ │ └────────────────────────────────────────────────────────────────────┘ │
-│ │ ┌─ LOAD HISTORY (table) ──────────────────────────────────────────┐ │
-│ │ │ Ngày | Status | Rows | Errors | Actions                        │ │
-│ │ └────────────────────────────────────────────────────────────────────┘ │
-└────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [NAV ← Back]  "Ket noi nguon & lich nap"     [Luu]  [Huy]              │
+│ [Kiem tra ket noi]                                                           │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ CONNECTION STATUS CARD ──────────────────────────────────────────────┐    │
+│ │ [HOAT DONG 🟢]  Last sync: 30/06/2026 10:00  |  Rows: 150  |  Errors: 0 │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ SECTION 1: KENH NAP ────────────────────────────────────────────────┐    │
+│ │ Kenh nap *: [Ngan hang VCB ▼]  (BankConnectionConfig)                 │    │
+│ │ Lich nhac (cron): [0 8 * * 1-5] ← 8:00 AM weekdays                 │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ SECTION 2: OWNER & ALERTS ────────────────────────────────────────┐    │
+│ │ Owner KTT *: [Nguyen Van A ▼]                                          │    │
+│ │ Email alerts: [____________] (comma-separated)                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ SECTION 3: HE THONG NGUON ────────────────────────────────────────┐    │
+│ │ Allowed source systems: [□ ACC] [☑ BCTC] [□ ARAP] [□ WACC]           │    │
+│ │                             [□ Inventory] [□ Manual]                     │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ LOAD HISTORY TABLE ──────────────────────────────────────────────────┐    │
+│ │ Ngay           | Status   | Rows | Errors | Actions                       │
+│ │────────────────┼──────────┼──────┼────────┼─────────────────────────────│    │
+│ │ 30/06/2026 10:00 | ✅ OK |  150 |      0 | [Xem chi tiet]           │    │
+│ │ 29/06/2026 08:05 | ✅ OK |  148 |      0 | [Xem chi tiet]           │    │
+│ │ 28/06/2026 08:00 | 🔴 Fail |    0 |    12 | [Xem loi]               │    │
+│ │ ✅ = success · 🔴 = failed (errors shown)                                   │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🟢 HOAT DONG = connected · 🔴 Failed = error occurred
+- ✅ OK = load successful · 🔴 Fail = load failed
+- Last sync = readonly timestamp
+- Cron expression visible to user (not hidden)
+- Allowed source systems = multi-select checkboxes
 
-| Slot | Zone | Glyph | Required | Width | Enable Rule | Ghi chú |
-|---|---|---|---|---|---|---|
-| sourceSystem | Z-WORK | [▼] select | ✓ | M | LOADED | — Hệ thống nguồn |
-| displayName | Z-WORK | [__] text | ✓ | M | LOADED | — Tên hiển thị |
-| frequency | Z-WORK | ( ) radio | ✓ | M | LOADED | — Tần suất |
-| cronExpression | Z-WORK | [__] text | — | M | LOADED | — Lịch nhắc (cron) |
-| enabled | Z-WORK | [—] switch | — | M | LOADED | — Trạng thái |
-| ownerKKT | Z-WORK | [👤] user picker | ✓ | M | LOADED | — Owner KKT |
-| allowedSourceSystems | Z-WORK | [▼] select | ✓ | M | LOADED | — Hệ thống cho phép |
-| lastSuccessAt | Z-WORK | — display | — | M | LOADED | — Lần nạp thành công |
-| lastErrorAt | Z-WORK | — display | — | M | LOADED | — Lần nạp lỗi |
-| loadHistory | Z-WORK | table | — | M | LOADED | — Lịch sử nạp |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain (Use Case) | Next UI State |
-|---|---|---|---|---|
-| l_u | click | Persist config to backend | UC-DAT-009 | LOADED (quyền: QTV, KKT) |
-| h_y | click | Discard changes | — | LOADED (quyền: —) |
-| ki_m_tra_k_t_n_i | click | Test API connection to source | UC-DAT-009 | LOADED (quyền: QTV) |
-| ch_y_ngay | click | Trigger manual load run | UC-DAT-009 | LOADED (quyền: QTV) |
-| xo | click | Delete connection config | UC-DAT-009 | LOADED (quyền: QTV) |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| KenhNap dropdown | ALGO-DAT101-001 | `SourceConnectionDTO.sourceSystem` |
-| LichNhac cron | ALGO-DAT101-002 | `SourceConnectionDTO.cronExpression` |
-| OwnerKKT picker | ALGO-DAT101-001 | `SourceConnectionDTO.ownerKKT` |
-| AllowedSourceSystems multi | ALGO-DAT101-001 | `SourceConnectionDTO.allowedSourceSystems` |
-| Connection Status Card | ALGO-DAT101-004 | `LoadRunDTO[]` |
-| Load History table | ALGO-DAT101-004 | `LoadRunDTO[]` |
-| Save button | ALGO-DAT101-002 | `PUT /settings/data/intake` |
-| Test connection | ALGO-DAT101-003 | `POST /settings/data/intake/test-connection` |
 
 ## 5. Trường & control
 

@@ -50,142 +50,43 @@ Trang tìm kiếm và lọc chứng khoán — hiển thị danh sách với gi�
 | Z-WORK | Center | Toolbar [Tất cả] [Watchlist ★] [Xuất] [Cột ▼] + master list table + pagination | R07 |
 | Z-AUX | — | Không dùng (filter bar ở Z-SUB) | — |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+### 4.3 Wireframe
 
-```text
-┌─ Z-CMD ─────────────────────────────────────────────────────┐
-│ [NAV Tìm kiếm chứng khoán]                                          │
-├─ Z-SUB ─────────────────────────────────────────────────────┤
-│ [________________________________] [PRI Tìm kiếm]              │
-│ [Sàn ▼] [Ngành ▼] [Loại ▼] [SEC Làm mới]                       │
-├─ Z-WORK ─────────────────────────────────────────────────────┤
-│ [Tất cả] [Watchlist ★] [Xuất] [Cột ▼]                          │
-│ ┌─ MASTER LIST TABLE ─────────────────────────────────────┐ │
-│ │ Mã │ Tên │ Sàn │ Giá │ Thay đổi │ KLGD │ ★ │          │ │
-│ │ VNM │ Vinamilk │ HOSE │ 85.000 │ +0.59% │ 2.5M │ ☆ │  │ │
-│ │ FPT │ FPT Corp │ HOSE │ 120.000 │ -1.2% │ 1.8M │ ★ │  │ │
-│ └──────────────────────────────────────────────────────────────┘ │
-│ [Trang 1/50] [Trước] [1] [2] [3] [4] [5] [Tiếp]                │
-└──────────────────────────────────────────────────────────────────────┘
-
-EMPTY STATE (LOADED, 0 rows): "Không tìm thấy chứng khoán nào"
-ERROR STATE: "Đã xảy ra lỗi khi tải dữ liệu. [Thử lại]"
-LOADING STATE: Skeleton search + filter bar + skeleton table rows (10)
+```
+FULL SCREEN (SDL-A / D1 — List density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [NAV Tim kiem chung khoan]                                                 │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ [____________________________________]  [PRI Tim kiem]                      │
+│ San: [Tat ca ▼]   Nganh: [Tat ca ▼]   Loai: [Tat ca ▼]   [SEC Lam moi] │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│ [Tat ca] [Watchlist ★] [Xuat] [Cot ▼]                      ← toolbar chips │
+│                                                                              │
+│ ┌─ MASTER LIST TABLE (nts-t-grid, scroll ngang) ──────────────────────┐    │
+│ │ Ma  | Ten              | San  | Gia      | Thay doi | KLGD    | ★ |    │
+│ │─────┼──────────────────┼──────┼───────────┼──────────┼──────────┼────┤    │
+│ │ VNM │ Vinamilk         │ HOSE │  85.000  │  +0.59%  │  2.5M   │ ☆ │    │
+│ │ FPT │ FPT Corp         │ HOSE │ 120.000  │  -1.20%  │  1.8M   │ ★ │    │
+│ │ HPG │ Hoa Phat         │ HOSE │  28.500  │  +0.35%  │  3.2M   │ ☆ │    │
+│ │ VCB │ Vietcombank       │ HOSE │  95.000  │  +0.21%  │  4.1M   │ ☆ │    │
+│ │ VHM │ Vinhomes         │ HOSE │  35.000  │  -2.10%  │  5.8M   │ ☆ │    │
+│ │     │                  │      │          │           │          │    │    │
+│ │ Gia: green = up · red = down · Thay doi = (Gia hien tai - Gia cu) / Gia cu × 100 │    │
+│ │ ★ = in watchlist · ☆ = not in watchlist                                     │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [◄ 1] [2] [3] [4] [5] [►]   ← paginator · 20 rows/page · Tổng: 847 CK  │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Watchlist toggle (domain §6.1 #14/15 — direct command, không có modal):**
-
-| Glyph | State | Command | Rule |
-|-------|-------|---------|------|
-| ☆ | Chưa trong watchlist | ALGO-SEC-004 addToWatchlist | BR-SEC-005: add same security only once |
-| ★ | Đã trong watchlist | ALGO-SEC-005 removeFromWatchlist | Toggle trực tiếp trên row |
-
-**Nguồn cột (BC-6):**
-
-| Cột | Source | Formula / Rule |
-|-----|--------|----------------|
-| Mã | `Security.symbol` (SecuritySymbolVO) | BR-SEC-001: unique within exchange |
-| Tên | `Security.name` | Master data |
-| Sàn | `Security.exchange` (ExchangeVO) | HOSE / HNX / UPCOM |
-| Giá | `Security.currentPrice` (PriceQuoteVO) | BR-SEC-003: currentPrice > 0 |
-| Thay đổi | `Security.dayChangePercent` | BR-SEC-002: (currentPrice − previousClose) / previousClose × 100 — color-coded +/- |
-| KLGD | `Security.volume` | Shares traded today |
-
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| headerTitle | Z-CMD | display | — | M | always |
-| searchBox | Z-SUB | [__] text | — | L | always (BR-SEC-008: case-insensitive) |
-| searchBtn | Z-SUB | [PRI] | — | S | always |
-| exchangeFilter | Z-SUB | [▼] select | — | S | LOADED (ExchangeDTO[]) |
-| sectorFilter | Z-SUB | [▼] select | — | S | LOADED (SectorDTO[]) |
-| assetClassFilter | Z-SUB | [▼] select | — | S | LOADED (AssetClassDTO[]) |
-| refreshBtn | Z-SUB | [SEC] | — | S | always |
-| toolbarScope | Z-WORK | [Tabs] | — | S | LOADED (Tất cả / Watchlist ★) |
-| exportBtn | Z-WORK | [CMD] | — | S | LOADED, View right (UC-SEC-003) |
-| columnPicker | Z-WORK | [▼] | — | S | LOADED |
-| resultsTable | Z-WORK | table | — | XL | LOADED |
-| colSymbol | Z-WORK | table-col link | — | M | LOADED (link → SEC-002) |
-| colName | Z-WORK | table-col | — | M | LOADED |
-| colExchange | Z-WORK | table-col | — | S | LOADED |
-| colPrice | Z-WORK | table-col money | — | M | LOADED |
-| colDayChange | Z-WORK | table-col signed % | — | M | LOADED (color-coded +/-) |
-| colVolume | Z-WORK | table-col number | — | M | LOADED |
-| watchlistBtn | Z-WORK | [☆] | — | S | LOADED, Edit right (UC-SEC-001) |
-| watchlistBtnFilled | Z-WORK | [★] | — | S | LOADED, Edit right (UC-SEC-002) |
-| securityRow | Z-WORK | table-row | — | — | LOADED (click → SEC-002) |
-| pagination | Z-WORK | pagination | — | M | LOADED |
-| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING/SEARCHING |
-| emptyState | Z-WORK | empty | — | — | LOADED (0 rows) |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| searchBox | enter | search | ALGO-SEC-001 (SecurityService.search) | SEARCHING | — |
-| searchBtn | click | search | ALGO-SEC-001 | SEARCHING | — |
-| exchangeFilter | change | filter | ALGO-SEC-001 (BR-SEC-009 AND logic) | LOADING | — |
-| sectorFilter | change | filter | ALGO-SEC-001 | LOADING | — |
-| assetClassFilter | change | filter | ALGO-SEC-001 | LOADING | — |
-| refreshBtn | click | refetch | ALGO-SEC-001 | LOADING | — |
-| toolbarScope [Watchlist ★] | click | filter scope | SecurityFilters.inWatchlist | LOADING | — |
-| exportBtn | click | export | UC-SEC-003 (export service — no domain ALGO) | LOADED | Blob download |
-| columnPicker | click | toggle columns | UI config (TableColumnConfig) | LOADED | — |
-| colSymbol / securityRow | click | navigate | ALGO-SEC-002 (getSecurity) | SEC-002 | — |
-| watchlistBtn [☆] | click | add | ALGO-SEC-004 (addToWatchlist) | LOADED | BR-SEC-005 duplicate warning |
-| watchlistBtnFilled [★] | click | remove | ALGO-SEC-005 (removeFromWatchlist) | LOADED | — |
-| pagination | click | page | ALGO-SEC-001 (pagination) | LOADING | — |
-| retryBtn | click | retry | ALGO-SEC-001 | LOADING | — |
-
-### 4.6 Exceptions
-
-
-
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| searchBox | SecurityFilters.query | Case-insensitive search by symbol or name (BR-SEC-008) |
-| exchangeFilter | SecurityFilters.exchange | HOSE / HNX / UPCOM |
-| sectorFilter | SecurityFilters.sector | Sector classification |
-| assetClassFilter | SecurityFilters.assetClass | Stock / Bond / Fund / ETF |
-| All/Watchlist scope | SecurityFilters.inWatchlist | Filter by watchlist membership |
-| Price column | Security.currentPrice | Must be > 0 (BR-SEC-003) |
-| Thay doi column | dayChangePercent | (currentPrice - previousClose) / previousClose × 100; color-coded +/- |
-| KLGD column | Security.volume | Shares traded today |
-| Watchlist toggle | Watchlist AR | Add/remove security from watchlist (BR-SEC-005: no duplicates) |
-| Watchlist is source for SEC-003 | Watchlist AR | ORD, PFL, ANL, TAX domains consume security master data |
-| Security uniqueness | BR-SEC-001 | Symbol unique within exchange |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| searchBox | SecurityFilters.query | SecurityDTO[] |
-| exchangeFilter | SecurityFilters.exchange | SecurityDTO[] |
-| sectorFilter | SecurityFilters.sector | SecurityDTO[] |
-| Price | currentPrice | SecurityDTO.currentPrice (BC-6) |
-| Thay doi | dayChangePercent | SecurityDTO.dayChangePercent (BC-6) |
-| KLGD | volume | SecurityDTO.volume (BC-6) |
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| searchBox / searchBtn | ALGO-SEC-001 | `SecurityFilters.query` → `SecurityDTO[]` |
-| exchangeFilter / sectorFilter / assetClassFilter | ALGO-SEC-001 | `SecurityFilters.exchange/sector/assetClass` (BR-SEC-009 AND) |
-| refreshBtn / pagination / toolbarScope | ALGO-SEC-001 | `SecurityDTO[]` (refetch / page / scope) |
-| resultsTable + 6 columns | ALGO-SEC-001 | `SecurityDTO[]` (symbol, name, exchange, currentPrice, dayChangePercent, volume) |
-| colPrice / colDayChange | ALGO-SEC-001 | `SecurityDTO.currentPrice` / `SecurityDTO.dayChangePercent` (PriceQuoteVO — BC-6, BR-SEC-002) |
-| colSymbol / securityRow click | ALGO-SEC-002 | `Security` (getSecurity → navigate SEC-002) |
-| watchlistBtn [☆] | ALGO-SEC-004 | `Watchlist` (addToWatchlist — UC-SEC-001) |
-| watchlistBtnFilled [★] | ALGO-SEC-005 | void (removeFromWatchlist — UC-SEC-002) |
-| exportBtn | UC-SEC-003 (no domain ALGO) | Blob (export service) |
-| columnPicker | UI config (no domain ALGO) | `TableColumnConfig` |
-| Exchange/Sector/AssetClass options | ALGO-SEC-001 | `ExchangeDTO[]` / `SectorDTO[]` / `AssetClassDTO[]` |
-
-
+**Behavior annotations:**
+- Gia green = tăng so với phiên trước
+- Gia red = giảm so với phiên trước
+- Thay doi positive = 🟢 (+X%) · Thay doi negative = 🔴 (-X%)
+- ★ = in user's watchlist · ☆ = not in watchlist
+- Click ★/☆ → toggle watchlist membership (async)
+- Click row → navigate to SEC-002 detail
+- Filter: San/Nganh/Loai → dropdown filter (Z-SUB)
 
 
 ## 5. Trường & control

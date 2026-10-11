@@ -47,67 +47,39 @@ SDL-B / T2 — Open items data: filter (tab Phải thu / Phải trả + asOf) + 
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD: Tab: [Phải thu] [Phải trả]  asOf: [30/06/2026] ────────────────────────────────┐
-│ [Import] [Xem trước] [Publish nháp AR/AP] [Xuất lỗi dòng]                                │
-├─ Z-SUB: Tóm tắt: Tổng mở | Số dòng | Lỗi validate ────────────────────────────────────────┤
-├─ Z-WORK: Grid: Mã HĐ | Đối tác | Ngày PH | Hạn TT | Gốc | Còn nợ | Quá hạn (ngày) ───────┤
-├─ Z-CMD (actions) ───────────────────────────────────────────────────────────────────────────┤
-│ [Mở APAR insight] (sau khi Đủ)                                                              │
-└──────────────────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ Tab: [Phai thu ▼] [Phai tra]   asOf: [30/06/2026 ▼]                      │
+│ [Import]  [Xem truoc]  [Publish nhap AR/AP]  [Xuat loi]                  │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ Tom tat: Tong mo: 12.5 Ty  |  So dong: 847  |  Loi validate: 3           │
+│ 🔴 = 3 errors → Publish disabled                                            │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ OPEN ITEMS GRID (nts-t-grid) ────────────────────────────────────────┐    │
+│ │ Ma HD  | Doi tuong     | Ngay PH  | Han TT  | Goc     | Con no   | Qua han | dpd | Bucket   │
+│ │────────┼───────────────┼──────────┼─────────┼──────────┼───────────┼─────────┼─────┼──────────┤    │
+│ │ INV-001│ Cty TNHH ABC  │ 01/05/26│ 31/05/26│ 500.0M │ 500.0M  │    0   │  0  │ CURRENT │    │
+│ │ INV-002│ Cty XYZ       │ 15/04/26│ 15/05/26│ 300.0M │ 300.0M  │  46.0M │  46 │ PD31_60 │    │
+│ │ INV-003│ NCC-123       │ 28/02/26│ 30/04/26│ 800.0M │ 800.0M  │ 800.0M │  91 │ PD90P    │    │
+│ │        │               │          │          │         │           │         │     │          │    │
+│ │ 🔴 = row has validation error                                             │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Bucket: CURRENT = trong han · PD1_30 = 1-30d · PD31_60 = 31-60d ·         │
+│         PD61_90 = 61-90d · PD90P = ≥ 91d                                   │
+│                                                                              │
+│ [Mo APAR insight →] ← enabled when AR/AP data complete (BR-DAT-004-07)   │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-*Wire §4 — **đã khóa**: 2 tab AR/AP + Import → Preview → Publish nháp; cột dpd + bucket preview trước khi đẩy APAR.*
+**Behavior annotations:**
+- 🔴 = validation error → row red tint
+- dpd = days past due (asOf - due_date); negative = trong han
+- Bucket = aging bucket per APA-101 aging standard
+- Publish disabled if any 🔴 errors
+- [Mo APAR insight →] = navigate to APA-001 (AR) or APA-002 (AP)
 
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| arTab / apTab | Z-CMD | tab strip | ✓ | M | Phải thu default |
-| asOfSelector | Z-CMD | [__] date | ✓ | S | EOM khuyến nghị |
-| importBtn | Z-CMD | [PRI] | — | M | KTT, QTV |
-| previewBtn | Z-CMD | [SEC] | — | M | KTT |
-| publishBtn | Z-CMD | [PRI] | — | M | KTT |
-| exportErrorBtn | Z-CMD | [SEC] | — | M | KTT |
-| openAparBtn | Z-CMD | [NAV] | — | M | CFO, KTT; enabled khi Đủ (UAT-03) |
-| totalOpen | Z-SUB | KPI money | — | M | readonly |
-| itemCount | Z-SUB | KPI số | — | S | readonly |
-| errorCount | Z-SUB | KPI số | — | S | readonly |
-| openItemGrid | Z-WORK | table | — | L | rows = OpenItemDTO[] |
-| itemRow | Z-WORK | row | — | L | — |
-| invoiceId / doiTac | Z-WORK | column text | — | M | — |
-| ngayPhatHanh / hanThanhToan | Z-WORK | column date | — | S | — |
-| soTienGoc / soTienConNo | Z-WORK | column money | — | M | — |
-| quaHanNgay | Z-WORK | column số | — | S | `max(0, asOf−Hạn)` |
-| bucketBadge | Z-WORK | column badge | — | S | CURRENT…PD90P preview |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| arTab / apTab | select | switch type | — | LOADING → LOADED | DAT004_1/2 |
-| asOfSelector | change | reload | — | LOADING → LOADED | DAT004_3 |
-| importBtn | click | import + validate | POST /data/arap/import | IMPORTING → IMPORT_RESULT | DAT004_4 |
-| previewBtn | click | preview buckets | GET /data/arap/summary-by-bucket | PREVIEWING | DAT004_5 |
-| publishBtn | click | publish draft | POST /data/arap/publish-draft | PUBLISHING → LOADED | DAT004_6 |
-| exportErrorBtn | click | export errors | GET /data/arap/validation-errors | — | DAT004_7 |
-| openAparBtn | click | navigate | — | → APAR-01/02 (khi Đủ) | — |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| openItemGrid | ALGO-DAT004-001 (getOpenItems) | `OpenItemDTO[]` |
-| totalOpen / itemCount | ALGO-DAT004-006 (getSummaryByBucket) | `ARAPSummaryDTO.totalOutstanding / itemCount` |
-| bucketBadge | ALGO-DAT004-007 (computeAgingBucket) | `OpenItemDTO.bucket` |
-| quaHanNgay | ALGO-DAT004-007 (computeAgingBucket) | `OpenItemDTO.soNgayQuaHan` |
-| preview buckets | ALGO-DAT004-006 (getSummaryByBucket) | `ARAPSummaryDTO.bucketBreakdown[]` |
-| import errors | ALGO-DAT004-004 (importARAP) | `ARAPValidationErrorDTO[]` |
-| importBtn action | ALGO-DAT004-004 (importARAP) | `ImportResult` |
-| publishBtn action | ALGO-DAT004-005 (publishDraft) | `PublishResult` |
 
 ## §5. Trường & control
 

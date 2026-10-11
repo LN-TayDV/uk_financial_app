@@ -47,121 +47,67 @@
 ### 4.3 Wireframe
 
 ```
-┌─ Tab: [Hạn mức đối tác] [Chuẩn Aging] ─────────────────────────────────────────┐
-│                                                                                   │
-│  [+ Thêm đối tác]  [Import master]          (fn-area, NGAY dưới page header)     │
-│                                                                                   │
-│  ┌─ Criteria Strip (inline, NO chrome) ──────────────────────────────────────┐  │
-│  │  [  Tìm kiếm...                                            ]                │  │
-│  └───────────────────────────────────────────────────────────────────────────────┘  │
-│                                                                                   │
-│  ┌─ Card: Danh sách đối tác (PRIMARY) ─────────────────────────────────────────┐  │
-│  │  Đối tác    │ Loại │ Hạn mức │ Kỳ hạn │ % CK sớm │ % Cảnh báo │ [Sửa]  │  │
-│  │  ────────────┼───────┼──────────┼─────────┼───────────┼──────────────┼────────│  │
-│  │  Công ty ABC │   KH  │  500M    │  30 ngày│   2%      │    80%       │ [Sửa]  │  │
-│  │  Công ty XYZ │   KH  │  1 tỷ    │  45 ngày│   1.5%    │    75%       │ [Sửa]  │  │
-│  └───────────────────────────────────────────────────────────────────────────────┘  │
-│                                                                                   │
-│  ┌─ Card: Thêm/Sửa đối tác (DETAIL — toggle visibility) ───────────────────────┐  │
-│  │  Tên đối tác *    │  Loại *                    │                          │  │
-│  │  [_____________]   │  [Khách hàng v]            │                          │  │
-│  │  Hạn mức *        │  Kỳ hạn (ngày)            │  % CK sớm              │  │
-│  │  [_____________]   │  [30________________]      │  [0_________]          │  │
-│  │  % Cảnh báo       │                            │                          │  │
-│  │  [80_________]    │                            │                          │  │
-│  │                                                │                          │  │
-│  │                         [Hủy]  [Lưu]          │                          │  │
-│  └───────────────────────────────────────────────────────────────────────────────┘  │
-│                                                                                   │
-│  ┌─ Tab: Chuẩn Aging (readonly) ────────────────────────────────────────────────┐  │
-│  │  Mã bucket │ Nhãn              │ Số ngày                                     │  │
-│  │  CURRENT    │ Trong hạn         │ 0 ngày                                      │  │
-│  │  PD1_30    │ Quá hạn 1–30 ngày│ 1–30 ngày                                  │  │
-│  │  PD31_60   │ Quá hạn 31–60     │ 31–60 ngày                                 │  │
-│  │  PD61_90   │ Quá hạn 61–90     │ 61–90 ngày                                 │  │
-│  │  PD90P     │ Quá hạn >90       │ >90 ngày                                    │  │
-│  └───────────────────────────────────────────────────────────────────────────────┘  │
-└──────────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Analytical density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Luu]  [Huy]  [Nhap Master]  [Xuat Master]                               │
+│ Ky: [Q2-2026 ▼]   DN: [Cty TNHH ABC ▼]   Mode: [Sua ▼]                  │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ TABS ──────────────────────────────────────────────────────────────┐    │
+│ │ [Han muc doi tac ▼] [Chuan Aging] [Co canh bao]                     │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: HAN MUC DOI TAC (default) ────────────────────────────────────┐    │
+│ │                                                                              │    │
+│ │ ┌─ PARTNER CREDITS TABLE ──────────────────────────────────────────┐  │    │
+│ │ │ Loai | Ma doi tac    | Han muc    | Ky han | %CK | Han su dung  │  │    │
+│ │ │──────┼────────────────┼────────────┼────────┼────────┼──────────────│  │    │
+│ │ │ KH   │ NPP-VNM      │ 2,500 Ty  │  60 ng |  2.0%  │ 30/06/2026 │  │    │
+│ │ │ KH   │ NPP-FPT      │ 1,200 Ty  │  45 ng |  2.0%  │ 30/06/2026 │  │    │
+│ │ │ NCC  │ NCC-X          │   500 Ty  │  30 ng |  1.5%  │ 30/06/2026 │  │    │
+│ │ │ KH   │ NPP-VHM      │ 3,000 Ty  │  90 ng |  2.5%  │ 30/06/2026 │  │    │
+│ │ │ KH   │ NPP-HPG      │ 1,800 Ty  │  45 ng |  2.0%  │ 30/06/2026 │  │    │
+│ │ └──────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                              │  │    │
+│ │ Loai: KH = Khach hang · NCC = Nha cung cap                                  │  │    │
+│ │ 🔴 Han muc ≥ 100% utilization → red highlight (BR-APA-005)                 │  │    │
+│ │                                                                              │  │    │
+│ │ [+ Them doi tac] ← PRI button top-right of table                           │  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: CHAN AGING ──────────────────────────────────────────────────────┐    │
+│ │ Chuan Aging (readonly — dung cho APA-001/002)                             │    │
+│ │ ┌─ AGING BUCKET STANDARD TABLE ─────────────────────────────────────┐  │    │
+│ │ │ Bucket       │ Mo ta               │ Tu ngay  | Den ngay | % Canh bao │  │    │
+│ │ │──────────────┼─────────────────────┼───────────┼──────────┼─────────────│  │    │
+│ │ │ CURRENT     │ Trong han            │        0 |        0 |            │  │    │
+│ │ │ PD1_30     │ 1-30 ngay           │        1 |       30 |     50%   │  │    │
+│ │ │ PD31_60    │ 31-60 ngay           │       31 |       60 |     70%   │  │    │
+│ │ │ PD61_90    │ 61-90 ngay           │       61 |       90 |     80%   │  │    │
+│ │ │ PD90P      │ Tren 90 ngay         │       91 |        ∞ |    100%   │  │    │
+│ │ └──────────────────────────────────────────────────────────────────────┘  │    │
+│ │ 🔴 %Canh bao → amber/warning color (BR-APA-007)                          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: CO CANH BAO ───────────────────────────────────────────────────┐    │
+│ │ Thresholds cho each partner (can override)                                │    │
+│ │ ┌─ WARNING THRESHOLD TABLE ──────────────────────────────────────────┐  │    │
+│ │ │ Ma doi tac    | Bucket  | % Canh bao | Over-limit action            │  │    │
+│ │ │───────────────┼──────────┼─────────────┼────────────────────────────│  │    │
+│ │ │ NPP-VNM      | PD31_60  |    70%    | Canh bao + khoa dat hang │  │    │
+│ │ │ NPP-FPT      | PD61_90  │    80%    | Canh bao                  │  │    │
+│ │ └──────────────────────────────────────────────────────────────────────┘  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| tabCreditLimits | Z-CMD | tab | — | M | LOADED (default) |
-| tabAgingStandard | Z-CMD | tab | — | M | LOADED |
-| btnAddPartner | Z-CMD fn-area | [PRI +] | — | M | always |
-| btnImportMaster | Z-CMD fn-area | [SEC] | — | M | always |
-| searchInput | Criteria Strip | [__] search | — | M | always |
-| partnersTable | PRIMARY | table | — | XL | LOADED |
-| colName | table-col | text | — | M | LOADED |
-| colPartnerType | table-col badge | badge | — | S | LOADED |
-| colCreditLimit | table-col | money | — | M | LOADED |
-| colPaymentDays | table-col | number+unit | — | S | LOADED |
-| colEarlyDiscount | table-col | pct | — | S | LOADED |
-| colWarningPct | table-col | pct | — | S | LOADED |
-| colEditBtn | table-col | [SEC] | — | S | row selected |
-| formCard | DETAIL | form | — | L | editing/creating |
-| formName | form | [__] text | ✓ | M | MODAL_OPEN |
-| formPartnerType | form | [▾] select | ✓ | S | MODAL_OPEN |
-| formCreditLimit | form | [__] money | ✓ | M | MODAL_OPEN |
-| formPaymentDays | form | [__] number | — | S | MODAL_OPEN |
-| formEarlyDiscount | form | [__] pct | — | S | MODAL_OPEN |
-| formWarningPct | form | [__] pct | — | S | MODAL_OPEN |
-| formSaveBtn | form | [PRI] | — | M | form valid |
-| formCancelBtn | form | [Cancel] | — | S | MODAL_OPEN |
-| agingTable | tabAgingStandard | table | — | L | tabAgingStandard active |
-| loadingSkeleton | PRIMARY/DETAIL | skeleton | — | — | LOADING |
-| emptyState | PRIMARY | empty | — | — | EMPTY |
-| errorState | PRIMARY | banner | — | — | ERROR |
-| retryBtn | errorState | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| tabCreditLimits/tabAgingStandard | click | switch tab | UC-01/UC-05 | LOADED | — |
-| btnAddPartner | click | open create form | UC-02 | FORM_OPEN (create) | — |
-| btnImportMaster | click | navigate import | UC-03 | IMPORT_FLOW | — |
-| searchInput | change | filter list | UC-01 | LOADED | — |
-| partnersTable row | click | select row | — | SELECTED | — |
-| colEditBtn | click | open edit form | UC-04 | FORM_OPEN (edit) | — |
-| formSaveBtn | click | save partner | UC-02/UC-04 | FORM_CLOSE → LOADED | success toast |
-| formCancelBtn | click | cancel form | — | FORM_CLOSE | — |
-| retryBtn | click | retry failed | UC-01 | LOADING | — |
-
-### 4.6 Exceptions
-
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Form card toggles visibility (not modal) | Inline edit pattern per R-fin-L-01 | Form appears in same page | Use SDL-G modal if mobile |
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| partnersTable | ALGO-APAR-101 | `PartnerDto[]` |
-| searchInput | ALGO-APAR-101 | `PartnerListQuery.query` |
-| formSaveBtn | ALGO-APAR-101 | `CreatePartnerInput` / `UpdatePartnerInput` |
-| agingTable | ALGO-APAR-101 | `AgingBucketDto[]` (shared) |
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Tab: Han muc doi tac | APARSettings.partnerLimits | Credit limits per partner |
-| Tab: Chuan Aging | AgingBucketStandard | Read-only bucket definitions |
-| Partner: Loai | PartnerType enum | KH = Customer; NCC = Supplier |
-| Partner: Han muc | CreditLimit.amount | Must be > 0 (BR-APA-102-14) |
-| Partner: Ky han | PaymentTerms.days | Must be in [1, 365] (BR-APA-102-15) |
-| Partner: % CK som | EarlyPaymentDiscountPct | Early payment discount % (BR-APA-102-17) |
-| Partner: % Canh bao | AgingBucketStandard | Warning threshold per partner |
-| Aging standard table | AgingBucketStandard | CURRENT<=0, PD1_30 1-30, PD31_60 31-60, PD61_90 61-90, PD90P >=91 (readonly) |
-| Import master | BR-APA-102-13 | Bulk import partner limits from Excel |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Tab: Han muc | partnerLimits[] | APARSettings.partnerLimits[] |
-| Tab: Chuan Aging | agingBuckets[] | AgingBucketStandard (readonly) |
+**Behavior annotations:**
+- Loai: KH = Khach hang (customer) · NCC = Nha cung cap (supplier)
+- 🔴 Han muc utilization ≥ 100% → row highlight red (BR-APA-005)
+- 🔴 Canh bao = 100% → cell red (BR-APA-007)
+- Han su dung = expiry date; expired → 🔴 warning
+- Chuan Aging table = readonly (BR-APA-101-09)
+- Import Master: bulk import from Excel (BR-APA-102-13)
 
 
 ## §5. Trường & control

@@ -45,71 +45,47 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 | Z-AUX | — | Không dùng (không có criteria strip) | — |
 | Z-SUB | — | Không dùng (không có subject list) | — |
 
-### 4.3 ASCII Wireframe
+### 4.3 Wireframe
+
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────────────┐
-│ [NAV ←]                    Tài khoản: 1234567890 - VietinBank   │
-│                                            [PRI Lưu cài đặt] [Hủy] │
-├─ Z-WORK ─────────────────────────────────────────────────────────┤
-│ ┌─ SECTION 1: CÀI ĐẶT HẠN MỨC ─────────────────────────────┐ │
-│ │ Hạn mức nạp hàng ngày (VND) *   [500.000.000          ]    │ │
-│ │ Hạn mức rút hàng ngày (VND) *   [250.000.000          ]    │ │
-│ │ ⚠ Hạn mức rút nên <= 50% hạn mức nạp                       │ │
-│ └────────────────────────────────────────────────────────────────┘ │
-│ ┌─ SECTION 2: CÀI ĐẶT THÔNG BÁO ─────────────────────────────┐ │
-│ │ Email khi có tiền vào        [⟷]                              │ │
-│ │ Email khi có tiền ra          [⟷]                              │ │
-│ │ Email khi số dư thay đổi lớn [⟷]                              │ │
-│ │ Ngưỡng thay đổi lớn (VND)    [100.000.000          ]          │ │
-│ │ SMS khi có tiền vào          [⟷]                              │ │
-│ │ SMS khi có tiền ra            [⟷]                              │ │
-│ └────────────────────────────────────────────────────────────────┘ │
-└────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / T2 / D1 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Luu]  [Huy]  [Kiem tra ket noi]                                        │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ BANK ACCOUNTS TABLE ──────────────────────────────────────────────────┐    │
+│ │ So TK     | Ten TK           | Loai   | TK ke toan | Trang thai     | Lan dong bo cuoi |    │
+│ │───────────┼──────────────────┼────────┼─────────────┼──────────────────┼─────────────────│    │
+│ │ 1234567890│ TK Chinh VND    │ TK chinh│ 1121       │ HOAT DONG 🟢  | 30/06/2026 10:00│    │
+│ │ 0987654321│ TK Phu VND      │ TK phu  │ 1121       │ HOAT DONG 🟢  | 30/06/2026 10:00│    │
+│ │ 5678901234│ TK USD          │ TK ngoai│ 1122       │ LOI 🔴       | 28/06/2026 14:23│    │
+│ │ 🟢 = HOAT DONG · 🔴 = LOI (connection error) · ⏳ = CHUA KET NOI   │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [+ Them tai khoan] ← PRI button                                              │
+│                                                                              │
+│ ┌─ ADD/EDIT BANK ACCOUNT FORM ────────────────────────────────────────────┐    │
+│ │ So tai khoan *: [_______________]  (10-20 digits · unique per DN)      │    │
+│ │ Ten tai khoan *: [____________________]                                │    │
+│ │ Loai: [TK chinh ▼] [TK phu] [TK ngoai te]                             │    │
+│ │ TK ke toan anh xa *: [Chon ▼]                                          │    │
+│ │   → 1111 = Tien mat VND · 1121 = Tien gui VND · 1122 = Tien gui USD   │    │
+│ │                                                                              │    │
+│ │ Trang thai ket noi: [Kiem tra ket noi] → result shown inline              │    │
+│ │ HOAT DONG = connected · LOI = error · CHUA KET NOI = never tested        │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [Kiem tra ket noi] = test before save (recommended, BR-ACC-101-02)       │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| accountContext | Z-CMD | display | — | M | always (read-only context) |
-| dailyDepositLimit | Z-WORK | [__] money | ✓ | M | enabled iff Account.status = ACTIVE (INV-SET-005) |
-| dailyWithdrawLimit | Z-WORK | [__] money | ✓ | M | enabled iff ACTIVE |
-| limitWarning | Z-WORK | display | — | L | shown when INV-SET-003 soft rule triggered |
-| emailOnDeposit | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
-| emailOnWithdraw | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
-| emailOnLargeBalanceChange | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
-| largeBalanceThreshold | Z-WORK | [__] money | — | M | enabled iff emailOnLargeBalanceChange = ON |
-| smsOnDeposit | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
-| smsOnWithdraw | Z-WORK | [⟷] switch | — | S | enabled iff ACTIVE |
-| saveBtn | Z-CMD | [PRI] | — | M | enabled when form valid (errors.isEmpty, R36) |
-| cancelBtn | Z-CMD | [Cancel] | — | S | always (revert to loaded values) |
-| backBtn | Z-CMD | [NAV] | — | S | always |
-
-### 4.5 Binding Sheet
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| dailyDepositLimit | change | UI validation | INV-SET-001/006 check | valid/invalid | INV-SET-001/006 error |
-| dailyWithdrawLimit | change | UI validation | INV-SET-002/003/006 check | valid/invalid | INV-SET-002/003/006 error |
-| toggles | change | UI state | — | dirty | — |
-| largeBalanceThreshold | change | UI validation | INV-SET-004 check | valid/invalid | INV-SET-004 error |
-| saveBtn | click | UC-ACC-101 UpdateAccountSettings | AccountSettings update | SAVING → SAVED | success toast / INV-SET-005 banner |
-| cancelBtn | click | revert | — | LOADED (pristine) | — |
-| backBtn | click | navigate | — | ACC-002a | — |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| accountContext | ALGO-011 | `AccountSettingsDto.accountId` |
-| dailyDepositLimit | ALGO-004 | `AccountSettingsDto.dailyDepositLimit` |
-| dailyWithdrawLimit | ALGO-004 | `AccountSettingsDto.dailyWithdrawLimit` |
-| email/SMS toggles | ALGO-004 | `AccountSettingsDto.notifications.*` |
-| largeBalanceThreshold | ALGO-004 | `AccountSettingsDto.notifications.largeBalanceThreshold` |
-| saveBtn | ALGO-004 | `PUT /api/acc/settings` → `UpdateSettingsResponse` |
-
-
+**Behavior annotations:**
+- 🟢 HOAT DONG = connected successfully
+- 🔴 LOI = connection error (show error detail)
+- ⏳ CHUA KET NOI = never tested
+- So TK unique per DN (BR-ACC-101-03)
+- Lan dong bo cuoi = readonly timestamp (last successful sync)
+- Bank account connects to ACC-001 cash feed (domain §9)
 
 
 ## §5. Fields & Controls

@@ -81,169 +81,59 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 ### 4.3 ASCII wireframe
 
 ```
-┌──────────────────────────────────────────────────────────────────┐
-│ Header: "Giải thích KPI" (left)              [Đóng ✕] (right)   │
-├──────────────────────────────────────────────────────────────────┤
-│ KPI Identity Zone                                                  │
-│  ┌────────────────────────────────────────────────────────────┐  │
-│  │ KPI Name: {kpiName}          Category: {kpiCategory}        │  │
-│  │ Formula: {formulaRef} = {formula}                           │  │
-│  │ Value: {value}{unit}                                        │  │
-│  │ Source: {source}   Updated: {asOf}                          │  │
-│  │ Certification: #{certificationId}  [✓ Đã chứng thực]     │  │
-│  └────────────────────────────────────────────────────────────┘  │
-├──────────────────────────────────────────────────────────────────┤
-│ Input Breakdown (PRIMARY DATA)                                    │
-│  ┌────────────────────────────────────────────────────────────┐  │
-│  │ Component │ Value    │ Source │ Period │ Formula           │  │
-│  │ LNST      │ 15.2B   │ CFN-002│ Q2/2026│ Revenue × NPM    │  │
-│  │ VCSH BQ   │ 82.1B   │ CFN-001│ Q2/2026│ (ĐK+CK)/2       │  │
-│  └────────────────────────────────────────────────────────────┘  │
-├──────────────────────────────────────────────────────────────────┤
-│ Calculation Lineage (PRIMARY LOGIC)                              │
-│  ┌────────────────────────────────────────────────────────────┐  │
-│  │ Step 1: {description}          [Sao chép công thức]       │  │
-│  │         {formula}                                            │  │
-│  │         = {result}                                           │  │
-│  │ ─────────────────────────────────────────────────────────  │  │
-│  │ Step 2: {description}                                       │  │
-│  │         {formula}                                            │  │
-│  │         = {result}                                           │  │
-│  │ ─────────────────────────────────────────────────────────  │  │
-│  │ Step 3: {description}                                       │  │
-│  │         {formula}                                            │  │
-│  │         = {result}                                           │  │
-│  └────────────────────────────────────────────────────────────┘  │
-└──────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ "Giai thich KPI"                                              [✕ Dong]       │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ KPI IDENTITY ──────────────────────────────────────────────────────┐    │
+│ │ ROE — Ty suat loi nhuan tren von chu so huu                            │    │
+│ │ Category: Ty suat sinh loi                                             │    │
+│ │ Formula: #30 = NetIncome / ShareholdersEquity                         │    │
+│ │ Value: 18.5%                                                          │    │
+│ │ Source: CFN-001 Dupont analysis  |  Updated: Q2-2026                  │    │
+│ │ Certification: CERT-2025-Q2-001  [✓ Da chung thuc]                   │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ INPUT BREAKDOWN (PRIMARY DATA) ─────────────────────────────────────┐    │
+│ │ Component      | Value        | Source        | Period   | Formula       │    │
+│ │────────────────┼──────────────┼───────────────┼──────────┼───────────────│    │
+│ │ NetIncome      |  1.234 Tỷ  | B02 KQHDKD   | Q2-2026  | #31           │    │
+│ │ ShareholdersEq |  6.678 Tỷ  | B01 CDKT     | Q2-2026  | #50           │    │
+│ │                                                                          │    │
+│ │ Click row → drill to source screen (B02 → DAT-002, B01 → DAT-002)      │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ CALCULATION LINEAGE (PRIMARY LOGIC) ────────────────────────────────┐    │
+│ │                                                                          │    │
+│ │ Step 1: Lay NetIncome                                                 │    │
+│ │   = #31 (B02 KQHDKD row)                                              │    │
+│ │   = 1,234,000,000                                                     │    │
+│ │   ─────────────────────────────────────────────────────────────────────   │    │
+│ │ Step 2: Lay ShareholdersEquity                                         │    │
+│ │   = #50 (B01 CDKT row)                                                │    │
+│ │   = 6,678,000,000                                                     │    │
+│ │   ─────────────────────────────────────────────────────────────────────   │    │
+│ │ Step 3: Tinh ROE = NetIncome / ShareholdersEquity                   │    │
+│ │   = 1,234,000,000 / 6,678,000,000                                     │    │
+│ │   = 18.48%                                                            │    │
+│ │   ─────────────────────────────────────────────────────────────────────   │    │
+│ │ Step 4: Lam tron 18.5%                                                │    │
+│ │                                                                          │    │
+│ │ [Sao chep cong thuc] ← copy LaTeX to clipboard                         │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Panel: 560px (desktop), 100% (mobile), max-height 90vh, backdrop rgba(0,0,0,0.4) │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Spatial grammar: spacing `--uk-app-gap: 15px` (section gaps); section padding 20px; table compact rows (36px height), zebra striping; lineage steps card-style, `--uk-card-bg`, left accent border.
+**Behavior annotations:**
+- Panel: 560px (desktop), 100% (mobile), max-height 90vh
+- Backdrop: rgba(0,0,0,0.4) click-to-close
+- Close: ✕ button or Escape key
+- [Sao chep cong thuc] → copy LaTeX formula to clipboard
+- Click input row → drill to source (DAT-002 B01/B02)
+- [✓ Da chung thuc] = GOV-001 certified badge
 
-### 4.4 Slot Sheet (22 slots — domain §6.1)
-
-| # | Slot | Type | Zone |
-|---|---|---|---|
-| 1 | kpiExplainPanel | DISPLAY | Z-HEADER |
-| 2 | kpiNameHeader | DISPLAY | Z-IDENTITY |
-| 3 | kpiValueDisplay | DISPLAY | Z-IDENTITY |
-| 4 | kpiUnit | DISPLAY | Z-IDENTITY |
-| 5 | kpiCategory | DISPLAY | Z-IDENTITY |
-| 6 | kpiFormula | DISPLAY | Z-IDENTITY |
-| 7 | kpiSourceLabel | DISPLAY | Z-IDENTITY |
-| 8 | kpiCertificationBadge | BADGE | Z-IDENTITY |
-| 9 | kpiCertified | STATUS | Z-IDENTITY |
-| 10 | kpiUncertified | STATUS | Z-IDENTITY |
-| 11 | inputComponentsList | DISPLAY | Z-INPUTS |
-| 12 | inputComponentRow | DISPLAY | Z-INPUTS |
-| 13 | inputValue | DISPLAY | Z-INPUTS |
-| 14 | lineageStepsList | DISPLAY | Z-LINEAGE |
-| 15 | lineageStepRow | DISPLAY | Z-LINEAGE |
-| 16 | lineageFormula | DISPLAY | Z-LINEAGE |
-| 17 | lineageResult | DISPLAY | Z-LINEAGE |
-| 18 | closePanelBtn | COMMAND | Z-HEADER |
-| 19 | drillToDetailBtn | COMMAND | Z-INPUTS |
-| 20 | copyFormulaBtn | COMMAND | Z-LINEAGE |
-| 21 | loadingState | FEEDBACK | Z-FB |
-| 22 | errorState | FEEDBACK | Z-FB |
-
-### 4.5 Binding Sheet
-
-| Slot | Binds to | Direction | Source |
-|---|---|---|---|
-| kpiExplainPanel | ExplainDTO | ← | POST /analytics/kpi/explain — ALGO-UID001-001 explainKpi |
-| kpiNameHeader | KPIIdentity.kpiName | ← | FormulaCatalog (entity KPIIdentity VO) — domain §6.1 #2 refs ExplainDTO.kpiName (not in contract — flagged §7) |
-| kpiValueDisplay | ExplainDTO.value | ← | raw number, formatted with unit |
-| kpiUnit | ExplainDTO.unit | ← | % / days / x / B VND (entity Unit enum) |
-| kpiCategory | ExplainDTO.kpiCategory | ← | KPICategory enum: Profitability/Liquidity/Solvency/CashFlow |
-| kpiFormula | ExplainDTO.formulaRef | ← | Formula Catalog reference (fn-formula SoT) — domain §6.1 #6 refs ExplainDTO.formula (= formulaRef) |
-| kpiSourceLabel | ExplainDTO source label | ← | data source label (DAT domain) — domain §6.1 #7 refs ExplainDTO.source (not in contract — flagged §7) |
-| kpiCertificationBadge | ExplainDTO.certificationId | ← | e.g. "#CERT-2026-Q2-001" (GOV-001 sign-off) |
-| kpiCertified | ExplainDTO.certificationId != null | ← | "Đã chứng thực" status |
-| kpiUncertified | ExplainDTO.certificationId == null | ← | "Chưa chứng thực" status |
-| inputComponentsList | ExplainDTO.inputs | ← | InputComponent[] |
-| inputComponentRow | ExplainDTO.inputs[] | ← | one row per component |
-| inputValue | ExplainDTO.inputs[].value | ← | raw value (not formatted) |
-| lineageStepsList | ExplainDTO.lineageSteps | ← | LineageStep[] — ALGO-UID001-002 getLineageSteps |
-| lineageStepRow | ExplainDTO.lineageSteps[] | ← | one card per step |
-| lineageFormula | ExplainDTO.lineageSteps[].formula | ← | step formula (EN) |
-| lineageResult | ExplainDTO.lineageSteps[].result | ← | step result |
-| closePanelBtn | — | → | closeKpiExplain() — backdrop / Đóng / Escape |
-| drillToDetailBtn | ExplainDTO.inputs[].source | → | Navigate to source screen (CFN-001..004) — UC-UID-002 |
-| copyFormulaBtn | ExplainDTO.formulaRef | → | Copy formula to clipboard |
-| loadingState | — | ← | LOADING — skeleton loaders 3 zones |
-| errorState | — | ← | ERROR — message + Retry, no partial data |
-
-### 4.6 Exceptions
-
-
-
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| KPI Identity: KPI Name | ExplainVO.kpiName | KPI code + name from FormulaCatalog |
-| KPI Identity: Category | KPIIdentity.kpiCategory | Profitability / Liquidity / Solvency / CashFlow |
-| KPI Identity: Formula | ExplainVO.formulaRef | Formula reference from fn-formula.md SSOT |
-| KPI Identity: Value | ExplainVO.value | Raw computed value formatted with unit |
-| KPI Identity: Source | ExplainVO.source | DAT domain data source label |
-| KPI Identity: Certification | certificationId | GOV-001 sign-off ID; null = uncertified |
-| [Da chung thuc] badge | certificationId != null | Green badge when KPI is certified |
-| Input Breakdown table | InputComponent[] | All components used in KPI formula |
-| Input: Component | InputComponent.name | Component name (e.g., LNST, VCSH BQ) |
-| Input: Value | InputComponent.value | Raw value from source |
-| Input: Source | InputComponent.source | Source screen ID (CFN-001, CFN-002, etc.) |
-| Input: Period | InputComponent.periodId | Period of the input value |
-| Input: Formula | InputComponent.formula | How component is derived |
-| Calculation Lineage | LineageStep[] | Step-by-step audit trail of formula computation |
-| Lineage: Step | LineageStep.description | Human-readable step description |
-| Lineage: Formula | LineageStep.formula | Formula expression (English) |
-| Lineage: Result | LineageStep.result | Numeric result of step |
-| [Drill to detail] | UC-UID-002 | Navigate to source screen from input sourceId |
-| [Sao chep cong thuc] | UC-UID-001 | Copy formula to clipboard |
-| paramHash | KPIIdentity.paramHash | Hash of inputs for tamper evidence |
-| 11 KPIs covered | ROE, ROA, NPM, DSO, DPO, DIO, CCC, ICR, CR, QR, OCF, FCF | Per fn-formula.md #30-#41 |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| KPI Name | kpiName | ExplainDTO.kpiName |
-| KPI Value | value | ExplainDTO.value |
-| KPI Unit | unit | ExplainDTO.unit (% / days / x / B VND) |
-| KPI Category | kpiCategory | KPIIdentity.kpiCategory |
-| Formula ref | formulaRef | ExplainDTO.formulaRef |
-| Certification ID | certificationId | ExplainDTO.certificationId |
-| Input Breakdown rows | inputs[] | ExplainDTO.inputs[] |
-| Input: Component | inputs[].name | InputComponent.name |
-| Input: Value | inputs[].value | InputComponent.value |
-| Input: Source | inputs[].source | InputComponent.source |
-| Lineage steps | lineageSteps[] | ExplainDTO.lineageSteps[] |
-| Lineage: Formula | lineageSteps[].formula | LineageStep.formula |
-| Lineage: Result | lineageSteps[].result | LineageStep.result |
-
-### 4.7 ALGO Mapping
-
-| 7 | kpiSourceLabel | DISPLAY | ExplainVO.source — nguồn dữ liệu | ExplainDTO.source | UC-UID-001 | LOADED | — | BC-1 |
-| 8 | kpiCertificationBadge | BADGE | certificationId — trạng thái chứng nhận | ExplainDTO.certificationId | UC-UID-001 | LOADED | — | BC-3 |
-| 9 | kpiCertified | STATUS | Certified = true | ExplainDTO.certificationId != null | UC-UID-001 | LOADED | — | BC-3 |
-| 10 | kpiUncertified | STATUS | Certified = false | ExplainDTO.certificationId == null | UC-UID-001 | LOADED | — | BC-3 |
-| 11 | inputComponentsList | DISPLAY | ExplainVO.inputs[] — thành phần đầu vào | ExplainDTO.inputs | UC-UID-001 | LOADED | — | BC-5 |
-| 12 | inputComponentRow | DISPLAY | InputComponent — một thành phần | ExplainDTO.inputs[] | UC-UID-001 | LOADED | — | BC-5 |
-| 13 | inputValue | DISPLAY | InputComponent.value — giá trị thành phần | ExplainDTO.inputs[].value | UC-UID-001 | LOADED | — | BC-5 |
-| 14 | lineageStepsList | DISPLAY | ExplainVO.lineageSteps[] — dòng nguồn gốc | ExplainDTO.lineageSteps | UC-UID-001 | LOADED | — | BC-5 |
-| 15 | lineageStepRow | DISPLAY | LineageStep — bước tính toán | ExplainDTO.lineageSteps[] | UC-UID-001 | LOADED | — | BC-5 |
-| 16 | lineageFormula | DISPLAY | LineageStep.formula — công thức bước | ExplainDTO.lineageSteps[].formula | UC-UID-001 | LOADED | — | BC-5 |
-| 17 | lineageResult | DISPLAY | LineageStep.result — kết quả bước | ExplainDTO.lineageSteps[].result | UC-UID-001 | LOADED | — | BC-5 |
-| 18 | closePanelBtn | COMMAND | Close panel | — | — | LOADED | Click → close | — |
-| 19 | drillToDetailBtn | COMMAND | Drill into source data | ExplainDTO.inputs[].sourceId | UC-UID-002 | LOADED | Click → source screen | BC-5 |
-| 20 | copyFormulaBtn | COMMAND | Copy formula to clipboard | ExplainDTO.formula | UC-UID-001 | LOADED | Click → copy | — |
-| 21 | loadingState | FEEDBACK | KPI explain loading | — | UC-UID-001 | LOADING | — | — |
-| 22 | errorState | FEEDBACK | Error message | — | UC-UID-001 | ERROR | — + retry | — |
-
-
-
-
-**Total: 22 screen items (mirror domain §6.1). Target: ≥ 10. Status: PASS.**
-
-> **Mirror flags** (domain §6.1 internal inconsistencies — pending step-2 correction): rows #2/#6/#7 DTO Field references (ExplainDTO.kpiName/formula/source) không tồn tại trong domain API contract ExplainDTO — actual sources là KPIIdentity VO (FormulaCatalog) / formulaRef / inputs[].source. Row #19 DTO Field "ExplainDTO.inputs[].sourceId" — contract có `source` (feed code), không có `sourceId`.
 
 ## 11. §36B — Canonical Checklist
 
