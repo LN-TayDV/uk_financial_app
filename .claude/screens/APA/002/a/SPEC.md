@@ -399,7 +399,53 @@ STALE ──[user reload]─→ LOADING
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability (subsections §6.1.1–§6.1.8).
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 48+ items across 8 subsections, PASS ≥10).
+**§36A items traced (from this SPEC's actual UI — domain §6.1 canonical):**
+
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | `companyNameDisplay` | display | Company name | — | — | — | LOADED |
+| 2 | `asOfDateInput` | input date | Snapshot date (as-of) | APAnalysisRequest.asOf | ALGO-APA-004 | UC-APA-002 | idle→selected |
+| 3 | `periodRangeSelector` | select | DPO range (12M/24M) | APAnalysisRequest.range | ALGO-APA-006 | UC-APA-003 | idle→selected |
+| 4 | `kpiTotalPayables` | KPI card | Total payables (Σ 5 buckets) | `kpis.totalPayables` | ALGO-APA-004 | UC-APA-001 | LOADED |
+| 5 | `kpiDPO` | KPI card | Days Payable Outstanding | `kpis.dpo` | ALGO-APA-006 | UC-APA-001 | LOADED |
+| 6 | `kpiEarlyPaymentSavings` | KPI card | Early payment discount savings | `kpis.earlyPaymentSavings` | ALGO-APA-005 | UC-APA-001 | LOADED |
+| 7 | `kpiDueIn7Days` | KPI card | Amount due in next 7 days | `kpis.dueIn7Days` | ALGO-APA-005 | UC-APA-001 | LOADED |
+| 8 | `staleBadge` | badge | Data freshness status | `snapshot.dataFreshness` | ALGO-APA-004 | UC-APA-001 | LOADED |
+| 9 | `asOfDateDisplay` | text | Snapshot date display | `snapshot.date` | — | UC-APA-001 | LOADED |
+| 10 | `generatedAtDisplay` | text | Report generation timestamp | `snapshot.generatedAt` | — | UC-APA-001 | LOADED |
+| 11 | `chipAll` | chip | Filter: show all buckets | APAnalysisRequest.bucket=null | ALGO-APA-004 | UC-APA-004 | LOADED |
+| 12 | `chipCurrent` | chip | Filter: CURRENT bucket (in-hạn) | APAnalysisRequest.bucket=CURRENT | ALGO-APA-004 | UC-APA-004 | LOADED |
+| 13 | `chipPD1_30` | chip | Filter: PD1_30 bucket (1–30 days) | APAnalysisRequest.bucket=PD1_30 | ALGO-APA-004 | UC-APA-004 | LOADED |
+| 14 | `chipPD31_60` | chip | Filter: PD31_60 bucket (31–60 days) | APAnalysisRequest.bucket=PD31_60 | ALGO-APA-004 | UC-APA-004 | LOADED |
+| 15 | `chipPD61_90` | chip | Filter: PD61_90 bucket (61–90 days) | APAnalysisRequest.bucket=PD61_90 | ALGO-APA-004 | UC-APA-004 | LOADED |
+| 16 | `chipPD90P` | chip | Filter: PD90P bucket (>90 days) | APAnalysisRequest.bucket=PD90P | ALGO-APA-004 | UC-APA-004 | LOADED |
+| 17 | `scheduleTable` | table | Weekly payment schedule items | `paymentSchedule[]` | ALGO-APA-005 | UC-APA-001 | LOADED |
+| 18 | `colSupplierName` | table-col | Supplier name | `ScheduleItem.supplierName` | ALGO-APA-005 | — | LOADED |
+| 19 | `colInvoiceNumber` | table-col | Invoice number | `ScheduleItem.invoiceId` | ALGO-APA-005 | — | LOADED |
+| 20 | `colContractId` | table-col | Contract reference | `ScheduleItem.contractId` | ALGO-APA-005 | — | LOADED |
+| 21 | `colDueDate` | table-col date | Due date | `ScheduleItem.dueDate` | ALGO-APA-005 | — | LOADED |
+| 22 | `colAmount` | table-col money | Payment amount (VND) | `ScheduleItem.amount` | ALGO-APA-005 | — | LOADED |
+| 23 | `colEarlyDiscountPct` | table-col % | Early discount % available | `ScheduleItem.earlyDiscountPct` | ALGO-APA-005 | — | LOADED |
+| 24 | `colSavingAmount` | table-col money | Savings if paid early | `ScheduleItem.savingAmount` | ALGO-APA-005 | — | LOADED |
+| 25 | `colBucket` | table-col badge | Aging bucket badge | `ScheduleItem.bucket` | ALGO-APA-005 | — | LOADED |
+| 26 | `dpoTable` | table | DPO 24M time-series | `dpoSeries[]` | ALGO-APA-006 | UC-APA-001 | LOADED |
+| 27 | `colPeriod` | table-col | Period (YYYY-MM) | `DPOSeries.period` | ALGO-APA-006 | — | LOADED |
+| 28 | `colDPODays` | table-col | DPO days | `DPOSeries.dpoDays` | ALGO-APA-006 | — | LOADED |
+| 29 | `colDelta` | table-col | Month-over-month change | `DPOSeries.deltaVsPrevMonth` | ALGO-APA-006 | — | LOADED |
+| 30 | `colYoY` | table-col | Year-over-year change | `DPOSeries.deltaVsLastYear` | ALGO-APA-006 | — | LOADED |
+| 31 | `colCertStatus` | table-col | Certification status | `DPOSeries.certStatus` | — | — | LOADED |
+| 32 | `apAgingGrid` | table | AP open items (aging) | `openItems[]` | ALGO-APA-004 | UC-APA-001 | LOADED |
+| 33 | `agingColSupplier` | table-col | Supplier name | `APOpenItem.supplierName` | ALGO-APA-004 | — | LOADED |
+| 34 | `agingColInvoice` | table-col | Invoice number | `APOpenItem.invoiceNumber` | ALGO-APA-004 | — | LOADED |
+| 35 | `agingColDueDate` | table-col | Due date | `APOpenItem.dueDate` | ALGO-APA-004 | — | LOADED |
+| 36 | `agingColAmount` | table-col | Open amount | `APOpenItem.openAmount` | ALGO-APA-004 | — | LOADED |
+| 37 | `agingColBucket` | table-col badge | Aging bucket | `APOpenItem.bucket` | ALGO-APA-004 | — | LOADED |
+| 38 | `agingChart` | chart | Stacked AP aging buckets bar chart | `chartData` | ALGO-APA-004 | UC-APA-001 | LOADED |
+| 39 | `dpoLineChart` | chart | DPO trend line overlay | `chartData.dpo` | ALGO-APA-006 | UC-APA-001 | LOADED |
+| 40 | `btnExportSchedule` | button [PRI] | Export payment schedule | — | — | UC-APAR-003 | LOADED |
+| 41 | `btnFeedCashFlow` | button [SEC] | Feed schedule to CF-02 forecast | — | ALGO-APA-007 | UC-APAR-004 | LOADED |
+| 42 | `btnDPOExplain` | button [?] | Explain DPO metric | — | — | UC-UI-001 | LOADED |
+**Total: 42 items. Target: ≥10. Status: PASS. ALGO coverage: ALGO-APA-004, ALGO-APA-005, ALGO-APA-006, ALGO-APA-007.**
 
 ## §11 §36B Canonical Checklist
 

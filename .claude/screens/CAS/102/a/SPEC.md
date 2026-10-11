@@ -217,30 +217,24 @@ LOADING / SAVING ──(API lỗi)──► ERROR ──(retry)──► LOADING
 | `SETTING_DEFAULT` | Đặt mặc định | Uncheck others (quy tắc 1) |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §10. §36A Domain Traceability
+## §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
-
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
-
-**§36A items traced (from this SPEC's actual UI):**
+> **Canonical traceability table** sourced from `domain/design.md` §6.1.
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | display | Scenario settings title | — | — | — | LOADED |
-| 2 | scenarioGrid | table (batch) | Forecast scenarios | `ScenarioListDTO.scenarios[]` | — | UC-SET-CF-02 | LOADED / EDITING |
-| 3 | scenarioRow | row | Single scenario | `ForecastScenarioDTO` | — | — | LOADED / EDITING |
-| 4 | tenKichBan | text input | Scenario name | `ForecastScenarioDTO.tenKichBan` | — | UC-SET-CF-02 | EDITING |
-| 5 | heSoGiamDoanhThu | % input | Revenue decline factor | `ForecastScenarioDTO.heSoGiamDoanhThu` | — | UC-SET-CF-02 | EDITING |
-| 6 | soNgayTreThu | integer input | AR collection delay | `ForecastScenarioDTO.soNgayTreThu` | — | UC-SET-CF-02 | EDITING |
-| 7 | bienDongLaiSuat | % input | Interest rate change | `ForecastScenarioDTO.bienDongLaiSuat` | — | UC-SET-CF-02 | EDITING |
-| 8 | nguongTienMatAnToan | money input | Safety threshold | `ForecastScenarioDTO.nguongTienMatAnToan` | — | UC-SET-CF-02 | EDITING |
-| 9 | macDinhCheckbox | checkbox | Default scenario flag | `ForecastScenarioDTO.macDinh` | — | UC-SET-CF-02 | EDITING |
-| 10 | addScenarioBtn | button [PRI] | Add scenario | — | — | UC-SET-CF-02 | EDITING |
-| 11 | saveAllBtn | button [PRI] | Batch save | — | — | UC-SET-CF-02 | SAVING |
-| 12 | setDefaultBtn | button [SEC] | Set default | — | — | UC-SET-CF-02 | SETTING_DEFAULT |
+| 2 | scenarioGrid | table (batch) | Forecast scenarios | `ScenarioListDTO.scenarios[]` | ALGO-CAS-017 | UC-SET-CF-02 | LOADED / EDITING |
+| 3 | scenarioRow | row | Single scenario | `ForecastScenarioDTO` | ALGO-CAS-017 | — | LOADED / EDITING |
+| 4 | tenKichBan | text input | Scenario name | `ForecastScenarioDTO.tenKichBan` | ALGO-CAS-018 | UC-SET-CF-02 | EDITING |
+| 5 | heSoGiamDoanhThu | % input | Revenue decline factor | `ForecastScenarioDTO.heSoGiamDoanhThu` | ALGO-CAS-018 | UC-SET-CF-02 | EDITING |
+| 6 | soNgayTreThu | integer input | AR collection delay | `ForecastScenarioDTO.soNgayTreThu` | ALGO-CAS-018 | UC-SET-CF-02 | EDITING |
+| 7 | bienDongLaiSuat | % input | Interest rate change | `ForecastScenarioDTO.bienDongLaiSuat` | ALGO-CAS-018 | UC-SET-CF-02 | EDITING |
+| 8 | nguongTienMatAnToan | money input | Safety threshold | `ForecastScenarioDTO.nguongTienMatAnToan` | ALGO-CAS-018 | UC-SET-CF-02 | EDITING |
+| 9 | macDinhCheckbox | checkbox | Default scenario flag | `ForecastScenarioDTO.macDinh` | ALGO-CAS-020 | UC-SET-CF-02 | EDITING |
+| 10 | addScenarioBtn | button [PRI] | Add scenario | — | ALGO-CAS-018 | UC-SET-CF-02 | EDITING |
+| 11 | saveAllBtn | button [PRI] | Batch save | — | ALGO-CAS-018 | UC-SET-CF-02 | SAVING |
+| 12 | setDefaultBtn | button [SEC] | Set default | — | ALGO-CAS-020 | UC-SET-CF-02 | SETTING_DEFAULT |
 | 13 | cancelBtn | button [Cancel] | Discard | — | — | — | EDITING |
 | 14 | emptyState | empty state | No scenarios | — | — | — | LOADED (empty) |
 | 15 | noDefaultWarning | warning | No default selected | — | — | — | LOADED |
@@ -248,7 +242,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 16 items. Status: PASS (≥10).**
 
-## §11. §36B Canonical Checklist
+## §36B Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -260,12 +254,15 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
 | 7 | §4 Slot Sheet | PASS | §4 |
 | 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7b |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
 | 11 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `CAS102_N` |
 | 12 | §14 Liên kết (back links) | PASS | §14 |
 | 13 | §36B checklist itself present | PASS | This section |
 
+---
+
+## §12. Damodaran BC Mapping
 ---
 
 ## §12. Damodaran BC Mapping

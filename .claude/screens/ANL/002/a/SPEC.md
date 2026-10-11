@@ -451,12 +451,49 @@ INITIAL ─[portfolio selected]─→ LOADING ─[GET /rebalance]─→ LOADED (
 
 ## §10 §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+| # | Screen Item | Type | Domain Source | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | headerTitle | display | Portfolio Rebalance Context | RebalanceVM.portfolio.name | — | UC-ANL-006 | LOADED |
+| 2 | portfolioSelector | select | Portfolio Aggregate | RebalanceVM.portfolio.id | — | UC-ANL-006 | LOADED |
+| 3 | driftCardCurrentDE | KPI | DriftSummaryVO.currentDE | DriftSummaryVO.currentDE.displayPct | — | UC-ANL-006 | LOADED |
+| 4 | driftCardTargetDE | KPI | DriftSummaryVO.targetDE | DriftSummaryVO.targetDE.displayPct | — | UC-ANL-006 | LOADED |
+| 5 | driftCardMaxDrift | KPI | DriftSummaryVO.maxDriftPct | DriftSummaryVO.maxDriftPct.displayPct | ALGO-ANL-006 | UC-ANL-006 | LOADED |
+| 6 | driftCardTradesNeeded | KPI | DriftSummaryVO.tradesNeeded | DriftSummaryVO.tradesNeeded | ALGO-ANL-007 | UC-ANL-006 | LOADED |
+| 7 | driftCardTotalEstFee | KPI | DriftSummaryVO.totalEstFee | DriftSummaryVO.totalEstFee.display | ALGO-ANL-009 | UC-ANL-006 | LOADED |
+| 8 | allocationComparisonTable | table | AllocationComparisonDTO[] | RebalanceVM.allocations | — | UC-ANL-006 | LOADED |
+| 9 | colSector | table-col | Sector entity | AllocationComparisonDTO.sectorName | — | UC-ANL-006 | LOADED |
+| 10 | colCurrentPct | table-col | Actual Allocation | AllocationComparisonDTO.currentPct | — | UC-ANL-006 | LOADED |
+| 11 | colTargetPct | table-col | Target Allocation | AllocationComparisonDTO.targetPct | — | UC-ANL-006 | LOADED |
+| 12 | colDiffPct | table-col | DriftItem.drift | AllocationComparisonDTO.diffPct | ALGO-ANL-006 | UC-ANL-006 | LOADED |
+| 13 | colDiffAmount | table-col | Drift value in VND | AllocationComparisonDTO.diffAmount.display | — | UC-ANL-006 | LOADED |
+| 14 | colStatus | badge | DriftStatus enum | AllocationComparisonDTO.status | — | UC-ANL-006 | LOADED |
+| 15 | statusBadgeOver | badge | DriftStatus.over | DriftStatus.over | — | UC-ANL-006 | LOADED |
+| 16 | statusBadgeUnder | badge | DriftStatus.under | DriftStatus.under | — | UC-ANL-006 | LOADED |
+| 17 | statusBadgeOK | badge | DriftStatus.ok | DriftStatus.ok | — | UC-ANL-006 | LOADED |
+| 18 | proposedTradesTable | table | ProposedTradeDTO[] | RebalanceVM.proposedTrades | — | UC-ANL-006 | LOADED |
+| 19 | tradeColAction | table-col | TradeAction enum | ProposedTradeDTO.action | ALGO-ANL-007 | UC-ANL-006 | LOADED |
+| 20 | tradeColSymbol | table-col | Security entity | ProposedTradeDTO.symbol | — | UC-ANL-006 | LOADED |
+| 21 | tradeColSecurityName | table-col | Security entity | ProposedTradeDTO.securityName | — | UC-ANL-006 | LOADED |
+| 22 | tradeColSector | table-col | Sector entity | ProposedTradeDTO.sectorName | — | UC-ANL-006 | LOADED |
+| 23 | tradeColQty | table-col | Trade sizing calc | ProposedTradeDTO.qty | ALGO-ANL-008 | UC-ANL-006 | LOADED |
+| 24 | tradeColPrice | table-col | Market price | ProposedTradeDTO.price.display | — | UC-ANL-006 | LOADED |
+| 25 | tradeColAmount | table-col | Trade amount calc | ProposedTradeDTO.amount.display | ALGO-ANL-008 | UC-ANL-006 | LOADED |
+| 26 | tradeColEstFee | table-col | Fee estimation | ProposedTradeDTO.estFee.display | ALGO-ANL-009 | UC-ANL-006 | LOADED |
+| 27 | tradeColReason | table-col | Drift reason | ProposedTradeDTO.reason | — | UC-ANL-006 | LOADED |
+| 28 | cancelBtn | button | Navigation command | — | — | UC-ANL-006 | * |
+| 29 | updateTargetBtn | button | TargetAllocation AR | — | — | UC-ANL-007 | LOADED |
+| 30 | executeBtn | button | Rebalance command | ExecuteRebalanceRequest | — | UC-ANL-008 | LOADED |
+| 31 | loadingSkeletonDrift | skeleton | Loading state | — | — | UC-ANL-006 | LOADING |
+| 32 | loadingSkeletonTables | skeleton | Loading state | — | — | UC-ANL-006 | LOADING |
+| 33 | emptyStateBalanced | empty | Balanced portfolio | allocations = [] | — | UC-ANL-006 | LOADED |
+| 34 | emptyStateNoHoldings | empty | Empty portfolio | holdings = [] | — | UC-ANL-006 | LOADED |
+| 35 | errorStateBanner | error | API error | — | — | UC-ANL-006 | ERROR |
+| 36 | retryBtn | button | Retry command | — | — | UC-ANL-006 | ERROR |
+| 37 | successBanner | toast | Execution result | ExecuteRebalanceResponse.message | — | UC-ANL-008 | TRADED |
+| 38 | doneBtn | button | Navigation command | — | — | UC-ANL-008 | TRADED |
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 38 items, PASS ≥30).
+**Total: 38 items. Target: >= 30. Status: PASS.**
+**ALGO coverage: 9 cells across 7 items — ALGO-ANL-006 (rows 5,12), ALGO-ANL-007 (rows 6,19), ALGO-ANL-008 (rows 23,25), ALGO-ANL-009 (rows 7,26).**
 
 ## §11 §36B Canonical Checklist
 
@@ -471,7 +508,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 38 items, 
 | 7 | Empty state: domain-meaningful message | PASS | §8 EMPTY states for no trades / no portfolio |
 | 8 | Error state: message + retry button | PASS | §8 ERROR state with retryBtn |
 | 9 | A11Y: ARIA roles + sr-only + keyboard | FAIL | ARIA roles not specified in §4 wireframe; requires implementation |
-| 10 | §36A Domain Traceability: 38 items (≥30 from domain/design.md §6.1) | PASS | §10 references domain/design.md §6.1 (38 items) |
+| 10 | §36A Domain Traceability: 38 items (≥30 — inline table §10) | PASS | §10 inline table (38 rows, ALGO-ANL-006/007/008/009 filled) |
 | 11 | §36B Canonical Standard: 13/13 | PASS | This checklist present |
 | 12 | §36D I18N Compliance: all keys user-facing | PASS | §13 keys are user-facing |
 | 13 | SDL-B wireframe with Z-CMD + Z-WORK zones | PASS | §4.2 zone allocation |

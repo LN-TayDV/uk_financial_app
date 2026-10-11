@@ -260,24 +260,24 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | display | WACC settings title | — | — | — | LOADED |
 | 2 | cardCAPM | group card | CAPM inputs | — | — | — | LOADED |
-| 3 | rfInput | % input | Risk-free rate | `UpdateWACCCommand.laiSuatPhiRuiRo` | — | UC-SET-CFO-01 | LOADED/DIRTY |
-| 4 | equityPremiumInput | % input | Equity risk premium | `UpdateWACCCommand.phanBuRuiRo` | — | UC-SET-CFO-01 | LOADED/DIRTY |
-| 5 | betaInput | số input | Beta | `UpdateWACCCommand.beta` | — | UC-SET-CFO-01 | LOADED/DIRTY |
-| 6 | fetchRfBtn | button [SEC] | Fetch Rf from market | — | — | UC-SET-CFO-01 | LOADED |
+| 3 | rfInput | % input | Risk-free rate | `UpdateWACCCommand.laiSuatPhiRuiRo` | ALGO-CFN101-01 | ALGO-CFN101-01 | LOADED/DIRTY |
+| 4 | equityPremiumInput | % input | Equity risk premium | `UpdateWACCCommand.phanBuRuiRo` | ALGO-CFN101-01 | ALGO-CFN101-01 | LOADED/DIRTY |
+| 5 | betaInput | số input | Beta | `UpdateWACCCommand.beta` | ALGO-CFN101-01 | ALGO-CFN101-01 | LOADED/DIRTY |
+| 6 | fetchRfBtn | button [SEC] | Fetch Rf from market | — | — | — | LOADED |
 | 7 | cardCapital | group card | Capital structure inputs | — | — | — | LOADED |
-| 8 | debtRatioInput | % input | D/V ratio | `UpdateWACCCommand.tyLeNoVCSH` | — | UC-SET-CFO-01 | LOADED/DIRTY |
-| 9 | preTaxCostInput | % input | Pre-tax cost of debt | `UpdateWACCCommand.chiPhiVayTruocThue` | — | UC-SET-CFO-01 | LOADED/DIRTY |
+| 8 | debtRatioInput | % input | D/V ratio | `UpdateWACCCommand.tyLeNoVCSH` | ALGO-CFN101-03 | ALGO-CFN101-03 | LOADED/DIRTY |
+| 9 | preTaxCostInput | % input | Pre-tax cost of debt | `UpdateWACCCommand.chiPhiVayTruocThue` | ALGO-CFN101-02 | ALGO-CFN101-02 | LOADED/DIRTY |
 | 10 | taxRateLabel | label % | Corporate tax rate | `WACCDTO.thueSuatTNDN` | — | — | LOADED |
 | 11 | cardResult | group card | Computed results | — | — | — | LOADED/PREVIEWING |
-| 12 | costOfEquityAuto | label % | Cost of equity (auto) | `WACCPreviewDTO.chiPhiVonCoPhan` | — | — | PREVIEWING |
-| 13 | afterTaxCostAuto | label % | After-tax cost of debt (auto) | `WACCPreviewDTO.chiPhiVaySauThue` | — | — | PREVIEWING |
-| 14 | waccAuto | label % | WACC (auto) | `WACCPreviewDTO.wacc` | — | — | PREVIEWING |
+| 12 | costOfEquityAuto | label % | Cost of equity (auto) | `WACCPreviewDTO.chiPhiVonCoPhan` | ALGO-CFN101-01 | ALGO-CFN101-01 | PREVIEWING |
+| 13 | afterTaxCostAuto | label % | After-tax cost of debt (auto) | `WACCPreviewDTO.chiPhiVaySauThue` | ALGO-CFN101-02 | ALGO-CFN101-02 | PREVIEWING |
+| 14 | waccAuto | label % | WACC (auto) | `WACCPreviewDTO.wacc` | ALGO-CFN101-03 | ALGO-CFN101-03 | PREVIEWING |
 | 15 | formulaTooltip | tooltip | Formula explanation | — | — | — | LOADED |
-| 16 | saveBtn | button [PRI] | Save | — | — | UC-SET-CFO-01 | SAVING |
+| 16 | saveBtn | button [PRI] | Save | — | — | — | SAVING |
 | 17 | cancelBtn | button [Cancel] | Discard/revert | — | — | — | DIRTY |
 | 18 | cancelConfirmDialog | dialog | Dirty-cancel confirmation | — | — | — | CANCEL_CONFIRMING |
 | 19 | certBanner | banner | Post-CERT change warning | — | — | — | CERT_LOCKED |
-| 20 | paramHash | hidden | Parameter hash for GOV audit | `WACCDTO.paramHash` | — | — | SAVED |
+| 20 | paramHash | hidden | Parameter hash for GOV audit | `WACCDTO.paramHash` | ALGO-CFN101-05 | ALGO-CFN101-05 | SAVED |
 | 21 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 21 items. Status: PASS (≥10).**

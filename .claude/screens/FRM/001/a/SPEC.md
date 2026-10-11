@@ -146,7 +146,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## 7. API / DTO
 
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+> **Traceability:** DTOs trace to `domain/design.md` §4 Value Objects, §5 Entity & Aggregate Root, §8 Domain Service API Endpoints (Request/Response).
 
 | Method | Resource                              | DTO                                    |
 |--------|---------------------------------------|----------------------------------------|
@@ -255,25 +255,25 @@ interface DeprecateCommand {
 
 | #  | Screen Item          | Type     | Domain Meaning                  | DTO Field                    | ALGO | Use Case     | State      | Interaction         |
 |----|----------------------|----------|---------------------------------|------------------------------|------|--------------|------------|---------------------|
-| 1  | tabTheLoai           | tab      | FormulaGroup                    | FormulaQuery.theLoai         | —    | UC-FRM-001   | LOADED     | Click → reload      |
-| 2  | inputSearch          | text     | Formula.search                  | FormulaQuery.q               | —    | UC-FRM-001   | LOADED     | Input → debounce    |
-| 3  | filterStatus         | select   | FormulaStatus                   | FormulaQuery.status          | —    | UC-FRM-001   | LOADED     | Select → reload     |
-| 4  | formulaGrid          | grid     | Formula[]                       | FormulaCatalogDTO.formulas   | —    | UC-FRM-001   | LOADED     | Select → SELECTED   |
-| 5  | colMaCongThuc        | grid-col | Formula.maCongThuc              | FormulaDTO.maCongThuc        | —    | UC-FRM-001   | SELECTED   | —                   |
-| 6  | colTenCongThuc       | grid-col | Formula.tenCongThuc             | FormulaDTO.tenCongThuc       | —    | UC-FRM-001   | SELECTED   | —                   |
-| 7  | colTheLoai           | grid-col | Formula.theLoai                 | FormulaDTO.theLoai           | —    | UC-FRM-001   | SELECTED   | —                   |
-| 8  | colTrangThai         | grid-col | Formula.trangThai               | FormulaDTO.trangThai         | —    | UC-FRM-001   | SELECTED   | Badge               |
-| 9  | colPhienBan          | grid-col | Formula.phienBan                | FormulaDTO.phienBan          | —    | UC-FRM-001   | SELECTED   | —                   |
-| 10 | btnXemDetail         | button   | Formula detail                  | FormulaDTO                   | —    | UC-FRM-001   | SELECTED   | Click → panel       |
-| 11 | btnTinhThu           | button   | Evaluate formula                | POST /formulas/{id}/evaluate | —    | UC-FRM-001   | SELECTED   | Click → EVALUATING  |
-| 12 | btnLichTrinh         | button   | Dependency graph                | GET /formulas/{id}/dependency-graph | — | UC-FRM-002   | SELECTED   | Click → GRAPH_LOAD  |
-| 13 | btnNhanBan           | button   | Clone formula                   | CreateFormulaCommand         | —    | UC-FRM-003   | SELECTED   | Click → FRM-002     |
-| 14 | btnDongBang          | button   | Deprecate formula               | DeprecateCommand             | —    | UC-FRM-004   | SELECTED   | Confirm → LOADED    |
-| 15 | detailPanel          | panel    | Formula detail                  | FormulaDTO                   | —    | UC-FRM-001   | SELECTED   | —                   |
-| 16 | detailBieuThuc       | display  | Formula.bieuThuc                | FormulaDTO.bieuThuc          | —    | UC-FRM-001   | SELECTED   | LaTeX render        |
-| 17 | detailBienSo         | list     | Formula.bienSo                  | FormulaDTO.bienSo            | —    | UC-FRM-001   | SELECTED   | —                   |
-| 18 | detailMoTa           | display  | Formula.moTa                    | FormulaDTO.moTa              | —    | UC-FRM-001   | SELECTED   | —                   |
-| 19 | detailViDuSo         | display  | Formula.viDuSo                  | FormulaDTO.viDuSo            | —    | UC-FRM-001   | SELECTED   | —                   |
+| 1  | tabTheLoai           | tab      | FormulaGroup                    | FormulaQuery.theLoai         | ALGO-FRM001-001 | UC-FRM-001   | LOADED     | Click → reload      |
+| 2  | inputSearch          | text     | Formula.search                  | FormulaQuery.q               | ALGO-FRM001-001 | UC-FRM-001   | LOADED     | Input → debounce    |
+| 3  | filterStatus         | select   | FormulaStatus                   | FormulaQuery.status          | ALGO-FRM001-001 | UC-FRM-001   | LOADED     | Select → reload     |
+| 4  | formulaGrid          | grid     | Formula[]                       | FormulaCatalogDTO.formulas   | ALGO-FRM001-001 | UC-FRM-001   | LOADED     | Select → SELECTED   |
+| 5  | colMaCongThuc        | grid-col | Formula.maCongThuc              | FormulaDTO.maCongThuc        | ALGO-FRM001-001 | UC-FRM-001   | SELECTED   | —                   |
+| 6  | colTenCongThuc       | grid-col | Formula.tenCongThuc             | FormulaDTO.tenCongThuc       | ALGO-FRM001-001 | UC-FRM-001   | SELECTED   | —                   |
+| 7  | colTheLoai           | grid-col | Formula.theLoai                 | FormulaDTO.theLoai           | ALGO-FRM001-001 | UC-FRM-001   | SELECTED   | —                   |
+| 8  | colTrangThai         | grid-col | Formula.trangThai               | FormulaDTO.trangThai         | ALGO-FRM001-001 | UC-FRM-001   | SELECTED   | Badge               |
+| 9  | colPhienBan          | grid-col | Formula.phienBan                | FormulaDTO.phienBan          | ALGO-FRM001-001 | UC-FRM-001   | SELECTED   | —                   |
+| 10 | btnXemDetail         | button   | Formula detail                  | FormulaDTO                   | ALGO-FRM001-002 | UC-FRM-001   | SELECTED   | Click → panel       |
+| 11 | btnTinhThu           | button   | Evaluate formula                | POST /formulas/{id}/evaluate | ALGO-FRM001-003 | UC-FRM-001   | SELECTED   | Click → EVALUATING  |
+| 12 | btnLichTrinh         | button   | Dependency graph                | GET /formulas/{id}/dependency-graph | ALGO-FRM001-004 | UC-FRM-002   | SELECTED   | Click → GRAPH_LOAD  |
+| 13 | btnNhanBan           | button   | Clone formula                   | CreateFormulaCommand         | ALGO-FRM001-005 | UC-FRM-003   | SELECTED   | Click → FRM-002     |
+| 14 | btnDongBang          | button   | Deprecate formula               | DeprecateCommand             | ALGO-FRM001-005 | UC-FRM-004   | SELECTED   | Confirm → LOADED    |
+| 15 | detailPanel          | panel    | Formula detail                  | FormulaDTO                   | ALGO-FRM001-002 | UC-FRM-001   | SELECTED   | —                   |
+| 16 | detailBieuThuc       | display  | Formula.bieuThuc                | FormulaDTO.bieuThuc          | ALGO-FRM001-002 | UC-FRM-001   | SELECTED   | LaTeX render        |
+| 17 | detailBienSo         | list     | Formula.bienSo                  | FormulaDTO.bienSo            | ALGO-FRM001-002 | UC-FRM-001   | SELECTED   | —                   |
+| 18 | detailMoTa           | display  | Formula.moTa                    | FormulaDTO.moTa              | ALGO-FRM001-002 | UC-FRM-001   | SELECTED   | —                   |
+| 19 | detailViDuSo         | display  | Formula.viDuSo                  | FormulaDTO.viDuSo            | ALGO-FRM001-002 | UC-FRM-001   | SELECTED   | —                   |
 | 20 | loadingSkeleton      | skeleton | Loading state                   | —                            | —    | —            | LOADING    | —                   |
 | 21 | emptyStateMsg        | display  | No formulas found               | —                            | —    | —            | LOADED     | —                   |
 | 22 | errorBanner          | error    | API error                       | —                            | —    | —            | ERROR      | + Retry             |

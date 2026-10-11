@@ -254,17 +254,17 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | display | Covenant settings title | — | — | — | LOADED |
-| 2 | covenantList | table | Covenants by lender bank | `CovenantListDTO.covenants[]` | — | UC-SET-CFO-02 | LOADED |
+| 2 | covenantList | table | Covenants by lender bank | `CovenantListDTO.covenants[]` | — | — | LOADED |
 | 3 | covenantRow | row | Single covenant | `CovenantDTO` | — | — | LOADED |
-| 4 | tenNganHangVay | dropdown | Lender bank | `CreateCovenantCommand.tenNganHangVay` | — | UC-SET-CFO-02 | EDITING |
-| 5 | icrToiThieu | số input | Min ICR | `CreateCovenantCommand.icrToiThieu` | — | UC-SET-CFO-02 | EDITING |
-| 6 | noTrenEbitdaToiDa | số input | Max Debt/EBITDA | `CreateCovenantCommand.noTrenEbitdaToiDa` | — | UC-SET-CFO-02 | EDITING |
-| 7 | heSoThanhToanToiThieu | số input | Min current ratio | `CreateCovenantCommand.heSoThanhToanToiThieu` | — | UC-SET-CFO-02 | EDITING |
-| 8 | nguongCanhBao | % input | Warning threshold | `CreateCovenantCommand.nguongCanhBao` | — | UC-SET-CFO-02 | EDITING |
-| 9 | editBtn | button [SEC] | Edit covenant | — | — | UC-SET-CFO-02 | LOADED → EDITING |
-| 10 | deleteBtn | button [DES] | Delete covenant | — | — | UC-SET-CFO-02 | DELETE_CONFIRMING |
-| 11 | addCovenantBtn | button [PRI] | Add covenant | — | — | UC-SET-CFO-02 | EDITING |
-| 12 | saveBtn | button [PRI] | Save | — | — | UC-SET-CFO-02 | SAVING |
+| 4 | tenNganHangVay | dropdown | Lender bank | `CreateCovenantCommand.tenNganHangVay` | ALGO-CFN102-04 | ALGO-CFN102-04 | EDITING |
+| 5 | icrToiThieu | số input | Min ICR | `CreateCovenantCommand.icrToiThieu` | ALGO-CFN102-01 | ALGO-CFN102-01 | EDITING |
+| 6 | noTrenEbitdaToiDa | số input | Max Debt/EBITDA | `CreateCovenantCommand.noTrenEbitdaToiDa` | ALGO-CFN102-01 | ALGO-CFN102-01 | EDITING |
+| 7 | heSoThanhToanToiThieu | số input | Min current ratio | `CreateCovenantCommand.heSoThanhToanToiThieu` | ALGO-CFN102-01 | ALGO-CFN102-01 | EDITING |
+| 8 | nguongCanhBao | % input | Warning threshold | `CreateCovenantCommand.nguongCanhBao` | ALGO-CFN102-01 | ALGO-CFN102-01 | EDITING |
+| 9 | editBtn | button [SEC] | Edit covenant | — | — | — | LOADED → EDITING |
+| 10 | deleteBtn | button [DES] | Delete covenant | — | — | — | DELETE_CONFIRMING |
+| 11 | addCovenantBtn | button [PRI] | Add covenant | — | — | — | EDITING |
+| 12 | saveBtn | button [PRI] | Save | — | — | — | SAVING |
 | 13 | cancelBtn | button [Cancel] | Discard | — | — | — | EDITING |
 | 14 | deleteConfirmDialog | dialog | Delete confirmation | — | — | — | DELETE_CONFIRMING |
 | 15 | activeFlag | hidden | Active covenant flag | `UpdateCovenantCommand.active` | — | — | LOADED |

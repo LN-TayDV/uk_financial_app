@@ -119,7 +119,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+> **Traceability:** DTOs trace to `domain/design.md` §4 Value Objects, §5 Entity & Aggregate Root, §8 Domain Service API Endpoints (Request/Response).
 
 | Method  | Resource                          | DTO                                           |
 |---------|-----------------------------------|-----------------------------------------------|
@@ -203,15 +203,15 @@ interface StaleThresholdDTO {
 
 | #  | Screen Item           | Type     | Domain Meaning                  | DTO Field                          | ALGO | Use Case     | State      | Interaction         |
 |----|-----------------------|----------|---------------------------------|------------------------------------|------|--------------|------------|---------------------|
-| 1  | inputStaleBCTC        | number   | StaleThreshold.soNgayStaleBCTC  | UpdateStaleThresholdDTO.soNgayStaleBCTC | —    | UC-DAT-011   | LOADED     | Input → DIRTY       |
-| 2  | inputStaleBANK        | number   | StaleThreshold.soNgayStaleBANK  | UpdateStaleThresholdDTO.soNgayStaleBANK | —    | UC-DAT-011   | LOADED     | Input → DIRTY       |
-| 3  | inputStaleARAP        | number   | StaleThreshold.soNgayStaleARAP  | UpdateStaleThresholdDTO.soNgayStaleARAP | —    | UC-DAT-011   | LOADED     | Input → DIRTY       |
-| 4  | inputLechTien         | number   | StaleThreshold.nguongLechTien   | UpdateStaleThresholdDTO.nguongLechTienBctcNh | — | UC-DAT-011 | LOADED | Input → DIRTY       |
-| 5  | inputEmailCanhBao     | email    | StaleThreshold.emailCanhBao     | UpdateStaleThresholdDTO.emailCanhBao | —    | UC-DAT-011   | LOADED     | Input → DIRTY       |
-| 6  | multiKenhCanhBao      | multiselect | StaleThreshold.kenhCanhBao    | UpdateStaleThresholdDTO.kenhCanhBao | —    | UC-DAT-011   | LOADED     | Toggle → DIRTY      |
-| 7  | btnSave               | button   | Persist StaleThreshold          | UpdateStaleThresholdDTO            | —    | UC-DAT-011   | DIRTY      | Click → SAVING      |
+| 1  | inputStaleBCTC        | number   | StaleThreshold.soNgayStaleBCTC  | UpdateStaleThresholdDTO.soNgayStaleBCTC | ALGO-DAT103-001 | UC-DAT-011   | LOADED     | Input → DIRTY       |
+| 2  | inputStaleBANK        | number   | StaleThreshold.soNgayStaleBANK  | UpdateStaleThresholdDTO.soNgayStaleBANK | ALGO-DAT103-001 | UC-DAT-011   | LOADED     | Input → DIRTY       |
+| 3  | inputStaleARAP        | number   | StaleThreshold.soNgayStaleARAP  | UpdateStaleThresholdDTO.soNgayStaleARAP | ALGO-DAT103-001 | UC-DAT-011   | LOADED     | Input → DIRTY       |
+| 4  | inputLechTien         | number   | StaleThreshold.nguongLechTien   | UpdateStaleThresholdDTO.nguongLechTienBctcNh | ALGO-DAT103-001 | UC-DAT-011 | LOADED | Input → DIRTY       |
+| 5  | inputEmailCanhBao     | email    | StaleThreshold.emailCanhBao     | UpdateStaleThresholdDTO.emailCanhBao | ALGO-DAT103-001 | UC-DAT-011   | LOADED     | Input → DIRTY       |
+| 6  | multiKenhCanhBao      | multiselect | StaleThreshold.kenhCanhBao    | UpdateStaleThresholdDTO.kenhCanhBao | ALGO-DAT103-001 | UC-DAT-011   | LOADED     | Toggle → DIRTY      |
+| 7  | btnSave               | button   | Persist StaleThreshold          | UpdateStaleThresholdDTO            | ALGO-DAT103-002 | UC-DAT-011   | DIRTY      | Click → SAVING      |
 | 8  | btnCancel             | button   | Discard changes                 | —                                  | —    | —            | DIRTY      | Click → LOADED      |
-| 9  | btnTest               | button   | Test notification               | TestNotificationDTO                | —    | UC-DAT-011   | LOADED     | Click → TESTING     |
+| 9  | btnTest               | button   | Test notification               | TestNotificationDTO                | ALGO-DAT103-003 | UC-DAT-011   | LOADED     | Click → TESTING     |
 | 10 | loadingSkeleton       | skeleton | Loading state                   | —                                  | —    | —            | LOADING    | —                   |
 | 11 | emptyStateMsg         | display  | No thresholds configured        | —                                  | —    | —            | LOADED     | —                   |
 | 12 | errorBanner           | error    | API error                       | —                                  | —    | —            | ERROR      | + Retry             |

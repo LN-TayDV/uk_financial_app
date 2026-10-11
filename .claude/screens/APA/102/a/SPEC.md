@@ -288,36 +288,33 @@ LOADED ──(click Đặt lại mặc định)─► CONFIRMING ──(confirm)
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
-
-**§10 items traced (from this SPEC's actual UI):**
+**§36A items traced (from this SPEC's actual UI — domain §6.1 canonical):**
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | APAR settings title | — | — | — | LOADED |
-| 2 | freshMaxDays | input integer | Stale threshold FRESH | `staleThresholds.freshMaxDays` | — | UC-APA-102 | LOADED/DIRTY |
-| 3 | warningMaxDays | input integer | Stale threshold WARNING | `staleThresholds.warningMaxDays` | — | UC-APA-102 | LOADED/DIRTY |
-| 4 | staleMaxDays | input integer | Stale threshold STALE | `staleThresholds.staleMaxDays` | — | UC-APA-102 | LOADED/DIRTY |
-| 5 | orderWarning | display | Threshold ordering rule | — | — | — | DIRTY (BR-102-01) |
-| 6 | agingBucketsTable | table | Aging bucket catalog | `agingBuckets[]` | — | UC-APA-102 | LOADED/DIRTY |
-| 7 | bucketMinDays | table cell | Bucket min days | `agingBuckets[].minDays` | — | UC-APA-102 | LOADED/DIRTY |
-| 8 | bucketMaxDays | table cell | Bucket max days | `agingBuckets[].maxDays` | — | UC-APA-102 | LOADED/DIRTY |
-| 9 | dashboardBadge | switch | Notification pref | `notificationSettings.dashboardBadge` | — | UC-APA-102 | LOADED/DIRTY |
-| 10 | emailOnBreach | switch | Notification pref | `notificationSettings.emailOnBreach` | — | UC-APA-102 | LOADED/DIRTY |
-| 11 | recipients | input text | Notification recipients | `notificationSettings.recipients` | — | UC-APA-102 | LOADED/DIRTY |
-| 12 | defaultCreditLimit | input money | Default credit limit | `defaultParameters.defaultCreditLimit` | — | UC-APA-102 | LOADED/DIRTY |
-| 13 | defaultPaymentDays | input integer | Default payment days | `defaultParameters.defaultPaymentDays` | — | UC-APA-102 | LOADED/DIRTY |
-| 14 | saveBtn | button [PRI] | Save command | — | — | UC-APA-102 | DIRTY → SAVING |
-| 15 | resetBtn | button [SEC] | Reset command | — | — | UC-APA-102 | LOADED → CONFIRMING |
-| 16 | cancelBtn | button [Cancel] | Revert command | — | — | — | DIRTY |
-| 17 | backBtn | button [NAV] | Navigate back | — | — | — | LOADED |
-| 18 | confirmDialog | dialog | Reset confirmation | — | — | — | CONFIRMING |
-| 19 | savingIndicator | spinner | Save in-flight | — | — | UC-APA-102 | SAVING |
-| 20 | successToast | toast | Save success | — | — | UC-APA-102 | SAVED |
-| 21 | errorState | banner | Load/save failure | — | — | UC-APA-102 | ERROR |
-| 22 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
-
-**Total: 22 items. Status: PASS (≥10).**
+| 1 | `backBtn` | button [NAV] | Navigate back | — | — | — | LOADED |
+| 2 | `saveBtn` | button [PRI] | Save APAR settings | — | ALGO-APA-016 | UC-APA-102 | DIRTY |
+| 3 | `cancelBtn` | button [Cancel] | Cancel and revert | — | — | — | DIRTY |
+| 4 | `freshMaxDays` | input integer | Max business days for FRESH | `staleThresholds.freshMaxDays` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 5 | `warningMaxDays` | input integer | Max business days for WARNING | `staleThresholds.warningMaxDays` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 6 | `staleMaxDays` | input integer | Max business days for STALE | `staleThresholds.staleMaxDays` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 7 | `orderWarning` | display | Threshold ordering validation error | — | — | — | DIRTY (BR-102-01) |
+| 8 | `agingBucketsTable` | table | Aging bucket definitions | `agingBuckets[]` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 9 | `bucketMinDays` | table cell | Bucket minimum days | `agingBuckets[].minDays` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 10 | `bucketMaxDays` | table cell | Bucket maximum days | `agingBuckets[].maxDays` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 11 | `bucketOverlapError` | display | Bucket overlap validation error | — | — | — | DIRTY (BR-102-08) |
+| 12 | `dashboardBadge` | switch | Show stale badge on dashboard | `notificationSettings.dashboardBadge` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 13 | `emailOnBreach` | switch | Send email on threshold breach | `notificationSettings.emailOnBreach` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 14 | `recipients` | input text | Notification recipient emails | `notificationSettings.recipients` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 15 | `defaultCreditLimit` | input money | Default credit limit for new partners | `defaultParameters.defaultCreditLimit` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 16 | `defaultPaymentDays` | input integer | Default payment days for new partners | `defaultParameters.defaultPaymentDays` | ALGO-APA-016 | UC-APA-102 | LOADED/DIRTY |
+| 17 | `resetBtn` | button [SEC] | Reset to system defaults | — | ALGO-APA-017 | UC-APA-102 | LOADED |
+| 18 | `confirmDialog` | dialog | Reset confirmation dialog | — | — | — | CONFIRMING |
+| 19 | `savingIndicator` | spinner | Save in-progress indicator | — | — | UC-APA-102 | SAVING |
+| 20 | `successToast` | toast | Save success notification | — | — | UC-APA-102 | SAVED |
+| 21 | `errorState` | banner | Load/save error banner | — | — | UC-APA-102 | ERROR |
+| 22 | `loadingSkeleton` | skeleton | Loading placeholder | — | — | — | LOADING |
+**Total: 22 items. Target: ≥10. Status: PASS. ALGO coverage: ALGO-APA-016, ALGO-APA-017.**
 
 ## §11. §36B — Canonical Checklist
 

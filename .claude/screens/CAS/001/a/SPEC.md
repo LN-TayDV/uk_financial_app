@@ -273,51 +273,77 @@ LOADING / REFRESHING ──(API lỗi)──► ERROR ──(retry)──► LOA
 | `EXPORTING` | Excel export in-flight | Progress indicator |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §10. §36A Domain Traceability
+## §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
-
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
-
-**§11 items traced (from this SPEC's actual UI):**
+> **Canonical traceability table** sourced from `domain/design.md` §6.1.
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | display | CF dashboard title | — | — | — | LOADED |
-| 2 | accountTabs | tab strip | Bank account selection | `CashPositionResponse.accountId` | ALGO-001 | UC-CF-01 | LOADED |
-| 3 | addAccountBtn | button [+Thêm] | Link bank account | — | — | — | LOADED |
-| 4 | totalAvailableBalance | KPI money | Available liquidity | `CashSummaryDTO.totalAvailable` | ALGO-001 | UC-CF-01 | LOADED |
-| 5 | netCashFlowYtd | KPI money | Net cash flow YTD | `CashSummaryDTO.netCashFlow` | ALGO-001 | UC-CF-01 | LOADED |
-| 6 | quickRatio | KPI number | Quick ratio (quy tắc #12) | `CashSummaryDTO.quickRatio` | ALGO-001 | UC-CF-01 | LOADED |
-| 7 | cashRatio | KPI number | Cash ratio (quy tắc #13) | `CashSummaryDTO.cashRatio` | ALGO-001 | UC-CF-01 | LOADED |
-| 8 | allocationDonut | chart donut | Allocation by bank | `CashPositionResponse[]` | ALGO-001 | UC-CF-01 | LOADED |
-| 9 | weeklyInOutChart | chart bar | Weekly inflow/outflow | `BankTransactionDTO[]` | ALGO-002 | UC-CF-01 | LOADED |
+| 2 | accountTabs | tab strip | Bank account selection | `CashPositionResponse.accountId` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 3 | addAccountBtn | button [+Thêm] | Link bank account | — | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 4 | totalAvailableBalance | KPI money | Available liquidity | `CashSummaryDTO.totalAvailable` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 5 | netCashFlowYtd | KPI money | Net cash flow YTD | `CashSummaryDTO.netCashFlow` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 6 | quickRatio | KPI number | Quick ratio (quy tắc #12) | `CashSummaryDTO.quickRatio` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 7 | cashRatio | KPI number | Cash ratio (quy tắc #13) | `CashSummaryDTO.cashRatio` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 8 | allocationDonut | chart donut | Allocation by bank | `CashPositionResponse[]` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 9 | weeklyInOutChart | chart bar | Weekly inflow/outflow | `BankTransactionDTO[]` | ALGO-CAS-002 | UC-CF-01 | LOADED |
 | 10 | currencyFilter | dropdown | Currency filter | `CashPositionQuery.currency` | — | UC-CF-01 | LOADED |
 | 11 | fromDate | date input | Range start | `CashPositionQuery.from` | — | UC-CF-01 | LOADED |
 | 12 | toDate | date input | Range end | `CashPositionQuery.to` | — | UC-CF-01 | LOADED |
-| 13 | refreshBtn | button [PRI] | Refresh balances | — | ALGO-003 | UC-CF-01 | REFRESHING |
-| 14 | exportBtn | button [SEC] | Export Excel | — | ALGO-004 | UC-CF-01 | EXPORTING |
+| 13 | refreshBtn | button [PRI] | Refresh balances | — | ALGO-CAS-003 | UC-CF-01 | REFRESHING |
+| 14 | exportBtn | button [SEC] | Export Excel | — | ALGO-CAS-004 | UC-CF-01 | EXPORTING |
 | 15 | dataSourceLink | button [NAV] | Data source config | — | — | — | LOADED |
-| 16 | transactionGrid | table | Bank transactions | `BankTransactionDTO[]` | ALGO-002 | UC-CF-01 | LOADED |
-| 17 | txnDate | column date | Transaction date | `BankTransactionDTO.transactionDate` | ALGO-002 | — | LOADED |
-| 18 | txnInflow / txnOutflow | column money | Inflow / Outflow | `BankTransactionDTO.inflow / outflow` | ALGO-002 | — | LOADED |
-| 19 | txnBalance | column money | Balance after txn | `BankTransactionDTO.balanceAfter` | ALGO-002 | — | LOADED |
-| 20 | reconciliationBadge | badge | Reconciliation status | `BankTransactionDTO.reconciliationStatus` | ALGO-002 | — | LOADED |
-| 21 | sourceBadge | badge | Data source | `BankTransactionDTO.source` | ALGO-002 | — | LOADED |
+| 16 | transactionGrid | table | Bank transactions | `BankTransactionDTO[]` | ALGO-CAS-002 | UC-CF-01 | LOADED |
+| 17 | txnDate | column date | Transaction date | `BankTransactionDTO.transactionDate` | ALGO-CAS-002 | — | LOADED |
+| 18 | txnInflow / txnOutflow | column money | Inflow / Outflow | `BankTransactionDTO.inflow / outflow` | ALGO-CAS-002 | — | LOADED |
+| 19 | txnBalance | column money | Balance after txn | `BankTransactionDTO.balanceAfter` | ALGO-CAS-002 | — | LOADED |
+| 20 | reconciliationBadge | badge | Reconciliation status | `BankTransactionDTO.reconciliationStatus` | ALGO-CAS-002 | — | LOADED |
+| 21 | sourceBadge | badge | Data source | `BankTransactionDTO.source` | ALGO-CAS-002 | — | LOADED |
 | 22 | emptyState | empty state | No accounts / txns | — | — | — | EMPTY_NO_ACCOUNT / EMPTY_NO_TXN |
-| 23 | feedErrorBanner | banner | Feed error | — | ALGO-003 | — | FEED_ERROR |
+| 23 | feedErrorBanner | banner | Feed error | — | ALGO-CAS-003 | — | FEED_ERROR |
 | 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 24 items. Status: PASS (≥10).**
 
-## §11. §36B Canonical Checklist
+## §36A Domain Traceability
+
+> **Canonical traceability table** sourced from `domain/design.md` §6.1.
+
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | CF dashboard title | — | — | — | LOADED |
+| 2 | accountTabs | tab strip | Bank account selection | `CashPositionResponse.accountId` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 3 | addAccountBtn | button [+Thêm] | Link bank account | — | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 4 | totalAvailableBalance | KPI money | Available liquidity | `CashSummaryDTO.totalAvailable` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 5 | netCashFlowYtd | KPI money | Net cash flow YTD | `CashSummaryDTO.netCashFlow` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 6 | quickRatio | KPI number | Quick ratio (quy tắc #12) | `CashSummaryDTO.quickRatio` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 7 | cashRatio | KPI number | Cash ratio (quy tắc #13) | `CashSummaryDTO.cashRatio` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 8 | allocationDonut | chart donut | Allocation by bank | `CashPositionResponse[]` | ALGO-CAS-001 | UC-CF-01 | LOADED |
+| 9 | weeklyInOutChart | chart bar | Weekly inflow/outflow | `BankTransactionDTO[]` | ALGO-CAS-002 | UC-CF-01 | LOADED |
+| 10 | currencyFilter | dropdown | Currency filter | `CashPositionQuery.currency` | — | UC-CF-01 | LOADED |
+| 11 | fromDate | date input | Range start | `CashPositionQuery.from` | — | UC-CF-01 | LOADED |
+| 12 | toDate | date input | Range end | `CashPositionQuery.to` | — | UC-CF-01 | LOADED |
+| 13 | refreshBtn | button [PRI] | Refresh balances | — | ALGO-CAS-003 | UC-CF-01 | REFRESHING |
+| 14 | exportBtn | button [SEC] | Export Excel | — | ALGO-CAS-004 | UC-CF-01 | EXPORTING |
+| 15 | dataSourceLink | button [NAV] | Data source config | — | — | — | LOADED |
+| 16 | transactionGrid | table | Bank transactions | `BankTransactionDTO[]` | ALGO-CAS-002 | UC-CF-01 | LOADED |
+| 17 | txnDate | column date | Transaction date | `BankTransactionDTO.transactionDate` | ALGO-CAS-002 | — | LOADED |
+| 18 | txnInflow / txnOutflow | column money | Inflow / Outflow | `BankTransactionDTO.inflow / outflow` | ALGO-CAS-002 | — | LOADED |
+| 19 | txnBalance | column money | Balance after txn | `BankTransactionDTO.balanceAfter` | ALGO-CAS-002 | — | LOADED |
+| 20 | reconciliationBadge | badge | Reconciliation status | `BankTransactionDTO.reconciliationStatus` | ALGO-CAS-002 | — | LOADED |
+| 21 | sourceBadge | badge | Data source | `BankTransactionDTO.source` | ALGO-CAS-002 | — | LOADED |
+| 22 | emptyState | empty state | No accounts / txns | — | — | — | EMPTY_NO_ACCOUNT / EMPTY_NO_TXN |
+| 23 | feedErrorBanner | banner | Feed error | — | ALGO-CAS-003 | — | FEED_ERROR |
+| 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
+
+**Total: 24 items. Status: PASS (≥10).**
+
+## §36B Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §11: 24 rows |
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 24 rows |
 | 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
 | 3 | §36A Use Case column filled | PASS | UC-CF-01 |
 | 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
@@ -325,11 +351,11 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
 | 7 | §4 Slot Sheet | PASS | §4.4 |
 | 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §8 |
-| 10 | State Machine present (≥3 states) | PASS | §10: 9 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §13 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §14: 30 keys `CAS001_N` |
-| 13 | §14 Liên kết (back links) | PASS | §15 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 30 keys `CAS001_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14 |
 
 ## §12. Damodaran BC Mapping
 

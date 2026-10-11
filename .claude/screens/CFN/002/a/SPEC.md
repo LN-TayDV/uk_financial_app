@@ -278,23 +278,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | display | Z-Score analysis title | — | — | — | LOADED |
-| 2 | analysisTabs | tab strip | Analysis mode tabs | — | — | UC-CFO-02 | LOADED |
-| 3 | periodBar | period bar | Date range | `ZScoreQuery.from / to` | — | UC-CFO-02 | LOADED |
-| 4 | weightingScheme | dropdown | Altman weight set | `ZScoreQuery.weightingScheme` | — | UC-CFO-02 | LOADED |
-| 5 | zScoreKpi | KPI số | Z-Score | `ZScoreRowDTO.values[]` | — | UC-CFO-02 | LOADED |
-| 6 | riskZoneLabel | label màu | Risk zone | `ZScoreMatrixDTO.zones[]` | — | UC-CFO-02 | LOADED |
-| 7 | gaugeZ | gauge | Selected period Z | `ZScoreRowDTO.values[]` | — | UC-CFO-02 | LOADED |
-| 8 | x1ToX5Table | table | Altman components | `ZScoreMatrixDTO.rows[]` | — | UC-CFO-02 | LOADED |
+| 2 | analysisTabs | tab strip | Analysis mode tabs | — | — | — | LOADED |
+| 3 | periodBar | period bar | Date range | `ZScoreQuery.from / to` | — | — | LOADED |
+| 4 | weightingScheme | dropdown | Altman weight set | `ZScoreQuery.weightingScheme` | — | — | LOADED |
+| 5 | zScoreKpi | KPI số | Z-Score | `ZScoreRowDTO.values[]` | #236 | #236 | LOADED |
+| 6 | riskZoneLabel | label màu | Risk zone | `ZScoreMatrixDTO.zones[]` | #236 | #236 | LOADED |
+| 7 | gaugeZ | gauge | Selected period Z | `ZScoreRowDTO.values[]` | #236 | #236 | LOADED |
+| 8 | x1ToX5Table | table | Altman components | `ZScoreMatrixDTO.rows[]` | — | — | LOADED |
 | 9 | xComponentRow | row | X1…X5 row | `ZScoreRowDTO` | — | — | LOADED |
 | 10 | certBadge | badge | CERT status | `ZScoreRowDTO.certBadge[]` | — | — | LOADED |
-| 11 | zLineChart | chart line + band | Z trend + zone band | `ZScoreMatrixDTO.rows[]` | — | UC-CFO-02 | LOADED |
-| 12 | icrKpi | KPI lần | ICR | `CovenantHeadroomDTO.actual` | — | — | LOADED (tab headroom) |
-| 13 | debtEbitda | KPI lần | Debt/EBITDA | `CovenantHeadroomDTO.actual` | — | — | LOADED (tab headroom) |
-| 14 | dscr | KPI lần | DSCR | `CovenantHeadroomDTO.actual` | — | — | LOADED (tab headroom) |
-| 15 | netDebtEbitda | KPI lần | Net Debt/EBITDA | `CovenantHeadroomDTO.actual` | — | — | LOADED (tab headroom) |
+| 11 | zLineChart | chart line + band | Z trend + zone band | `ZScoreMatrixDTO.rows[]` | #236 | #236 | LOADED |
+| 12 | icrKpi | KPI lần | ICR | `CovenantHeadroomDTO.actual` | #128 | #128 | LOADED (tab headroom) |
+| 13 | debtEbitda | KPI lần | Debt/EBITDA | `CovenantHeadroomDTO.actual` | #397 | #397 | LOADED (tab headroom) |
+| 14 | dscr | KPI lần | DSCR | `CovenantHeadroomDTO.actual` | #399 | #399 | LOADED (tab headroom) |
+| 15 | netDebtEbitda | KPI lần | Net Debt/EBITDA | `CovenantHeadroomDTO.actual` | #398 | #398 | LOADED (tab headroom) |
 | 16 | headroomPct | KPI % | Headroom to threshold | `CovenantHeadroomDTO.headroomPct` | — | — | LOADED (tab headroom) |
 | 17 | covenantStatusBadge | badge | OK/WARNING/BREACH | `CovenantHeadroomDTO.status` | — | — | LOADED (tab headroom) |
-| 18 | exportBtn | button [SEC] | Export Excel | — | — | UC-CFO-02 | EXPORTING |
+| 18 | exportBtn | button [SEC] | Export Excel | — | — | — | EXPORTING |
 | 19 | explainBtn | button [?] | Explain Z + Xi | — | — | — | LOADED |
 | 20 | tsHubLink | button [NAV] | TS Hub | — | — | — | LOADED |
 | 21 | settingsLink | button [NAV] | SET-CFO-02 | — | — | — | LOADED |

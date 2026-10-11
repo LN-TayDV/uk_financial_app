@@ -365,29 +365,68 @@ STALE ──[user reload]─→ LOADING
 ## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability (subsections §6.1.1–§6.1.7).
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 48+ items across 7 subsections, PASS ≥10).
+**§36A items traced (from this SPEC actual UI — domain §6.1 canonical):**
+
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | companyName | display | Company name | — | — | UC-01 | LOADED |
+| 2 | asOfDate | input | Snapshot date | `ARAgingRequest.asOf` | — | UC-02 | LOADED |
+| 3 | dsoRange | select | DSO time range | `ARAgingRequest.range` | — | UC-03 | LOADED |
+| 4 | kpiTotalReceivables | KPI | Total receivables | `kpis.totalReceivables` | ALGO-APA-001 | UC-01 | LOADED |
+| 5 | kpiOverdueRate | KPI | Overdue rate | `kpis.overdueRate` | ALGO-APA-001 | UC-01 | LOADED |
+| 6 | kpiDso | KPI | Days Sales Outstanding | `kpis.dso` | ALGO-APA-002 | UC-01 | LOADED |
+| 7 | kpiCcc | KPI | Cash Conversion Cycle | `kpis.ccc` | ALGO-APA-003 | UC-01 | LOADED |
+| 8 | staleBadge | badge | Data freshness status | `snapshot.dataFreshness` | — | UC-01 | LOADED |
+| 9 | asOfDisplay | text | Snapshot date display | `snapshot.date` | — | UC-01 | LOADED |
+| 10 | generatedAt | text | Report generation time | `snapshot.generatedAt` | — | UC-01 | LOADED |
+| 11 | chipAll | chip | Filter all buckets | — | — | UC-04 | LOADED |
+| 12 | chipCurrent | chip | Filter current (in-hạn) | — | — | UC-04 | LOADED |
+| 13 | chipPd1_30 | chip | Filter 1–30 days past due | — | — | UC-04 | LOADED |
+| 14 | chipPd31_60 | chip | Filter 31–60 days past due | — | — | UC-04 | LOADED |
+| 15 | chipPd61_90 | chip | Filter 61–90 days past due | — | — | UC-04 | LOADED |
+| 16 | chipPd90p | chip | Filter >90 days past due | — | — | UC-04 | LOADED |
+| 17 | arAgingGrid | table | AR open items | `openItems[]` | ALGO-APA-001 | UC-01 | LOADED |
+| 18 | colCustomer | col | Customer name | `openItems.customerName` | ALGO-APA-001 | — | LOADED |
+| 19 | colInvoice | col | Invoice ID | `openItems.invoiceId` | ALGO-APA-001 | — | LOADED |
+| 20 | colIssueDate | col | Invoice issue date | `openItems.issueDate` | ALGO-APA-001 | — | LOADED |
+| 21 | colDueDate | col | Payment due date | `openItems.dueDate` | ALGO-APA-001 | — | LOADED |
+| 22 | colOpenAmount | col | Open amount | `openItems.openAmount` | ALGO-APA-001 | — | LOADED |
+| 23 | colDaysPastDue | col | Days past due | `openItems.daysPastDue` | ALGO-APA-001 | — | LOADED |
+| 24 | colBucket | col | Aging bucket | `openItems.bucket` | ALGO-APA-001 | — | LOADED |
+| 25 | colCreditUtil | col | Credit limit utilization % | `openItems.creditLimitUtilizationPct` | ALGO-APA-001 | — | LOADED |
+| 26 | colFreshness | col | Data freshness badge | `openItems.dataFreshness` | ALGO-APA-001 | — | LOADED |
+| 27 | dsoTable | table | DSO time series | `dsoSeries[]` | ALGO-APA-002 | UC-01 | LOADED |
+| 28 | colPeriod | col | Period | `dsoSeries.period` | ALGO-APA-002 | — | LOADED |
+| 29 | colDsoDays | col | DSO days | `dsoSeries.dsoDays` | ALGO-APA-002 | — | LOADED |
+| 30 | colDelta | col | Month-over-month change | `dsoSeries.deltaVsPrevMonth` | ALGO-APA-002 | — | LOADED |
+| 31 | colYoy | col | Year-over-year change | `dsoSeries.deltaVsLastYear` | ALGO-APA-002 | — | LOADED |
+| 32 | chartBuckets | chart | AR aging buckets stacked bar | `chartData` | ALGO-APA-001 | UC-01 | LOADED |
+| 33 | chartDso | chart | DSO trend line | `chartData.dso` | ALGO-APA-002 | UC-01 | LOADED |
+
+**Total: 33 items. Status: PASS (≥10). ALGO coverage: ALGO-APA-001/002/003.**
+
+> ALGO Index: `ALGO-APA-001` = getARAging → ARAgingResponse; `ALGO-APA-002` = getDSOSeries → DSOSeries[]; `ALGO-APA-003` = getCCC → number. Source: `domain/design.md` §10.
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present (reference) | PASS |
-| 2 | §36A table rows = step-2 §6.1 count (≥10) | PASS |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS |
-| 5 | §36B has ≥13 rows | PASS |
-| 6 | TypeScript DTO interfaces present (§7) | PASS |
-| 7 | State Machine section present (§9) | PASS |
-| 8 | State Machine has ≥3 states (INITIAL/LOADING/LOADED/ERROR/STALE/EMPTY) | PASS |
-| 9 | Damodaran BC mapping present (§12) | PASS |
-| 10 | I18N keys section present (§13) | PASS |
-| 11 | I18N keys use screen prefix (APA001_N) | PASS |
-| 12 | Layout wireframe present (§4 with SDL-A zones) | PASS |
-| 13 | API endpoints present with DTO references (§7) | PASS |
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability table present (≥10 rows) | PASS | §10: 33 rows |
+| 2 | §36A table has ALGO column filled | PASS | ALGO-APA-001/002/003 |
+| 3 | §36A each KPI traces to ALGO output | PASS | kpiTotalReceivables → ALGO-APA-001 |
+| 4 | §36A each chart traces to ALGO output | PASS | chartBuckets → ALGO-APA-001, chartDso → ALGO-APA-002 |
+| 5 | §36A each table traces to ALGO output | PASS | arAgingGrid → ALGO-APA-001, dsoTable → ALGO-APA-002 |
+| 6 | §36B Checklist section present | PASS | This section |
+| 7 | §36B has ≥10 criteria | PASS | 13 criteria |
+| 8 | TypeScript DTO interfaces present (§7) | PASS | §7 |
+| 9 | State Machine section present (§9) | PASS | §9: 6 states |
+| 10 | State Machine has ≥3 states | PASS | INITIAL/LOADING/LOADED/ERROR/STALE/EMPTY |
+| 11 | Damodaran BC mapping present (§12) | PASS | §12 |
+| 12 | I18N keys section present (§13) | PASS | §13: 43 keys `APA001_N` |
+| 13 | Layout wireframe present (§4) | PASS | §4 |
 
 **§11 total: 13 criteria. PASS 13 / FAIL 0.**
 

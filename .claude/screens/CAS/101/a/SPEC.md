@@ -245,41 +245,35 @@ LOADING / SAVING / DELETING ──(API lỗi)──► ERROR ──(retry)──
 | `DELETING` | Confirm xóa | Delete in-flight |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §10. §36A Domain Traceability
+## §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
-
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
-
-**§36A items traced (from this SPEC's actual UI):**
+> **Canonical traceability table** sourced from `domain/design.md` §6.1.
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | display | Settings title | — | — | — | LOADED |
-| 2 | accountList | table | Linked bank accounts | `BankAccountListDTO.accounts[]` | — | UC-SET-CF-01 | LOADED |
-| 3 | addAccountBtn | button [PRI] | Add account | — | — | UC-SET-CF-01 | EDITING |
-| 4 | editBtn | button [SEC] | Edit account | — | — | UC-SET-CF-01 | LOADED → EDITING |
-| 5 | deleteBtn | button [DES] | Delete link | — | — | UC-SET-CF-01 | DELETE_CONFIRMING |
-| 6 | bankName | dropdown | Bank provider | `CreateBankAccountCommand.tenNganHang` | — | UC-SET-CF-01 | EDITING |
-| 7 | accountNumber | text input | Account number | `CreateBankAccountCommand.soTaiKhoan` | — | UC-SET-CF-01 | EDITING |
-| 8 | accountHolderName | text input | Account holder | `CreateBankAccountCommand.tenChuTK` | — | UC-SET-CF-01 | EDITING |
-| 9 | apiKey | password input | Open Banking key | `CreateBankAccountCommand.maAPI` | — | UC-SET-CF-01 | EDITING |
-| 10 | mappedLedgerAccount | dropdown | Ledger account mapping | `CreateBankAccountCommand.taiKhoanKeToan` | — | UC-SET-CF-01 | EDITING |
-| 11 | connectionStatus | badge | Connection status | `BankAccountDTO.trangThaiKetNoi` | — | — | LOADED |
-| 12 | lastSync | datetime | Last sync | `BankAccountDTO.lanDongBoCuoi` | — | — | LOADED |
-| 13 | testConnectionBtn | button [SEC] | Test connection | — | — | UC-SET-CF-01 | TESTING |
-| 14 | saveBtn | button [PRI] | Save | — | — | UC-SET-CF-01 | SAVING |
+| 2 | accountList | table | Linked bank accounts | `BankAccountListDTO.accounts[]` | ALGO-CAS-013 | UC-SET-CF-01 | LOADED |
+| 3 | addAccountBtn | button [PRI] | Add account | — | ALGO-CAS-013 | UC-SET-CF-01 | EDITING |
+| 4 | editBtn | button [SEC] | Edit account | — | ALGO-CAS-014 | UC-SET-CF-01 | LOADED → EDITING |
+| 5 | deleteBtn | button [DES] | Delete link | — | ALGO-CAS-015 | UC-SET-CF-01 | DELETE_CONFIRMING |
+| 6 | bankName | dropdown | Bank provider | `CreateBankAccountCommand.tenNganHang` | ALGO-CAS-013 | UC-SET-CF-01 | EDITING |
+| 7 | accountNumber | text input | Account number | `CreateBankAccountCommand.soTaiKhoan` | ALGO-CAS-013 | UC-SET-CF-01 | EDITING |
+| 8 | accountHolderName | text input | Account holder | `CreateBankAccountCommand.tenChuTK` | ALGO-CAS-013 | UC-SET-CF-01 | EDITING |
+| 9 | apiKey | password input | Open Banking key | `CreateBankAccountCommand.maAPI` | ALGO-CAS-013 | UC-SET-CF-01 | EDITING |
+| 10 | mappedLedgerAccount | dropdown | Ledger account mapping | `CreateBankAccountCommand.taiKhoanKeToan` | ALGO-CAS-013 | UC-SET-CF-01 | EDITING |
+| 11 | connectionStatus | badge | Connection status | `BankAccountDTO.trangThaiKetNoi` | ALGO-CAS-013 | — | LOADED |
+| 12 | lastSync | datetime | Last sync | `BankAccountDTO.lanDongBoCuoi` | ALGO-CAS-013 | — | LOADED |
+| 13 | testConnectionBtn | button [SEC] | Test connection | — | ALGO-CAS-016 | UC-SET-CF-01 | TESTING |
+| 14 | saveBtn | button [PRI] | Save | — | ALGO-CAS-014 | UC-SET-CF-01 | SAVING |
 | 15 | cancelBtn | button [Cancel] | Discard | — | — | — | EDITING |
-| 16 | deleteConfirmDialog | dialog | Delete confirmation | — | — | — | DELETE_CONFIRMING |
+| 16 | deleteConfirmDialog | dialog | Delete confirmation | — | ALGO-CAS-015 | — | DELETE_CONFIRMING |
 | 17 | emptyState | empty state | No linked accounts | — | — | — | LOADED (empty) |
-| 18 | connectionError | error text | Connection failure | `TestConnectionResult.errorMessage` | — | — | EDITING |
+| 18 | connectionError | error text | Connection failure | `TestConnectionResult.errorMessage` | ALGO-CAS-016 | — | EDITING |
 | 19 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 19 items. Status: PASS (≥10).**
 
-## §11. §36B Canonical Checklist
+## §36B Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -291,12 +285,15 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
 | 7 | §4 Slot Sheet | PASS | §4 |
 | 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7b |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 10 states |
 | 11 | I18N keys ≥15 with screen prefix | PASS | §13: 20 keys `CAS101_N` |
 | 12 | §14 Liên kết (back links) | PASS | §14 |
 | 13 | §36B checklist itself present | PASS | This section |
 
+---
+
+## §12. Damodaran BC Mapping
 ---
 
 ## §12. Damodaran BC Mapping

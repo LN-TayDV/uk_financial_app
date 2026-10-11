@@ -323,40 +323,37 @@ LOADED ─[no records yet]─→ EMPTY ─[Thêm]─→ FORM_OPEN
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+**§36A items traced (from this SPEC's actual UI — domain §6.1 canonical):**
 
-**§10 items traced (from this SPEC's actual UI):**
-
-| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | tabCreditLimits | tab | Hạn mức đối tác | — | UC-01 | LOADED |
-| 2 | tabAgingStandard | tab | Chuẩn Aging | — | UC-05 | LOADED |
-| 3 | btnAddPartner | button [PRI +] | Thêm đối tác | — | UC-02 | LOADED |
-| 4 | btnImportMaster | button [SEC] | Import master | — | UC-03 | LOADED |
-| 5 | searchInput | search | Tìm kiếm đối tác | `PartnerListQuery.query` | UC-01 | LOADED |
-| 6 | partnersTable | table | Danh sách đối tác | `PartnerDto[]` | UC-01 | LOADED |
-| 7 | colName | table-col | Tên đối tác | `PartnerDto.name` | UC-01 | LOADED |
-| 8 | colPartnerType | table-col badge | Loại đối tác | `PartnerDto.partnerType` | UC-01 | LOADED |
-| 9 | colCreditLimit | table-col | Hạn mức tín dụng | `PartnerDto.creditLimit` | UC-01 | LOADED |
-| 10 | colPaymentDays | table-col | Kỳ hạn thanh toán | `PartnerDto.paymentDays` | UC-01 | LOADED |
-| 11 | colEarlyDiscount | table-col | % CK sớm | `PartnerDto.earlyDiscountRate` | UC-01 | LOADED |
-| 12 | colWarningPct | table-col | % Cảnh báo | `PartnerDto.warningPct` | UC-01 | LOADED |
-| 13 | colEditBtn | button [SEC] | Sửa đối tác | — | UC-04 | SELECTED |
-| 14 | formName | input | Tên đối tác | `UpsertPartnerDto.name` | UC-02/UC-04 | FORM_OPEN |
-| 15 | formPartnerType | select | Loại đối tác | `UpsertPartnerDto.partnerType` | UC-02/UC-04 | FORM_OPEN |
-| 16 | formCreditLimit | money | Hạn mức | `UpsertPartnerDto.creditLimit` | UC-02/UC-04 | FORM_OPEN |
-| 17 | formPaymentDays | number | Kỳ hạn | `UpsertPartnerDto.paymentDays` | UC-02/UC-04 | FORM_OPEN |
-| 18 | formEarlyDiscount | pct | % CK sớm | `UpsertPartnerDto.earlyDiscountRate` | UC-02/UC-04 | FORM_OPEN |
-| 19 | formWarningPct | pct | % Cảnh báo | `UpsertPartnerDto.warningPct` | UC-02/UC-04 | FORM_OPEN |
-| 20 | formSaveBtn | button [PRI] | Lưu | — | UC-02/UC-04 | FORM_OPEN |
-| 21 | formCancelBtn | button [Cancel] | Hủy | — | — | FORM_OPEN |
-| 22 | agingTable | table | Chuẩn aging bucket | `AgingBucketDto[]` | UC-05 | tabAgingStandard |
-| 23 | loadingSkeleton | skeleton | Đang tải | — | — | LOADING |
-| 24 | emptyState | empty | Chưa có đối tác | `items.length === 0` | UC-01 | EMPTY |
-| 25 | errorState | banner | Lỗi tải dữ liệu | — | UC-01 | ERROR |
-| 26 | retryBtn | button | Thử lại | — | UC-01 | ERROR |
-
-**Total: 26 items. Target: ≥10. Status: PASS.**
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | `tabCreditLimits` | tab | Hạn mức đối tác tab | — | ALGO-APA-012 | UC-01 | LOADED |
+| 2 | `tabAgingStandard` | tab | Chuẩn Aging tab | — | ALGO-APA-014 | UC-05 | LOADED |
+| 3 | `btnAddPartner` | button [PRI +] | Add new partner | — | ALGO-APA-013 | UC-02 | LOADED |
+| 4 | `btnImportMaster` | button [SEC] | Import partners from file | — | ALGO-APA-012 | UC-03 | LOADED |
+| 5 | `searchInput` | search | Search partner by name | `PartnerListQuery.query` | ALGO-APA-012 | UC-01 | LOADED |
+| 6 | `partnersTable` | table | Partner list | `PartnerDto[]` | ALGO-APA-012 | UC-01 | LOADED |
+| 7 | `colName` | table-col | Partner name | `PartnerDto.name` | ALGO-APA-012 | UC-01 | LOADED |
+| 8 | `colPartnerType` | table-col badge | Partner type (CUSTOMER/SUPPLIER) | `PartnerDto.partnerType` | ALGO-APA-012 | UC-01 | LOADED |
+| 9 | `colCreditLimit` | table-col | Credit limit (VND) | `PartnerDto.creditLimit` | ALGO-APA-012 | UC-01 | LOADED |
+| 10 | `colPaymentDays` | table-col | Payment terms (days) | `PartnerDto.paymentDays` | ALGO-APA-012 | UC-01 | LOADED |
+| 11 | `colEarlyDiscount` | table-col | Early discount rate % | `PartnerDto.earlyDiscountRate` | ALGO-APA-012 | UC-01 | LOADED |
+| 12 | `colWarningPct` | table-col | Warning utilization threshold % | `PartnerDto.warningPct` | ALGO-APA-012 | UC-01 | LOADED |
+| 13 | `colEditBtn` | button [SEC] | Edit partner | `PartnerDto.id` | ALGO-APA-013 | UC-04 | SELECTED |
+| 14 | `formName` | input | Partner name (required) | `UpsertPartnerDto.name` | ALGO-APA-013 | UC-02/UC-04 | FORM_OPEN |
+| 15 | `formPartnerType` | select | Partner type (required) | `UpsertPartnerDto.partnerType` | ALGO-APA-013 | UC-02/UC-04 | FORM_OPEN |
+| 16 | `formCreditLimit` | money | Credit limit (required) | `UpsertPartnerDto.creditLimit` | ALGO-APA-013 | UC-02/UC-04 | FORM_OPEN |
+| 17 | `formPaymentDays` | number | Payment terms (days) | `UpsertPartnerDto.paymentDays` | ALGO-APA-013 | UC-02/UC-04 | FORM_OPEN |
+| 18 | `formEarlyDiscount` | pct | Early discount rate % | `UpsertPartnerDto.earlyDiscountRate` | ALGO-APA-013 | UC-02/UC-04 | FORM_OPEN |
+| 19 | `formWarningPct` | pct | Warning threshold % | `UpsertPartnerDto.warningPct` | ALGO-APA-013 | UC-02/UC-04 | FORM_OPEN |
+| 20 | `formSaveBtn` | button [PRI] | Save partner | — | ALGO-APA-013 | UC-02/UC-04 | FORM_OPEN |
+| 21 | `formCancelBtn` | button [Cancel] | Cancel form | — | — | — | FORM_OPEN |
+| 22 | `agingTable` | table | Aging bucket standard reference | `AgingBucketDto[]` | ALGO-APA-014 | UC-05 | tabAgingStandard |
+| 23 | `loadingSkeleton` | skeleton | Loading placeholder | — | — | — | LOADING |
+| 24 | `emptyState` | empty | No partners yet | — | ALGO-APA-012 | UC-01 | EMPTY |
+| 25 | `errorState` | banner | Load error banner | — | — | UC-01 | ERROR |
+| 26 | `retryBtn` | button | Retry failed request | — | ALGO-APA-012 | UC-01 | ERROR |
+**Total: 26 items. Target: ≥10. Status: PASS. ALGO coverage: ALGO-APA-012, ALGO-APA-013, ALGO-APA-014.**
 
 ## §11. §36B Canonical Checklist
 

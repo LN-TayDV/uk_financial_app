@@ -290,15 +290,9 @@ LOADING / GENERATING / EXPORTING ──(lỗi)──► ERROR ──(retry)─�
 | `MISSING_YEARS` | Thiếu năm trong dải 5Y | Cột trống + badge *Thiếu* |
 | `ERROR` | API/network failure | Error banner + Retry |
 
-## §10. §36A Domain Traceability
+## §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
-> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
-
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
-
-**§36A items traced (from this SPEC's actual UI):**
+> **Canonical traceability table** sourced from `domain/design.md` §6.1.
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
@@ -307,26 +301,26 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 3 | methodRadio | radio | Direct/Indirect method | `B03Query.method` | — | UC-CF-03 | LOADED |
 | 4 | accountingModeLabel | label | Accounting regime | — | — | — | LOADED |
 | 5 | viewModeToggle | dropdown enum | Display mode | `ViewMode` | — | UC-CF-03 | LOADED |
-| 6 | b03Table | table | B03 line items | `B03FilingDTO.rows[] / B03RangeDTO.rows[]` | — | UC-CF-03 | LOADED |
-| 7 | b03Row | row | Single B03 line | `B03RowDTO` | — | — | LOADED |
-| 8 | groupHeader | group row | Nhóm I–III | `B03RowDTO.group` | — | — | LOADED |
-| 9 | yearColumns | column group | 5-year range | `B03RangeDTO.years[]` | — | UC-CF-03 | LOADED (RANGE_5Y) |
-| 10 | filingColumns | column group | Current/prior year | `B03RowDTO.currentYear / priorYear` | — | — | LOADED (FILING_2COL) |
-| 11 | cashBeginning | money | Tiền đầu kỳ | `B03FilingDTO.cashBeginning` | — | UC-CF-03 | LOADED |
-| 12 | cashEnding | money | Tiền cuối kỳ | `B03FilingDTO.cashEnding` | — | UC-CF-03 | LOADED |
-| 13 | lineChart5Y | chart line | Cash end 5Y trend | `B03RangeDTO.rows[]` | — | UC-CF-03 | LOADED (RANGE_5Y) |
-| 14 | waterfallChart | chart waterfall | Anchor period waterfall | `B03FilingDTO` | — | UC-CF-03 | LOADED |
-| 15 | createReportBtn | button [PRI] | Generate report | — | — | UC-CF-03 | GENERATING |
-| 16 | exportPdfBtn | button [SEC] | Export PDF (2 cột) | — | — | UC-CF-03 | EXPORTING |
-| 17 | crossCheckBtn | button [SEC] | Reconcile vs CF-01 | — | — | UC-CF-03 | CROSS_CHECKING |
-| 18 | missingYearBadge | badge | Missing year in range | — | — | — | MISSING_YEARS |
-| 19 | mismatchWarning | banner | B03 vs CF-01 delta | `CrossCheckResult.delta` | — | — | MISMATCH |
+| 6 | b03Table | table | B03 line items | `B03FilingDTO.rows[] / B03RangeDTO.rows[]` | ALGO-CAS-009 | UC-CF-03 | LOADED |
+| 7 | b03Row | row | Single B03 line | `B03RowDTO` | ALGO-CAS-009 | — | LOADED |
+| 8 | groupHeader | group row | Nhóm I–III | `B03RowDTO.group` | ALGO-CAS-009 | — | LOADED |
+| 9 | yearColumns | column group | 5-year range | `B03RangeDTO.years[]` | ALGO-CAS-010 | UC-CF-03 | LOADED (RANGE_5Y) |
+| 10 | filingColumns | column group | Current/prior year | `B03RowDTO.currentYear / priorYear` | ALGO-CAS-009 | — | LOADED (FILING_2COL) |
+| 11 | cashBeginning | money | Tiền đầu kỳ | `B03FilingDTO.cashBeginning` | ALGO-CAS-009 | UC-CF-03 | LOADED |
+| 12 | cashEnding | money | Tiền cuối kỳ | `B03FilingDTO.cashEnding` | ALGO-CAS-009 | UC-CF-03 | LOADED |
+| 13 | lineChart5Y | chart line | Cash end 5Y trend | `B03RangeDTO.rows[]` | ALGO-CAS-010 | UC-CF-03 | LOADED (RANGE_5Y) |
+| 14 | waterfallChart | chart waterfall | Anchor period waterfall | `B03FilingDTO` | ALGO-CAS-009 | UC-CF-03 | LOADED |
+| 15 | createReportBtn | button [PRI] | Generate report | — | ALGO-CAS-011 | UC-CF-03 | GENERATING |
+| 16 | exportPdfBtn | button [SEC] | Export PDF (2 cột) | — | ALGO-CAS-009 | UC-CF-03 | EXPORTING |
+| 17 | crossCheckBtn | button [SEC] | Reconcile vs CF-01 | — | ALGO-CAS-012 | UC-CF-03 | CROSS_CHECKING |
+| 18 | missingYearBadge | badge | Missing year in range | — | ALGO-CAS-010 | — | MISSING_YEARS |
+| 19 | mismatchWarning | banner | B03 vs CF-01 delta | `CrossCheckResult.delta` | ALGO-CAS-012 | — | MISMATCH |
 | 20 | emptyState | empty state | No B03 data | — | — | — | EMPTY |
 | 21 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 21 items. Status: PASS (≥10).**
 
-## §11. §36B Canonical Checklist
+## §36B Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -338,12 +332,16 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
 | 7 | §4 Slot Sheet | PASS | §4 |
 | 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7b |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 24 keys `CAS003_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 24 keys `CAS003_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14 |
+| 14 | §36B checklist itself present | PASS | This section |
 
+---
+
+## §12. Damodaran BC Mapping
 ---
 
 ## §12. Damodaran BC Mapping

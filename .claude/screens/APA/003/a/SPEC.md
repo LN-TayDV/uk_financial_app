@@ -486,52 +486,48 @@ LOADING ─[error]─→ ERROR ─[retry]─→ LOADING
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
+**§36A items traced (from this SPEC's actual UI — domain §6.1 canonical):**
 
-**§10 items traced (from this SPEC's actual UI):**
-
-| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | btnCreateReceipt | button [PRI +] | Create receipt | — | UC-002 | LOADED |
-| 2 | kpiTotalReceived | KPI card | Tổng thu tháng | `CashPositionSummaryDto.totalReceived` | UC-001 | LOADED |
-| 3 | kpiTotalApplied | KPI card | Đã đối soát | `CashPositionSummaryDto.totalApplied` | UC-001 | LOADED |
-| 4 | kpiTotalUnapplied | KPI card | Chưa đối soát | `CashPositionSummaryDto.totalUnapplied` | UC-001 | LOADED |
-| 5 | kpiCustomerCount | KPI card | KH có nợ | `ARCustomerDto[]` count | UC-001 | LOADED |
-| 6 | tabReceipts | tab | Phiếu thu | — | — | LOADED |
-| 7 | tabReconcile | tab | Đối soát | — | — | LOADED |
-| 8 | tabCustomers | tab | Danh sách KH nợ | — | — | LOADED |
-| 9 | searchReceipts | search | Tìm kiếm phiếu | — | UC-001 | LOADED |
-| 10 | filterStatus | select | Filter trạng thái | — | UC-001 | LOADED |
-| 11 | receiptsTable | table | Danh sách phiếu | `PaymentReceiptDto[]` | UC-001 | LOADED |
-| 12 | colReceiptNumber | table-col | Số phiếu | `PaymentReceiptDto.receiptNumber` | UC-001 | LOADED |
-| 13 | colCustomerName | table-col | Khách hàng | `PaymentReceiptDto.customerName` | UC-001 | LOADED |
-| 14 | colReceiptDate | table-col | Ngày | `PaymentReceiptDto.receiptDate` | UC-001 | LOADED |
-| 15 | colTotalAmount | table-col | Số tiền | `PaymentReceiptDto.totalAmount` | UC-001 | LOADED |
-| 16 | colDiscountTaken | table-col | CK sớm | Computed | UC-001 | LOADED |
-| 17 | colStatus | table-col badge | Trạng thái | `PaymentReceiptDto.status` | UC-001 | LOADED |
-| 18 | searchCustomer | search | Tìm KH | — | UC-003 | LOADED |
-| 19 | customerList | list | Danh sách KH | `ARCustomerDto[]` | UC-003 | LOADED |
-| 20 | customerDetails | display | Chi tiết KH | `ARCustomerDto` | UC-003 | LOADED |
-| 21 | openItemsTable | table | Hóa đơn mở | `AROpenItemDto[]` | UC-003 | LOADED |
-| 22 | btnAutoMatch | button [SEC] | Tự động khớp | — | UC-003 | LOADED |
-| 23 | btnApplySelected | button [PRI] | Áp dụng lựa chọn | — | UC-003 | LOADED |
-| 24 | customersOwingTable | table | KH có nợ | `ARCustomerDto[]` | UC-001 | LOADED |
-| 25 | btnRecordReceipt | button [PRI] | Ghi nhận thu | — | UC-002 | LOADED |
-| 26 | modalCustomer | select | Khách hàng | `UpsertReceiptInput.customerId` | UC-002 | MODAL_OPEN |
-| 27 | modalDate | date | Ngày phiếu | `UpsertReceiptInput.receiptDate` | UC-002 | MODAL_OPEN |
-| 28 | modalAmount | money | Số tiền | `UpsertReceiptInput.totalAmount` | UC-002 | MODAL_OPEN |
-| 29 | modalPaymentMethod | select | Phương thức | `UpsertReceiptInput.paymentMethod` | UC-002 | MODAL_OPEN |
-| 30 | modalReference | text | Tham chiếu | `UpsertReceiptInput.reference` | UC-002 | MODAL_OPEN |
-| 31 | modalAutoMatchBtn | button | Auto match | — | UC-003 | MODAL_OPEN |
-| 32 | modalNotes | textarea | Ghi chú | `UpsertReceiptInput.notes` | UC-002 | MODAL_OPEN |
-| 33 | modalSaveBtn | button [PRI] | Lưu phiếu | — | UC-002 | MODAL_OPEN |
-| 34 | modalCancelBtn | button [Cancel] | Hủy | — | — | MODAL_OPEN |
-| 35 | loadingSkeleton | skeleton | Đang tải | — | — | LOADING |
-| 36 | emptyState | empty | Không có dữ liệu | — | — | EMPTY |
-| 37 | errorState | banner | Lỗi | — | — | ERROR |
-| 38 | retryBtn | button | Thử lại | — | UC-001 | ERROR |
-
-**Total: 38 items. Target: ≥10. Status: PASS.**
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | `kpiTotalReceived` | KPI card | Total received this month | `CashPositionSummaryDto.totalReceived` | ALGO-APA-008 | UC-001 | LOADED |
+| 2 | `kpiTotalApplied` | KPI card | Total applied (matched) this month | `CashPositionSummaryDto.totalApplied` | ALGO-APA-008 | UC-001 | LOADED |
+| 3 | `kpiTotalUnapplied` | KPI card | Total unapplied this month | `CashPositionSummaryDto.totalUnapplied` | ALGO-APA-008 | UC-001 | LOADED |
+| 4 | `kpiCustomerCount` | KPI card | Customers with open AR | `CashPositionSummaryDto.customerDebtCount` | ALGO-APA-008 | UC-001 | LOADED |
+| 5 | `tabReceipts` | tab | Phiếu thu tab | — | — | — | LOADED |
+| 6 | `searchReceipts` | search | Search receipts | — | ALGO-APA-008 | UC-001 | LOADED |
+| 7 | `filterStatus` | select | Filter by status | — | ALGO-APA-008 | UC-001 | LOADED |
+| 8 | `receiptsTable` | table | Payment receipt list | `PaymentReceiptDto[]` | ALGO-APA-008 | UC-001 | LOADED |
+| 9 | `colReceiptNumber` | table-col | Receipt number | `PaymentReceiptDto.receiptNumber` | ALGO-APA-008 | UC-001 | LOADED |
+| 10 | `colCustomerName` | table-col | Customer name | `PaymentReceiptDto.customerName` | ALGO-APA-008 | UC-001 | LOADED |
+| 11 | `colReceiptDate` | table-col | Receipt date | `PaymentReceiptDto.receiptDate` | ALGO-APA-008 | UC-001 | LOADED |
+| 12 | `colTotalAmount` | table-col | Total amount | `PaymentReceiptDto.totalAmount` | ALGO-APA-008 | UC-001 | LOADED |
+| 13 | `colStatus` | table-col badge | Receipt status (OPEN/FULLY_APPLIED) | `PaymentReceiptDto.status` | ALGO-APA-008 | UC-001 | LOADED |
+| 14 | `tabReconcile` | tab | Đối soát tab | — | — | — | LOADED |
+| 15 | `searchCustomer` | search | Search customer | — | ALGO-APA-008 | UC-003 | LOADED |
+| 16 | `customerList` | list | Customer list with AR | `ARCustomerDto[]` | ALGO-APA-008 | UC-003 | LOADED |
+| 17 | `customerDetails` | display | Customer detail panel | `ARCustomerDto` | ALGO-APA-008 | UC-003 | LOADED |
+| 18 | `openItemsTable` | table | Open invoice list for customer | `AROpenItemDto[]` | ALGO-APA-010 | UC-003 | LOADED |
+| 19 | `btnAutoMatch` | button [SEC] | Auto-match invoices to receipt | — | ALGO-APA-009 | UC-003 | LOADED |
+| 20 | `btnApplySelected` | button [PRI] | Apply selected invoices to receipt | — | ALGO-APA-010 | UC-003 | LOADED |
+| 21 | `tabCustomers` | tab | Danh sách KH nợ tab | — | — | — | LOADED |
+| 22 | `customersOwingTable` | table | Customers with outstanding AR | `ARCustomerDto[]` | ALGO-APA-008 | UC-001 | LOADED |
+| 23 | `btnRecordReceipt` | button [PRI] | Record new receipt for customer | — | ALGO-APA-008 | UC-002 | LOADED |
+| 24 | `modalCustomer` | select | Customer selector in receipt form | `UpsertReceiptInput.customerId` | ALGO-APA-008 | UC-002 | MODAL_OPEN |
+| 25 | `modalDate` | date | Receipt date | `UpsertReceiptInput.receiptDate` | ALGO-APA-008 | UC-002 | MODAL_OPEN |
+| 26 | `modalAmount` | money | Receipt total amount | `UpsertReceiptInput.totalAmount` | ALGO-APA-008 | UC-002 | MODAL_OPEN |
+| 27 | `modalPaymentMethod` | select | Payment method | `UpsertReceiptInput.paymentMethod` | ALGO-APA-008 | UC-002 | MODAL_OPEN |
+| 28 | `modalReference` | text | Bank reference / cheque number | `UpsertReceiptInput.reference` | ALGO-APA-008 | UC-002 | MODAL_OPEN |
+| 29 | `modalAutoMatchBtn` | button [SEC] | Auto-match in modal | — | ALGO-APA-009 | UC-003 | MODAL_OPEN |
+| 30 | `modalNotes` | textarea | Receipt notes | `UpsertReceiptInput.notes` | ALGO-APA-008 | UC-002 | MODAL_OPEN |
+| 31 | `modalSaveBtn` | button [PRI] | Save receipt | — | ALGO-APA-008 | UC-002 | MODAL_OPEN |
+| 32 | `modalCancelBtn` | button [Cancel] | Cancel and close modal | — | — | — | MODAL_OPEN |
+| 33 | `btnCreateReceipt` | button [PRI +] | Create new receipt | — | ALGO-APA-008 | UC-002 | LOADED |
+| 34 | `loadingSkeleton` | skeleton | Loading placeholder | — | — | — | LOADING |
+| 35 | `emptyState` | empty | Empty state message | — | — | — | EMPTY |
+| 36 | `errorState` | banner | Error state banner | — | — | UC-001 | ERROR |
+| 37 | `retryBtn` | button | Retry failed request | — | ALGO-APA-008 | UC-001 | ERROR |
+**Total: 37 items. Target: ≥10. Status: PASS. ALGO coverage: ALGO-APA-008, ALGO-APA-009, ALGO-APA-010.**
 
 ## §11. §36B — Canonical Checklist
 

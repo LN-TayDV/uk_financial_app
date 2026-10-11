@@ -284,21 +284,21 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | display | Project appraisal title | — | — | — | LOADED |
-| 2 | tenDuAn | text input | Project name | `CreateProjectCommand.tenDuAn` | — | UC-CFO-03 | LOADED |
-| 3 | moTaDuAn | textarea | Description | `CreateProjectCommand.moTaDuAn` | — | UC-CFO-03 | LOADED |
-| 4 | chiPhiDauTu | money input | Initial investment | `CreateProjectCommand.initialInvestment` | — | UC-CFO-03 | LOADED |
-| 5 | laiSuatChietKhau | % input | Discount rate | `CreateProjectCommand.discountRate` | — | UC-CFO-03 | LOADED |
-| 6 | waccSelector | dropdown | WACC preset | `WACCDTO.wacc` | — | UC-CFO-03 | LOADED |
-| 7 | cashFlowGrid | grid | Cash flow schedule | `CreateProjectCommand.cashFlows[]` | — | UC-CFO-03 | LOADED |
+| 2 | tenDuAn | text input | Project name | `CreateProjectCommand.tenDuAn` | — | — | LOADED |
+| 3 | moTaDuAn | textarea | Description | `CreateProjectCommand.moTaDuAn` | — | — | LOADED |
+| 4 | chiPhiDauTu | money input | Initial investment | `CreateProjectCommand.initialInvestment` | — | — | LOADED |
+| 5 | laiSuatChietKhau | % input | Discount rate | `CreateProjectCommand.discountRate` | — | — | LOADED |
+| 6 | waccSelector | dropdown | WACC preset | `WACCDTO.wacc` | — | — | LOADED |
+| 7 | cashFlowGrid | grid | Cash flow schedule | `CreateProjectCommand.cashFlows[]` | — | — | LOADED |
 | 8 | cashFlowRow | row | Yearly cash flow | `CashFlowScheduleDTO` | — | — | EVALUATED |
-| 9 | calculateBtn | button [PRI] | Evaluate | — | — | UC-CFO-03 | EVALUATING |
-| 10 | saveBtn | button [PRI] | Save project | — | — | UC-CFO-03 | SAVING |
-| 11 | compareBtn | button [SEC] | Compare projects | — | — | UC-CFO-03 | COMPARING |
-| 12 | explainBtn | button [?] | Explain | — | — | — | LOADED |
-| 13 | npvResult | label money | NPV | `EvaluateResult.npv` | — | UC-CFO-03 | EVALUATED |
-| 14 | irrResult | label % | IRR | `EvaluateResult.irr` | — | UC-CFO-03 | EVALUATED |
-| 15 | paybackResult | label năm | Payback period | `EvaluateResult.paybackPeriod` | — | UC-CFO-03 | EVALUATED |
-| 16 | ketLuanLabel | label | Conclusion | `EvaluateResult.conclusion` | — | UC-CFO-03 | EVALUATED |
+| 9 | calculateBtn | button [PRI] | Evaluate | — | — | — | EVALUATING |
+| 10 | saveBtn | button [PRI] | Save project | — | — | — | SAVING |
+| 11 | compareBtn | button [SEC] | Compare projects | — | — | — | COMPARING |
+| 12 | explainBtn | button [?] | Explain | — | ALGO-CFN003-01 | ALGO-CFN003-01 | LOADED |
+| 13 | npvResult | label money | NPV | `EvaluateResult.npv` | ALGO-CFN003-01 | ALGO-CFN003-01 | EVALUATED |
+| 14 | irrResult | label % | IRR | `EvaluateResult.irr` | ALGO-CFN003-01 | ALGO-CFN003-01 | EVALUATED |
+| 15 | paybackResult | label năm | Payback period | `EvaluateResult.paybackPeriod` | ALGO-CFN003-01 | ALGO-CFN003-01 | EVALUATED |
+| 16 | ketLuanLabel | label | Conclusion | `EvaluateResult.conclusion` | — | — | EVALUATED |
 | 17 | discountFactorCol | column | Discount factor | `CashFlowScheduleDTO.discountFactor` | — | — | EVALUATED |
 | 18 | presentValueCol | column | PV | `CashFlowScheduleDTO.presentValue` | — | — | EVALUATED |
 | 19 | cumulativeCol | column | Cumulative | `CashFlowScheduleDTO.cumulative` | — | — | EVALUATED |
