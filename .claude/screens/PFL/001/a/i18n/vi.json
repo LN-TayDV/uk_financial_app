@@ -1,46 +1,19 @@
 {
-    "screenId": "PFL-001",
-    "screenName": "Danh sách danh mục đầu tư",
-    "fields": {
-        "totalValue": "Tổng giá trị",
-        "totalGainLoss": "Tổng lãi/lỗ",
-        "totalPortfolioCount": "Số danh mục",
-        "pendingOrderCount": "Lệnh chờ",
-        "portfolioName": "Tên danh mục",
-        "portfolioValue": "Giá trị",
-        "gainLoss": "Lãi/Lỗ",
-        "gainLossPercent": "%",
-        "status": "Trạng thái",
-        "actions": "Hành động"
-    },
-    "messages": {
-        "loading": "Đang tải...",
-        "error": "Đã xảy ra lỗi",
-        "noData": "Không có dữ liệu",
-        "save": "Lưu",
-        "cancel": "Hủy",
-        "delete": "Xóa",
-        "edit": "Sửa",
-        "add": "Thêm",
-        "create": "Tạo mới",
-        "export": "Xuất Excel",
-        "refresh": "Làm mới",
-        "confirm": "Xác nhận",
-        "success": "Thành công",
-        "view": "Xem",
-        "noPortfolios": "Chưa có danh mục nào",
-        "createFirst": "Tạo danh mục đầu tiên"
-    },
-    "sections": {
-        "header": "Tiêu đề",
-        "kpi": "Tổng quan",
-        "list": "Danh sách"
-    },
-    "ENUM": {
-        "PORTFOLIO_STATUS": {
-            "ACTIVE": "Hoạt động",
-            "INACTIVE": "Không hoạt động",
-            "ARCHIVED": "Đã lưu trữ"
-        }
-    }
+  "PFL001_1": "Danh sách danh mục đầu tư",
+  "PFL001_2": "Tổng giá trị",
+  "PFL001_3": "Tổng lãi/lỗ",
+  "PFL001_4": "Số danh mục",
+  "PFL001_5": "Lệnh chờ",
+  "PFL001_6": "Tên",
+  "PFL001_7": "Giá trị",
+  "PFL001_8": "Lãi/Lỗ",
+  "PFL001_9": "%",
+  "PFL001_10": "Trạng thái",
+  "PFL001_11": "Hành động",
+  "PFL001_12": "Tạo mới",
+  "PFL001_13": "Xem",
+  "PFL001_14": "Sửa",
+  "PFL001_15": "Làm mới",
+  "PFL001_16": "Chưa có danh mục nào",
+  "PFL001_17": "Không thể tải danh sách danh mục"
 }

@@ -212,23 +212,63 @@ interface OrderDTO {
 ## 9. State Machine
 
 ```text
-INITIAL ──(modal open)──► VALIDATING ──(form valid)──► READY
-                                                          │
-                            ┌─(input change)──► VALIDATING (re-validate)
-                            ├─(click Đặt lệnh)──► SUBMITTING ──(OK)──► SUCCESS ──(toast + close)──► CLOSED
-                            │                                  └─(fail)──► ERROR ──(retry)──► SUBMITTING
-                            └─(click Hủy / ✕)──► CLOSED
+INITIAL ──(mount)──► LOADING ──(fetch security/portfolio data)──► LOADED ──(modal open)──► VALIDATING
+    │                    │                                         │
+    │                    │                                         ├─(input change)──► VALIDATING (re-validate)
+    │                    │                                         ├─(form valid)──► READY
+    │                    │                                         ├─(click Đặt lệnh)──► SUBMITTING ──(OK)──► SUCCESS ──(toast + close)──► CLOSED
+    │                    │                                         │                                  └─(fail)──► ERROR ──(retry)──► SUBMITTING
+    │                    │                                         └─(click Hủy / ✕)──► CLOSED
+    │                    │
+    │                    └─(fetch error)──► ERROR ──(retry)──► LOADING
+    │
+    └─(not opened)──────────────────────────────────────────────────► (never rendered)
+
+VALIDATING ──(form valid)──► READY ──(click Đặt lệnh)──► SUBMITTING ──(API success)──► SUCCESS ──(auto-close)──► CLOSED
+    │                              │
+    │                              └─(API fail)──► ERROR ──(retry)──► SUBMITTING
+    │
+    └─(click Hủy / ✕)──► CLOSED
+
+READY ──(input change)──► VALIDATING
+READY ──(click Hủy / ✕)──► CLOSED
+
+SUCCESS ──(auto-close)──► CLOSED
+ERROR ──(retry)──► SUBMITTING
+ERROR ──(fix input)──► VALIDATING
+CLOSED ──(parent clicks "Đặt lệnh")──► LOADING
 ```
 
 | State | Trigger | UI |
 |---|---|---|
-| `INITIAL` | Modal open | Form reset, defaults (BUY, MARKET) |
-| `VALIDATING` | Input changed | Per-field validation (BR-ORD-001..006), computed summary live |
+| `INITIAL` | Modal component mounted | Not yet rendered |
+| `LOADING` | Fetching security search index, portfolio list | Spinner on autocomplete/dropdown |
+| `LOADED` | Security/portfolio data cached | Ready for modal open |
+| `VALIDATING` | Modal opened, input changed | Per-field validation (BR-ORD-001..006), computed summary live |
 | `READY` | Form valid | [PRI Đặt lệnh] enabled |
 | `SUBMITTING` | Click Đặt lệnh | Spinner on button, form locked |
 | `SUCCESS` | POST OK | Success toast "Tạo lệnh thành công", close, refresh ORD-001 |
 | `ERROR` | Validation fail / API error | Inline field errors / error banner + Retry |
 | `CLOSED` | Cancel / Close / Success | Modal closed |
+
+**Transitions:**
+
+| From | Event | To | Side Effects |
+|------|-------|----|--------------|
+| INITIAL | Component mount | LOADING | Fetch security search index, portfolio list |
+| LOADING | Fetch success | LOADED | Cache data |
+| LOADING | Fetch error | ERROR | Show error, allow retry |
+| LOADED | Parent opens modal | VALIDATING | Open modal, reset form |
+| VALIDATING | Input change | VALIDATING | Re-validate, update computedSummary |
+| VALIDATING | Form valid | READY | Enable submit button |
+| VALIDATING | Click Hủy / ✕ | CLOSED | Close modal |
+| READY | Click Đặt lệnh | SUBMITTING | Fire POST /api/orders, lock form |
+| SUBMITTING | API success | SUCCESS | Show toast, auto-close |
+| SUBMITTING | API failure | ERROR | Show error banner, enable retry |
+| SUCCESS | Auto-close | CLOSED | Close modal, refresh ORD-001 |
+| ERROR | Retry | SUBMITTING | Re-fire POST /api/orders |
+| ERROR | Fix input | VALIDATING | Clear error, re-validate |
+| CLOSED | Parent clicks "Đặt lệnh" | LOADING | Re-fetch data if stale |
 
 ## 10. §36A — Domain Traceability
 

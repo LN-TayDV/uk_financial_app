@@ -101,6 +101,49 @@
 
 ---
 
+## §6.1 Screen Item Traceability
+
+> **Screen**: SET-001a — Cài đặt (Settings Hub)
+> **Screen Type**: S2 Settings Hub | **Density**: D1 | **Anchor**: settingsTabs
+> **Screen Role**: main | **Pattern**: R-fin-S-01
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) | Interaction |
+|---|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | DISPLAY | "Cài đặt" | — | — | — | LOADED | — |
+| 2 | settingsTabs | NAVIGATION | Tab strip: General / Display / Notification / Security | — | — | UC-SET-001 | LOADED | Click → switch tab |
+| 3 | generalTab | TAB | General settings (language, timezone, dateFormat) | SettingDTO[] | ALGO-SET001A-001 | UC-SET-001 | LOADED | — |
+| 4 | languageSelect | INPUT | Language | SettingDTO.value | ALGO-SET001A-001 | UC-SET-002 | LOADED | Change → auto-save |
+| 5 | timezoneSelect | INPUT | Timezone | SettingDTO.value | ALGO-SET001A-001 | UC-SET-002 | LOADED | Change → auto-save |
+| 6 | dateFormatSelect | INPUT | Date format | SettingDTO.value | ALGO-SET001A-001 | UC-SET-002 | LOADED | Change → auto-save |
+| 7 | displayTab | TAB | Display settings (theme, density, currencyDisplay) | SettingDTO[] | ALGO-SET001A-001 | UC-SET-001 | LOADED | — |
+| 8 | themeSelect | INPUT | Theme | SettingDTO.value | ALGO-SET001A-001 | UC-SET-002 | LOADED | Change → auto-save |
+| 9 | densitySelect | INPUT | Density | SettingDTO.value | ALGO-SET001A-001 | UC-SET-002 | LOADED | Change → auto-save |
+| 10 | currencyDisplaySelect | INPUT | Currency display | SettingDTO.value | ALGO-SET001A-001 | UC-SET-002 | LOADED | Change → auto-save |
+| 11 | notificationTab | TAB | Notification settings (emailAlerts, pushAlerts) | SettingDTO[] | ALGO-SET001A-001 | UC-SET-001 | LOADED | — |
+| 12 | emailAlertsToggle | INPUT | Email alerts | SettingDTO.value | ALGO-SET001A-001 | UC-SET-002 | LOADED | Toggle → auto-save |
+| 13 | pushAlertsToggle | INPUT | Push alerts | SettingDTO.value | ALGO-SET001A-001 | UC-SET-002 | LOADED | Toggle → auto-save |
+| 14 | securityTab | TAB | Security settings (2FA, sessionTimeout) | SettingDTO[] | ALGO-SET001A-001 | UC-SET-001 | LOADED | — |
+| 15 | twoFactorToggle | INPUT | Two-factor auth | SettingDTO.value | ALGO-SET001A-001 | UC-SET-003 | LOADED | Toggle → auto-save |
+| 16 | sessionTimeoutInput | INPUT | Session timeout | SettingDTO.value | ALGO-SET001A-001 | UC-SET-003 | LOADED | Change → auto-save |
+| 17 | profileTabLink | NAVIGATION | Link to SET-001b (Profile) | — | — | UC-SET-001 | LOADED | Click → SET-001b |
+| 18 | notificationsTabLink | NAVIGATION | Link to SET-001c (Notifications) | — | — | UC-SET-001 | LOADED | Click → SET-001c |
+| 19 | securityDetailTabLink | NAVIGATION | Link to SET-001d (Security detail) | — | — | UC-SET-001 | LOADED | Click → SET-001d |
+| 20 | loadingSkeleton | FEEDBACK | Loading state | — | — | — | LOADING | — |
+| 21 | errorState | FEEDBACK | Error state | — | — | — | ERROR | — |
+
+**Total: 21 items. Target: >= 10. Status: PASS.**
+
+## §10 Service Algorithm Index
+
+| ALGO-ID | Service Method | Input | Output | File | Status |
+|---|---|---|---|---|---|
+| ALGO-SET001A-001 | getSettings | `{ category? }` | `SettingDTO[]` | domain/service/ALGO-SET001A-001_get-settings.md | :white_check_mark: PASS |
+| ALGO-SET001A-002 | updateSetting | `{ category, key, value }` | `SettingDTO` | domain/service/ALGO-SET001A-002_update-setting.md | :white_check_mark: PASS |
+| ALGO-SET001A-003 | getPreferences | — | `UserPreferenceDTO[]` | domain/service/ALGO-SET001A-003_get-preferences.md | :white_check_mark: PASS |
+| ALGO-SET001A-004 | updatePreference | `{ key, value }` | `UserPreferenceDTO` | domain/service/ALGO-SET001A-004_update-preference.md | :white_check_mark: PASS |
+
+---
+
 ## §6.2 Domain Traceability Summary
 
 | Direction | BC / Module | Produces | Consumes | Cross-checks |

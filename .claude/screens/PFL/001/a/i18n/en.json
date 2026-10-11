@@ -1,46 +1,19 @@
 {
-    "screenId": "PFL-001",
-    "screenName": "Portfolio List",
-    "fields": {
-        "totalValue": "Total Value",
-        "totalGainLoss": "Total Gain/Loss",
-        "totalPortfolioCount": "Number of Portfolios",
-        "pendingOrderCount": "Pending Orders",
-        "portfolioName": "Portfolio Name",
-        "portfolioValue": "Value",
-        "gainLoss": "Gain/Loss",
-        "gainLossPercent": "%",
-        "status": "Status",
-        "actions": "Actions"
-    },
-    "messages": {
-        "loading": "Loading...",
-        "error": "An error occurred",
-        "noData": "No data",
-        "save": "Save",
-        "cancel": "Cancel",
-        "delete": "Delete",
-        "edit": "Edit",
-        "add": "Add",
-        "create": "Create New",
-        "export": "Export Excel",
-        "refresh": "Refresh",
-        "confirm": "Confirm",
-        "success": "Success",
-        "view": "View",
-        "noPortfolios": "No portfolios yet",
-        "createFirst": "Create your first portfolio"
-    },
-    "sections": {
-        "header": "Header",
-        "kpi": "Overview",
-        "list": "List"
-    },
-    "ENUM": {
-        "PORTFOLIO_STATUS": {
-            "ACTIVE": "Active",
-            "INACTIVE": "Inactive",
-            "ARCHIVED": "Archived"
-        }
-    }
+  "PFL001_1": "Portfolio List",
+  "PFL001_2": "Total Value",
+  "PFL001_3": "Total Gain/Loss",
+  "PFL001_4": "Portfolio Count",
+  "PFL001_5": "Pending Orders",
+  "PFL001_6": "Name",
+  "PFL001_7": "Value",
+  "PFL001_8": "Gain/Loss",
+  "PFL001_9": "%",
+  "PFL001_10": "Status",
+  "PFL001_11": "Action",
+  "PFL001_12": "Create New",
+  "PFL001_13": "View",
+  "PFL001_14": "Edit",
+  "PFL001_15": "Refresh",
+  "PFL001_16": "No Portfolios Yet",
+  "PFL001_17": "Failed to Load Portfolio List"
 }

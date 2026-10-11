@@ -1,81 +1,29 @@
 {
-    "screenId": "APA-101",
-    "screenName": "Credit Limits",
-    "page": {
-        "title": "Credit Limits & Payment Terms"
-    },
-    "tabs": {
-        "partnerLimits": "Partner Limits",
-        "agingStandard": "Aging Standard"
-    },
-    "actions": {
-        "addPartner": "Add Partner",
-        "importMaster": "Import Master",
-        "save": "Save",
-        "cancel": "Cancel",
-        "edit": "Edit",
-        "retry": "Retry",
-        "search": "Search"
-    },
-    "fields": {
-        "partnerName": "Partner Name",
-        "partnerType": "Type",
-        "creditLimit": "Credit Limit",
-        "paymentDays": "Payment Terms",
-        "earlyDiscountRate": "Early Discount Rate",
-        "warningPct": "Warning Threshold"
-    },
-    "table": {
-        "header": "Partner List",
-        "colPartner": "Partner",
-        "colType": "Type",
-        "colCreditLimit": "Credit Limit",
-        "colPaymentDays": "Payment Terms",
-        "colDiscount": "Early Discount",
-        "colWarning": "Warning",
-        "colAction": "Action",
-        "unitDays": "days"
-    },
-    "form": {
-        "titleAdd": "Add Partner",
-        "titleEdit": "Edit Partner",
-        "placeholderName": "Enter partner name",
-        "required": "Required"
-    },
-    "aging": {
-        "title": "Aging Standard",
-        "subtitle": "Cannot be modified",
-        "colBucketId": "Bucket ID",
-        "colLabel": "Label",
-        "colDays": "Days"
-    },
-    "partnerType": {
-        "CUSTOMER": "Customer",
-        "SUPPLIER": "Supplier"
-    },
-    "bucket": {
-        "CURRENT": "Current",
-        "PD1_30": "1–30 days overdue",
-        "PD31_60": "31–60 days overdue",
-        "PD61_90": "61–90 days overdue",
-        "PD90P": "Over 90 days overdue"
-    },
-    "state": {
-        "loading": "Loading...",
-        "empty": "No partners configured. Click \"Add Partner\" to get started.",
-        "error": "Unable to load partner list. Please retry.",
-        "noResults": "No matching partners found."
-    },
-    "validation": {
-        "nameRequired": "Partner name is required",
-        "creditLimitPositive": "Credit limit must be greater than 0",
-        "paymentDaysRange": "Payment terms must be between 1 and 365 days",
-        "discountRange": "Rate must be between 0% and 100%",
-        "warningRange": "Warning threshold must be between 50% and 100%",
-        "duplicate": "A partner with this name and type already exists"
-    },
-    "success": {
-        "created": "Partner added successfully",
-        "updated": "Partner updated successfully"
-    }
+  "APA101_1": "Partner Credit Limits",
+  "APA101_2": "Aging Analysis Standard",
+  "APA101_3": "Add Partner",
+  "APA101_4": "Import Master",
+  "APA101_5": "Save",
+  "APA101_6": "Cancel",
+  "APA101_7": "Edit",
+  "APA101_8": "Delete",
+  "APA101_9": "Partner",
+  "APA101_10": "Type",
+  "APA101_11": "Credit Limit",
+  "APA101_12": "Payment Terms",
+  "APA101_13": "Early Discount %",
+  "APA101_14": "Warning %",
+  "APA101_15": "Partner Name",
+  "APA101_16": "Payment Days",
+  "APA101_17": "Label",
+  "APA101_18": "Min Days",
+  "APA101_19": "Max Days",
+  "APA101_20": "Customer",
+  "APA101_21": "Supplier",
+  "APA101_22": "Credit Limit Must Be > 0",
+  "APA101_23": "Payment Days Must Be 1–365",
+  "APA101_24": "Partner Name Already Exists for This Type",
+  "APA101_25": "No Partners Yet",
+  "APA101_26": "No Results Found",
+  "APA101_27": "Failed to Load Data"
 }

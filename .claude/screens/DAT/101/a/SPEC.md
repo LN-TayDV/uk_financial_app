@@ -252,35 +252,35 @@ interface LoadRunResult {
 
 > Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State | Interaction |
-|---|---|---|---|---|---|---|---|
-| 1 | navBackBtn | button | Navigate back to parent | — | UC-DAT-009 | LOADED | Click → DAT-006 |
-| 2 | saveBtn | button | Persist SourceConnectionConfig | UpdateSourceConnectionDTO | UC-DAT-009 | DIRTY | Click → SAVING |
-| 3 | cancelBtn | button | Discard changes | — | — | DIRTY | Click → LOADED |
-| 4 | testConnBtn | button | Test API connection | TestConnectionDTO | UC-DAT-009 | LOADED | Click → TESTING |
-| 5 | runNowBtn | button | Trigger manual load | RunNowRequest | UC-DAT-009 | LOADED | Click → RUNNING |
-| 6 | sourceSystemInput | dropdown | SourceConnection.sourceSystem | SourceConnectionDTO.sourceSystem | UC-DAT-009 | LOADED | Select |
-| 7 | displayNameInput | text | SourceConnection.displayName | SourceConnectionDTO.displayName | UC-DAT-009 | LOADED | Input |
-| 8 | frequencyRadio | radio | SourceConnection.frequency | SourceConnectionDTO.frequency | UC-DAT-009 | LOADED | Select |
-| 9 | cronInput | text | CronExpression.expression | SourceConnectionDTO.cronExpression | UC-DAT-009 | LOADED | Input |
-| 10 | enabledSwitch | switch | ChannelStatus | SourceConnectionDTO.status | UC-DAT-009 | LOADED | Toggle |
-| 11 | ownerKKTInput | userpicker | SourceConnection.ownerKKT | SourceConnectionDTO.ownerKKT | UC-DAT-009 | LOADED | Select |
-| 12 | allowedSystemsMulti | multiselect | allowedSourceSystems | SourceConnectionDTO.allowedSourceSystems | UC-DAT-009 | LOADED | Multi-select |
-| 13 | lastSuccessDisplay | display | lastSuccessAt | SourceConnectionDTO.lastSuccessAt | — | LOADED | — |
-| 14 | lastErrorDisplay | display | lastErrorAt | SourceConnectionDTO.lastErrorAt | — | LOADED | — |
-| 15 | loadHistoryTable | table | LoadRun history | LoadRunDTO[] | UC-DAT-009 | LOADED | — |
-| 16 | historyColDate | table-col | LoadRun.startedAt | LoadRunDTO.startedAt | — | LOADED | Sortable |
-| 17 | historyColStatus | table-col | LoadRun.status | LoadRunDTO.status | — | LOADED | Badge |
-| 18 | historyColRows | table-col | LoadRun.rowsProcessed | LoadRunDTO.rowsProcessed | — | LOADED | — |
-| 19 | historyColErrors | table-col | LoadRun.errors | LoadRunDTO.errors | — | LOADED | — |
-| 20 | statusCard | card | Connection health summary | SourceConnectionDTO | — | LOADED | Refresh on change |
-| 21 | formSection1 | section | Kênh nạp group | — | — | LOADED | — |
-| 22 | formSection2 | section | Owner & alerts group | — | — | LOADED | — |
-| 23 | formSection3 | section | Hệ thống nguồn group | — | — | LOADED | — |
-| 24 | loadingSkeleton | skeleton | Loading state | — | — | LOADING | — |
-| 25 | emptyStateMsg | display | No source configured | — | — | LOADED | — |
-| 26 | errorBanner | error | API error | — | — | ERROR | + Retry |
-| 27 | retryBtn | button | Retry failed API | — | — | ERROR | Click → LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
+|---|---|---|---|---|---|---|---|---|
+| 1 | navBackBtn | button | Navigate back to parent | — | — | UC-DAT-009 | LOADED | Click → DAT-006 |
+| 2 | saveBtn | button | Persist SourceConnectionConfig | UpdateSourceConnectionDTO | ALGO-DAT101-002 | UC-DAT-009 | DIRTY | Click → SAVING |
+| 3 | cancelBtn | button | Discard changes | — | — | — | DIRTY | Click → LOADED |
+| 4 | testConnBtn | button | Test API connection | TestConnectionDTO | ALGO-DAT101-003 | UC-DAT-009 | LOADED | Click → TESTING |
+| 5 | runNowBtn | button | Trigger manual load | RunNowRequest | ALGO-DAT101-002 | UC-DAT-009 | LOADED | Click → RUNNING |
+| 6 | sourceSystemInput | dropdown | SourceConnection.sourceSystem | SourceConnectionDTO.sourceSystem | ALGO-DAT101-001 | UC-DAT-009 | LOADED | Select |
+| 7 | displayNameInput | text | SourceConnection.displayName | SourceConnectionDTO.displayName | ALGO-DAT101-001 | UC-DAT-009 | LOADED | Input |
+| 8 | frequencyRadio | radio | SourceConnection.frequency | SourceConnectionDTO.frequency | ALGO-DAT101-001 | UC-DAT-009 | LOADED | Select |
+| 9 | cronInput | text | CronExpression.expression | SourceConnectionDTO.cronExpression | ALGO-DAT101-001 | UC-DAT-009 | LOADED | Input |
+| 10 | enabledSwitch | switch | ChannelStatus | SourceConnectionDTO.status | ALGO-DAT101-001 | UC-DAT-009 | LOADED | Toggle |
+| 11 | ownerKKTInput | userpicker | SourceConnection.ownerKKT | SourceConnectionDTO.ownerKKT | ALGO-DAT101-001 | UC-DAT-009 | LOADED | Select |
+| 12 | allowedSystemsMulti | multiselect | allowedSourceSystems | SourceConnectionDTO.allowedSourceSystems | ALGO-DAT101-001 | UC-DAT-009 | LOADED | Multi-select |
+| 13 | lastSuccessDisplay | display | lastSuccessAt | SourceConnectionDTO.lastSuccessAt | ALGO-DAT101-004 | — | LOADED | — |
+| 14 | lastErrorDisplay | display | lastErrorAt | SourceConnectionDTO.lastErrorAt | ALGO-DAT101-004 | — | LOADED | — |
+| 15 | loadHistoryTable | table | LoadRun history | LoadRunDTO[] | ALGO-DAT101-004 | UC-DAT-009 | LOADED | — |
+| 16 | historyColDate | table-col | LoadRun.startedAt | LoadRunDTO.startedAt | ALGO-DAT101-004 | — | LOADED | Sortable |
+| 17 | historyColStatus | table-col | LoadRun.status | LoadRunDTO.status | ALGO-DAT101-004 | — | LOADED | Badge |
+| 18 | historyColRows | table-col | LoadRun.rowsProcessed | LoadRunDTO.rowsProcessed | ALGO-DAT101-004 | — | LOADED | — |
+| 19 | historyColErrors | table-col | LoadRun.errors | LoadRunDTO.errors | ALGO-DAT101-004 | — | LOADED | — |
+| 20 | statusCard | card | Connection health summary | SourceConnectionDTO | ALGO-DAT101-004 | — | LOADED | Refresh on change |
+| 21 | formSection1 | section | Kênh nạp group | — | — | — | LOADED | — |
+| 22 | formSection2 | section | Owner & alerts group | — | — | — | LOADED | — |
+| 23 | formSection3 | section | Hệ thống nguồn group | — | — | — | LOADED | — |
+| 24 | loadingSkeleton | skeleton | Loading state | — | — | — | LOADING | — |
+| 25 | emptyStateMsg | display | No source configured | — | — | — | LOADED | — |
+| 26 | errorBanner | error | API error | — | — | — | ERROR | + Retry |
+| 27 | retryBtn | button | Retry failed API | — | — | — | ERROR | Click → LOADING |
 
 **Total: 27 items. Target: >= 10. Status: PASS.**
 

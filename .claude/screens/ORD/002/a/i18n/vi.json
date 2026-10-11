@@ -1,64 +1,23 @@
 {
-    "screenId": "ORD-002",
-    "screenName": "Chi tiết lệnh",
-    "fields": {
-        "orderId": "Mã lệnh",
-        "orderNumber": "Số lệnh",
-        "status": "Trạng thái",
-        "side": "Loại",
-        "orderType": "Order Type",
-        "symbol": "Mã CK",
-        "quantity": "Số lượng",
-        "filledQuantity": "Đã khớp",
-        "remainingQuantity": "Còn lại",
-        "price": "Giá",
-        "totalAmount": "Tổng",
-        "filledAmount": "Đã khớp",
-        "fee": "Phí",
-        "createdAt": "Thời gian",
-        "fills": "Fills",
-        "portfolio": "Danh mục"
-    },
-    "messages": {
-        "back": "Quay lại",
-        "cancelOrder": "Hủy lệnh",
-        "newOrder": "Lệnh mới",
-        "createOrder": "Tạo lệnh",
-        "submit": "Đặt lệnh",
-        "close": "Đóng",
-        "loading": "Đang tải...",
-        "error": "Đã xảy ra lỗi",
-        "success": "Thành công",
-        "confirmCancel": "Bạn có chắc muốn hủy lệnh này?",
-        "orderNotFound": "Không tìm thấy lệnh"
-    },
-    "sections": {
-        "orderStatus": "Trạng thái lệnh",
-        "orderDetails": "Chi tiết lệnh",
-        "security": "Chứng khoán",
-        "fills": "Lịch sử fill",
-        "summary": "Tổng kết"
-    },
-    "tabs": {
-        "details": "Chi tiết",
-        "fills": "Fills"
-    },
-    "ENUM": {
-        "ORDER_SIDE": {
-            "BUY": "Mua",
-            "SELL": "Bán"
-        },
-        "ORDER_TYPE": {
-            "MARKET": "Thị trường",
-            "LIMIT": "Giới hạn"
-        },
-        "ORDER_STATUS": {
-            "PENDING": "Chờ khớp",
-            "PARTIAL": "Khớp một phần",
-            "FILLED": "Đã khớp",
-            "CANCELLED": "Đã hủy",
-            "REJECTED": "Từ chối",
-            "EXPIRED": "Hết hạn"
-        }
-    }
+  "ORD002A_1": "Chi tiết lệnh",
+  "ORD002A_2": "Quay lại",
+  "ORD002A_3": "Mã lệnh",
+  "ORD002A_4": "Trạng thái",
+  "ORD002A_5": "Đã khớp",
+  "ORD002A_6": "Khớp một phần",
+  "ORD002A_7": "Loại",
+  "ORD002A_8": "Mã CK",
+  "ORD002A_9": "Số lượng",
+  "ORD002A_10": "Số đã khớp",
+  "ORD002A_11": "Còn lại",
+  "ORD002A_12": "Giá",
+  "ORD002A_13": "Tổng",
+  "ORD002A_14": "Thời gian",
+  "ORD002A_15": "Hủy lệnh",
+  "ORD002A_16": "Tạo lệnh mới",
+  "ORD002A_17": "Không tìm thấy lệnh",
+  "ORD002A_18": "Đã xảy ra lỗi",
+  "ORD002A_19": "Đang tải...",
+  "ORD002A_20": "Thử lại",
+  "ORD002A_21": "Phí"
 }

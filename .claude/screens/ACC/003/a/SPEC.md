@@ -168,33 +168,63 @@ interface ExportResponse {
 ## §9. State Machine
 
 ```text
-CLOSED ──(open from ACC-001 "Xuất")──► IDLE ──(click [PRI Bắt đầu xuất])──► GENERATING
-                                                                                          │
-                                     ┌────────────────────────────────────────────────────┘
-                                     ▼
-                              SUCCESS ──(click Tải file / Hủy / ✕)──► CLOSED
-                              ERROR ◄────────────────────────────────────┘
+INITIAL ──(mount)──► LOADING ──(pre-fetch estimate defaults)──► LOADED ──(open modal)──► IDLE
+    │                    │                                        │
+    │                    │                                        ├─(date change)──► VALIDATING ──(estimate done)──► IDLE
+    │                    │                                        ├─(click [PRI Bắt đầu xuất])──► GENERATING
+    │                    │                                        └─(click Hủy/✕)──► CLOSED
+    │                    │
+    │                    └─(pre-fetch error)──► ERROR ──(retry)──► LOADING
+    │
+    └─(not opened)─────────────────────────────────────────────────► (never rendered)
+
+IDLE ──(dateFrom/dateTo change)──► VALIDATING ──(estimate done)──► IDLE
+    │                              │
+    │                              └─(validation error)──► IDLE (inline error)
+    │
+    ├─(click [PRI Bắt đầu xuất])──► GENERATING ──(API success)──► SUCCESS
+    │                              │
+    │                              └─(API failure)──► ERROR
+    │
+    └─(click Hủy/✕)──► CLOSED
+
+GENERATING ──(API success)──► SUCCESS ──(click [Tải file] / [Hủy] / ✕)──► CLOSED
+    │
+    └─(API failure)──► ERROR
+
+SUCCESS ──(click [Tải file] / [Hủy] / ✕)──► CLOSED
+ERROR ──(retry / fix input)──► IDLE
+CLOSED ──(parent ACC-001 click "Xuất")──► LOADING
 ```
 
 **States:**
-- `CLOSED`: Modal not visible
+- `INITIAL`: Modal component mounted, not yet opened
+- `LOADING`: Pre-fetching export estimate defaults
+- `LOADED`: Defaults ready, modal ready to open
 - `IDLE`: Modal opened, format radio (default PDF), empty date range
 - `VALIDATING`: dateFrom/dateTo change, estimate recomputed
 - `GENERATING`: Spinner on button, "Đang tạo file...", form locked
 - `SUCCESS`: File info + signed downloadUrl (1h expiry), [Tải file]
 - `ERROR`: Error message, modal stays open, retry possible
+- `CLOSED`: Modal not visible
 
 **Transitions:**
 
 | From | Event | To | Side Effects |
 |------|-------|----|--------------|
-| CLOSED | Parent ACC-001 click "Xuất" | IDLE | Open modal |
+| INITIAL | Component mount | LOADING | Pre-fetch export estimate defaults |
+| LOADING | Pre-fetch success | LOADED | Store defaults |
+| LOADING | Pre-fetch error | ERROR | Show error, allow retry |
+| LOADED | Parent opens modal | IDLE | Open modal with defaults |
 | IDLE | dateFrom/dateTo change | VALIDATING | Recompute estimate, validate INV-EXP-002 |
+| VALIDATING | Estimate done | IDLE | Update record estimate display |
+| VALIDATING | Validation error | IDLE | Show inline error |
 | IDLE | Click [PRI Bắt đầu xuất] | GENERATING | Fire POST /api/acc/cashflow/export |
 | GENERATING | API success | SUCCESS | Show file info + download link |
 | GENERATING | API failure | ERROR | Show error, keep modal open |
 | SUCCESS | Click [Tải file] / [Hủy] / ✕ | CLOSED | Download / close modal |
 | ERROR | Retry / fix input | IDLE | Re-enable export button |
+| CLOSED | Parent ACC-001 click "Xuất" | LOADING | Re-fetch defaults |
 
 ## §10. §36A — Domain Traceability
 

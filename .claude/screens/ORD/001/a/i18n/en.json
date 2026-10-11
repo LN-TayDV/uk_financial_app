@@ -1,48 +1,22 @@
 {
-    "screenId": "ORD-001",
-    "screenName": "Order List",
-    "fields": {
-        "orderId": "ID",
-        "createdAt": "Date",
-        "symbol": "Symbol",
-        "type": "Type",
-        "quantity": "Quantity",
-        "price": "Price",
-        "totalAmount": "Total",
-        "status": "Status"
-    },
-    "messages": {
-        "newOrder": "New Order",
-        "buy": "Buy",
-        "sell": "Sell",
-        "cancel": "Cancel",
-        "cancelOrder": "Cancel Order",
-        "search": "Search",
-        "noOrders": "No orders yet",
-        "loading": "Loading...",
-        "error": "An error occurred while loading orders",
-        "confirmCancel": "Are you sure you want to cancel this order?"
-    },
-    "sections": {
-        "filters": "Filters",
-        "orderList": "Order List"
-    },
-    "ENUM": {
-        "ORDER_TYPE": {
-            "BUY": "Buy",
-            "SELL": "Sell"
-        },
-        "ORDER_STATUS": {
-            "PENDING": "Pending",
-            "PARTIAL": "Partial",
-            "FILLED": "Filled",
-            "CANCELLED": "Cancelled",
-            "REJECTED": "Rejected"
-        },
-        "ORDER_TYPE_ENUM": {
-            "MARKET": "Market",
-            "LIMIT": "Limit",
-            "STOP": "Stop"
-        }
-    }
+  "ORD001_1": "Orders",
+  "ORD001_2": "Buy",
+  "ORD001_3": "Sell",
+  "ORD001_4": "New Order",
+  "ORD001_5": "Status",
+  "ORD001_6": "From Date",
+  "ORD001_7": "To Date",
+  "ORD001_8": "Search",
+  "ORD001_9": "Date",
+  "ORD001_10": "Stock Code",
+  "ORD001_11": "Type",
+  "ORD001_12": "Quantity",
+  "ORD001_13": "Price",
+  "ORD001_14": "Total",
+  "ORD001_15": "No Orders",
+  "ORD001_16": "Create New Order",
+  "ORD001_17": "An Error Occurred",
+  "ORD001_18": "Loading...",
+  "ORD001_19": "Retry",
+  "ORD001_20": "Cancel Order"
 }

@@ -268,37 +268,46 @@ interface AccountSummary {
 ## §9. State Machine
 
 ```
-CLOSED ──(open from parent)──► IDLE ──(click Xác nhận, valid)──► PROCESSING
-    ▲                                                              │
-    │                                                              │
-    │                                        ┌─────────────────────┘
-    │                                        ▼
-    │                                 SUCCESS ──(click Đóng)──► CLOSED
-    │                                        │
-    │                                        └─(no auto-dismiss)────┘
+INITIAL ──(mount)──► LOADING ──(fetch account summary)──► LOADED ──(open modal)──► IDLE
+    │                    │                                  │
+    │                    │                                  ├─(validation error)──► IDLE
+    │                    │                                  ├─(click Xác nhận, valid)──► PROCESSING
+    │                    │                                  └─(click Hủy/Esc)──► CLOSED
+    │                    │
+    │                    └─(fetch error)──► ERROR ──(retry)──► LOADING
     │
-    ├──────────────(click Hủy/Esc)──────────┤
-    │                                       │
-    └─────────(validation error)────────────┘
-                IDLE (inline error)
+    └─(not opened)─────────────────────────────────────────────► (never rendered)
 
-PROCESSING ──(API success)──► SUCCESS
-PROCESSING ──(API fail)──► ERROR (toast) ──[Thử lại]──► PROCESSING
-IDLE ──(validation error)──► IDLE (inline error, confirm disabled)
+IDLE ──(click Xác nhận, valid)──► PROCESSING ──(API success)──► SUCCESS ──(click Đóng)──► CLOSED
+    │                              │
+    │                              └─(API fail)──► ERROR (toast) ──[Thử lại]──► PROCESSING
+    │
+    └─(validation error)──► IDLE (inline error)
+
+SUCCESS ──(click Đóng)──► CLOSED
+ERROR ──(click Thử lại)──► PROCESSING
+ERROR ──(fix input / close toast)──► IDLE
+CLOSED ──(parent clicks "Nạp tiền")──► LOADING
 ```
 
 **States:**
-- `CLOSED`: Modal not visible
+- `INITIAL`: Modal component mounted, not yet opened
+- `LOADING`: Fetching account summary (pre-fill data)
+- `LOADED`: Account summary received, modal ready to open
 - `IDLE`: Modal opened, form visible, fields editable (may show inline validation errors)
-- `PROCESSING`: Spinner on button, form locked
+- `PROCESSING`: Spinner on button, form locked, API in-flight
 - `SUCCESS`: Success view with transaction details, [Đóng] button
 - `ERROR`: Toast error with [Thử lại] button (not a separate modal state)
+- `CLOSED`: Modal not visible
 
 **Transitions:**
 
 | From | Event | To | Side Effects |
 |------|-------|----|--------------|
-| CLOSED | Parent clicks "Nạp tiền" | IDLE | Open modal, pre-fill account info, generate reference |
+| INITIAL | Component mount | LOADING | Fetch account summary for pre-fill |
+| LOADING | Fetch success | LOADED | Store account summary |
+| LOADING | Fetch error | ERROR | Show error, allow retry |
+| LOADED | Parent opens modal | IDLE | Open modal, pre-fill form with account data |
 | IDLE | Click [PRI Xác nhận], valid | PROCESSING | Validate, fire POST /api/accounts/:id/deposit |
 | IDLE | Click [PRI Xác nhận], invalid | IDLE | Show inline error, confirm disabled |
 | IDLE | Click [Hủy] / Esc | CLOSED | Close modal |
@@ -307,6 +316,7 @@ IDLE ──(validation error)──► IDLE (inline error, confirm disabled)
 | SUCCESS | Click [Đóng] | CLOSED | Close modal, refresh parent |
 | ERROR | Click [Thử lại] | PROCESSING | Retry deposit API call |
 | ERROR | Fix input / close toast | IDLE | Clear error, re-enable confirm |
+| CLOSED | Parent clicks "Nạp tiền" | LOADING | Re-fetch account summary |
 
 ## §10. §36A — Domain Traceability
 

@@ -196,34 +196,38 @@ interface RefreshResult {
 
 ### §6.1 Screen Item Traceability
 
-| Screen Item | Data Source | Field / API |
-|---|---|---|
-| Page title "Bang dieu khien Dong tien" | Static | I18N: `cas_001_title` |
-| Tab bank account selector | CAS-101 linked accounts | GET `/settings/cf/accounts` → `tenNganHang` |
-| Donut chart: phan bo TK NH | CAS-001 aggregated | TyLePhanBo per accountId |
-| KPI card: Tong so du Kha dung | CAS-001 summary | `CashSummaryDTO.totalAvailable` |
-| KPI card: DT thuan LK | CAS-001 summary | `CashSummaryDTO.netCashFlow` |
-| KPI card: He so TT nhanh | BCTC BC-3 | `CashSummaryDTO.quickRatio` |
-| KPI card: He so Tien mat | BCTC BC-3 | `CashSummaryDTO.cashRatio` |
-| KPI card: asOf timestamp | CAS-001 | `CashSummaryDTO.asOf` |
-| Filter: TuNgay date picker | UI state | Default: today - 30 days |
-| Filter: DenNgay date picker | UI state | Default: today |
-| Filter: Bo loc tien te | UI state | VND/USD/EUR |
-| Bar chart: Thu/Chi theo tuan | CAS-001 transactions | Week aggregates of inflow/outflow |
-| Transaction grid: Ngay GD | CAS-001 | `TransactionDTO.transactionDate` |
-| Transaction grid: Noi dung | CAS-001 | `TransactionDTO.description` |
-| Transaction grid: Thu | CAS-001 | `TransactionDTO.inflow` |
-| Transaction grid: Chi | CAS-001 | `TransactionDTO.outflow` |
-| Transaction grid: So du | CAS-001 | `TransactionDTO.balanceAfter` |
-| Transaction grid: Nguon | CAS-001 | `TransactionDTO.source` (IMPORT/FEED badge) |
-| Transaction grid: pagination | CAS-001 | Page 1-20, 20 rows per page |
-| Button: Lam moi so du | CAS-001 | POST `/cf/position/refresh` |
-| Button: Xuat Excel | CAS-001 | GET `/cf/position` + client-side xlsx |
-| Banner: Canh baolech B03 | CAS-001 + BCTC | `TienCuoiKy(B03)` vs `TongSoDuKhaDung` |
-| Banner: Loi feed | CAS-001 | `RefreshResult.errors` |
-| Empty state: Chua co TK | CAS-101 | No linked accounts |
-| Stale badge: TK NH | CAS-101 | `lanDongBoCuoi` > 48h |
-| Bank account tab list | CAS-101 | GET `/settings/cf/accounts` |
+> **Screen**: CAS-001 — Bảng điều khiển Dòng tiền
+> **Screen Type**: S2 Dashboard | **Density**: D1 | **Anchor**: dashboardGrid
+> **Screen Role**: main | **Pattern**: R-fin-D-01
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | DISPLAY | "Bảng điều khiển Dòng tiền" | — | — | — | LOADED |
+| 2 | accountTabs | NAVIGATION | Tab tài khoản NH | — | ALGO-001 | UC-CAS-001 | LOADED |
+| 3 | addAccountBtn | COMMAND | Thêm tài khoản | — | — | UC-CAS-001 | LOADED |
+| 4 | totalAvailableBalance | KPI | Tổng số dư khả dụng | CashSummaryDTO.totalAvailable | ALGO-001 | UC-CAS-001 | LOADED |
+| 5 | netCashFlowYtd | KPI | Dòng tiền thuần lũy kế | CashSummaryDTO.netCashFlow | ALGO-001 | UC-CAS-001 | LOADED |
+| 6 | quickRatio | KPI | Hệ số thanh toán nhanh | CashSummaryDTO.quickRatio | ALGO-001 | UC-CAS-001 | LOADED |
+| 7 | cashRatio | KPI | Hệ số tiền mặt | CashSummaryDTO.cashRatio | ALGO-001 | UC-CAS-001 | LOADED |
+| 8 | asOfTimestamp | DISPLAY | Thời điểm dữ liệu | CashSummaryDTO.asOf | ALGO-001 | UC-CAS-001 | LOADED |
+| 9 | allocationDonut | CHART | Phân bổ theo NH | CashPositionResponse[] | ALGO-001 | UC-CAS-001 | LOADED |
+| 10 | weeklyInOutChart | CHART | Thu/Chi theo tuần | BankTransactionDTO[] | ALGO-002 | UC-CAS-001 | LOADED |
+| 11 | currencyFilter | FILTER | Loại tiền | CashPositionQuery.currency | — | UC-CAS-001 | LOADED |
+| 12 | fromDate | FILTER | Từ ngày | CashPositionQuery.from | — | UC-CAS-001 | LOADED |
+| 13 | toDate | FILTER | Đến ngày | CashPositionQuery.to | — | UC-CAS-001 | LOADED |
+| 14 | refreshBtn | COMMAND | Làm mới số dư | — | ALGO-003 | UC-CAS-001 | LOADED |
+| 15 | exportBtn | COMMAND | Xuất Excel | — | ALGO-004 | UC-CAS-001 | LOADED |
+| 16 | transactionGrid | TABLE | Bảng giao dịch | BankTransactionDTO[] | ALGO-002 | UC-CAS-001 | LOADED |
+| 17 | reconciliationBadge | STATUS | Trạng thái đối chiếu | BankTransactionDTO.reconciliationStatus | ALGO-002 | UC-CAS-001 | LOADED |
+| 18 | pagination | NAVIGATION | Phân trang | page/size | ALGO-002 | UC-CAS-001 | LOADED |
+| 19 | b03VarianceBanner | FEEDBACK | Cảnh báo lệch B03 | — | ALGO-001 | UC-CAS-001 | LOADED |
+| 20 | feedErrorBanner | FEEDBACK | Lỗi feed | RefreshResult.errors | ALGO-003 | UC-CAS-001 | ERROR |
+| 21 | emptyState | FEEDBACK | Chưa có TK | — | — | UC-CAS-001 | EMPTY |
+| 22 | staleBadge | STATUS | TK NH stale | lanDongBoCuoi > 48h | — | UC-CAS-001 | LOADED |
+| 23 | loadingSkeleton | FEEDBACK | Đang tải | — | — | — | LOADING |
+| 24 | errorState | FEEDBACK | Lỗi tải | — | — | — | ERROR |
+
+**Total: 24 items. Target: >= 10. Status: PASS.**
 
 ### §6.2 Domain Traceability Summary
 
@@ -266,9 +270,9 @@ interface RefreshResult {
 
 ## §10 Service Algorithm Index
 
-| ALGO-ID | Service Method | Input | Output | Status |
-|---|---|---|---|---|
-| ALGO-CAS-001 | getCashPositionSummary | `{ currency }` | `CashSummaryDTO` | PASS |
-| ALGO-CAS-002 | getTransactions | `TransactionQuery` | `Page<TransactionDTO>` | PASS |
-| ALGO-CAS-003 | refreshPosition | `RefreshCommand` | `RefreshResult` | PASS |
-| ALGO-CAS-004 | exportCashData | `TransactionQuery` | `Blob (.xlsx)` | PASS |
+| ALGO-ID | Service Method | Input | Output | File | Status |
+|---|---|---|---|---|---|
+| ALGO-001 | getCashPositionSummary | `{ currency, fromDate, toDate }` | `CashFlowSummaryResponse` | domain/service/ALGO-001_get-cash-flow-summary.md | :white_check_mark: PASS |
+| ALGO-002 | getTransactions | `TransactionQuery` | `Page<TransactionDTO>` | domain/service/ALGO-002_get-inflow-outflow.md | :white_check_mark: PASS |
+| ALGO-003 | refreshPosition | `RefreshCommand` | `RefreshResult` | domain/service/ALGO-003_get-net-cash-position.md | :white_check_mark: PASS |
+| ALGO-004 | exportCashData | `TransactionQuery` | `Blob (.xlsx)` | domain/service/ALGO-004_export-cash-data.md | :white_check_mark: PASS |

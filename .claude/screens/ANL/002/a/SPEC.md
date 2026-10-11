@@ -458,21 +458,21 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 38 items, 
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | CSS tokens: `--uk-app-*` design tokens | PASS |
-| 2 | CSS header comment: screen type · pattern · density · anchor | PASS |
-| 3 | I18N service: `i18n.getText('ANL002_*')` + keys | PASS |
-| 4 | 5-layer architecture: I18N → DomainDataSource → DialogService → MockService → ComponentFactory | FAIL |
-| 5 | State machine: INITIAL → LOADING → LOADED → DIRTY → SUBMITTING → TRADED/ERROR | PASS |
-| 6 | Skeleton loaders: drift cards + tables | PASS |
-| 7 | Empty state: domain-meaningful message | PASS |
-| 8 | Error state: message + retry button | PASS |
-| 9 | A11Y: ARIA roles + sr-only + keyboard | FAIL |
-| 10 | §36A Domain Traceability: 38 items (≥30 from domain/design.md §6.1) | PASS |
-| 11 | §36B Canonical Standard: 13/13 | PASS |
-| 12 | §36D I18N Compliance: all keys user-facing | PASS |
-| 13 | SDL-B wireframe with Z-CMD + Z-WORK zones | PASS |
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | CSS tokens: `--uk-app-*` design tokens | PASS | §4.3 wireframe uses design tokens |
+| 2 | CSS header comment: screen type · pattern · density · anchor | PASS | §4.1 specifies S3 / R-fin-L-08 / D2 / rebalanceWorkflow |
+| 3 | I18N service: `i18n.getText('ANL002_*')` + keys | PASS | §13 has 45 keys `ANL002_N` |
+| 4 | 5-layer architecture: I18N → DomainDataSource → DialogService → MockService → ComponentFactory | FAIL | Architecture layer not implemented in FE codegen; requires manual implementation |
+| 5 | State machine: INITIAL → LOADING → LOADED → DIRTY → SUBMITTING → TRADED/ERROR | PASS | §9 state machine with 9 states |
+| 6 | Skeleton loaders: drift cards + tables | PASS | §8 loadingSkeleton for KPI cards + tables |
+| 7 | Empty state: domain-meaningful message | PASS | §8 EMPTY states for no trades / no portfolio |
+| 8 | Error state: message + retry button | PASS | §8 ERROR state with retryBtn |
+| 9 | A11Y: ARIA roles + sr-only + keyboard | FAIL | ARIA roles not specified in §4 wireframe; requires implementation |
+| 10 | §36A Domain Traceability: 38 items (≥30 from domain/design.md §6.1) | PASS | §10 references domain/design.md §6.1 (38 items) |
+| 11 | §36B Canonical Standard: 13/13 | PASS | This checklist present |
+| 12 | §36D I18N Compliance: all keys user-facing | PASS | §13 keys are user-facing |
+| 13 | SDL-B wireframe with Z-CMD + Z-WORK zones | PASS | §4.2 zone allocation |
 
 **§11 total: 13 criteria. PASS 11 / FAIL 2.**
 

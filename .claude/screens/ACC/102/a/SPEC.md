@@ -250,32 +250,32 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§10 items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | backBtn | button [NAV] | Navigate back | — | — | LOADED |
-| 2 | typeBadge | badge | Transaction type | `TransactionDetailDto.type` | — | LOADED |
-| 3 | statusBadge | badge | Transaction status | `TransactionDetailDto.status` | — | LOADED |
-| 4 | transactionId | display | Transaction identity | `TransactionDetailDto.transactionId` | UC-ACC-102 | LOADED |
-| 5 | reference | display | Reference code | `TransactionDetailDto.reference` | UC-ACC-102 | LOADED |
-| 6 | accountNumber | display | Account identity | `TransactionDetailDto.accountNumber` | UC-ACC-102 | LOADED |
-| 7 | amount | display money | Transaction amount | `TransactionDetailDto.amount` | UC-ACC-102 | LOADED |
-| 8 | fee | display money | Transaction fee | `TransactionDetailDto.fee` | UC-ACC-102 | LOADED |
-| 9 | netAmount | display money | Net amount | `TransactionDetailDto.netAmount` | UC-ACC-102 | LOADED |
-| 10 | balanceBefore | display money | Balance before | `TransactionDetailDto.balanceBefore` | UC-ACC-102 | LOADED |
-| 11 | balanceAfter | display money | Balance after | `TransactionDetailDto.balanceAfter` | UC-ACC-102 | LOADED |
-| 12 | balanceCheck | display check | Reconciliation | computed (INV-TXN-V-004) | UC-ACC-102 | LOADED |
-| 13 | bankInfoSection | section | Bank info (conditional) | `TransactionDetailDto.bankCode` | UC-ACC-102 | LOADED |
-| 14 | bankTransactionId | display | Bank transaction id | `TransactionDetailDto.bankTransactionId` | UC-ACC-102 | LOADED |
-| 15 | bankAccountNumber | display masked | Masked account | `TransactionDetailDto.bankAccountNumber` | UC-ACC-102 | LOADED |
-| 16 | bankAccountName | display | Account holder | `TransactionDetailDto.bankAccountName` | UC-ACC-102 | LOADED |
-| 17 | paymentMethod | display | Payment method | `TransactionDetailDto.paymentMethod` | UC-ACC-102 | LOADED |
-| 18 | timeline | timeline | Processing timeline | `createdAt`/`processedAt`/`completedAt` | UC-ACC-102 | LOADED |
-| 19 | processingDuration | display | Duration computed | computed | UC-ACC-102 | LOADED |
-| 20 | description | display | Description | `TransactionDetailDto.description` | UC-ACC-102 | LOADED |
-| 21 | notFoundState | state | 404 state | — | UC-ACC-102 | NOT_FOUND |
-| 22 | forbiddenState | state | 403 state | — | UC-ACC-102 | FORBIDDEN |
-| 23 | errorState | state | Error state | — | UC-ACC-102 | ERROR |
-| 24 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | backBtn | button [NAV] | Navigate back | — | — | — | LOADED |
+| 2 | typeBadge | badge | Transaction type | `TransactionDetailDto.type` | ALGO-001 | — | LOADED |
+| 3 | statusBadge | badge | Transaction status | `TransactionDetailDto.status` | ALGO-001 | — | LOADED |
+| 4 | transactionId | display | Transaction identity | `TransactionDetailDto.transactionId` | ALGO-001 | UC-ACC-102 | LOADED |
+| 5 | reference | display | Reference code | `TransactionDetailDto.reference` | ALGO-001 | UC-ACC-102 | LOADED |
+| 6 | accountNumber | display | Account identity | `TransactionDetailDto.accountNumber` | ALGO-001 | UC-ACC-102 | LOADED |
+| 7 | amount | display money | Transaction amount | `TransactionDetailDto.amount` | ALGO-001 | UC-ACC-102 | LOADED |
+| 8 | fee | display money | Transaction fee | `TransactionDetailDto.fee` | ALGO-001 | UC-ACC-102 | LOADED |
+| 9 | netAmount | display money | Net amount | `TransactionDetailDto.netAmount` | ALGO-001 | UC-ACC-102 | LOADED |
+| 10 | balanceBefore | display money | Balance before | `TransactionDetailDto.balanceBefore` | ALGO-001 | UC-ACC-102 | LOADED |
+| 11 | balanceAfter | display money | Balance after | `TransactionDetailDto.balanceAfter` | ALGO-001 | UC-ACC-102 | LOADED |
+| 12 | balanceCheck | display check | Reconciliation (INV-TXN-V-004) | computed | ALGO-001 | UC-ACC-102 | LOADED |
+| 13 | bankInfoSection | section | Bank info (conditional) | `TransactionDetailDto.bankCode` | ALGO-001 | UC-ACC-102 | LOADED |
+| 14 | bankTransactionId | display | Bank transaction id | `TransactionDetailDto.bankTransactionId` | ALGO-001 | UC-ACC-102 | LOADED |
+| 15 | bankAccountNumber | display masked | Masked account | `TransactionDetailDto.bankAccountNumber` | ALGO-001 | UC-ACC-102 | LOADED |
+| 16 | bankAccountName | display | Account holder | `TransactionDetailDto.bankAccountName` | ALGO-001 | UC-ACC-102 | LOADED |
+| 17 | paymentMethod | display | Payment method | `TransactionDetailDto.paymentMethod` | ALGO-001 | UC-ACC-102 | LOADED |
+| 18 | timeline | timeline | Processing timeline | `createdAt`/`processedAt`/`completedAt` | ALGO-001 | UC-ACC-102 | LOADED |
+| 19 | processingDuration | display | Duration computed | computed | ALGO-001 | UC-ACC-102 | LOADED |
+| 20 | description | display | Description | `TransactionDetailDto.description` | ALGO-001 | UC-ACC-102 | LOADED |
+| 21 | notFoundState | state | 404 state | — | — | UC-ACC-102 | NOT_FOUND |
+| 22 | forbiddenState | state | 403 state | — | — | UC-ACC-102 | FORBIDDEN |
+| 23 | errorState | state | Error state | — | — | UC-ACC-102 | ERROR |
+| 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 24 items. Status: PASS (≥10).**
 

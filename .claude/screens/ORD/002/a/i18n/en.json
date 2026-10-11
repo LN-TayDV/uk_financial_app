@@ -1,64 +1,23 @@
 {
-    "screenId": "ORD-002",
-    "screenName": "Order Detail",
-    "fields": {
-        "orderId": "Order ID",
-        "orderNumber": "Order #",
-        "status": "Status",
-        "side": "Side",
-        "orderType": "Order Type",
-        "symbol": "Symbol",
-        "quantity": "Quantity",
-        "filledQuantity": "Filled",
-        "remainingQuantity": "Remaining",
-        "price": "Price",
-        "totalAmount": "Total",
-        "filledAmount": "Filled Amount",
-        "fee": "Fee",
-        "createdAt": "Time",
-        "fills": "Fills",
-        "portfolio": "Portfolio"
-    },
-    "messages": {
-        "back": "Back",
-        "cancelOrder": "Cancel Order",
-        "newOrder": "New Order",
-        "createOrder": "Create Order",
-        "submit": "Place Order",
-        "close": "Close",
-        "loading": "Loading...",
-        "error": "An error occurred",
-        "success": "Success",
-        "confirmCancel": "Are you sure you want to cancel this order?",
-        "orderNotFound": "Order not found"
-    },
-    "sections": {
-        "orderStatus": "Order Status",
-        "orderDetails": "Order Details",
-        "security": "Security",
-        "fills": "Fill History",
-        "summary": "Summary"
-    },
-    "tabs": {
-        "details": "Details",
-        "fills": "Fills"
-    },
-    "ENUM": {
-        "ORDER_SIDE": {
-            "BUY": "Buy",
-            "SELL": "Sell"
-        },
-        "ORDER_TYPE": {
-            "MARKET": "Market",
-            "LIMIT": "Limit"
-        },
-        "ORDER_STATUS": {
-            "PENDING": "Pending",
-            "PARTIAL": "Partial",
-            "FILLED": "Filled",
-            "CANCELLED": "Cancelled",
-            "REJECTED": "Rejected",
-            "EXPIRED": "Expired"
-        }
-    }
+  "ORD002A_1": "Order Detail",
+  "ORD002A_2": "Back",
+  "ORD002A_3": "Order ID",
+  "ORD002A_4": "Status",
+  "ORD002A_5": "Filled",
+  "ORD002A_6": "Partially Filled",
+  "ORD002A_7": "Type",
+  "ORD002A_8": "Stock Code",
+  "ORD002A_9": "Quantity",
+  "ORD002A_10": "Filled Qty",
+  "ORD002A_11": "Remaining",
+  "ORD002A_12": "Price",
+  "ORD002A_13": "Total",
+  "ORD002A_14": "Time",
+  "ORD002A_15": "Cancel Order",
+  "ORD002A_16": "Create New Order",
+  "ORD002A_17": "Order Not Found",
+  "ORD002A_18": "An Error Occurred",
+  "ORD002A_19": "Loading...",
+  "ORD002A_20": "Retry",
+  "ORD002A_21": "Fee"
 }

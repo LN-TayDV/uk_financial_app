@@ -1,0 +1,35 @@
+{
+  "screenId": "SET-001b",
+  "screenName": "Profile",
+  "fields": {
+    "fullName": "Full Name",
+    "email": "Email",
+    "phone": "Phone",
+    "dateOfBirth": "Date of Birth",
+    "address": "Address",
+    "avatar": "Avatar",
+    "joinDate": "Join Date",
+    "status": "Status"
+  },
+  "messages": {
+    "changeAvatar": "Change Photo",
+    "removeAvatar": "Remove Photo",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "error": "Error occurred",
+    "success": "Updated successfully"
+  },
+  "sections": {
+    "personalInfo": "Personal Information",
+    "address": "Address",
+    "accountInfo": "Account Information"
+  },
+  "ENUM": {
+    "USER_STATUS": {
+      "ACTIVE": "Active",
+      "SUSPENDED": "Suspended",
+      "DELETED": "Deleted"
+    }
+  }
+}

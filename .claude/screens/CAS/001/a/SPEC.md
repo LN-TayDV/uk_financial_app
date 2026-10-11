@@ -281,32 +281,32 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§11 items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | CF dashboard title | — | — | LOADED |
-| 2 | accountTabs | tab strip | Bank account selection | `CashPositionResponse.accountId` | UC-CF-01 | LOADED |
-| 3 | addAccountBtn | button [+Thêm] | Link bank account | — | — | LOADED |
-| 4 | totalAvailableBalance | KPI money | Available liquidity | `CashSummaryDTO.totalAvailable` | UC-CF-01 | LOADED |
-| 5 | netCashFlowYtd | KPI money | Net cash flow YTD | `CashSummaryDTO.netCashFlow` | UC-CF-01 | LOADED |
-| 6 | quickRatio | KPI number | Quick ratio (quy tắc #12) | `CashSummaryDTO.quickRatio` | UC-CF-01 | LOADED |
-| 7 | cashRatio | KPI number | Cash ratio (quy tắc #13) | `CashSummaryDTO.cashRatio` | UC-CF-01 | LOADED |
-| 8 | allocationDonut | chart donut | Allocation by bank | `CashPositionResponse[]` | UC-CF-01 | LOADED |
-| 9 | weeklyInOutChart | chart bar | Weekly inflow/outflow | `BankTransactionDTO[]` | UC-CF-01 | LOADED |
-| 10 | currencyFilter | dropdown | Currency filter | `CashPositionQuery.currency` | UC-CF-01 | LOADED |
-| 11 | fromDate | date input | Range start | `CashPositionQuery.from` | UC-CF-01 | LOADED |
-| 12 | toDate | date input | Range end | `CashPositionQuery.to` | UC-CF-01 | LOADED |
-| 13 | refreshBtn | button [PRI] | Refresh balances | — | UC-CF-01 | REFRESHING |
-| 14 | exportBtn | button [SEC] | Export Excel | — | UC-CF-01 | EXPORTING |
-| 15 | dataSourceLink | button [NAV] | Data source config | — | — | LOADED |
-| 16 | transactionGrid | table | Bank transactions | `BankTransactionDTO[]` | UC-CF-01 | LOADED |
-| 17 | txnDate | column date | Transaction date | `BankTransactionDTO.transactionDate` | — | LOADED |
-| 18 | txnInflow / txnOutflow | column money | Inflow / Outflow | `BankTransactionDTO.inflow / outflow` | — | LOADED |
-| 19 | txnBalance | column money | Balance after txn | `BankTransactionDTO.balanceAfter` | — | LOADED |
-| 20 | reconciliationBadge | badge | Reconciliation status | `BankTransactionDTO.reconciliationStatus` | — | LOADED |
-| 21 | sourceBadge | badge | Data source | `BankTransactionDTO.source` | — | LOADED |
-| 22 | emptyState | empty state | No accounts / txns | — | — | EMPTY_NO_ACCOUNT / EMPTY_NO_TXN |
-| 23 | feedErrorBanner | banner | Feed error | — | — | FEED_ERROR |
-| 24 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | CF dashboard title | — | — | — | LOADED |
+| 2 | accountTabs | tab strip | Bank account selection | `CashPositionResponse.accountId` | ALGO-001 | UC-CF-01 | LOADED |
+| 3 | addAccountBtn | button [+Thêm] | Link bank account | — | — | — | LOADED |
+| 4 | totalAvailableBalance | KPI money | Available liquidity | `CashSummaryDTO.totalAvailable` | ALGO-001 | UC-CF-01 | LOADED |
+| 5 | netCashFlowYtd | KPI money | Net cash flow YTD | `CashSummaryDTO.netCashFlow` | ALGO-001 | UC-CF-01 | LOADED |
+| 6 | quickRatio | KPI number | Quick ratio (quy tắc #12) | `CashSummaryDTO.quickRatio` | ALGO-001 | UC-CF-01 | LOADED |
+| 7 | cashRatio | KPI number | Cash ratio (quy tắc #13) | `CashSummaryDTO.cashRatio` | ALGO-001 | UC-CF-01 | LOADED |
+| 8 | allocationDonut | chart donut | Allocation by bank | `CashPositionResponse[]` | ALGO-001 | UC-CF-01 | LOADED |
+| 9 | weeklyInOutChart | chart bar | Weekly inflow/outflow | `BankTransactionDTO[]` | ALGO-002 | UC-CF-01 | LOADED |
+| 10 | currencyFilter | dropdown | Currency filter | `CashPositionQuery.currency` | — | UC-CF-01 | LOADED |
+| 11 | fromDate | date input | Range start | `CashPositionQuery.from` | — | UC-CF-01 | LOADED |
+| 12 | toDate | date input | Range end | `CashPositionQuery.to` | — | UC-CF-01 | LOADED |
+| 13 | refreshBtn | button [PRI] | Refresh balances | — | ALGO-003 | UC-CF-01 | REFRESHING |
+| 14 | exportBtn | button [SEC] | Export Excel | — | ALGO-004 | UC-CF-01 | EXPORTING |
+| 15 | dataSourceLink | button [NAV] | Data source config | — | — | — | LOADED |
+| 16 | transactionGrid | table | Bank transactions | `BankTransactionDTO[]` | ALGO-002 | UC-CF-01 | LOADED |
+| 17 | txnDate | column date | Transaction date | `BankTransactionDTO.transactionDate` | ALGO-002 | — | LOADED |
+| 18 | txnInflow / txnOutflow | column money | Inflow / Outflow | `BankTransactionDTO.inflow / outflow` | ALGO-002 | — | LOADED |
+| 19 | txnBalance | column money | Balance after txn | `BankTransactionDTO.balanceAfter` | ALGO-002 | — | LOADED |
+| 20 | reconciliationBadge | badge | Reconciliation status | `BankTransactionDTO.reconciliationStatus` | ALGO-002 | — | LOADED |
+| 21 | sourceBadge | badge | Data source | `BankTransactionDTO.source` | ALGO-002 | — | LOADED |
+| 22 | emptyState | empty state | No accounts / txns | — | — | — | EMPTY_NO_ACCOUNT / EMPTY_NO_TXN |
+| 23 | feedErrorBanner | banner | Feed error | — | ALGO-003 | — | FEED_ERROR |
+| 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 24 items. Status: PASS (≥10).**
 

@@ -276,24 +276,64 @@ type WriteOffReason = 'DISPUTE' | 'BAD_DEBT' | 'COURTESY';
 
 ## §7. API / DTO
 
-### 7.1 Endpoints
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints and §4 Value Objects.
 
-```
-GET    /api/apar/ar/receipts                        → PaymentReceiptDto[]
-GET    /api/apar/ar/receipts/{id}                   → PaymentReceiptDto
-POST   /api/apar/ar/receipts                        → PaymentReceiptDto (create)
-PATCH  /api/apar/ar/receipts/{id}                   → PaymentReceiptDto (update)
-DELETE /api/apar/ar/receipts/{id}                   → void (cancel, OPEN only)
-GET    /api/apar/ar/receipts/{id}/auto-match        → AutoMatchResultDto[]
-POST   /api/apar/ar/receipts/{id}/lines             → ReceiptLineDto
-DELETE /api/apar/ar/receipts/{id}/lines/{lineId}    → void (undo)
-POST   /api/apar/ar/receipts/{id}/lines/{lineId}/write-off → WriteOff
-GET    /api/apar/ar/customers                       → ARCustomerDto[]
-GET    /api/apar/ar/customers/{id}/open-items        → AROpenItemDto[]
-GET    /api/apar/ar/summary/cash-position           → CashPositionSummaryDto
+### 7.1 API Endpoints
+
+| Method | Resource | Request DTO | Response DTO | Use Case |
+|--------|----------|-------------|--------------|----------|
+| GET | `/api/apar/ar/receipts` | — | `PaymentReceiptDto[]` | UC-001 |
+| GET | `/api/apar/ar/receipts/{id}` | — | `PaymentReceiptDto` | UC-006 |
+| POST | `/api/apar/ar/receipts` | `CreateReceiptDto` | `PaymentReceiptDto` | UC-002 |
+| PATCH | `/api/apar/ar/receipts/{id}` | `UpdateReceiptDto` | `PaymentReceiptDto` | UC-002 |
+| DELETE | `/api/apar/ar/receipts/{id}` | — | void | UC-002 |
+| GET | `/api/apar/ar/receipts/{id}/auto-match` | — | `AutoMatchResultDto[]` | UC-003 |
+| POST | `/api/apar/ar/receipts/{id}/lines` | `ApplyLineDto` | `ReceiptLineDto` | UC-003 |
+| DELETE | `/api/apar/ar/receipts/{id}/lines/{lineId}` | — | void | UC-003 |
+| POST | `/api/apar/ar/receipts/{id}/lines/{lineId}/write-off` | `WriteOffDto` | `WriteOffDto` | UC-003 |
+| GET | `/api/apar/ar/customers` | — | `ARCustomerDto[]` | UC-001 |
+| GET | `/api/apar/ar/customers/{id}/open-items` | — | `AROpenItemDto[]` | UC-003 |
+| GET | `/api/apar/ar/summary/cash-position` | — | `CashPositionSummaryDto` | UC-001 |
+
+### 7.2 Request DTO
+
+```typescript
+interface CreateReceiptDto {
+    customerId: string;
+    receiptDate: string;         // ISO date
+    totalAmount: number;         // VND
+    currency: string;            // 'VND'
+    paymentMethod: PaymentMethod;
+    reference?: string;
+    lines?: ReceiptLineInputDto[];
+}
+
+interface UpdateReceiptDto {
+    lines: ReceiptLineInputDto[];
+}
+
+interface ReceiptLineInputDto {
+    invoiceId: string;
+    appliedAmount: number;
+    discountTaken?: number;
+    writeOffAmount?: number;
+    notes?: string;
+}
+
+interface ApplyLineDto {
+    invoiceId: string;
+    amount: number;
+    discountTaken?: number;
+    writeOffAmount?: number;
+}
+
+interface WriteOffDto {
+    amount: number;
+    reason: WriteOffReason;
+}
 ```
 
-### 7.2 TypeScript DTO Definitions
+### 7.3 Response DTO
 
 ```typescript
 // payment_receipt — Aggregate root
@@ -333,7 +373,7 @@ interface ReceiptLineDto {
 }
 
 // write_off — bad debt / dispute write-off
-interface WriteOff {
+interface WriteOffDto {
     id: string;
     receiptLineId: string;
     amount: Money;
@@ -361,6 +401,9 @@ interface ARCustomerDto {
     totalOpenAmount: Money;
     invoiceCount: number;
     oldestDueDate: string | null;
+    creditLimit: Money;
+    utilizationPct: number;
+    warningStatus: 'WITHIN' | 'NEAR' | 'OVER';
 }
 
 // AutoMatchResultDto — result of auto-match algorithm
@@ -377,10 +420,22 @@ interface AutoMatchResultDto {
 
 // CashPositionSummaryDto — summary for reconciliation
 interface CashPositionSummaryDto {
+    totalReceived: Money;
+    totalApplied: Money;
     totalUnapplied: Money;
-    receiptCount: number;
-    lastUpdated: string;   // ISO datetime
+    todayReceived: Money;
+    weekReceived: Money;
+    customerDebtCount: number;
 }
+```
+
+### 7.4 Enums
+
+```typescript
+type PaymentMethod = 'CASH' | 'BANK_TRANSFER' | 'CHEQUE' | 'CARD';
+type ReceiptStatus = 'OPEN' | 'FULLY_APPLIED';
+type AgingBucket = 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P';
+type WriteOffReason = 'DISPUTE' | 'BAD_DEBT' | 'COURTESY';
 ```
 
 ## §8. Empty / Error / Stale

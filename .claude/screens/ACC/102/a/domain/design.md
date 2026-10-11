@@ -147,35 +147,35 @@ TransactionViewed event → audit log
 > **Screen Type**: S3 Detail | **Density**: D2 | **Anchor**: transactionDetailCard
 > **Screen Role**: main | **Pattern**: R-fin-R-03
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
-|---|---|---|---|---|---|---|---|
-| 1 | pageTitle | DISPLAY | "Chi tiết giao dịch" | — | — | Loaded | — |
-| 2 | transactionId | DISPLAY | Mã giao dịch hệ thống | TransactionDetailVM.transactionId | — | Loaded | Copyable |
-| 3 | reference | DISPLAY | Mã tham chiếu (NAP/WIT) | .reference | — | Loaded | Copyable chip |
-| 4 | statusBadge | STATUS | Trạng thái giao dịch | .status | — | Loaded | Color-coded badge |
-| 5 | typeBadge | DISPLAY | Loại giao dịch | .type | — | Loaded | Icon + label |
-| 6 | accountInfo | DISPLAY | Tài khoản thực hiện | .accountNumber | — | Loaded | — |
-| 7 | amountCard | KPI | Số tiền gốc | .amount | — | Loaded | Formatted VND |
-| 8 | feeCard | DISPLAY | Phí giao dịch | .fee | — | Loaded | Formatted VND |
-| 9 | netAmountCard | KPI | Số tiền thực nhận | .netAmount | — | Loaded | Formatted VND (signed +/-) |
-| 10 | balanceBeforeCard | DISPLAY | Số dư trước | .balanceBefore | — | Loaded | Formatted VND |
-| 11 | balanceAfterCard | DISPLAY | Số dư sau | .balanceAfter | — | Loaded | Formatted VND |
-| 12 | bankInfoSection | DISPLAY | Thông tin ngân hàng (for withdrawals) | — | — | Loaded | Conditional |
-| 13 | bankTransactionId | DISPLAY | Mã giao dịch ngân hàng | .bankTransactionId | — | Loaded | Copyable |
-| 14 | bankCode | DISPLAY | Mã ngân hàng | .bankCode | — | Loaded | — |
-| 15 | bankAccountNumber | DISPLAY | Số tài khoản người nhận | .bankAccountNumber | — | Loaded | Masked (partial) |
-| 16 | bankAccountName | DISPLAY | Tên chủ tài khoản | .bankAccountName | — | Loaded | — |
-| 17 | paymentMethod | DISPLAY | Phương thức thanh toán | .paymentMethod | — | Loaded | — |
-| 18 | description | DISPLAY | Mô tả giao dịch | .description | — | Loaded | — |
-| 19 | timelineSection | DISPLAY | Timeline xử lý giao dịch | — | — | Loaded | — |
-| 20 | createdAt | DISPLAY | Thời điểm tạo | .createdAt | — | Loaded | Formatted datetime |
-| 21 | processedAt | DISPLAY | Thời điểm xử lý | .processedAt | — | Loaded | Formatted datetime (nullable) |
-| 22 | completedAt | DISPLAY | Thời điểm hoàn thành | .completedAt | — | Loaded | Formatted datetime (nullable) |
-| 23 | processingDuration | DISPLAY | Thời gian xử lý | .processingDuration | — | Loaded | Computed |
-| 24 | balanceCheck | ANALYSIS | Kiểm tra số dư: balanceBefore → balanceAfter | .balanceBefore, .balanceAfter | INV-TXN-V-004 | Loaded | Visual diff |
-| 25 | breadcrumb | NAVIGATION | Quay lại ACC-002a | — | — | Loaded | Click → ACC-002a |
-| 26 | notFoundState | FEEDBACK | Không tìm thấy giao dịch | — | INV-TXN-V-001 | Error | Message + back button |
-| 27 | unauthorizedState | FEEDBACK | Không có quyền xem | — | INV-TXN-V-002 | Error | Message + redirect |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) | Interaction |
+|---|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | DISPLAY | "Chi tiết giao dịch" | — | — | — | Loaded | — |
+| 2 | transactionId | DISPLAY | Mã giao dịch hệ thống | TransactionDetailVM.transactionId | ALGO-001 | — | Loaded | Copyable |
+| 3 | reference | DISPLAY | Mã tham chiếu (NAP/WIT) | .reference | ALGO-001 | — | Loaded | Copyable chip |
+| 4 | statusBadge | STATUS | Trạng thái giao dịch | .status | ALGO-001 | — | Loaded | Color-coded badge |
+| 5 | typeBadge | DISPLAY | Loại giao dịch | .type | ALGO-001 | — | Loaded | Icon + label |
+| 6 | accountInfo | DISPLAY | Tài khoản thực hiện | .accountNumber | ALGO-001 | — | Loaded | — |
+| 7 | amountCard | KPI | Số tiền gốc | .amount | ALGO-001 | — | Loaded | Formatted VND |
+| 8 | feeCard | DISPLAY | Phí giao dịch | .fee | ALGO-001 | — | Loaded | Formatted VND |
+| 9 | netAmountCard | KPI | Số tiền thực nhận | .netAmount | ALGO-001 | — | Loaded | Formatted VND (signed +/-) |
+| 10 | balanceBeforeCard | DISPLAY | Số dư trước | .balanceBefore | ALGO-001 | — | Loaded | Formatted VND |
+| 11 | balanceAfterCard | DISPLAY | Số dư sau | .balanceAfter | ALGO-001 | — | Loaded | Formatted VND |
+| 12 | bankInfoSection | DISPLAY | Thông tin ngân hàng (for withdrawals) | — | ALGO-001 | — | Loaded | Conditional |
+| 13 | bankTransactionId | DISPLAY | Mã giao dịch ngân hàng | .bankTransactionId | ALGO-001 | — | Loaded | Copyable |
+| 14 | bankCode | DISPLAY | Mã ngân hàng | .bankCode | ALGO-001 | — | Loaded | — |
+| 15 | bankAccountNumber | DISPLAY | Số tài khoản người nhận | .bankAccountNumber | ALGO-001 | — | Loaded | Masked (partial) |
+| 16 | bankAccountName | DISPLAY | Tên chủ tài khoản | .bankAccountName | ALGO-001 | — | Loaded | — |
+| 17 | paymentMethod | DISPLAY | Phương thức thanh toán | .paymentMethod | ALGO-001 | — | Loaded | — |
+| 18 | description | DISPLAY | Mô tả giao dịch | .description | ALGO-001 | — | Loaded | — |
+| 19 | timelineSection | DISPLAY | Timeline xử lý giao dịch | — | ALGO-001 | — | Loaded | — |
+| 20 | createdAt | DISPLAY | Thời điểm tạo | .createdAt | ALGO-001 | — | Loaded | Formatted datetime |
+| 21 | processedAt | DISPLAY | Thời điểm xử lý | .processedAt | ALGO-001 | — | Loaded | Formatted datetime (nullable) |
+| 22 | completedAt | DISPLAY | Thời điểm hoàn thành | .completedAt | ALGO-001 | — | Loaded | Formatted datetime (nullable) |
+| 23 | processingDuration | DISPLAY | Thời gian xử lý | .processingDuration | ALGO-001 | — | Loaded | Computed |
+| 24 | balanceCheck | ANALYSIS | Kiểm tra số dư: balanceBefore → balanceAfter | .balanceBefore, .balanceAfter | ALGO-001 | INV-TXN-V-004 | Loaded | Visual diff |
+| 25 | breadcrumb | NAVIGATION | Quay lại ACC-002a | — | — | — | Loaded | Click → ACC-002a |
+| 26 | notFoundState | FEEDBACK | Không tìm thấy giao dịch | — | — | INV-TXN-V-001 | Error | Message + back button |
+| 27 | unauthorizedState | FEEDBACK | Không có quyền xem | — | — | INV-TXN-V-002 | Error | Message + redirect |
 
 **Total: 27 items. Target: >= 20. Status: PASS.**
 
@@ -212,7 +212,7 @@ TransactionViewed event → audit log
 
 ## §10 Service Algorithm Index
 
-| ALGO-ID | Method | Input | Output | Status |
-|---|---|---|---|---|
-| ALGO-001 | getTransactionDetail | transactionId, accountId | TransactionDetailVM | :white_check_mark: PASS |
-| ALGO-002 | authorizeView | transactionId, userId | boolean | :white_check_mark: PASS |
+| ALGO-ID | Service Method | Input | Output | File | Status |
+|---|---|---|---|---|---|
+| ALGO-001 | getTransactionDetail | transactionId, accountId | TransactionDetailVM | domain/service/ALGO-001_get-transaction-detail.md | :white_check_mark: PASS |
+| ALGO-002 | authorizeView | transactionId, userId | boolean | domain/service/ALGO-002_authorize-view.md | :white_check_mark: PASS |

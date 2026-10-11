@@ -1,0 +1,39 @@
+{
+  "screenId": "SET-001d",
+  "screenName": "Security",
+  "fields": {
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "twoFactor": "Two-Factor Authentication",
+    "sessions": "Active Sessions",
+    "device": "Device",
+    "ip": "IP",
+    "lastActive": "Last Active"
+  },
+  "messages": {
+    "changePassword": "Change Password",
+    "enable2FA": "Enable 2FA",
+    "disable2FA": "Disable 2FA",
+    "changePhone": "Change Phone",
+    "revokeSession": "Revoke",
+    "revokeAll": "Revoke All",
+    "deleteAccount": "Delete Account",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "error": "Error occurred",
+    "success": "Updated successfully",
+    "passwordHint": "At least 8 characters, including uppercase, lowercase and number",
+    "2FAEnabled": "2FA Enabled",
+    "2FADisabled": "2FA Disabled",
+    "currentSession": "Current",
+    "dangerZone": "Danger Zone"
+  },
+  "sections": {
+    "password": "Password",
+    "twoFactorAuth": "Two-Factor Authentication",
+    "activeSessions": "Active Sessions",
+    "dangerZone": "Danger Zone"
+  }
+}

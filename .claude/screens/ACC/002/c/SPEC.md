@@ -222,32 +222,53 @@ interface WithdrawResponseVO {
 ## §9. State Machine
 
 ```
-CLOSED ──(open from parent)──► IDLE ──(click Xác nhận)──► PROCESSING
-                                                                │
-                                           ┌───────────────────┘
-                                           ▼
-                                    SUCCESS ──(confirm)──► CLOSED
-                                    ERROR ◄────────────────────┘
+INITIAL ──(mount)──► LOADING ──(fetch account summary)──► LOADED ──(open modal)──► IDLE
+    │                    │                                  │
+    │                    │                                  ├─(validation error)──► IDLE
+    │                    │                                  ├─(click Xác nhận)──► PROCESSING
+    │                    │                                  └─(click Hủy/✕/Esc)──► CLOSED
+    │                    │
+    │                    └─(fetch error)──► ERROR ──(retry)──► LOADING
+    │
+    └─(not opened)─────────────────────────────────────────────► (never rendered)
+
+IDLE ──(click Xác nhận)──► PROCESSING ──(API success)──► SUCCESS ──(auto-dismiss/confirm)──► CLOSED
+    │                              │
+    │                              └─(API fail)──► ERROR ──(fix/retry)──► IDLE
+    │
+    └─(validation error)──► IDLE (inline error)
+
+SUCCESS ──(auto-dismiss/confirm)──► CLOSED
+ERROR ──(fix input / retry)──► IDLE
+CLOSED ──(parent clicks "Rút tiền")──► LOADING
 ```
 
 **States:**
+- `INITIAL`: Modal component mounted, not yet opened
+- `LOADING`: Fetching account summary (pre-fill data)
+- `LOADED`: Account summary received, modal ready to open
+- `IDLE`: Modal opened, form visible, fields editable (may show inline validation errors)
+- `PROCESSING`: Spinner on button, form locked, API in-flight
+- `SUCCESS`: Success view with transaction details
+- `ERROR`: Toast error / inline validation error with [Thử lại] button
 - `CLOSED`: Modal not visible
-- `IDLE`: Modal opened, form visible, fields editable
-- `PROCESSING`: Spinner on button, form locked
-- `SUCCESS`: Success view (checkmark + details)
-- `ERROR`: Inline errors / toast error
 
 **Transitions:**
 
 | From | Event | To | Side Effects |
 |------|-------|----|--------------|
-| CLOSED | Parent clicks "Rút tiền" | IDLE | Open modal, pre-fill account info, generate reference |
+| INITIAL | Component mount | LOADING | Fetch account summary for pre-fill |
+| LOADING | Fetch success | LOADED | Store account summary |
+| LOADING | Fetch error | ERROR | Show error, allow retry |
+| LOADED | Parent opens modal | IDLE | Open modal, pre-fill form with account data |
 | IDLE | Click [PRI Xác nhận] | PROCESSING | Validate, fire POST /api/accounts/:id/withdraw |
+| IDLE | Click [PRI Xác nhận], invalid | IDLE | Show inline error, confirm disabled |
+| IDLE | Click [Hủy] / ✕ / Esc | CLOSED | Close modal |
 | PROCESSING | API success | SUCCESS | Show success state with transaction details |
 | PROCESSING | API failure | ERROR | Show error toast, keep modal open |
 | SUCCESS | Auto-dismiss / confirm | CLOSED | Close modal, refresh parent |
 | ERROR | Fix input / retry | IDLE | Clear error, re-enable confirm |
-| IDLE | Click [Hủy] / ✕ / Esc | CLOSED | Close modal |
+| CLOSED | Parent clicks "Rút tiền" | LOADING | Re-fetch account summary |
 
 ## §10. §36A — Domain Traceability
 

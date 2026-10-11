@@ -260,11 +260,12 @@ interface GenerateTaxReportDTO {
 | Error | API error (generate/get/export) | errorState "Đã xảy ra lỗi" + retry | — |
 | Wash sale | Mua lại trong 365 ngày sau bán lỗ | washSaleDisallowances trong summary | BR-TAX002A-04 |
 
-## 9. State Machine (domain §7 — 6 states)
+## 9. State Machine (domain §7 — 7 states)
 
 | State | Description |
 |---|---|
-| `INITIAL` | Page loaded, no year selected |
+| `INITIAL` | Page mounted, no year selected |
+| `LOADING` | Initial data fetch (tax years, cached reports) |
 | `SELECTING` | Year selection in progress |
 | `GENERATING` | Report generation in progress |
 | `LOADED` | Report displayed |
@@ -272,13 +273,47 @@ interface GenerateTaxReportDTO {
 | `ERROR` | API error |
 
 ```
-INITIAL ──year change──→ SELECTING ──generate──→ GENERATING ──success──→ LOADED ──export──→ EXPORTING ──success──→ LOADED
- (ReportPeriodSelected)                    (UC-TAX002A-001) (TaxReportGenerated)        (UC-TAX002A-003/004)      (TaxReportExported)
-                                                      │
-                                                   failure
-                                                      →
-                                                    ERROR ──retry──→ GENERATING
+INITIAL ──(mount)──► LOADING ──(fetch tax years/cached reports)──► SELECTING
+    │                    │
+    │                    └─(fetch error)──► ERROR ──(retry)──► LOADING
+    │
+    └─(not interactive)──────────────────────────────────────────► (waiting for user)
+
+SELECTING ──(year change)──► SELECTING ──(generate)──► GENERATING ──(success)──► LOADED ──(export)──► EXPORTING ──(success)──► LOADED
+    │                                    │                              │
+    │                                    │                              └─(export success)──► LOADED
+    │                                    │
+    │                                    └─(failure)──► ERROR ──(retry)──► GENERATING
+    │
+    └─(year change)──► SELECTING
+
+LOADED ──(year change)──► SELECTING
+LOADED ──(export)──► EXPORTING
+EXPORTING ──(success)──► LOADED
+EXPORTING ──(failure)──► ERROR
+ERROR ──(retry)──► GENERATING
+ERROR ──(year change)──► SELECTING
 ```
+
+**States:** 7 (INITIAL, LOADING, SELECTING, GENERATING, LOADED, EXPORTING, ERROR) — ≥4 required: PASS
+
+**Transitions:**
+
+| From | Event | To | Side Effects |
+|------|-------|----|--------------|
+| INITIAL | Component mount | LOADING | Fetch available tax years, cached reports |
+| LOADING | Fetch success | SELECTING | Populate year selector |
+| LOADING | Fetch error | ERROR | Show error, allow retry |
+| SELECTING | Year change | SELECTING | Update selected year |
+| SELECTING | Click [Tạo báo cáo] | GENERATING | POST /api/tax/report/generate |
+| GENERATING | API success | LOADED | Display TaxReportDTO |
+| GENERATING | API failure | ERROR | Show error banner |
+| LOADED | Year change | SELECTING | Clear report, update year |
+| LOADED | Click [Xuất PDF/XLSX] | EXPORTING | GET /api/tax/report/{id}/export/{format} |
+| EXPORTING | API success | LOADED | Trigger file download |
+| EXPORTING | API failure | ERROR | Show error banner |
+| ERROR | Retry | GENERATING | Re-fire last API call |
+| ERROR | Year change | SELECTING | Clear error, update year |
 
 ## 10. §36A — Domain Traceability (mirror domain §6.1 — 23 items)
 
