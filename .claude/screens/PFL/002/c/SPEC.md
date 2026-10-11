@@ -136,13 +136,17 @@ Tab hiển thị danh sách positions (chứng khoán đang nắm giữ) trong d
 
 ### 4.6 Exceptions
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Position Create/Edit modal | UC-PFL-006/007 — form ngoài tab | Modal content không thuộc tab host | Nested modal; screen items không nằm trong domain §6.1 của tab này (parent PFL-002a slot sheet cover) |
-| Partial sell | BR-PFL002C-05 — sell reduces quantity, averageCost unchanged | Position update qua UC-PFL002C-004 | Sell flow trong ORD domain (SELL order → FILLED → Position.applyPartialSell) |
-| Price unavailable | BR-PFL002C-08 — market value requires currentPrice from SEC domain | currentPrice/marketValue = — | Hiển thị "—" + priceLoading spinner |
-
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Positions table + 9 columns | ALGO-PFL002C-001 | `PositionDTO[]` |
+| avgCostCol | ALGO-PFL002C-003 | `PositionDTO.averageCost` (VWAP BUY lots) |
+| costBasisCol | ALGO-PFL002C-001 | `PositionDTO.costBasis` (qty × avgCost) |
+| currentPriceCol / marketValueCol | ALGO-PFL002C-005 | `PositionDTO.currentPrice` / `PositionDTO.marketValue` (SEC domain price feed) |
+| unrealizedGainCol / unrealizedGainPctCol | ALGO-PFL002C-001 | `PositionDTO.unrealizedGain` / `PositionDTO.unrealizedGainPct` |
+| Summary bar (5 displays) | ALGO-PFL002C-002 | `PositionSummaryVO` |
+| priceLoading | ALGO-PFL002C-005 | UI state only |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

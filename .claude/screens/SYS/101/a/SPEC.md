@@ -143,7 +143,7 @@ SAVED: "Đã lưu thông tin doanh nghiệp."
 | cancelBtn | click | confirm unsaved → discard | — | LOADED | `confirm.unsavedChanges` |
 | retryBtn | click | refetch | UC-SYS101-001 getCompanySettings | LOADING | `CompanySettingsLoaded` |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -154,6 +154,7 @@ SAVED: "Đã lưu thông tin doanh nghiệp."
 | accountingRegimeSelect change → modal | ALGO-SYS101-003 migrateAccountingRegime | `MigrateRegimeDTO { companyId, from, to }` → `CompanySettingsDTO` |
 | regimeChangeAlert | BR-SYS101-02 | — |
 | fiscalYearStartSelect | BC-3 (period spine → SYS-105) | `CompanySettingsDTO.fiscalYearStartMonth` |
+
 
 ### 4.7 ALGO Mapping
 

@@ -127,7 +127,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | symbolCol | click | navigate | — | → SEC-002 | — |
 | retryBtn | click | refetch | UC-SEC003A-001/002 | LOADING | — |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -143,6 +143,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | deleteWatchlistBtn | ALGO-SEC003A-004 deleteWatchlist | `void` |
 | addSecurityBtn | ALGO-SEC003A-005 addSecurity | `void` |
 | removeBtn | ALGO-SEC003A-006 removeSecurity | `void` |
+
 
 ### 4.7 ALGO Mapping
 

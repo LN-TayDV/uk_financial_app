@@ -113,7 +113,7 @@ Cấu hình hệ thống spine kỳ: giới hạn lịch sử (60M/20Q/10Y), th�
 | savedIndicator | — | ← | SAVED — "Cấu hình đã được lưu" |
 | errorState | — | ← | ERROR — save/load error + retry |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -131,6 +131,7 @@ Cấu hình hệ thống spine kỳ: giới hạn lịch sử (60M/20Q/10Y), th�
 | 10 | loadingState #14 + savedIndicator #15 + errorState #16 | — | Async feedback states — LOADING/SAVED/ERROR |
 | 11 | — (DATA-06 validation row) | Internal policy | DATA-06 upload exceeding maxHistory → rejected (BR-TSX102-005, DATA-06 H-03) |
 | 12 | — (format row) | Internal policy | Audit fields updatedAt/updatedBy (ISO 8601); configId AR identity; defaults 60M/10Y |
+
 
 ### 4.7 ALGO Mapping
 

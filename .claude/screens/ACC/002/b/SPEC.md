@@ -148,14 +148,18 @@ Số tiền nạp *
 | errorRetryBtn | click | POST /api/accounts/:id/deposit | ALGO-005 executeDeposit | PROCESSING → SUCCESS/ERROR | ACC002B_18/16/17 |
 
 ### 4.6 Exceptions
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| No header close button (✕) | SDL-G pattern: Z-DLG-BODY + Z-DLG-CMD only; close via [Hủy] in Z-DLG-CMD | Differs from web modal conventions | Consistent with SDL: dialog commands only in footer |
-| Success state not auto-dismiss | Accessibility: user must acknowledge success; auto-dismiss violates WCAG 2.2.1 | User must click [Đóng] | Better for screen readers and users needing more time |
-| Amount input width `[______]` | VND amounts up to 500M (9 digits + formatting) | Wider than standard `[__]` | Per R10: money = MEDIUM/LONG width |
-| Reference as display not input | Auto-generated, read-only | Cannot edit reference | Prevents user error; copy buttons provided |
 
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Account display (read-only) | ALGO-011 | `AccountSummary.accountNumber` |
+| Amount input | ALGO-004 | `DepositRequestVO.amount` (+ INV-DEP-001, INV-DEP-002) |
+| Payment method select | ALGO-004 | `DepositRequestVO.paymentMethod` (+ INV-DEP-003) |
+| Reference display | ALGO-005 | `DepositRequestVO.reference` |
+| Bank transfer info panel | ALGO-005 | `AccountSummary.bankName`, `AccountSummary.accountNumber` |
+| Confirm button | ALGO-005 | `executeDeposit → DepositResponseVO` |
+| Cancel button | — | — (close modal) |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

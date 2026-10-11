@@ -147,13 +147,23 @@ EDIT MODAL (SDL-G):
 | btnRetry | click | refetch | ALGO-101 | LOADING → LOADED | — |
 
 ### 4.6 Exceptions
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| No checkbox column | Master-detail uses single row selection | No bulk actions | Use keyboard ↑↓ + Enter for modal |
-| No date picker | Not filtering by date | — | `createdAt`/`updatedAt` display only |
-| No tabs/toggle/drawer | No mutually exclusive views | — | 2-field modal sufficient |
 
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| codeTable | ALGO-101 | `DescriptionCodeListVM.items[]` |
+| resultSummary | ALGO-101 | `totalActive`, `totalInactive` |
+| filterSearch | ALGO-101 | `DescriptionCodeListQuery.search` |
+| filterCategory | ALGO-101 | `DescriptionCodeListQuery.category` |
+| filterStatus | ALGO-101 | `DescriptionCodeListQuery.status` |
+| createCodeInput | ALGO-102 | `CreateDescriptionCodeInput.id` |
+| createLabelInput | ALGO-102 | `CreateDescriptionCodeInput.label` |
+| createCategorySelect | ALGO-102 | `CreateDescriptionCodeInput.category` |
+| editModalLabel | ALGO-103 | `UpdateDescriptionCodePatch.label` |
+| editModalCategory | ALGO-103 | `UpdateDescriptionCodePatch.category` (locked if usageCount>0) |
+| btnDeactivate | ALGO-104 | `DELETE /api/acc/description-codes/{code}` |
+| btnReactivate | ALGO-106 | `POST /api/acc/description-codes/{code}/reactivate` |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

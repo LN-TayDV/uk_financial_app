@@ -121,14 +121,17 @@ Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ t�
 
 ### 4.6 Exceptions
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Cash rows (DEPOSIT/WITHDRAW) | BR-PFL002D-07 — cash-only, no securityId | Mã/SL/Giá = "—" | Hiển thị "—" cho cash entry |
-| Dividend rows | dividendAmount, no quantity/price | SL/Giá = "—" | Hiển thị amount ở cột Tổng |
-| SELL realized gain | BR-PFL002D-08 — proceeds − proportional cost basis | Lãi ĐTH chỉ hiển thị cho SELL | "—" cho các loại khác |
-| Export failure | Export service error | Blob không sinh | Error toast + Retry |
-
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Transactions table + 10 columns | ALGO-PFL002D-001 | `TransactionDTO[]` |
+| typeFilter / dateFromFilter / dateToFilter / symbolSearch | ALGO-PFL002D-001 | `TransactionFilterVO` (type/dateFrom/dateTo/search) |
+| clearFilters | ALGO-PFL002D-001 | filter reset |
+| valueCol | ALGO-PFL002D-001 | `TransactionDTO.executedValue` (qty × price — BR-PFL002D-01) |
+| realizedGainCol | ALGO-PFL002D-001 | `TransactionDTO.realizedGain` (BR-PFL002D-08) |
+| exportBtn | ALGO-PFL002D-002 | Blob (XLSX/CSV) |
+| (transaction creation) | ALGO-PFL002D-003 | Ghi nhận qua ORD domain (order FILLED → Transaction) — không phải UI screen này |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

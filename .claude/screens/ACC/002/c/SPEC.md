@@ -106,11 +106,21 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 | cancelBtn / closeBtn | click | close modal | — | CLOSED | — |
 
 ### 4.6 Exceptions
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| None | Standard SDL-G dialog | — | — |
 
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Account source display | ALGO-011 | `AccountSummary.accountNumber` |
+| Available balance display | ALGO-001/ALGO-002 | `AccountSummary.availableBalance` |
+| Amount input | ALGO-006 | `WithdrawRequestVO.amount` (+ INV-WIT-001, INV-WIT-002, INV-WIT-003) |
+| Bank select | ALGO-006 | `WithdrawRequestVO.bankCode` |
+| Bank account number input | ALGO-006 | `WithdrawRequestVO.bankAccountNumber` (+ INV-WIT-004) |
+| Bank account name input | ALGO-006 | `WithdrawRequestVO.bankAccountName` (+ INV-WIT-005) |
+| Fee display (computed) | ALGO-003 | `FeeBreakdown.fee` (0.1%, min 10k, max 50k) |
+| Net display (computed) | ALGO-003 | `FeeBreakdown.netAmount` |
+| Confirm button | ALGO-007 | `executeWithdrawal → WithdrawResponseVO` |
+| Cancel button | — | — (close modal) |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

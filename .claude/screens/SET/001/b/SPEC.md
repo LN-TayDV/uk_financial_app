@@ -122,7 +122,7 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 | cancelBtn | click | discard changes | — | LOADED (reset) | — |
 | retryBtn | click | refetch profile | UC-SET001B-001 getProfile | LOADING | `ProfileLoaded` |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -134,6 +134,7 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 | statusDisplay | ALGO-SET001B-001 | `UserProfileDTO.status` (UserStatus enum) |
 | saveBtn (save) | ALGO-SET001B-002 updateProfile | `ProfileUpdateDTO` → `UserProfileDTO` |
 | avatarUpload | ALGO-SET001B-003 uploadAvatar | `File` → `AvatarDTO.avatarUrl` (string) |
+
 
 ### 4.7 ALGO Mapping
 

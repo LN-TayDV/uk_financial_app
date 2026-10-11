@@ -115,7 +115,7 @@ So sánh kỳ theo 4 chế độ — COMPARE_2 (2 kỳ tùy chọn), YoY (cùng 
 | loadingState | — | ← | LOADING |
 | errorState | — | ← | ERROR + retry |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -134,6 +134,7 @@ So sánh kỳ theo 4 chế độ — COMPARE_2 (2 kỳ tùy chọn), YoY (cùng 
 | 11 | comparisonTitle #1 | BC-3 Time Spine | Page title anchor |
 | 12 | exportBtn #19 | Internal policy | XLSX export of comparison table (UC-TSX-004 stale ref) |
 | 13 | — (format row) | Internal policy | Nullable handling: valueA/valueB/delta/deltaPct/cagr/ttm nullable → "—" display; metricIds 1..8 validation |
+
 
 ### 4.7 ALGO Mapping
 

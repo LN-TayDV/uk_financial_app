@@ -118,7 +118,7 @@ Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack 
 | savedIndicator | — | ← | SAVED — brief success indicator |
 | errorState | — | ← | ERROR — save/load error + retry |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -136,6 +136,7 @@ Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack 
 | 10 | headerTitle #1 | — | Page title anchor |
 | 11 | loadingState #17 + savingIndicator #18 + savedIndicator #19 + errorState #20 | — | Async feedback states — LOADING/SAVING/SAVED/ERROR |
 | 12 | — (format row) | Internal policy | System default fallback 8Q RANGE khi chưa lưu; PresetPackVO createdAt/updatedAt timestamps |
+
 
 ### 4.7 ALGO Mapping
 

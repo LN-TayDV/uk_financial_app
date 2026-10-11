@@ -103,7 +103,7 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 | defaultCurrencyDropdown | `LocaleSettingsDTO.defaultCurrency: 'VND' \| 'USD'` | CurrencyVO | GET/PUT `/settings/sys/locale` |
 | saveBtn | `UpdateLocaleSettingsDTO { defaultCurrency }` | — | PUT `/settings/sys/locale` → broadcast GlobalLocaleChanged |
 
-### 4.6 Exceptions & ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -116,6 +116,7 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 | Internal policy | #14 `saveBtn`, #18 `broadcastIndicator` | BR-SYS107-05 | Locale change → broadcast to all screens (display re-render) |
 | Internal policy | #14 `saveBtn` | BR-SYS107-06 / BR-SYS107-07 | Locale change → PDF export formatting + SYS-101 DN name display format updated |
 | Regulation (pending verification) | #5–#7, #8–#10 | QCVN 102:2016/BTC + Thông tư 07/VBHN-BTC — **citation precision flagged** | SPEC cũ viện QCVN 102:2016/BTC (quy chuẩn định dạng ngày) + Thông tư 07/VBHN-BTC (định dạng tiền tệ trên BCTC) — 2 citations chưa được xác minh → pending step-5 verification; ISO 4217 verified |
+
 
 ### 4.7 ALGO Mapping
 

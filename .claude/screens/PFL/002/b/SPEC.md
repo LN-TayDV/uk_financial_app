@@ -142,13 +142,21 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 
 ### 4.6 Exceptions
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Currency immutable in EDIT | `UpdatePortfolioCommand` không có currency field | Currency hiển thị readonly | Tạo danh mục mới với currency khác (CREATE) |
-| ARCHIVED bị chặn khi có positions | BR-PFL002B-03 | Status select không cho ARCHIVED | Đóng/thanh lý positions trước (PFL-002c) |
-| Nested deposit/withdrawal dialogs | Domain §7 states DEPOSITING/WITHDRAWING | Dialog lồng trong modal edit | Thiết kế nested dialog ngay trong SPEC này (§4.3) |
-
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| titleText | UC-PFL002B-001 | mode-dependent title |
+| nameInput | UC-PFL002B-002 | `CreatePortfolioDTO.name` / `UpdatePortfolioDTO.name` |
+| descriptionInput | UC-PFL002B-002 | `CreatePortfolioDTO.description` / `UpdatePortfolioDTO.description` |
+| currencySelect | UC-PFL-001 | `CreatePortfolioDTO.currency` (CREATE only) |
+| statusSelect | UC-PFL002B-002 | `UpdatePortfolioDTO.status` (EDIT only) |
+| cashBalanceDisplay | UC-PFL002B-001 | `PortfolioEditDTO.cashBalance` (readonly) |
+| depositBtn / depositDialog | UC-PFL002B-003 | `DepositDTO.amount` / `DepositDTO.description` |
+| withdrawalBtn / withdrawalDialog | UC-PFL002B-004 | `WithdrawalDTO.amount` / `WithdrawalDTO.description` |
+| submitBtn | UC-PFL-001 / UC-PFL-003 | POST /api/portfolios · PUT /api/portfolios/:id |
+| cancelBtn / closeBtn | — | close modal |
+| loadingState / errorState | UC-PFL002B-001 | UI state only |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

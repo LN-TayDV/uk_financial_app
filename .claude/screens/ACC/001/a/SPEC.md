@@ -173,14 +173,26 @@ Mục tiêu: Cho phép nhà phân tích tài chính và quản lý tiền mặt 
 | trendResetZoomBtn | click | (client) | — | LOADED | — |
 
 ### 4.6 Exceptions
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| No Z-SUB subject list | Drill-down from HOM-001 provides account context; no local subject list needed | R08 not fully applied | Acceptable per SDL §VII T1 with external subject |
-| KPI strip in Z-SUB not Z-WORK | KPI provides context for Work (subject-level summary per R08) | Deviates from some SDL-A examples | Aligns with R08: Subject/Filter → Work hierarchy |
-| Tab content switching | Three tabs share same Z-WORK zone with different Z-AUX needs | Must preserve scroll/state per tab | Each tab maintains own filter state; Phân bổ/Xu hướng have minimal Z-AUX |
-| Period selector in Z-AUX not Z-CMD | Per R27, search/run/filter belongs in Work/Aux when serving Work | Differs from some dashboard patterns | Consistent with SDL: filter controls serve table/charts in Z-WORK |
 
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| KPI: Tiền vào | ALGO-001 | `CashFlowResponse.totalInflow` |
+| KPI: Tiền ra | ALGO-001 | `CashFlowResponse.totalOutflow` |
+| KPI: Cân đối | ALGO-001 | `CashFlowResponse.netFlow` |
+| KPI: Ngưỡng an toàn | ALGO-001 | `CashFlowResponse.safetyThreshold` |
+| KPI: Breach indicator | ALGO-001 | `CashFlowResponse.breachDate` |
+| Table: movementsTable | ALGO-001 | `CashFlowResponse.statements[]` |
+| Table: colCumulative | ALGO-001 + ALGO-010 | `CashFlowStatement.cumulative` |
+| Table: breachHighlight | ALGO-001 + ALGO-011 | `CashFlowStatement.isBreachDate` |
+| Tab: Phân bổ chart | ALGO-002 | `CategoryBreakdownVM.categories[]` |
+| Tab: Xu hướng chart | ALGO-003 | `CashTrendVM.points[]` |
+| Export button | ALGO-004 | `ExportPayload` (download) |
+| Drill-down from HOM | ALGO-005 | `DrillDownResult` (auto-scroll) |
+| Filter chips (status) | ALGO-001 | `CashFlowQuery.FilterByStatus` |
+| Chart view mode | ALGO-002 | `CategoryBreakdownVM.viewMode` |
+| Chart inflow/outflow toggle | ALGO-002 | `CategoryBreakdownVM.showInflowOutflow` |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

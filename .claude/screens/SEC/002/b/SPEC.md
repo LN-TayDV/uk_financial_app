@@ -132,14 +132,19 @@ LOADING STATE: Chart skeleton + loading indicator
 
 ### 4.6 Exceptions
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| LINE chart data | BR-SEC002B-05 | LINE dùng adjustedClose (điều chỉnh chia tách/cổ tức) | CANDLE/BAR dùng raw OHLC |
-| Empty period | Không có dữ liệu cho period | Chart rỗng | emptyChartState message |
-| Intraday 1D | BR-SEC002B-07 — minute-level data | ~78 points, 5m interval | Hiển thị tooltip theo phút |
-| Cache | BR-SEC002B-08 — Redis 15-min TTL | Dữ liệu có thể trễ ≤15 phút | Cache miss → query price_history |
-
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| priceChart (default LINE) | ALGO-SEC002B-001 | `PriceHistoryDTO[]` |
+| priceLine (LINE series) | ALGO-SEC002B-002 | `{ date, price }[]` (adjustedClose — BR-SEC002B-05) |
+| ohlcBars (CANDLE/BAR series) | ALGO-SEC002B-003 | `PriceHistoryVO[]` (open/high/low/close) |
+| volumeOverlay | ALGO-SEC002B-001 | `PriceHistoryDTO[].volume` |
+| chartTooltip | ALGO-SEC002B-001 | `PriceHistoryVO` (hovered bar: OHLCV) |
+| chartTypeSelector | UI config | `ChartConfigDTO.chartType` |
+| periodSelector | UI config | `ChartConfigDTO.period` |
+| volumeToggle | UI config | `ChartConfigDTO.showVolume` |
+| Adjustment factors (adjustedClose calc) | ALGO-SEC002B-004 | `{ date, factor }[]` (CorporateAction adjustment — BR-SEC002B-04) |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

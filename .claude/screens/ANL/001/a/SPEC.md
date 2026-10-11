@@ -158,11 +158,27 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 | retryBtn | click | retry failed requests | UC-ANL-001 | LOADING | — |
 
 ### 4.6 Exceptions
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| (none) | — | — | — |
 
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| KPI: Alpha | ALGO-ANL-001 | `PerformanceDTO.alpha` |
+| KPI: Beta | ALGO-ANL-001 | `PerformanceDTO.beta` |
+| KPI: Total Return | ALGO-ANL-001 | `PerformanceDTO.totalReturn` |
+| KPI: YTD | ALGO-ANL-001 | `PerformanceDTO.ytdReturn` |
+| Performance Chart | ALGO-ANL-001 | `PerformanceDTO.portfolioValues[]`, `benchmarkValues[]`, `dates[]` |
+| Holdings Table | ALGO-ANL-001 | `PerformanceDTO.holdings[]` |
+| Allocation Pie/Bar Chart | ALGO-ANL-002 | `AllocationDTO.bySector[]`, `byAssetClass[]`, `bySecurity[]` |
+| Allocation Breakdown Table | ALGO-ANL-002 | `AllocationDTO.bySector[]` (with drift) |
+| Risk Metrics Grid | ALGO-ANL-003 | `RiskDTO.volatility`, `var_95`, `sharpeRatio`, `maxDrawdown`, `sortinoRatio`, `trackingError`, `cvar_95`, `informationRatio`, `beta` |
+| Risk Distribution Chart | ALGO-ANL-003 | `RiskDTO` (returns distribution) |
+| Rebalance Summary | ALGO-ANL-004 | `RebalanceVM.driftSummary`, `proposedTrades[]` |
+| Portfolio Selector | ALGO-ANL-005 | `Portfolio[]` |
+| Period Buttons | ALGO-ANL-001 | `PerformanceRequest.period` |
+| Refresh Button | ALGO-ANL-001/002/003 | All three DTOs |
+| Export Button | ALGO-ANL-005 | `ExportPayload` (download) |
+| Rebalance Button | ALGO-ANL-004 | Navigate to ANL-002 |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

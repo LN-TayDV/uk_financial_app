@@ -139,11 +139,31 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 | retryBtn | click | refetch | GET /api/accounts/:id + transactions | LOADING | ACC002A_28 |
 
 ### 4.6 Exceptions
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Duplicate Z-CMD bar at bottom (removed) | Mirror top actions for long tables | Two [PRI Nạp tiền]/[PRI Rút tiền] bars | Single Z-CMD at TOP kept per SDL R06 |
 
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Balance Card: Tiền khả dụng | ALGO-001 | `AccountSummary.availableBalance` |
+| Balance Card: Tiền đang xử lý | ALGO-001 | `AccountSummary.pendingBalance` |
+| Balance Card: Tổng số dư | ALGO-001 | `AccountSummary.totalBalance` |
+| Account Info: Số tài khoản | ALGO-001 | `AccountSummary.accountNumber` |
+| Account Info: Ngân hàng | ALGO-001 | `AccountSummary.bankName` |
+| Account Info: Loại tài khoản | ALGO-001 | `AccountSummary.type` |
+| Table: transactions | ALGO-001 | `Transaction[]` |
+| Table: colDate | ALGO-001 | `Transaction.createdAt` |
+| Table: colType | ALGO-001 | `Transaction.type` |
+| Table: colAmount | ALGO-001 | `Transaction.amount` |
+| Table: colFee | ALGO-001 | `Transaction.fee` |
+| Table: colNet | ALGO-001 | `Transaction.netAmount` |
+| Table: colStatus | ALGO-001 | `Transaction.status` |
+| Filter: Kỳ | ALGO-003 | `TransactionFilters.periodId` |
+| Filter: Loại | ALGO-003 | `TransactionFilters.type` |
+| Filter: Tìm kiếm | ALGO-003 | `TransactionFilters.reference` |
+| Pagination | ALGO-001 | `pagination` |
+| Deposit Button | ALGO-002 | `POST /api/accounts/:id/deposit` |
+| Withdraw Button | ALGO-002 | `POST /api/accounts/:id/withdraw` |
+| Back Button | ALGO-004 | `UC-ACC-002` (navigate back) |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

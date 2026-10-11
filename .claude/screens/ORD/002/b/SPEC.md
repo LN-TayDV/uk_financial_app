@@ -109,11 +109,19 @@ Modal tạo lệnh BUY hoặc SELL — nhập mã CK, số lượng, giá (LIMIT
 
 ### 4.6 Exceptions
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| — | — | — | — |
-
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| sideRadio | ALGO-ORD002b-003 | `CreateOrderDTO.side` |
+| symbolInput / autocomplete | ALGO-ORD002b-004 | `CreateOrderDTO.securityId` |
+| orderTypeRadio | ALGO-ORD002b-007 | `CreateOrderDTO.orderType` |
+| quantityInput | ALGO-ORD002b-008 | `CreateOrderDTO.quantity` |
+| priceInput | ALGO-ORD002b-009 | `CreateOrderDTO.price` |
+| computedSummary | ALGO-ORD002b-010/011 | qty × price; fee 0.3% |
+| portfolioSelect | ALGO-ORD002b-006 | `CreateOrderDTO.portfolioId` |
+| submitBtn / cancelBtn / closeBtn | ALGO-ORD002b-002/013 | POST /api/orders / close modal |
+| loadingSpinner / errorBanner | ALGO-ORD002b-015 | UI state only |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

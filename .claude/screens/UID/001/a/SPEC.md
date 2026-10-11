@@ -173,7 +173,7 @@ Spatial grammar: spacing `--uk-app-gap: 15px` (section gaps); section padding 20
 | loadingState | — | ← | LOADING — skeleton loaders 3 zones |
 | errorState | — | ← | ERROR — message + Retry, no partial data |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -193,6 +193,7 @@ Spatial grammar: spacing `--uk-app-gap: 15px` (section gaps); section padding 20
 | 20 | copyFormulaBtn | COMMAND | Copy formula to clipboard | ExplainDTO.formula | UC-UID-001 | LOADED | Click → copy | — |
 | 21 | loadingState | FEEDBACK | KPI explain loading | — | UC-UID-001 | LOADING | — | — |
 | 22 | errorState | FEEDBACK | Error message | — | UC-UID-001 | ERROR | — + retry | — |
+
 
 ### 4.7 ALGO Mapping
 

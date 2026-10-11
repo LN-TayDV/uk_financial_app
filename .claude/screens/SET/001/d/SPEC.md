@@ -140,7 +140,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | revokeAllSessionsBtn | click | POST revoke-all | UC-SET001D-008 revokeAllSessions | LOADED | `AllSessionsRevoked` |
 | retryBtn | click | refetch | UC-SET001D-001/006 | LOADING | — |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -154,6 +154,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | sessionsTable | ALGO-SET001D-006 getSessions | `SessionDTO[]` |
 | revokeSessionBtn | ALGO-SET001D-007 revokeSession | `SessionDTO.id` → `void` |
 | revokeAllSessionsBtn | ALGO-SET001D-008 revokeAllSessions | `{ exceptSessionId }` → `void` |
+
 
 ### 4.7 ALGO Mapping
 

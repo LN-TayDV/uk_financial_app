@@ -124,7 +124,7 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 | harvestBtn | executeHarvest(lotId, replacementSecurityId) | — | UC-TAX-006 |
 | exportBtn | export CSV | — | UC-TAX-003 |
 
-### 4.6 Exceptions & ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -138,6 +138,7 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 | Internal policy | #11 `lotsTable` | FIFO close unless specific ID | Internal policy | BR-TAX-005 — lot closing order |
 | Internal policy | #4 `kpiRealizedGains`, #5 `kpiUnrealizedGains` | Short-term losses offset short-term gains first; long-term offsets long-term | Internal policy | BR-TAX-006 — offset ordering |
 | Internal policy | #6 `kpiPaidTax` | outstandingTax = taxLiabilities − paidTax | Internal policy | Tax payment tracking (TaxPayment entity) |
+
 
 ### 4.7 ALGO Mapping
 

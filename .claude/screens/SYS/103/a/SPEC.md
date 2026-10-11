@@ -96,7 +96,7 @@
 | accountOption / accountOptionLabel | `CashFlowAccountVO[]` (id, bankName + accountNumber) | SET-CF-01 (read-only) | GET `/settings/cf/accounts` |
 | saveBtn | `UpdateBankDefaultSettingsDTO { defaultAccountId }` | — | PUT `/settings/sys/bank-default` |
 
-### 4.6 Exceptions & ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -108,6 +108,7 @@
 | Internal policy | #3 `defaultAccountDropdown` | BR-SYS103-01 | defaultAccountId phải tồn tại trong SET-CF-01 account list (CRITICAL) |
 | Internal policy | #6 `emptyAccountsWarning`, #7 `emptyAccountsLink` | BR-SYS103-02 | SET-CF-01 rỗng → empty state + link (WARNING) |
 | Internal policy | #3 `defaultAccountDropdown` → CF-01 | BR-SYS103-03 | Thay đổi defaultAccountId → CF-01 hiển thị TK mới ngay (WARNING) |
+
 
 ### 4.7 ALGO Mapping
 

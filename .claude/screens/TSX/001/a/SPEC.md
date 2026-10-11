@@ -131,7 +131,7 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 
 > *UC-TSX-007 referenced by domain §6.1 #27 but **not defined** in domain Use Cases section (only UC-TSX-001..006 exist) — domain gap flagged for step-2.
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -155,6 +155,7 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 | 16 | brushChart #18 | Internal policy | BrushRangeSelected event → lọc cột bảng |
 | 17 | exportBtn #26 | Internal policy | UC-TSX-004 — client export bảng hiển thị |
 | 18 | saveViewBtn #27 | Internal policy | ViewSaved event → favorite view cho TSX-101 (UC-TSX-007 pending step-2) |
+
 
 ### 4.7 ALGO Mapping
 

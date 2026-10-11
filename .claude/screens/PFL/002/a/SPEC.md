@@ -131,11 +131,32 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 
 ### 4.6 Exceptions
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Tab Vị thế / Giao dịch | Child screen SPEC (PFL-002c / PFL-002d) | Tab content được thiết kế trong SPEC riêng | Tab bar host ở screen này |
-
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Header: Back Button | ALGO-PFL-001 | Navigate to PFL-001 |
+| Header: Edit Button | ALGO-PFL-002 | `UC-PFL-003` (open PFL-002b) |
+| Header: Delete Button | ALGO-PFL-002 | `DELETE /api/portfolios/:id` |
+| KPI: Tổng NAV | ALGO-PFL-003 | `PortfolioDetailDTO.totalValue` (BC-14) |
+| KPI: Lãi/Lỗ | ALGO-PFL-003 | `PortfolioDetailDTO.totalGainLoss` (BC-14) |
+| KPI: Tổng lợi nhuận | ALGO-PFL-004 | `PerformanceMetricsDTO.totalReturn` (BC-15) |
+| KPI: % Lợi nhuận | ALGO-PFL-004 | `PerformanceMetricsDTO.totalReturnPercent` (BC-15) |
+| Performance KPIs (Tab Tổng quan) | ALGO-PFL-004 | `PerformanceMetricsDTO` (all fields) |
+| Portfolio Value Chart | ALGO-PFL-004 | `PerformanceMetricsDTO` (time-series) |
+| Period Buttons | ALGO-PFL-004 | `PerformanceRequest.period` |
+| Recent Activity Table | ALGO-PFL-005 | `TransactionDTO[]` (recent) |
+| Tab: Vị thế - Add Position | ALGO-PFL-006 | `UC-PFL-006` (open Position Modal) |
+| Tab: Vị thế - Positions Table | ALGO-PFL-007 | `PositionDTO[]` |
+| Tab: Vị thế - Position Actions | ALGO-PFL-006 | `UC-PFL-007` (Edit), `UC-PFL-008` (Delete) |
+| Tab: Giao dịch - Filter | ALGO-PFL-005 | `TransactionFilters.type` |
+| Tab: Giao dịch - Transactions Table | ALGO-PFL-005 | `TransactionDTO[]` |
+| Tab: Phân bổ - Pie/Bar Chart | ALGO-PFL-008 | `AllocationDTO.bySector[]` / `byAssetClass[]` |
+| Tab: Phân bổ - Allocation Table | ALGO-PFL-008 | `AllocationDTO.bySector[]` (with drift) |
+| Portfolio Detail Load | ALGO-PFL-003 | `GET /api/portfolios/:id` → `PortfolioDetailDTO` |
+| Positions Load | ALGO-PFL-007 | `GET /api/portfolios/:id/positions` → `PositionDTO[]` |
+| Transactions Load | ALGO-PFL-005 | `GET /api/portfolios/:id/transactions` → `TransactionDTO[]` |
+| Performance Load | ALGO-PFL-004 | `GET /api/portfolios/:id/performance` → `PerformanceMetricsDTO` |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

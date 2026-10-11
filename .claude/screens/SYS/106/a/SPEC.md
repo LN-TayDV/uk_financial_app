@@ -104,7 +104,7 @@ Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ fil
 | dateExampleDisplay / numberExampleDisplay / currencyExampleDisplay / previewPanel | computed — `previewLocaleOutput(locale, sampleNumber, sampleDate)` | domain §8 (pure function) | none (client-computed) |
 | saveBtn | `UpdateLocaleDataDTO` | — | PUT `/settings/sys/locale-data` |
 
-### 4.6 Exceptions & ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -127,6 +127,7 @@ Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ fil
 | 15 | saveBtn | COMMAND | saveLocaleData + refreshLocaleCache | domain §8 + BR-SYS-106-10 | UpdateLocaleDataDTO | EDITING | Click → validate (ALGO-SYS-106-002) → save | BC-1 |
 | 16 | cancelBtn | COMMAND | DiscardChanges | — | — | EDITING | Click → discard → LOADED | — |
 | 17 | errorState | FEEDBACK | ValidationResult[] / LOCALE_FILE_INVALID | domain §8 validateLocaleFormat + ALGO-SYS-106-001 | — | ERROR | — + retry | — |
+
 
 ### 4.7 ALGO Mapping
 

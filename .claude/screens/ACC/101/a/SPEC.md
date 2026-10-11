@@ -96,11 +96,17 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 | backBtn | click | navigate | — | ACC-002a | — |
 
 ### 4.6 Exceptions
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| (none) | — | — | — |
 
 ### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| accountContext | ALGO-011 | `AccountSettingsDto.accountId` |
+| dailyDepositLimit | ALGO-004 | `AccountSettingsDto.dailyDepositLimit` |
+| dailyWithdrawLimit | ALGO-004 | `AccountSettingsDto.dailyWithdrawLimit` |
+| email/SMS toggles | ALGO-004 | `AccountSettingsDto.notifications.*` |
+| largeBalanceThreshold | ALGO-004 | `AccountSettingsDto.notifications.largeBalanceThreshold` |
+| saveBtn | ALGO-004 | `PUT /api/acc/settings` → `UpdateSettingsResponse` |
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

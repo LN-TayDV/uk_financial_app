@@ -109,13 +109,14 @@ Tab phân tích biến động trên ma trận chỉ tiêu — hiển thị Δ% 
 | drillDownCell | drilldownCell(matrixId, periodIndex, metricId) | → | DrilldownTriggered event → VarianceBreakdown — BR-TSX-002b-09/20 |
 | drilldownPanel | VarianceBreakdown | ← | currentValue/priorValue/absoluteChange/percentageChange/intensity |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
 | Source | Data | Consumer |
 |---|---|---|
 | Parent TSX-002/a | MatrixResponse.periods + MatrixResponse.rows[].cells | loadVarianceMatrix (client) |
+
 
 ### 4.7 ALGO Mapping
 

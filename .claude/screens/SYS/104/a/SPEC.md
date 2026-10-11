@@ -108,7 +108,7 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 | defaultMatrixBadge | `PermissionMatrixDTO.defaultMatrix: boolean` | PermissionMatrix | GET `/settings/sys/permissions` |
 | saveBtn / restoreBtn | `UpdatePermissionMatrixDTO { permissions[] }` / restore command | — | PUT `/settings/sys/permissions` |
 
-### 4.6 Exceptions & ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -122,6 +122,7 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 | Internal policy | #6 `matrixCell` (GD column) | BR-SYS104-03 | GD cannot EDIT DATA, SET-* — read-only (WARNING) |
 | Internal policy | #6 `matrixCell` | BR-SYS104-04 / BR-SYS104-05 / BR-SYS104-06 | Toggle cycles NONE→VIEW→EDIT→NONE; HOME always VIEW all roles; CFO EDIT on CFO-* only (WARNING) |
 | Regulation | #2 `matrixTable` (all items) | Nghị định 17/2022/NĐ-CP (bổ sung NĐ 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân) | Access control / kiểm soát truy cập trong nguyên tắc bảo vệ dữ liệu — **citation precision flagged**: SPEC cũ viện "Điều 22: Yêu cầu RBAC cho hệ thống thông tin tài chính" — điều khoản cụ thể chưa được xác minh; Thông tư 13/2023/TT-BTC citation cũng chưa xác minh — pending step-5 verification |
+
 
 ### 4.7 ALGO Mapping
 

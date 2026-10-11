@@ -116,7 +116,7 @@ Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổ
 | staleWarningBanner | FreshnessReport.stalePairs | ← | age > 24h (BR-TSX-001b-01/14) — ALGO-TSX-001b-004 |
 | lastRefreshLabel | CurrencyView.refreshedAt | ← | — |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -126,6 +126,7 @@ Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổ
 | 21 | lastRefreshLabel | DISPLAY | CurrencyView.refreshedAt | CurrencyView.refreshedAt | loadCurrencyView | LOADED | — | — |
 | 22 | loadingState | FEEDBACK | FX rates loading | — | loadCurrencyView | LOADING | — | — |
 | 23 | errorState | FEEDBACK | Error message | — | loadCurrencyView | ERROR | — + retry | — |
+
 
 ### 4.7 ALGO Mapping
 

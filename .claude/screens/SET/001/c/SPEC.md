@@ -117,7 +117,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | restoreDefaultsBtn | click | PUT bulk defaults | UC-SET001C-003 updateNotificationPreferences | TOGGLING → LOADED | `NotificationSettingToggled` |
 | retryBtn | click | refetch | UC-SET001C-001 getNotificationPreferences | LOADING | `NotificationSettingsLoaded` |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -127,6 +127,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | Each toggle (save) | ALGO-SET001C-002 toggleNotificationPreference | `ToggleNotificationDTO { key, value }` → `NotificationPreferencesDTO` |
 | Restore defaults | ALGO-SET001C-003 updateNotificationPreferences | `UpdateNotificationPreferencesDTO` → `NotificationPreferencesDTO` |
 | smsOptToggle disabled state | BR-SET001C-01 | `NotificationPreferencesDTO.smsOtp = true` (constant) |
+
 
 ### 4.7 ALGO Mapping
 

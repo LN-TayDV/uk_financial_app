@@ -134,7 +134,7 @@ Xem báo cáo thuế theo năm — tổng hợp giá bán chứng khoán và thu
 | exportPdfBtn | GET /api/tax/report/{reportId}/export/pdf | → | UC-TAX002A-003 → TaxReportExported |
 | exportXlsxBtn | GET /api/tax/report/{reportId}/export/xlsx | → | UC-TAX002A-004 → TaxReportExported |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -148,6 +148,7 @@ Xem báo cáo thuế theo năm — tổng hợp giá bán chứng khoán và thu
 | 6 | taxLotsTable #11 | BC-12 / internal policy | Scope filters: listed-only (BR-TAX002A-02), closed-only (BR-TAX002A-03/07); wash sale disallowance (BR-TAX002A-04) |
 | 7 | exportPdfBtn #20 + exportXlsxBtn #21 | BC-12 / internal policy | Export artifacts for tax filing submission |
 | 8 | — (regulation row) | TT 111/2013/TT-BTC | Điều 11.b.2: TNCN 0.1% trên tổng giá trị bán chứng khoán (verified via CORRECTION 2026-10-06); Điều 10: holding term classification |
+
 
 ### 4.7 ALGO Mapping
 

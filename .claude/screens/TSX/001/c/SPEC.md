@@ -111,7 +111,7 @@ Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KP
 | progressIndicator | ExportJob progress | ← | EXPORTING state (BR-TSX-001c-19) |
 | emptyDataWarning | empty-range detection | ← | empty file with headers only (BR-TSX-001c-18) |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -129,6 +129,7 @@ Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KP
 | 10 | — (format spec row) | OOXML / RFC 4180 / PDF / JSON | EXCEL .xlsx OOXML multi-sheet (BR-TSX-001c-12), CSV UTF-8 BOM (BR-TSX-001c-09), PDF A4 landscape frozen header (BR-TSX-001c-10/20), JSON ISO 8601 (BR-TSX-001c-11) |
 | 11 | — (data typing row) | Internal policy | BR-TSX-001c-16: numeric values stored as numbers not text in EXCEL |
 | 12 | — (row limit row) | Internal policy | BR-TSX-001c-13: truncate with warning when exceeding format maxRows (PDF 1000 / EXCEL 65536 / CSV unlimited) |
+
 
 ### 4.7 ALGO Mapping
 

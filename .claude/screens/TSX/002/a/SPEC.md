@@ -110,7 +110,7 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 | certifiedBadge | MatrixResponse.certified | ← | GOV-001 KPI freeze |
 | exportBtn | Client XLSX | → | MatrixExport — export full matrix |
 
-### 4.6 Exceptions + ALGO Mapping
+### 4.6 Exceptions
 
 ### 4.7 ALGO Mapping
 
@@ -130,6 +130,7 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 | 12 | exportBtn #17 | Internal policy | MatrixExport — export full matrix ra Excel |
 | 13 | heatmapTable #5 | Internal policy | Metric × period matrix — batch query (series_id batch) |
 | 14 | heatmapTitle #1 + loadingState #18 + errorState #19 | Internal policy | Page chrome + feedback states |
+
 
 ### 4.7 ALGO Mapping
 
