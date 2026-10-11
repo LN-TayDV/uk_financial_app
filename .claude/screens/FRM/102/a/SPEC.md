@@ -304,39 +304,39 @@ interface TestHistoryDTO {
 
 > Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | headerTitle | display | PageTitle | — | UC-FRM-105 | static |
-| 2 | formulaSelector | select | Formula | TestSuiteDTO.maCongThuc | UC-FRM-105 | loaded | select |
-| 3 | testCaseList | list | TestCase[] | TestSuiteDTO.testCases[] | UC-FRM-105 | loading → loaded | — |
-| 4 | testCaseCard | container | TestCase | TestCaseDTO | UC-FRM-105 | loaded | click → select |
-| 5 | caseNameText | text | TenCase | TestCaseDTO.tenCase | UC-FRM-105 | loaded | — |
-| 6 | inputTable | table | GiaTriInput | TestCaseDTO.giaTriInput | UC-FRM-105 | loading → loaded | — |
-| 7 | inputRow | table-row | BienSoInput | GiaTriInput[key] | UC-FRM-105 | loaded | — |
-| 8 | colVarName | table-col | MaBienSo | GiaTriInput key | UC-FRM-105 | loaded | — |
-| 9 | colInputValue | table-col | GiaTriInput | GiaTriInput value | UC-FRM-105 | loaded | edit |
-| 10 | expectedInputField | input | GiaTriExpected | TestCaseDTO.giaTriExpected | UC-FRM-105 | loaded | edit |
-| 11 | toleranceInputField | input | Tolerance | TestCaseDTO.tolerance | UC-FRM-105 | loaded | edit |
-| 12 | tolerancePctToggle | toggle | ToleranceType | TestCaseDTO.tolerancePct | UC-FRM-105 | loaded | select |
-| 13 | runTestBtn | button | Command | — | UC-FRM-105 | loaded | click → execute |
-| 14 | resultBadge | badge | KetQuaTest | TestResultDTO.result | UC-FRM-105 | loaded | PASS/FAIL/WARN/INCONCLUSIVE |
-| 15 | actualValueDisplay | display | ActualResult | TestResultDTO.actual | UC-FRM-105 | loaded | — |
-| 16 | expectedValueDisplay | display | GiaTriExpected | TestResultDTO.giaTriExpected | UC-FRM-105 | loaded | — |
-| 17 | diffDisplay | text | DiffPct | TestResultDTO.diffPct | UC-FRM-105 | loaded | — |
-| 18 | errorMessageDisplay | display | ErrorMessage | TestResultDTO.error.message | UC-FRM-105 | loaded | — |
-| 19 | runBatchBtn | button | Command | — | UC-FRM-108 | loaded | click → batch |
-| 20 | batchSummary | display | BatchSummary | BatchTestResultDTO | UC-FRM-108 | loading → loaded | — |
-| 21 | passCountDisplay | text | PassCount | BatchTestResultDTO.passCount | UC-FRM-108 | loaded | — |
-| 22 | failCountDisplay | text | FailCount | BatchTestResultDTO.failCount | UC-FRM-108 | loaded | — |
-| 23 | warnCountDisplay | text | WarnCount | BatchTestResultDTO.warnCount | UC-FRM-108 | loaded | — |
-| 24 | totalCountDisplay | text | TotalCount | BatchTestResultDTO.totalCases | UC-FRM-108 | loaded | — |
-| 25 | batchResultsTable | table | BatchResults | BatchTestResultDTO.results[] | UC-FRM-108 | loaded | — |
-| 26 | failDetailList | list | FailDetail | TestResultDTO[] (fail) | UC-FRM-108 | loaded | — |
-| 27 | saveTestBtn | button | Command | — | UC-FRM-106 | loaded | click → save |
-| 28 | compareBtn | button | Command | — | UC-FRM-108 | loaded | click → compare |
-| 29 | compareTable | table | CompareOutput | VersionComparison[] | UC-FRM-108 | loading → loaded | — |
-| 30 | compareChart | chart | CompareOutput | VersionComparison[] | UC-FRM-108 | loading → loaded | — |
-| 31 | regressionWarning | banner | WarningBanner | — | UC-FRM-108 | loaded | shown on FAIL |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | headerTitle | display | PageTitle | — | — | UC-FRM-105 | static |
+| 2 | formulaSelector | select | Formula | TestSuiteDTO.maCongThuc | — | UC-FRM-105 | loaded | select |
+| 3 | testCaseList | list | TestCase[] | TestSuiteDTO.testCases[] | — | UC-FRM-105 | loading → loaded | — |
+| 4 | testCaseCard | container | TestCase | TestCaseDTO | — | UC-FRM-105 | loaded | click → select |
+| 5 | caseNameText | text | TenCase | TestCaseDTO.tenCase | — | UC-FRM-105 | loaded | — |
+| 6 | inputTable | table | GiaTriInput | TestCaseDTO.giaTriInput | — | UC-FRM-105 | loading → loaded | — |
+| 7 | inputRow | table-row | BienSoInput | GiaTriInput[key] | — | UC-FRM-105 | loaded | — |
+| 8 | colVarName | table-col | MaBienSo | GiaTriInput key | — | UC-FRM-105 | loaded | — |
+| 9 | colInputValue | table-col | GiaTriInput | GiaTriInput value | — | UC-FRM-105 | loaded | edit |
+| 10 | expectedInputField | input | GiaTriExpected | TestCaseDTO.giaTriExpected | — | UC-FRM-105 | loaded | edit |
+| 11 | toleranceInputField | input | Tolerance | TestCaseDTO.tolerance | — | UC-FRM-105 | loaded | edit |
+| 12 | tolerancePctToggle | toggle | ToleranceType | TestCaseDTO.tolerancePct | — | UC-FRM-105 | loaded | select |
+| 13 | runTestBtn | button | Command | — | — | UC-FRM-105 | loaded | click → execute |
+| 14 | resultBadge | badge | KetQuaTest | TestResultDTO.result | — | UC-FRM-105 | loaded | PASS/FAIL/WARN/INCONCLUSIVE |
+| 15 | actualValueDisplay | display | ActualResult | TestResultDTO.actual | — | UC-FRM-105 | loaded | — |
+| 16 | expectedValueDisplay | display | GiaTriExpected | TestResultDTO.giaTriExpected | — | UC-FRM-105 | loaded | — |
+| 17 | diffDisplay | text | DiffPct | TestResultDTO.diffPct | — | UC-FRM-105 | loaded | — |
+| 18 | errorMessageDisplay | display | ErrorMessage | TestResultDTO.error.message | — | UC-FRM-105 | loaded | — |
+| 19 | runBatchBtn | button | Command | — | — | UC-FRM-108 | loaded | click → batch |
+| 20 | batchSummary | display | BatchSummary | BatchTestResultDTO | — | UC-FRM-108 | loading → loaded | — |
+| 21 | passCountDisplay | text | PassCount | BatchTestResultDTO.passCount | — | UC-FRM-108 | loaded | — |
+| 22 | failCountDisplay | text | FailCount | BatchTestResultDTO.failCount | — | UC-FRM-108 | loaded | — |
+| 23 | warnCountDisplay | text | WarnCount | BatchTestResultDTO.warnCount | — | UC-FRM-108 | loaded | — |
+| 24 | totalCountDisplay | text | TotalCount | BatchTestResultDTO.totalCases | — | UC-FRM-108 | loaded | — |
+| 25 | batchResultsTable | table | BatchResults | BatchTestResultDTO.results[] | — | UC-FRM-108 | loaded | — |
+| 26 | failDetailList | list | FailDetail | TestResultDTO[] (fail) | — | UC-FRM-108 | loaded | — |
+| 27 | saveTestBtn | button | Command | — | — | UC-FRM-106 | loaded | click → save |
+| 28 | compareBtn | button | Command | — | — | UC-FRM-108 | loaded | click → compare |
+| 29 | compareTable | table | CompareOutput | VersionComparison[] | — | UC-FRM-108 | loading → loaded | — |
+| 30 | compareChart | chart | CompareOutput | VersionComparison[] | — | UC-FRM-108 | loading → loaded | — |
+| 31 | regressionWarning | banner | WarningBanner | — | — | UC-FRM-108 | loaded | shown on FAIL |
 | 32 | deepLinkBackBtn | button | Command | — | — | loaded | click → FRM-002 |
 | 33 | testHistoryList | list | TestHistory | TestHistoryDTO[] | UC-FRM-108 | loading → loaded | — |
 | 34 | historyEntry | list-item | TestHistoryEntry | TestHistoryDTO | UC-FRM-108 | loaded | — |

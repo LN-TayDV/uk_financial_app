@@ -278,31 +278,31 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Open items title | — | — | LOADED |
-| 2 | arTab / apTab | tab strip | AR/AP selector | `ARAPQuery.type` | UC-DATA-04 | LOADED |
-| 3 | asOfSelector | date input | Snapshot date | `ARAPQuery.asOf` | UC-DATA-04 | LOADED |
-| 4 | importBtn | button [PRI] | Import | — | UC-DATA-04 | IMPORTING |
-| 5 | previewBtn | button [SEC] | Preview buckets | — | UC-DATA-04 | PREVIEWING |
-| 6 | publishBtn | button [PRI] | Publish draft | — | UC-DATA-04 | PUBLISHING |
-| 7 | exportErrorBtn | button [SEC] | Export error rows | — | UC-DATA-04 | LOADED |
-| 8 | openAparBtn | button [NAV] | Open APAR insight | — | — | LOADED (Đủ) |
-| 9 | totalOpen | KPI money | Total outstanding | `ARAPSummaryDTO.totalOutstanding` | UC-DATA-04 | LOADED |
-| 10 | itemCount | KPI số | Item count | `ARAPSummaryDTO.itemCount` | UC-DATA-04 | LOADED |
-| 11 | errorCount | KPI số | Validation errors | — | — | LOADED |
-| 12 | openItemGrid | table | Open items | `OpenItemDTO[]` | UC-DATA-04 | LOADED |
-| 13 | itemRow | row | Single item | `OpenItemDTO` | — | LOADED |
-| 14 | invoiceId | column text | Invoice ID | `OpenItemDTO.openItemId` | — | LOADED |
-| 15 | doiTac | column text | Counterparty | `OpenItemDTO.tenDoiTuong` | — | LOADED |
-| 16 | ngayPhatHanh | column date | Issue date | `OpenItemDTO` (input map) | — | LOADED |
-| 17 | hanThanhToan | column date | Due date | `OpenItemDTO.hanTra` | — | LOADED |
-| 18 | soTienGoc | column money | Original amount | — | — | LOADED |
-| 19 | soTienConNo | column money | Outstanding | `OpenItemDTO.soTienConNo` | — | LOADED |
-| 20 | quaHanNgay | column số | Days overdue | `OpenItemDTO.soNgayQuaHan` | — | LOADED |
-| 21 | bucketBadge | column badge | Aging bucket | `OpenItemDTO.bucket` | — | LOADED |
-| 22 | earTag | hidden | EAR tag | `OpenItemDTO.earTag` | — | LOADED |
-| 23 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Open items title | — | — | — | LOADED |
+| 2 | arTab / apTab | tab strip | AR/AP selector | `ARAPQuery.type` | — | UC-DATA-04 | LOADED |
+| 3 | asOfSelector | date input | Snapshot date | `ARAPQuery.asOf` | — | UC-DATA-04 | LOADED |
+| 4 | importBtn | button [PRI] | Import | — | — | UC-DATA-04 | IMPORTING |
+| 5 | previewBtn | button [SEC] | Preview buckets | — | — | UC-DATA-04 | PREVIEWING |
+| 6 | publishBtn | button [PRI] | Publish draft | — | — | UC-DATA-04 | PUBLISHING |
+| 7 | exportErrorBtn | button [SEC] | Export error rows | — | — | UC-DATA-04 | LOADED |
+| 8 | openAparBtn | button [NAV] | Open APAR insight | — | — | — | LOADED (Đủ) |
+| 9 | totalOpen | KPI money | Total outstanding | `ARAPSummaryDTO.totalOutstanding` | — | UC-DATA-04 | LOADED |
+| 10 | itemCount | KPI số | Item count | `ARAPSummaryDTO.itemCount` | — | UC-DATA-04 | LOADED |
+| 11 | errorCount | KPI số | Validation errors | — | — | — | LOADED |
+| 12 | openItemGrid | table | Open items | `OpenItemDTO[]` | — | UC-DATA-04 | LOADED |
+| 13 | itemRow | row | Single item | `OpenItemDTO` | — | — | LOADED |
+| 14 | invoiceId | column text | Invoice ID | `OpenItemDTO.openItemId` | — | — | LOADED |
+| 15 | doiTac | column text | Counterparty | `OpenItemDTO.tenDoiTuong` | — | — | LOADED |
+| 16 | ngayPhatHanh | column date | Issue date | `OpenItemDTO` (input map) | — | — | LOADED |
+| 17 | hanThanhToan | column date | Due date | `OpenItemDTO.hanTra` | — | — | LOADED |
+| 18 | soTienGoc | column money | Original amount | — | — | — | LOADED |
+| 19 | soTienConNo | column money | Outstanding | `OpenItemDTO.soTienConNo` | — | — | LOADED |
+| 20 | quaHanNgay | column số | Days overdue | `OpenItemDTO.soNgayQuaHan` | — | — | LOADED |
+| 21 | bucketBadge | column badge | Aging bucket | `OpenItemDTO.bucket` | — | — | LOADED |
+| 22 | earTag | hidden | EAR tag | `OpenItemDTO.earTag` | — | — | LOADED |
+| 23 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 23 items. Status: PASS (≥10).**
 

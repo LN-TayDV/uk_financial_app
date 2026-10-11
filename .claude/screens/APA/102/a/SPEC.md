@@ -288,30 +288,30 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§10 items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | APAR settings title | — | — | LOADED |
-| 2 | freshMaxDays | input integer | Stale threshold FRESH | `staleThresholds.freshMaxDays` | UC-APA-102 | LOADED/DIRTY |
-| 3 | warningMaxDays | input integer | Stale threshold WARNING | `staleThresholds.warningMaxDays` | UC-APA-102 | LOADED/DIRTY |
-| 4 | staleMaxDays | input integer | Stale threshold STALE | `staleThresholds.staleMaxDays` | UC-APA-102 | LOADED/DIRTY |
-| 5 | orderWarning | display | Threshold ordering rule | — | — | DIRTY (BR-102-01) |
-| 6 | agingBucketsTable | table | Aging bucket catalog | `agingBuckets[]` | UC-APA-102 | LOADED/DIRTY |
-| 7 | bucketMinDays | table cell | Bucket min days | `agingBuckets[].minDays` | UC-APA-102 | LOADED/DIRTY |
-| 8 | bucketMaxDays | table cell | Bucket max days | `agingBuckets[].maxDays` | UC-APA-102 | LOADED/DIRTY |
-| 9 | dashboardBadge | switch | Notification pref | `notificationSettings.dashboardBadge` | UC-APA-102 | LOADED/DIRTY |
-| 10 | emailOnBreach | switch | Notification pref | `notificationSettings.emailOnBreach` | UC-APA-102 | LOADED/DIRTY |
-| 11 | recipients | input text | Notification recipients | `notificationSettings.recipients` | UC-APA-102 | LOADED/DIRTY |
-| 12 | defaultCreditLimit | input money | Default credit limit | `defaultParameters.defaultCreditLimit` | UC-APA-102 | LOADED/DIRTY |
-| 13 | defaultPaymentDays | input integer | Default payment days | `defaultParameters.defaultPaymentDays` | UC-APA-102 | LOADED/DIRTY |
-| 14 | saveBtn | button [PRI] | Save command | — | UC-APA-102 | DIRTY → SAVING |
-| 15 | resetBtn | button [SEC] | Reset command | — | UC-APA-102 | LOADED → CONFIRMING |
-| 16 | cancelBtn | button [Cancel] | Revert command | — | — | DIRTY |
-| 17 | backBtn | button [NAV] | Navigate back | — | — | LOADED |
-| 18 | confirmDialog | dialog | Reset confirmation | — | — | CONFIRMING |
-| 19 | savingIndicator | spinner | Save in-flight | — | UC-APA-102 | SAVING |
-| 20 | successToast | toast | Save success | — | UC-APA-102 | SAVED |
-| 21 | errorState | banner | Load/save failure | — | UC-APA-102 | ERROR |
-| 22 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | APAR settings title | — | — | — | LOADED |
+| 2 | freshMaxDays | input integer | Stale threshold FRESH | `staleThresholds.freshMaxDays` | — | UC-APA-102 | LOADED/DIRTY |
+| 3 | warningMaxDays | input integer | Stale threshold WARNING | `staleThresholds.warningMaxDays` | — | UC-APA-102 | LOADED/DIRTY |
+| 4 | staleMaxDays | input integer | Stale threshold STALE | `staleThresholds.staleMaxDays` | — | UC-APA-102 | LOADED/DIRTY |
+| 5 | orderWarning | display | Threshold ordering rule | — | — | — | DIRTY (BR-102-01) |
+| 6 | agingBucketsTable | table | Aging bucket catalog | `agingBuckets[]` | — | UC-APA-102 | LOADED/DIRTY |
+| 7 | bucketMinDays | table cell | Bucket min days | `agingBuckets[].minDays` | — | UC-APA-102 | LOADED/DIRTY |
+| 8 | bucketMaxDays | table cell | Bucket max days | `agingBuckets[].maxDays` | — | UC-APA-102 | LOADED/DIRTY |
+| 9 | dashboardBadge | switch | Notification pref | `notificationSettings.dashboardBadge` | — | UC-APA-102 | LOADED/DIRTY |
+| 10 | emailOnBreach | switch | Notification pref | `notificationSettings.emailOnBreach` | — | UC-APA-102 | LOADED/DIRTY |
+| 11 | recipients | input text | Notification recipients | `notificationSettings.recipients` | — | UC-APA-102 | LOADED/DIRTY |
+| 12 | defaultCreditLimit | input money | Default credit limit | `defaultParameters.defaultCreditLimit` | — | UC-APA-102 | LOADED/DIRTY |
+| 13 | defaultPaymentDays | input integer | Default payment days | `defaultParameters.defaultPaymentDays` | — | UC-APA-102 | LOADED/DIRTY |
+| 14 | saveBtn | button [PRI] | Save command | — | — | UC-APA-102 | DIRTY → SAVING |
+| 15 | resetBtn | button [SEC] | Reset command | — | — | UC-APA-102 | LOADED → CONFIRMING |
+| 16 | cancelBtn | button [Cancel] | Revert command | — | — | — | DIRTY |
+| 17 | backBtn | button [NAV] | Navigate back | — | — | — | LOADED |
+| 18 | confirmDialog | dialog | Reset confirmation | — | — | — | CONFIRMING |
+| 19 | savingIndicator | spinner | Save in-flight | — | — | UC-APA-102 | SAVING |
+| 20 | successToast | toast | Save success | — | — | UC-APA-102 | SAVED |
+| 21 | errorState | banner | Load/save failure | — | — | UC-APA-102 | ERROR |
+| 22 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 22 items. Status: PASS (≥10).**
 

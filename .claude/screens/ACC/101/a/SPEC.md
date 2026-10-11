@@ -250,27 +250,27 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§10 items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Account settings title | — | — | LOADED |
-| 2 | accountContext | display | Account identity | `AccountSettingsDto.accountId` | — | LOADED |
-| 3 | dailyDepositLimit | input money | Daily deposit limit | `AccountSettingsDto.dailyDepositLimit` | UC-ACC-101 | LOADED/DIRTY |
-| 4 | dailyWithdrawLimit | input money | Daily withdraw limit | `AccountSettingsDto.dailyWithdrawLimit` | UC-ACC-101 | LOADED/DIRTY |
-| 5 | limitWarning | display | Soft rule warning | — | — | DIRTY (INV-SET-003) |
-| 6 | emailOnDeposit | switch | Notification pref | `notifications.emailOnDeposit` | UC-ACC-101 | LOADED/DIRTY |
-| 7 | emailOnWithdraw | switch | Notification pref | `notifications.emailOnWithdraw` | UC-ACC-101 | LOADED/DIRTY |
-| 8 | emailOnLargeBalanceChange | switch | Notification pref | `notifications.emailOnLargeBalanceChange` | UC-ACC-101 | LOADED/DIRTY |
-| 9 | largeBalanceThreshold | input money | Alert threshold | `notifications.largeBalanceThreshold` | UC-ACC-101 | LOADED/DIRTY |
-| 10 | smsOnDeposit | switch | Notification pref | `notifications.smsOnDeposit` | UC-ACC-101 | LOADED/DIRTY |
-| 11 | smsOnWithdraw | switch | Notification pref | `notifications.smsOnWithdraw` | UC-ACC-101 | LOADED/DIRTY |
-| 12 | saveBtn | button [PRI] | Save command | — | UC-ACC-101 | DIRTY → SAVING |
-| 13 | cancelBtn | button [Cancel] | Revert command | — | — | DIRTY |
-| 14 | backBtn | button [NAV] | Navigate back | — | — | LOADED |
-| 15 | inactiveWarning | banner | Account status gate | — | — | LOCKED (INV-SET-005) |
-| 16 | savingIndicator | spinner | Save in-flight | — | UC-ACC-101 | SAVING |
-| 17 | successToast | toast | Save success | — | UC-ACC-101 | SAVED |
-| 18 | errorState | banner | Load/save failure | — | UC-ACC-101 | ERROR |
-| 19 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Account settings title | — | — | — | LOADED |
+| 2 | accountContext | display | Account identity | `AccountSettingsDto.accountId` | — | — | LOADED |
+| 3 | dailyDepositLimit | input money | Daily deposit limit | `AccountSettingsDto.dailyDepositLimit` | — | UC-ACC-101 | LOADED/DIRTY |
+| 4 | dailyWithdrawLimit | input money | Daily withdraw limit | `AccountSettingsDto.dailyWithdrawLimit` | — | UC-ACC-101 | LOADED/DIRTY |
+| 5 | limitWarning | display | Soft rule warning | — | — | — | DIRTY (INV-SET-003) |
+| 6 | emailOnDeposit | switch | Notification pref | `notifications.emailOnDeposit` | — | UC-ACC-101 | LOADED/DIRTY |
+| 7 | emailOnWithdraw | switch | Notification pref | `notifications.emailOnWithdraw` | — | UC-ACC-101 | LOADED/DIRTY |
+| 8 | emailOnLargeBalanceChange | switch | Notification pref | `notifications.emailOnLargeBalanceChange` | — | UC-ACC-101 | LOADED/DIRTY |
+| 9 | largeBalanceThreshold | input money | Alert threshold | `notifications.largeBalanceThreshold` | — | UC-ACC-101 | LOADED/DIRTY |
+| 10 | smsOnDeposit | switch | Notification pref | `notifications.smsOnDeposit` | — | UC-ACC-101 | LOADED/DIRTY |
+| 11 | smsOnWithdraw | switch | Notification pref | `notifications.smsOnWithdraw` | — | UC-ACC-101 | LOADED/DIRTY |
+| 12 | saveBtn | button [PRI] | Save command | — | — | UC-ACC-101 | DIRTY → SAVING |
+| 13 | cancelBtn | button [Cancel] | Revert command | — | — | — | DIRTY |
+| 14 | backBtn | button [NAV] | Navigate back | — | — | — | LOADED |
+| 15 | inactiveWarning | banner | Account status gate | — | — | — | LOCKED (INV-SET-005) |
+| 16 | savingIndicator | spinner | Save in-flight | — | — | UC-ACC-101 | SAVING |
+| 17 | successToast | toast | Save success | — | — | UC-ACC-101 | SAVED |
+| 18 | errorState | banner | Load/save failure | — | — | UC-ACC-101 | ERROR |
+| 19 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 19 items. Status: PASS (≥10).**
 

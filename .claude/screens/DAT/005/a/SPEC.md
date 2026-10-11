@@ -283,30 +283,30 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Drivers title | — | — | LOADED |
-| 2 | driverTabs | tab strip | Driver type tabs | `DriverQuery.type` | UC-DATA-05 | LOADED |
-| 3 | templateBtn | button [SEC] | Download template | — | UC-DATA-05 | LOADED |
-| 4 | importBtn | button [PRI] | Import | — | UC-DATA-05 | IMPORTING |
-| 5 | addRowBtn | button [PRI] | Add row | — | UC-DATA-05 | EDITING |
-| 6 | publishBtn | button [PRI] | Publish draft | — | UC-DATA-05 | PUBLISHING |
-| 7 | viewOnCf02Btn | button [NAV] | Open CF-02 | — | — | LOADED |
-| 8 | validationSummary | text | V-DRV validation | — | — | IMPORT_RESULT |
-| 9 | loanGrid | table | Loan schedule drivers | `LoanDriverDTO[]` | UC-DATA-05 | LOADED |
-| 10 | loanRow | row | Single loan driver | `LoanDriverDTO` | — | LOADED |
-| 11 | loanId | column text | Loan contract ID | `LoanDriverDTO.loanId` | — | LOADED |
-| 12 | bankName | column text | Bank name | `LoanDriverDTO.bankName` | — | LOADED |
-| 13 | dueDate | column date | Due date | `LoanDriverDTO.dueDate` | — | LOADED |
-| 14 | principal | column money | Principal | `LoanDriverDTO.principal` | — | LOADED |
-| 15 | interest | column money | Interest | `LoanDriverDTO.interest` | — | LOADED |
-| 16 | statusEnum | column enum | Due/Paid | `LoanDriverDTO.status` | — | LOADED |
-| 17 | recurringGrid | table | Recurring drivers | `RecurringDriverDTO[]` | UC-DATA-05 | LOADED |
-| 18 | recurringRow | row | Single recurring driver | `RecurringDriverDTO` | — | LOADED |
-| 19 | name / amount / dayOfMonth / active | columns | Recurring details | `RecurringDriverDTO.*` | — | LOADED |
-| 20 | preview13w | chart bar | 13-week committed outflow | `Preview13WDTO.weeks[]` | UC-DATA-05 | PREVIEWING |
-| 21 | totalChiChan / tuVay / tuDinhKy | KPI | Preview totals | `Preview13WDTO` | UC-DATA-05 | PREVIEWING |
-| 22 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Drivers title | — | — | — | LOADED |
+| 2 | driverTabs | tab strip | Driver type tabs | `DriverQuery.type` | — | UC-DATA-05 | LOADED |
+| 3 | templateBtn | button [SEC] | Download template | — | — | UC-DATA-05 | LOADED |
+| 4 | importBtn | button [PRI] | Import | — | — | UC-DATA-05 | IMPORTING |
+| 5 | addRowBtn | button [PRI] | Add row | — | — | UC-DATA-05 | EDITING |
+| 6 | publishBtn | button [PRI] | Publish draft | — | — | UC-DATA-05 | PUBLISHING |
+| 7 | viewOnCf02Btn | button [NAV] | Open CF-02 | — | — | — | LOADED |
+| 8 | validationSummary | text | V-DRV validation | — | — | — | IMPORT_RESULT |
+| 9 | loanGrid | table | Loan schedule drivers | `LoanDriverDTO[]` | — | UC-DATA-05 | LOADED |
+| 10 | loanRow | row | Single loan driver | `LoanDriverDTO` | — | — | LOADED |
+| 11 | loanId | column text | Loan contract ID | `LoanDriverDTO.loanId` | — | — | LOADED |
+| 12 | bankName | column text | Bank name | `LoanDriverDTO.bankName` | — | — | LOADED |
+| 13 | dueDate | column date | Due date | `LoanDriverDTO.dueDate` | — | — | LOADED |
+| 14 | principal | column money | Principal | `LoanDriverDTO.principal` | — | — | LOADED |
+| 15 | interest | column money | Interest | `LoanDriverDTO.interest` | — | — | LOADED |
+| 16 | statusEnum | column enum | Due/Paid | `LoanDriverDTO.status` | — | — | LOADED |
+| 17 | recurringGrid | table | Recurring drivers | `RecurringDriverDTO[]` | — | UC-DATA-05 | LOADED |
+| 18 | recurringRow | row | Single recurring driver | `RecurringDriverDTO` | — | — | LOADED |
+| 19 | name / amount / dayOfMonth / active | columns | Recurring details | `RecurringDriverDTO.*` | — | — | LOADED |
+| 20 | preview13w | chart bar | 13-week committed outflow | `Preview13WDTO.weeks[]` | — | UC-DATA-05 | PREVIEWING |
+| 21 | totalChiChan / tuVay / tuDinhKy | KPI | Preview totals | `Preview13WDTO` | — | UC-DATA-05 | PREVIEWING |
+| 22 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 22 items. Status: PASS (≥10).**
 

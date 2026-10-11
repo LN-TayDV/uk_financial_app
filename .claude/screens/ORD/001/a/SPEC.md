@@ -246,32 +246,32 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Order list title | — | — | LOADED |
-| 2 | backBtn | button [NAV] | Navigation | — | — | LOADED |
-| 3 | buyBtn | button [PRI] | Buy order command | — | UC-ORD-001 | LOADED → MODAL |
-| 4 | sellBtn | button [PRI] | Sell order command | — | UC-ORD-002 | LOADED → MODAL |
-| 5 | newOrderBtn | button [PRI +] | New order command | — | UC-ORD-003 | LOADED → MODAL |
-| 6 | statusFilter | select | Order status filter | `OrderStatus` (query) | — | LOADED |
-| 7 | dateFrom | input date | Date range filter | `createdAt` (query) | — | LOADED |
-| 8 | dateTo | input date | Date range filter | `createdAt` (query) | — | LOADED |
-| 9 | searchBtn | button [Search] | Keyword search | `securitySymbol` (query) | — | LOADED |
-| 10 | ordersTable | table | Order list | `OrderDTO[]` | — | LOADED |
-| 11 | colCreatedAt | column | Order date | `OrderDTO.createdAt` | — | LOADED |
-| 12 | colSymbol | column | Security symbol | `OrderDTO.securitySymbol` | — | LOADED |
-| 13 | colType | column | Order type | `OrderDTO.type` | — | LOADED |
-| 14 | colQuantity | column | Quantity | `OrderDTO.quantity` | — | LOADED |
-| 15 | colPrice | column | Limit price | `OrderDTO.price` | — | LOADED |
-| 16 | colTotalAmount | column | Total amount | `OrderDTO.totalAmount` | — | LOADED |
-| 17 | colStatus | column | Order status | `OrderDTO.status` | — | LOADED |
-| 18 | orderRow | row link | Order identity | `OrderDTO.id` | — | LOADED |
-| 19 | cancelBtn | button [Cancel] row action | Order cancellation | — | UC-ORD-004 | LOADED (PENDING/PARTIAL only) |
-| 20 | pagination | pager | Pagination | Pagination metadata | — | LOADED |
-| 21 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
-| 22 | emptyState | empty | Empty order list | — | — | LOADED (empty) |
-| 23 | errorState | banner | Load/cancel failure | — | UC-ORD-004 | ERROR |
-| 24 | retryBtn | button [Retry] | Retry command | — | — | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Order list title | — | — | — | LOADED |
+| 2 | backBtn | button [NAV] | Navigation | — | — | — | LOADED |
+| 3 | buyBtn | button [PRI] | Buy order command | — | — | UC-ORD-001 | LOADED → MODAL |
+| 4 | sellBtn | button [PRI] | Sell order command | — | — | UC-ORD-002 | LOADED → MODAL |
+| 5 | newOrderBtn | button [PRI +] | New order command | — | — | UC-ORD-003 | LOADED → MODAL |
+| 6 | statusFilter | select | Order status filter | `OrderStatus` (query) | — | — | LOADED |
+| 7 | dateFrom | input date | Date range filter | `createdAt` (query) | — | — | LOADED |
+| 8 | dateTo | input date | Date range filter | `createdAt` (query) | — | — | LOADED |
+| 9 | searchBtn | button [Search] | Keyword search | `securitySymbol` (query) | — | — | LOADED |
+| 10 | ordersTable | table | Order list | `OrderDTO[]` | — | — | LOADED |
+| 11 | colCreatedAt | column | Order date | `OrderDTO.createdAt` | — | — | LOADED |
+| 12 | colSymbol | column | Security symbol | `OrderDTO.securitySymbol` | — | — | LOADED |
+| 13 | colType | column | Order type | `OrderDTO.type` | — | — | LOADED |
+| 14 | colQuantity | column | Quantity | `OrderDTO.quantity` | — | — | LOADED |
+| 15 | colPrice | column | Limit price | `OrderDTO.price` | — | — | LOADED |
+| 16 | colTotalAmount | column | Total amount | `OrderDTO.totalAmount` | — | — | LOADED |
+| 17 | colStatus | column | Order status | `OrderDTO.status` | — | — | LOADED |
+| 18 | orderRow | row link | Order identity | `OrderDTO.id` | — | — | LOADED |
+| 19 | cancelBtn | button [Cancel] row action | Order cancellation | — | — | UC-ORD-004 | LOADED (PENDING/PARTIAL only) |
+| 20 | pagination | pager | Pagination | Pagination metadata | — | — | LOADED |
+| 21 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
+| 22 | emptyState | empty | Empty order list | — | — | — | LOADED (empty) |
+| 23 | errorState | banner | Load/cancel failure | — | — | UC-ORD-004 | ERROR |
+| 24 | retryBtn | button [Retry] | Retry command | — | — | — | ERROR |
 
 **Total: 24 items. Status: PASS (≥10).**
 

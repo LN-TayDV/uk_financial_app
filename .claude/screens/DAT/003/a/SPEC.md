@@ -279,33 +279,33 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Bank data title | — | — | LOADED |
-| 2 | asOfSelector | date input | Snapshot date | `BankBalanceQuery.asOf` | UC-DATA-03 | LOADED |
-| 3 | importBtn | button [PRI] | Import CSV/JSON | — | UC-DATA-03 | IMPORTING |
-| 4 | feedBtn | button [SEC] | Bank feed sync | — | UC-DATA-03 | SYNCING |
-| 5 | publishBtn | button [PRI] | Publish draft | — | UC-DATA-03 | PUBLISHING |
-| 6 | totalAvailable | KPI money | Total available | `BankBalanceSummaryDTO.totalAvailable` | UC-DATA-03 | LOADED |
-| 7 | lechBctcNh | KPI % | BCTC–NH variance | `BankBalanceSummaryDTO.lechBctcNh` | UC-DATA-03 | LOADED |
-| 8 | accountTab / txnTab / importHistoryTab | tab strip | View mode | — | UC-DATA-03 | LOADED |
-| 9 | dateFilter | date range | Transaction filter | `TransactionQuery.from / to` | UC-DATA-03 | TXN_VIEW |
-| 10 | accountGrid | table | Bank accounts | `BankBalanceDTO[]` | UC-DATA-03 | LOADED |
-| 11 | accountRow | row | Single account | `BankBalanceDTO` | — | LOADED |
-| 12 | tenNganHang | column text | Bank name | `BankBalanceDTO.tenNganHang` | — | LOADED |
-| 13 | soTaiKhoan | column text | Account number | `BankBalanceDTO.soTaiKhoan` | — | LOADED |
-| 14 | soDu | column money | Balance | `BankBalanceDTO.soDu` | — | LOADED |
-| 15 | asOfCol | column date | As-of | `BankBalanceDTO.asOf` | — | LOADED |
-| 16 | nguonSo | column badge | Source type | `BankBalanceDTO.nguonSo` | — | LOADED |
-| 17 | txnGrid | table | Transactions | `BankTransactionDTO[]` | UC-DATA-03 | TXN_VIEW |
-| 18 | txnRow | row | Single transaction | `BankTransactionDTO` | — | TXN_VIEW |
-| 19 | txnDate / noiDung | column | Date / description | `BankTransactionDTO.txnDate / noiDung` | — | TXN_VIEW |
-| 20 | soTienThu / soTienChi | column money | Inflow / outflow | `BankTransactionDTO.soTienThu / soTienChi` | — | TXN_VIEW |
-| 21 | soDuSauGD | column money | Balance after txn | `BankTransactionDTO.soDuSauGD` | — | TXN_VIEW |
-| 22 | exportErrorBtn | button [SEC] | Export errors | — | UC-DATA-03 | LOADED |
-| 23 | openSetCf01Btn | button [NAV] | Open SET-CF-01 | — | — | LOADED |
-| 24 | openCf01Btn | button [NAV] | Open CF-01 | — | — | LOADED |
-| 25 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Bank data title | — | — | — | LOADED |
+| 2 | asOfSelector | date input | Snapshot date | `BankBalanceQuery.asOf` | — | UC-DATA-03 | LOADED |
+| 3 | importBtn | button [PRI] | Import CSV/JSON | — | — | UC-DATA-03 | IMPORTING |
+| 4 | feedBtn | button [SEC] | Bank feed sync | — | — | UC-DATA-03 | SYNCING |
+| 5 | publishBtn | button [PRI] | Publish draft | — | — | UC-DATA-03 | PUBLISHING |
+| 6 | totalAvailable | KPI money | Total available | `BankBalanceSummaryDTO.totalAvailable` | — | UC-DATA-03 | LOADED |
+| 7 | lechBctcNh | KPI % | BCTC–NH variance | `BankBalanceSummaryDTO.lechBctcNh` | — | UC-DATA-03 | LOADED |
+| 8 | accountTab / txnTab / importHistoryTab | tab strip | View mode | — | — | UC-DATA-03 | LOADED |
+| 9 | dateFilter | date range | Transaction filter | `TransactionQuery.from / to` | — | UC-DATA-03 | TXN_VIEW |
+| 10 | accountGrid | table | Bank accounts | `BankBalanceDTO[]` | — | UC-DATA-03 | LOADED |
+| 11 | accountRow | row | Single account | `BankBalanceDTO` | — | — | LOADED |
+| 12 | tenNganHang | column text | Bank name | `BankBalanceDTO.tenNganHang` | — | — | LOADED |
+| 13 | soTaiKhoan | column text | Account number | `BankBalanceDTO.soTaiKhoan` | — | — | LOADED |
+| 14 | soDu | column money | Balance | `BankBalanceDTO.soDu` | — | — | LOADED |
+| 15 | asOfCol | column date | As-of | `BankBalanceDTO.asOf` | — | — | LOADED |
+| 16 | nguonSo | column badge | Source type | `BankBalanceDTO.nguonSo` | — | — | LOADED |
+| 17 | txnGrid | table | Transactions | `BankTransactionDTO[]` | — | UC-DATA-03 | TXN_VIEW |
+| 18 | txnRow | row | Single transaction | `BankTransactionDTO` | — | — | TXN_VIEW |
+| 19 | txnDate / noiDung | column | Date / description | `BankTransactionDTO.txnDate / noiDung` | — | — | TXN_VIEW |
+| 20 | soTienThu / soTienChi | column money | Inflow / outflow | `BankTransactionDTO.soTienThu / soTienChi` | — | — | TXN_VIEW |
+| 21 | soDuSauGD | column money | Balance after txn | `BankTransactionDTO.soDuSauGD` | — | — | TXN_VIEW |
+| 22 | exportErrorBtn | button [SEC] | Export errors | — | — | UC-DATA-03 | LOADED |
+| 23 | openSetCf01Btn | button [NAV] | Open SET-CF-01 | — | — | — | LOADED |
+| 24 | openCf01Btn | button [NAV] | Open CF-01 | — | — | — | LOADED |
+| 25 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 25 items. Status: PASS (≥10).**
 

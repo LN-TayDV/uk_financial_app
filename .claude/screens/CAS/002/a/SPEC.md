@@ -220,6 +220,8 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 
 ## §7. API / DTO
 
+> **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
+
 ### 7.1 Query DTO
 
 ```typescript
@@ -377,68 +379,68 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 
 **§10 items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Cash Flow Forecast | — | — | LOADED |
-| 2 | runForecastBtn | button [PRI] | Run forecast | — | ALGO-CF-004 | LOADED |
-| 3 | saveVersionBtn | button [SEC] | Save version | — | ALGO-CF-005 | LOADED |
-| 4 | lockBtn | button [DES] | Lock version | — | ALGO-CF-006 | LOADED |
-| 5 | unlockBtn | button [SEC] | Unlock version | — | ALGO-CF-006 | LOADED |
-| 6 | homeBtn | button [NAV] | Navigate home | — | — | LOADED |
-| 7 | periodSelector | select | Period filter | — | ALGO-CF-001 | LOADED |
-| 8 | scenarioSelector | select | Scenario filter | — | ALGO-CF-001 | LOADED |
-| 9 | breachWarning | banner | Breach alert | `ForecastRunResult.firstBreachDate` | ALGO-CF-001 | BREACH |
-| 10 | compareBtn | button [SEC] | Compare versions | — | ALGO-CF-007 | LOADED |
-| 11 | exportBtn | button [SEC] | Export report | — | ALGO-CF-008 | LOADED |
-| 12 | configBtn | button [SEC] | Config scenario | — | ALGO-CF-009 | LOADED |
-| 13 | explainBtn | button [?] | Explain KPI | — | ALGO-CF-010 | LOADED |
-| 14 | kpiOpeningBalance | KPI money | Opening balance | `ForecastRunResult.openingBalance` | ALGO-CF-001 | LOADED |
-| 15 | kpiTotalInflow | KPI money | Total inflow | `Σ weekRows.inflow` | ALGO-CF-001 | LOADED |
-| 16 | kpiTotalOutflow | KPI money | Total outflow | `Σ weekRows.outflow` | ALGO-CF-001 | LOADED |
-| 17 | kpiClosingBalance | KPI money | Closing balance | `last weekRows.closingBalance` | ALGO-CF-001 | LOADED |
-| 18 | kpiBreachDate | KPI date | Breach date | `ForecastRunResult.firstBreachDate` | ALGO-CF-001 | LOADED |
-| 19 | kpiMaxShortfall | KPI money | Max shortfall | `ForecastRunResult.maxShortfall` | ALGO-CF-001 | LOADED |
-| 20 | kpiSafetyThreshold | KPI money | Safety threshold | `ScenarioVersionDTO.safetyThreshold` | ALGO-CF-002 | LOADED |
-| 21 | tab13Week | tab | 13-week table | — | ALGO-CF-001 | LOADED |
-| 22 | tabActual12M | tab | Actual 12M table | — | ALGO-CF-003 | LOADED |
-| 23 | tabSummary | tab | Summary | — | ALGO-CF-001 | LOADED |
-| 24 | forecastChart | chart line | Closing balance line | `ForecastRunResult.weekRows[]` | ALGO-CF-001 | LOADED |
-| 25 | safetyThresholdLine | chart line (red) | Safety threshold | `ScenarioVersionDTO.safetyThreshold` | ALGO-CF-002 | LOADED |
-| 26 | filterChips | chip group | Week filter | `ForecastWeekRow.isBreachWeek` | ALGO-CF-003 | LOADED |
-| 27 | table13W | table | 13-week forecast | `ForecastRunResult.weekRows[]` | ALGO-CF-001 | LOADED |
-| 28 | colWeek | table-col | Week | `ForecastWeekRow.week` | ALGO-CF-001 | LOADED |
-| 29 | colTuNgay | table-col | Week start | `ForecastWeekRow.weekStart` | ALGO-CF-001 | LOADED |
-| 30 | colDenNgay | table-col | Week end | `ForecastWeekRow.weekStart + 6d` | ALGO-CF-001 | LOADED |
-| 31 | colInflow | table-col money | Inflow | `ForecastWeekRow.inflow` | ALGO-CF-001 | LOADED |
-| 32 | colOutflow | table-col money | Outflow | `ForecastWeekRow.outflow` | ALGO-CF-001 | LOADED |
-| 33 | colClosingBalance | table-col money | Closing balance | `ForecastWeekRow.closingBalance` | ALGO-CF-001 | LOADED |
-| 34 | colStatus | table-col badge | Breach status | `ForecastWeekRow.isBreachWeek` | ALGO-CF-001 | LOADED |
-| 35 | pagination | pager | Pagination | — | — | LOADED |
-| 36 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
-| 37 | emptyState | empty | No scenario | — | — | EMPTY |
-| 38 | errorState | banner | Error | — | — | ERROR |
-| 39 | retryBtn | button | Retry | — | ALGO-CF-004 | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Cash Flow Forecast | — | — | — | LOADED |
+| 2 | runForecastBtn | button [PRI] | Run forecast | — | ALGO-CF-004 | ALGO-CF-004 | LOADED |
+| 3 | saveVersionBtn | button [SEC] | Save version | — | ALGO-CF-005 | ALGO-CF-005 | LOADED |
+| 4 | lockBtn | button [DES] | Lock version | — | ALGO-CF-006 | ALGO-CF-006 | LOADED |
+| 5 | unlockBtn | button [SEC] | Unlock version | — | ALGO-CF-006 | ALGO-CF-006 | LOADED |
+| 6 | homeBtn | button [NAV] | Navigate home | — | — | — | LOADED |
+| 7 | periodSelector | select | Period filter | — | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 8 | scenarioSelector | select | Scenario filter | — | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 9 | breachWarning | banner | Breach alert | `ForecastRunResult.firstBreachDate` | ALGO-CF-001 | ALGO-CF-001 | BREACH |
+| 10 | compareBtn | button [SEC] | Compare versions | — | ALGO-CF-007 | ALGO-CF-007 | LOADED |
+| 11 | exportBtn | button [SEC] | Export report | — | ALGO-CF-008 | ALGO-CF-008 | LOADED |
+| 12 | configBtn | button [SEC] | Config scenario | — | ALGO-CF-009 | ALGO-CF-009 | LOADED |
+| 13 | explainBtn | button [?] | Explain KPI | — | ALGO-CF-010 | ALGO-CF-010 | LOADED |
+| 14 | kpiOpeningBalance | KPI money | Opening balance | `ForecastRunResult.openingBalance` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 15 | kpiTotalInflow | KPI money | Total inflow | `Σ weekRows.inflow` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 16 | kpiTotalOutflow | KPI money | Total outflow | `Σ weekRows.outflow` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 17 | kpiClosingBalance | KPI money | Closing balance | `last weekRows.closingBalance` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 18 | kpiBreachDate | KPI date | Breach date | `ForecastRunResult.firstBreachDate` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 19 | kpiMaxShortfall | KPI money | Max shortfall | `ForecastRunResult.maxShortfall` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 20 | kpiSafetyThreshold | KPI money | Safety threshold | `ScenarioVersionDTO.safetyThreshold` | ALGO-CF-002 | ALGO-CF-002 | LOADED |
+| 21 | tab13Week | tab | 13-week table | — | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 22 | tabActual12M | tab | Actual 12M table | — | ALGO-CF-003 | ALGO-CF-003 | LOADED |
+| 23 | tabSummary | tab | Summary | — | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 24 | forecastChart | chart line | Closing balance line | `ForecastRunResult.weekRows[]` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 25 | safetyThresholdLine | chart line (red) | Safety threshold | `ScenarioVersionDTO.safetyThreshold` | ALGO-CF-002 | ALGO-CF-002 | LOADED |
+| 26 | filterChips | chip group | Week filter | `ForecastWeekRow.isBreachWeek` | ALGO-CF-003 | ALGO-CF-003 | LOADED |
+| 27 | table13W | table | 13-week forecast | `ForecastRunResult.weekRows[]` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 28 | colWeek | table-col | Week | `ForecastWeekRow.week` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 29 | colTuNgay | table-col | Week start | `ForecastWeekRow.weekStart` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 30 | colDenNgay | table-col | Week end | `ForecastWeekRow.weekStart + 6d` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 31 | colInflow | table-col money | Inflow | `ForecastWeekRow.inflow` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 32 | colOutflow | table-col money | Outflow | `ForecastWeekRow.outflow` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 33 | colClosingBalance | table-col money | Closing balance | `ForecastWeekRow.closingBalance` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 34 | colStatus | table-col badge | Breach status | `ForecastWeekRow.isBreachWeek` | ALGO-CF-001 | ALGO-CF-001 | LOADED |
+| 35 | pagination | pager | Pagination | — | — | — | LOADED |
+| 36 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
+| 37 | emptyState | empty | No scenario | — | — | — | EMPTY |
+| 38 | errorState | banner | Error | — | — | — | ERROR |
+| 39 | retryBtn | button | Retry | — | ALGO-CF-004 | ALGO-CF-004 | ERROR |
 
 **Total: 39 items (from SPEC). Target: ≥10. Status: PASS.**
 > **Note:** Domain §6.1 has 35 canonical items. This SPEC traces the 39 UI elements actually present.
 
 ## §11. §36B — Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10, 39 items) |
-| 2 | §36A table has ≥10 items | PASS (39 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7) |
-| 7 | State Machine section present | PASS (§9) |
-| 8 | State Machine has ≥3 states | PASS (6 states) |
-| 9 | §36D Damodaran / Regulatory BC Mapping | PASS (§12) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (CAS002_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (§10, 39 items) | §10 has 39 rows |
+| 2 | §36A table has ≥10 items | PASS (39 items) | 39 rows in §10 |
+| 3 | §36A table has Domain Source column | PASS | Column present in §10 |
+| 4 | §36B Checklist section present | PASS (this section) | §11 present |
+| 5 | §36B has ≥13 rows | PASS (13 rows) | 13 criteria listed |
+| 6 | TypeScript DTO interfaces present | PASS (§7) | §7 has interfaces |
+| 7 | State Machine section present | PASS (§9) | §9 has 6 states |
+| 8 | State Machine has ≥3 states | PASS (6 states) | INITIAL/LOADING/LOADED/EMPTY/BREACH/ERROR |
+| 9 | §36D Damodaran / Regulatory BC Mapping | PASS (§12) | §12 has 7 mappings |
+| 10 | I18N keys section present | PASS (§13) | §13 has keys |
+| 11 | I18N keys use screen prefix (CAS002_N) | PASS | Keys use CAS002_ prefix |
+| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK zones) | §4.3 wireframe with zones |
+| 13 | API endpoints present with DTO references | PASS (§7) | §7.1 has endpoints |
 
 ## §12. §36D — Damodaran BC Mapping
 

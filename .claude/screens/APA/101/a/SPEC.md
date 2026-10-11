@@ -358,21 +358,21 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §11. §36B Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10, 26 items) |
-| 2 | §36A table has ≥10 items | PASS (26 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7.1 / §7.2) |
-| 7 | State Machine section present | PASS (§9 implicit) |
-| 8 | State Machine has ≥3 states | PASS (INITIAL, LOADING, LOADED, FORM_OPEN, ERROR) |
-| 9 | Damodaran BC mapping present | PASS (§12) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (APA101_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (§10, 26 items) | §10 has 26 rows |
+| 2 | §36A table has ≥10 items | PASS (26 items) | 26 rows in §10 |
+| 3 | §36A table has Domain Source column | PASS | Column present in §10 |
+| 4 | §36B Checklist section present | PASS (this section) | §11 present |
+| 5 | §36B has ≥13 rows | PASS (13 rows) | 13 criteria listed |
+| 6 | TypeScript DTO interfaces present | PASS (§7.1 / §7.2) | §7 has interfaces |
+| 7 | State Machine section present | PASS (§9 implicit) | §9 present |
+| 8 | State Machine has ≥3 states | PASS (INITIAL, LOADING, LOADED, FORM_OPEN, ERROR) | §9 has 5 states |
+| 9 | Damodaran BC mapping present | PASS (§12) | §12 has 6 mappings |
+| 10 | I18N keys section present | PASS (§13) | §13 has keys |
+| 11 | I18N keys use screen prefix (APA101_N) | PASS | Keys use APA101_ prefix |
+| 12 | Layout wireframe present | PASS (§4 with zones) | §4.3 wireframe with zones |
+| 13 | API endpoints present with DTO references | PASS (§7) | §7.1 has endpoints |
 
 ## §12. Damodaran BC Mapping
 

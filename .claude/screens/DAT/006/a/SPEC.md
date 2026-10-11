@@ -286,27 +286,27 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Bulk load title | — | — | LOADED |
-| 2 | sourceSelector | dropdown | Source type | `BulkImportCommand.sourceType` | UC-DATA-06 | LOADED |
-| 3 | grainRadio | radio | Target grain | `GrainType` | UC-DATA-06 | LOADED |
-| 4 | dateRange | period input | Spine range | — | UC-DATA-06 | LOADED |
-| 5 | templateBtn | button [SEC] | Download template | — | UC-DATA-06 | LOADED |
-| 6 | uploadBtn | button [PRI] | Upload + preview | — | UC-DATA-06 | UPLOADING |
-| 7 | previewBtn | button [PRI] | Preview matrix | — | UC-DATA-06 | PREVIEWING |
-| 8 | publishPartialBtn | button [PRI] | Partial publish | — | UC-DATA-06 | PUBLISHING |
-| 9 | publishAllBtn | button [PRI] | Bulk publish | — | UC-DATA-06 | PUBLISHING |
-| 10 | createGapBtn | button [SEC] | Flag empty periods | — | UC-DATA-06 | LOADED |
-| 11 | previewMatrix | grid | Period × field preview | `BulkImportResult` | UC-DATA-06 | PREVIEW_RESULT |
-| 12 | periodRow | row | Single period | — | — | PREVIEW_RESULT |
-| 13 | fieldCell | cell | Field presence | — | — | PREVIEW_RESULT |
-| 14 | trangThaiKy | column badge | Period status | `BulkBatchDetailDTO.rows[].status` | — | PREVIEW_RESULT |
-| 15 | trungVersion | column badge | CERT conflict | `BulkErrorDTO` | — | CERT_BLOCKED |
-| 16 | ghiDeNhap | column checkbox | Overwrite draft | — | — | PREVIEW_RESULT |
-| 17 | batchHistoryTable | table | Batch history | `BulkHistoryDTO[]` | UC-DATA-06 | LOADED |
-| 18 | batchDetail | drawer/table | Batch rows | `BulkBatchDetailDTO` | — | LOADED |
-| 19 | importedPeriods | hidden | Imported periods | `BulkImportResult.importedPeriods[]` | — | PUBLISHING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Bulk load title | — | — | — | LOADED |
+| 2 | sourceSelector | dropdown | Source type | `BulkImportCommand.sourceType` | — | UC-DATA-06 | LOADED |
+| 3 | grainRadio | radio | Target grain | `GrainType` | — | UC-DATA-06 | LOADED |
+| 4 | dateRange | period input | Spine range | — | — | UC-DATA-06 | LOADED |
+| 5 | templateBtn | button [SEC] | Download template | — | — | UC-DATA-06 | LOADED |
+| 6 | uploadBtn | button [PRI] | Upload + preview | — | — | UC-DATA-06 | UPLOADING |
+| 7 | previewBtn | button [PRI] | Preview matrix | — | — | UC-DATA-06 | PREVIEWING |
+| 8 | publishPartialBtn | button [PRI] | Partial publish | — | — | UC-DATA-06 | PUBLISHING |
+| 9 | publishAllBtn | button [PRI] | Bulk publish | — | — | UC-DATA-06 | PUBLISHING |
+| 10 | createGapBtn | button [SEC] | Flag empty periods | — | — | UC-DATA-06 | LOADED |
+| 11 | previewMatrix | grid | Period × field preview | `BulkImportResult` | — | UC-DATA-06 | PREVIEW_RESULT |
+| 12 | periodRow | row | Single period | — | — | — | PREVIEW_RESULT |
+| 13 | fieldCell | cell | Field presence | — | — | — | PREVIEW_RESULT |
+| 14 | trangThaiKy | column badge | Period status | `BulkBatchDetailDTO.rows[].status` | — | — | PREVIEW_RESULT |
+| 15 | trungVersion | column badge | CERT conflict | `BulkErrorDTO` | — | — | CERT_BLOCKED |
+| 16 | ghiDeNhap | column checkbox | Overwrite draft | — | — | — | PREVIEW_RESULT |
+| 17 | batchHistoryTable | table | Batch history | `BulkHistoryDTO[]` | — | UC-DATA-06 | LOADED |
+| 18 | batchDetail | drawer/table | Batch rows | `BulkBatchDetailDTO` | — | — | LOADED |
+| 19 | importedPeriods | hidden | Imported periods | `BulkImportResult.importedPeriods[]` | — | — | PUBLISHING |
 | 20 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
 
 **Total: 20 items. Status: PASS (≥10).**

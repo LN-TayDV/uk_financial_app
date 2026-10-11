@@ -153,6 +153,8 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
+> **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
+
 | Method | Resource                                              | DTO                        |
 |--------|-------------------------------------------------------|----------------------------|
 | GET    | `/analytics/matrix?metrics=ROE,...&grain=Q&from=&to=` | `MatrixQuery` → `MatrixDTO` |
@@ -262,32 +264,32 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Dupont analysis title | — | — | LOADED |
-| 2 | analysisTabs | tab strip | Analysis mode tabs | — | UC-CFO-01 | LOADED |
-| 3 | periodBar | period bar | Date range | `MatrixQuery.from / to` | UC-CFO-01 | LOADED |
-| 4 | grainSelector | dropdown | Grain Q/M/Y | `MatrixQuery.grain` | UC-CFO-01 | LOADED |
-| 5 | onlyCertifiedCheckbox | checkbox | Only CERT filter | `MatrixQuery.onlyCertified` | UC-CFO-01 | LOADED |
-| 6 | roeKpi | KPI % | ROE (`#30`) | `MatrixRowDTO.values[]` | UC-CFO-01 | LOADED |
-| 7 | deltaQoQ / deltaYoY / cagr | KPI % | Variance | `MatrixDTO.deltaQoQ / deltaYoY / cagr` | UC-CFO-01 | LOADED |
-| 8 | dupontTree | tree | 3-factor decomposition | — | UC-CFO-01 | LOADED |
-| 9 | bienLoiNhuanRong | metric | Net margin (`#22–25`) | `MatrixRowDTO.values[]` | — | LOADED |
-| 10 | vongQuayTaiSan | metric | Asset turnover | `MatrixRowDTO.values[]` | — | LOADED |
-| 11 | heSoDonBay | metric | Leverage | `MatrixRowDTO.values[]` | — | LOADED |
-| 12 | matrixTable | table | Multi-period matrix | `MatrixDTO.rows[]` | UC-CFO-01 | LOADED |
-| 13 | metricRow | row | Single metric | `MatrixRowDTO` | — | LOADED |
-| 14 | certBadge | badge | CERT status | `MatrixRowDTO.certBadge[]` | — | LOADED |
-| 15 | timeSeriesChart | chart line | Time series | `SeriesDTO.values[]` | UC-CFO-01 | LOADED |
-| 16 | roicKpi | KPI % | ROIC (`#234`) | `MatrixRowDTO.values[]` | — | LOADED (tab Kinh tế) |
-| 17 | economicSpread | KPI % | ROIC − WACC (`#233`) | `MatrixRowDTO.values[]` | — | LOADED (tab Kinh tế) |
-| 18 | eva | KPI money | EVA (`#141`) | `MatrixRowDTO.values[]` | — | LOADED (tab Kinh tế) |
-| 19 | exportBtn | button [SEC] | Export Excel | — | UC-CFO-01 | EXPORTING |
-| 20 | explainBtn | button [?] | Explain #30 | — | — | LOADED |
-| 21 | tsHubLink | button [NAV] | TS Hub | — | — | LOADED |
-| 22 | bctcLink | button [NAV] | Source BCTC | — | — | LOADED |
-| 23 | missingPeriodColumn | column | Missing period | — | — | MISSING_PERIOD |
-| 24 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Dupont analysis title | — | — | — | LOADED |
+| 2 | analysisTabs | tab strip | Analysis mode tabs | — | — | UC-CFO-01 | LOADED |
+| 3 | periodBar | period bar | Date range | `MatrixQuery.from / to` | — | UC-CFO-01 | LOADED |
+| 4 | grainSelector | dropdown | Grain Q/M/Y | `MatrixQuery.grain` | — | UC-CFO-01 | LOADED |
+| 5 | onlyCertifiedCheckbox | checkbox | Only CERT filter | `MatrixQuery.onlyCertified` | — | UC-CFO-01 | LOADED |
+| 6 | roeKpi | KPI % | ROE | `MatrixRowDTO.values[]` | — | UC-CFO-01 | LOADED |
+| 7 | deltaQoQ / deltaYoY / cagr | KPI % | Variance | `MatrixDTO.deltaQoQ / deltaYoY / cagr` | — | UC-CFO-001 | LOADED |
+| 8 | dupontTree | tree | 3-factor decomposition | — | — | UC-CFO-01 | LOADED |
+| 9 | bienLoiNhuanRong | metric | Net margin | `MatrixRowDTO.values[]` | — | — | LOADED |
+| 10 | vongQuayTaiSan | metric | Asset turnover | `MatrixRowDTO.values[]` | — | — | LOADED |
+| 11 | heSoDonBay | metric | Leverage | `MatrixRowDTO.values[]` | — | — | LOADED |
+| 12 | matrixTable | table | Multi-period matrix | `MatrixDTO.rows[]` | — | UC-CFO-01 | LOADED |
+| 13 | metricRow | row | Single metric | `MatrixRowDTO` | — | — | LOADED |
+| 14 | certBadge | badge | CERT status | `MatrixRowDTO.certBadge[]` | — | — | LOADED |
+| 15 | timeSeriesChart | chart line | Time series | `SeriesDTO.values[]` | — | UC-CFO-01 | LOADED |
+| 16 | roicKpi | KPI % | ROIC | `MatrixRowDTO.values[]` | — | — | LOADED (tab Kinh tế) |
+| 17 | economicSpread | KPI % | ROIC − WACC | `MatrixRowDTO.values[]` | — | — | LOADED (tab Kinh tế) |
+| 18 | eva | KPI money | EVA | `MatrixRowDTO.values[]` | — | — | LOADED (tab Kinh tế) |
+| 19 | exportBtn | button [SEC] | Export Excel | — | — | UC-CFO-01 | EXPORTING |
+| 20 | explainBtn | button [?] | Explain #30 | — | — | — | LOADED |
+| 21 | tsHubLink | button [NAV] | TS Hub | — | — | — | LOADED |
+| 22 | bctcLink | button [NAV] | Source BCTC | — | — | — | LOADED |
+| 23 | missingPeriodColumn | column | Missing period | — | — | — | MISSING_PERIOD |
+| 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 24 items. Status: PASS (≥10).**
 

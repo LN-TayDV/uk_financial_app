@@ -145,6 +145,8 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
+> **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
+
 | Method   | Resource                 | DTO                                       |
 |----------|--------------------------|-------------------------------------------|
 | POST     | `/cfo/projects/evaluate` | `EvaluateCommand` → `EvaluateResult`      |
@@ -279,31 +281,31 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Project appraisal title | — | — | LOADED |
-| 2 | tenDuAn | text input | Project name | `CreateProjectCommand.tenDuAn` | UC-CFO-03 | LOADED |
-| 3 | moTaDuAn | textarea | Description | `CreateProjectCommand.moTaDuAn` | UC-CFO-03 | LOADED |
-| 4 | chiPhiDauTu | money input | Initial investment | `CreateProjectCommand.initialInvestment` | UC-CFO-03 | LOADED |
-| 5 | laiSuatChietKhau | % input | Discount rate | `CreateProjectCommand.discountRate` | UC-CFO-03 | LOADED |
-| 6 | waccSelector | dropdown | WACC preset | `WACCDTO.wacc` | UC-CFO-03 | LOADED |
-| 7 | cashFlowGrid | grid | Cash flow schedule | `CreateProjectCommand.cashFlows[]` | UC-CFO-03 | LOADED |
-| 8 | cashFlowRow | row | Yearly cash flow | `CashFlowScheduleDTO` | — | EVALUATED |
-| 9 | calculateBtn | button [PRI] | Evaluate | — | UC-CFO-03 | EVALUATING |
-| 10 | saveBtn | button [PRI] | Save project | — | UC-CFO-03 | SAVING |
-| 11 | compareBtn | button [SEC] | Compare projects | — | UC-CFO-03 | COMPARING |
-| 12 | explainBtn | button [?] | Explain | — | — | LOADED |
-| 13 | npvResult | label money | NPV | `EvaluateResult.npv` | UC-CFO-03 | EVALUATED |
-| 14 | irrResult | label % | IRR | `EvaluateResult.irr` | UC-CFO-03 | EVALUATED |
-| 15 | paybackResult | label năm | Payback period | `EvaluateResult.paybackPeriod` | UC-CFO-03 | EVALUATED |
-| 16 | ketLuanLabel | label | Conclusion | `EvaluateResult.conclusion` | UC-CFO-03 | EVALUATED |
-| 17 | discountFactorCol | column | Discount factor | `CashFlowScheduleDTO.discountFactor` | — | EVALUATED |
-| 18 | presentValueCol | column | PV | `CashFlowScheduleDTO.presentValue` | — | EVALUATED |
-| 19 | cumulativeCol | column | Cumulative | `CashFlowScheduleDTO.cumulative` | — | EVALUATED |
-| 20 | projectStatus | hidden | Draft/Evaluated/Approved | `ProjectDTO` (ProjectStatus) | — | SAVED |
-| 21 | noWaccBanner | banner | Missing WACC | — | — | NO_WACC |
-| 22 | irrErrorText | error text | IRR no convergence | — | — | IRR_ERROR |
-| 23 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Project appraisal title | — | — | — | LOADED |
+| 2 | tenDuAn | text input | Project name | `CreateProjectCommand.tenDuAn` | — | UC-CFO-03 | LOADED |
+| 3 | moTaDuAn | textarea | Description | `CreateProjectCommand.moTaDuAn` | — | UC-CFO-03 | LOADED |
+| 4 | chiPhiDauTu | money input | Initial investment | `CreateProjectCommand.initialInvestment` | — | UC-CFO-03 | LOADED |
+| 5 | laiSuatChietKhau | % input | Discount rate | `CreateProjectCommand.discountRate` | — | UC-CFO-03 | LOADED |
+| 6 | waccSelector | dropdown | WACC preset | `WACCDTO.wacc` | — | UC-CFO-03 | LOADED |
+| 7 | cashFlowGrid | grid | Cash flow schedule | `CreateProjectCommand.cashFlows[]` | — | UC-CFO-03 | LOADED |
+| 8 | cashFlowRow | row | Yearly cash flow | `CashFlowScheduleDTO` | — | — | EVALUATED |
+| 9 | calculateBtn | button [PRI] | Evaluate | — | — | UC-CFO-03 | EVALUATING |
+| 10 | saveBtn | button [PRI] | Save project | — | — | UC-CFO-03 | SAVING |
+| 11 | compareBtn | button [SEC] | Compare projects | — | — | UC-CFO-03 | COMPARING |
+| 12 | explainBtn | button [?] | Explain | — | — | — | LOADED |
+| 13 | npvResult | label money | NPV | `EvaluateResult.npv` | — | UC-CFO-03 | EVALUATED |
+| 14 | irrResult | label % | IRR | `EvaluateResult.irr` | — | UC-CFO-03 | EVALUATED |
+| 15 | paybackResult | label năm | Payback period | `EvaluateResult.paybackPeriod` | — | UC-CFO-03 | EVALUATED |
+| 16 | ketLuanLabel | label | Conclusion | `EvaluateResult.conclusion` | — | UC-CFO-03 | EVALUATED |
+| 17 | discountFactorCol | column | Discount factor | `CashFlowScheduleDTO.discountFactor` | — | — | EVALUATED |
+| 18 | presentValueCol | column | PV | `CashFlowScheduleDTO.presentValue` | — | — | EVALUATED |
+| 19 | cumulativeCol | column | Cumulative | `CashFlowScheduleDTO.cumulative` | — | — | EVALUATED |
+| 20 | projectStatus | hidden | Draft/Evaluated/Approved | `ProjectDTO` (ProjectStatus) | — | — | SAVED |
+| 21 | noWaccBanner | banner | Missing WACC | — | — | — | NO_WACC |
+| 22 | irrErrorText | error text | IRR no convergence | — | — | — | IRR_ERROR |
+| 23 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 23 items. Status: PASS (≥10).**
 

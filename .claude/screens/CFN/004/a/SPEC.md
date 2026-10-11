@@ -151,6 +151,8 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
+> **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
+
 | Method | Resource                 | DTO                                      |
 |--------|--------------------------|------------------------------------------|
 | POST   | `/cfo/command/simulate`  | `SimulateCommand` → `SimulateResult`     |
@@ -286,27 +288,27 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Command room title | — | — | LOADED |
-| 2 | simTabs | tab strip | Simulation type tabs | `SimulationType` | UC-CFO-04 | LOADED |
-| 3 | dsoSlider | slider | DSO assumption | `SimulateCommand.giaDinhDSO` | UC-CFO-04 | LOADED |
-| 4 | dpoSlider | slider | DPO assumption | `SimulateCommand.giaDinhDPO` | UC-CFO-04 | LOADED |
-| 5 | leverageSlider | slider % | Debt ratio assumption | `SimulateCommand.giaDinhTyLeVay` | UC-CFO-04 | LOADED |
-| 6 | ebitStressInput | % input | EBIT stress factor | `SimulateCommand.ebitStress` | UC-CFO-04 | LOADED (Tab2) |
-| 7 | scenarioSelector | dropdown | Phase5 scenario | `SimulateCommand.scenarioId` | UC-CFO-04 | LOADED (Tab2) |
-| 8 | runBtn | button [PRI] | Run simulation | — | UC-CFO-04 | SIMULATING |
-| 9 | savePlanBtn | button [PRI] | Save plan | — | UC-CFO-04 | SAVING |
-| 10 | compareBtn | button [SEC] | Compare scenarios | — | UC-CFO-04 | COMPARING |
-| 11 | explainBtn | button [?] | Explain | — | — | LOADED |
-| 12 | roeResult | KPI % | Simulated ROE | `SimulateResult.roeMoPhong` | UC-CFO-04 | SIMULATED |
-| 13 | waccResult | KPI % | Simulated WACC | `SimulateResult.waccMoPhong` | UC-CFO-04 | SIMULATED |
-| 14 | fcfeChart | chart line | FCFE projection | `SimulateResult.fcfeMoPhong[]` | UC-CFO-04 | SIMULATED |
-| 15 | economicSpread | KPI % | Economic spread | `SimulateResult.economicSpread` | — | SIMULATED |
-| 16 | maxApv | KPI money | Max APV | `SimulateResult.maxApv` | — | SIMULATED (Tab2) |
-| 17 | heatmap | heatmap | Sensitivity matrix | `SimulateResult.heatmap[][]` | UC-CFO-04 | SIMULATED |
-| 18 | deXuatChienLuoc | text list | Strategy proposals | `SimulateResult.deXuatChienLuoc[]` | UC-CFO-04 | SIMULATED |
-| 19 | comparisonTable | table | Baseline vs simulation | `ComparisonResult` | UC-CFO-04 | COMPARING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Command room title | — | — | — | LOADED |
+| 2 | simTabs | tab strip | Simulation type tabs | `SimulationType` | — | UC-CFO-04 | LOADED |
+| 3 | dsoSlider | slider | DSO assumption | `SimulateCommand.giaDinhDSO` | — | UC-CFO-04 | LOADED |
+| 4 | dpoSlider | slider | DPO assumption | `SimulateCommand.giaDinhDPO` | — | UC-CFO-04 | LOADED |
+| 5 | leverageSlider | slider % | Debt ratio assumption | `SimulateCommand.giaDinhTyLeVay` | — | UC-CFO-04 | LOADED |
+| 6 | ebitStressInput | % input | EBIT stress factor | `SimulateCommand.ebitStress` | — | UC-CFO-04 | LOADED (Tab2) |
+| 7 | scenarioSelector | dropdown | Phase5 scenario | `SimulateCommand.scenarioId` | — | UC-CFO-04 | LOADED (Tab2) |
+| 8 | runBtn | button [PRI] | Run simulation | — | — | UC-CFO-04 | SIMULATING |
+| 9 | savePlanBtn | button [PRI] | Save plan | — | — | UC-CFO-04 | SAVING |
+| 10 | compareBtn | button [SEC] | Compare scenarios | — | — | UC-CFO-04 | COMPARING |
+| 11 | explainBtn | button [?] | Explain | — | — | — | LOADED |
+| 12 | roeResult | KPI % | Simulated ROE | `SimulateResult.roeMoPhong` | — | UC-CFO-04 | SIMULATED |
+| 13 | waccResult | KPI % | Simulated WACC | `SimulateResult.waccMoPhong` | — | UC-CFO-04 | SIMULATED |
+| 14 | fcfeChart | chart line | FCFE projection | `SimulateResult.fcfeMoPhong[]` | — | UC-CFO-04 | SIMULATED |
+| 15 | economicSpread | KPI % | Economic spread | `SimulateResult.economicSpread` | — | — | SIMULATED |
+| 16 | maxApv | KPI money | Max APV | `SimulateResult.maxApv` | — | — | SIMULATED (Tab2) |
+| 17 | heatmap | heatmap | Sensitivity matrix | `SimulateResult.heatmap[][]` | — | UC-CFO-04 | SIMULATED |
+| 18 | deXuatChienLuoc | text list | Strategy proposals | `SimulateResult.deXuatChienLuoc[]` | — | UC-CFO-04 | SIMULATED |
+| 19 | comparisonTable | table | Baseline vs simulation | `ComparisonResult` | — | UC-CFO-04 | COMPARING |
 | 20 | planStatus | hidden | Plan status | `StrategicPlanDTO.status` | — | SAVED |
 | 21 | missingBaselineState | empty state | Missing DSO/DPO | — | — | MISSING_BASELINE |
 | 22 | loadingSkeleton | skeleton | Loading | — | — | LOADING |

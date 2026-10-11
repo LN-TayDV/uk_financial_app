@@ -287,35 +287,35 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (27 items — mirror of domain §6.1):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|
-| 1 | positionsTable | TABLE | PositionVO[] — danh sách vị thế | `PositionDTO[]` | UC-PFL002C-001 | LOADED |
-| 2 | positionsTableHeader | DISPLAY | Bảng vị thế — tiêu đề cột | — | — | LOADED |
-| 3 | symbolCol | DISPLAY | Security.symbol — mã CK | `PositionDTO.symbol` | UC-PFL002C-001 | LOADED |
-| 4 | securityNameCol | DISPLAY | Security.name — tên CK | `PositionDTO.securityName` | UC-PFL002C-001 | LOADED |
-| 5 | quantityCol | DISPLAY | Position.quantity — số lượng | `PositionDTO.quantity` | UC-PFL002C-001 | LOADED |
-| 6 | avgCostCol | DISPLAY | Position.averageCost — giá mua TB | `PositionDTO.averageCost` | UC-PFL002C-001 | LOADED |
-| 7 | costBasisCol | DISPLAY | Position.costBasis — tổng giá mua | `PositionDTO.costBasis` | UC-PFL002C-001 | LOADED |
-| 8 | currentPriceCol | DISPLAY | Position.currentPrice — giá thị trường | `PositionDTO.currentPrice` | UC-PFL002C-001 | LOADED |
-| 9 | marketValueCol | DISPLAY | Position.marketValue — giá trị thị trường | `PositionDTO.marketValue` | UC-PFL002C-001 | LOADED |
-| 10 | unrealizedGainCol | DISPLAY | Position.unrealizedGain — lãi/lỗ chưa thực | `PositionDTO.unrealizedGain` | UC-PFL002C-001 | LOADED |
-| 11 | unrealizedGainPctCol | DISPLAY | Position.unrealizedGainPct — % | `PositionDTO.unrealizedGainPct` | UC-PFL002C-001 | LOADED |
-| 12 | gainPositive | STATUS | unrealizedGain > 0 — màu xanh | `PositionDTO.unrealizedGain > 0` | UC-PFL002C-001 | LOADED |
-| 13 | gainNegative | STATUS | unrealizedGain < 0 — màu đỏ | `PositionDTO.unrealizedGain < 0` | UC-PFL002C-001 | LOADED |
-| 14 | gainNeutral | STATUS | unrealizedGain = 0 — màu xám | `PositionDTO.unrealizedGain = 0` | UC-PFL002C-001 | LOADED |
-| 15 | positionRow | COMMAND | SelectPosition command — chọn dòng | `PositionDTO.id` | UC-PFL002C-001 | LOADED |
-| 16 | sortByGain | COMMAND | Sort positions by unrealizedGain | — | UC-PFL002C-001 | LOADED |
-| 17 | filterByGain | COMMAND | Filter positions by gain sign | — | UC-PFL002C-001 | LOADED |
-| 18 | positionSummaryBar | DISPLAY | PositionSummaryVO — tổng hợp | `PositionSummaryVO` | UC-PFL002C-002 | LOADED |
-| 19 | totalMarketValue | DISPLAY | Σ marketValue — tổng GT thị trường | `PositionSummaryVO.totalMarketValue` | UC-PFL002C-002 | LOADED |
-| 20 | totalCostBasis | DISPLAY | Σ costBasis — tổng giá mua | `PositionSummaryVO.totalCostBasis` | UC-PFL002C-002 | LOADED |
-| 21 | totalUnrealizedGain | DISPLAY | Σ unrealizedGain — tổng lãi/lỗ | `PositionSummaryVO.totalUnrealizedGain` | UC-PFL002C-002 | LOADED |
-| 22 | totalUnrealizedGainPct | DISPLAY | % lãi/lỗ tổng hợp | `PositionSummaryVO.totalUnrealizedGainPct` | UC-PFL002C-002 | LOADED |
-| 23 | positionCount | DISPLAY | Số vị thế | `PositionSummaryVO.positionCount` | UC-PFL002C-002 | LOADED |
-| 24 | priceLoading | FEEDBACK | Price fetch in-flight | — | UC-PFL002C-005 | LOADING |
-| 25 | emptyPositionsState | FEEDBACK | No positions | — | UC-PFL002C-001 | LOADED |
-| 26 | loadingSkeleton | FEEDBACK | Table skeleton rows | — | UC-PFL002C-001 | LOADING |
-| 27 | errorState | FEEDBACK | Error message | — | UC-PFL002C-001 | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|----|----------------------|------------|-------------------------|------------------------------|------|--------------|----------------|
+| 1 | positionsTable | TABLE | PositionVO[] — danh sách vị thế | `PositionDTO[]` | — | UC-PFL002C-001 | LOADED |
+| 2 | positionsTableHeader | DISPLAY | Bảng vị thế — tiêu đề cột | — | — | — | LOADED |
+| 3 | symbolCol | DISPLAY | Security.symbol — mã CK | `PositionDTO.symbol` | — | UC-PFL002C-001 | LOADED |
+| 4 | securityNameCol | DISPLAY | Security.name — tên CK | `PositionDTO.securityName` | — | UC-PFL002C-001 | LOADED |
+| 5 | quantityCol | DISPLAY | Position.quantity — số lượng | `PositionDTO.quantity` | — | UC-PFL002C-001 | LOADED |
+| 6 | avgCostCol | DISPLAY | Position.averageCost — giá mua TB | `PositionDTO.averageCost` | — | UC-PFL002C-001 | LOADED |
+| 7 | costBasisCol | DISPLAY | Position.costBasis — tổng giá mua | `PositionDTO.costBasis` | — | UC-PFL002C-001 | LOADED |
+| 8 | currentPriceCol | DISPLAY | Position.currentPrice — giá thị trường | `PositionDTO.currentPrice` | — | UC-PFL002C-001 | LOADED |
+| 9 | marketValueCol | DISPLAY | Position.marketValue — giá trị thị trường | `PositionDTO.marketValue` | — | UC-PFL002C-001 | LOADED |
+| 10 | unrealizedGainCol | DISPLAY | Position.unrealizedGain — lãi/lỗ chưa thực | `PositionDTO.unrealizedGain` | — | UC-PFL002C-001 | LOADED |
+| 11 | unrealizedGainPctCol | DISPLAY | Position.unrealizedGainPct — % | `PositionDTO.unrealizedGainPct` | — | UC-PFL002C-001 | LOADED |
+| 12 | gainPositive | STATUS | unrealizedGain > 0 — màu xanh | `PositionDTO.unrealizedGain > 0` | — | UC-PFL002C-001 | LOADED |
+| 13 | gainNegative | STATUS | unrealizedGain < 0 — màu đỏ | `PositionDTO.unrealizedGain < 0` | — | UC-PFL002C-001 | LOADED |
+| 14 | gainNeutral | STATUS | unrealizedGain = 0 — màu xám | `PositionDTO.unrealizedGain = 0` | — | UC-PFL002C-001 | LOADED |
+| 15 | positionRow | COMMAND | SelectPosition command — chọn dòng | `PositionDTO.id` | — | UC-PFL002C-001 | LOADED |
+| 16 | sortByGain | COMMAND | Sort positions by unrealizedGain | — | — | UC-PFL002C-001 | LOADED |
+| 17 | filterByGain | COMMAND | Filter positions by gain sign | — | — | UC-PFL002C-001 | LOADED |
+| 18 | positionSummaryBar | DISPLAY | PositionSummaryVO — tổng hợp | `PositionSummaryVO` | — | UC-PFL002C-002 | LOADED |
+| 19 | totalMarketValue | DISPLAY | Σ marketValue — tổng GT thị trường | `PositionSummaryVO.totalMarketValue` | — | UC-PFL002C-002 | LOADED |
+| 20 | totalCostBasis | DISPLAY | Σ costBasis — tổng giá mua | `PositionSummaryVO.totalCostBasis` | — | UC-PFL002C-002 | LOADED |
+| 21 | totalUnrealizedGain | DISPLAY | Σ unrealizedGain — tổng lãi/lỗ | `PositionSummaryVO.totalUnrealizedGain` | — | UC-PFL002C-002 | LOADED |
+| 22 | totalUnrealizedGainPct | DISPLAY | % lãi/lỗ tổng hợp | `PositionSummaryVO.totalUnrealizedGainPct` | — | UC-PFL002C-002 | LOADED |
+| 23 | positionCount | DISPLAY | Số vị thế | `PositionSummaryVO.positionCount` | — | UC-PFL002C-002 | LOADED |
+| 24 | priceLoading | FEEDBACK | Price fetch in-flight | — | — | UC-PFL002C-005 | LOADING |
+| 25 | emptyPositionsState | FEEDBACK | No positions | — | — | UC-PFL002C-001 | LOADED |
+| 26 | loadingSkeleton | FEEDBACK | Table skeleton rows | — | — | UC-PFL002C-001 | LOADING |
+| 27 | errorState | FEEDBACK | Error message | — | — | UC-PFL002C-001 | ERROR |
 
 **Total: 27 items. Target: >= 10. Status: PASS.**
 

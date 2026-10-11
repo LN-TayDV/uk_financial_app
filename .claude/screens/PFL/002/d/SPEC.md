@@ -278,35 +278,35 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (27 items — mirror of domain §6.1):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|
-| 1 | transactionsTable | TABLE | TransactionVO[] — bảng giao dịch | `TransactionDTO[]` | UC-PFL002D-001 | LOADED |
-| 2 | typeCol | DISPLAY | TransactionType — loại giao dịch | `TransactionDTO.type` | UC-PFL002D-001 | LOADED |
-| 3 | dateCol | DISPLAY | Transaction.executedAt — ngày giao dịch | `TransactionDTO.executedAt` | UC-PFL002D-001 | LOADED |
-| 4 | symbolCol | DISPLAY | Security.symbol — mã CK | `TransactionDTO.symbol` | UC-PFL002D-001 | LOADED |
-| 5 | quantityCol | DISPLAY | Transaction.quantity — số lượng | `TransactionDTO.quantity` | UC-PFL002D-001 | LOADED |
-| 6 | priceCol | DISPLAY | Transaction.executedPrice — giá thực hiện | `TransactionDTO.executedPrice` | UC-PFL002D-001 | LOADED |
-| 7 | valueCol | DISPLAY | Transaction.executedValue — giá trị | `TransactionDTO.executedValue` | UC-PFL002D-001 | LOADED |
-| 8 | feeCol | DISPLAY | Transaction.brokerFee — phí | `TransactionDTO.brokerFee` | UC-PFL002D-001 | LOADED |
-| 9 | realizedGainCol | DISPLAY | Transaction.realizedGain — lợi đã thực hiện | `TransactionDTO.realizedGain` | UC-PFL002D-001 | LOADED |
-| 10 | dividendCol | DISPLAY | Transaction.dividendAmount — cổ tức | `TransactionDTO.dividendAmount` | UC-PFL002D-001 | LOADED |
-| 11 | typeFilter | COMMAND | Filter transactions by type | `TransactionFilterVO.type` | UC-PFL002D-001 | LOADED |
-| 12 | dateFromFilter | COMMAND | Filter date from | `TransactionFilterVO.dateFrom` | UC-PFL002D-001 | LOADED |
-| 13 | dateToFilter | COMMAND | Filter date to | `TransactionFilterVO.dateTo` | UC-PFL002D-001 | LOADED |
-| 14 | symbolSearch | COMMAND | Search by symbol | `TransactionFilterVO.search` | UC-PFL002D-001 | LOADED |
-| 15 | clearFilters | COMMAND | Clear all filters | — | UC-PFL002D-001 | LOADED |
-| 16 | exportBtn | COMMAND | ExportTransactions command | — | UC-PFL002D-002 | LOADED |
-| 17 | typeBadgeBuy | STATUS | TransactionType = BUY | `TransactionDTO.type='BUY'` | UC-PFL002D-001 | LOADED |
-| 18 | typeBadgeSell | STATUS | TransactionType = SELL | `TransactionDTO.type='SELL'` | UC-PFL002D-001 | LOADED |
-| 19 | typeBadgeDividend | STATUS | TransactionType = DIVIDEND | `TransactionDTO.type='DIVIDEND'` | UC-PFL002D-001 | LOADED |
-| 20 | typeBadgeFee | STATUS | TransactionType = FEE | `TransactionDTO.type='FEE'` | UC-PFL002D-001 | LOADED |
-| 21 | typeBadgeDeposit | STATUS | TransactionType = DEPOSIT | `TransactionDTO.type='DEPOSIT'` | UC-PFL002D-001 | LOADED |
-| 22 | typeBadgeWithdraw | STATUS | TransactionType = WITHDRAW | `TransactionDTO.type='WITHDRAW'` | UC-PFL002D-001 | LOADED |
-| 23 | gainPositive | STATUS | realizedGain > 0 — lãi | `TransactionDTO.realizedGain > 0` | UC-PFL002D-001 | LOADED |
-| 24 | gainNegative | STATUS | realizedGain < 0 — lỗ | `TransactionDTO.realizedGain < 0` | UC-PFL002D-001 | LOADED |
-| 25 | emptyState | FEEDBACK | No transactions | — | UC-PFL002D-001 | LOADED |
-| 26 | loadingSkeleton | FEEDBACK | Table skeleton | — | UC-PFL002D-001 | LOADING |
-| 27 | errorState | FEEDBACK | Error message | — | UC-PFL002D-001 | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|----|----------------------|------------|-------------------------|------------------------------|------|--------------|----------------|
+| 1 | transactionsTable | TABLE | TransactionVO[] — bảng giao dịch | `TransactionDTO[]` | — | UC-PFL002D-001 | LOADED |
+| 2 | typeCol | DISPLAY | TransactionType — loại giao dịch | `TransactionDTO.type` | — | UC-PFL002D-001 | LOADED |
+| 3 | dateCol | DISPLAY | Transaction.executedAt — ngày giao dịch | `TransactionDTO.executedAt` | — | UC-PFL002D-001 | LOADED |
+| 4 | symbolCol | DISPLAY | Security.symbol — mã CK | `TransactionDTO.symbol` | — | UC-PFL002D-001 | LOADED |
+| 5 | quantityCol | DISPLAY | Transaction.quantity — số lượng | `TransactionDTO.quantity` | — | UC-PFL002D-001 | LOADED |
+| 6 | priceCol | DISPLAY | Transaction.executedPrice — giá thực hiện | `TransactionDTO.executedPrice` | — | UC-PFL002D-001 | LOADED |
+| 7 | valueCol | DISPLAY | Transaction.executedValue — giá trị | `TransactionDTO.executedValue` | — | UC-PFL002D-001 | LOADED |
+| 8 | feeCol | DISPLAY | Transaction.brokerFee — phí | `TransactionDTO.brokerFee` | — | UC-PFL002D-001 | LOADED |
+| 9 | realizedGainCol | DISPLAY | Transaction.realizedGain — lợi đã thực hiện | `TransactionDTO.realizedGain` | — | UC-PFL002D-001 | LOADED |
+| 10 | dividendCol | DISPLAY | Transaction.dividendAmount — cổ tức | `TransactionDTO.dividendAmount` | — | UC-PFL002D-001 | LOADED |
+| 11 | typeFilter | COMMAND | Filter transactions by type | `TransactionFilterVO.type` | — | UC-PFL002D-001 | LOADED |
+| 12 | dateFromFilter | COMMAND | Filter date from | `TransactionFilterVO.dateFrom` | — | UC-PFL002D-001 | LOADED |
+| 13 | dateToFilter | COMMAND | Filter date to | `TransactionFilterVO.dateTo` | — | UC-PFL002D-001 | LOADED |
+| 14 | symbolSearch | COMMAND | Search by symbol | `TransactionFilterVO.search` | — | UC-PFL002D-001 | LOADED |
+| 15 | clearFilters | COMMAND | Clear all filters | — | — | UC-PFL002D-001 | LOADED |
+| 16 | exportBtn | COMMAND | ExportTransactions command | — | — | UC-PFL002D-002 | LOADED |
+| 17 | typeBadgeBuy | STATUS | TransactionType = BUY | `TransactionDTO.type='BUY'` | — | UC-PFL002D-001 | LOADED |
+| 18 | typeBadgeSell | STATUS | TransactionType = SELL | `TransactionDTO.type='SELL'` | — | UC-PFL002D-001 | LOADED |
+| 19 | typeBadgeDividend | STATUS | TransactionType = DIVIDEND | `TransactionDTO.type='DIVIDEND'` | — | UC-PFL002D-001 | LOADED |
+| 20 | typeBadgeFee | STATUS | TransactionType = FEE | `TransactionDTO.type='FEE'` | — | UC-PFL002D-001 | LOADED |
+| 21 | typeBadgeDeposit | STATUS | TransactionType = DEPOSIT | `TransactionDTO.type='DEPOSIT'` | — | UC-PFL002D-001 | LOADED |
+| 22 | typeBadgeWithdraw | STATUS | TransactionType = WITHDRAW | `TransactionDTO.type='WITHDRAW'` | — | UC-PFL002D-001 | LOADED |
+| 23 | gainPositive | STATUS | realizedGain > 0 — lãi | `TransactionDTO.realizedGain > 0` | — | UC-PFL002D-001 | LOADED |
+| 24 | gainNegative | STATUS | realizedGain < 0 — lỗ | `TransactionDTO.realizedGain < 0` | — | UC-PFL002D-001 | LOADED |
+| 25 | emptyState | FEEDBACK | No transactions | — | — | UC-PFL002D-001 | LOADED |
+| 26 | loadingSkeleton | FEEDBACK | Table skeleton | — | — | UC-PFL002D-001 | LOADING |
+| 27 | errorState | FEEDBACK | Error message | — | — | UC-PFL002D-001 | ERROR |
 
 **Total: 27 items. Target: >= 10. Status: PASS.**
 

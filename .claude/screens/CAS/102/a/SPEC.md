@@ -224,24 +224,24 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Scenario settings title | — | — | LOADED |
-| 2 | scenarioGrid | table (batch) | Forecast scenarios | `ScenarioListDTO.scenarios[]` | UC-SET-CF-02 | LOADED / EDITING |
-| 3 | scenarioRow | row | Single scenario | `ForecastScenarioDTO` | — | LOADED / EDITING |
-| 4 | tenKichBan | text input | Scenario name | `ForecastScenarioDTO.tenKichBan` | UC-SET-CF-02 | EDITING |
-| 5 | heSoGiamDoanhThu | % input | Revenue decline factor | `ForecastScenarioDTO.heSoGiamDoanhThu` | UC-SET-CF-02 | EDITING |
-| 6 | soNgayTreThu | integer input | AR collection delay | `ForecastScenarioDTO.soNgayTreThu` | UC-SET-CF-02 | EDITING |
-| 7 | bienDongLaiSuat | % input | Interest rate change | `ForecastScenarioDTO.bienDongLaiSuat` | UC-SET-CF-02 | EDITING |
-| 8 | nguongTienMatAnToan | money input | Safety threshold | `ForecastScenarioDTO.nguongTienMatAnToan` | UC-SET-CF-02 | EDITING |
-| 9 | macDinhCheckbox | checkbox | Default scenario flag | `ForecastScenarioDTO.macDinh` | UC-SET-CF-02 | EDITING |
-| 10 | addScenarioBtn | button [PRI] | Add scenario | — | UC-SET-CF-02 | EDITING |
-| 11 | saveAllBtn | button [PRI] | Batch save | — | UC-SET-CF-02 | SAVING |
-| 12 | setDefaultBtn | button [SEC] | Set default | — | UC-SET-CF-02 | SETTING_DEFAULT |
-| 13 | cancelBtn | button [Cancel] | Discard | — | — | EDITING |
-| 14 | emptyState | empty state | No scenarios | — | — | LOADED (empty) |
-| 15 | noDefaultWarning | warning | No default selected | — | — | LOADED |
-| 16 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Scenario settings title | — | — | — | LOADED |
+| 2 | scenarioGrid | table (batch) | Forecast scenarios | `ScenarioListDTO.scenarios[]` | — | UC-SET-CF-02 | LOADED / EDITING |
+| 3 | scenarioRow | row | Single scenario | `ForecastScenarioDTO` | — | — | LOADED / EDITING |
+| 4 | tenKichBan | text input | Scenario name | `ForecastScenarioDTO.tenKichBan` | — | UC-SET-CF-02 | EDITING |
+| 5 | heSoGiamDoanhThu | % input | Revenue decline factor | `ForecastScenarioDTO.heSoGiamDoanhThu` | — | UC-SET-CF-02 | EDITING |
+| 6 | soNgayTreThu | integer input | AR collection delay | `ForecastScenarioDTO.soNgayTreThu` | — | UC-SET-CF-02 | EDITING |
+| 7 | bienDongLaiSuat | % input | Interest rate change | `ForecastScenarioDTO.bienDongLaiSuat` | — | UC-SET-CF-02 | EDITING |
+| 8 | nguongTienMatAnToan | money input | Safety threshold | `ForecastScenarioDTO.nguongTienMatAnToan` | — | UC-SET-CF-02 | EDITING |
+| 9 | macDinhCheckbox | checkbox | Default scenario flag | `ForecastScenarioDTO.macDinh` | — | UC-SET-CF-02 | EDITING |
+| 10 | addScenarioBtn | button [PRI] | Add scenario | — | — | UC-SET-CF-02 | EDITING |
+| 11 | saveAllBtn | button [PRI] | Batch save | — | — | UC-SET-CF-02 | SAVING |
+| 12 | setDefaultBtn | button [SEC] | Set default | — | — | UC-SET-CF-02 | SETTING_DEFAULT |
+| 13 | cancelBtn | button [Cancel] | Discard | — | — | — | EDITING |
+| 14 | emptyState | empty state | No scenarios | — | — | — | LOADED (empty) |
+| 15 | noDefaultWarning | warning | No default selected | — | — | — | LOADED |
+| 16 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 16 items. Status: PASS (≥10).**
 

@@ -535,21 +535,21 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §11. §36B — Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10, 38 items) |
-| 2 | §36A table has ≥10 items | PASS (38 items) |
-| 3 | §36A table has Domain Source column | PASS |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§7.2) |
-| 7 | State Machine section present | PASS (§9) |
-| 8 | State Machine has ≥3 states | PASS (5 states) |
-| 9 | Damodaran BC mapping present | PASS (§12) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (APA003_N) | PASS |
-| 12 | Layout wireframe present | PASS (§4 with zones) |
-| 13 | API endpoints present with DTO references | PASS (§7) |
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (§10, 38 items) | §10 has 38 rows |
+| 2 | §36A table has ≥10 items | PASS (38 items) | 38 rows in §10 |
+| 3 | §36A table has Domain Source column | PASS | Column present in §10 |
+| 4 | §36B Checklist section present | PASS (this section) | §11 present |
+| 5 | §36B has ≥13 rows | PASS (13 rows) | 13 criteria listed |
+| 6 | TypeScript DTO interfaces present | PASS (§7.2) | §7.2-7.4 have interfaces |
+| 7 | State Machine section present | PASS (§9) | §9 has 5 states |
+| 8 | State Machine has ≥3 states | PASS (5 states) | INITIAL/LOADING/LOADED/EMPTY/ERROR |
+| 9 | Damodaran BC mapping present | PASS (§12) | §12 has 6 mappings |
+| 10 | I18N keys section present | PASS (§13) | §13 has 29 keys |
+| 11 | I18N keys use screen prefix (APA003_N) | PASS | Keys use APA003_ prefix |
+| 12 | Layout wireframe present | PASS (§4 with zones) | §4.3 wireframe with zones |
+| 13 | API endpoints present with DTO references | PASS (§7) | §7.1 has 13 endpoints |
 
 ## §12. §36D — Damodaran BC Mapping
 

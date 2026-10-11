@@ -17,6 +17,25 @@
 - `uk-design = TODO` when not yet started
 - `uk-design = BLOCKED` when missing domain artifact / unresolvable conflict
 
+## STEP-4 Fix Session Summary (2026-10-11)
+
+**Fixes applied per step4_fix_assignment.md:**
+
+| Task | Description | Screens Fixed | Status |
+|------|-------------|---------------|--------|
+| **3A** | §36A Header: "Domain Concept"/"Domain Source" → "Domain Meaning" | 44 screens | ✅ DONE |
+| **3B** | §36A: Added ALGO column header + inline ALGO refs | 65 screens | ✅ DONE |
+| **3C** | §7 DTO: Added traceability to `domain/design.md §7/§8` | 20+ screens (partial) | 🔄 IN PROGRESS |
+| **3D** | §9 State Machine: INITIAL/LOADING/LOADED/ERROR states | TSX-001C, UID-002A (others already compliant) | ✅ DONE |
+| **3E** | §36B Evidence column | ANL-002A, APA-003A, APA-101A, CAS-002A, UID-002A | ✅ DONE |
+
+**Major screens fixed (all now have correct §36A header, ALGO column, §36B Evidence where needed):**
+ACC-001A, ACC-003A, ACC-005A, ACC-101A, ACC-102A, ANL-001A, APA-102A, CAS-001A, CAS-002A, CAS-003A, CAS-101A, CAS-102A, CFN-001A–102A, DAT-001A–006A, DAT-102A, DAT-103A, ORD-001A, ORD-002A, ORD-002B, PFL-001A, PFL-002A–D, SEC-001A, SEC-002A, SEC-002B, FRM-001A, FRM-002A, FRM-101A, FRM-102A, GOV-001A, HOM-001A
+
+**Remaining for uk-review PASS**: Complete TASK 3C (§7 traceability) for remaining ~54 files; verify all §7 DTOs trace to domain/design.md §7/§8; run full validation.
+
+---
+
 ## Screens (Validator Status as of 2026-10-10)
 
 | # | Screen ID | Screen Name | Validator | Gate A | Gate B | Gate C | Quality | Status | Notes |

@@ -236,6 +236,8 @@ Không có `alert()` / `confirm()` — IX-002, mọi hộp thoại đi qua `Dial
 
 ## §7. API / DTO
 
+> **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
+
 ### 7.1 Endpoint
 | Use Case | Method | Endpoint | Input | Output |
 |---|---|---|---|---|
@@ -395,52 +397,52 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 44 items, 
 
 **§10 items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Page title | — | — | LOADED |
-| 2 | btnCreate | button [PRI +] | Create code | — | ALGO-102 | LOADED |
-| 3 | btnEdit | button [PRI] | Edit code | — | ALGO-103 | LOADED |
-| 4 | btnDeactivate | button [SEC] | Deactivate code | — | ALGO-104 | LOADED (cond.) |
-| 5 | btnReactivate | button [SEC] | Reactivate code | — | ALGO-106 | LOADED (cond.) |
-| 6 | btnResetFilters | button [SEC] | Reset filters | — | ALGO-101 | LOADED |
-| 7 | filterSearch | search | Filter by search | `DescriptionCodeListQuery.search` | ALGO-101 | LOADED |
-| 8 | filterCategory | select | Filter by category | `DescriptionCodeListQuery.category` | ALGO-101 | LOADED |
-| 9 | filterStatus | select | Filter by status | `DescriptionCodeListQuery.status` | ALGO-101 | LOADED |
-| 10 | pageSizeSelect | select | Page size | `DescriptionCodeListQuery.pageSize` | ALGO-101 | LOADED |
-| 11 | codeTable | table | Description codes | `DescriptionCodeListVM.items[]` | ALGO-101 | LOADED |
-| 12 | tableRow | row | Single code | `DescriptionCodeListItemVM` | ALGO-101 | LOADED/SELECTED |
-| 13 | colCode | table-col | Code ID | `DescriptionCodeListItemVM.id` | ALGO-101 | LOADED |
-| 14 | colLabel | table-col | Label | `DescriptionCodeListItemVM.label` | ALGO-101 | LOADED |
-| 15 | colCategory | table-col | Category | `DescriptionCodeListItemVM.category` | ALGO-101 | LOADED |
-| 16 | colStatus | table-col badge | Status | `DescriptionCodeListItemVM.status` | ALGO-101 | LOADED |
-| 17 | colUsageCount | table-col | Usage count | `DescriptionCodeListItemVM.usageCount` | ALGO-101 | LOADED |
-| 18 | editModalLabel | input | Edit label | `UpdateDescriptionCodePatch.label` | ALGO-103 | MODAL_OPEN |
-| 19 | editModalCategory | select | Edit category | `UpdateDescriptionCodePatch.category` | ALGO-103 | MODAL_OPEN (locked if usage>0) |
-| 20 | btnModalSave | button [PRI] | Save edit | — | ALGO-103 | MODAL_OPEN |
-| 21 | btnModalCancel | button [Cancel] | Cancel edit | — | — | MODAL_OPEN |
-| 22 | createCodeInput | input | New code ID | `CreateDescriptionCodeInput.id` | ALGO-102 | VIEW_CREATE |
-| 23 | createLabelInput | input | New label | `CreateDescriptionCodeInput.label` | ALGO-102 | VIEW_CREATE |
-| 24 | createCategorySelect | select | New category | `CreateDescriptionCodeInput.category` | ALGO-102 | VIEW_CREATE |
-| 25 | btnSaveCreate | button [PRI] | Save create | — | ALGO-102 | VIEW_CREATE |
-| 26 | btnCancelCreate | button [Cancel] | Cancel create | — | — | VIEW_CREATE |
-| 27 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
-| 28 | emptyStateCatalogue | empty | Empty catalogue | totalItems===0 | ALGO-101 | EMPTY_CATALOGUE |
-| 29 | emptyStateFilter | empty | Empty filter | filter no match | ALGO-101 | EMPTY_FILTER |
-| 30 | errorState | banner | Error | — | ALGO-101 | ERROR |
-| 31 | retryBtn | button | Retry | — | ALGO-101 | ERROR |
-| 32 | resultSummary | display | Summary counts | `totalActive`, `totalInactive` | ALGO-101 | LOADED |
-| 33 | validationErrorCode | inline error | Code validation | — | V-001/V-002 | INVALID |
-| 34 | validationErrorLabel | inline error | Label validation | — | V-003 | INVALID |
-| 35 | validationErrorCategory | inline error | Category validation | — | V-004/V-005 | INVALID |
-| 36 | businessRuleError | toast | Business rule | — | V-006…V-009 | ERROR |
-| 37 | selectWarning | toast | No selection | — | — | LOADED |
-| 38 | deactivateConfirm | dialog | Confirm deactivate | — | ALGO-104 | CONFIRMING |
-| 39 | reactivateConfirm | dialog | Confirm reactivate | — | ALGO-106 | CONFIRMING |
-| 40 | toastB1 | toast | Create success | — | ALGO-102 | SUCCESS |
-| 41 | toastB2 | toast | Edit success | — | ALGO-103 | SUCCESS |
-| 42 | toastB3 | toast | Deactivate success | — | ALGO-104 | SUCCESS |
-| 43 | toastB4 | toast | Reactivate success | — | ALGO-106 | SUCCESS |
-| 44 | pagination | pager | Pagination | `page`, `pageSize` | ALGO-101 | LOADED |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Page title | — | — | — | LOADED |
+| 2 | btnCreate | button [PRI +] | Create code | — | ALGO-102 | ALGO-102 | LOADED |
+| 3 | btnEdit | button [PRI] | Edit code | — | ALGO-103 | ALGO-103 | LOADED |
+| 4 | btnDeactivate | button [SEC] | Deactivate code | — | ALGO-104 | ALGO-104 | LOADED (cond.) |
+| 5 | btnReactivate | button [SEC] | Reactivate code | — | ALGO-106 | ALGO-106 | LOADED (cond.) |
+| 6 | btnResetFilters | button [SEC] | Reset filters | — | ALGO-101 | ALGO-101 | LOADED |
+| 7 | filterSearch | search | Filter by search | `DescriptionCodeListQuery.search` | ALGO-101 | ALGO-101 | LOADED |
+| 8 | filterCategory | select | Filter by category | `DescriptionCodeListQuery.category` | ALGO-101 | ALGO-101 | LOADED |
+| 9 | filterStatus | select | Filter by status | `DescriptionCodeListQuery.status` | ALGO-101 | ALGO-101 | LOADED |
+| 10 | pageSizeSelect | select | Page size | `DescriptionCodeListQuery.pageSize` | ALGO-101 | ALGO-101 | LOADED |
+| 11 | codeTable | table | Description codes | `DescriptionCodeListVM.items[]` | ALGO-101 | ALGO-101 | LOADED |
+| 12 | tableRow | row | Single code | `DescriptionCodeListItemVM` | ALGO-101 | ALGO-101 | LOADED/SELECTED |
+| 13 | colCode | table-col | Code ID | `DescriptionCodeListItemVM.id` | ALGO-101 | ALGO-101 | LOADED |
+| 14 | colLabel | table-col | Label | `DescriptionCodeListItemVM.label` | ALGO-101 | ALGO-101 | LOADED |
+| 15 | colCategory | table-col | Category | `DescriptionCodeListItemVM.category` | ALGO-101 | ALGO-101 | LOADED |
+| 16 | colStatus | table-col badge | Status | `DescriptionCodeListItemVM.status` | ALGO-101 | ALGO-101 | LOADED |
+| 17 | colUsageCount | table-col | Usage count | `DescriptionCodeListItemVM.usageCount` | ALGO-101 | ALGO-101 | LOADED |
+| 18 | editModalLabel | input | Edit label | `UpdateDescriptionCodePatch.label` | ALGO-103 | ALGO-103 | MODAL_OPEN |
+| 19 | editModalCategory | select | Edit category | `UpdateDescriptionCodePatch.category` | ALGO-103 | ALGO-103 | MODAL_OPEN (locked if usage>0) |
+| 20 | btnModalSave | button [PRI] | Save edit | — | ALGO-103 | ALGO-103 | MODAL_OPEN |
+| 21 | btnModalCancel | button [Cancel] | Cancel edit | — | — | — | MODAL_OPEN |
+| 22 | createCodeInput | input | New code ID | `CreateDescriptionCodeInput.id` | ALGO-102 | ALGO-102 | VIEW_CREATE |
+| 23 | createLabelInput | input | New label | `CreateDescriptionCodeInput.label` | ALGO-102 | ALGO-102 | VIEW_CREATE |
+| 24 | createCategorySelect | select | New category | `CreateDescriptionCodeInput.category` | ALGO-102 | ALGO-102 | VIEW_CREATE |
+| 25 | btnSaveCreate | button [PRI] | Save create | — | ALGO-102 | ALGO-102 | VIEW_CREATE |
+| 26 | btnCancelCreate | button [Cancel] | Cancel create | — | — | — | VIEW_CREATE |
+| 27 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
+| 28 | emptyStateCatalogue | empty | Empty catalogue | totalItems===0 | ALGO-101 | ALGO-101 | EMPTY_CATALOGUE |
+| 29 | emptyStateFilter | empty | Empty filter | filter no match | ALGO-101 | ALGO-101 | EMPTY_FILTER |
+| 30 | errorState | banner | Error | — | ALGO-101 | ALGO-101 | ERROR |
+| 31 | retryBtn | button | Retry | — | ALGO-101 | ALGO-101 | ERROR |
+| 32 | resultSummary | display | Summary counts | `totalActive`, `totalInactive` | ALGO-101 | ALGO-101 | LOADED |
+| 33 | validationErrorCode | inline error | Code validation | — | — | V-001/V-002 | INVALID |
+| 34 | validationErrorLabel | inline error | Label validation | — | — | V-003 | INVALID |
+| 35 | validationErrorCategory | inline error | Category validation | — | — | V-004/V-005 | INVALID |
+| 36 | businessRuleError | toast | Business rule | — | — | V-006…V-009 | ERROR |
+| 37 | selectWarning | toast | No selection | — | — | — | LOADED |
+| 38 | deactivateConfirm | dialog | Confirm deactivate | — | ALGO-104 | ALGO-104 | CONFIRMING |
+| 39 | reactivateConfirm | dialog | Confirm reactivate | — | ALGO-106 | ALGO-106 | CONFIRMING |
+| 40 | toastB1 | toast | Create success | — | ALGO-102 | ALGO-102 | SUCCESS |
+| 41 | toastB2 | toast | Edit success | — | ALGO-103 | ALGO-103 | SUCCESS |
+| 42 | toastB3 | toast | Deactivate success | — | ALGO-104 | ALGO-104 | SUCCESS |
+| 43 | toastB4 | toast | Reactivate success | — | ALGO-106 | ALGO-106 | SUCCESS |
+| 44 | pagination | pager | Pagination | `page`, `pageSize` | ALGO-101 | ALGO-101 | LOADED |
 
 **Total: 44 items. Target: ≥10. Status: PASS.**
 

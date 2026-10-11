@@ -243,25 +243,48 @@ interface ColumnSelectionVO {
 
 | State | Description |
 |---|---|
-| `IDLE` | No export configured; tab is ready |
+| `INITIAL` | Component mounted, no export configured |
+| `LOADING` | Initial data fetch / configuration loading |
+| `LOADED` | Configuration ready, user can interact |
 | `CONFIGURING` | User is setting format, range, columns |
 | `EXPORTING` | Export job is running; download not yet available |
 | `COMPLETED` | Export finished; download URL available |
 | `FAILED` | Export failed; error message available |
+| `ERROR` | API error |
 
 ```
-IDLE ──configure──→ CONFIGURING ──trigger──→ EXPORTING ──success──→ COMPLETED ──download──→ (signed URL, 24h expiry)
- (ExportConfigured)   (format/range/          (ExportTriggered)      (ExportCompleted:        BR-TSX-001c-07
-                        columns/filename)                          downloadUrl, fileSize,
-                                                              rowCount)
-                    CONFIGURING ──validate fail──→ IDLE (validation errors: columns/dateRange/filename)
-                                          EXPORTING ──failure──→ FAILED (ExportFailed: errorCode, errorMessage)
-                                                                  FAILED ──reconfigure──→ CONFIGURING
-                    EXPORTING ──cancel──→ IDLE (cancelExport)
-                    EXPORTING ──concurrent──→ reject CONCURRENT_EXPORT (BR-TSX-001c-08)
+INITIAL ──(mount)──► LOADING ──(fetch config)──► LOADED ──(user config)──► CONFIGURING ──(trigger)──► EXPORTING ──(success)──► COMPLETED ──(download)──► LOADED
+     │                    │                              │                              │
+     │                    └─(fetch error)──► ERROR      │                              │
+     │                                                       │                              │
+     └─(not interactive)───────────────────────────────────► (waiting for user)            │
+
+CONFIGURING ──(validate fail)──► LOADED (validation errors: columns/dateRange/filename)
+EXPORTING ──(failure)──► FAILED ──(reconfigure)──► CONFIGURING
+EXPORTING ──(cancel)──► LOADED
+EXPORTING ──(concurrent)──► ERROR (BR-TSX-001c-08)
+FAILED ──(reconfigure)──► CONFIGURING
+ERROR ──(retry)──► LOADING
 ```
 
-## 10. §36A — Domain Traceability (DOMAIN_GAP — derived, 23 items)
+**States:** 8 (INITIAL, LOADING, LOADED, CONFIGURING, EXPORTING, COMPLETED, FAILED, ERROR) — ≥4 required: PASS
+
+**Transitions:**
+
+| From | Event | To | Side Effects |
+|------|-------|----|--------------|
+| INITIAL | Component mount | LOADING | Fetch export config defaults |
+| LOADING | Fetch success | LOADED | Populate format/range/columns defaults |
+| LOADING | Fetch error | ERROR | Show error, allow retry |
+| LOADED | User config change | CONFIGURING | Update export config |
+| CONFIGURING | Validate success | LOADED | Config ready for export |
+| CONFIGURING | Validate fail | LOADED | Show validation errors |
+| LOADED | Click [Xuất] | EXPORTING | POST /api/ts/export, start job |
+| EXPORTING | API success | COMPLETED | Display ExportJobDTO with downloadUrl |
+| COMPLETED | Click [Tải] | LOADED | Download file, back to config |
+| EXPORTING | API failure | FAILED | Show ExportFailed error |
+| FAILED | Reconfigure | CONFIGURING | User fixes config |
+| ERROR | Retry | LOADING | Re-fetch config |
 
 > **DOMAIN_GAP**: domain/design.md có NO §6.1 Screen Item Traceability (domain §6.1 là Rule Index với 20 BR-TSX-001c-01..20). 23 screen items dưới đây DERIVED từ SPEC §5 field table + §6 actions + §4.4 slot sheet + domain §3/§4/§5/§7 concepts — không invent concept mới. **Pending step-2 backfill §6.1 Screen Item Traceability vào domain/design.md.**
 

@@ -527,35 +527,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 61 items, 
 
 **§10 items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | portfolioSelector | select | Portfolio selection | — | UC-ANL-001 | LOADED |
-| 2 | periodSelector | select | Period filter | — | UC-ANL-001 | LOADED |
-| 3 | refreshBtn | button [PRI] | Refresh all | — | UC-ANL-001 | LOADED |
-| 4 | exportBtn | button [SEC] | Export | — | UC-ANL-002 | LOADED |
-| 5 | rebalanceBtn | button [PRI +] | Navigate to ANL-002 | — | UC-ANL-003 | LOADED |
-| 6 | kpiAlpha | KPI card | Alpha (Jensen) | `PerformanceDTO.alpha` | UC-ANL-001 | LOADED |
-| 7 | kpiBeta | KPI card | Beta | `PerformanceDTO.beta` | UC-ANL-001 | LOADED |
-| 8 | kpiTotalReturn | KPI card | Total Return | `PerformanceDTO.totalReturn` | UC-ANL-001 | LOADED |
-| 9 | kpiYtd | KPI card | YTD Return | `PerformanceDTO.ytdReturn` | UC-ANL-001 | LOADED |
-| 10 | tabPerformance | tab | Performance tab | — | UC-ANL-001 | LOADED |
-| 11 | tabAllocation | tab | Allocation tab | — | UC-ANL-001 | LOADED |
-| 12 | tabRisk | tab | Risk tab | — | UC-ANL-001 | LOADED |
-| 13 | tabRebalance | tab | Rebalance tab | — | UC-ANL-001 | LOADED |
-| 14 | periodButtons | button group | Period filter | `PerformanceRequest.period` | UC-ANL-004 | LOADED |
-| 15 | performanceChart | chart | Portfolio vs Benchmark | `PerformanceDTO.portfolioValues[]` | UC-ANL-001 | LOADED |
-| 16 | holdingsTable | table | Holdings list | `PerformanceDTO.holdings[]` | UC-ANL-001 | LOADED |
-| 17 | allocationChartToggle | toggle | Chart type | — | UC-ANL-006 | LOADED |
-| 18 | allocationChart | chart | Allocation pie/bar | `AllocationDTO.bySector[]` | UC-ANL-002 | LOADED |
-| 19 | allocationBreakdown | table | Breakdown table | `AllocationDTO.bySector[]` | UC-ANL-002 | LOADED |
-| 20 | riskMetricsGrid | KPI grid | Risk metrics | `RiskDTO.*` | UC-ANL-003 | LOADED |
-| 21 | riskDistributionChart | chart | Returns distribution | `RiskDTO` | UC-ANL-003 | LOADED |
-| 22 | rebalanceSummary | display | Drift summary | `RebalanceVM.driftSummary` | UC-ANL-004 | LOADED |
-| 23 | rebalanceCtaBtn | button [PRI +] | Navigate ANL-002 | — | UC-ANL-003 | LOADED |
-| 24 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
-| 25 | emptyState | empty | No data | — | — | EMPTY |
-| 26 | errorState | banner | Error | — | — | ERROR |
-| 27 | retryBtn | button | Retry | — | UC-ANL-001 | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | portfolioSelector | select | Portfolio selection | — | — | UC-ANL-001 | LOADED |
+| 2 | periodSelector | select | Period filter | — | — | UC-ANL-001 | LOADED |
+| 3 | refreshBtn | button [PRI] | Refresh all | — | — | UC-ANL-001 | LOADED |
+| 4 | exportBtn | button [SEC] | Export | — | — | UC-ANL-002 | LOADED |
+| 5 | rebalanceBtn | button [PRI +] | Navigate to ANL-002 | — | — | UC-ANL-003 | LOADED |
+| 6 | kpiAlpha | KPI card | Alpha (Jensen) | `PerformanceDTO.alpha` | ALGO-ANL | UC-ANL-001 | LOADED |
+| 7 | kpiBeta | KPI card | Beta | `PerformanceDTO.beta` | ALGO-ANL | UC-ANL-001 | LOADED |
+| 8 | kpiTotalReturn | KPI card | Total Return | `PerformanceDTO.totalReturn` | ALGO-ANL | UC-ANL-001 | LOADED |
+| 9 | kpiYtd | KPI card | YTD Return | `PerformanceDTO.ytdReturn` | ALGO-ANL | UC-ANL-001 | LOADED |
+| 10 | tabPerformance | tab | Performance tab | — | — | UC-ANL-001 | LOADED |
+| 11 | tabAllocation | tab | Allocation tab | — | — | UC-ANL-001 | LOADED |
+| 12 | tabRisk | tab | Risk tab | — | — | UC-ANL-001 | LOADED |
+| 13 | tabRebalance | tab | Rebalance tab | — | — | UC-ANL-001 | LOADED |
+| 14 | periodButtons | button group | Period filter | `PerformanceRequest.period` | — | UC-ANL-004 | LOADED |
+| 15 | performanceChart | chart | Portfolio vs Benchmark | `PerformanceDTO.portfolioValues[]` | ALGO-ANL | UC-ANL-001 | LOADED |
+| 16 | holdingsTable | table | Holdings list | `PerformanceDTO.holdings[]` | ALGO-ANL | UC-ANL-001 | LOADED |
+| 17 | allocationChartToggle | toggle | Chart type | — | — | UC-ANL-006 | LOADED |
+| 18 | allocationChart | chart | Allocation pie/bar | `AllocationDTO.bySector[]` | ALGO-ANL | UC-ANL-002 | LOADED |
+| 19 | allocationBreakdown | table | Breakdown table | `AllocationDTO.bySector[]` | ALGO-ANL | UC-ANL-002 | LOADED |
+| 20 | riskMetricsGrid | KPI grid | Risk metrics | `RiskDTO.*` | ALGO-ANL | UC-ANL-003 | LOADED |
+| 21 | riskDistributionChart | chart | Returns distribution | `RiskDTO` | ALGO-ANL | UC-ANL-003 | LOADED |
+| 22 | rebalanceSummary | display | Drift summary | `RebalanceVM.driftSummary` | ALGO-ANL | UC-ANL-004 | LOADED |
+| 23 | rebalanceCtaBtn | button [PRI +] | Navigate ANL-002 | — | — | UC-ANL-003 | LOADED |
+| 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
+| 25 | emptyState | empty | No data | — | — | — | EMPTY |
+| 26 | errorState | banner | Error | — | — | — | ERROR |
+| 27 | retryBtn | button | Retry | — | — | UC-ANL-001 | ERROR |
 
 **Total: 27 items (from SPEC). Target: ≥10. Status: PASS.**
 > **Note:** Domain §6.1 has 61 canonical items. This SPEC traces the 27 UI elements actually present.

@@ -368,36 +368,36 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (28 items — mirror of domain §6.1):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|
-| 1 | securityHeader | DISPLAY | Security.name — tên CK | `SecurityDTO.name` | UC-SEC002A-001 | LOADED |
-| 2 | symbolBadge | DISPLAY | Security.symbol — mã CK | `SecurityDTO.symbol` | UC-SEC002A-001 | LOADED |
-| 3 | exchangeBadge | DISPLAY | Security.exchangeId — sàn | `SecurityDTO.exchangeId` | UC-SEC002A-001 | LOADED |
-| 4 | currentPrice | DISPLAY | Security.currentPrice — giá hiện tại | `SecurityDTO.currentPrice` | UC-SEC002A-001 | LOADED |
-| 5 | dayChange | DISPLAY | Security.dayChange — thay đổi ngày | `SecurityDTO.dayChange` | UC-SEC002A-001 | LOADED |
-| 6 | dayChangePercent | DISPLAY | Security.dayChangePercent — % thay đổi | `SecurityDTO.dayChangePercent` | UC-SEC002A-001 | LOADED |
-| 7 | changePositive | STATUS | dayChange > 0 — xanh | `SecurityDTO.dayChange > 0` | UC-SEC002A-001 | LOADED |
-| 8 | changeNegative | STATUS | dayChange < 0 — đỏ | `SecurityDTO.dayChange < 0` | UC-SEC002A-001 | LOADED |
-| 9 | kpiStrip | DISPLAY | KPI summary bar — strip KPIs | — | UC-SEC002A-001 | LOADED |
-| 10 | openPrice | DISPLAY | Security.open — giá mở cửa | `SecurityDTO.open` | UC-SEC002A-001 | LOADED |
-| 11 | highPrice | DISPLAY | Security.high — giá cao nhất | `SecurityDTO.high` | UC-SEC002A-001 | LOADED |
-| 12 | lowPrice | DISPLAY | Security.low — giá thấp nhất | `SecurityDTO.low` | UC-SEC002A-001 | LOADED |
-| 13 | volumeKpi | DISPLAY | Security.volume — khối lượng | `SecurityDTO.volume` | UC-SEC002A-001 | LOADED |
-| 14 | marketCapKpi | DISPLAY | ValuationMetrics.marketCap — vốn hóa | `ValuationMetricsDTO.marketCap` | UC-SEC002A-003 | LOADED |
-| 15 | peKpi | DISPLAY | ValuationMetrics.PE — P/E | `ValuationMetricsDTO.pe` | UC-SEC002A-003 | LOADED |
-| 16 | pbKpi | DISPLAY | ValuationMetrics.PB — P/B | `ValuationMetricsDTO.pb` | UC-SEC002A-003 | LOADED |
-| 17 | tabsOverview | COMMAND | Tab: Tổng quan | — | — | LOADED |
-| 18 | tabsChart | COMMAND | Tab: Biểu đồ | — | — | LOADED |
-| 19 | tabsStats | COMMAND | Tab: Chỉ số | — | — | LOADED |
-| 20 | tabsCorporate | COMMAND | Tab: Sự kiện | — | — | LOADED |
-| 21 | sectorBadge | DISPLAY | Security.sectorId — ngành | `SecurityDTO.sectorId` | UC-SEC002A-001 | LOADED |
-| 22 | assetClassBadge | DISPLAY | Security.assetClassId — loại TS | `SecurityDTO.assetClassId` | UC-SEC002A-001 | LOADED |
-| 23 | dividendYieldKpi | DISPLAY | Security.dividendYield — tỷ lệ cổ tức | `SecurityDTO.dividendYield` | UC-SEC002A-001 | LOADED |
-| 24 | betaKpi | DISPLAY | Security.beta — hệ số beta | `SecurityDTO.beta` | UC-SEC002A-001 | LOADED |
-| 25 | week52Range | DISPLAY | Security.week52High/Low — 52 tuần | `SecurityDTO.week52High`, `week52Low` | UC-SEC002A-001 | LOADED |
-| 26 | bidAskDisplay | DISPLAY | Quote.bid/ask — sàn/giá | `QuoteDTO.bid`, `QuoteDTO.ask` | UC-SEC002A-001 | LOADED |
-| 27 | loadingSkeleton | FEEDBACK | KPI skeleton | — | UC-SEC002A-001 | LOADING |
-| 28 | errorState | FEEDBACK | Error message | — | UC-SEC002A-001 | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|----|----------------------|------------|-------------------------|------------------------------|------|--------------|----------------|
+| 1 | securityHeader | DISPLAY | Security.name — tên CK | `SecurityDTO.name` | — | UC-SEC002A-001 | LOADED |
+| 2 | symbolBadge | DISPLAY | Security.symbol — mã CK | `SecurityDTO.symbol` | — | UC-SEC002A-001 | LOADED |
+| 3 | exchangeBadge | DISPLAY | Security.exchangeId — sàn | `SecurityDTO.exchangeId` | — | UC-SEC002A-001 | LOADED |
+| 4 | currentPrice | DISPLAY | Security.currentPrice — giá hiện tại | `SecurityDTO.currentPrice` | — | UC-SEC002A-001 | LOADED |
+| 5 | dayChange | DISPLAY | Security.dayChange — thay đổi ngày | `SecurityDTO.dayChange` | — | UC-SEC002A-001 | LOADED |
+| 6 | dayChangePercent | DISPLAY | Security.dayChangePercent — % thay đổi | `SecurityDTO.dayChangePercent` | — | UC-SEC002A-001 | LOADED |
+| 7 | changePositive | STATUS | dayChange > 0 — xanh | `SecurityDTO.dayChange > 0` | — | UC-SEC002A-001 | LOADED |
+| 8 | changeNegative | STATUS | dayChange < 0 — đỏ | `SecurityDTO.dayChange < 0` | — | UC-SEC002A-001 | LOADED |
+| 9 | kpiStrip | DISPLAY | KPI summary bar — strip KPIs | — | — | UC-SEC002A-001 | LOADED |
+| 10 | openPrice | DISPLAY | Security.open — giá mở cửa | `SecurityDTO.open` | — | UC-SEC002A-001 | LOADED |
+| 11 | highPrice | DISPLAY | Security.high — giá cao nhất | `SecurityDTO.high` | — | UC-SEC002A-001 | LOADED |
+| 12 | lowPrice | DISPLAY | Security.low — giá thấp nhất | `SecurityDTO.low` | — | UC-SEC002A-001 | LOADED |
+| 13 | volumeKpi | DISPLAY | Security.volume — khối lượng | `SecurityDTO.volume` | — | UC-SEC002A-001 | LOADED |
+| 14 | marketCapKpi | DISPLAY | ValuationMetrics.marketCap — vốn hóa | `ValuationMetricsDTO.marketCap` | — | UC-SEC002A-003 | LOADED |
+| 15 | peKpi | DISPLAY | ValuationMetrics.PE — P/E | `ValuationMetricsDTO.pe` | — | UC-SEC002A-003 | LOADED |
+| 16 | pbKpi | DISPLAY | ValuationMetrics.PB — P/B | `ValuationMetricsDTO.pb` | — | UC-SEC002A-003 | LOADED |
+| 17 | tabsOverview | COMMAND | Tab: Tổng quan | — | — | — | LOADED |
+| 18 | tabsChart | COMMAND | Tab: Biểu đồ | — | — | — | LOADED |
+| 19 | tabsStats | COMMAND | Tab: Chỉ số | — | — | — | LOADED |
+| 20 | tabsCorporate | COMMAND | Tab: Sự kiện | — | — | — | LOADED |
+| 21 | sectorBadge | DISPLAY | Security.sectorId — ngành | `SecurityDTO.sectorId` | — | UC-SEC002A-001 | LOADED |
+| 22 | assetClassBadge | DISPLAY | Security.assetClassId — loại TS | `SecurityDTO.assetClassId` | — | UC-SEC002A-001 | LOADED |
+| 23 | dividendYieldKpi | DISPLAY | Security.dividendYield — tỷ lệ cổ tức | `SecurityDTO.dividendYield` | — | UC-SEC002A-001 | LOADED |
+| 24 | betaKpi | DISPLAY | Security.beta — hệ số beta | `SecurityDTO.beta` | — | UC-SEC002A-001 | LOADED |
+| 25 | week52Range | DISPLAY | Security.week52High/Low — 52 tuần | `SecurityDTO.week52High`, `week52Low` | — | UC-SEC002A-001 | LOADED |
+| 26 | bidAskDisplay | DISPLAY | Quote.bid/ask — sàn/giá | `QuoteDTO.bid`, `QuoteDTO.ask` | — | UC-SEC002A-001 | LOADED |
+| 27 | loadingSkeleton | FEEDBACK | KPI skeleton | — | — | UC-SEC002A-001 | LOADING |
+| 28 | errorState | FEEDBACK | Error message | — | — | UC-SEC002A-001 | ERROR |
 
 **Total: 28 items. Target: >= 10. Status: PASS.**
 

@@ -208,33 +208,33 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | backBtn | button [NAV] | Navigation | — | — | LOADED |
-| 2 | orderContext | display | Order identity context | `OrderDTO.id`, `type`, `securitySymbol` | — | LOADED |
-| 3 | cancelBtn | button [Cancel] | Order cancellation | — | UC-ORD-004 | LOADED (PENDING/PARTIAL only) |
-| 4 | statusCard | card | Order status | `OrderDTO.status` | — | LOADED |
-| 5 | progressBar | progress bar | Fill progress | `filledQuantity` / `quantity` | — | LOADED (PARTIAL) |
-| 6 | tabBar | tabs | View switcher | — | — | LOADED |
-| 7 | detailsPanel | tab panel | Order details | `OrderDTO` (all fields) | — | LOADED |
-| 8 | orderIdText | display | Order ID | `OrderDTO.id` | — | LOADED |
-| 9 | typeBadge | badge | Order type | `OrderDTO.type` | — | LOADED |
-| 10 | sideBadge | badge | Order side | `OrderDTO.side` | — | LOADED |
-| 11 | symbolText | display | Security symbol | `OrderDTO.securitySymbol` | — | LOADED |
-| 12 | quantityText | display | Quantity | `OrderDTO.quantity` | — | LOADED |
-| 13 | filledQuantityText | display | Filled quantity | `OrderDTO.filledQuantity` | — | LOADED |
-| 14 | remainingQuantityText | display | Remaining quantity | `OrderDTO.remainingQuantity` | — | LOADED |
-| 15 | priceText | display | Limit price | `OrderDTO.price` | — | LOADED |
-| 16 | totalAmountText | display | Total amount | `OrderDTO.totalAmount` | — | LOADED |
-| 17 | filledAmountText | display | Filled amount | filledQty × price | — | LOADED |
-| 18 | feeText | display | Fee | `fee` | — | LOADED |
-| 19 | createdAtText | display | Created timestamp | `OrderDTO.createdAt` | — | LOADED |
-| 20 | fillsTable | table | Fill history | `FillDTO[]` | — | LOADED (Fills tab) |
-| 21 | fillRow | row | Fill record | `FillDTO` (full object) | — | LOADED (Fills tab) |
-| 22 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
-| 23 | notFoundState | empty | Order not found | — | — | NOT_FOUND |
-| 24 | errorState | banner | Load/cancel failure | — | UC-ORD-004 | ERROR |
-| 25 | retryBtn | button [Retry] | Retry command | — | — | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | backBtn | button [NAV] | Navigation | — | — | — | LOADED |
+| 2 | orderContext | display | Order identity context | `OrderDTO.id`, `type`, `securitySymbol` | — | — | LOADED |
+| 3 | cancelBtn | button [Cancel] | Order cancellation | — | — | UC-ORD-004 | LOADED (PENDING/PARTIAL only) |
+| 4 | statusCard | card | Order status | `OrderDTO.status` | — | — | LOADED |
+| 5 | progressBar | progress bar | Fill progress | `filledQuantity` / `quantity` | — | — | LOADED (PARTIAL) |
+| 6 | tabBar | tabs | View switcher | — | — | — | LOADED |
+| 7 | detailsPanel | tab panel | Order details | `OrderDTO` (all fields) | — | — | LOADED |
+| 8 | orderIdText | display | Order ID | `OrderDTO.id` | — | — | LOADED |
+| 9 | typeBadge | badge | Order type | `OrderDTO.type` | — | — | LOADED |
+| 10 | sideBadge | badge | Order side | `OrderDTO.side` | — | — | LOADED |
+| 11 | symbolText | display | Security symbol | `OrderDTO.securitySymbol` | — | — | LOADED |
+| 12 | quantityText | display | Quantity | `OrderDTO.quantity` | — | — | LOADED |
+| 13 | filledQuantityText | display | Filled quantity | `OrderDTO.filledQuantity` | — | — | LOADED |
+| 14 | remainingQuantityText | display | Remaining quantity | `OrderDTO.remainingQuantity` | — | — | LOADED |
+| 15 | priceText | display | Limit price | `OrderDTO.price` | — | — | LOADED |
+| 16 | totalAmountText | display | Total amount | `OrderDTO.totalAmount` | — | — | LOADED |
+| 17 | filledAmountText | display | Filled amount | filledQty × price | — | — | LOADED |
+| 18 | feeText | display | Fee | `fee` | — | — | LOADED |
+| 19 | createdAtText | display | Created timestamp | `OrderDTO.createdAt` | — | — | LOADED |
+| 20 | fillsTable | table | Fill history | `FillDTO[]` | — | — | LOADED (Fills tab) |
+| 21 | fillRow | row | Fill record | `FillDTO` (full object) | — | — | LOADED (Fills tab) |
+| 22 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
+| 23 | notFoundState | empty | Order not found | — | — | — | NOT_FOUND |
+| 24 | errorState | banner | Load/cancel failure | — | — | UC-ORD-004 | ERROR |
+| 25 | retryBtn | button [Retry] | Retry command | — | — | — | ERROR |
 
 **Total: 25 items. Status: PASS (≥10).**
 

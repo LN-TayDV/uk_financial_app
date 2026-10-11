@@ -256,42 +256,42 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | Header Title | Display | Portfolio List Screen | — | — | LOADED |
-| 2 | Create Button | Button | Create Portfolio | — | UC-PFL-001 | IDLE |
-| 3 | Refresh Button | Button | Refresh Data | — | UC-PFL-004 | LOADED |
-| 4 | KPI: Tổng giá trị | KPI | Portfolio NAV (BC-14) | PortfolioAggregateDTO.totalValue | — | LOADED |
-| 5 | KPI: Tổng lãi/lỗ | KPI | Unrealized Gain (BC-14) | PortfolioAggregateDTO.totalGainLoss | — | LOADED |
-| 6 | KPI: Số danh mục | KPI | Active Portfolio Count | PortfolioAggregateDTO.portfolioCount | — | LOADED |
-| 7 | KPI: Lệnh chờ | KPI | Pending Orders (ORD) | PortfolioAggregateDTO.pendingOrderCount | — | LOADED |
-| 8 | Search Input | Input | Portfolio Filter | PortfolioFilters.search | UC-PFL-004 | LOADED |
-| 9 | Status Filter | Select | Portfolio Filter | PortfolioFilters.status | UC-PFL-004 | LOADED |
-| 10 | Currency Filter | Select | Portfolio Filter | PortfolioFilters.currency | UC-PFL-004 | LOADED |
-| 11 | Portfolios Table | Table | Portfolio List | PortfolioSummaryDTO[] | UC-PFL-002 | LOADED |
-| 12 | Table Row | Row | Portfolio Entity | PortfolioSummaryDTO | UC-PFL-002 | LOADED |
-| 13 | Col: Checkbox | Cell | Selection | — | UC-PFL-002 | LOADED |
-| 14 | Col: Tên | Cell | Portfolio.name | PortfolioSummaryDTO.name | — | LOADED |
-| 15 | Col: Giá trị (NAV) | Cell | Portfolio NAV (BC-14) | PortfolioSummaryDTO.totalValue | — | LOADED |
-| 16 | Col: Lãi/Lỗ | Cell | Unrealized Gain (BC-14) | PortfolioSummaryDTO.gainLoss | — | LOADED |
-| 17 | Col: % | Cell | Gain/Loss % (BC-14) | PortfolioSummaryDTO.gainLossPercent | — | LOADED |
-| 18 | Col: Trạng thái | Badge | PortfolioStatus Enum | PortfolioSummaryDTO.status | — | LOADED |
-| 19 | Col: Xem | Button | Navigate to Detail | — | UC-PFL-002 | LOADED |
-| 20 | Col: Sửa | Button | Edit Portfolio | — | UC-PFL-003 | LOADED |
-| 21 | Pagination | Pagination | Page Control | pagination | UC-PFL-004 | LOADED |
-| 22 | Empty State | Display | No Portfolios | totalItems === 0 | — | EMPTY |
-| 23 | Error State | Display | API Error | — | — | ERROR |
-| 24 | Loading Skeleton | Skeleton | Loading State | — | — | LOADING |
-| 25 | Retry Button | Button | Retry Fetch | — | UC-PFL-004 | ERROR |
-| 26 | Portfolio Status Enum | Enum | ACTIVE/INACTIVE/ARCHIVED | PortfolioSummaryDTO.status | — | LOADED |
-| 27 | Currency Display | Display | VND/USD | PortfolioSummaryDTO.currency | — | LOADED |
-| 28 | Total Value Formatter | Formatter | Money (VND) | PortfolioSummaryDTO.totalValue | — | LOADED |
-| 29 | Gain/Loss Formatter | Formatter | Signed Money | PortfolioSummaryDTO.gainLoss | — | LOADED |
-| 30 | Percent Formatter | Formatter | Percentage | PortfolioSummaryDTO.gainLossPercent | — | LOADED |
-| 31 | Create Modal Trigger | Button | Create Portfolio | — | UC-PFL-001 | IDLE |
-| 32 | Edit Modal Trigger | Button | Edit Portfolio | — | UC-PFL-003 | IDLE |
-| 33 | Row Click Handler | Interaction | Navigate Detail | — | UC-PFL-002 | LOADED |
-| 34 | Filter Apply | Interaction | Filter List | PortfolioFilters | UC-PFL-004 | LOADED |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | Header Title | Display | Portfolio List Screen | — | — | — | LOADED |
+| 2 | Create Button | Button | Create Portfolio | — | — | UC-PFL-001 | IDLE |
+| 3 | Refresh Button | Button | Refresh Data | — | — | UC-PFL-004 | LOADED |
+| 4 | KPI: Tổng giá trị | KPI | Portfolio NAV | PortfolioAggregateDTO.totalValue | — | — | LOADED |
+| 5 | KPI: Tổng lãi/lỗ | KPI | Unrealized Gain | PortfolioAggregateDTO.totalGainLoss | — | — | LOADED |
+| 6 | KPI: Số danh mục | KPI | Active Portfolio Count | PortfolioAggregateDTO.portfolioCount | — | — | LOADED |
+| 7 | KPI: Lệnh chờ | KPI | Pending Orders | PortfolioAggregateDTO.pendingOrderCount | — | — | LOADED |
+| 8 | Search Input | Input | Portfolio Filter | PortfolioFilters.search | — | UC-PFL-004 | LOADED |
+| 9 | Status Filter | Select | Portfolio Filter | PortfolioFilters.status | — | UC-PFL-004 | LOADED |
+| 10 | Currency Filter | Select | Portfolio Filter | PortfolioFilters.currency | — | UC-PFL-004 | LOADED |
+| 11 | Portfolios Table | Table | Portfolio List | PortfolioSummaryDTO[] | — | UC-PFL-002 | LOADED |
+| 12 | Table Row | Row | Portfolio Entity | PortfolioSummaryDTO | — | UC-PFL-002 | LOADED |
+| 13 | Col: Checkbox | Cell | Selection | — | — | UC-PFL-002 | LOADED |
+| 14 | Col: Tên | Cell | Portfolio.name | PortfolioSummaryDTO.name | — | — | LOADED |
+| 15 | Col: Giá trị (NAV) | Cell | Portfolio NAV | PortfolioSummaryDTO.totalValue | — | — | LOADED |
+| 16 | Col: Lãi/Lỗ | Cell | Unrealized Gain | PortfolioSummaryDTO.gainLoss | — | — | LOADED |
+| 17 | Col: % | Cell | Gain/Loss % | PortfolioSummaryDTO.gainLossPercent | — | — | LOADED |
+| 18 | Col: Trạng thái | Badge | PortfolioStatus Enum | PortfolioSummaryDTO.status | — | — | LOADED |
+| 19 | Col: Xem | Button | Navigate to Detail | — | — | UC-PFL-002 | LOADED |
+| 20 | Col: Sửa | Button | Edit Portfolio | — | — | UC-PFL-003 | LOADED |
+| 21 | Pagination | Pagination | Page Control | pagination | — | UC-PFL-004 | LOADED |
+| 22 | Empty State | Display | No Portfolios | totalItems === 0 | — | — | EMPTY |
+| 23 | Error State | Display | API Error | — | — | — | ERROR |
+| 24 | Loading Skeleton | Skeleton | Loading State | — | — | — | LOADING |
+| 25 | Retry Button | Button | Retry Fetch | — | — | UC-PFL-004 | ERROR |
+| 26 | Portfolio Status Enum | Enum | ACTIVE/INACTIVE/ARCHIVED | PortfolioSummaryDTO.status | — | — | LOADED |
+| 27 | Currency Display | Display | VND/USD | PortfolioSummaryDTO.currency | — | — | LOADED |
+| 28 | Total Value Formatter | Formatter | Money (VND) | PortfolioSummaryDTO.totalValue | — | — | LOADED |
+| 29 | Gain/Loss Formatter | Formatter | Signed Money | PortfolioSummaryDTO.gainLoss | — | — | LOADED |
+| 30 | Percent Formatter | Formatter | Percentage | PortfolioSummaryDTO.gainLossPercent | — | — | LOADED |
+| 31 | Create Modal Trigger | Button | Create Portfolio | — | — | UC-PFL-001 | IDLE |
+| 32 | Edit Modal Trigger | Button | Edit Portfolio | — | — | UC-PFL-003 | IDLE |
+| 33 | Row Click Handler | Interaction | Navigate Detail | — | — | UC-PFL-002 | LOADED |
+| 34 | Filter Apply | Interaction | Filter List | PortfolioFilters | — | UC-PFL-004 | LOADED |
 
 **Total: 34 items. Status: PASS (≥10).**
 

@@ -265,32 +265,32 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (24 items — mirror of domain §6.1):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|
-| 1 | priceChart | CHART | PriceHistoryVO[] — biểu đồ giá | `PriceHistoryDTO[]` | UC-SEC002B-001 | LOADED |
-| 2 | chartTypeSelector | COMMAND | ChartType enum — loại biểu đồ | `ChartConfigDTO.chartType` | UC-SEC002B-001 | LOADED |
-| 3 | chartTypeLine | COMMAND | ChartType = LINE | `ChartConfigDTO.chartType='LINE'` | UC-SEC002B-001 | LOADED |
-| 4 | chartTypeCandle | COMMAND | ChartType = CANDLE | `ChartConfigDTO.chartType='CANDLE'` | UC-SEC002B-001 | LOADED |
-| 5 | chartTypeBar | COMMAND | ChartType = BAR | `ChartConfigDTO.chartType='BAR'` | UC-SEC002B-001 | LOADED |
-| 6 | periodSelector | COMMAND | Period enum — khoảng thời gian | `ChartConfigDTO.period` | UC-SEC002B-001 | LOADED |
-| 7 | period1D | COMMAND | Period = 1D | `ChartConfigDTO.period='1D'` | UC-SEC002B-001 | LOADED |
-| 8 | period1W | COMMAND | Period = 1W | `ChartConfigDTO.period='1W'` | UC-SEC002B-001 | LOADED |
-| 9 | period1M | COMMAND | Period = 1M | `ChartConfigDTO.period='1M'` | UC-SEC002B-001 | LOADED |
-| 10 | period3M | COMMAND | Period = 3M | `ChartConfigDTO.period='3M'` | UC-SEC002B-001 | LOADED |
-| 11 | period6M | COMMAND | Period = 6M | `ChartConfigDTO.period='6M'` | UC-SEC002B-001 | LOADED |
-| 12 | period1Y | COMMAND | Period = 1Y | `ChartConfigDTO.period='1Y'` | UC-SEC002B-001 | LOADED |
-| 13 | periodAll | COMMAND | Period = ALL | `ChartConfigDTO.period='ALL'` | UC-SEC002B-001 | LOADED |
-| 14 | volumeToggle | COMMAND | Show/hide volume bars | `ChartConfigDTO.showVolume` | UC-SEC002B-001 | LOADED |
-| 15 | volumeOverlay | CHART | Volume histogram — khối lượng | `PriceHistoryDTO[].volume` | UC-SEC002B-001 | LOADED |
-| 16 | priceLine | CHART | adjustedClose series — đường giá | `PriceHistoryDTO.adjustedClose` | UC-SEC002B-001 | LOADED |
-| 17 | ohlcBars | CHART | OHLC bars — nến/cột | `PriceHistoryDTO.open/high/low/close` | UC-SEC002B-001 | LOADED |
-| 18 | chartTooltip | FEEDBACK | OHLCV tooltip on hover | `PriceHistoryVO` (hovered bar) | UC-SEC002B-001 | LOADED |
-| 19 | priceAxis | DISPLAY | Y-axis price scale | — | UC-SEC002B-001 | LOADED |
-| 20 | dateAxis | DISPLAY | X-axis date labels | — | UC-SEC002B-001 | LOADED |
-| 21 | zoomControl | COMMAND | Zoom in/out on chart | — | UC-SEC002B-001 | LOADED |
-| 22 | loadingSpinner | FEEDBACK | Chart loading | — | UC-SEC002B-001 | LOADING |
-| 23 | emptyChartState | FEEDBACK | No data for period | — | UC-SEC002B-001 | LOADED |
-| 24 | errorState | FEEDBACK | Error message | — | UC-SEC002B-001 | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|----|----------------------|------------|-------------------------|------------------------------|------|--------------|----------------|
+| 1 | priceChart | CHART | PriceHistoryVO[] — biểu đồ giá | `PriceHistoryDTO[]` | — | UC-SEC002B-001 | LOADED |
+| 2 | chartTypeSelector | COMMAND | ChartType enum — loại biểu đồ | `ChartConfigDTO.chartType` | — | UC-SEC002B-001 | LOADED |
+| 3 | chartTypeLine | COMMAND | ChartType = LINE | `ChartConfigDTO.chartType='LINE'` | — | UC-SEC002B-001 | LOADED |
+| 4 | chartTypeCandle | COMMAND | ChartType = CANDLE | `ChartConfigDTO.chartType='CANDLE'` | — | UC-SEC002B-001 | LOADED |
+| 5 | chartTypeBar | COMMAND | ChartType = BAR | `ChartConfigDTO.chartType='BAR'` | — | UC-SEC002B-001 | LOADED |
+| 6 | periodSelector | COMMAND | Period enum — khoảng thời gian | `ChartConfigDTO.period` | — | UC-SEC002B-001 | LOADED |
+| 7 | period1D | COMMAND | Period = 1D | `ChartConfigDTO.period='1D'` | — | UC-SEC002B-001 | LOADED |
+| 8 | period1W | COMMAND | Period = 1W | `ChartConfigDTO.period='1W'` | — | UC-SEC002B-001 | LOADED |
+| 9 | period1M | COMMAND | Period = 1M | `ChartConfigDTO.period='1M'` | — | UC-SEC002B-001 | LOADED |
+| 10 | period3M | COMMAND | Period = 3M | `ChartConfigDTO.period='3M'` | — | UC-SEC002B-001 | LOADED |
+| 11 | period6M | COMMAND | Period = 6M | `ChartConfigDTO.period='6M'` | — | UC-SEC002B-001 | LOADED |
+| 12 | period1Y | COMMAND | Period = 1Y | `ChartConfigDTO.period='1Y'` | — | UC-SEC002B-001 | LOADED |
+| 13 | periodAll | COMMAND | Period = ALL | `ChartConfigDTO.period='ALL'` | — | UC-SEC002B-001 | LOADED |
+| 14 | volumeToggle | COMMAND | Show/hide volume bars | `ChartConfigDTO.showVolume` | — | UC-SEC002B-001 | LOADED |
+| 15 | volumeOverlay | CHART | Volume histogram — khối lượng | `PriceHistoryDTO[].volume` | — | UC-SEC002B-001 | LOADED |
+| 16 | priceLine | CHART | adjustedClose series — đường giá | `PriceHistoryDTO.adjustedClose` | — | UC-SEC002B-001 | LOADED |
+| 17 | ohlcBars | CHART | OHLC bars — nến/cột | `PriceHistoryDTO.open/high/low/close` | — | UC-SEC002B-001 | LOADED |
+| 18 | chartTooltip | FEEDBACK | OHLCV tooltip on hover | `PriceHistoryVO` (hovered bar) | — | UC-SEC002B-001 | LOADED |
+| 19 | priceAxis | DISPLAY | Y-axis price scale | — | — | UC-SEC002B-001 | LOADED |
+| 20 | dateAxis | DISPLAY | X-axis date labels | — | — | UC-SEC002B-001 | LOADED |
+| 21 | zoomControl | COMMAND | Zoom in/out on chart | — | — | UC-SEC002B-001 | LOADED |
+| 22 | loadingSpinner | FEEDBACK | Chart loading | — | — | UC-SEC002B-001 | LOADING |
+| 23 | emptyChartState | FEEDBACK | No data for period | — | — | UC-SEC002B-001 | LOADED |
+| 24 | errorState | FEEDBACK | Error message | — | — | UC-SEC002B-001 | ERROR |
 
 **Total: 24 items. Target: >= 10. Status: PASS.**
 

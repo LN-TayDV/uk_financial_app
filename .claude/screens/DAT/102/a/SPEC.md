@@ -233,23 +233,23 @@ interface ValidationResultDTO {
 
 > Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-| #  | Screen Item          | Type     | Domain Source                        | DTO Field                  | Use Case     | State      | Interaction        |
-|----|----------------------|----------|--------------------------------------|----------------------------|--------------|------------|--------------------|
-| 1  | regimeTab            | tab      | CheDoKeToan (readonly from SYS-01)   | MappingQuery.regime        | UC-DAT-010   | LOADED     | Click → reload     |
-| 2  | mappingGrid          | grid     | MappingConfig                        | MappingRowDTO[]            | UC-DAT-010   | LOADED     | Cell edit → DIRTY  |
-| 3  | colMaNoiBo           | grid-col | MappingConfig.maNoiBo                | MappingRowDTO.maNoiBo      | UC-DAT-010   | LOADED     | Input              |
-| 4  | colCotFile           | grid-col | MappingConfig.cotFile                | MappingRowDTO.cotFile      | UC-DAT-010   | LOADED     | Input              |
-| 5  | colMaDongTT          | grid-col | MappingConfig.maDongTT               | MappingRowDTO.maDongTT     | UC-DAT-010   | LOADED     | Input              |
-| 6  | colPackBatBuoc       | grid-col | PackFieldRules.requiredFields        | MappingRowDTO.packBatBuoc  | UC-DAT-010   | LOADED     | Badge display      |
-| 7  | packRulesGrid        | grid     | PackFieldRules                       | PackFieldRulesDTO.rules    | UC-DAT-010   | LOADED     | —                  |
-| 8  | chkChoPhepTinhWC     | checkbox | BR-DAT102-003 (WC auto-calc)         | MappingRowDTO.choPhepTinhWCTuCA_CL | UC-DAT-010 | LOADED | Toggle             |
-| 9  | btnSave              | button   | Persist MappingConfig                | UpdateMappingRequest       | UC-DAT-010   | DIRTY      | Click → SAVING     |
-| 10 | btnCancel            | button   | Discard changes                      | —                          | —            | DIRTY      | Click → LOADED     |
-| 11 | btnImportMap         | button   | Import mapping template              | MappingRowDTO[]            | UC-DAT-010   | LOADED     | Click → IMPORTING  |
-| 12 | btnValidate          | button   | Validate BCTC import                 | ValidationRequest          | UC-DAT-010   | LOADED     | Click → VALIDATING |
-| 13 | validationErrorBanner| display  | ValidationResultDTO.errors           | ValidationResultDTO.errors | UC-DAT-010   | ERROR      | —                  |
-| 14 | loadingSkeleton      | skeleton | Loading state                        | —                          | —            | LOADING    | —                  |
-| 15 | emptyStateMsg        | display  | No mapping configured                | —                          | —            | LOADED     | —                  |
+| #  | Screen Item          | Type     | Domain Meaning                        | DTO Field                  | ALGO | Use Case     | State      | Interaction        |
+|----|----------------------|----------|---------------------------------------|----------------------------|------|--------------|------------|--------------------|
+| 1  | regimeTab            | tab      | CheDoKeToan (readonly from SYS-01)    | MappingQuery.regime        | —    | UC-DAT-010   | LOADED     | Click → reload     |
+| 2  | mappingGrid          | grid     | MappingConfig                         | MappingRowDTO[]            | —    | UC-DAT-010   | LOADED     | Cell edit → DIRTY  |
+| 3  | colMaNoiBo           | grid-col | MappingConfig.maNoiBo                 | MappingRowDTO.maNoiBo      | —    | UC-DAT-010   | LOADED     | Input              |
+| 4  | colCotFile           | grid-col | MappingConfig.cotFile                 | MappingRowDTO.cotFile      | —    | UC-DAT-010   | LOADED     | Input              |
+| 5  | colMaDongTT          | grid-col | MappingConfig.maDongTT                | MappingRowDTO.maDongTT     | —    | UC-DAT-010   | LOADED     | Input              |
+| 6  | colPackBatBuoc       | grid-col | PackFieldRules.requiredFields         | MappingRowDTO.packBatBuoc  | —    | UC-DAT-010   | LOADED     | Badge display      |
+| 7  | packRulesGrid        | grid     | PackFieldRules                        | PackFieldRulesDTO.rules    | —    | UC-DAT-010   | LOADED     | —                  |
+| 8  | chkChoPhepTinhWC     | checkbox | BR-DAT102-003 (WC auto-calc)          | MappingRowDTO.choPhepTinhWCTuCA_CL | — | UC-DAT-010 | LOADED | Toggle             |
+| 9  | btnSave              | button   | Persist MappingConfig                 | UpdateMappingRequest       | —    | UC-DAT-010   | DIRTY      | Click → SAVING     |
+| 10 | btnCancel            | button   | Discard changes                       | —                          | —    | —            | DIRTY      | Click → LOADED     |
+| 11 | btnImportMap         | button   | Import mapping template               | MappingRowDTO[]            | —    | UC-DAT-010   | LOADED     | Click → IMPORTING  |
+| 12 | btnValidate          | button   | Validate BCTC import                  | ValidationRequest          | —    | UC-DAT-010   | LOADED     | Click → VALIDATING |
+| 13 | validationErrorBanner| display  | ValidationResultDTO.errors            | ValidationResultDTO.errors | —    | UC-DAT-010   | ERROR      | —                  |
+| 14 | loadingSkeleton      | skeleton | Loading state                         | —                          | —    | —            | LOADING    | —                  |
+| 15 | emptyStateMsg        | display  | No mapping configured                 | —                          | —    | —            | LOADED     | —                  |
 
 **Total: 15 items. Target: >= 10. Status: PASS.**
 

@@ -158,7 +158,9 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 
 ## §7. API / Dữ liệu (DTO definitions)
 
-### 8.1 Query DTO
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints and §4 Value Objects.
+
+### 7.1 Query DTO
 
 ```typescript
 // GET /cf/position?accountId=&from=&to=
@@ -176,7 +178,7 @@ interface CashSummaryQuery {
 }
 ```
 
-### 8.2 Result DTO
+### 7.2 Result DTO
 
 ```typescript
 // CashPositionResponse — one row per bank account
@@ -225,7 +227,7 @@ interface CashPositionListResponse {
 }
 ```
 
-### 8.3 Command DTO
+### 7.3 Command DTO
 
 ```typescript
 // POST /cf/position/refresh

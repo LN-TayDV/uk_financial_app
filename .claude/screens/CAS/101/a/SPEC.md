@@ -252,27 +252,27 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Settings title | — | — | LOADED |
-| 2 | accountList | table | Linked bank accounts | `BankAccountListDTO.accounts[]` | UC-SET-CF-01 | LOADED |
-| 3 | addAccountBtn | button [PRI] | Add account | — | UC-SET-CF-01 | EDITING |
-| 4 | editBtn | button [SEC] | Edit account | — | UC-SET-CF-01 | LOADED → EDITING |
-| 5 | deleteBtn | button [DES] | Delete link | — | UC-SET-CF-01 | DELETE_CONFIRMING |
-| 6 | bankName | dropdown | Bank provider | `CreateBankAccountCommand.tenNganHang` | UC-SET-CF-01 | EDITING |
-| 7 | accountNumber | text input | Account number | `CreateBankAccountCommand.soTaiKhoan` | UC-SET-CF-01 | EDITING |
-| 8 | accountHolderName | text input | Account holder | `CreateBankAccountCommand.tenChuTK` | UC-SET-CF-01 | EDITING |
-| 9 | apiKey | password input | Open Banking key | `CreateBankAccountCommand.maAPI` | UC-SET-CF-01 | EDITING |
-| 10 | mappedLedgerAccount | dropdown | Ledger account mapping | `CreateBankAccountCommand.taiKhoanKeToan` | UC-SET-CF-01 | EDITING |
-| 11 | connectionStatus | badge | Connection status | `BankAccountDTO.trangThaiKetNoi` | — | LOADED |
-| 12 | lastSync | datetime | Last sync | `BankAccountDTO.lanDongBoCuoi` | — | LOADED |
-| 13 | testConnectionBtn | button [SEC] | Test connection | — | UC-SET-CF-01 | TESTING |
-| 14 | saveBtn | button [PRI] | Save | — | UC-SET-CF-01 | SAVING |
-| 15 | cancelBtn | button [Cancel] | Discard | — | — | EDITING |
-| 16 | deleteConfirmDialog | dialog | Delete confirmation | — | — | DELETE_CONFIRMING |
-| 17 | emptyState | empty state | No linked accounts | — | — | LOADED (empty) |
-| 18 | connectionError | error text | Connection failure | `TestConnectionResult.errorMessage` | — | EDITING |
-| 19 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Settings title | — | — | — | LOADED |
+| 2 | accountList | table | Linked bank accounts | `BankAccountListDTO.accounts[]` | — | UC-SET-CF-01 | LOADED |
+| 3 | addAccountBtn | button [PRI] | Add account | — | — | UC-SET-CF-01 | EDITING |
+| 4 | editBtn | button [SEC] | Edit account | — | — | UC-SET-CF-01 | LOADED → EDITING |
+| 5 | deleteBtn | button [DES] | Delete link | — | — | UC-SET-CF-01 | DELETE_CONFIRMING |
+| 6 | bankName | dropdown | Bank provider | `CreateBankAccountCommand.tenNganHang` | — | UC-SET-CF-01 | EDITING |
+| 7 | accountNumber | text input | Account number | `CreateBankAccountCommand.soTaiKhoan` | — | UC-SET-CF-01 | EDITING |
+| 8 | accountHolderName | text input | Account holder | `CreateBankAccountCommand.tenChuTK` | — | UC-SET-CF-01 | EDITING |
+| 9 | apiKey | password input | Open Banking key | `CreateBankAccountCommand.maAPI` | — | UC-SET-CF-01 | EDITING |
+| 10 | mappedLedgerAccount | dropdown | Ledger account mapping | `CreateBankAccountCommand.taiKhoanKeToan` | — | UC-SET-CF-01 | EDITING |
+| 11 | connectionStatus | badge | Connection status | `BankAccountDTO.trangThaiKetNoi` | — | — | LOADED |
+| 12 | lastSync | datetime | Last sync | `BankAccountDTO.lanDongBoCuoi` | — | — | LOADED |
+| 13 | testConnectionBtn | button [SEC] | Test connection | — | — | UC-SET-CF-01 | TESTING |
+| 14 | saveBtn | button [PRI] | Save | — | — | UC-SET-CF-01 | SAVING |
+| 15 | cancelBtn | button [Cancel] | Discard | — | — | — | EDITING |
+| 16 | deleteConfirmDialog | dialog | Delete confirmation | — | — | — | DELETE_CONFIRMING |
+| 17 | emptyState | empty state | No linked accounts | — | — | — | LOADED (empty) |
+| 18 | connectionError | error text | Connection failure | `TestConnectionResult.errorMessage` | — | — | EDITING |
+| 19 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 19 items. Status: PASS (≥10).**
 

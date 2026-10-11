@@ -290,33 +290,33 @@ interface RefreshResult {
 
 > Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | headerTitle | display | PageTitle | — | UC-FRM-101 | static |
-| 2 | filterLoai | select | LoaiBienSo | VariableQuery.loaiBienSo | UC-FRM-101 | loaded | change → filter |
-| 3 | filterNguon | select | NguonDuLieu | VariableQuery.nguonDuLieu | UC-FRM-101 | loaded | change → filter |
-| 4 | searchInput | input | SearchText | VariableQuery.q | UC-FRM-101 | loaded | type → search |
-| 5 | variableTable | table | BienSo | VariableCatalogDTO.variables[] | UC-FRM-101 | loading → loaded | — |
-| 6 | varRow | table-row | BienSo | VariableDTO | UC-FRM-101 | loaded | click → edit |
-| 7 | colMaBienSo | table-col | MaBienSo | VariableDTO.maBienSo | UC-FRM-101 | loaded | — |
-| 8 | colTenBienSo | table-col | TenBienSo | VariableDTO.tenBienSo | UC-FRM-101 | loaded | — |
-| 9 | colLoai | table-col | LoaiBienSo | VariableDTO.loaiBienSo | UC-FRM-101 | loaded | — |
-| 10 | colNguon | table-col | NguonDuLieu | VariableDTO.nguonDuLieu | UC-FRM-101 | loaded | — |
-| 11 | colDonVi | table-col | DonVi | VariableDTO.donVi | UC-FRM-101 | loaded | — |
-| 12 | colCongThuc | table-col | CongThucNguon | VariableDTO.congThucNguon | UC-FRM-101 | loaded | — |
-| 13 | colGiaTri | table-col | GiaTriHienTai | VariableDTO.giaTriHienTai | UC-FRM-101 | loaded | — |
-| 14 | colKy | table-col | KyHienTai | VariableDTO.kyHienTai | UC-FRM-101 | loaded | — |
-| 15 | addVariableBtn | button | Command | — | UC-FRM-101 | loaded | click → form |
-| 16 | editVariableBtn | button | Command | — | UC-FRM-102 | loaded | click → edit |
-| 17 | refreshBtn | button | Command | — | UC-FRM-104 | loaded | click → refresh |
-| 18 | refreshAllStatus | display | RefreshStatus | RefreshResult.refreshedAt | UC-FRM-104 | loading → loaded | — |
-| 19 | varEditModal | modal | VariableEditModal | — | UC-FRM-102 | hidden → shown | — |
-| 20 | maBienSoInput | input | MaBienSo | CreateVariableCommand.maBienSo | UC-FRM-101 | shown | edit (USER only) |
-| 21 | tenBienSoInput | input | TenBienSo | CreateVariableCommand.tenBienSo | UC-FRM-101 | shown | edit |
-| 22 | loaiSelect | select | LoaiBienSo | CreateVariableCommand.loaiBienSo | UC-FRM-101 | shown | select (USER only) |
-| 23 | nguonSelect | select | NguonDuLieu | CreateVariableCommand.nguonDuLieu | UC-FRM-101 | shown | select (USER only) |
-| 24 | donViSelect | select | DonVi | CreateVariableCommand.donVi | UC-FRM-101 | shown | select |
-| 25 | congThucInput | input | CongThucNguon | CreateVariableCommand.congThucNguon | UC-FRM-102 | shown | edit (CALCULATED) |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | headerTitle | display | PageTitle | — | — | UC-FRM-101 | static |
+| 2 | filterLoai | select | LoaiBienSo | VariableQuery.loaiBienSo | — | UC-FRM-101 | loaded | change → filter |
+| 3 | filterNguon | select | NguonDuLieu | VariableQuery.nguonDuLieu | — | UC-FRM-101 | loaded | change → filter |
+| 4 | searchInput | input | SearchText | VariableQuery.q | — | UC-FRM-101 | loaded | type → search |
+| 5 | variableTable | table | BienSo | VariableCatalogDTO.variables[] | — | UC-FRM-101 | loading → loaded | — |
+| 6 | varRow | table-row | BienSo | VariableDTO | — | UC-FRM-101 | loaded | click → edit |
+| 7 | colMaBienSo | table-col | MaBienSo | VariableDTO.maBienSo | — | UC-FRM-101 | loaded | — |
+| 8 | colTenBienSo | table-col | TenBienSo | VariableDTO.tenBienSo | — | UC-FRM-101 | loaded | — |
+| 9 | colLoai | table-col | LoaiBienSo | VariableDTO.loaiBienSo | — | UC-FRM-101 | loaded | — |
+| 10 | colNguon | table-col | NguonDuLieu | VariableDTO.nguonDuLieu | — | UC-FRM-101 | loaded | — |
+| 11 | colDonVi | table-col | DonVi | VariableDTO.donVi | — | UC-FRM-101 | loaded | — |
+| 12 | colCongThuc | table-col | CongThucNguon | VariableDTO.congThucNguon | — | UC-FRM-101 | loaded | — |
+| 13 | colGiaTri | table-col | GiaTriHienTai | VariableDTO.giaTriHienTai | — | UC-FRM-101 | loaded | — |
+| 14 | colKy | table-col | KyHienTai | VariableDTO.kyHienTai | — | UC-FRM-101 | loaded | — |
+| 15 | addVariableBtn | button | Command | — | — | UC-FRM-101 | loaded | click → form |
+| 16 | editVariableBtn | button | Command | — | — | UC-FRM-102 | loaded | click → edit |
+| 17 | refreshBtn | button | Command | — | — | UC-FRM-104 | loaded | click → refresh |
+| 18 | refreshAllStatus | display | RefreshStatus | RefreshResult.refreshedAt | — | UC-FRM-104 | loading → loaded | — |
+| 19 | varEditModal | modal | VariableEditModal | — | — | UC-FRM-102 | hidden → shown | — |
+| 20 | maBienSoInput | input | MaBienSo | CreateVariableCommand.maBienSo | — | UC-FRM-101 | shown | edit (USER only) |
+| 21 | tenBienSoInput | input | TenBienSo | CreateVariableCommand.tenBienSo | — | UC-FRM-101 | shown | edit |
+| 22 | loaiSelect | select | LoaiBienSo | CreateVariableCommand.loaiBienSo | — | UC-FRM-101 | shown | select (USER only) |
+| 23 | nguonSelect | select | NguonDuLieu | CreateVariableCommand.nguonDuLieu | — | UC-FRM-101 | shown | select (USER only) |
+| 24 | donViSelect | select | DonVi | CreateVariableCommand.donVi | — | UC-FRM-101 | shown | select |
+| 25 | congThucInput | input | CongThucNguon | CreateVariableCommand.congThucNguon | — | UC-FRM-102 | shown | edit (CALCULATED) |
 | 26 | circularRefError | feedback | ValidationError | — | UC-FRM-102 | shown | V-FRM-03 |
 | 27 | readOnlyFieldWarning | feedback | WarningBanner | — | UC-FRM-102 | shown | SYSTEM/CALCULATED edit |
 | 28 | saveVariableBtn | button | Command | — | UC-FRM-101 | shown | click → save |

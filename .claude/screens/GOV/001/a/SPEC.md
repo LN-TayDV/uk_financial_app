@@ -450,36 +450,36 @@ Step1 ──[Next]──→ Step2 ──[Next]──→ Step3 ──[Submit]─�
 
 > Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | modeTabs | tab | ScreenMode | GovCertificationVM.mode | UC-GOV-001 | LOADED |
-| 2 | periodChips | chip strip | ReportingPeriodVO | ReportingPeriodOption[] | UC-GOV-002 | LOADED |
-| 3 | statusBadge | badge | CertificationStatus | CertificationDTO.status | UC-GOV-001 | LOADED |
-| 4 | certIdText | text | CertificationId VO | CertificationDTO.id | UC-GOV-001 | LOADED |
-| 5 | certifierText | text | Certifier | CertificationDTO.certifierName / certifiedAt | UC-GOV-001 | LOADED |
-| 6 | paramHashText | text | ParamHash VO | CertificationDTO.paramHash | UC-GOV-001 | LOADED |
-| 7 | checklistGrid | checklist grid | ReadinessChecklist | ReadinessChecklistDTO.items[] | UC-GOV-003 | LOADED |
-| 8 | checklistCategory | group | ChecklistCategory | ChecklistItemDTO.category | UC-GOV-003 | LOADED |
-| 9 | checklistStatusIcon | icon | ChecklistStatus | ChecklistItemDTO.status | UC-GOV-003 | LOADED |
-| 10 | checklistLink | button | SourceRef | ChecklistItemDTO.sourceRef | UC-GOV-003 | LOADED |
-| 11 | kpiStrip | KPI strip | SummaryKPI | SummaryKPIDTO | UC-GOV-001 | LOADED |
-| 12 | kpiTransactionCount | KPI chip | TransactionCount | SummaryKPIDTO.transactionCount | UC-GOV-001 | LOADED |
-| 13 | kpiAdjustmentCount | KPI chip | AdjustmentCount | SummaryKPIDTO.adjustmentCount | UC-GOV-001 | LOADED |
-| 14 | kpiLastModified | KPI chip | LastModified | SummaryKPIDTO.lastModifiedAt / lastModifiedBy | UC-GOV-001 | LOADED |
-| 15 | certifyBtn | button | CertifyCommand | CertifyRequest.periodId | UC-GOV-010 | LOADED |
-| 16 | reopenBtn | button | ReopenCommand | ReopenRequest.reason | UC-GOV-011/012 | LOADED |
-| 17 | reopenReasonInput | textarea | ReopenReason | ReopenRequest.reason (min 10) | UC-GOV-012 | DIALOG |
-| 18 | exportBtn | button | ExportReportCommand | ExportReportRequest.periodId | UC-GOV-020 | LOADED |
-| 19 | wizardStepper | stepper | WizardStep | WizardStateDTO.currentStep | UC-GOV-004/005 | LOADED |
-| 20 | wizardMatrix | table | PeriodMatrix | PeriodMatrixRow[] | UC-GOV-006 | LOADED |
-| 21 | willCertCheckbox | checkbox | WillCert flag | PeriodMatrixRow.willCert | UC-GOV-006 | LOADED |
-| 22 | acceptStaleCheckbox | checkbox | AcceptStale flag | BulkCertifyRequest.acceptStale | UC-GOV-006 | LOADED |
-| 23 | bulkCertifyBtn | button | BulkCertifyCommand | BulkCertifyRequest | UC-GOV-010 | LOADED |
-| 24 | kpiFreezeList | list | KpiFreeze | CertificationDTO.kpiFreezeList | UC-GOV-001 | LOADED |
-| 25 | sourceVersions | list | SourceVersion | CertificationDTO.sourceVersions | UC-GOV-001 | LOADED |
-| 26 | loadingSkeleton | skeleton | Loading state | — | — | LOADING |
-| 27 | emptyState | display | No certification | — | — | LOADED |
-| 28 | errorState | error | API error | — | — | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | modeTabs | tab | ScreenMode | GovCertificationVM.mode | — | UC-GOV-001 | LOADED |
+| 2 | periodChips | chip strip | ReportingPeriodVO | ReportingPeriodOption[] | — | UC-GOV-002 | LOADED |
+| 3 | statusBadge | badge | CertificationStatus | CertificationDTO.status | — | UC-GOV-001 | LOADED |
+| 4 | certIdText | text | CertificationId VO | CertificationDTO.id | — | UC-GOV-001 | LOADED |
+| 5 | certifierText | text | Certifier | CertificationDTO.certifierName / certifiedAt | — | UC-GOV-001 | LOADED |
+| 6 | paramHashText | text | ParamHash VO | CertificationDTO.paramHash | — | UC-GOV-001 | LOADED |
+| 7 | checklistGrid | checklist grid | ReadinessChecklist | ReadinessChecklistDTO.items[] | — | UC-GOV-003 | LOADED |
+| 8 | checklistCategory | group | ChecklistCategory | ChecklistItemDTO.category | — | UC-GOV-003 | LOADED |
+| 9 | checklistStatusIcon | icon | ChecklistStatus | ChecklistItemDTO.status | — | UC-GOV-003 | LOADED |
+| 10 | checklistLink | button | SourceRef | ChecklistItemDTO.sourceRef | — | UC-GOV-003 | LOADED |
+| 11 | kpiStrip | KPI strip | SummaryKPI | SummaryKPIDTO | — | UC-GOV-001 | LOADED |
+| 12 | kpiTransactionCount | KPI chip | TransactionCount | SummaryKPIDTO.transactionCount | — | UC-GOV-001 | LOADED |
+| 13 | kpiAdjustmentCount | KPI chip | AdjustmentCount | SummaryKPIDTO.adjustmentCount | — | UC-GOV-001 | LOADED |
+| 14 | kpiLastModified | KPI chip | LastModified | SummaryKPIDTO.lastModifiedAt / lastModifiedBy | — | UC-GOV-001 | LOADED |
+| 15 | certifyBtn | button | CertifyCommand | CertifyRequest.periodId | — | UC-GOV-010 | LOADED |
+| 16 | reopenBtn | button | ReopenCommand | ReopenRequest.reason | — | UC-GOV-011/012 | LOADED |
+| 17 | reopenReasonInput | textarea | ReopenReason | ReopenRequest.reason (min 10) | — | UC-GOV-012 | DIALOG |
+| 18 | exportBtn | button | ExportReportCommand | ExportReportRequest.periodId | — | UC-GOV-020 | LOADED |
+| 19 | wizardStepper | stepper | WizardStep | WizardStateDTO.currentStep | — | UC-GOV-004/005 | LOADED |
+| 20 | wizardMatrix | table | PeriodMatrix | PeriodMatrixRow[] | — | UC-GOV-006 | LOADED |
+| 21 | willCertCheckbox | checkbox | WillCert flag | PeriodMatrixRow.willCert | — | UC-GOV-006 | LOADED |
+| 22 | acceptStaleCheckbox | checkbox | AcceptStale flag | BulkCertifyRequest.acceptStale | — | UC-GOV-006 | LOADED |
+| 23 | bulkCertifyBtn | button | BulkCertifyCommand | BulkCertifyRequest | — | UC-GOV-010 | LOADED |
+| 24 | kpiFreezeList | list | KpiFreeze | CertificationDTO.kpiFreezeList | — | UC-GOV-001 | LOADED |
+| 25 | sourceVersions | list | SourceVersion | CertificationDTO.sourceVersions | — | UC-GOV-001 | LOADED |
+| 26 | loadingSkeleton | skeleton | Loading state | — | — | — | LOADING |
+| 27 | emptyState | display | No certification | — | — | — | LOADED |
+| 28 | errorState | error | API error | — | — | — | ERROR |
 
 **Total: 28 items. Target: >= 10. Status: PASS.**
 

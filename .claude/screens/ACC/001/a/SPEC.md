@@ -271,6 +271,8 @@ Mục tiêu: Cho phép nhà phân tích tài chính và quản lý tiền mặt 
 
 ## §7. API / DTO
 
+> **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
+
 ### 7.1 Request DTO — `CashFlowRequest`
 ```typescript
 interface CashFlowRequest {
@@ -519,55 +521,55 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | headerTitle | display | Screen title | — | — | LOADED |
-| 2 | navHomeBtn | button [NAV] | Navigate home | — | UC-ACC-001 | LOADED |
-| 3 | exportBtn | button [PRI] | Export action | — | UC-ACC-003 | LOADED |
-| 4 | refreshBtn | button [SEC] | Refresh action | — | UC-ACC-001 | LOADED |
-| 5 | kpiInflow | KPI | Total inflow (ALGO-001) | CashFlowResponse.totalInflow | — | LOADED |
-| 6 | kpiOutflow | KPI | Total outflow (ALGO-001) | CashFlowResponse.totalOutflow | — | LOADED |
-| 7 | kpiNetFlow | KPI | Net flow (ALGO-001) | CashFlowResponse.netFlow | — | LOADED |
-| 8 | kpiThreshold | KPI | Safety threshold | CashFlowResponse.safetyThreshold | — | LOADED |
-| 9 | kpiThresholdTooltip | tooltip | Threshold policy | — | — | LOADED (hover) |
-| 10 | netFlowIndicator | badge | Breach status | CashFlowResponse.breachDate | — | LOADED/BREACH |
-| 11 | tabs | tab strip | Tab navigation | — | UC-ACC-001 | LOADED |
-| 12 | periodSelector | select | Reporting period | CashFlowRequest.period | UC-ACC-001 | LOADED |
-| 13 | prevPeriodBtn | button [NAV] | Previous period | — | UC-ACC-001 | LOADED |
-| 14 | nextPeriodBtn | button [NAV] | Next period | — | UC-ACC-001 | LOADED |
-| 15 | categoryFilter | select multi | Category filter | CashFlowRequest.filters.category | UC-ACC-001 | LOADED |
-| 16 | statusFilter | select multi | Status filter | CashFlowRequest.filters.status | UC-ACC-001 | LOADED |
-| 17 | typeFilter | select multi | Type filter | CashFlowRequest.filters.type | UC-ACC-001 | LOADED |
-| 18 | dateRange | date picker | Date range filter | CashFlowRequest.filters.dateFrom/To | UC-ACC-001 | LOADED |
-| 19 | filterChips | chip group | Quick status filter | CashFlowRequest.filters.status | UC-ACC-001 | LOADED |
-| 20 | filterApplyBtn | button [PRI] | Apply filter | — | UC-ACC-001 | LOADED |
-| 21 | filterClearBtn | button [SEC] | Clear filter | — | UC-ACC-001 | LOADED |
-| 22 | movementsTable | table | Cash movements | CashFlowResponse.statements[] | — | LOADED |
-| 23 | colDate | column | Transaction date | CashFlowStatement.date | — | LOADED |
-| 24 | colReference | column | Reference code | CashFlowStatement.reference | — | LOADED |
-| 25 | colType | column | Movement type | CashFlowStatement.type | — | LOADED |
-| 26 | colCategory | column | Flow category | CashFlowStatement.category | — | LOADED |
-| 27 | colAmount | column | Amount | CashFlowStatement.amount | — | LOADED |
-| 28 | colNetAmount | column | Net amount | CashFlowStatement.netAmount | — | LOADED |
-| 29 | colCumulative | column | Cumulative balance | CashFlowStatement.cumulative | — | LOADED |
-| 30 | colStatus | column | Status badge | CashFlowStatement.status | — | LOADED |
-| 31 | colAction | button [SEC] | Edit action | — | UC-ACC-004 | LOADED |
-| 32 | pagination | pagination | Page navigation | CashFlowResponse.pagination | UC-ACC-001 | LOADED |
-| 33 | pageSizeSelector | select | Page size | CashFlowRequest.pageSize | UC-ACC-001 | LOADED |
-| 34 | categoryChart | chart | Category breakdown (ALGO-002) | CategoryBreakdownVM.categories[] | — | LOADED |
-| 35 | chartViewMode | select | Chart view mode | — | UC-ACC-001 | LOADED |
-| 36 | chartInflowOutflowToggle | switch | Inflow/Outflow toggle | — | UC-ACC-001 | LOADED |
-| 37 | trendChart | chart | Cash trend (ALGO-003) | CashTrendVM.points[] | — | LOADED |
-| 38 | trendZoomPan | interaction | Chart zoom/pan | — | — | LOADED |
-| 39 | trendResetZoomBtn | button [SEC] | Reset chart zoom | — | UC-ACC-001 | LOADED |
-| 40 | emptyState | empty | No data message | — | — | EMPTY |
-| 41 | loadingState | loading | Skeleton | — | — | LOADING |
-| 42 | errorState | error | Error message | — | — | ERROR |
-| 43 | breachHighlight | indicator | Breach detection (ALGO-011) | CashFlowStatement.isBreachDate | — | BREACH |
-| 44 | drillDownResult | navigation | Auto-scroll to breach (ALGO-005) | DrillDownResult | UC-ACC-001 | LOADED |
-| 45 | partialLoadState | partial | Partial tab failure | — | — | PARTIAL_LOAD |
-| 46 | validationErrorState | error | Inline validation error | — | UC-ACC-001 | LOADED |
-| 47 | exportingState | feedback | Export progress | — | UC-ACC-003 | EXPORTING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | headerTitle | display | Screen title | — | — | — | LOADED |
+| 2 | navHomeBtn | button [NAV] | Navigate home | — | — | UC-ACC-001 | LOADED |
+| 3 | exportBtn | button [PRI] | Export action | — | — | UC-ACC-003 | LOADED |
+| 4 | refreshBtn | button [SEC] | Refresh action | — | — | UC-ACC-001 | LOADED |
+| 5 | kpiInflow | KPI | Total inflow | CashFlowResponse.totalInflow | ALGO-001 | UC-ACC-001 | LOADED |
+| 6 | kpiOutflow | KPI | Total outflow | CashFlowResponse.totalOutflow | ALGO-001 | UC-ACC-001 | LOADED |
+| 7 | kpiNetFlow | KPI | Net flow | CashFlowResponse.netFlow | ALGO-001 | UC-ACC-001 | LOADED |
+| 8 | kpiThreshold | KPI | Safety threshold | CashFlowResponse.safetyThreshold | ALGO-001 | UC-ACC-001 | LOADED |
+| 9 | kpiThresholdTooltip | tooltip | Threshold policy | — | — | — | LOADED (hover) |
+| 10 | netFlowIndicator | badge | Breach status | CashFlowResponse.breachDate | — | — | LOADED/BREACH |
+| 11 | tabs | tab strip | Tab navigation | — | — | UC-ACC-001 | LOADED |
+| 12 | periodSelector | select | Reporting period | CashFlowRequest.period | — | UC-ACC-001 | LOADED |
+| 13 | prevPeriodBtn | button [NAV] | Previous period | — | — | UC-ACC-001 | LOADED |
+| 14 | nextPeriodBtn | button [NAV] | Next period | — | — | UC-ACC-001 | LOADED |
+| 15 | categoryFilter | select multi | Category filter | CashFlowRequest.filters.category | — | UC-ACC-001 | LOADED |
+| 16 | statusFilter | select multi | Status filter | CashFlowRequest.filters.status | — | UC-ACC-001 | LOADED |
+| 17 | typeFilter | select multi | Type filter | CashFlowRequest.filters.type | — | UC-ACC-001 | LOADED |
+| 18 | dateRange | date picker | Date range filter | CashFlowRequest.filters.dateFrom/To | — | UC-ACC-001 | LOADED |
+| 19 | filterChips | chip group | Quick status filter | CashFlowRequest.filters.status | — | UC-ACC-001 | LOADED |
+| 20 | filterApplyBtn | button [PRI] | Apply filter | — | — | UC-ACC-001 | LOADED |
+| 21 | filterClearBtn | button [SEC] | Clear filter | — | — | UC-ACC-001 | LOADED |
+| 22 | movementsTable | table | Cash movements | CashFlowResponse.statements[] | ALGO-002 | UC-ACC-001 | LOADED |
+| 23 | colDate | column | Transaction date | CashFlowStatement.date | ALGO-002 | — | LOADED |
+| 24 | colReference | column | Reference code | CashFlowStatement.reference | ALGO-002 | — | LOADED |
+| 25 | colType | column | Movement type | CashFlowStatement.type | ALGO-002 | — | LOADED |
+| 26 | colCategory | column | Flow category | CashFlowStatement.category | ALGO-002 | — | LOADED |
+| 27 | colAmount | column | Amount | CashFlowStatement.amount | ALGO-002 | — | LOADED |
+| 28 | colNetAmount | column | Net amount | CashFlowStatement.netAmount | ALGO-002 | — | LOADED |
+| 29 | colCumulative | column | Cumulative balance | CashFlowStatement.cumulative | ALGO-002 | — | LOADED |
+| 30 | colStatus | column | Status badge | CashFlowStatement.status | ALGO-002 | — | LOADED |
+| 31 | colAction | button [SEC] | Edit action | — | ALGO-004 | UC-ACC-004 | LOADED |
+| 32 | pagination | pagination | Page navigation | CashFlowResponse.pagination | ALGO-002 | UC-ACC-001 | LOADED |
+| 33 | pageSizeSelector | select | Page size | CashFlowRequest.pageSize | — | UC-ACC-001 | LOADED |
+| 34 | categoryChart | chart | Category breakdown | CategoryBreakdownVM.categories[] | ALGO-002 | UC-ACC-001 | LOADED |
+| 35 | chartViewMode | select | Chart view mode | — | — | UC-ACC-001 | LOADED |
+| 36 | chartInflowOutflowToggle | switch | Inflow/Outflow toggle | — | — | UC-ACC-001 | LOADED |
+| 37 | trendChart | chart | Cash trend | CashTrendVM.points[] | ALGO-003 | UC-ACC-001 | LOADED |
+| 38 | trendZoomPan | interaction | Chart zoom/pan | — | — | — | LOADED |
+| 39 | trendResetZoomBtn | button [SEC] | Reset chart zoom | — | — | UC-ACC-001 | LOADED |
+| 40 | emptyState | empty | No data message | — | — | — | EMPTY |
+| 41 | loadingState | loading | Skeleton | — | — | — | LOADING |
+| 42 | errorState | error | Error message | — | — | — | ERROR |
+| 43 | breachHighlight | indicator | Breach detection | CashFlowStatement.isBreachDate | ALGO-011 | — | BREACH |
+| 44 | drillDownResult | navigation | Auto-scroll to breach | DrillDownResult | ALGO-005 | UC-ACC-001 | LOADED |
+| 45 | partialLoadState | partial | Partial tab failure | — | — | — | PARTIAL_LOAD |
+| 46 | validationErrorState | error | Inline validation error | — | — | UC-ACC-001 | LOADED |
+| 47 | exportingState | feedback | Export progress | — | — | UC-ACC-003 | EXPORTING |
 
 **Total: 47 items. Status: PASS (≥10).**
 

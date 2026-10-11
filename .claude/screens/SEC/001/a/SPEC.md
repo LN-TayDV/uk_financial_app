@@ -282,28 +282,28 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (20 items — mirror of domain §6.1):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|
-| 1 | headerTitle | DISPLAY | Page title — Tìm kiếm chứng khoán | — | — | Static |
-| 2 | searchBox | INPUT | SearchQuery — tìm kiếm mã/tên CK | Query param: q | UC-ORD-004 | LOADED |
-| 3 | searchBtn | COMMAND | SearchCommand — thực hiện tìm kiếm | — | UC-SEC-001 | LOADED |
-| 4 | exchangeFilter | FILTER | Security.exchange — lọc theo sàn | Query param: exchange | UC-SEC-001 | LOADED |
-| 5 | sectorFilter | FILTER | Security.sector — lọc theo ngành | Query param: sector | UC-SEC-001 | LOADED |
-| 6 | assetClassFilter | FILTER | Security.assetClass — lọc theo loại | Query param: assetClass | UC-SEC-001 | LOADED |
-| 7 | resultsTable | TABLE | Security master list | `SecurityDTO[]` | UC-SEC-001 | LOADING/LOADED |
-| 8 | colSymbol | TABLE-COL | SecuritySymbolVO — mã CK | `SecurityDTO.symbol` | UC-SEC-001 | LOADED |
-| 9 | colName | TABLE-COL | Security.name — tên | `SecurityDTO.name` | UC-SEC-001 | LOADED |
-| 10 | colExchange | TABLE-COL | ExchangeVO — sàn | `SecurityDTO.exchange` | UC-SEC-001 | LOADED |
-| 11 | colPrice | TABLE-COL | PriceQuoteVO — giá hiện tại | `SecurityDTO.currentPrice` | UC-SEC-001 | LOADED |
-| 12 | colDayChange | TABLE-COL | PriceQuoteVO — thay đổi % | `SecurityDTO.dayChangePercent` | UC-SEC-001 | LOADED |
-| 13 | colVolume | TABLE-COL | PriceQuoteVO — khối lượng GD | `SecurityDTO.volume` | UC-SEC-001 | LOADED |
-| 14 | watchlistBtn | COMMAND | AddToWatchlist command — thêm vào watchlist | — | UC-SEC-001 | LOADED |
-| 15 | watchlistBtnFilled | COMMAND | RemoveFromWatchlist command — bỏ khỏi watchlist | — | UC-SEC-002 | LOADED |
-| 16 | securityRow | TABLE-ROW | Security aggregate — dòng CK | `SecurityDTO` | UC-SEC-001 | LOADED |
-| 17 | loadingSkeleton | FEEDBACK | Skeleton rows | — | UC-SEC-001 | LOADING |
-| 18 | emptyState | FEEDBACK | EmptyDataVO — không tìm thấy | — | UC-SEC-001 | LOADED |
-| 19 | errorState | FEEDBACK | ErrorMessageVO — lỗi API | — | UC-SEC-001 | ERROR |
-| 20 | retryBtn | COMMAND | RetryCommand — thử lại | — | UC-SEC-001 | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|----|----------------------|------------|-------------------------|------------------------------|------|--------------|----------------|
+| 1 | headerTitle | DISPLAY | Page title — Tìm kiếm chứng khoán | — | — | — | Static |
+| 2 | searchBox | INPUT | SearchQuery — tìm kiếm mã/tên CK | Query param: q | — | UC-ORD-004 | LOADED |
+| 3 | searchBtn | COMMAND | SearchCommand — thực hiện tìm kiếm | — | — | UC-SEC-001 | LOADED |
+| 4 | exchangeFilter | FILTER | Security.exchange — lọc theo sàn | Query param: exchange | — | UC-SEC-001 | LOADED |
+| 5 | sectorFilter | FILTER | Security.sector — lọc theo ngành | Query param: sector | — | UC-SEC-001 | LOADED |
+| 6 | assetClassFilter | FILTER | Security.assetClass — lọc theo loại | Query param: assetClass | — | UC-SEC-001 | LOADED |
+| 7 | resultsTable | TABLE | Security master list | `SecurityDTO[]` | — | UC-SEC-001 | LOADING/LOADED |
+| 8 | colSymbol | TABLE-COL | SecuritySymbolVO — mã CK | `SecurityDTO.symbol` | — | UC-SEC-001 | LOADED |
+| 9 | colName | TABLE-COL | Security.name — tên | `SecurityDTO.name` | — | UC-SEC-001 | LOADED |
+| 10 | colExchange | TABLE-COL | ExchangeVO — sàn | `SecurityDTO.exchange` | — | UC-SEC-001 | LOADED |
+| 11 | colPrice | TABLE-COL | PriceQuoteVO — giá hiện tại | `SecurityDTO.currentPrice` | — | UC-SEC-001 | LOADED |
+| 12 | colDayChange | TABLE-COL | PriceQuoteVO — thay đổi % | `SecurityDTO.dayChangePercent` | — | UC-SEC-001 | LOADED |
+| 13 | colVolume | TABLE-COL | PriceQuoteVO — khối lượng GD | `SecurityDTO.volume` | — | UC-SEC-001 | LOADED |
+| 14 | watchlistBtn | COMMAND | AddToWatchlist command — thêm vào watchlist | — | — | UC-SEC-001 | LOADED |
+| 15 | watchlistBtnFilled | COMMAND | RemoveFromWatchlist command — bỏ khỏi watchlist | — | — | UC-SEC-002 | LOADED |
+| 16 | securityRow | TABLE-ROW | Security aggregate — dòng CK | `SecurityDTO` | — | UC-SEC-001 | LOADED |
+| 17 | loadingSkeleton | FEEDBACK | Skeleton rows | — | — | UC-SEC-001 | LOADING |
+| 18 | emptyState | FEEDBACK | EmptyDataVO — không tìm thấy | — | — | UC-SEC-001 | LOADED |
+| 19 | errorState | FEEDBACK | ErrorMessageVO — lỗi API | — | — | UC-SEC-001 | ERROR |
+| 20 | retryBtn | COMMAND | RetryCommand — thử lại | — | — | UC-SEC-001 | ERROR |
 
 **Total: 20 items. Target: >= 15. Status: PASS.**
 

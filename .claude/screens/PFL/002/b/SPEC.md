@@ -303,31 +303,31 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (23 items — mirror of domain §6.1):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|
-| 1 | editForm | FORM | PortfolioEditVO — form chỉnh sửa | `PortfolioEditDTO` | UC-PFL002B-001 | LOADED |
-| 2 | portfolioNameInput | INPUT | Portfolio.name | `PortfolioEditDTO.name` | UC-PFL002B-002 | LOADED/DIRTY |
-| 3 | nameValidationError | STATUS | ValidationErrorVO — tên trống/quá dài/trùng | — | UC-PFL002B-002 | DIRTY |
-| 4 | portfolioDescInput | INPUT | Portfolio.description | `PortfolioEditDTO.description` | UC-PFL002B-002 | LOADED/DIRTY |
-| 5 | portfolioStatusSelect | SELECT | Portfolio.status | `PortfolioEditDTO.status` | UC-PFL002B-002 | LOADED/DIRTY |
-| 6 | statusActiveOption | DISPLAY | Portfolio.status = ACTIVE | `PortfolioEditDTO.status='ACTIVE'` | UC-PFL002B-002 | LOADED |
-| 7 | statusInactiveOption | DISPLAY | Portfolio.status = INACTIVE | `PortfolioEditDTO.status='INACTIVE'` | UC-PFL002B-002 | LOADED |
-| 8 | statusArchivedOption | DISPLAY | Portfolio.status = ARCHIVED | `PortfolioEditDTO.status='ARCHIVED'` | UC-PFL002B-002 | LOADED |
-| 9 | archiveWarning | FEEDBACK | Warning — có positions thì không archive (BR-PFL002B-03) | — | UC-PFL002B-002 | DIRTY |
-| 10 | cashBalanceDisplay | DISPLAY | Portfolio.cashBalance (MoneyVO) | `PortfolioEditDTO.cashBalance` | UC-PFL002B-001 | LOADED |
-| 11 | depositBtn | COMMAND | RecordDeposit command — nạp tiền | — | UC-PFL002B-003 | LOADED |
-| 12 | withdrawalBtn | COMMAND | RecordWithdrawal command — rút tiền | — | UC-PFL002B-004 | LOADED |
-| 13 | depositDialog | DIALOG | CashTransactionVO — nạp tiền | `DepositDTO` | UC-PFL002B-003 | DEPOSITING |
-| 14 | withdrawalDialog | DIALOG | CashTransactionVO — rút tiền | `WithdrawalDTO` | UC-PFL002B-004 | WITHDRAWING |
-| 15 | depositAmountInput | INPUT | CashTransaction.amount — số tiền nạp | `DepositDTO.amount` | UC-PFL002B-003 | DEPOSITING |
-| 16 | withdrawalAmountInput | INPUT | CashTransaction.amount — số tiền rút | `WithdrawalDTO.amount` | UC-PFL002B-004 | WITHDRAWING |
-| 17 | withdrawalError | STATUS | ValidationErrorVO — số dư không đủ (BR-PFL002B-02) | — | UC-PFL002B-004 | WITHDRAWING |
-| 18 | saveBtn | COMMAND | UpdatePortfolio command — lưu | — | UC-PFL002B-002 | DIRTY |
-| 19 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-PFL002B-002 | DIRTY |
-| 20 | backBtn | COMMAND | Navigate back command | — | — | LOADED |
-| 21 | loadingState | FEEDBACK | Form skeleton | — | UC-PFL002B-001 | LOADING |
-| 22 | savedIndicator | FEEDBACK | Save confirmed | — | UC-PFL002B-002 | SAVED |
-| 23 | errorState | FEEDBACK | Error message + retry | — | UC-PFL002B-002 | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|----|----------------------|------------|-------------------------|------------------------------|------|--------------|----------------|
+| 1 | editForm | FORM | PortfolioEditVO — form chỉnh sửa | `PortfolioEditDTO` | — | UC-PFL002B-001 | LOADED |
+| 2 | portfolioNameInput | INPUT | Portfolio.name | `PortfolioEditDTO.name` | — | UC-PFL002B-002 | LOADED/DIRTY |
+| 3 | nameValidationError | STATUS | ValidationErrorVO — tên trống/quá dài/trùng | — | — | UC-PFL002B-002 | DIRTY |
+| 4 | portfolioDescInput | INPUT | Portfolio.description | `PortfolioEditDTO.description` | — | UC-PFL002B-002 | LOADED/DIRTY |
+| 5 | portfolioStatusSelect | SELECT | Portfolio.status | `PortfolioEditDTO.status` | — | UC-PFL002B-002 | LOADED/DIRTY |
+| 6 | statusActiveOption | DISPLAY | Portfolio.status = ACTIVE | `PortfolioEditDTO.status='ACTIVE'` | — | UC-PFL002B-002 | LOADED |
+| 7 | statusInactiveOption | DISPLAY | Portfolio.status = INACTIVE | `PortfolioEditDTO.status='INACTIVE'` | — | UC-PFL002B-002 | LOADED |
+| 8 | statusArchivedOption | DISPLAY | Portfolio.status = ARCHIVED | `PortfolioEditDTO.status='ARCHIVED'` | — | UC-PFL002B-002 | LOADED |
+| 9 | archiveWarning | FEEDBACK | Warning — có positions thì không archive (BR-PFL002B-03) | — | — | UC-PFL002B-002 | DIRTY |
+| 10 | cashBalanceDisplay | DISPLAY | Portfolio.cashBalance (MoneyVO) | `PortfolioEditDTO.cashBalance` | — | UC-PFL002B-001 | LOADED |
+| 11 | depositBtn | COMMAND | RecordDeposit command — nạp tiền | — | — | UC-PFL002B-003 | LOADED |
+| 12 | withdrawalBtn | COMMAND | RecordWithdrawal command — rút tiền | — | — | UC-PFL002B-004 | LOADED |
+| 13 | depositDialog | DIALOG | CashTransactionVO — nạp tiền | `DepositDTO` | — | UC-PFL002B-003 | DEPOSITING |
+| 14 | withdrawalDialog | DIALOG | CashTransactionVO — rút tiền | `WithdrawalDTO` | — | UC-PFL002B-004 | WITHDRAWING |
+| 15 | depositAmountInput | INPUT | CashTransaction.amount — số tiền nạp | `DepositDTO.amount` | — | UC-PFL002B-003 | DEPOSITING |
+| 16 | withdrawalAmountInput | INPUT | CashTransaction.amount — số tiền rút | `WithdrawalDTO.amount` | — | UC-PFL002B-004 | WITHDRAWING |
+| 17 | withdrawalError | STATUS | ValidationErrorVO — số dư không đủ (BR-PFL002B-02) | — | — | UC-PFL002B-004 | WITHDRAWING |
+| 18 | saveBtn | COMMAND | UpdatePortfolio command — lưu | — | — | UC-PFL002B-002 | DIRTY |
+| 19 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | — | UC-PFL002B-002 | DIRTY |
+| 20 | backBtn | COMMAND | Navigate back command | — | — | — | LOADED |
+| 21 | loadingState | FEEDBACK | Form skeleton | — | — | UC-PFL002B-001 | LOADING |
+| 22 | savedIndicator | FEEDBACK | Save confirmed | — | — | UC-PFL002B-002 | SAVED |
+| 23 | errorState | FEEDBACK | Error message + retry | — | — | UC-PFL002B-002 | ERROR |
 
 **Total: 23 items. Target: >= 10. Status: PASS.**
 

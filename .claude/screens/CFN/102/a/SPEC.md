@@ -125,6 +125,8 @@ N/A.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
+> **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
+
 | Method  | Resource                                 | DTO                                        |
 |---------|------------------------------------------|-------------------------------------------|
 | GET     | `/settings/cfo/covenants`                | `CovenantQuery` → `CovenantListDTO`        |
@@ -249,25 +251,25 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | pageTitle | display | Covenant settings title | — | — | LOADED |
-| 2 | covenantList | table | Covenants by lender bank | `CovenantListDTO.covenants[]` | UC-SET-CFO-02 | LOADED |
-| 3 | covenantRow | row | Single covenant | `CovenantDTO` | — | LOADED |
-| 4 | tenNganHangVay | dropdown | Lender bank | `CreateCovenantCommand.tenNganHangVay` | UC-SET-CFO-02 | EDITING |
-| 5 | icrToiThieu | số input | Min ICR | `CreateCovenantCommand.icrToiThieu` | UC-SET-CFO-02 | EDITING |
-| 6 | noTrenEbitdaToiDa | số input | Max Debt/EBITDA | `CreateCovenantCommand.noTrenEbitdaToiDa` | UC-SET-CFO-02 | EDITING |
-| 7 | heSoThanhToanToiThieu | số input | Min current ratio | `CreateCovenantCommand.heSoThanhToanToiThieu` | UC-SET-CFO-02 | EDITING |
-| 8 | nguongCanhBao | % input | Warning threshold | `CreateCovenantCommand.nguongCanhBao` | UC-SET-CFO-02 | EDITING |
-| 9 | editBtn | button [SEC] | Edit covenant | — | UC-SET-CFO-02 | LOADED → EDITING |
-| 10 | deleteBtn | button [DES] | Delete covenant | — | UC-SET-CFO-02 | DELETE_CONFIRMING |
-| 11 | addCovenantBtn | button [PRI] | Add covenant | — | UC-SET-CFO-02 | EDITING |
-| 12 | saveBtn | button [PRI] | Save | — | UC-SET-CFO-02 | SAVING |
-| 13 | cancelBtn | button [Cancel] | Discard | — | — | EDITING |
-| 14 | deleteConfirmDialog | dialog | Delete confirmation | — | — | DELETE_CONFIRMING |
-| 15 | activeFlag | hidden | Active covenant flag | `UpdateCovenantCommand.active` | — | LOADED |
-| 16 | emptyState | empty state | No covenants configured | — | — | LOADED (empty) |
-| 17 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | pageTitle | display | Covenant settings title | — | — | — | LOADED |
+| 2 | covenantList | table | Covenants by lender bank | `CovenantListDTO.covenants[]` | — | UC-SET-CFO-02 | LOADED |
+| 3 | covenantRow | row | Single covenant | `CovenantDTO` | — | — | LOADED |
+| 4 | tenNganHangVay | dropdown | Lender bank | `CreateCovenantCommand.tenNganHangVay` | — | UC-SET-CFO-02 | EDITING |
+| 5 | icrToiThieu | số input | Min ICR | `CreateCovenantCommand.icrToiThieu` | — | UC-SET-CFO-02 | EDITING |
+| 6 | noTrenEbitdaToiDa | số input | Max Debt/EBITDA | `CreateCovenantCommand.noTrenEbitdaToiDa` | — | UC-SET-CFO-02 | EDITING |
+| 7 | heSoThanhToanToiThieu | số input | Min current ratio | `CreateCovenantCommand.heSoThanhToanToiThieu` | — | UC-SET-CFO-02 | EDITING |
+| 8 | nguongCanhBao | % input | Warning threshold | `CreateCovenantCommand.nguongCanhBao` | — | UC-SET-CFO-02 | EDITING |
+| 9 | editBtn | button [SEC] | Edit covenant | — | — | UC-SET-CFO-02 | LOADED → EDITING |
+| 10 | deleteBtn | button [DES] | Delete covenant | — | — | UC-SET-CFO-02 | DELETE_CONFIRMING |
+| 11 | addCovenantBtn | button [PRI] | Add covenant | — | — | UC-SET-CFO-02 | EDITING |
+| 12 | saveBtn | button [PRI] | Save | — | — | UC-SET-CFO-02 | SAVING |
+| 13 | cancelBtn | button [Cancel] | Discard | — | — | — | EDITING |
+| 14 | deleteConfirmDialog | dialog | Delete confirmation | — | — | — | DELETE_CONFIRMING |
+| 15 | activeFlag | hidden | Active covenant flag | `UpdateCovenantCommand.active` | — | — | LOADED |
+| 16 | emptyState | empty state | No covenants configured | — | — | — | LOADED (empty) |
+| 17 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 17 items. Status: PASS (≥10).**
 

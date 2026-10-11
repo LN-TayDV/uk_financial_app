@@ -236,23 +236,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§10 items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | modalTitle | display | Export report title | — | — | IDLE |
-| 2 | formatRadio | radio group | ExportFormat | `ExportRequest.format` | UC-ACC-003 | IDLE |
-| 3 | dateFrom | date input | Reporting period from | `ExportRequest.dateFrom` | UC-ACC-003 | IDLE/VALIDATING |
-| 4 | dateTo | date input | Reporting period to | `ExportRequest.dateTo` | UC-ACC-003 | IDLE/VALIDATING |
-| 5 | recordEstimate | display | Record count estimate | `ExportResponse.recordCount` | UC-ACC-003 | VALIDATING |
-| 6 | exportBtn | button [PRI] | Export command | — | UC-ACC-003 | IDLE → GENERATING |
-| 7 | cancelBtn | button [Cancel] | Cancel command | — | — | IDLE/GENERATING |
-| 8 | closeBtn | button ✕ | Close command | — | — | IDLE/SUCCESS |
-| 9 | fileNameDisplay | display | Exported file name | `ExportResponse.fileName` | UC-ACC-003 | SUCCESS |
-| 10 | recordCountDisplay | display | Record count | `ExportResponse.recordCount` | UC-ACC-003 | SUCCESS |
-| 11 | downloadUrlLink | link | Signed download URL | `ExportResponse.downloadUrl` | UC-ACC-003 | SUCCESS |
-| 12 | expiryNotice | display | URL 1-hour expiry | `ExportResponse.expiresAt` | UC-ACC-003 | SUCCESS |
-| 13 | generatingIndicator | spinner | Export in-flight | — | UC-ACC-003 | GENERATING |
-| 14 | successState | state | Export completed | `ExportResponse` | UC-ACC-003 | SUCCESS |
-| 15 | errorState | state | Export failed | `ExportResponse.error` | UC-ACC-003 | ERROR |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | modalTitle | display | Export report title | — | — | — | IDLE |
+| 2 | formatRadio | radio group | ExportFormat | `ExportRequest.format` | — | UC-ACC-003 | IDLE |
+| 3 | dateFrom | date input | Reporting period from | `ExportRequest.dateFrom` | — | UC-ACC-003 | IDLE/VALIDATING |
+| 4 | dateTo | date input | Reporting period to | `ExportRequest.dateTo` | — | UC-ACC-003 | IDLE/VALIDATING |
+| 5 | recordEstimate | display | Record count estimate | `ExportResponse.recordCount` | — | UC-ACC-003 | VALIDATING |
+| 6 | exportBtn | button [PRI] | Export command | — | — | UC-ACC-003 | IDLE → GENERATING |
+| 7 | cancelBtn | button [Cancel] | Cancel command | — | — | — | IDLE/GENERATING |
+| 8 | closeBtn | button ✕ | Close command | — | — | — | IDLE/SUCCESS |
+| 9 | fileNameDisplay | display | Exported file name | `ExportResponse.fileName` | — | UC-ACC-003 | SUCCESS |
+| 10 | recordCountDisplay | display | Record count | `ExportResponse.recordCount` | — | UC-ACC-003 | SUCCESS |
+| 11 | downloadUrlLink | link | Signed download URL | `ExportResponse.downloadUrl` | — | UC-ACC-003 | SUCCESS |
+| 12 | expiryNotice | display | URL 1-hour expiry | `ExportResponse.expiresAt` | — | UC-ACC-003 | SUCCESS |
+| 13 | generatingIndicator | spinner | Export in-flight | — | — | UC-ACC-003 | GENERATING |
+| 14 | successState | state | Export completed | `ExportResponse` | — | UC-ACC-003 | SUCCESS |
+| 15 | errorState | state | Export failed | `ExportResponse.error` | — | UC-ACC-003 | ERROR |
 
 **Total: 15 items. Status: PASS (≥10).**
 

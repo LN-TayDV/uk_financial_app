@@ -280,29 +280,29 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Concept | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | modalContainer | dialog | Order creation context | — | UC-ORD-003 | INITIAL |
-| 2 | titleText | display | Modal title | — | — | INITIAL |
-| 3 | closeBtn | button [✕] | Close command | — | — | INITIAL |
-| 4 | sideRadio | radio | Order side | `CreateOrderDTO.side` | UC-ORD-003 | INITIAL/VALIDATING |
-| 5 | symbolInput | input autocomplete | Security lookup | `CreateOrderDTO.securityId` | UC-ORD-003 | VALIDATING |
-| 6 | symbolError | inline error | Symbol validation | — | BR-ORD-001 | VALIDATING |
-| 7 | orderTypeRadio | radio | Order type | `CreateOrderDTO.orderType` | UC-ORD-003 | INITIAL/VALIDATING |
-| 8 | quantityInput | input number | Quantity | `CreateOrderDTO.quantity` | UC-ORD-003 | VALIDATING |
-| 9 | quantityError | inline error | Quantity validation | — | BR-ORD-002 | VALIDATING |
-| 10 | priceInput | input money | Limit price | `CreateOrderDTO.price` | UC-ORD-003 | VALIDATING (LIMIT only) |
-| 11 | priceError | inline error | Price validation | — | BR-ORD-003 | VALIDATING |
-| 12 | computedSummary | display | Computed total + fee | qty × price; fee 0.3% | — | VALIDATING |
-| 13 | portfolioSelect | select | Portfolio | `CreateOrderDTO.portfolioId` | UC-ORD-003 | VALIDATING |
-| 14 | portfolioError | inline error | Portfolio validation | — | BR-ORD-006 | VALIDATING |
-| 15 | balanceError | inline error | Balance check (BUY) | — | BR-ORD-004 | VALIDATING/SUBMITTING |
-| 16 | positionError | inline error | Position check (SELL) | — | BR-ORD-005 | VALIDATING/SUBMITTING |
-| 17 | submitBtn | button [PRI] | Submit order | — | UC-ORD-003 | READY → SUBMITTING |
-| 18 | cancelBtn | button [Cancel] | Cancel command | — | — | INITIAL |
-| 19 | loadingSpinner | spinner | Loading | — | — | LOADING/SUBMITTING |
-| 20 | errorBanner | banner | API error | — | — | ERROR |
-| 21 | successToast | toast | Create success | — | UC-ORD-003 | SUCCESS |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | modalContainer | dialog | Order creation context | — | — | UC-ORD-003 | INITIAL |
+| 2 | titleText | display | Modal title | — | — | — | INITIAL |
+| 3 | closeBtn | button [✕] | Close command | — | — | — | INITIAL |
+| 4 | sideRadio | radio | Order side | `CreateOrderDTO.side` | — | UC-ORD-003 | INITIAL/VALIDATING |
+| 5 | symbolInput | input autocomplete | Security lookup | `CreateOrderDTO.securityId` | — | UC-ORD-003 | VALIDATING |
+| 6 | symbolError | inline error | Symbol validation | — | — | BR-ORD-001 | VALIDATING |
+| 7 | orderTypeRadio | radio | Order type | `CreateOrderDTO.orderType` | — | UC-ORD-003 | INITIAL/VALIDATING |
+| 8 | quantityInput | input number | Quantity | `CreateOrderDTO.quantity` | — | UC-ORD-003 | VALIDATING |
+| 9 | quantityError | inline error | Quantity validation | — | — | BR-ORD-002 | VALIDATING |
+| 10 | priceInput | input money | Limit price | `CreateOrderDTO.price` | — | UC-ORD-003 | VALIDATING (LIMIT only) |
+| 11 | priceError | inline error | Price validation | — | — | BR-ORD-003 | VALIDATING |
+| 12 | computedSummary | display | Computed total + fee | qty × price; fee 0.3% | — | — | VALIDATING |
+| 13 | portfolioSelect | select | Portfolio | `CreateOrderDTO.portfolioId` | — | UC-ORD-003 | VALIDATING |
+| 14 | portfolioError | inline error | Portfolio validation | — | — | BR-ORD-006 | VALIDATING |
+| 15 | balanceError | inline error | Balance check (BUY) | — | — | BR-ORD-004 | VALIDATING/SUBMITTING |
+| 16 | positionError | inline error | Position check (SELL) | — | — | BR-ORD-005 | VALIDATING/SUBMITTING |
+| 17 | submitBtn | button [PRI] | Submit order | — | — | UC-ORD-003 | READY → SUBMITTING |
+| 18 | cancelBtn | button [Cancel] | Cancel command | — | — | — | INITIAL |
+| 19 | loadingSpinner | spinner | Loading | — | — | — | LOADING/SUBMITTING |
+| 20 | errorBanner | banner | API error | — | — | — | ERROR |
+| 21 | successToast | toast | Create success | — | — | UC-ORD-003 | SUCCESS |
 
 **Total: 21 items. Status: PASS (≥10).**
 

@@ -281,23 +281,23 @@ interface ExecuteResult {
 
 > Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-| #  | Screen Item          | Type       | Domain Source           | DTO Field                    | Use Case     | State          | Interaction           |
-|----|----------------------|------------|-------------------------|------------------------------|--------------|----------------|-----------------------|
-| 1  | inputTen             | text       | Formula.name            | CreateFormulaDTO.name        | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
-| 2  | inputMa              | text       | Formula.code            | CreateFormulaDTO.code        | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
-| 3  | selectNhom           | dropdown   | FormulaGroup            | CreateFormulaDTO.groupId     | UC-FRM-003/4 | LOADED/DIRTY   | Select → DIRTY        |
-| 4  | editorBieuThuc       | editor     | Formula.expression      | CreateFormulaDTO.expression  | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
-| 5  | textareaMoTa         | textarea   | Formula.description     | CreateFormulaDTO.description | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
-| 6  | selectTrangThai      | dropdown   | FormulaStatus           | CreateFormulaDTO.status      | UC-FRM-003/4 | LOADED/DIRTY   | Select → DIRTY        |
-| 7  | variableLibrary      | list       | FormulaGroup.variables  | FormulaGroupDTO[]            | UC-FRM-002   | LOADED         | Click → insert        |
-| 8  | btnKiemTraCuPhap     | button     | Validate syntax         | ValidateSyntaxDTO            | UC-FRM-002   | LOADED         | Click → VALIDATING    |
-| 9  | btnLuuNhap           | button     | Save as DRAFT           | CreateFormulaDTO (DRAFT)     | UC-FRM-003   | DIRTY          | Click → SAVING_DRAFT  |
-| 10 | btnLuuKichHoat       | button     | Save as ACTIVE          | CreateFormulaDTO (ACTIVE)    | UC-FRM-004   | DIRTY          | Click → SAVING_ACTIVE |
-| 11 | btnChayThu           | button     | Navigate to FRM-101     | —                            | UC-FRM-005   | LOADED         | Click → FRM-101       |
-| 12 | btnHuy               | button     | Back to FRM-001         | —                            | —            | any            | Click → FRM-001       |
-| 13 | validationInline     | display    | ValidateResult.errors   | ValidateResult.errors        | UC-FRM-002   | VALIDATING     | Near field            |
-| 14 | errorBanner          | error      | API error               | —                            | —            | ERROR          | + Retry               |
-| 15 | loadingSkeleton      | skeleton   | Loading state           | —                            | —            | INITIAL        | —                     |
+| #  | Screen Item          | Type       | Domain Meaning           | DTO Field                    | ALGO | Use Case     | State          | Interaction           |
+|----|----------------------|------------|--------------------------|------------------------------|------|--------------|----------------|-----------------------|
+| 1  | inputTen             | text       | Formula.name             | CreateFormulaDTO.name        | —    | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
+| 2  | inputMa              | text       | Formula.code             | CreateFormulaDTO.code        | —    | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
+| 3  | selectNhom           | dropdown   | FormulaGroup             | CreateFormulaDTO.groupId     | —    | UC-FRM-003/4 | LOADED/DIRTY   | Select → DIRTY        |
+| 4  | editorBieuThuc       | editor     | Formula.expression       | CreateFormulaDTO.expression  | —    | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
+| 5  | textareaMoTa         | textarea   | Formula.description      | CreateFormulaDTO.description | —    | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
+| 6  | selectTrangThai      | dropdown   | FormulaStatus            | CreateFormulaDTO.status      | —    | UC-FRM-003/4 | LOADED/DIRTY   | Select → DIRTY        |
+| 7  | variableLibrary      | list       | FormulaGroup.variables   | FormulaGroupDTO[]            | —    | UC-FRM-002   | LOADED         | Click → insert        |
+| 8  | btnKiemTraCuPhap     | button     | Validate syntax          | ValidateSyntaxDTO            | —    | UC-FRM-002   | LOADED         | Click → VALIDATING    |
+| 9  | btnLuuNhap           | button     | Save as DRAFT            | CreateFormulaDTO (DRAFT)     | —    | UC-FRM-003   | DIRTY          | Click → SAVING_DRAFT  |
+| 10 | btnLuuKichHoat       | button     | Save as ACTIVE           | CreateFormulaDTO (ACTIVE)    | —    | UC-FRM-004   | DIRTY          | Click → SAVING_ACTIVE |
+| 11 | btnChayThu           | button     | Navigate to FRM-101      | —                            | —    | UC-FRM-005   | LOADED         | Click → FRM-101       |
+| 12 | btnHuy               | button     | Back to FRM-001          | —                            | —    | —            | any            | Click → FRM-001       |
+| 13 | validationInline     | display    | ValidateResult.errors    | ValidateResult.errors        | —    | UC-FRM-002   | VALIDATING     | Near field            |
+| 14 | errorBanner          | error      | API error                | —                            | —    | —            | ERROR          | + Retry               |
+| 15 | loadingSkeleton      | skeleton   | Loading state            | —                            | —    | —            | INITIAL        | —                     |
 
 **Total: 15 items. Target: >= 10. Status: PASS.**
 

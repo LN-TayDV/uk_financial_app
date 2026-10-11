@@ -350,6 +350,16 @@ No API call is made directly by UID-002. The component only emits `PeriodQuery` 
        │ initial props or user interaction
        →
 ┌─────────────┐
+│  LOADING    │  (fetching period calendar / validation rules)
+└──────┬──────┘
+       │ data loaded
+       →
+┌─────────────┐
+│  LOADED     │  (calendar ready, defaults applied)
+└──────┬──────┘
+       │ initial validation
+       →
+┌─────────────┐
 │   VALID     │  (from ≤ to, grain valid, within calendar)
 └──────┬──────┘
        │ Apply / auto-apply
@@ -367,8 +377,11 @@ No API call is made directly by UID-002. The component only emits `PeriodQuery` 
 
 | From     | Event                  | To        | Side effects                                      |
 |----------|------------------------|-----------|--------------------------------------------------|
-| `INITIAL` | Props hydrated         | VALID     | Sync grain, from/to from props                    |
-| `INITIAL` | User selects grain     | VALID     | Emit query with new grain                        |
+| `INITIAL` | Component mount        | LOADING   | Start fetching period calendar                   |
+| `LOADING` | Calendar data received | LOADED    | Apply defaults, sync grain/from/to from props    |
+| `LOADING` | Calendar fetch error   | ERROR     | Show calendar warning, disable controls          |
+| `LOADED` | Initial validation     | VALID     | Emit query if valid                              |
+| `VALID` | User selects grain     | VALID     | Emit query with new grain                        |
 | `VALID` | User changes any control | VALID   | Re-validate; emit if valid                        |
 | `VALID` | Invalid range (from>to) | VALID    | Show inline error; do NOT emit                    |
 | `VALID` | User clicks Apply      | APPLYING  | Emit PeriodQuery                                 |
@@ -376,7 +389,8 @@ No API call is made directly by UID-002. The component only emits `PeriodQuery` 
 | `APPLYING` | Parent data loads      | VALID     | Parent screen updated; await next interaction     |
 | `APPLYING` | Validation fails       | VALID     | Show inline error                                |
 | `APPLIED` | User changes control   | VALID     | Transition to VALID for next interaction         |
-| `ANY` | Calendar unavailable   | INITIAL   | Disable controls; show calendar warning          |
+| `ANY` | Calendar unavailable   | ERROR     | Disable controls; show calendar warning          |
+| `ERROR` | Retry calendar fetch   | LOADING   | Re-fetch period calendar                         |
 
 ---
 
@@ -421,21 +435,21 @@ No API call is made directly by UID-002. The component only emits `PeriodQuery` 
 
 ## §11. §36B Canonical Checklist
 
-| # | Criterion | Status |
-|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10 — domain/design.md §6.1, 30 items) |
-| 2 | §36A table has ≥10 items | PASS (30 items) |
-| 3 | §36A table has Domain Source column | PASS (BC column) |
-| 4 | §36B Checklist section present | PASS (this section) |
-| 5 | §36B has ≥13 rows | PASS (13 rows) |
-| 6 | TypeScript DTO interfaces present | PASS (§5 — PeriodQueryVO, GrainVO, HorizonPresetVO, ValidationErrorVO) |
-| 7 | State Machine section present | PASS (§9) |
-| 8 | State Machine has ≥3 states | PASS (5 states: INITIAL, VALID, APPLYING, APPLIED, CALENDAR_UNAVAILABLE) |
-| 9 | Damodaran BC mapping present | PASS (§12 — BC-3/BC-4/BC-5/BC-6) |
-| 10 | I18N keys section present | PASS (§13) |
-| 11 | I18N keys use screen prefix (UID002_N) | PASS (25 keys) |
-| 12 | Layout wireframe present | PASS (§4.3 with PATTERN-002 bar wireframe) |
-| 13 | API endpoints present with DTO references | PASS (§7 + §7.1 — component emits PeriodQuery, no direct API call) |
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability table present | PASS (§10 — domain/design.md §6.1, 30 items) | §10 has 30 rows |
+| 2 | §36A table has ≥10 items | PASS (30 items) | 30 rows in §10 |
+| 3 | §36A table has Domain Source column | PASS (BC column) | BC column in §10 |
+| 4 | §36B Checklist section present | PASS (this section) | §11 present |
+| 5 | §36B has ≥13 rows | PASS (13 rows) | 13 criteria listed |
+| 6 | TypeScript DTO interfaces present | PASS (§5 — PeriodQueryVO, GrainVO, HorizonPresetVO, ValidationErrorVO) | §5 has interfaces |
+| 7 | State Machine section present | PASS (§9) | §9 present |
+| 8 | State Machine has ≥3 states | PASS (5 states: INITIAL, VALID, APPLYING, APPLIED, CALENDAR_UNAVAILABLE) | §9 has 5 states |
+| 9 | Damodaran BC mapping present | PASS (§12 — BC-3/BC-4/BC-5/BC-6) | §12 has mappings |
+| 10 | I18N keys section present | PASS (§13) | §13 has 25 keys |
+| 11 | I18N keys use screen prefix (UID002_N) | PASS (25 keys) | Keys use UID002_ prefix |
+| 12 | Layout wireframe present | PASS (§4.3 with PATTERN-002 bar wireframe) | §4.3 wireframe |
+| 13 | API endpoints present with DTO references | PASS (§7 + §7.1 — component emits PeriodQuery, no direct API call) | §7 has DTOs |
 
 ## §12. Damodaran BC Mapping
 

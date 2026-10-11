@@ -265,48 +265,48 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **§36A items traced (from this SPEC's actual UI):**
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | Header Back Button | Button | Navigate Parent | — | UC-PFL-002 | LOADED |
-| 2 | Header Edit Button | Button | Edit Portfolio | — | UC-PFL-003 | LOADED |
-| 3 | Header Delete Button | Button | Delete Portfolio | — | UC-PFL-005 | LOADED |
-| 4 | KPI: Tổng NAV | KPI | Portfolio NAV (BC-14) | PortfolioDetailDTO.totalValue | — | LOADED |
-| 5 | KPI: Lãi/Lỗ | KPI | Unrealized Gain (BC-14) | PortfolioDetailDTO.totalGainLoss | — | LOADED |
-| 6 | KPI: Tổng lợi nhuận | KPI | Total Return (BC-15) | PerformanceMetricsDTO.totalReturn | — | LOADED |
-| 7 | KPI: % Lợi nhuận | KPI | Total Return % (BC-15) | PerformanceMetricsDTO.totalReturnPercent | — | LOADED |
-| 8 | Tab: Tổng quan | Tab | Overview Facet | — | UC-PFL-002 | LOADED |
-| 9 | Tab: Vị thế | Tab | Positions Facet | — | UC-PFL-002 | LOADED |
-| 10 | Tab: Giao dịch | Tab | Transactions Facet | — | UC-PFL-002 | LOADED |
-| 11 | Tab: Phân bổ | Tab | Allocation Facet | — | UC-PFL-002 | LOADED |
-| 12 | Perf KPI: Total Return | KPI | BC-15 Performance | PerformanceMetricsDTO.totalReturn | — | LOADED |
-| 13 | Perf KPI: YTD | KPI | BC-15 Performance | PerformanceMetricsDTO.ytdReturn | — | LOADED |
-| 14 | Perf KPI: 1Y | KPI | BC-15 Performance | PerformanceMetricsDTO.year1Return | — | LOADED |
-| 15 | Perf KPI: 3Y CAGR | KPI | BC-15 Performance | PerformanceMetricsDTO.year3Cagr | — | LOADED |
-| 16 | Perf KPI: Alpha | KPI | BC-15 Performance | PerformanceMetricsDTO.alpha | — | LOADED |
-| 17 | Perf KPI: Beta | KPI | BC-15 Performance | PerformanceMetricsDTO.beta | — | LOADED |
-| 18 | Perf KPI: Sharpe | KPI | BC-15 Performance | PerformanceMetricsDTO.sharpeRatio | — | LOADED |
-| 19 | Perf KPI: Max DD | KPI | BC-15 Performance | PerformanceMetricsDTO.maxDrawdown | — | LOADED |
-| 20 | Perf KPI: Volatility | KPI | BC-15 Performance | PerformanceMetricsDTO.volatility | — | LOADED |
-| 21 | Portfolio Value Chart | Chart | BC-15 Time-series | PerformanceMetricsDTO (series) | — | LOADED |
-| 22 | Period Selector | Button Group | Period Filter | PerformanceRequest.period | UC-PFL-002 | LOADED |
-| 23 | Recent Activity Table | Table | Recent Transactions | TransactionDTO[] (recent) | — | LOADED |
-| 24 | Add Position Button | Button | Create Position | — | UC-PFL-006 | LOADED |
-| 25 | Positions Table | Table | Position List | PositionDTO[] | UC-PFL-006 | LOADED |
-| 26 | Position Row Actions | Button | Edit/Delete Position | — | UC-PFL-007/008 | LOADED |
-| 27 | Transaction Filter | Select | Transaction Filter | TransactionFilters.type | UC-PFL-002 | LOADED |
-| 28 | Transactions Table | Table | Transaction List | TransactionDTO[] | — | LOADED |
-| 29 | Allocation Chart Toggle | Button | Chart Type | — | UC-PFL-002 | LOADED |
-| 30 | Allocation Chart | Chart | Sector/Asset Class | AllocationDTO.bySector[] | — | LOADED |
-| 31 | Allocation Table | Table | Target vs Actual | AllocationDTO.bySector[] (drift) | — | LOADED |
-| 32 | Portfolio Detail API | API Call | Portfolio Entity | GET /api/portfolios/:id | UC-PFL-002 | LOADING |
-| 33 | Positions API | API Call | Position Aggregate | GET /api/portfolios/:id/positions | UC-PFL-002 | LOADING |
-| 34 | Transactions API | API Call | Transaction Aggregate | GET /api/portfolios/:id/transactions | UC-PFL-002 | LOADING |
-| 35 | Performance API | API Call | Performance Metrics | GET /api/portfolios/:id/performance | UC-PFL-002 | LOADING |
-| 36 | Loading Skeleton | Skeleton | Loading State | — | — | LOADING |
-| 37 | Empty State (Tab) | Display | No Data | totalItems === 0 | — | EMPTY_TAB |
-| 38 | Error State | Display | API Error | — | — | ERROR |
-| 39 | Retry Button | Button | Retry Fetch | — | UC-PFL-002 | ERROR |
-| 40 | Currency Display | Display | VND/USD | PortfolioDetailDTO.currency | — | LOADED |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | Header Back Button | Button | Navigate Parent | — | — | UC-PFL-002 | LOADED |
+| 2 | Header Edit Button | Button | Edit Portfolio | — | — | UC-PFL-003 | LOADED |
+| 3 | Header Delete Button | Button | Delete Portfolio | — | — | UC-PFL-005 | LOADED |
+| 4 | KPI: Tổng NAV | KPI | Portfolio NAV | PortfolioDetailDTO.totalValue | — | — | LOADED |
+| 5 | KPI: Lãi/Lỗ | KPI | Unrealized Gain | PortfolioDetailDTO.totalGainLoss | — | — | LOADED |
+| 6 | KPI: Tổng lợi nhuận | KPI | Total Return | PerformanceMetricsDTO.totalReturn | — | — | LOADED |
+| 7 | KPI: % Lợi nhuận | KPI | Total Return % | PerformanceMetricsDTO.totalReturnPercent | — | — | LOADED |
+| 8 | Tab: Tổng quan | Tab | Overview Facet | — | — | UC-PFL-002 | LOADED |
+| 9 | Tab: Vị thế | Tab | Positions Facet | — | — | UC-PFL-002 | LOADED |
+| 10 | Tab: Giao dịch | Tab | Transactions Facet | — | — | UC-PFL-002 | LOADED |
+| 11 | Tab: Phân bổ | Tab | Allocation Facet | — | — | UC-PFL-002 | LOADED |
+| 12 | Perf KPI: Total Return | KPI | BC-15 Performance | PerformanceMetricsDTO.totalReturn | — | — | LOADED |
+| 13 | Perf KPI: YTD | KPI | BC-15 Performance | PerformanceMetricsDTO.ytdReturn | — | — | LOADED |
+| 14 | Perf KPI: 1Y | KPI | BC-15 Performance | PerformanceMetricsDTO.year1Return | — | — | LOADED |
+| 15 | Perf KPI: 3Y CAGR | KPI | BC-15 Performance | PerformanceMetricsDTO.year3Cagr | — | — | LOADED |
+| 16 | Perf KPI: Alpha | KPI | BC-15 Performance | PerformanceMetricsDTO.alpha | — | — | LOADED |
+| 17 | Perf KPI: Beta | KPI | BC-15 Performance | PerformanceMetricsDTO.beta | — | — | LOADED |
+| 18 | Perf KPI: Sharpe | KPI | BC-15 Performance | PerformanceMetricsDTO.sharpeRatio | — | — | LOADED |
+| 19 | Perf KPI: Max DD | KPI | BC-15 Performance | PerformanceMetricsDTO.maxDrawdown | — | — | LOADED |
+| 20 | Perf KPI: Volatility | KPI | BC-15 Performance | PerformanceMetricsDTO.volatility | — | — | LOADED |
+| 21 | Portfolio Value Chart | Chart | BC-15 Time-series | PerformanceMetricsDTO (series) | — | — | LOADED |
+| 22 | Period Selector | Button Group | Period Filter | PerformanceRequest.period | — | UC-PFL-002 | LOADED |
+| 23 | Recent Activity Table | Table | Recent Transactions | TransactionDTO[] (recent) | — | — | LOADED |
+| 24 | Add Position Button | Button | Create Position | — | — | UC-PFL-006 | LOADED |
+| 25 | Positions Table | Table | Position List | PositionDTO[] | — | UC-PFL-006 | LOADED |
+| 26 | Position Row Actions | Button | Edit/Delete Position | — | — | UC-PFL-007/008 | LOADED |
+| 27 | Transaction Filter | Select | Transaction Filter | TransactionFilters.type | — | UC-PFL-002 | LOADED |
+| 28 | Transactions Table | Table | Transaction List | TransactionDTO[] | — | — | LOADED |
+| 29 | Allocation Chart Toggle | Button | Chart Type | — | — | UC-PFL-002 | LOADED |
+| 30 | Allocation Chart | Chart | Sector/Asset Class | AllocationDTO.bySector[] | — | — | LOADED |
+| 31 | Allocation Table | Table | Target vs Actual | AllocationDTO.bySector[] (drift) | — | — | LOADED |
+| 32 | Portfolio Detail API | API Call | Portfolio Entity | GET /api/portfolios/:id | — | UC-PFL-002 | LOADING |
+| 33 | Positions API | API Call | Position Aggregate | GET /api/portfolios/:id/positions | — | UC-PFL-002 | LOADING |
+| 34 | Transactions API | API Call | Transaction Aggregate | GET /api/portfolios/:id/transactions | — | UC-PFL-002 | LOADING |
+| 35 | Performance API | API Call | Performance Metrics | GET /api/portfolios/:id/performance | — | UC-PFL-002 | LOADING |
+| 36 | Loading Skeleton | Skeleton | Loading State | — | — | — | LOADING |
+| 37 | Empty State (Tab) | Display | No Data | totalItems === 0 | — | — | EMPTY_TAB |
+| 38 | Error State | Display | API Error | — | — | — | ERROR |
+| 39 | Retry Button | Button | Retry Fetch | — | — | UC-PFL-002 | ERROR |
+| 40 | Currency Display | Display | VND/USD | PortfolioDetailDTO.currency | — | — | LOADED |
 | 41 | Formatters (Money/%) | Formatter | Display Format | DTO fields | — | LOADED |
 
 **Total: 41 items. Status: PASS (≥10).**

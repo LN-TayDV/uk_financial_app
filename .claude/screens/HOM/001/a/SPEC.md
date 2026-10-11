@@ -360,35 +360,35 @@ interface HomeDecisionCenterRequest {
 
 > Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | companyHeader | display | Company | CompanyVM.displayName | UC-HOM-001 | LOADED |
-| 2 | periodSelector | select | ReportingPeriodVO | HomeDecisionCenterRequest.periodId | UC-HOM-002 | LOADED |
-| 3 | certBadge | badge | CertificationStatus | CertificationVM.status / certDate | UC-HOM-001 | LOADED |
-| 4 | userButton | button | UserVO | — | UC-HOM-001 | LOADED |
-| 5 | primaryCtaBanner | banner | CashShortfall | CashShortfallVM.shortfallAmount / breachDate | UC-HOM-003 | LOADED |
-| 6 | primaryCtaButton | button | CashShortfall | CashShortfallVM.scenario | UC-HOM-003 | LOADED |
-| 7 | kpiCash | KPI card | CashPosition | CashPositionVM.liquidityAmount / safetyThreshold | UC-HOM-005 | LOADED |
-| 8 | kpiArOverdue | KPI card | AR Overdue | FinancialKPIStripVM (kpis[0]) | UC-HOM-005 | LOADED |
-| 9 | kpiApDue7d | KPI card | AP Due 7d | FinancialKPIStripVM (kpis[1]) | UC-HOM-005 | LOADED |
-| 10 | kpiIcr | KPI card | ICR | FinancialKPIStripVM (kpis[2]) | UC-HOM-005 | LOADED |
-| 11 | kpiCcc | KPI card | CCC | FinancialKPIStripVM (kpis[3]) | UC-HOM-005 | LOADED |
-| 12 | kpiDebtService | KPI card | Debt Service Coverage | FinancialKPIStripVM (kpis[4]) | UC-HOM-005 | LOADED |
-| 13 | mini12mTable | table | QuarterlyMetric | QuarterlyMetricVM[] | UC-HOM-001 | LOADED |
-| 14 | miniTableRow | table-row | QuarterlyMetric | QuarterlyMetricVM (isCurrent) | UC-HOM-001 | LOADED |
-| 15 | cashTrendChart | chart | CashTrend | CashTrendVM (portfolio ‖ benchmark) | UC-HOM-001 | LOADED |
-| 16 | chartDataPoint | chart point | CashTrendPoint | CashTrendPoint.value | UC-HOM-001 | LOADED |
-| 17 | alertCashShortfall | alert | DecisionAlert (critical) | DecisionAlertVM | UC-HOM-004 | LOADED |
-| 18 | alertCovenantHeadroom | alert | DecisionAlert (warn) | DecisionAlertVM | UC-HOM-004 | LOADED |
-| 19 | alertApAging | alert | DecisionAlert (info) | DecisionAlertVM | UC-HOM-004 | LOADED |
-| 20 | alertCta | button | DecisionAlert.action | DecisionAlertVM.targetScreen / actionLabel | UC-HOM-004 | LOADED |
-| 21 | shortcutsStrip | shortcut strip | NavigationShortcut | NavigationShortcutVM[] | UC-HOM-006 | LOADED |
-| 22 | shortcutButton | button | NavigationShortcut | NavigationShortcutVM.targetScreen | UC-HOM-006 | LOADED |
-| 23 | retryButton | button | — | — | UC-HOM-001 | ERROR |
-| 24 | loadingSkeleton | skeleton | Loading state | — | — | LOADING |
-| 25 | emptyState | display | No alerts | — | — | EMPTY |
-| 26 | errorState | error | API error | — | — | ERROR |
-| 27 | invalidOverlay | overlay | Uncertified period | — | — | INVALID |
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | companyHeader | display | Company | CompanyVM.displayName | — | UC-HOM-001 | LOADED |
+| 2 | periodSelector | select | ReportingPeriodVO | HomeDecisionCenterRequest.periodId | — | UC-HOM-002 | LOADED |
+| 3 | certBadge | badge | CertificationStatus | CertificationVM.status / certDate | — | UC-HOM-001 | LOADED |
+| 4 | userButton | button | UserVO | — | — | UC-HOM-001 | LOADED |
+| 5 | primaryCtaBanner | banner | CashShortfall | CashShortfallVM.shortfallAmount / breachDate | — | UC-HOM-003 | LOADED |
+| 6 | primaryCtaButton | button | CashShortfall | CashShortfallVM.scenario | — | UC-HOM-003 | LOADED |
+| 7 | kpiCash | KPI card | CashPosition | CashPositionVM.liquidityAmount / safetyThreshold | — | UC-HOM-005 | LOADED |
+| 8 | kpiArOverdue | KPI card | AR Overdue | FinancialKPIStripVM (kpis[0]) | — | UC-HOM-005 | LOADED |
+| 9 | kpiApDue7d | KPI card | AP Due 7d | FinancialKPIStripVM (kpis[1]) | — | UC-HOM-005 | LOADED |
+| 10 | kpiIcr | KPI card | ICR | FinancialKPIStripVM (kpis[2]) | — | UC-HOM-005 | LOADED |
+| 11 | kpiCcc | KPI card | CCC | FinancialKPIStripVM (kpis[3]) | — | UC-HOM-005 | LOADED |
+| 12 | kpiDebtService | KPI card | Debt Service Coverage | FinancialKPIStripVM (kpis[4]) | — | UC-HOM-005 | LOADED |
+| 13 | mini12mTable | table | QuarterlyMetric | QuarterlyMetricVM[] | — | UC-HOM-001 | LOADED |
+| 14 | miniTableRow | table-row | QuarterlyMetric | QuarterlyMetricVM (isCurrent) | — | UC-HOM-001 | LOADED |
+| 15 | cashTrendChart | chart | CashTrend | CashTrendVM (portfolio ‖ benchmark) | — | UC-HOM-001 | LOADED |
+| 16 | chartDataPoint | chart point | CashTrendPoint | CashTrendPoint.value | — | UC-HOM-001 | LOADED |
+| 17 | alertCashShortfall | alert | DecisionAlert (critical) | DecisionAlertVM | — | UC-HOM-004 | LOADED |
+| 18 | alertCovenantHeadroom | alert | DecisionAlert (warn) | DecisionAlertVM | — | UC-HOM-004 | LOADED |
+| 19 | alertApAging | alert | DecisionAlert (info) | DecisionAlertVM | — | UC-HOM-004 | LOADED |
+| 20 | alertCta | button | DecisionAlert.action | DecisionAlertVM.targetScreen / actionLabel | — | UC-HOM-004 | LOADED |
+| 21 | shortcutsStrip | shortcut strip | NavigationShortcut | NavigationShortcutVM[] | — | UC-HOM-006 | LOADED |
+| 22 | shortcutButton | button | NavigationShortcut | NavigationShortcutVM.targetScreen | — | UC-HOM-006 | LOADED |
+| 23 | retryButton | button | — | — | — | UC-HOM-001 | ERROR |
+| 24 | loadingSkeleton | skeleton | Loading state | — | — | — | LOADING |
+| 25 | emptyState | display | No alerts | — | — | — | EMPTY |
+| 26 | errorState | error | API error | — | — | — | ERROR |
+| 27 | invalidOverlay | overlay | Uncertified period | — | — | — | INVALID |
 
 **Total: 27 items. Target: >= 10. Status: PASS.**
 
