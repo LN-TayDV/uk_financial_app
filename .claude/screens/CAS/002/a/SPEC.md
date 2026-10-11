@@ -50,50 +50,96 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 ### 4.3 ASCII Wireframe (SDL glyphs)
 
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
-│ [PRI Chạy dự báo] [SEC Lưu phiên bản] [DES Khóa] [NAV Trang chủ]   │
-│ Kỳ: [Q3-2026 ▼] Kịch bản: [Cơ sở ▼] [Mở khóa] [So sánh] [Xuất]    │
-│ ⚠ Cảnh báo: Chạm ngưỡng 25/08/2026 — thiếu 2,3 tỷ ₫               │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-SUB:                                                               │
-│ ┌─ KPI STRIP ─────────────────────────────────────────────────────┐ │
-│ │ [Số dư đầu kỳ] [Tổng thu] [Tổng chi] [Số dư cuối]              │ │
-│ │ [Ngày chạm ngưỡng] [Thiếu hụt max] ← tooltip                  │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────┤
-│ Z-WORK:                                                              │
-│ ┌─ TABS ──────────────────────────────────────────────────────────┐ │
-│ │ {Bảng 13 tuần} | Thực tế 12 tháng | Tóm tắt                    │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ CHART ────────────────────────────────────────────────────────┐ │
-│ │ Line: Số dư cuối kỳ + Ngưỡng an toàn (đường đỏ)               │ │
-│ │ X-axis: Tuần 1-13 · Y-axis: Tỷ đồng                            │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ FILTER CHIPS ─────────────────────────────────────────────────┐ │
-│ │ [Tất cả] [Có breach] [Trong hạn] [Quá hạn]                     │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ ┌─ TABLE 13W ────────────────────────────────────────────────────┐ │
-│ │ Tuần | Từ ngày | Đến ngày | Thu | Chi | Số dư cuối | Trạng thái │ │
-│ │ W1   | 01/07   | 07/07   | 45  | 12  | 33         | Hoàn thành │ │
-│ │ W2   | 08/07   | 14/07   | 38  | 15  | 56         | Hoàn thành │ │
-│ │ W3   | 15/07   | 21/07   | 50  | 20  | 86         | Hoàn thành │ │
-│ └──────────────────────────────────────────────────────────────────┘ │
-│                                                                      │
-│ [Trang 1/1]                                                         │
-└─────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / T2 -- 13-week rolling forecast, D1 density)
+Domain grain: ForecastRun (immutable snapshot per execution) seeded from CAS-001 opening balance
+BC: Cash Flow (BC-7) -- 13-Week Rolling Forecast sub-domain
+VPs: KyDuBao, KichBan, ForecastPeriodRow, NgayChamNguong, TienThieuHutToiDa, LockStatus
+Forecast = OpeningBalance + inflows - outflows per week
+
+Z-CMD:
+  [PRI Chay du bao] [SEC Luu phien ban] [DES Khoa] [NAV Trang chu]
+  [Ky ▼]  [Kich ban ▼]  [Mo khoa]  [So sanh]  [Xuat]
+  Mo khoa = [SEC] -- visible when LockStatus = DA_KHOA (unlock a locked version)
+  Khoa = [DES] -- visible when LockStatus = DA_LUU (lock a saved version)
+
+Z-WORK:
+  L1 -- Tabs
+  [Bang 13 tuan] [Thuc te 12 thang] [Tom tat]
+  Default: Bang 13 tuan active
+
+  L2 -- Forecast KPI Strip (6 KPIs)
+  KPI STRIP:
+  So du dau ky      Tong thu     Tong chi     So du cuoi ky
+  154.230 ty       +45.500 ty   -12.300 ty   187.430 ty
+  So du cuoi ky = OpeningBalance + sum(inflows) - sum(outflows)
+
+  Ngay cham nguong    Tien thieu hut     Nguong an toan
+  25/08/2026         -2,3 ty           50.000 ty
+  (if null = no breach)    (max shortfall)  (from KichBan)
+
+  Alert banner (if breach):
+  Cham nguong: 25/08/2026 -- thieu hut 2,3 ty dong
+  ClosingBalance falls below NguongAnToan at week 4.
+
+  L3 -- Forecast Chart
+  Line: So du cuoi ky (weekly closing balance)
+  Line: Nguong an toan (horizontal reference, red dashed)
+  Breach zone: shaded red area below threshold
+  X-axis: Tuan 1..13  Y-axis: Ty dong
+  Breached weeks shown with warning marker
+
+  L4 -- Filter Chips
+  [Tat ca] [Co breach] [Trong han] [Qua han]
+  Co breach = rows where ClosingBalance < NguongAnToan
+
+  L5 -- 13-Week Table
+  TABLE 13W (nts-t-grid, full-width):
+  | Tuan | Tu ngay | Den ngay | Thu    | Chi    | So du cuoi | Trang thai    |
+  |  W1  | 01/07   | 07/07   | +45    | -12    |   +187     | Hoan thanh    |
+  |  W2  | 08/07   | 14/07   | +38    | -15    |   +210     | Hoan thanh    |
+  |  W3  | 15/07   | 21/07   | +50    | -20    |   +240     | Breach        |
+  |  W4  | 22/07   | 28/07   | +42    | -25    |   +257     | Breach        |
+  ClosingBalance(w) = OpeningBalance(w) + inflows(w) - outflows(w)
+  OpeningBalance(w=0) = SoDuDauKy (from CAS-001)
+  OpeningBalance(w>0) = ClosingBalance(w-1) -- rolling forward per BR-001
+  Breach row (red background) when ClosingBalance < NguongAnToan
+  NOTE: Prior wireframe did not show So du dau ky and So du cuoi ky as table columns.
+  Domain design has colOpeningBalance + colClosingBalance in §6.1.1 as explicit columns.
 ```
 
-**MODALS (SDL-G / SDL-F):**
-• Xuất báo cáo: Click [Xuất] → Z-DLG-BODY format select + Z-DLG-CMD [PRI Xuất] [Cancel Hủy]
-• So sánh 2 phiên bản: Click [So sánh] → Z-DLG-BODY version A/B select + overlay chart + Z-DLG-CMD [PRI Đóng] [Cancel Hủy]
-• Cài đặt kịch bản: Click [Cài đặt] → Z-DLG-BODY threshold + feed config + Z-DLG-CMD [PRI Lưu] [Cancel Hủy]
+### Domain alignment notes (§ 4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| So du dau ky | ForecastRun.openingBalance = SoDuDauKy | Opening balance from CAS-001 |
+| ClosingBalance per row | ForecastPeriodRow.closingBalance | OpeningBalance + inflows - outflows per week (BR-001) |
+| OpeningBalance rolling | BR-001 | OpeningBalance(w=0)=SoDuDauKy; OpeningBalance(w>0)=ClosingBalance(w-1) |
+| Ngay cham nguong | NgayChamNguong | first d where ClosingBalance(d) < NguongAnToan (BR-003) |
+| Tien thieu hut | TienThieuHutToiDa | max shortfall = min(ClosingBalance - NguongAnToan) (BR-004) |
+| Nguong an toan KPI | KichBan.NguongAnToan | Safety threshold from scenario params (missing from prior wireframe) |
+| Inflows formula | domain § 3 | AR_schedule x (1 - HeSoGiamDoanhThu/100) + recurring inflows |
+| Outflows formula | domain § 3 | AP entries + recurring expenses + loan payments |
+| Revenue haircut | BR-002 | AR inflows x (1 - HeSoGiamDoanhThu/100) |
+| LockStatus DA_KHOA | LockStatus | Triggers HOME E2 alert when breach exists (BR-005) |
+| Khoa (DES) | LockStatus | Visible when status=DA_LUU; locks and triggers alert if breach |
+| Mo khoa | LockStatus | Visible when status=DA_KHOA; revokes HOME E2 alert |
+| HOME E2 alert | HomeAlertPayload | Published when LockStatus=DA_KHOA AND breach exists (BR-005) |
+| Thuc te 12 thang tab | -- | Data lineage undocumented in domain (gap per domain analysis) |
 
-**EMPTY STATE**: "Chưa có kịch bản nào — vui lòng chạy dự báo."
-**ERROR STATE**: "Đã xảy ra lỗi khi chạy dự báo." + [Thử lại]
-**LOADING STATE**: Skeleton KPI + table rows + chart placeholder
+### § 4.3 --> § 5 field mapping:
+| § 4.3 Zone | § 5 Field | Domain Source |
+|---|---|---|
+| Ky selector | KyDuBao | KyDuBao enum (30/90/180 days) |
+| Kich ban selector | KichBan | KichBan VO (scenario params from CAS-102) |
+| So du dau ky | SoDuDauKy | From CAS-001 opening balance |
+| Tong thu | totalInflows | sum of weekly inflows |
+| Tong chi | totalOutflows | sum of weekly outflows |
+| So du cuoi ky | closingBalance (last week) | Rolling formula per BR-001 |
+| Ngay cham nguong | NgayChamNguong | first breach date (null = no breach) |
+| Tien thieu hut | TienThieuHutToiDa | max deficit below threshold |
+| Nguong an toan | NguongAnToan | KichBan parameter from CAS-102 |
+| Lock status | LockStatus | DANG_NHAP / DA_LUU / DA_KHOA |
+| Table week rows | ForecastPeriodRow[] | ForecastRun.periodRows[] |
+| Breach alert | NgayChamNguong != null | Domain BR-003 |
 
 ### 4.4 Slot Sheet
 
@@ -156,7 +202,7 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 |-----------|--------|--------|-------------|
 | Multiple modals | Export, Compare, Config are distinct tasks | SDL-G modal per task | — |
 
-### 4.7 ALGO Mapping
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

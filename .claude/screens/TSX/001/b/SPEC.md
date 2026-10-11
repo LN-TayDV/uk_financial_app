@@ -118,15 +118,6 @@ Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổ
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| 18 | fxSourceCol | TABLE-COL | FXRateVO.source — nguồn | FXRateVO.source | loadCurrencyView | LOADED | — | BC-1 |
-| 19 | fxAgeCol | TABLE-COL | FXRateVO.effectiveDate — độ tuổi | FXRateVO.effectiveDate | loadCurrencyView | LOADED | — | BC-1 |
-| 20 | staleWarningBanner | STATUS | Stale rates > 24h | FreshnessReport.stalePairs | refreshFXRates | LOADED | Banner không block | BC-1 |
-| 21 | lastRefreshLabel | DISPLAY | CurrencyView.refreshedAt | CurrencyView.refreshedAt | loadCurrencyView | LOADED | — | — |
-| 22 | loadingState | FEEDBACK | FX rates loading | — | loadCurrencyView | LOADING | — | — |
-| 23 | errorState | FEEDBACK | Error message | — | loadCurrencyView | ERROR | — + retry | — |
-
 
 ### 4.7 ALGO Mapping
 
@@ -136,6 +127,9 @@ Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổ
 | 21 | lastRefreshLabel | DISPLAY | CurrencyView.refreshedAt | CurrencyView.refreshedAt | loadCurrencyView | LOADED | — | — |
 | 22 | loadingState | FEEDBACK | FX rates loading | — | loadCurrencyView | LOADING | — | — |
 | 23 | errorState | FEEDBACK | Error message | — | loadCurrencyView | ERROR | — + retry | — |
+
+
+
 
 **Total: 23 screen items (derived). Target: ≥ 10. Status: PASS (DOMAIN_GAP — pending step-2 backfill).**
 

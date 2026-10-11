@@ -44,25 +44,108 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | Z-SUB | Below Z-CMD | KPI strip: Tổng số dư KĐ · DT thuần LK · HS thanh toán nhanh · HS tiền mặt | R07 |
 | Z-WORK | Center | Donut phân bổ + cột Thu/Chi tuần + bộ lọc + grid giao dịch | R09, R18 |
 
-### 4.3 Wireframe
+### 4.3 ASCII Wireframe (SDL glyphs)
 
 ```
-┌─ Z-CMD: Tab tài khoản ────────────────────────────────────────────┐
-│ [VCB 1234567890] [TCB 9876543210] [Quỹ tiền mặt] [+Thêm]          │
-├─ Z-SUB: KPI strip ────────────────────────────────────────────────┤
-│ Tổng số dư khả dụng: 154.230.000.000 ₫   Hệ số thanh toán nhanh: 1,42  │
-│ Dòng tiền thuần LK: …                        Hệ số tiền mặt: …            │
-├─ Z-WORK ──────────────────────────────────────────────────────────┤
-│ ┌─ Chart row ──────────────────┬────────────────────────────────┐  │
-│ │ Donut: Phân bổ theo NH       │ Cột: Thu / Chi theo tuần (4 tuần) │  │
-│ └──────────────────────────────┴────────────────────────────────┘  │
-│ Bộ lọc: [Loại tiền ▼] [Từ ngày] [Đến ngày]   [Làm mới] [Xuất Excel]  │
-│ ┌─ Bảng giao dịch (20 dòng/trang) ──────────────────────────────┐  │
-│ │ Ngày GD | Nội dung | Thu | Chi | Số dư | Đối chiếu | Thao tác │  │
-│ └───────────────────────────────────────────────────────────────┘  │
-└───────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / T2 -- cash position dashboard, D1 density)
+Domain grain: CashPosition (Aggregate Root) -- per bank account per snapshot
+BC: Cash Flow (BC-7) -- Cash Dashboard sub-domain
+VPs: TaiKhoanNH, TongSoDuKhaDung, DongTienThuanLuyKe, HeSoThanhToanNhanh, HeSoTienMat, NguonSo
+NO CCC/DSO/DIO/DPO here -- these belong to CAS-003 (CCC analysis)
+
+Z-CMD:
+  Bank account tabs: [VCB 1234567890] [TCB 9876543210] [+Thêm]
+  [+Thêm] = [SEC] nav to CAS-101 (bank account configuration)
+  Bank tab click = switch CashPosition snapshot to that account
+
+Z-SUB: KPI strip (4 KPIs in 1 row)
+  ┌─ KPI STRIP ─────────────────────────────────────────────────────────────┐
+  │  TongSoDuKhaDung     DongTienThuanLuyKe       HeSoThanhToanNhanh   HeSoTienMat  │
+  │  154.230 tỷ đ         LK 30 ngày: +12.5 tỷ      1.42 lần           0.68 lần   │
+  └─────────────────────────────────────────────────────────────────────────┘
+  TongSoDuKhaDung = sum(availableBalance) across linked bank accounts (domain § 2)
+    availableBalance = account balance - pending items (bank liquidity, NOT GL 112)
+  DongTienThuanLuyKe = sum(inflow) - sum(outflow) in [TuNgay, DenNgay] (domain § 2)
+    default range: today - 30 days to today
+  HeSoThanhToanNhanh = (TS_luong_dong - Hang_ton_kho) / No_ngan_han (domain § 2)
+    = (B01 row 112 - B01 row 152) / B01 row 311
+  HeSoTienMat = (Tien_mat + Tien_gui_NH) / No_ngan_han (domain § 2)
+    = (B01 row 111 + B01 row 112) / B01 row 311
+  B01 row refs per domain design § 6 (BC-3 inputs):
+    row 111 = Tien_mat, row 112 = Tien_gui, row 152 = Hang_ton_kho, row 311 = No_ngan_han
+
+Z-WORK:
+  L1 -- Charts row
+  ┌─ Donut: Phan bo theo NH ───────┬─ Cột: Thu / Chi theo tuần ────────────┐
+  │                                  │                                       │
+  │     [donut chart]              │   [stacked bar: inflow vs outflow]  │
+  │                                  │                                       │
+  │  VCB: 45%  TCB: 35%  Cash: 20%│   [4 tuần × inflow/outflow bars]    │
+  └──────────────────────────────────┴───────────────────────────────────────┘
+  Donut: TyLePhanBo by bank account (domain § 2)
+  Bar chart: weekly inflow/outflow for last 4 weeks (ALGO-CF-002)
+
+  L2 -- Filters + Transaction Grid
+  Bo loc: [Loai tiền ▼]  [Tu ngay ▼]  [Den ngay ▼]  [Lam moi]  [Xuat Excel]
+  TuNgay default = today - 30 days; DenNgay default = today (domain BR-001)
+
+  TRANSACTION GRID (nts-t-grid, full-width, paginated 20 rows/page):
+  | Ngay GD | Noi dung          | Thu        | Chi        | So du       | Doi chieu | Thao tac |
+  | 05/07   | Chuyen khoan den | 500.000.000| --        | 1.234.567.890| OK       | [Chi tiet]|
+  | 04/07   | Thanh toan NCC   | --         | 150.000.000| 734.567.890 | OK       | [Chi tiet]|
+  | 04/07   | Thanh toan NVL  | --         | 230.000.000| 884.567.890| RECONCILING| [Chi tiet]|
+  | Ngay GD: date of bank transaction                                             |
+  | Noi dung: transaction description                                             |
+  | Thu / Chi: inflow (+) / outflow (-) amounts                                 |
+  | So du: running balance after transaction                                      |
+  | Doi chieu: reconciliation status (OK | RECONCILING | ERROR) per BR-003   |
+  | Thao tac: [Chi tiet] nav to CAS-102 or transaction detail                   |
+
+  RECONCILIATION ALERT (below grid):
+  ┌─ CANH BAO DOI CHIEU ───────────────────────────────────────────────────┐
+  │ Chenh lech: TienCuoiKy(B03) = 150 tỷ ≠ SoDuHienTai(CF-01) = 154 tỷ  │
+  │   Δ = +4 tỷ (CF-01 cao hon B03).  [Doi chieu]  [Chi tiet]         │
+  └─────────────────────────────────────────────────────────────────────────┘
+  Per domain BR-003: if |TienCuoiKy(B03) - SoDuHienTai| > threshold -> yellow banner
+  This is the CAS-001 vs CAS-003 cross-check per domain § 5
+
+  STALE BADGE: if asOf > 48 hours -> stale badge on bank account tab (domain BR-004)
+  FEED_ERROR STATE: feed sync error -> yellow banner + error detail (domain BR-005)
 ```
 
+### Domain alignment notes (§ 4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Bank tabs | BankAccount entity | One tab per linked bank account |
+| TongSoDuKhaDung KPI | TongSoDuKhaDung | sum(availableBalance) across linked accounts -- bank liquidity only |
+| availableBalance | CashPosition.availableBalance | account balance minus pending items; NOT GL 112 |
+| DongTienThuanLuyKe KPI | DongTienThuanLuyKe | sum(inflow) - sum(outflow) in [TuNgay, DenNgay] |
+| HeSoThanhToanNhanh KPI | HeSoThanhToanNhanh | (TS_luong_dong - Hang_ton_kho) / No_ngan_han = (row112-row152)/row311 |
+| HeSoTienMat KPI | HeSoTienMat | (Tien_mat + Tien_gui) / No_ngan_han = (row111+row112)/row311 |
+| Donut chart | TyLePhanBo | allocation by bank account per CashPosition |
+| Bar chart (weekly) | BankTransactionDTO aggregation | ALGO-CF-002: weekly inflow/outflow |
+| Reconciliation alert | Reconciliation delta | |TienCuoiKy(B03) - SoDuHienTai| vs threshold |
+| Reconciliation status | BankTransactionDTO.reconciliationStatus | OK | RECONCILING | ERROR per domain BR-003 |
+| Stale badge | asOf > 48h | domain BR-004: bank balance older than 48 hours |
+| Feed error | NguonSo = FEED + error | domain BR-005: yellow banner + error detail |
+| [+Thêm] -> CAS-101 | BankAccount AR | nav to CAS-101 (bank account config) |
+| CCC / DSO / DIO / DPO | -- | NOT in CAS-001 -- belong to CAS-003 (Cash Conversion Cycle) |
+| Quick Ratio row refs | BC-3 B01 rows | row 111/112/152/311 per domain § 6 -- SPEC uses #12/#13 labels, same numbers |
+
+### § 4.3 --> § 5 field mapping:
+| § 4.3 Zone | § 5 Field | Domain Source |
+|---|---|---|
+| Bank account tabs | TaiKhoanNH | BankAccount entity |
+| TongSoDuKhaDung | TongSoDuKhaDung | CashSummaryDTO.totalAvailable |
+| DongTienThuanLuyKe | DongTienThuanLuyKe | CashSummaryDTO.netCashFlow (date range) |
+| HeSoThanhToanNhanh | HeSoThanhToanNhanh | CashSummaryDTO.quickRatio (#12) |
+| HeSoTienMat | HeSoTienMat | CashSummaryDTO.cashRatio (#13) |
+| Donut allocation | TyLePhanBo | CashPositionResponse[] |
+| Bar chart weekly | BankTransactionDTO[] | ALGO-CF-002 aggregation |
+| Bo loc Loai tien | BoLocTienTe | BoLocTienTe VO (enum) |
+| Bo loc TuNgay / DenNgay | TuNgay / DenNgay | default: today-30d to today |
+| Transaction grid | BankTransactionDTO[] | ALGO-CF-002 |
+| Reconciliation | NguonSo | FEED | IMPORT per BankAccount.nhaCungTienTe |
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
@@ -100,7 +183,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-### 4.7 ALGO Mapping
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

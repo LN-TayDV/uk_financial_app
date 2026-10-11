@@ -115,6 +115,7 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 
 ### 4.6 Exceptions
 
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -127,15 +128,7 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 | timeline | ALGO-001 | `TransactionDetailDto.createdAt` / `.processedAt` / `.completedAt` |
 | processingDuration | ALGO-001 | computed: `completedAt − createdAt` |
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| transactionId / reference / account | ALGO-001 | `TransactionDetailDto.transactionId` / `.reference` / `.accountNumber` |
-| amount / fee / netAmount | ALGO-001 | `TransactionDetailDto.amount` / `.fee` / `.netAmount` |
-| balanceBefore / balanceAfter | ALGO-001 | `TransactionDetailDto.balanceBefore` / `.balanceAfter` |
-| balanceCheck | ALGO-001 | computed: `balanceAfter = balanceBefore + amount` (INV-TXN-V-004) |
-| bankInfoSection | ALGO-001 | `TransactionDetailDto.bankTransactionId` / `.bankCode` / ... |
-| timeline | ALGO-001 | `TransactionDetailDto.createdAt` / `.processedAt` / `.completedAt` |
-| processingDuration | ALGO-001 | computed: `completedAt − createdAt` |
+
 
 
 ## §5. Fields & Controls

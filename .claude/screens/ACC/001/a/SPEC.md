@@ -174,6 +174,7 @@ Mục tiêu: Cho phép nhà phân tích tài chính và quản lý tiền mặt 
 
 ### 4.6 Exceptions
 
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -194,23 +195,8 @@ Mục tiêu: Cho phép nhà phân tích tài chính và quản lý tiền mặt 
 | Chart view mode | ALGO-002 | `CategoryBreakdownVM.viewMode` |
 | Chart inflow/outflow toggle | ALGO-002 | `CategoryBreakdownVM.showInflowOutflow` |
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| KPI: Tiền vào | ALGO-001 | `CashFlowResponse.totalInflow` |
-| KPI: Tiền ra | ALGO-001 | `CashFlowResponse.totalOutflow` |
-| KPI: Cân đối | ALGO-001 | `CashFlowResponse.netFlow` |
-| KPI: Ngưỡng an toàn | ALGO-001 | `CashFlowResponse.safetyThreshold` |
-| KPI: Breach indicator | ALGO-001 | `CashFlowResponse.breachDate` |
-| Table: movementsTable | ALGO-001 | `CashFlowResponse.statements[]` |
-| Table: colCumulative | ALGO-001 + ALGO-010 | `CashFlowStatement.cumulative` |
-| Table: breachHighlight | ALGO-001 + ALGO-011 | `CashFlowStatement.isBreachDate` |
-| Tab: Phân bổ chart | ALGO-002 | `CategoryBreakdownVM.categories[]` |
-| Tab: Xu hướng chart | ALGO-003 | `CashTrendVM.points[]` |
-| Export button | ALGO-004 | `ExportPayload` (download) |
-| Drill-down from HOM | ALGO-005 | `DrillDownResult` (auto-scroll) |
-| Filter chips (status) | ALGO-001 | `CashFlowQuery.FilterByStatus` |
-| Chart view mode | ALGO-002 | `CategoryBreakdownVM.viewMode` |
-| Chart inflow/outflow toggle | ALGO-002 | `CategoryBreakdownVM.showInflowOutflow` |
+
+
 
 
 ## §5. Fields & Controls

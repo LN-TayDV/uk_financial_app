@@ -113,23 +113,6 @@ Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KP
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | formatRadio #1 | BC-1 Data Sources | Export artifact format — OOXML/CSV/PDF/JSON output types (ExportFormatVO maxRows/mimeType/extension) |
-| 2 | downloadBtn #14 + expiryLabel #13 | BC-1 Data Sources + BR-TSX-001c-07 | Signed download URL generation + 24h expiry — data distribution artifact |
-| 3 | dateFromInput #2 + dateToInput #3 + periodTypeSelect #4 | Internal policy | BR-TSX-001c-02 (start ≤ end), BR-TSX-001c-15 (respect parent TSX-001/a date range), ExportRangeVO null semantics |
-| 4 | columnsCheckboxGroup #5 + selectAllCheckbox #6 | Internal policy | BR-TSX-001c-03 (≥ 1 column), BR-TSX-001c-14 (column order), BR-TSX-001c-17 (hidden columns excluded) |
-| 5 | filenameInput #7 | Internal policy | BR-TSX-001c-04 (pattern {prefix}_{metric}_{date}.{ext}), BR-TSX-001c-05 (charset), BR-TSX-001c-06 (max 128 chars) |
-| 6 | exportBtn #8 + concurrentExportError #21 | Internal policy | BR-TSX-001c-08: 1 export job in EXPORTING per user session |
-| 7 | progressIndicator #17 | Internal policy | BR-TSX-001c-19: progress estimated + reported during EXPORTING |
-| 8 | emptyDataWarning #18 | Internal policy | BR-TSX-001c-18: empty file with headers only |
-| 9 | columnValidationError #19 + filenameValidationError #20 | Internal policy | Validation states for BR-TSX-001c-03 + BR-TSX-001c-04/05/06 |
-| 10 | — (format spec row) | OOXML / RFC 4180 / PDF / JSON | EXCEL .xlsx OOXML multi-sheet (BR-TSX-001c-12), CSV UTF-8 BOM (BR-TSX-001c-09), PDF A4 landscape frozen header (BR-TSX-001c-10/20), JSON ISO 8601 (BR-TSX-001c-11) |
-| 11 | — (data typing row) | Internal policy | BR-TSX-001c-16: numeric values stored as numbers not text in EXCEL |
-| 12 | — (row limit row) | Internal policy | BR-TSX-001c-13: truncate with warning when exceeding format maxRows (PDF 1000 / EXCEL 65536 / CSV unlimited) |
-
 
 ### 4.7 ALGO Mapping
 
@@ -147,6 +130,9 @@ Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KP
 | 10 | — (format spec row) | OOXML / RFC 4180 / PDF / JSON | EXCEL .xlsx OOXML multi-sheet (BR-TSX-001c-12), CSV UTF-8 BOM (BR-TSX-001c-09), PDF A4 landscape frozen header (BR-TSX-001c-10/20), JSON ISO 8601 (BR-TSX-001c-11) |
 | 11 | — (data typing row) | Internal policy | BR-TSX-001c-16: numeric values stored as numbers not text in EXCEL |
 | 12 | — (row limit row) | Internal policy | BR-TSX-001c-13: truncate with warning when exceeding format maxRows (PDF 1000 / EXCEL 65536 / CSV unlimited) |
+
+
+
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (14 keys per file)
 

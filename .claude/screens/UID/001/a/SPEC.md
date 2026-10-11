@@ -175,25 +175,6 @@ Spatial grammar: spacing `--uk-app-gap: 15px` (section gaps); section padding 20
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| 7 | kpiSourceLabel | DISPLAY | ExplainVO.source — nguồn dữ liệu | ExplainDTO.source | UC-UID-001 | LOADED | — | BC-1 |
-| 8 | kpiCertificationBadge | BADGE | certificationId — trạng thái chứng nhận | ExplainDTO.certificationId | UC-UID-001 | LOADED | — | BC-3 |
-| 9 | kpiCertified | STATUS | Certified = true | ExplainDTO.certificationId != null | UC-UID-001 | LOADED | — | BC-3 |
-| 10 | kpiUncertified | STATUS | Certified = false | ExplainDTO.certificationId == null | UC-UID-001 | LOADED | — | BC-3 |
-| 11 | inputComponentsList | DISPLAY | ExplainVO.inputs[] — thành phần đầu vào | ExplainDTO.inputs | UC-UID-001 | LOADED | — | BC-5 |
-| 12 | inputComponentRow | DISPLAY | InputComponent — một thành phần | ExplainDTO.inputs[] | UC-UID-001 | LOADED | — | BC-5 |
-| 13 | inputValue | DISPLAY | InputComponent.value — giá trị thành phần | ExplainDTO.inputs[].value | UC-UID-001 | LOADED | — | BC-5 |
-| 14 | lineageStepsList | DISPLAY | ExplainVO.lineageSteps[] — dòng nguồn gốc | ExplainDTO.lineageSteps | UC-UID-001 | LOADED | — | BC-5 |
-| 15 | lineageStepRow | DISPLAY | LineageStep — bước tính toán | ExplainDTO.lineageSteps[] | UC-UID-001 | LOADED | — | BC-5 |
-| 16 | lineageFormula | DISPLAY | LineageStep.formula — công thức bước | ExplainDTO.lineageSteps[].formula | UC-UID-001 | LOADED | — | BC-5 |
-| 17 | lineageResult | DISPLAY | LineageStep.result — kết quả bước | ExplainDTO.lineageSteps[].result | UC-UID-001 | LOADED | — | BC-5 |
-| 18 | closePanelBtn | COMMAND | Close panel | — | — | LOADED | Click → close | — |
-| 19 | drillToDetailBtn | COMMAND | Drill into source data | ExplainDTO.inputs[].sourceId | UC-UID-002 | LOADED | Click → source screen | BC-5 |
-| 20 | copyFormulaBtn | COMMAND | Copy formula to clipboard | ExplainDTO.formula | UC-UID-001 | LOADED | Click → copy | — |
-| 21 | loadingState | FEEDBACK | KPI explain loading | — | UC-UID-001 | LOADING | — | — |
-| 22 | errorState | FEEDBACK | Error message | — | UC-UID-001 | ERROR | — + retry | — |
-
 
 ### 4.7 ALGO Mapping
 
@@ -213,6 +194,9 @@ Spatial grammar: spacing `--uk-app-gap: 15px` (section gaps); section padding 20
 | 20 | copyFormulaBtn | COMMAND | Copy formula to clipboard | ExplainDTO.formula | UC-UID-001 | LOADED | Click → copy | — |
 | 21 | loadingState | FEEDBACK | KPI explain loading | — | UC-UID-001 | LOADING | — | — |
 | 22 | errorState | FEEDBACK | Error message | — | UC-UID-001 | ERROR | — + retry | — |
+
+
+
 
 **Total: 22 screen items (mirror domain §6.1). Target: ≥ 10. Status: PASS.**
 

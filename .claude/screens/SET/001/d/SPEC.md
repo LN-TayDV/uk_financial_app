@@ -142,19 +142,6 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| twoFactorSection (load) | ALGO-SET001D-001 getSecuritySettings | `TwoFactorSettingsDTO` |
-| changePasswordBtn | ALGO-SET001D-002 changePassword | `ChangePasswordDTO` → `void` |
-| sendOtpBtn / twoFactorToggle (on) | ALGO-SET001D-003 sendTwoFactorOtp | `OtpRequestDTO { phone, purpose }` → `void` |
-| verifyOtpBtn | ALGO-SET001D-004 verifyAndEnableTwoFactor | `VerifyOTPRequestDTO { otp }` → `TwoFactorSettingsDTO` |
-| disable2FaBtn | ALGO-SET001D-005 disableTwoFactor | `{ currentPassword }` → `void` |
-| sessionsTable | ALGO-SET001D-006 getSessions | `SessionDTO[]` |
-| revokeSessionBtn | ALGO-SET001D-007 revokeSession | `SessionDTO.id` → `void` |
-| revokeAllSessionsBtn | ALGO-SET001D-008 revokeAllSessions | `{ exceptSessionId }` → `void` |
-
 
 ### 4.7 ALGO Mapping
 
@@ -168,6 +155,9 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | sessionsTable | ALGO-SET001D-006 getSessions | `SessionDTO[]` |
 | revokeSessionBtn | ALGO-SET001D-007 revokeSession | `SessionDTO.id` → `void` |
 | revokeAllSessionsBtn | ALGO-SET001D-008 revokeAllSessions | `{ exceptSessionId }` → `void` |
+
+
+
 
 ## 5. Trường & control
 

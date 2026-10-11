@@ -124,17 +124,6 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| profileForm (load) | ALGO-SET001B-001 getProfile | `UserProfileDTO` |
-| avatarDisplay | ALGO-SET001B-001 | `UserProfileDTO.avatarUrl` |
-| emailDisplay + badges | ALGO-SET001B-001 | `UserProfileDTO.email` / `emailVerified` |
-| statusDisplay | ALGO-SET001B-001 | `UserProfileDTO.status` (UserStatus enum) |
-| saveBtn (save) | ALGO-SET001B-002 updateProfile | `ProfileUpdateDTO` → `UserProfileDTO` |
-| avatarUpload | ALGO-SET001B-003 uploadAvatar | `File` → `AvatarDTO.avatarUrl` (string) |
-
 
 ### 4.7 ALGO Mapping
 
@@ -146,6 +135,10 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 | statusDisplay | ALGO-SET001B-001 | `UserProfileDTO.status` (UserStatus enum) |
 | saveBtn (save) | ALGO-SET001B-002 updateProfile | `ProfileUpdateDTO` → `UserProfileDTO` |
 | avatarUpload | ALGO-SET001B-003 uploadAvatar | `File` → `AvatarDTO.avatarUrl` (string) |
+
+
+
+
 
 ## 5. Trường & control
 

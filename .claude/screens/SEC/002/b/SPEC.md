@@ -132,6 +132,7 @@ LOADING STATE: Chart skeleton + loading indicator
 
 ### 4.6 Exceptions
 
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -146,17 +147,7 @@ LOADING STATE: Chart skeleton + loading indicator
 | volumeToggle | UI config | `ChartConfigDTO.showVolume` |
 | Adjustment factors (adjustedClose calc) | ALGO-SEC002B-004 | `{ date, factor }[]` (CorporateAction adjustment — BR-SEC002B-04) |
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| priceChart (default LINE) | ALGO-SEC002B-001 | `PriceHistoryDTO[]` |
-| priceLine (LINE series) | ALGO-SEC002B-002 | `{ date, price }[]` (adjustedClose — BR-SEC002B-05) |
-| ohlcBars (CANDLE/BAR series) | ALGO-SEC002B-003 | `PriceHistoryVO[]` (open/high/low/close) |
-| volumeOverlay | ALGO-SEC002B-001 | `PriceHistoryDTO[].volume` |
-| chartTooltip | ALGO-SEC002B-001 | `PriceHistoryVO` (hovered bar: OHLCV) |
-| chartTypeSelector | UI config | `ChartConfigDTO.chartType` |
-| periodSelector | UI config | `ChartConfigDTO.period` |
-| volumeToggle | UI config | `ChartConfigDTO.showVolume` |
-| Adjustment factors (adjustedClose calc) | ALGO-SEC002B-004 | `{ date, factor }[]` (CorporateAction adjustment — BR-SEC002B-04) |
+
 
 
 ## 5. Result DTO / View Model

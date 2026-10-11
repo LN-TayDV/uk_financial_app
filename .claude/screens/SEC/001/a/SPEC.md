@@ -142,6 +142,7 @@ LOADING STATE: Skeleton search + filter bar + skeleton table rows (10)
 
 ### 4.6 Exceptions
 
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -158,19 +159,7 @@ LOADING STATE: Skeleton search + filter bar + skeleton table rows (10)
 | columnPicker | UI config (no domain ALGO) | `TableColumnConfig` |
 | Exchange/Sector/AssetClass options | ALGO-SEC-001 | `ExchangeDTO[]` / `SectorDTO[]` / `AssetClassDTO[]` |
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| searchBox / searchBtn | ALGO-SEC-001 | `SecurityFilters.query` → `SecurityDTO[]` |
-| exchangeFilter / sectorFilter / assetClassFilter | ALGO-SEC-001 | `SecurityFilters.exchange/sector/assetClass` (BR-SEC-009 AND) |
-| refreshBtn / pagination / toolbarScope | ALGO-SEC-001 | `SecurityDTO[]` (refetch / page / scope) |
-| resultsTable + 6 columns | ALGO-SEC-001 | `SecurityDTO[]` (symbol, name, exchange, currentPrice, dayChangePercent, volume) |
-| colPrice / colDayChange | ALGO-SEC-001 | `SecurityDTO.currentPrice` / `SecurityDTO.dayChangePercent` (PriceQuoteVO — BC-6, BR-SEC-002) |
-| colSymbol / securityRow click | ALGO-SEC-002 | `Security` (getSecurity → navigate SEC-002) |
-| watchlistBtn [☆] | ALGO-SEC-004 | `Watchlist` (addToWatchlist — UC-SEC-001) |
-| watchlistBtnFilled [★] | ALGO-SEC-005 | void (removeFromWatchlist — UC-SEC-002) |
-| exportBtn | UC-SEC-003 (no domain ALGO) | Blob (export service) |
-| columnPicker | UI config (no domain ALGO) | `TableColumnConfig` |
-| Exchange/Sector/AssetClass options | ALGO-SEC-001 | `ExchangeDTO[]` / `SectorDTO[]` / `AssetClassDTO[]` |
+
 
 
 ## 5. Trường & control

@@ -150,7 +150,7 @@ UID-002 PERIOD SELECTOR BAR
 | Compact mode | Parent width constrained | All rows collapse to 1 line | Compact chip row (grain + from/to + presets) |
 | Calendar unavailable | SET-SYS-05 chưa cấu hình lịch phân tích | Controls disabled + warning | Hiện calendarUnavailableWarning, không emit query |
 
-### 4.7 ALGO Mapping
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

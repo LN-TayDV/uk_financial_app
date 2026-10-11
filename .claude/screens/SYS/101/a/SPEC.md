@@ -145,16 +145,6 @@ SAVED: "Đã lưu thông tin doanh nghiệp."
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| companyForm (load) | ALGO-SYS101-001 getCompanySettings | `CompanySettingsDTO` |
-| saveBtn (save) | ALGO-SYS101-002 updateCompanySettings | `CompanyUpdateDTO` → `CompanySettingsDTO` |
-| accountingRegimeSelect change → modal | ALGO-SYS101-003 migrateAccountingRegime | `MigrateRegimeDTO { companyId, from, to }` → `CompanySettingsDTO` |
-| regimeChangeAlert | BR-SYS101-02 | — |
-| fiscalYearStartSelect | BC-3 (period spine → SYS-105) | `CompanySettingsDTO.fiscalYearStartMonth` |
-
 
 ### 4.7 ALGO Mapping
 
@@ -165,6 +155,10 @@ SAVED: "Đã lưu thông tin doanh nghiệp."
 | accountingRegimeSelect change → modal | ALGO-SYS101-003 migrateAccountingRegime | `MigrateRegimeDTO { companyId, from, to }` → `CompanySettingsDTO` |
 | regimeChangeAlert | BR-SYS101-02 | — |
 | fiscalYearStartSelect | BC-3 (period spine → SYS-105) | `CompanySettingsDTO.fiscalYearStartMonth` |
+
+
+
+
 
 ## 5. Trường & control
 

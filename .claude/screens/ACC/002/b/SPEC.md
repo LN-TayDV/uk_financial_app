@@ -149,6 +149,7 @@ Số tiền nạp *
 
 ### 4.6 Exceptions
 
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -161,15 +162,7 @@ Số tiền nạp *
 | Confirm button | ALGO-005 | `executeDeposit → DepositResponseVO` |
 | Cancel button | — | — (close modal) |
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Account display (read-only) | ALGO-011 | `AccountSummary.accountNumber` |
-| Amount input | ALGO-004 | `DepositRequestVO.amount` (+ INV-DEP-001, INV-DEP-002) |
-| Payment method select | ALGO-004 | `DepositRequestVO.paymentMethod` (+ INV-DEP-003) |
-| Reference display | ALGO-005 | `DepositRequestVO.reference` |
-| Bank transfer info panel | ALGO-005 | `AccountSummary.bankName`, `AccountSummary.accountNumber` |
-| Confirm button | ALGO-005 | `executeDeposit → DepositResponseVO` |
-| Cancel button | — | — (close modal) |
+
 
 
 ## §5. Fields & Controls

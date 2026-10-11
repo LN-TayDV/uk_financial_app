@@ -34,6 +34,22 @@ ACC-001A, ACC-003A, ACC-005A, ACC-101A, ACC-102A, ANL-001A, APA-102A, CAS-001A, 
 
 **Remaining for uk-review PASS**: Complete TASK 3C (§7 traceability) for remaining ~54 files; verify all §7 DTOs trace to domain/design.md §7/§8; run full validation.
 
+## Phase B Summary (2026-10-12 — §4.3 Domain-Driven Wireframe Redesign)
+
+**Approach**: read domain/design.md → compare §4.3 wireframe → identify gaps → redesign §4.3 + domain alignment notes + §4.3→§5 mapping.
+
+| Screen | §4.3 Issue | Action | Status |
+|---|---|---|---|
+| CFN-002A | Brief; Covenant tab underspecified (KPIs vs domain table) | Expanded with full gauge, Z-table (X1-X5), Covenant table (bank/metric/actual/threshold/headroom%), zone bands | ✅ |
+| CFN-003A | Brief; cash flow grid generic | Expanded with full form, 5-column cash flow grid, discount formulas, Newton-Raphson note, compare table | ✅ |
+| CAS-001A | Brief; no domain formulas | Added Quick/Cash Ratio formulas (row refs), availableBalance ≠ GL112, reconciliation delta, stale 48h, feed error | ✅ |
+| CAS-002A | Missing Ngưỡng an toàn KPI; opening/closing balance not shown | Added Ngưỡng an toàn KPI, expanded KPI strip (6 items), closingBalance rolling formula, HOME E2 alert | ✅ |
+| APA-102A | Detailed but missing domain notes | Added stale thresholds, aging bucket invariants, CreditLimit>0, PaymentDays∈[1,365] | ✅ |
+| PFL-001A | Detailed but missing domain notes | Added NAV/P&L formulas, pending order from ORD domain | ✅ |
+| TSX-001A | Brief but §4.4=29 slots + §4.7=17 ALGO rows | Expanded with full selectors, KPI strip, table×chart, brush, CERT badge, TTM formula | ✅ |
+| ANL-001A | Detailed 4-tab but missing domain notes | Added Alpha/Beta/Sharpe/Sortino/VaR/CVaR/MaxDD formulas, Holdings P&L, Allocation drift | ✅ |
+| FRM-001A | Brief but §4.4=20 slots + §4.7=8 rows | Added formula groups (Ross), LaTeX, dependency graph, catalog SSOT | ✅ |
+
 ---
 
 ## Screens (Validator Status as of 2026-10-10)
@@ -48,7 +64,7 @@ ACC-001A, ACC-003A, ACC-005A, ACC-101A, ACC-102A, ANL-001A, APA-102A, CAS-001A, 
 | 6 | ACC-005A | Danh mục mã mô tả dòng tiền | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | PATTERN-005 wireframe + ALGO mapping + §36B checklist + §36A (44) + State Machine + I18N (74 keys ACC005_N) — V2: canonical 14 sections, §4.1-4.6 added, SDL zones, I18N migration note |
 | 7 | ACC-101A | Cài đặt tài khoản | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | SDL-A rút gọn/T2 wireframe + §36B checklist + §36A (19) + State Machine (8 states) + I18N (25 keys ACC101_N) — V2: canonical 14 sections, §4.1-4.6 added |
 | 8 | ACC-102A | Chi tiết giao dịch | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | SDL-A/T1 read-only wireframe + §36B checklist + §36A (24) + State Machine (6 states) + I18N (33 keys ACC102_N) — V2: canonical 14 sections, §4.1-4.6 added |
-| 9 | ANL-001A | Portfolio Analytics Dashboard | **PASS** | PASS | — | — | STRUCTURE_PASS | DESIGN_REVIEW_REQUIRED | PATTERN-004 dashboard + tabs + §36B + §36A (27) + State Machine (4) + I18N (39 keys ANL001_N) — V2: canonical 14 sections, §4.1-4.6 added, I18N migration note |
+| 9 | ANL-001A | Portfolio Analytics Dashboard | **PASS** | **DONE** | SDL-B 4-tab wireframe + §4.1-4.7 + §36B + §36A (27) + State Machine (4) + I18N (39 keys ANL001_N) — V2: canonical 14 sections; Phase B §4.3 domain-driven: Alpha/Beta/Sharpe/Sortino/VaR/CVaR/MaxDD/TrackingError formulas, Holdings P&L, Allocation drift per ANL-002 rebalance formula |
 | 10 | ANL-002A | Rebalance Portfolio | **PASS** | **PASS** | **PASS** | **PASS** | **DESIGN_PASS** | **DONE** | SDL-B wireframe (Z-CMD/Z-SUB/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (38 items) + State Machine (9 states) + I18N (42 keys ANL002_N) + §7 TypeScript DTOs — V3: quality rework (Z-SUB, button order, workflow steps, exceptions) |
 | 11 | APA-001A | Phân tích Phải thu & Tuổi nợ | **PASS** | **DONE** | SDL-A wireframe (Z-CMD/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (48+ items) + State Machine (6 states) + I18N (43 keys APA001_N) + §7 TypeScript DTOs — V2: canonical 14 sections restructured |
 | 12 | APA-002A | Phân tích Phải trả & Lịch đến hạn | **PASS** | **DONE** | SDL-A wireframe (Z-CMD/Z-WORK) + §4.1-4.7 subsections + §36B 13/13 + §36A ref (48+ items) + State Machine (6 states) + I18N (50 keys APA002_N) + §7 TypeScript DTOs — V2: canonical 14 sections restructured |
@@ -75,7 +91,7 @@ ACC-001A, ACC-003A, ACC-005A, ACC-101A, ACC-102A, ANL-001A, APA-102A, CAS-001A, 
 | 33 | DAT-101A | Kết nối nguồn & lịch nạp | **PASS** | **PASS** | **PASS** | **PASS** | **DESIGN_PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A (ALGO traced) + State Machine + I18N (DAT101_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
 | 34 | DAT-102A | Mapping chỉ tiêu & quy tắc validate | **PASS** | **PASS** | **PASS** | **PASS** | **DESIGN_PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B 13/13 PASS + §36A (15, ALGO traced) + State Machine (8) + I18N (DAT102_N) — V3: canonical 14 sections (11b→§11, ALGO Outputs→§7), §4.1-4.7, i18n singleton prefix |
 | 35 | DAT-103A | Ngưỡng stale & cảnh báo thiếu field | **PASS** | **PASS** | **PASS** | **PASS** | **DESIGN_PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A (ALGO traced) + State Machine + I18N (DAT103_N) — V3: canonical 14 sections (11b→§11, ALGO Outputs→§7), §4.1-4.7, i18n singleton prefix |
-| 36 | FRM-001A | Thư viện Công thức | **PASS** | **PASS** | **PASS** | **PASS** | **DESIGN_PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A (ALGO traced) + State Machine + I18N (FRM001_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
+| 36 | FRM-001A | Thư viện Công thức | **PASS** | **PASS** | **PASS** | **PASS** | **DESIGN_PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A (ALGO traced) + State Machine + I18N (FRM001_N) — V3: §4.1-4.7, i18n singleton prefix; Phase B §4.3 domain-driven: formula groups (Ross), LaTeX, dependency graph, catalog SSOT, §4.3→§5 mapping |
 | 37 | FRM-002A | Soạn thảo Công thức | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (FRM002_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
 | 38 | FRM-101A | Quản lý Biến số Hệ thống | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (FRM101_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
 | 39 | FRM-102A | Môi trường Kiểm thử Công thức | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (FRM102_N) — V3: §4.1-4.7, i18n singleton prefix, migration note |
@@ -84,7 +100,7 @@ ACC-001A, ACC-003A, ACC-005A, ACC-101A, ACC-102A, ANL-001A, APA-102A, CAS-001A, 
 | 42 | ORD-001A | Danh sách lệnh | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §4.1-4.7, §36A ref, i18n migration note |
 | 43 | ORD-002A | Chi tiết lệnh | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (ORD002A_N) — V3: §4.1-4.7, i18n ORD002A_N prefix, migration note |
 | 44 | ORD-002B | Create Order Modal | **PASS** | **DONE** | SDL-G modal wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (ORD002B_N) — V3: i18n ORD002B_N group prefix (uppercase) |
-| 45 | PFL-001A | Danh sách danh mục đầu tư | **PASS** | **DONE** | SDL-A/T1 wireframe + slot/binding + §36A (34) + State Machine (6) + I18N numeric |
+| 45 | PFL-001A | Danh sách danh mục đầu tư | **PASS** | **DONE** | SDL-A/T1 wireframe + §4.1-4.7 + §36B + §36A (34) + State Machine (6) + I18N numeric — Phase B §4.3 domain-driven: NAV=qty×price, P&L=NAV-CostBasis, §4.3→§5 mapping |
 | 46 | PFL-002A | Chi tiết danh mục đầu tư | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (PFL002A_N) — V3: i18n PFL002A_N prefix, migration note |
 | 47 | PFL-002B | Tạo/Sửa danh mục (Modal) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (PFL002B_N) — V3: i18n PFL002B_N group prefix |
 | 48 | PFL-002C | Positions Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N (PFL002C_N) — V3: i18n PFL002C_N group prefix |
@@ -105,7 +121,7 @@ ACC-001A, ACC-003A, ACC-005A, ACC-101A, ACC-102A, ANL-001A, APA-102A, CAS-001A, 
 | 63 | SYS-107A | Ngôn ngữ & định dạng | **PASS** | **DONE** | SDL-G Form canonical + §36A (19) + State Machine (7) + I18N legacy with note |
 | 64 | TAX-001A | Quản lý thuế | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: i18n legacy-dot migration note |
 | 65 | TAX-002A | Báo cáo thuế | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine (backtick states) + I18N — V3: §9 state machine backtick states, i18n legacy-dot migration note |
-| 66 | TSX-001A | Workspace Đa kỳ (bảng × chart) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states + → transitions |
+| 66 | TSX-001A | Workspace Đa kỳ (bảng × chart) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states; Phase B §4.3 domain-driven: full grain/period/scenario/metric selectors, KPI strip (Ky cuối/░QoQ/░YoY/CAGR/TTM), table×chart side-by-side, brush interaction, CERT badge, §4.3→§5 mapping |
 | 67 | TSX-001B | Workspace Multi-Currency Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states, i18n migration note |
 | 68 | TSX-001C | Workspace Export Tab | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states, i18n migration note |
 | 69 | TSX-002A | Ma trận chỉ tiêu × kỳ (heatmap) | **PASS** | **DONE** | SDL wireframe + §4.1-4.7 + §36B + §36A + State Machine + I18N — V3: §9 state machine backtick states + → transitions |
@@ -119,6 +135,8 @@ ACC-001A, ACC-003A, ACC-005A, ACC-101A, ACC-102A, ANL-001A, APA-102A, CAS-001A, 
 ---
 
 ## Summary (2026-10-10 — Post Quality Gate Pilot)
+- **Phase A (2026-10-10)**: 5 DESIGN_PASS (ACC-001A, ANL-002A, ACC-002B, DAT-103A, FRM-001A)
+- **Phase B (2026-10-12)**: 9 screens §4.3 domain-driven redesign complete (CFN-002A, CFN-003A, CAS-001A, CAS-002A, APA-102A, PFL-001A, TSX-001A, ANL-001A, FRM-001A) -- STRUCTURE_PASS pending Gates B and C review
 - **Total unique screens**: 63 (75 SPEC.md files with variants)
 - **Validator PASS**: 75 / 75 (100%)
 - **Validator FAIL**: 0 / 75

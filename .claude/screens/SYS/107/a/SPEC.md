@@ -105,18 +105,6 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Damodaran BC | §36A Item | Regulation / Source | Notes |
-|---|---|---|---|
-| BC-1 (System Setup) | #2–#4 `languageLabel/value/lock` | Damodaran — System Setup | Vietnamese locale only in MVP (BR-SYS107-01) |
-| BC-1 (System Setup) | #5–#7 `dateFormatLabel/value/lock` | Damodaran — System Setup | dd/MM/yyyy MVP lock (BR-SYS107-02) — Vietnamese date display standard |
-| BC-1 (System Setup) | #8–#10 `currencyFormatLabel/value/lock` | Damodaran — System Setup | #.### ₫ MVP lock (BR-SYS107-03) — Vietnamese currency display format |
-| Internal policy | #11 `defaultCurrencyDropdown`, #12 `currencyVNDIcon`, #13 `currencyUSDLabel` | ISO 4217 | Default display currency VND/USD selection (BR-SYS107-04) |
-| Internal policy | #14 `saveBtn`, #18 `broadcastIndicator` | BR-SYS107-05 | Locale change → broadcast to all screens (display re-render) |
-| Internal policy | #14 `saveBtn` | BR-SYS107-06 / BR-SYS107-07 | Locale change → PDF export formatting + SYS-101 DN name display format updated |
-| Regulation (pending verification) | #5–#7, #8–#10 | QCVN 102:2016/BTC + Thông tư 07/VBHN-BTC — **citation precision flagged** | SPEC cũ viện QCVN 102:2016/BTC (quy chuẩn định dạng ngày) + Thông tư 07/VBHN-BTC (định dạng tiền tệ trên BCTC) — 2 citations chưa được xác minh → pending step-5 verification; ISO 4217 verified |
-
 
 ### 4.7 ALGO Mapping
 
@@ -129,6 +117,9 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 | Internal policy | #14 `saveBtn`, #18 `broadcastIndicator` | BR-SYS107-05 | Locale change → broadcast to all screens (display re-render) |
 | Internal policy | #14 `saveBtn` | BR-SYS107-06 / BR-SYS107-07 | Locale change → PDF export formatting + SYS-101 DN name display format updated |
 | Regulation (pending verification) | #5–#7, #8–#10 | QCVN 102:2016/BTC + Thông tư 07/VBHN-BTC — **citation precision flagged** | SPEC cũ viện QCVN 102:2016/BTC (quy chuẩn định dạng ngày) + Thông tư 07/VBHN-BTC (định dạng tiền tệ trên BCTC) — 2 citations chưa được xác minh → pending step-5 verification; ISO 4217 verified |
+
+
+
 
 ---
 

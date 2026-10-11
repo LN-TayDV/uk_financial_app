@@ -126,19 +126,6 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Damodaran BC | §36A Item | Formula / Source | Regulation | Notes |
-|---|---|---|---|---|
-| BC-12 (Tax / Cost of Capital) | #3 `kpiTaxLiabilities` | Σ(proceeds) × 0.001 (TNCN securities, gross proceeds) | TT 111/2013/TT-BTC Điều 11.b.2 | Tax liability = 0.1% on gross proceeds — không phải trên lãi (BR-TAX-004) |
-| BC-12 (Tax / Cost of Capital) | #14 `lotCostBasis`, #16 `lotGainLoss` | Per-lot acquisition cost; gainLoss = marketValue − costBasis | TT 111/2013/TT-BTC Điều 11.b.2 | Cost basis tracking per acquisition lot |
-| BC-12 (Tax / Cost of Capital) | #17 `lotHoldingTerm` | acquisitionDate + 365 days vs today | TT 111/2013/TT-BTC Điều 10 | SHORT_TERM < 12 months / LONG_TERM ≥ 12 months (BR-TAX-001/001b) |
-| BC-12 (Tax / Cost of Capital) | #18 `lotWashStatus`, #19 `washSalesTable` | Disallowed loss = loss × (replaced qty / sold qty) | TT 111/2013/TT-BTC Điều 10/11 | Wash sale detection + disallowed loss (BR-TAX-002/003) |
-| Internal policy | #20 `harvestingTable`, #21 `harvestBtn` | Unrealized loss positions with tax benefit estimate | Internal policy | Tax-loss harvesting optimization (BR-TAX-010) |
-| Internal policy | #11 `lotsTable` | FIFO close unless specific ID | Internal policy | BR-TAX-005 — lot closing order |
-| Internal policy | #4 `kpiRealizedGains`, #5 `kpiUnrealizedGains` | Short-term losses offset short-term gains first; long-term offsets long-term | Internal policy | BR-TAX-006 — offset ordering |
-| Internal policy | #6 `kpiPaidTax` | outstandingTax = taxLiabilities − paidTax | Internal policy | Tax payment tracking (TaxPayment entity) |
-
 
 ### 4.7 ALGO Mapping
 
@@ -152,6 +139,9 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 | Internal policy | #11 `lotsTable` | FIFO close unless specific ID | Internal policy | BR-TAX-005 — lot closing order |
 | Internal policy | #4 `kpiRealizedGains`, #5 `kpiUnrealizedGains` | Short-term losses offset short-term gains first; long-term offsets long-term | Internal policy | BR-TAX-006 — offset ordering |
 | Internal policy | #6 `kpiPaidTax` | outstandingTax = taxLiabilities − paidTax | Internal policy | Tax payment tracking (TaxPayment entity) |
+
+
+
 
 > **Domain inconsistency flagged (for step-2 resolution):** wash sale window stated as **61 days** (BR-TAX-002: "BUY within 61 days before/after SELL at loss") vs **365 days** (domain §2 `WashSaleDetected` event, §3 `WashSale` concept, BR-TAX-008: "365 days (61 days × 6)"). SPEC mirrors domain §6.1 as SoT; the 61-vs-365 contradiction must be resolved in domain/design.md before step-5 implementation.
 

@@ -104,18 +104,6 @@
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Damodaran BC | §36A Item | Regulation / Source | Notes |
-|---|---|---|---|
-| BC-3 (Time Spine) | #2 `currentPeriodDropdown`, #3 `currentPeriodLabel`, #4 `periodOption` | Damodaran — Time Spine (period selection drives all time-series) | currentPeriodId chọn kỳ trên DAT period spine (TSX-102) |
-| BC-3 (Time Spine) | #13 `saveBtn` | Damodaran — Time Spine | Lưu kỳ global → GlobalPeriodChanged broadcast (BR-SYS105-02) |
-| BC-3 (Time Spine) | #12 `periodNotOnSpineError` | Damodaran — Time Spine | Validation: periodId phải tồn tại trên spine (BR-SYS105-01) |
-| Internal policy | #5 `dataReadinessBadge`, #6/#7/#8 states, #9 `completenessPercent` | BR-SYS105-03 | Data readiness badge READY (green) / INCOMPLETE (amber) / STALE (red) — readonly từ DAT-001 |
-| Internal policy | #10 `annualDeadlineInput` | BR-SYS105-05 | annualDeadline optional — reminder only, no enforcement |
-| Internal policy | #17 `broadcastIndicator` | BR-SYS105-02 | Broadcast confirmation — tất cả màn reload data cho periodId mới |
-| Regulation (pending verification) | #10 `annualDeadlineInput` | TT 99/2025/TT-BTC (Điều 3, 15) — **citation precision flagged** | SPEC cũ viện "Điều 3, 15: Chu kỳ báo cáo tài chính năm và thời hạn nộp" + "TT 200/2014/TT-BTC Điều 3: Chu kỳ báo cáo" — TT 200/2014/TT-BTC là Thông tư hệ thống tài khoản kế toán (không phải chu kỳ báo cáo) → misattribution; điều khoản cụ thể của TT 99/2025 chưa xác minh → pending step-5 verification |
-
 
 ### 4.7 ALGO Mapping
 
@@ -128,6 +116,9 @@
 | Internal policy | #10 `annualDeadlineInput` | BR-SYS105-05 | annualDeadline optional — reminder only, no enforcement |
 | Internal policy | #17 `broadcastIndicator` | BR-SYS105-02 | Broadcast confirmation — tất cả màn reload data cho periodId mới |
 | Regulation (pending verification) | #10 `annualDeadlineInput` | TT 99/2025/TT-BTC (Điều 3, 15) — **citation precision flagged** | SPEC cũ viện "Điều 3, 15: Chu kỳ báo cáo tài chính năm và thời hạn nộp" + "TT 200/2014/TT-BTC Điều 3: Chu kỳ báo cáo" — TT 200/2014/TT-BTC là Thông tư hệ thống tài khoản kế toán (không phải chu kỳ báo cáo) → misattribution; điều khoản cụ thể của TT 99/2025 chưa xác minh → pending step-5 verification |
+
+
+
 
 ---
 

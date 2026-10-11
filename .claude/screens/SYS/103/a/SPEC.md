@@ -98,17 +98,6 @@
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Damodaran BC | §36A Item | Regulation / Source | Notes |
-|---|---|---|---|
-| BC-1 (Data Sources) | #3 `defaultAccountDropdown` | Damodaran — Data Sources (bank account data feeding CF dashboard) | defaultAccountId chọn nguồn dữ liệu thanh khoản cho CF-01 |
-| BC-1 (Data Sources) | #4 `accountOption`, #5 `accountOptionLabel` | Damodaran — Data Sources | CashFlowAccountVO[] đọc read-only từ SET-CF-01 |
-| BC-1 (Data Sources) | #2 `linkSetCf01`, #7 `emptyAccountsLink` | Damodaran — Data Sources | Navigation tới nguồn cấu hình dữ liệu (SET-CF-01) |
-| Internal policy | #3 `defaultAccountDropdown` | BR-SYS103-01 | defaultAccountId phải tồn tại trong SET-CF-01 account list (CRITICAL) |
-| Internal policy | #6 `emptyAccountsWarning`, #7 `emptyAccountsLink` | BR-SYS103-02 | SET-CF-01 rỗng → empty state + link (WARNING) |
-| Internal policy | #3 `defaultAccountDropdown` → CF-01 | BR-SYS103-03 | Thay đổi defaultAccountId → CF-01 hiển thị TK mới ngay (WARNING) |
-
 
 ### 4.7 ALGO Mapping
 
@@ -120,6 +109,9 @@
 | Internal policy | #3 `defaultAccountDropdown` | BR-SYS103-01 | defaultAccountId phải tồn tại trong SET-CF-01 account list (CRITICAL) |
 | Internal policy | #6 `emptyAccountsWarning`, #7 `emptyAccountsLink` | BR-SYS103-02 | SET-CF-01 rỗng → empty state + link (WARNING) |
 | Internal policy | #3 `defaultAccountDropdown` → CF-01 | BR-SYS103-03 | Thay đổi defaultAccountId → CF-01 hiển thị TK mới ngay (WARNING) |
+
+
+
 
 > **Regulation misattribution removed (Vòng 2 defect):** SPEC cũ viện dẫn "TT 219/2013/TT-BTC: bank account reference" — **sai**: TT 219/2013/TT-BTC là Thông tư hướng dẫn thuế GTGT, không liên quan đến lựa chọn tài khoản ngân hàng. Không có quy định pháp luật nào điều chỉnh việc chọn TK mặc định hiển thị trên dashboard → các row trên được phân loại đúng là Damodaran BC-1 (Data Sources) + internal policy (business rules).
 

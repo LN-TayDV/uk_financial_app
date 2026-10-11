@@ -55,20 +55,100 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 | Z-WORK | BẢNG (cột=kỳ) + CHART line/area song song | workspaceMatrix, periodColHeader, metricRowLabel, matrixCell, deltaQoQCell, deltaYoYCell, positiveDelta, negativeDelta, nullCell, workspaceChart, brushChart, chartSeriesLine, chartTooltip |
 | Z-FB | Loading / error feedback | loadingState, errorState |
 
-### 4.3 ASCII wireframe
+### 4.3 ASCII wireframe (SDL glyphs)
 
 ```
-┌─ Grain: ( ) Tháng (•) Quý ( ) Năm   Dải: [2023-Q1] → [2026-Q2]   Mode: RANGE ▼ ─┐
-│ Metric: [ROE #CT30 ▼] [+ Thêm series]   Scenario: Actual ▼   Chỉ CERT: ☑          │
-├─ KPI tóm tắt: Kỳ cuối | Δ QoQ | Δ YoY | CAGR dải | TTM (nếu grain M) ────────┤
-├────────────────────────────────┬──────────────────────────────────────────────┤
-│ BẢNG (cột = từng kỳ)          │ CHART line/area đa series (max 8)           │
-│ Chỉ tiêu │ Q1/23 │ … │ Q2/26  │  ── ROE ── ── DSO ──  (brush lọc bảng)    │
-│ ROE      │ 12.3%  │ … │ 15.1%  │                                           │
-├────────────────────────────────┴──────────────────────────────────────────────┤
-│ [Xuất Excel] [Mở Explain] [Lưu view] [Gửi sang CFO-01]                        │
-└──────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / T2 -- multi-period analysis workspace, D1 density)
+Domain grain: MatrixQuery (metric × period matrix, one value per cell)
+BC: Analytics (BC-5/BC-6) -- Time Series Multi-Period Workspace
+VPs: MetricRow, SeriesData, PeriodId, Grain, KPIHeadline, DeltaQoQ, DeltaYoY, CAGR
+Time spine: DAT.Period (TSX-102) -- grain (M/Q/Y) + from/to bounds
+
+Z-CMD:
+  Grain: (o) Thang (●) Quy (o) Nam          (radio, Q default)
+  Dai: [2023-Q1] -> [2026-Q2]                (period spine, from TSX-102)
+  Mode: [RANGE ▼]                            (RANGE | SINGLE | COMPARE_2)
+  Metric: [ROE #CT30 ▼]  [+ Them series]    (max 8 series per BR-TSX-001)
+  Scenario: [Actual ▼]                       (Actual | Budget | Forecast)
+  Chi CERT: [☑]                              (Only certified periods)
+
+  [Xuat Excel]  [Mo Explain]  [Luu view]  [Gui sang CFO-01]
+  Luu view = [SEC] -- save current metric/grain/range config
+  Gui sang CFO-01 = [NAV] -- deep-link to CFN-001 with same dải + metric
+
+Z-SUB: KPI tom tat strip
+  Ky cuoi    Delta QoQ    Delta YoY    CAGR dai
+  15.1%       +0.8%        +2.3%      12.5%
+  Ky cuoi = metric value at DenKy (latest selected period)
+  Delta QoQ = (current - prev) / |prev| per BC-5 Performance KPIs
+  Delta YoY = (current - py_same_period) / |py_same_period| per BC-5 Performance KPIs
+  CAGR = (end_value / start_value)^(1/n) - 1, requires n >= 3 periods
+  TTM (Trailing 12 Months) shown when grain = M -- sum of last 12 months
+
+Z-WORK:
+  TABLE + CHART side by side (Z-WORK split layout)
+  ┌─ TABLE (cot = tung ky) ─────────┬─ CHART (line/area da series) ─────────┐
+  │                                     │                                                │
+  │ Chi tieu │ Q1/23 │ ... │ Q2/26  │   [ROE]   [DSO]   [Quick Ratio]          │
+  │ ROE       │ 12.3%  │ ... │ 15.1%  │   ████     ████       ████            │
+  │ DSO       │  45 ng │ ... │  38 ng │   ----     ----        ----            │
+  │ QR         │   1.2  │ ... │   1.4  │   [brush selection area]              │
+  │                                    │                                                │
+  │   [BRUSH: kéo chọn để lọc bảng]  │   X-axis: periods  Y-axis: metric values │
+  └─────────────────────────────────────┴────────────────────────────────────────┘
+  Table: rows=metrics, cols=periods (matching time spine from TSX-102)
+  Brush on chart = filter table to selected period range (drag to select)
+  Delta columns: Delta QoQ and Delta YoY shown per row
+  Chart: line/area, max 8 series, matching table range
+
+  Brush interaction:
+  Drag brush on chart -> update table columns to selected subrange
+  Double-click brush -> reset to full range
+  Click column header in table -> scroll chart to that period
+
+  Null/missing period: "--" in table cell, gap in chart line
+  Positive delta: green text; Negative delta: red text
+
+  CERT badge: [●] = certified period, [⏳] = draft, [--] = no data
+  Chi CERT filter: when enabled, hide rows/cols without certified data
 ```
+
+### Domain alignment notes (§ 4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Grain selector (Q/M/Y) | Grain | Time resolution; Q = quarters, M = months, Y = years |
+| Dai: from/to period | PeriodId range | Bounds from time spine (TSX-102); from <= to; from > to invalid |
+| Metric selector | kpiCode | KPI metric code (e.g., ROE #CT30); max 8 series per BR-TSX-001 |
+| Scenario: Actual/Budget/Forecast | Scenario enum | Data scenario for what-if analysis |
+| Chi CERT toggle | MatrixQuery.certifiedOnly | GOV-001 KPI freeze -- only show certified period data |
+| Ky cuoi (15.1%) | KPI value at DenKy | Metric value at latest selected period |
+| Delta QoQ | DeltaQoQ | (current - previous) / |previous| -- QoQ % change |
+| Delta YoY | DeltaYoY | (current - prior_year_same_period) / |prior| -- YoY % change |
+| CAGR | CAGR | (end/start)^(1/n) - 1 -- requires n >= 3 periods |
+| TTM | TTM | Sum of last 12 months -- grain M only per BC-3 Time Spine |
+| Table: rows x cols | MatrixRowDTO.values[] | One value per metric x period cell |
+| Brush selection | BrushRangeSelected event | Drag -> filter table cols to selected subrange |
+| Null cell (--) | BC-3 Time Spine | Period not in spine -> "--" in table; gap in chart |
+| CERT badge [●] | GOV-001 | Certified period from KPI freeze status |
+| Luu view | AnalysisWorkspaceConfig | Save current metric/grain/range/scenario as named view |
+| Gui sang CFO-01 | Deep-link | cùng dải kỳ + cùng metric -> CFN-001 |
+
+### § 4.3 --> § 5 field mapping:
+| § 4.3 Zone | § 5 Field | Domain Source |
+|---|---|---|
+| Grain selector | Grain | MatrixQuery.grain (Q/M/Y) |
+| Dai from/to | TuKy / DenKy | MatrixQuery.from / to |
+| Metric selector | metrics[] | MatrixQuery.metrics (kpiCode array) |
+| Scenario | scenario | MatrixQuery.scenario (Actual/Budget/Forecast) |
+| Chi CERT | certifiedOnly | MatrixQuery.certifiedOnly |
+| Ky cuoi KPI | KPI value at to period | MatrixRowDTO.values[last] |
+| Delta QoQ | deltaQoQ | MatrixDTO.deltaQoQ[][] |
+| Delta YoY | deltaYoY | MatrixDTO.deltaYoY[][] |
+| CAGR | cagr | MatrixDTO.cagr[] |
+| TTM | TTM | sum(last 12 months), grain M only |
+| Table | MatrixDTO.rows[] | MatrixRowDTO.values[] per metric x period |
+| Chart | SeriesDTO.values[] | series_id: metric code; same range as table |
+| Brush | BrushRangeSelected | drag -> filter table columns |
 
 ### 4.4 Slot Sheet (29 slots — matches domain §6.1)
 
@@ -133,29 +213,6 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | fromPeriodSelector #4 + toPeriodSelector #5 | BC-3 Time Spine | Period spine selection — DAT.Period, range bounds cho mọi query |
-| 2 | grainSelector #2 | BC-3 Time Spine | Grain resolution M/Q/Y trên time spine |
-| 3 | periodColHeader #9 | BC-3 Time Spine | Period columns rendered from spine (PeriodInfo[]) |
-| 4 | nullCell #16 | BC-3 Time Spine | Gap handling — kỳ thiếu → "—" trong bảng, chart vẽ gap |
-| 5 | kpiTtm #23 | BC-3 Time Spine | TTM = Σ last 12 months (grain M only) |
-| 6 | kpiCagr #22 | BC-3 Time Spine | CAGR = (end_value / start_value)^(1/n) − 1, dải ≥ 3 kỳ |
-| 7 | workspaceMatrix #8 + matrixCell #11 | BC-5 Performance KPIs | Metric × period value grid — MetricRow.values[] |
-| 8 | metricRowLabel #10 + metricSelector #3 | BC-5 Performance KPIs | KPI selection & labeling (#CT30 / kpiCode) |
-| 9 | deltaQoQCell #12 + deltaYoYCell #13 | BC-5 Performance KPIs | Δ QoQ = (current − prev)/\|prev\|; Δ YoY = (current − py_same_period)/\|py_same_period\| |
-| 10 | positiveDelta #14 + negativeDelta #15 | BC-5 Performance KPIs | Delta sign coloring (xanh/đỏ) |
-| 11 | workspaceChart #17 + chartSeriesLine #19 + chartTooltip #20 | BC-5 Performance KPIs | Time-series chart line/area max 8 series (BR-TSX-001) |
-| 12 | kpiTomTatStrip #21 | BC-5 Performance KPIs | KPIHeadline VM — latest + Δ QoQ + Δ YoY |
-| 13 | certifiedOnlyToggle #6 | Internal policy + GOV-001 | Only certified periods (GOV-001 KPI freeze — entity design.md Data Source) |
-| 14 | metricSelector #3 | Internal policy | BR-TSX-001: max 8 metrics/series |
-| 15 | scenarioSelector #7 | Internal policy | Scenario Actual/Budget/Forecast |
-| 16 | brushChart #18 | Internal policy | BrushRangeSelected event → lọc cột bảng |
-| 17 | exportBtn #26 | Internal policy | UC-TSX-004 — client export bảng hiển thị |
-| 18 | saveViewBtn #27 | Internal policy | ViewSaved event → favorite view cho TSX-101 (UC-TSX-007 pending step-2) |
-
 
 ### 4.7 ALGO Mapping
 
@@ -179,6 +236,10 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 | 16 | brushChart #18 | Internal policy | BrushRangeSelected event → lọc cột bảng |
 | 17 | exportBtn #26 | Internal policy | UC-TSX-004 — client export bảng hiển thị |
 | 18 | saveViewBtn #27 | Internal policy | ViewSaved event → favorite view cho TSX-101 (UC-TSX-007 pending step-2) |
+
+
+
+
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
 

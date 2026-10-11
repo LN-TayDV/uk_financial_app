@@ -148,6 +148,7 @@ EDIT MODAL (SDL-G):
 
 ### 4.6 Exceptions
 
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -165,20 +166,7 @@ EDIT MODAL (SDL-G):
 | btnDeactivate | ALGO-104 | `DELETE /api/acc/description-codes/{code}` |
 | btnReactivate | ALGO-106 | `POST /api/acc/description-codes/{code}/reactivate` |
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| codeTable | ALGO-101 | `DescriptionCodeListVM.items[]` |
-| resultSummary | ALGO-101 | `totalActive`, `totalInactive` |
-| filterSearch | ALGO-101 | `DescriptionCodeListQuery.search` |
-| filterCategory | ALGO-101 | `DescriptionCodeListQuery.category` |
-| filterStatus | ALGO-101 | `DescriptionCodeListQuery.status` |
-| createCodeInput | ALGO-102 | `CreateDescriptionCodeInput.id` |
-| createLabelInput | ALGO-102 | `CreateDescriptionCodeInput.label` |
-| createCategorySelect | ALGO-102 | `CreateDescriptionCodeInput.category` |
-| editModalLabel | ALGO-103 | `UpdateDescriptionCodePatch.label` |
-| editModalCategory | ALGO-103 | `UpdateDescriptionCodePatch.category` (locked if usageCount>0) |
-| btnDeactivate | ALGO-104 | `DELETE /api/acc/description-codes/{code}` |
-| btnReactivate | ALGO-106 | `POST /api/acc/description-codes/{code}/reactivate` |
+
 
 
 ## §5. Fields & Controls

@@ -83,6 +83,33 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
+
+### Domain Alignment Notes (§ 4.3 --> domain/design.md)
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| freshMaxDays | DataFreshness.FRESH threshold | Số ngày làm việc <= threshold = FRESH per domain §4 |
+| warningMaxDays | DataFreshness.WARNING threshold | > FRESH threshold but <= WARNING = WARNING |
+| staleMaxDays | DataFreshness.STALE threshold | > WARNING = STALE; FAILED on generation error |
+| Aging buckets | AgingBucketStandard enum | Read-only catalog -- not editable per BR-102-09/10 |
+| CURRENT bucket: Tối đa = 0 | BR-102-11 | CURRENT = days past due <= 0 (not overdue) |
+| PD90P: Tối thiểu = 91 | BR-102-11 | PD90P = days past due >= 91 |
+| defaultCreditLimit | CreditLimit.amount | Must be > 0 per BR-102-14 |
+| defaultPaymentDays | PaymentTerms.days | Must be in [1, 365] per BR-102-15 |
+| emailOnBreach | AlertConfig.emailOnStaleBreach | Sends email when stale threshold breached |
+| recipients validation | BR-102-12 | At least 1 valid email required when email enabled |
+
+### § 4.3 --> § 5 field mapping:
+| § 4.3 Zone | § 5 Field | Domain Source |
+|---|---|---|
+| freshMaxDays | staleThresholds.freshMaxDays | APARSettings.freshMaxDays |
+| warningMaxDays | staleThresholds.warningMaxDays | APARSettings.warningMaxDays |
+| staleMaxDays | staleThresholds.staleMaxDays | APARSettings.staleMaxDays |
+| agingBucketsTable | agingBuckets[] | AgingBucketStandard (readonly) |
+| defaultCreditLimit | defaultCreditLimit | APARSettings.defaultCreditLimit |
+| defaultPaymentDays | defaultPaymentDays | APARSettings.defaultPaymentDays |
+| emailOnBreach | emailAlertEnabled | APARSettings.emailOnStaleBreach |
+| recipients | alertRecipients[] | APARSettings.alertRecipients |
+
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
@@ -124,7 +151,7 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-### 4.7 ALGO Mapping
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

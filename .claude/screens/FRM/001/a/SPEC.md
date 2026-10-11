@@ -102,12 +102,9 @@ SDL-A / T1 — Thư viện công thức: list master (grid # | Tên | Nhóm | Tr
 
 ### 4.6 Exceptions
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| No data returned | Empty dataset or API returns null | Show empty state with guidance message | Prompt user to configure data source or retry |
-| Network error / timeout | API unreachable or slow response | Toast error; screen may show stale cached data | Retry button; fallback to cached data if available |
-| Permission denied | User lacks role/privilege for this screen | Screen locked or shows access-denied message | Redirect to accessible screen; prompt admin |
-### 4.7 ALGO Mapping
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -122,6 +119,43 @@ SDL-A / T1 — Thư viện công thức: list master (grid # | Tên | Nhóm | Tr
 | Deprecate button | ALGO-FRM001-005 | `DeprecateCommand` |
 
 *Wire §4 — SDL-A compliant.*
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Tab filter | FormulaQuery.theLoai | 5 formula groups per Ross taxonomy |
+| Search box | FormulaQuery.q | Search by formula name or #ID |
+| Status filter | FormulaQuery.status | ACTIVE / DRAFT / DEPRECATED |
+| Grid: Ma cong thuc (#) | Formula.id | e.g., #30 = ROE, #45 = D/E |
+| Grid: Ten cong thuc | Formula.name | Vietnamese name |
+| Grid: Nhom | Formula.group | Ross group classification |
+| Grid: Trang thai | Formula.status | ACTIVE / DEPRECATED |
+| Grid: Phien ban | Formula.version | e.g., v1.0 |
+| Detail: Bieu thuc | Formula.expression | LaTeX expression |
+| Detail: Bien dau vao | Formula.variables | Input variable list |
+| Detail: Vi du so | Formula.testCase | Example numeric evaluation |
+| [Tinh] -> POST /formulas/{id}/evaluate | Real-time execution |
+| [Xem] -> GET /formulas/{id} | Load detail |
+| [Xem lich trinh] -> dependency graph | UC-FRM-002 |
+| [Nhan ban] -> FRM-002 | UC-FRM-003 clone |
+| [Dong bang] | UC-FRM-004 deprecate |
+| Formula catalog SSOT | fn-formula.md #1-521 | Python FormulaCatalog |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Group tabs | FormulaQuery.theLoai | FormulaCatalogDTO |
+| Search | FormulaQuery.q | FormulaQuery.q |
+| Status filter | FormulaQuery.status | FormulaQuery.status |
+| Grid rows | formulas[] | FormulaCatalogDTO.formulas[] |
+| Ma cong thuc | formula.id | FormulaDTO.id |
+| Ten cong thuc | formula.name | FormulaDTO.name |
+| Nhom | formula.group | FormulaDTO.group |
+| Trang thai | formula.status | FormulaDTO.status |
+| Phien ban | formula.version | FormulaDTO.version |
+| Bieu thuc | formula.expression | FormulaDTO.expression |
+| Bien dau vao | formula.variables | FormulaDTO.variables[] |
+| Vi du so | formula.testCase | FormulaDTO.testCase |
 
 ## 5. Trường & control
 

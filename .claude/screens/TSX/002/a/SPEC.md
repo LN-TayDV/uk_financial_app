@@ -112,25 +112,6 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | heatmapCell #9 + heatmapColorPositive/Negative/Neutral #10-#12 | BC-5 Performance KPIs | Metric values + Δ% per cell = (current − prev)/\|prev\| × 100 — heatmap color from deltaCells |
-| 2 | heatmapMetricLabel #7 + heatmapMetricRow #6 | BC-5 Performance KPIs | KPI rows from preset pack (ROE/DSO/Z/OCF…) |
-| 3 | presetPackSelector #2 | BC-5 Performance KPIs + TSX-101 | Preset metric packs (Sinh lời/Thanh khoản/WC/Đòn bẩy/Distress/Dòng tiền) — PresetPackDTO[] |
-| 4 | heatmapGradientScale #13 | BC-5 Performance KPIs | Color legend — đỏ < 0 / vàng 0–5% / xanh > 5%, intensity ∝ \|Δ%\| |
-| 5 | heatmapToggle #14 | BC-5 Performance KPIs | Heatmap Δ% overlay — client-side render, không thay đổi số gốc (UC-TSX-022) |
-| 6 | drillDownRow #15 | BC-5 Performance KPIs | Drill into single metric → TSX-001 chart (UC-TSX-023) |
-| 7 | heatmapCell #9 (DIO/CCC) | BC-4 Liquidity Cycles | CCC/DIO = "—" khi inventory = 0 (liquidity cycle metrics need inventory input) |
-| 8 | periodRangeSelector #4 + heatmapPeriodCol #8 | BC-4 Liquidity Cycles + BC-3 Time Spine | Period range trên liquidity cycle horizon (12–60 kỳ) |
-| 9 | grainSelector #3 | BC-3 Time Spine | Grain resolution M/Q/Y trên time spine |
-| 10 | certifiedBadge #16 | BC-3 Time Spine + GOV-001 | Period certified indicator — KPI freeze (GOV-001) |
-| 11 | periodRangeSelector #4 | BC-3 Time Spine | Max 60 cột — TSX-102 horizon max (BC-3) |
-| 12 | exportBtn #17 | Internal policy | MatrixExport — export full matrix ra Excel |
-| 13 | heatmapTable #5 | Internal policy | Metric × period matrix — batch query (series_id batch) |
-| 14 | heatmapTitle #1 + loadingState #18 + errorState #19 | Internal policy | Page chrome + feedback states |
-
 
 ### 4.7 ALGO Mapping
 
@@ -150,6 +131,9 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 | 12 | exportBtn #17 | Internal policy | MatrixExport — export full matrix ra Excel |
 | 13 | heatmapTable #5 | Internal policy | Metric × period matrix — batch query (series_id batch) |
 | 14 | heatmapTitle #1 + loadingState #18 + errorState #19 | Internal policy | Page chrome + feedback states |
+
+
+
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
 

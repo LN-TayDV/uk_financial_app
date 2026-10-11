@@ -129,21 +129,6 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| watchlistTabs | ALGO-SEC003A-001 getWatchlists | `WatchlistDTO[]` |
-| defaultWatchlistTab | ALGO-SEC003A-001 | `WatchlistDTO.isDefault=true` |
-| securityCountBadge | ALGO-SEC003A-001 | `WatchlistDTO.securityCount` |
-| watchlistTable | ALGO-SEC003A-002 getWatchlistItems | `WatchlistItemDTO[]` |
-| priceCol | ALGO-SEC003A-002 | `WatchlistItemDTO.currentPrice` |
-| dayChangeCol / dayChangePctCol | ALGO-SEC003A-002 | `WatchlistItemDTO.dayChange` / `dayChangePercent` |
-| createWatchlistBtn | ALGO-SEC003A-003 createWatchlist | `WatchlistDTO` |
-| deleteWatchlistBtn | ALGO-SEC003A-004 deleteWatchlist | `void` |
-| addSecurityBtn | ALGO-SEC003A-005 addSecurity | `void` |
-| removeBtn | ALGO-SEC003A-006 removeSecurity | `void` |
-
 
 ### 4.7 ALGO Mapping
 
@@ -159,6 +144,9 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | deleteWatchlistBtn | ALGO-SEC003A-004 deleteWatchlist | `void` |
 | addSecurityBtn | ALGO-SEC003A-005 addSecurity | `void` |
 | removeBtn | ALGO-SEC003A-006 removeSecurity | `void` |
+
+
+
 
 ## 5. Trường & control
 

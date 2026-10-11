@@ -120,23 +120,6 @@ Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack 
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | defaultGrainDropdown #2 | BC-3 Time Spine | DefaultGrainVO M/Q/Y — Q quarterly standard reporting default; grain = time spine resolution |
-| 2 | defaultHorizonBackDropdown #3 | BC-3 Time Spine | DefaultHorizonBackVO {value, unit} — 12Q/24M/5Y lookback; ≤ SET-TS-02 (TSX-102) maxHistoryMonths/3 (BR-TSX101-001) |
-| 3 | openModeDropdown #4 + horizonValidationError #16 | BC-3 Time Spine | OpenModeVO RANGE/YTD/QTD/MTD/CAGR — period-window open modes; CAGR requires grain=Y (BR-TSX101-006); horizon validation vs TSX-102 (BR-TSX101-001/005) |
-| 4 | favoriteMetricsSelector #5 + favoriteMetricChip #6 | Internal policy | FavoriteMetricVO[] — user KPI quick-access, max 20 codes (BR-TSX101-004); add/remove/reorder (UC-TSX101-004) |
-| 5 | presetPacksGrid #7 + presetPackName #8 + presetPackMetrics #9 | Internal policy | PresetPackVO[] — saved metric groupings; unique names (BR-TSX101-002), 1..8 KPI codes per pack (BR-TSX101-003) |
-| 6 | presetPackDefault #10 | Internal policy | isDefault toggle — auto-load pack when TS hub opens |
-| 7 | createPresetPackBtn #11 + deletePresetPackBtn #12 | Internal policy | PresetPack lifecycle — PresetPackCreated/PresetPackDeleted events (UC-TSX101-005) |
-| 8 | saveBtn #13 + cancelBtn #14 | Internal policy | Save/discard workspace settings — DIRTY→SAVING→SAVED (UC-TSX101-002, WorkspaceSettingsSaved) |
-| 9 | resetBtn #15 | Internal policy | Factory defaults reset — WorkspaceSettingsReset (UC-TSX101-003) |
-| 10 | headerTitle #1 | — | Page title anchor |
-| 11 | loadingState #17 + savingIndicator #18 + savedIndicator #19 + errorState #20 | — | Async feedback states — LOADING/SAVING/SAVED/ERROR |
-| 12 | — (format row) | Internal policy | System default fallback 8Q RANGE khi chưa lưu; PresetPackVO createdAt/updatedAt timestamps |
-
 
 ### 4.7 ALGO Mapping
 
@@ -154,6 +137,9 @@ Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack 
 | 10 | headerTitle #1 | — | Page title anchor |
 | 11 | loadingState #17 + savingIndicator #18 + savedIndicator #19 + errorState #20 | — | Async feedback states — LOADING/SAVING/SAVED/ERROR |
 | 12 | — (format row) | Internal policy | System default fallback 8Q RANGE khi chưa lưu; PresetPackVO createdAt/updatedAt timestamps |
+
+
+
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
 

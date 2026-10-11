@@ -44,21 +44,116 @@ SDL-B / T2 — Phân tích đa kỳ: filter (RANGE 12Q) + multi result (gauge Z 
 | Z-SUB | Below Z-CMD | Gauge Z kỳ chọn + nhãn vùng rủi ro | R07 |
 | Z-WORK | Center | Bảng X1…X5 + chart line Z + band vùng; tab2: covenant headroom | R09, R18 |
 
-### 4.3 Wireframe
+### 4.3 ASCII Wireframe (SDL glyphs)
 
 ```
-┌─ Z-CMD: Tab [Z-Score] [Covenant headroom] · RANGE 12Q ─────────────────┐
-├─ Z-SUB ──────────────────────────────────────────────────────────────────────┤
-│ Z kỳ cuối + gauge · Vùng rủi ro (An toàn / Cảnh báo / Nguy hiểm)   │
-├─ Z-WORK ──────────────────────────────────────────────────────────────────┤
-│ Bảng: Kỳ | Z | X1–X5 | Vùng | CERT                                        │
-│ Chart: Line Z + band vùng                                                   │
-│ Tab2: ICR #128 | Debt/EBITDA #397 | DSCR #399 | Net Debt/EBITDA #398   │
-│   vs ngưỡng SET-CFO-02 · headroom % · spark / line RANGE                │
-├─ Z-CMD (actions) ─────────────────────────────────────────────────────────┤
-│ [Xuất] [? Explain] [→ TS] [→ SET-CFO-02]                                    │
-└──────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / T2 -- multi-period analysis, D1 density)
+Domain grain: ZScore = f(X1..X5, weightingScheme) per period
+BC: CFO Analytics (BC-3) | Altman Z-Score = 0.717*X1 + 0.847*X2 + 3.107*X3 + 0.420*X4 + 0.998*X5
+VPs: ZScore, VungRuiRo, X1_WC_TA..X5_S_TA, GaugeZ, ICR, DebtEBITDA, DSCR, HeadroomPct
+Default weighting: ALTMAN_VN_PRIVATE (for unlisted VN companies) per domain BR-1
+
+Z-CMD:
+  [Z-Score] [Covenant headroom]        (tab strip)
+  [Q ▼]  [12Q ▼]  [▾ RANGE]        (UI-PERIOD-BAR, grain + horizon)
+  [Xuất]  [? Explain]  [-> TS Hub]  [-> SET-CFN-02]   (actions)
+
+Z-SUB: Gauge + Zone label (selected period)
+  ┌─ GAUGE (selected period) ──────────────────────────────────────────┐
+  │         Z = 2.34                                                    │
+  │    [===============|================================]               │
+  │    DISTRESS(0)       GREY(1.81)          SAFE(2.99)              │
+  │                    ^ current position                                │
+  │    Vùng hiện tại: Cảnh báo (zone band background color)          │
+  └────────────────────────────────────────────────────────────────────┘
+  Click any row in the table = update gauge to that period
+  Z-SUB updates to reflect selected period's Z and zone
+
+Z-WORK:
+  L1 -- Tab1: Z-Score Analysis
+  ┌─ PERIOD SELECTOR ───────────────────────────────────────────────────┐
+  │  weightingScheme: [ALTMAN_VN_PRIVATE ▼]                            │
+  │  (dropdown: ALTMAN_ORIGINAL | ALTMAN_PRIVATE_VN | ALTMAN_PUBLIC)  │
+  └─────────────────────────────────────────────────────────────────────┘
+
+  Z-SCORE TABLE (nts-t-grid, full-width):
+  | Kỳ       | Z      | X1(Working) | X2(Retained) | X3(EBIT) | X4(Equity) | X5(Sales) | Vùng  | CERT |
+  | 2025-Q2  | 2.34   |    0.12    |     0.08     |   0.15   |    0.85   |    1.10   | Cảnh báo | [●]  |
+  | 2025-Q1  | 2.18   |    0.10    |     0.07     |   0.14   |    0.80   |    1.08   | Cảnh báo | [●]  |
+  | 2024-Q4  | 2.05   |    0.08    |     0.06     |   0.13   |    0.75   |    1.05   | Nguy hiểm | [●]  |
+  | Vùng:    | SAFE >2.99 | GREY 1.81-2.99 | DISTRESS <1.81          |
+  | X1 = (TS_luong_dong - No_ngan_han) / TongTaiSan                            |
+  | X2 = loiNhuanLuyKe / TongTaiSan                                        |
+  | X3 = EBIT / TongTaiSan                                                |
+  | X4 = VCSH / TongNoPhaiTra                                             |
+  | X5 = DoanhThuThuan / TongTaiSan                                        |
+  | CERT column: [●] = certified data, [⏳] = draft (Nháp badge)           |
+  | Click row = update Z-SUB gauge to that period's Z and zone              |
+
+  Z-SCORE CHART (nts-c-line, full-width):
+  | Zone bands: green (SAFE), yellow (GREY), red (DISTRESS) background    |
+  | Line: Z-score over time (matching table range)                       |
+  | X-axis: periods; Y-axis: Z value (0-4 scale)                       |
+  | Current period marker highlighted                                      |
+
+  L2 -- Tab2: Covenant Headroom (underspecified in prior wireframe)
+  Domain: covenant headroom per bank/threshold per period
+  ┌─ COVENANT TABLE (nts-t-grid, full-width) ───────────────────────────┐
+  │ Ngân hàng | Chỉ tiêu   | Thực tế | Ngưỡng | Headroom % | Trạng thái |
+  | Vietcombank | ICR       |   3.2x  |  2.0x  |   +60%    | [OK]        |
+  | Vietcombank | Debt/EBITDA|   3.5x  |  4.0x  |   +13%    | [OK]        |
+  | Vietcombank | DSCR       |   1.5x  |  1.2x  |   +25%    | [OK]        |
+  | BIDV       | ICR        |   2.1x  |  2.5x  |   -16%    | [BREACH ⚠]  |
+  | BIDV       | NetDebt/EBITDA| 4.2x | 4.0x  |   +5%    | [WARNING]   |
+  └──────────────────────────────────────────────────────────────────────┘
+  Headroom % = (Thực tế - Ngưỡng) / Ngưỡng × 100
+  Trạng thái: OK (>= 90% headroom) | WARNING (50-90%) | BREACH (< 50% or breach)
+  BREACH = red row; WARNING = yellow row (per BR-3: breach when < threshold)
+  Alert badge on breach row = links back to HOM-001
+
+  COVENANT CHART (nts-c-spark, per metric per bank):
+  | Sparklines for ICR / DebtEBITDA / DSCR over selected range            |
+  | vs threshold line                                                    |
+  | X-axis: periods; Y-axis: ratio value                                 |
+  | Threshold line rendered as horizontal reference                        |
+  | Alert dot on periods where breach detected                            |
+
+Tab2 KPI tiles (alternative compact view, same data):
+  ICR: 3.2x    Debt/EBITDA: 3.5x    DSCR: 1.5x    Net Debt/EBITDA: 2.1x
+  [sparkline]  [sparkline]          [sparkline]     [sparkline]
+  vs ngưỡng    vs ngưỡng            vs ngưỡng        vs ngưỡng
 ```
+
+### Domain alignment notes (§ 4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Z gauge (2.34) | GaugeZ | Z-Score for selected period; gauge rendered against SAFE/GREY/DISTRESS bands |
+| Zone label (Cảnh báo) | VungRuiRo | SAFE/Z>2.99 | GREY/1.81-2.99 | DISTRESS/Z<1.81 |
+| Z = 0.717*X1...+0.998*X5 | ZScore formula | Altman 1968 original; VN private company uses ALTMAN_VN_PRIVATE weights |
+| X1..X5 columns | X1_WC_TA..X5_S_TA | 5 Altman ratio components per domain § 3 |
+| Weighting dropdown | BoTrongSo enum | ALTMAN_ORIGINAL | ALTMAN_VN_PRIVATE | ALTMAN_PUBLIC per BR-1 |
+| ICR | ICR | EBIT / ChiPhiLaiVay (BC-3 #128) |
+| Debt/EBITDA | DebtEBITDA | Debt / EBITDA (BC-3 #397) |
+| DSCR | DSCR | Debt Service Coverage Ratio (BC-3 #399) |
+| Net Debt/EBITDA | NetDebtEbitda | (Debt - Cash) / EBITDA (BC-3 #398) |
+| Headroom % | HeadroomPct | (actual - threshold) / threshold × 100% per BR-2 |
+| BREACH row (red) | CovenantBreachDetected | ICR or Debt/EBITDA < threshold triggers HOM alert |
+| CERT badge [●] | CertStatus | Draft BCTC = "Nháp" badge per BR-6 |
+| Zone bands (chart) | VungRuiRo bands | Green/yellow/red background regions in chart |
+| Headroom warning threshold | BR-2 | Warning when headroom < 90% (i.e., actual within 10% of threshold) |
+
+### § 4.3 --> § 5 field mapping:
+| § 4.3 Zone | § 5 Field | Domain Source |
+|---|---|---|
+| Period bar | TuKy / DenKy | ZScore.period |
+| Weighting dropdown | BoTrongSo | BoTrongSo enum (ALTMAN_VN_PRIVATE default) |
+| Z gauge | ZScore.zValue | GaugeZ.zValue |
+| Zone label | VungRuiRo | SAFE/GREY/DISTRESS classification |
+| X1..X5 columns | X1..X5 | ZScore.x1..x5 |
+| CERT column | CertStatus | Draft BCTC = "Nháp" badge |
+| ICR / DebtEBITDA / DSCR | ICR / DebtEBITDA / DSCR | CovenantHeadroomDTO.metrics[] |
+| Headroom % | HeadroomPct | (actual - threshold) / threshold × 100 |
+| Ngưỡng | Covenant.threshold | SET-CFN-02 config per bank per metric |
 
 ### 4.4 Slot Sheet
 
@@ -93,12 +188,9 @@ SDL-B / T2 — Phân tích đa kỳ: filter (RANGE 12Q) + multi result (gauge Z 
 
 ### 4.6 Exceptions
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| No data returned | Empty dataset or API returns null | Show empty state with guidance message | Prompt user to configure data source or retry |
-| Network error / timeout | API unreachable or slow response | Toast error; screen may show stale cached data | Retry button; fallback to cached data if available |
-| Permission denied | User lacks role/privilege for this screen | Screen locked or shows access-denied message | Redirect to accessible screen; prompt admin |
-### 4.7 ALGO Mapping
+Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
+
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

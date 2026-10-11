@@ -136,6 +136,7 @@ Tab hiển thị danh sách positions (chứng khoán đang nắm giữ) trong d
 
 ### 4.6 Exceptions
 
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -148,15 +149,7 @@ Tab hiển thị danh sách positions (chứng khoán đang nắm giữ) trong d
 | Summary bar (5 displays) | ALGO-PFL002C-002 | `PositionSummaryVO` |
 | priceLoading | ALGO-PFL002C-005 | UI state only |
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Positions table + 9 columns | ALGO-PFL002C-001 | `PositionDTO[]` |
-| avgCostCol | ALGO-PFL002C-003 | `PositionDTO.averageCost` (VWAP BUY lots) |
-| costBasisCol | ALGO-PFL002C-001 | `PositionDTO.costBasis` (qty × avgCost) |
-| currentPriceCol / marketValueCol | ALGO-PFL002C-005 | `PositionDTO.currentPrice` / `PositionDTO.marketValue` (SEC domain price feed) |
-| unrealizedGainCol / unrealizedGainPctCol | ALGO-PFL002C-001 | `PositionDTO.unrealizedGain` / `PositionDTO.unrealizedGainPct` |
-| Summary bar (5 displays) | ALGO-PFL002C-002 | `PositionSummaryVO` |
-| priceLoading | ALGO-PFL002C-005 | UI state only |
+
 
 
 ## 5. Trường & control

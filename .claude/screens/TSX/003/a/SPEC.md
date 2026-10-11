@@ -117,24 +117,6 @@ So sánh kỳ theo 4 chế độ — COMPARE_2 (2 kỳ tùy chọn), YoY (cùng 
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | metricSelector #2 + comparisonTable #9 + metricNameCol #10 | BC-5 Performance KPIs | Metric multi-select 1..8 → CompareResult[] grid — KPI comparison across BCTC B01..B05 + VAS 10/2006-BTC |
-| 2 | valueACol/valueBCol #11/#12 | BC-5 Performance KPIs | Period values A/B per metric (COMPARE_2) |
-| 3 | deltaCol/deltaPctCol #13/#14 | BC-5 Performance KPIs | Δ = B − A; Δ% = (B−A)/\|A\| × 100; A=0 → N/A — KPI variance |
-| 4 | positiveDelta/negativeDelta #17/#18 | BC-5 Performance KPIs | Delta sign coloring — xanh/đỏ |
-| 5 | comparisonTypeSelector #3 | BC-3 Time Spine | YoY/TTM/CAGR mode selection — time-series comparison modes |
-| 6 | periodASelector/periodBSelector #4/#5 | BC-3 Time Spine | COMPARE_2 period pair — PeriodId VO (year/quarter/label); invariant kyA < kyB |
-| 7 | fromPeriodInput/toPeriodInput #6/#7 | BC-3 Time Spine | YOY/CAGR range — CAGR requires ≥3 kỳ (BR-TSX-002) |
-| 8 | grainSelector #8 | BC-3 Time Spine | Grain M/Q/Y — TTM requires M (BR-TSX-003) |
-| 9 | cagrCol #15 | BC-3 Time Spine | CAGR = (Vf/Vi)^(1/n) − 1, n = số kỳ trong dải — ALGO-TSX003-002 |
-| 10 | ttmCol #16 | BC-3 Time Spine | TTM = Σ monthly_value[i], i = −11..0 — grain M only — UC-TSX-032 |
-| 11 | comparisonTitle #1 | BC-3 Time Spine | Page title anchor |
-| 12 | exportBtn #19 | Internal policy | XLSX export of comparison table (UC-TSX-004 stale ref) |
-| 13 | — (format row) | Internal policy | Nullable handling: valueA/valueB/delta/deltaPct/cagr/ttm nullable → "—" display; metricIds 1..8 validation |
-
 
 ### 4.7 ALGO Mapping
 
@@ -153,6 +135,9 @@ So sánh kỳ theo 4 chế độ — COMPARE_2 (2 kỳ tùy chọn), YoY (cùng 
 | 11 | comparisonTitle #1 | BC-3 Time Spine | Page title anchor |
 | 12 | exportBtn #19 | Internal policy | XLSX export of comparison table (UC-TSX-004 stale ref) |
 | 13 | — (format row) | Internal policy | Nullable handling: valueA/valueB/delta/deltaPct/cagr/ttm nullable → "—" display; metricIds 1..8 validation |
+
+
+
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (19 keys per file)
 

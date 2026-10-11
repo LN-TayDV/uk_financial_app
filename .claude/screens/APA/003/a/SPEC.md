@@ -185,7 +185,7 @@ MODAL — Tạo / Sửa Phiếu thu:
 |-----------|--------|--------|-------------|
 | Split panel in Tab 2 | Cash application needs left customer + right invoices | Complex layout | Use SDL-G modal pattern for mobile |
 
-### 4.7 ALGO Mapping
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

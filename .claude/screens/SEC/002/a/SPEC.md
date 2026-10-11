@@ -138,6 +138,7 @@ LOADING STATE: Skeleton KPI strip (4 cards) + tab bar skeleton
 
 ### 4.6 Exceptions
 
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -157,22 +158,7 @@ LOADING STATE: Skeleton KPI strip (4 cards) + tab bar skeleton
 | Tab Sự kiện DN | ALGO-SEC-005 | `CorporateActionDTO[]` |
 | Watchlist toggle | ALGO-SEC-004/005 (SEC-001 domain) | POST/DELETE /api/watchlist |
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Header (symbol/name/badges) | ALGO-SEC-002 | `SecurityDetailDTO.symbol/name/exchangeId/sectorId/assetClassId` |
-| KPI: Giá | ALGO-SEC-002 | `SecurityDetailDTO.currentPrice` (BC-6, BR-SEC002A-01) |
-| KPI: Thay đổi | ALGO-SEC-002 | `SecurityDetailDTO.dayChange` / `dayChangePercent` (BR-SEC002A-07) |
-| KPI: KLGD | ALGO-SEC-002 | `SecurityDetailDTO.volume` (BR-SEC002A-04) |
-| KPI: Vốn hóa | ALGO-SEC-004 | `ValuationMetricsDTO.marketCap` (BR-SEC002A-06) |
-| Bid/Ask display | ALGO-SEC-002 | `QuoteDTO.bid/ask/bidSize/askSize` (BR-SEC002A-02) |
-| Beta KPI | ALGO-SEC-002 | `SecurityDetailDTO.beta` (BC-15, BR-SEC002A-08) |
-| 52W Range | ALGO-SEC-002 | `SecurityDetailDTO.week52High/week52Low` |
-| Cổ tức KPI | ALGO-SEC-002 | `SecurityDetailDTO.dividendYield/annualDividend/payoutRatio` |
-| Tab Tổng quan: OHLC + valuation grid | ALGO-SEC-002 / ALGO-SEC-004 | `SecurityDetailDTO` (open/high/low, pe/pb/ps/eps/evEbitda) |
-| Tab Biểu đồ | ALGO-SEC-003 | `PriceHistoryDTO[]` (OHLCV → SEC-002b) |
-| Tab Thống kê | ALGO-SEC-004 | `SecurityStatisticsDTO` + `ValuationMetricsDTO` |
-| Tab Sự kiện DN | ALGO-SEC-005 | `CorporateActionDTO[]` |
-| Watchlist toggle | ALGO-SEC-004/005 (SEC-001 domain) | POST/DELETE /api/watchlist |
+
 
 
 ## 5. Result DTO / View Model

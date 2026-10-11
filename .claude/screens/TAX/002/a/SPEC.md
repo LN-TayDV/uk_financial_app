@@ -136,19 +136,6 @@ Xem báo cáo thuế theo năm — tổng hợp giá bán chứng khoán và thu
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | totalGrossProceeds #5 | BC-12 Tax / Cost of Capital | Gross proceeds base — TT 111/2013 Điều 11.b.2 tax base (Σ proceeds), BR-TAX002A-01 |
-| 2 | taxLiability #7 + taxLiabilityFormula #8 | BC-12 + TT 111/2013/TT-BTC Điều 11.b.2 | taxLiability = totalProceeds × 0.001 — 0.1% securities tax on gross proceeds (NOT gains) |
-| 3 | paidTax #9 + outstandingTax #10 | BC-12 / internal policy | Tax payment tracking; outstandingTax = taxLiability − paidTax |
-| 4 | lotCostBasis #16 + lotProceeds #17 + lotCapitalGain #18 | BC-12 | Per-lot capital gain = proceeds − cost basis (TT 111/2013 Điều 11.b.2 lineage) |
-| 5 | lotHoldingTerm #19 | BC-12 + TT 111/2013 Điều 10 | SHORT_TERM < 12 tháng / LONG_TERM ≥ 12 tháng (classification — domain §4 note: không áp dụng cho VN CK) |
-| 6 | taxLotsTable #11 | BC-12 / internal policy | Scope filters: listed-only (BR-TAX002A-02), closed-only (BR-TAX002A-03/07); wash sale disallowance (BR-TAX002A-04) |
-| 7 | exportPdfBtn #20 + exportXlsxBtn #21 | BC-12 / internal policy | Export artifacts for tax filing submission |
-| 8 | — (regulation row) | TT 111/2013/TT-BTC | Điều 11.b.2: TNCN 0.1% trên tổng giá trị bán chứng khoán (verified via CORRECTION 2026-10-06); Điều 10: holding term classification |
-
 
 ### 4.7 ALGO Mapping
 
@@ -162,6 +149,9 @@ Xem báo cáo thuế theo năm — tổng hợp giá bán chứng khoán và thu
 | 6 | taxLotsTable #11 | BC-12 / internal policy | Scope filters: listed-only (BR-TAX002A-02), closed-only (BR-TAX002A-03/07); wash sale disallowance (BR-TAX002A-04) |
 | 7 | exportPdfBtn #20 + exportXlsxBtn #21 | BC-12 / internal policy | Export artifacts for tax filing submission |
 | 8 | — (regulation row) | TT 111/2013/TT-BTC | Điều 11.b.2: TNCN 0.1% trên tổng giá trị bán chứng khoán (verified via CORRECTION 2026-10-06); Điều 10: holding term classification |
+
+
+
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (33 keys per file)
 

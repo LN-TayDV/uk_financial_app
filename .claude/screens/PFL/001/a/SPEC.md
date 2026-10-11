@@ -113,12 +113,6 @@ Trang tổng quan các danh mục đầu tư — hiển thị KPI strip (tổng 
 
 ### 4.6 Exceptions
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Checkbox column ☐ | Reserved cho batch action tương lai (SDL-E) | Không có batch command trong screen này | Ẩn column nếu BA không yêu cầu batch |
-| No portfolios | User has zero portfolios | Empty state with CTA to create | Navigate to PFL-001 create view |
-| API timeout | Network slow / server busy | Error banner + retry | Retry; fallback to cached data if available |
-| Permission denied | User lacks portfolio view permission | Screen locked | Redirect to HOM-001 |
 
 ### 4.7 ALGO Mapping
 
@@ -141,6 +135,40 @@ Trang tổng quan các danh mục đầu tư — hiển thị KPI strip (tổng 
 | Toolbar: Refresh | ALGO-PFL-001 | Re-fetch aggregate + list |
 | Create Button | ALGO-PFL-005 | `POST /api/portfolios` |
 | Pagination | ALGO-PFL-001 | `pagination` |
+
+
+
+### Domain Alignment Notes (§ 4.3 --> domain/design.md)
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| KPI: Tong gia tri (NAV) | PortfolioAggregate.totalValue | NAV = sum(qty x price) per holding -- BC-14 |
+| KPI: Tong lai/lo (P&L) | PortfolioAggregate.totalGainLoss | Unrealized = NAV - CostBasis -- BC-14 |
+| KPI: So danh muc | PortfolioAggregate.portfolioCount | Count of active portfolios |
+| KPI: Lenh choi | pendingOrderCount | ORD domain -- pending order count |
+| Table: Name | PortfolioSummary.name | Portfolio entity name |
+| Table: Gia tri (NAV) | PortfolioSummary.totalValue | NAV of single portfolio |
+| Table: Lai/Lo | PortfolioSummary.gainLoss | Unrealized P&L per portfolio |
+| Table: % | gainLossPercent | (NAV - CostBasis) / CostBasis x 100 |
+| Table: Trang thai | PortfolioSummary.status | ACTIVE / ARCHIVED / PENDING |
+| statusFilter | PortfolioFilters.status | Filter by status enum |
+| currencyFilter | PortfolioFilters.currency | Filter by currency |
+| [PRI + Tao moi] | UC-PFL-001 | Create new portfolio -> PFL-002b modal |
+| [Xem] -> PFL-002 | UC-PFL-002 | Portfolio detail navigation |
+| [Sua] -> PFL-002b (mode=EDIT) | UC-PFL-003 | Portfolio edit |
+
+### § 4.3 --> § 5 field mapping:
+| § 4.3 Zone | § 5 Field | Domain Source |
+|---|---|---|
+| Tong gia tri (NAV) | totalValue | PortfolioAggregateDTO.totalValue |
+| Tong lai/lo (P&L) | totalGainLoss | PortfolioAggregateDTO.totalGainLoss |
+| So danh muc | portfolioCount | PortfolioAggregateDTO.portfolioCount |
+| Lenh choi | pendingOrderCount | PortfolioAggregateDTO.pendingOrderCount |
+| Table rows | portfolios[] | PortfolioSummaryDTO[] |
+| Name column | portfolios[].name | PortfolioSummaryDTO.name |
+| NAV column | portfolios[].totalValue | PortfolioSummaryDTO.totalValue |
+| Lai/Lo column | portfolios[].gainLoss | PortfolioSummaryDTO.gainLoss |
+| % column | portfolios[].gainLossPercent | PortfolioSummaryDTO.gainLossPercent |
+| Status column | portfolios[].status | PortfolioSummaryDTO.status |
 
 ## 5. Trường & control
 

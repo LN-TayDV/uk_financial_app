@@ -103,7 +103,7 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
+### 4.7 ALGO Mapping in Wireframe
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

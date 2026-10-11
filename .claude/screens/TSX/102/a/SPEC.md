@@ -115,23 +115,6 @@ Cấu hình hệ thống spine kỳ: giới hạn lịch sử (60M/20Q/10Y), th�
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | maxHistoryMonthsInput #2 + horizonInfo #9 | BC-3 Time Spine | MaxHistoryMonthsVO 1..120 default 60; maxHistoryQuarters = floor(months/3) (BR-TSX102-007); effectiveMaxQuarters = min(months/3, years×4) — time spine horizon limit |
-| 2 | maxHistoryYearsInput #3 | BC-3 Time Spine | MaxHistoryYearsVO 1..20 default 10 — year-based horizon limit |
-| 3 | fiscalYearStartMonthDropdown #4 + fiscalYearSyncIndicator #5 | BC-3 Time Spine | FiscalYearStartMonthVO 1..12 — synced from SYS-101/a company settings on every load (BR-TSX102-006); fiscal year anchor for the spine |
-| 4 | allowFutureActualCheckbox #6 | BC-3 Time Spine | SpineDisplayRulesVO.allowFutureActual default false — future-period actual entries on the spine |
-| 5 | showUncertifiedCheckbox #7 + uncertifiedPreview #8 | BC-3 Time Spine | SpineDisplayRulesVO.showUncertified default true + "NHÁP" badge preview; false hides draft periods from TSX-001/TSX-002 users (BR-TSX102-008) |
-| 6 | reductionWarning #10 | BC-3 Time Spine | ReductionImpactVO — horizon reduction may cut existing data views (BR-TSX102-004): affectedViewCount/affectedPeriodCount/oldestAvailablePeriod/newOldestAvailablePeriod/warnings[] |
-| 7 | rangeValidation #13 | BC-3 Time Spine | Range validation on the spine config: months 3..120 / years 1..20 / months ≥ years×12 (BR-TSX102-001/002/003) |
-| 8 | saveBtn #11 + cancelBtn #12 | Internal policy | Save/discard spine config — DIRTY→CHECKING→SAVING→SAVED (UC-TSX102-002); save triggers global SpineConfigChanged affecting all TS analytics screens |
-| 9 | headerTitle #1 | — | Page title anchor |
-| 10 | loadingState #14 + savedIndicator #15 + errorState #16 | — | Async feedback states — LOADING/SAVED/ERROR |
-| 11 | — (DATA-06 validation row) | Internal policy | DATA-06 upload exceeding maxHistory → rejected (BR-TSX102-005, DATA-06 H-03) |
-| 12 | — (format row) | Internal policy | Audit fields updatedAt/updatedBy (ISO 8601); configId AR identity; defaults 60M/10Y |
-
 
 ### 4.7 ALGO Mapping
 
@@ -149,6 +132,9 @@ Cấu hình hệ thống spine kỳ: giới hạn lịch sử (60M/20Q/10Y), th�
 | 10 | loadingState #14 + savedIndicator #15 + errorState #16 | — | Async feedback states — LOADING/SAVED/ERROR |
 | 11 | — (DATA-06 validation row) | Internal policy | DATA-06 upload exceeding maxHistory → rejected (BR-TSX102-005, DATA-06 H-03) |
 | 12 | — (format row) | Internal policy | Audit fields updatedAt/updatedBy (ISO 8601); configId AR identity; defaults 60M/10Y |
+
+
+
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (27 keys per file)
 

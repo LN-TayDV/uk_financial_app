@@ -119,15 +119,6 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Toggle list (load) | ALGO-SET001C-001 getNotificationPreferences | `NotificationPreferencesDTO` |
-| Each toggle (save) | ALGO-SET001C-002 toggleNotificationPreference | `ToggleNotificationDTO { key, value }` → `NotificationPreferencesDTO` |
-| Restore defaults | ALGO-SET001C-003 updateNotificationPreferences | `UpdateNotificationPreferencesDTO` → `NotificationPreferencesDTO` |
-| smsOptToggle disabled state | BR-SET001C-01 | `NotificationPreferencesDTO.smsOtp = true` (constant) |
-
 
 ### 4.7 ALGO Mapping
 
@@ -137,6 +128,9 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | Each toggle (save) | ALGO-SET001C-002 toggleNotificationPreference | `ToggleNotificationDTO { key, value }` → `NotificationPreferencesDTO` |
 | Restore defaults | ALGO-SET001C-003 updateNotificationPreferences | `UpdateNotificationPreferencesDTO` → `NotificationPreferencesDTO` |
 | smsOptToggle disabled state | BR-SET001C-01 | `NotificationPreferencesDTO.smsOtp = true` (constant) |
+
+
+
 
 ## 5. Trường & control
 

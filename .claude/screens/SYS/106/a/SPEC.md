@@ -106,28 +106,6 @@ Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ fil
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| # | Screen Item ID | Type | Domain Meaning | Domain Source | DTO Field | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Page title - Cài đặt Ngôn ngữ & Địa phương | domain §6.3 `sys_106_header` | — | LOADED | — | — |
-| 2 | localeCodeDropdown | SELECT | LocaleSetting.localeId — mã địa phương | domain §5 AR + BR-SYS-106-01 | LocaleDataDTO.localeId | LOADED/EDITING | Change → reload locale JSON | BC-1 |
-| 3 | languageDisplay | DISPLAY | LocaleSetting.language — ISO 639-1 | domain §5 AR + BR-SYS-106-12 | LocaleDataDTO.language | LOADED | — (readonly, derived from localeId) | — |
-| 4 | countryDisplay | DISPLAY | LocaleSetting.country — ISO 3166-1 alpha-2 | domain §5 AR + BR-SYS-106-12 | LocaleDataDTO.country | LOADED | — (readonly, derived from localeId) | — |
-| 5 | dateFormatDropdown | SELECT | DatePatternVO.pattern | domain §4 + BR-SYS-106-02/09/17 | LocaleDataDTO.dateFormat.pattern | LOADED/EDITING | Change → recompute example | BC-1 |
-| 6 | dateExampleDisplay | DISPLAY | Computed sample date | domain §8 previewLocaleOutput | — | LOADED/EDITING | — (computed) | — |
-| 7 | decimalSepDropdown | SELECT | LocaleSetting.decimalSeparator | domain §5 AR + BR-SYS-106-04/07/19 | LocaleDataDTO.decimalSeparator | LOADED/EDITING | Change → validate ≠ thousandSep | BC-1 |
-| 8 | thousandSepDropdown | SELECT | LocaleSetting.thousandSeparator | domain §5 AR + BR-SYS-106-04/07/20 | LocaleDataDTO.thousandSeparator | LOADED/EDITING | Change → validate ≠ decimalSep | BC-1 |
-| 9 | numberExampleDisplay | DISPLAY | Computed sample number | domain §8 previewLocaleOutput | — | LOADED/EDITING | — (computed) | — |
-| 10 | currencySymbolInput | INPUT | CurrencyFormatVO.symbol — ISO 4217 | domain §4 + BR-SYS-106-03 | LocaleDataDTO.currencyFormat.symbol | LOADED/EDITING | Change → validate ISO 4217 | BC-1 |
-| 11 | symbolPositionDropdown | SELECT | CurrencyFormatVO.symbolPosition | domain §4 + BR-SYS-106-16 | LocaleDataDTO.currencyFormat.symbolPosition | LOADED/EDITING | Change → recompute example | BC-1 |
-| 12 | decimalPlacesDropdown | SELECT | CurrencyFormatVO.decimalPlaces 0–4 | domain §4 + BR-SYS-106-08 | LocaleDataDTO.currencyFormat.decimalPlaces | LOADED/EDITING | Change → recompute example | BC-1 |
-| 13 | currencyExampleDisplay | DISPLAY | Computed sample currency | domain §8 previewLocaleOutput | — | LOADED/EDITING | — (computed) | — |
-| 14 | previewPanel | DISPLAY | LocaleFormat composite preview (number + date + currency) | domain §3 LocaleFormat + §8 previewLocaleOutput | — | LOADED/EDITING | — (live computed) | — |
-| 15 | saveBtn | COMMAND | saveLocaleData + refreshLocaleCache | domain §8 + BR-SYS-106-10 | UpdateLocaleDataDTO | EDITING | Click → validate (ALGO-SYS-106-002) → save | BC-1 |
-| 16 | cancelBtn | COMMAND | DiscardChanges | — | — | EDITING | Click → discard → LOADED | — |
-| 17 | errorState | FEEDBACK | ValidationResult[] / LOCALE_FILE_INVALID | domain §8 validateLocaleFormat + ALGO-SYS-106-001 | — | ERROR | — + retry | — |
-
 
 ### 4.7 ALGO Mapping
 
@@ -150,6 +128,9 @@ Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ fil
 | 15 | saveBtn | COMMAND | saveLocaleData + refreshLocaleCache | domain §8 + BR-SYS-106-10 | UpdateLocaleDataDTO | EDITING | Click → validate (ALGO-SYS-106-002) → save | BC-1 |
 | 16 | cancelBtn | COMMAND | DiscardChanges | — | — | EDITING | Click → discard → LOADED | — |
 | 17 | errorState | FEEDBACK | ValidationResult[] / LOCALE_FILE_INVALID | domain §8 validateLocaleFormat + ALGO-SYS-106-001 | — | ERROR | — + retry | — |
+
+
+
 
 **Total: 17 screen items. Target: >= 10. Status: PASS (derived — pending step-2 §6.1 backfill).**
 

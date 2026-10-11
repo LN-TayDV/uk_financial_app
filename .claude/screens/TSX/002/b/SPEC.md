@@ -111,18 +111,15 @@ Tab phân tích biến động trên ma trận chỉ tiêu — hiển thị Δ% 
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping
-
-| Source | Data | Consumer |
-|---|---|---|
-| Parent TSX-002/a | MatrixResponse.periods + MatrixResponse.rows[].cells | loadVarianceMatrix (client) |
-
 
 ### 4.7 ALGO Mapping
 
 | Source | Data | Consumer |
 |---|---|---|
 | Parent TSX-002/a | MatrixResponse.periods + MatrixResponse.rows[].cells | loadVarianceMatrix (client) |
+
+
+
 
 ### 7.1 Domain functions (domain §8 — client-side)
 

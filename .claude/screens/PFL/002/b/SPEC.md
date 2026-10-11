@@ -142,6 +142,7 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 
 ### 4.6 Exceptions
 
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
@@ -158,19 +159,7 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 | cancelBtn / closeBtn | — | close modal |
 | loadingState / errorState | UC-PFL002B-001 | UI state only |
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| titleText | UC-PFL002B-001 | mode-dependent title |
-| nameInput | UC-PFL002B-002 | `CreatePortfolioDTO.name` / `UpdatePortfolioDTO.name` |
-| descriptionInput | UC-PFL002B-002 | `CreatePortfolioDTO.description` / `UpdatePortfolioDTO.description` |
-| currencySelect | UC-PFL-001 | `CreatePortfolioDTO.currency` (CREATE only) |
-| statusSelect | UC-PFL002B-002 | `UpdatePortfolioDTO.status` (EDIT only) |
-| cashBalanceDisplay | UC-PFL002B-001 | `PortfolioEditDTO.cashBalance` (readonly) |
-| depositBtn / depositDialog | UC-PFL002B-003 | `DepositDTO.amount` / `DepositDTO.description` |
-| withdrawalBtn / withdrawalDialog | UC-PFL002B-004 | `WithdrawalDTO.amount` / `WithdrawalDTO.description` |
-| submitBtn | UC-PFL-001 / UC-PFL-003 | POST /api/portfolios · PUT /api/portfolios/:id |
-| cancelBtn / closeBtn | — | close modal |
-| loadingState / errorState | UC-PFL002B-001 | UI state only |
+
 
 
 ## 5. Trường & control
