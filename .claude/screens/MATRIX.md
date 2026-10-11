@@ -83,15 +83,58 @@
 
 ---
 
+## step-5 Changes Applied (2026-01-14)
+
+### 13 Missing HTML Stubs Created (Tier 1 — Canonical)
+| Screen | File | Pattern | Notes |
+|--------|------|---------|-------|
+| ACC-003 | `ACC/003/a/acc-003.html` | SDL-G/T6 | Export Modal |
+| ACC-101 | `ACC/101/a/acc-101.html` | SDL-A/T2 | Account Settings |
+| ACC-102 | `ACC/102/a/acc-102.html` | SDL-A/T1 | Transaction Detail |
+| APA-102 | `APA/102/a/apa-102.html` | SDL-A/T2 | APAR Configuration |
+| SYS-106 | `SYS/106/a/sys-106.html` | SDL-G/T3 | Locale Settings |
+| PFL-002b | `PFL/002/b/pfl-002b.html` | SDL-G | Create/Edit Modal |
+| PFL-002c | `PFL/002/c/pfl-002c.html` | SDL-A/T1 | Positions Tab |
+| PFL-002d | `PFL/002/d/pfl-002d.html` | SDL-A/T1 | Transactions Tab |
+| SEC-002b | `SEC/002/b/sec-002b.html` | SDL-B/T2 | Price Chart Tab |
+| SEC-003 | `SEC/003/a/sec-003.html` | SDL-A/T2 | Watchlist Manager |
+| TSX-001b | `TSX/001/b/tsx-001b.html` | SDL-A/T2 | Multi-Currency Tab |
+| TSX-001c | `TSX/001/c/tsx-001c.html` | SDL-A/T2 | Export Tab |
+| TSX-002b | `TSX/002/b/tsx-002b.html` | SDL-A/T2 | Variance Heatmap |
+
+### Quality Standard (Tier 1 — Enforced)
+- ✅ `--uk-app-*` CSS design tokens (19 tokens)
+- ✅ Domain trace comment block in `<style>`
+- ✅ Full `data-i18n` coverage with vi/en parity
+- ✅ 5-layer JS architecture
+- ✅ State machine (INITIAL/LOADING/LOADED/DIRTY/SAVING/SAVED/ERROR)
+- ✅ ARIA attributes, semantic HTML, responsive breakpoints
+
+### HTML Stub Quality Audit
+| Tier | Count | CSS Vars | i18n | State | 5-Layer JS |
+|------|-------|----------|------|-------|------------|
+| ✅ Tier 1 | 17 | `--uk-app-*` | Full | ✅ | ✅ |
+| ⚠️ Tier 2 | 9 | `--uk-app-*` | ❌ | ❌ | ❌ |
+| 🔴 Tier 3 | 53 | `--primary`/legacy | ❌ | ❌ | ❌ |
+
+### Scripts & Documentation
+- `.claude/step-5/HTML_AUDIT_REPORT.md` — Quality audit with migration checklist
+- `.claude/step-5/SESSION_REVIEW_STEP5.md` — Session summary
+- `.claude/step-5/*.py` — Python scripts for batch processing
+
+---
+
 ## Summary
 - **Total unique screens**: 63
 - **Total SPEC.md files**: 75
 - **Completed (all 14 sections)**: 75
-- **§10 §36A Domain Traceability**: 75/75 files (with inline traceability table)
-- **§11 §36B Canonical Checklist**: 75/75 files (with Evidence column)
+- **Total HTML stubs**: 79 (17 Tier 1, 9 Tier 2, 53 Tier 3)
+- **§10 §36A Domain Traceability**: 75/75 files
+- **§11 §36B Canonical Checklist**: 75/75 files
 - **§4 SDL reference**: 75/75 reference SCREEN_DESIGN_LANGUAGE.md
 - **uk-review**: PASS (all 75 SPEC files)
-- **Status**: uk-design = DONE (step-3 §10/§4 compliance) + step-4 §36A/§36B compliance
+- **HTML stubs**: 17 Tier 1 + 13 new = 17 Tier 1 total
+- **Status**: uk-design = DONE + step-4 §36A/§36B DONE + step-5 HTML stubs 17/79 Tier 1
 
 ---
 
