@@ -229,7 +229,7 @@ Email/SMS/IN_APP alert:
 > **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: staleForm
 > **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Ngưỡng stale & Cảnh báo | — | — | Static | — | — |
 | 2 | soNgayStaleBCTCInput | INPUT | StaleThresholdVO — số ngày stale BCTC | StaleThresholdDTO.soNgayStaleBCTC | UC-DAT103-002 | LOADED | Change → dirty | BC-1 |

@@ -216,7 +216,7 @@ TT 111/2013 Điều 11.b.2 lineage:
 > **Screen Type**: S2 Detail | **Density**: D2 | **Anchor**: taxReportForm
 > **Screen Role**: detail | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | taxReportForm | FORM | TaxReportVO — form tao bao cao | TaxReportDTO | UC-TAX002A-001 | LOADED | — | TT 111/2013 Điều 11.b.2 |
 | 2 | taxYearSelect | SELECT | TaxYearVO — nam thue | TaxReportDTO.taxYear | UC-TAX002A-001 | LOADED | Change → selecting | — |

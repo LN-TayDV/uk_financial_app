@@ -216,7 +216,7 @@ Company: Singleton
 > **Screen Type**: S1 Main | **Density**: D2 | **Anchor**: companyForm
 > **Screen Role**: main | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | companyForm | FORM | CompanyVO — form cau hinh | CompanySettingsDTO | UC-SYS101-001 | LOADED | — | — |
 | 2 | legalNameInput | INPUT | Company.legalName — ten phap nhan | CompanySettingsDTO.legalName | UC-SYS101-002 | LOADED | Change → dirty | — |

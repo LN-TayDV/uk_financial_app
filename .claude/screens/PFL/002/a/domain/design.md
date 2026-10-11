@@ -275,7 +275,7 @@ ANL domain: Performance
 > **Screen Type**: S1 Main | **Density**: D1 | **Anchor**: portfolioDetail
 > **Screen Role**: detail | **Pattern**: PATTERN-004 (Detail + Tabs)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | portfolioDetail | DISPLAY | PortfolioVO — chi tiet danh muc | PortfolioDTO | UC-PFL002A-001 | LOADED | — | BC-14 |
 | 2 | portfolioHeader | DISPLAY | Portfolio.name — ten danh muc | PortfolioDTO.name | UC-PFL002A-001 | LOADED | — | BC-14 |

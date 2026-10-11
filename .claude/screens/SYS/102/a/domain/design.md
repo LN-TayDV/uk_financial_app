@@ -175,7 +175,7 @@ WACC Calculation (CFN-001):
 > **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: taxForm
 > **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Thuế suất mô hình | — | — | Static | — | — |
 | 2 | thueSuatTNDNInput | INPUT | TaxRateVO — thuế TNDN (%) | TaxModelSettingsDTO.taxRate | UC-SYS102-002 | LOADED | Change → dirty | BC-12 |

@@ -99,11 +99,14 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
-| loanGrid | — | `LoanDriverDTO[]` |
-| recurringGrid | — | `RecurringDriverDTO[]` |
-| preview13w bars | — | `Preview13WDTO.weeks[]` |
-| totalChiChan / tuVay / tuDinhKy | — | `Preview13WDTO.totalChiChan / tuVay / tuDinhKy` |
-| statusBadge | — | `LoanDriverDTO.status` (Due/Paid; Paid không vào preview 13W — quy tắc 9.5) |
+| loanGrid | ALGO-DAT005-001 (getDrivers) | `LoanDriverDTO[]` |
+| recurringGrid | ALGO-DAT005-001 (getDrivers) | `RecurringDriverDTO[]` |
+| preview13w bars | ALGO-DAT005-001 (getDrivers) | `Preview13WDTO.weeks[]` |
+| totalChiChan / tuVay / tuDinhKy | ALGO-DAT005-001 (getDrivers) | `Preview13WDTO.totalChiChan / tuVay / tuDinhKy` |
+| statusBadge | ALGO-DAT005-001 (getDrivers) | `LoanDriverDTO.status` (Due/Paid; Paid không vào preview 13W — quy tắc 9.5) |
+| importBtn action | ALGO-DAT005-003 (importDrivers) | `DriverImportResult` |
+| publishBtn action | ALGO-DAT005-004 (publishDraft) | `PublishResult` |
+| addRowBtn action | ALGO-DAT005-002 (updateDriver) | `ForecastDriverDTO` |
 
 ## §5. Trường & control
 
@@ -152,7 +155,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+> **Traceability:** DTOs trace to `domain/design.md` §4 Value Objects, §5 Entity & Aggregate Root, §8 Domain Service API Endpoints (Request/Response).
 
 | Method | Resource                          | DTO                                      |
 |--------|-----------------------------------|------------------------------------------|
@@ -290,24 +293,24 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 1 | pageTitle | display | Drivers title | — | — | — | LOADED |
 | 2 | driverTabs | tab strip | Driver type tabs | `DriverQuery.type` | — | UC-DATA-05 | LOADED |
 | 3 | templateBtn | button [SEC] | Download template | — | — | UC-DATA-05 | LOADED |
-| 4 | importBtn | button [PRI] | Import | — | — | UC-DATA-05 | IMPORTING |
-| 5 | addRowBtn | button [PRI] | Add row | — | — | UC-DATA-05 | EDITING |
-| 6 | publishBtn | button [PRI] | Publish draft | — | — | UC-DATA-05 | PUBLISHING |
+| 4 | importBtn | button [PRI] | Import | — | ALGO-DAT005-003 | UC-DATA-05 | IMPORTING |
+| 5 | addRowBtn | button [PRI] | Add row | — | ALGO-DAT005-002 | UC-DATA-05 | EDITING |
+| 6 | publishBtn | button [PRI] | Publish draft | — | ALGO-DAT005-004 | UC-DATA-05 | PUBLISHING |
 | 7 | viewOnCf02Btn | button [NAV] | Open CF-02 | — | — | — | LOADED |
-| 8 | validationSummary | text | V-DRV validation | — | — | — | IMPORT_RESULT |
-| 9 | loanGrid | table | Loan schedule drivers | `LoanDriverDTO[]` | — | UC-DATA-05 | LOADED |
-| 10 | loanRow | row | Single loan driver | `LoanDriverDTO` | — | — | LOADED |
-| 11 | loanId | column text | Loan contract ID | `LoanDriverDTO.loanId` | — | — | LOADED |
-| 12 | bankName | column text | Bank name | `LoanDriverDTO.bankName` | — | — | LOADED |
-| 13 | dueDate | column date | Due date | `LoanDriverDTO.dueDate` | — | — | LOADED |
-| 14 | principal | column money | Principal | `LoanDriverDTO.principal` | — | — | LOADED |
-| 15 | interest | column money | Interest | `LoanDriverDTO.interest` | — | — | LOADED |
-| 16 | statusEnum | column enum | Due/Paid | `LoanDriverDTO.status` | — | — | LOADED |
-| 17 | recurringGrid | table | Recurring drivers | `RecurringDriverDTO[]` | — | UC-DATA-05 | LOADED |
-| 18 | recurringRow | row | Single recurring driver | `RecurringDriverDTO` | — | — | LOADED |
-| 19 | name / amount / dayOfMonth / active | columns | Recurring details | `RecurringDriverDTO.*` | — | — | LOADED |
-| 20 | preview13w | chart bar | 13-week committed outflow | `Preview13WDTO.weeks[]` | — | UC-DATA-05 | PREVIEWING |
-| 21 | totalChiChan / tuVay / tuDinhKy | KPI | Preview totals | `Preview13WDTO` | — | UC-DATA-05 | PREVIEWING |
+| 8 | validationSummary | text | V-DRV validation | — | ALGO-DAT005-006 | — | IMPORT_RESULT |
+| 9 | loanGrid | table | Loan schedule drivers | `LoanDriverDTO[]` | ALGO-DAT005-001 | UC-DATA-05 | LOADED |
+| 10 | loanRow | row | Single loan driver | `LoanDriverDTO` | ALGO-DAT005-001 | — | LOADED |
+| 11 | loanId | column text | Loan contract ID | `LoanDriverDTO.loanId` | ALGO-DAT005-001 | — | LOADED |
+| 12 | bankName | column text | Bank name | `LoanDriverDTO.bankName` | ALGO-DAT005-001 | — | LOADED |
+| 13 | dueDate | column date | Due date | `LoanDriverDTO.dueDate` | ALGO-DAT005-001 | — | LOADED |
+| 14 | principal | column money | Principal | `LoanDriverDTO.principal` | ALGO-DAT005-001 | — | LOADED |
+| 15 | interest | column money | Interest | `LoanDriverDTO.interest` | ALGO-DAT005-001 | — | LOADED |
+| 16 | statusEnum | column enum | Due/Paid | `LoanDriverDTO.status` | ALGO-DAT005-001 | — | LOADED |
+| 17 | recurringGrid | table | Recurring drivers | `RecurringDriverDTO[]` | ALGO-DAT005-001 | UC-DATA-05 | LOADED |
+| 18 | recurringRow | row | Single recurring driver | `RecurringDriverDTO` | ALGO-DAT005-001 | — | LOADED |
+| 19 | name / amount / dayOfMonth / active | columns | Recurring details | `RecurringDriverDTO.*` | ALGO-DAT005-001 | — | LOADED |
+| 20 | preview13w | chart bar | 13-week committed outflow | `Preview13WDTO.weeks[]` | ALGO-DAT005-001 | UC-DATA-05 | PREVIEWING |
+| 21 | totalChiChan / tuVay / tuDinhKy | KPI | Preview totals | `Preview13WDTO` | ALGO-DAT005-001 | UC-DATA-05 | PREVIEWING |
 | 22 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 22 items. Status: PASS (≥10).**

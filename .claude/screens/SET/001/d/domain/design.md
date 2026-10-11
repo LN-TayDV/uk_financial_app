@@ -252,7 +252,7 @@ OTP: SMS gateway integration
 > **Screen Type**: S2 Detail Tab | **Density**: D2 | **Anchor**: securityForm
 > **Screen Role**: detail-tab | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | passwordSection | DISPLAY | Password change section | — | UC-SET001D-002 | LOADED | — | — |
 | 2 | currentPasswordInput | INPUT | Current password — mat khau hien tai | ChangePasswordDTO.currentPassword | UC-SET001D-002 | PASSWORD_DIRTY | Type → dirty | — |

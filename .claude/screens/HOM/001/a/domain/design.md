@@ -216,7 +216,7 @@ HOM-001 Screen
 
 #### 6.1.1 Header zone
 
-| Screen Item          | Type             | Domain Meaning        | DTO Field            | Request DTO                        | Use Case   | State                              | Interaction           | Trace                         |
+| Screen Item          | Type             | Domain Meaning        | DTO Field            | ALGO | Request DTO                        | Use Case   | State                              | Interaction           | Trace                         |
 |----------------------|------------------|-----------------------|----------------------|------------------------------------|------------|------------------------------------|-----------------------|-------------------------------|
 | Company logo         | brand            | Company identity      | company.displayName  | —                                  | UC-HOM-001 | loaded                             | —                     | Entity → Display              |
 | Company name         | text             | Legal entity name     | company.name         | —                                  | UC-HOM-001 | loaded                             | —                     | Entity → Display              |

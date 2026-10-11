@@ -82,7 +82,7 @@ interface CompareResult {
 > **Screen Type**: S1 Analysis | **Density**: D1 | **Anchor**: comparisonTable
 > **Screen Role**: main | **Pattern**: PATTERN-007 (List Table + Action Bar)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | comparisonTitle | DISPLAY | Page title - So sanh ky | — | — | Static | — | BC-3 |
 | 2 | metricSelector | COMMAND | MetricIds[] — chi tieu so sanh | CompareQuery.metricIds | UC-TSX-003 | LOADED | Select metrics | BC-5 |

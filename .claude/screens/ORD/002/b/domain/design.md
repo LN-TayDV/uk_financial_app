@@ -97,7 +97,7 @@
 
 > §6.1 screen item traceability — ≥30 rows required.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
+| # | Screen Item | Type | Domain Source | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|
 | 1 | modalContainer | container | OrderModal | — | UC-ORD-003 | INITIAL → VALIDATING → SUBMITTING |
 | 2 | headerTitle | display | PageTitle | — | UC-ORD-003 | shown |

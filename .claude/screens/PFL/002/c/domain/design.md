@@ -215,7 +215,7 @@ BC-14 lineage:
 > **Screen Type**: S2 Detail Tab | **Density**: D2 | **Anchor**: positionsTable
 > **Screen Role**: detail-tab | **Pattern**: PATTERN-007 (List Table + Action Bar)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | positionsTable | TABLE | PositionVO[] — danh sach vi the | PositionDTO[] | UC-PFL002C-001 | LOADED | — | BC-14 |
 | 2 | positionsTableHeader | DISPLAY | Bang vi the — tieu de cot | — | — | LOADED | — | BC-14 |

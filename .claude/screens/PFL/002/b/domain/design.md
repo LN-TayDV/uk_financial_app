@@ -173,7 +173,7 @@ No downstream calculation dependencies for edit-only fields.
 > **Screen Type**: S2 Detail | **Density**: D2 | **Anchor**: editForm
 > **Screen Role**: detail | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | editForm | FORM | PortfolioEditVO — form chinh sua | PortfolioEditDTO | UC-PFL002B-001 | LOADED | — | BC-14 |
 | 2 | portfolioNameInput | INPUT | Portfolio.name — ten danh muc | PortfolioEditDTO.name | UC-PFL002B-002 | LOADED | Change → dirty | BC-14 |

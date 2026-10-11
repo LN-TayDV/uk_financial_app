@@ -209,7 +209,7 @@ SEC domain: Security prices
 > **Screen Type**: S2 Detail Tab | **Density**: D2 | **Anchor**: transactionsTable
 > **Screen Role**: detail-tab | **Pattern**: PATTERN-007 (List Table + Action Bar)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | transactionsTable | TABLE | TransactionVO[] — bang giao dich | TransactionDTO[] | UC-PFL002D-001 | LOADED | — | BC-14 |
 | 2 | typeCol | DISPLAY | TransactionType — loai giao dich | TransactionDTO.type | UC-PFL002D-001 | LOADED | — | BC-14 |

@@ -208,7 +208,7 @@ Global broadcast: periodId change
 > **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: periodForm
 > **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Kỳ phân tích & Báo cáo | — | — | Static | — | — |
 | 2 | currentPeriodDropdown | SELECT | PeriodVO — kỳ đang xem | CurrentPeriodSettingsDTO.currentPeriodId | UC-SYS105-002 | LOADED | Change → dirty | BC-3 |

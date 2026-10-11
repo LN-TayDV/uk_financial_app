@@ -100,12 +100,14 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
-| openItemGrid | — | `OpenItemDTO[]` |
-| totalOpen / itemCount | — | `ARAPSummaryDTO.totalOutstanding / itemCount` |
-| bucketBadge | — | `OpenItemDTO.bucket` |
-| quaHanNgay | — | `OpenItemDTO.soNgayQuaHan` |
-| preview buckets | — | `ARAPSummaryDTO.bucketBreakdown[]` |
-| import errors | — | `ARAPValidationErrorDTO[]` |
+| openItemGrid | ALGO-DAT004-001 (getOpenItems) | `OpenItemDTO[]` |
+| totalOpen / itemCount | ALGO-DAT004-006 (getSummaryByBucket) | `ARAPSummaryDTO.totalOutstanding / itemCount` |
+| bucketBadge | ALGO-DAT004-007 (computeAgingBucket) | `OpenItemDTO.bucket` |
+| quaHanNgay | ALGO-DAT004-007 (computeAgingBucket) | `OpenItemDTO.soNgayQuaHan` |
+| preview buckets | ALGO-DAT004-006 (getSummaryByBucket) | `ARAPSummaryDTO.bucketBreakdown[]` |
+| import errors | ALGO-DAT004-004 (importARAP) | `ARAPValidationErrorDTO[]` |
+| importBtn action | ALGO-DAT004-004 (importARAP) | `ImportResult` |
+| publishBtn action | ALGO-DAT004-005 (publishDraft) | `PublishResult` |
 
 ## §5. Trường & control
 
@@ -151,7 +153,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+> **Traceability:** DTOs trace to `domain/design.md` §4 Value Objects, §5 Entity & Aggregate Root, §8 Domain Service API Endpoints (Request/Response).
 
 | Method | Resource                       | DTO                                          |
 |--------|--------------------------------|----------------------------------------------|
@@ -285,25 +287,25 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 1 | pageTitle | display | Open items title | — | — | — | LOADED |
 | 2 | arTab / apTab | tab strip | AR/AP selector | `ARAPQuery.type` | — | UC-DATA-04 | LOADED |
 | 3 | asOfSelector | date input | Snapshot date | `ARAPQuery.asOf` | — | UC-DATA-04 | LOADED |
-| 4 | importBtn | button [PRI] | Import | — | — | UC-DATA-04 | IMPORTING |
-| 5 | previewBtn | button [SEC] | Preview buckets | — | — | UC-DATA-04 | PREVIEWING |
-| 6 | publishBtn | button [PRI] | Publish draft | — | — | UC-DATA-04 | PUBLISHING |
-| 7 | exportErrorBtn | button [SEC] | Export error rows | — | — | UC-DATA-04 | LOADED |
+| 4 | importBtn | button [PRI] | Import | — | ALGO-DAT004-004 | UC-DATA-04 | IMPORTING |
+| 5 | previewBtn | button [SEC] | Preview buckets | — | ALGO-DAT004-006 | UC-DATA-04 | PREVIEWING |
+| 6 | publishBtn | button [PRI] | Publish draft | — | ALGO-DAT004-005 | UC-DATA-04 | PUBLISHING |
+| 7 | exportErrorBtn | button [SEC] | Export error rows | — | ALGO-DAT004-004 | UC-DATA-04 | LOADED |
 | 8 | openAparBtn | button [NAV] | Open APAR insight | — | — | — | LOADED (Đủ) |
-| 9 | totalOpen | KPI money | Total outstanding | `ARAPSummaryDTO.totalOutstanding` | — | UC-DATA-04 | LOADED |
-| 10 | itemCount | KPI số | Item count | `ARAPSummaryDTO.itemCount` | — | UC-DATA-04 | LOADED |
-| 11 | errorCount | KPI số | Validation errors | — | — | — | LOADED |
-| 12 | openItemGrid | table | Open items | `OpenItemDTO[]` | — | UC-DATA-04 | LOADED |
-| 13 | itemRow | row | Single item | `OpenItemDTO` | — | — | LOADED |
-| 14 | invoiceId | column text | Invoice ID | `OpenItemDTO.openItemId` | — | — | LOADED |
-| 15 | doiTac | column text | Counterparty | `OpenItemDTO.tenDoiTuong` | — | — | LOADED |
-| 16 | ngayPhatHanh | column date | Issue date | `OpenItemDTO` (input map) | — | — | LOADED |
-| 17 | hanThanhToan | column date | Due date | `OpenItemDTO.hanTra` | — | — | LOADED |
+| 9 | totalOpen | KPI money | Total outstanding | `ARAPSummaryDTO.totalOutstanding` | ALGO-DAT004-006 | UC-DATA-04 | LOADED |
+| 10 | itemCount | KPI số | Item count | `ARAPSummaryDTO.itemCount` | ALGO-DAT004-006 | UC-DATA-04 | LOADED |
+| 11 | errorCount | KPI số | Validation errors | — | ALGO-DAT004-004 | — | LOADED |
+| 12 | openItemGrid | table | Open items | `OpenItemDTO[]` | ALGO-DAT004-001 | UC-DATA-04 | LOADED |
+| 13 | itemRow | row | Single item | `OpenItemDTO` | ALGO-DAT004-001 | — | LOADED |
+| 14 | invoiceId | column text | Invoice ID | `OpenItemDTO.openItemId` | ALGO-DAT004-001 | — | LOADED |
+| 15 | doiTac | column text | Counterparty | `OpenItemDTO.tenDoiTuong` | ALGO-DAT004-001 | — | LOADED |
+| 16 | ngayPhatHanh | column date | Issue date | `OpenItemDTO` (input map) | ALGO-DAT004-001 | — | LOADED |
+| 17 | hanThanhToan | column date | Due date | `OpenItemDTO.hanTra` | ALGO-DAT004-001 | — | LOADED |
 | 18 | soTienGoc | column money | Original amount | — | — | — | LOADED |
-| 19 | soTienConNo | column money | Outstanding | `OpenItemDTO.soTienConNo` | — | — | LOADED |
-| 20 | quaHanNgay | column số | Days overdue | `OpenItemDTO.soNgayQuaHan` | — | — | LOADED |
-| 21 | bucketBadge | column badge | Aging bucket | `OpenItemDTO.bucket` | — | — | LOADED |
-| 22 | earTag | hidden | EAR tag | `OpenItemDTO.earTag` | — | — | LOADED |
+| 19 | soTienConNo | column money | Outstanding | `OpenItemDTO.soTienConNo` | ALGO-DAT004-001 | — | LOADED |
+| 20 | quaHanNgay | column số | Days overdue | `OpenItemDTO.soNgayQuaHan` | ALGO-DAT004-007 | — | LOADED |
+| 21 | bucketBadge | column badge | Aging bucket | `OpenItemDTO.bucket` | ALGO-DAT004-007 | — | LOADED |
+| 22 | earTag | hidden | EAR tag | `OpenItemDTO.earTag` | ALGO-DAT004-008 | — | LOADED |
 | 23 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 23 items. Status: PASS (≥10).**

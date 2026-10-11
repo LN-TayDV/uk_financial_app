@@ -266,7 +266,7 @@ UID-002:
 > **Screen Role**: shared | **Pattern**: PATTERN-002 (Form Component)
 > **Embedded in**: ANL-001, ANL-002, DAT-001, DAT-002, CFN-001, CFN-002, PFL-001
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | grainBtn_M | BUTTON | GrainVO — grain=Tháng | grain='M' | UC-UID002-001 | VALID | Click → set grain=M, reset presets | BC-3 |
 | 2 | grainBtn_Q | BUTTON | GrainVO — grain=Quý | grain='Q' | UC-UID002-001 | VALID | Click → set grain=Q, reset presets | BC-3 |

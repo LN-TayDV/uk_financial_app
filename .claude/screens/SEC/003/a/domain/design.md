@@ -191,7 +191,7 @@ Watchlist
 > **Screen Type**: S2 Detail + Tabs | **Density**: D2 | **Anchor**: watchlistTable
 > **Screen Role**: main | **Pattern**: PATTERN-004 (Dashboard + Tabs)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | watchlistTabs | COMMAND | WatchlistVO[] — danh sach tabs | WatchlistDTO[] | UC-SEC003A-001 | LOADED | Click → switch | — |
 | 2 | defaultWatchlistTab | COMMAND | isDefault=true — tab mac dinh | WatchlistDTO.isDefault=true | UC-SEC003A-001 | LOADED | — | — |

@@ -177,7 +177,7 @@ interface ConnectionTestResult {
 
 ### §6.1 Screen Item Traceability
 
-| Screen Item | Data Source | Field / API |
+| Screen Item | Data Source | Field / API | ALGO |
 |---|---|---|
 | Page title "Cau hinh Nguon du lieu Dong tien" | Static | I18N: `cas_101_title` |
 | Bank account list: account card | CAS-101 | `BankAccountDTO[]` rendered as cards |

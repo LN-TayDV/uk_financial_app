@@ -368,7 +368,7 @@ Downstream:
 > **Screen Type**: S2 Analysis | **Density**: D1 | **Anchor**: kpiStrip
 > **Screen Role**: main | **Pattern**: PATTERN-004 (Dashboard + Tabs)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Portfolio Analytics | — | — | Static | — | — |
 | 2 | portfolioSelector | SELECT | Portfolio VO — chọn danh mục | portfolioId | UC-ANL-001 | INITIAL→LOADING | Change → reload all data | — |

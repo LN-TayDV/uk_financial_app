@@ -101,11 +101,16 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
-| previewMatrix | — | `BulkImportResult` (preview/dryRun) |
-| periodRow | — | `BulkImportResult.importedPeriods[]` |
-| trangThaiKy | — | `BulkBatchDetailDTO.rows[].status` (OK/ERROR/SKIP/GAP) |
-| trungVersion | — | `BulkErrorDTO` (H-05 trùng CERT) |
-| batchHistory (tab) | — | `BulkHistoryDTO[]` |
+| previewMatrix | ALGO-DAT006-002 (previewBulk) | `BulkImportResult` (preview/dryRun) |
+| periodRow | ALGO-DAT006-002 (previewBulk) | `BulkImportResult.importedPeriods[]` |
+| trangThaiKy | ALGO-DAT006-006 (mapKyToSpine) | `BulkBatchDetailDTO.rows[].status` (OK/ERROR/SKIP/GAP) |
+| trungVersion | ALGO-DAT006-007 (validateRow) | `BulkErrorDTO` (H-05 trùng CERT) |
+| batchHistory (tab) | ALGO-DAT006-003 (getHistory) | `BulkHistoryDTO[]` |
+| batchDetail | ALGO-DAT006-004 (getBatchDetail) | `BulkBatchDetailDTO` |
+| uploadBtn action | ALGO-DAT006-001 (importBulk) | `BulkImportResult` |
+| publishPartialBtn action | ALGO-DAT006-001 (importBulk) | `BulkImportResult` |
+| publishAllBtn action | ALGO-DAT006-001 (importBulk) | `BulkImportResult` |
+| createGapBtn action | ALGO-DAT006-006 (mapKyToSpine) | Gap flags |
 
 ## §5. Trường & control
 
@@ -150,7 +155,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+> **Traceability:** DTOs trace to `domain/design.md` §4 Value Objects, §5 Entity & Aggregate Root, §8 Domain Service API Endpoints (Request/Response).
 
 | Method | Resource                     | DTO                                        |
 |--------|------------------------------|--------------------------------------------|
@@ -295,21 +300,21 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 3 | grainRadio | radio | Target grain | `GrainType` | — | UC-DATA-06 | LOADED |
 | 4 | dateRange | period input | Spine range | — | — | UC-DATA-06 | LOADED |
 | 5 | templateBtn | button [SEC] | Download template | — | — | UC-DATA-06 | LOADED |
-| 6 | uploadBtn | button [PRI] | Upload + preview | — | — | UC-DATA-06 | UPLOADING |
-| 7 | previewBtn | button [PRI] | Preview matrix | — | — | UC-DATA-06 | PREVIEWING |
-| 8 | publishPartialBtn | button [PRI] | Partial publish | — | — | UC-DATA-06 | PUBLISHING |
-| 9 | publishAllBtn | button [PRI] | Bulk publish | — | — | UC-DATA-06 | PUBLISHING |
-| 10 | createGapBtn | button [SEC] | Flag empty periods | — | — | UC-DATA-06 | LOADED |
-| 11 | previewMatrix | grid | Period × field preview | `BulkImportResult` | — | UC-DATA-06 | PREVIEW_RESULT |
-| 12 | periodRow | row | Single period | — | — | — | PREVIEW_RESULT |
-| 13 | fieldCell | cell | Field presence | — | — | — | PREVIEW_RESULT |
-| 14 | trangThaiKy | column badge | Period status | `BulkBatchDetailDTO.rows[].status` | — | — | PREVIEW_RESULT |
-| 15 | trungVersion | column badge | CERT conflict | `BulkErrorDTO` | — | — | CERT_BLOCKED |
+| 6 | uploadBtn | button [PRI] | Upload + preview | — | ALGO-DAT006-001 | UC-DATA-06 | UPLOADING |
+| 7 | previewBtn | button [PRI] | Preview matrix | — | ALGO-DAT006-002 | UC-DATA-06 | PREVIEWING |
+| 8 | publishPartialBtn | button [PRI] | Partial publish | — | ALGO-DAT006-001 | UC-DATA-06 | PUBLISHING |
+| 9 | publishAllBtn | button [PRI] | Bulk publish | — | ALGO-DAT006-001 | UC-DATA-06 | PUBLISHING |
+| 10 | createGapBtn | button [SEC] | Flag empty periods | — | ALGO-DAT006-006 | UC-DATA-06 | LOADED |
+| 11 | previewMatrix | grid | Period × field preview | `BulkImportResult` | ALGO-DAT006-002 | UC-DATA-06 | PREVIEW_RESULT |
+| 12 | periodRow | row | Single period | — | ALGO-DAT006-002 | — | PREVIEW_RESULT |
+| 13 | fieldCell | cell | Field presence | — | ALGO-DAT006-002 | — | PREVIEW_RESULT |
+| 14 | trangThaiKy | column badge | Period status | `BulkBatchDetailDTO.rows[].status` | ALGO-DAT006-006 | — | PREVIEW_RESULT |
+| 15 | trungVersion | column badge | CERT conflict | `BulkErrorDTO` | ALGO-DAT006-007 | — | CERT_BLOCKED |
 | 16 | ghiDeNhap | column checkbox | Overwrite draft | — | — | — | PREVIEW_RESULT |
-| 17 | batchHistoryTable | table | Batch history | `BulkHistoryDTO[]` | — | UC-DATA-06 | LOADED |
-| 18 | batchDetail | drawer/table | Batch rows | `BulkBatchDetailDTO` | — | — | LOADED |
-| 19 | importedPeriods | hidden | Imported periods | `BulkImportResult.importedPeriods[]` | — | — | PUBLISHING |
-| 20 | loadingSkeleton | skeleton | Loading | — | — | LOADING |
+| 17 | batchHistoryTable | table | Batch history | `BulkHistoryDTO[]` | ALGO-DAT006-003 | UC-DATA-06 | LOADED |
+| 18 | batchDetail | drawer/table | Batch rows | `BulkBatchDetailDTO` | ALGO-DAT006-004 | — | LOADED |
+| 19 | importedPeriods | hidden | Imported periods | `BulkImportResult.importedPeriods[]` | ALGO-DAT006-001 | — | PUBLISHING |
+| 20 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 
 **Total: 20 items. Status: PASS (≥10).**
 

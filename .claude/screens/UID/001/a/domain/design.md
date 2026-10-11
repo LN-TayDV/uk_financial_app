@@ -99,7 +99,7 @@ interface ExplainDTO {
 > **Screen Type**: S2 Detail Panel | **Density**: D2 | **Anchor**: kpiExplainPanel
 > **Screen Role**: detail-panel | **Pattern**: PATTERN-004 (Detail + Tabs)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | kpiExplainPanel | DISPLAY | ExplainVO — panel giai thich KPI | ExplainDTO | UC-UID-001 | LOADED | — | BC-5 |
 | 2 | kpiNameHeader | DISPLAY | ExplainVO.kpiName — ten KPI | ExplainDTO.kpiName | UC-UID-001 | LOADED | — | BC-5 |

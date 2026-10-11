@@ -165,7 +165,7 @@ WithdrawalRequested event fires
 > **Screen Type**: S6 Modal (set-modal) | **Density**: D3 | **Anchor**: withdrawForm
 > **Screen Role**: modal | **Pattern**: R-fin-M-02
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
 |---|---|---|---|---|---|---|---|
 | 1 | modalTitle | DISPLAY | "Rút tiền" — header | — | — | Loaded | — |
 | 2 | accountInfo | DISPLAY | Tài khoản nguồn (readonly) | Account.accountNumber | — | Loaded | — |

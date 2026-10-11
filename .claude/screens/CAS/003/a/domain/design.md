@@ -198,7 +198,7 @@ interface ReconciliationResult {
 
 ### §6.1 Screen Item Traceability
 
-| Screen Item | Data Source | Field / API |
+| Screen Item | Data Source | Field / API | ALGO |
 |---|---|---|
 | Page title "Bao cao Luu chuyen Tien te B03" | Static | I18N: `cas_003_title` |
 | Period selector: year dropdown | UI state | Year selection for KyBaoCao anchor |

@@ -287,7 +287,7 @@ TAX-001 display:
 > **Screen Type**: S1 Analysis | **Density**: D1 | **Anchor**: kpiSummary
 > **Screen Role**: main | **Pattern**: PATTERN-004 (Dashboard + Tabs)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Quản lý thuế | — | — | Static | — | — |
 | 2 | createReportBtn | COMMAND | GenerateTaxReport command — tạo báo cáo | — | UC-TAX-001 | LOADED | Click → TAX-002 | — |

@@ -156,7 +156,7 @@ interface CovenantHeadroomDTO {
 
 > §6.1 screen item traceability — ≥30 rows required.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
+| # | Screen Item | Type | Domain Source | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|
 | 1 | headerTitle | display | PageTitle | — | UC-CFO-121 | static |
 | 2 | covenantList | list | CovenantAggregate[] | CovenantDTO[] | UC-CFO-121 | loading → loaded → empty |

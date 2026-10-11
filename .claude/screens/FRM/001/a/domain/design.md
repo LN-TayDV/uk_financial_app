@@ -181,7 +181,7 @@ interface FormulaDTO {
 
 > §6.1 screen item traceability — ≥30 rows required.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
+| # | Screen Item | Type | Domain Source | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|
 | 1 | headerTitle | display | PageTitle | — | UC-FRM-011 | static |
 | 2 | filterCategory | select | TheLoai | FormulaQuery.theLoai | UC-FRM-011 | loaded | change → filter |

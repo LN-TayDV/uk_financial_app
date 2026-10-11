@@ -207,7 +207,7 @@ RBAC rules (from general/00-nguyen-tac-chung.md §4):
 > **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: permissionMatrix
 > **Screen Role**: settings | **Pattern**: PATTERN-005 (Permission Matrix)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Phân quyền màn hình | — | — | Static | — | — |
 | 2 | matrixTable | TABLE | PermissionMatrixVO — ma trận quyền | PermissionMatrixDTO | UC-SYS104-001 | LOADING/LOADED | — | BC-1 |

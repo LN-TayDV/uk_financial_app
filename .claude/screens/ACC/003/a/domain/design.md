@@ -153,7 +153,7 @@ CashFlowExportCompleted event → ACC-001 modal close
 > **Screen Type**: S6 Modal (set-modal) | **Density**: D3 | **Anchor**: exportForm
 > **Screen Role**: modal | **Pattern**: R-fin-M-03
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
 |---|---|---|---|---|---|---|---|
 | 1 | modalTitle | DISPLAY | "Xuất báo cáo dòng tiền" | — | — | Loaded | — |
 | 2 | formatSection | DISPLAY | Chọn định dạng file | — | — | Loaded | — |

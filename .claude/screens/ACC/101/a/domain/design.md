@@ -157,7 +157,7 @@ Account (updated) → AccountSettingsUpdated event
 > **Screen Type**: S4 Detail-Settings | **Density**: D2 | **Anchor**: settingsForm
 > **Screen Role**: main | **Pattern**: R-fin-R-02
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | DISPLAY | "Cài đặt tài khoản" | — | — | Loaded | — |
 | 2 | accountInfo | DISPLAY | Thông tin tài khoản đang sửa | Account.accountNumber | — | Loaded | — |

@@ -194,7 +194,7 @@ Downstream: PFL domain (historical prices for XIRR calculation)
 > **Screen Type**: S2 Detail Tab Fragment | **Density**: D3 | **Anchor**: priceChart
 > **Screen Role**: detail-tab-fragment | **Pattern**: PATTERN-004 (Chart component)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | priceChart | CHART | PriceHistoryVO[] — bieu do gia | PriceHistoryDTO[] | UC-SEC002B-001 | LOADED | — | BC-6 |
 | 2 | chartTypeSelector | COMMAND | ChartType enum — loai bieu do | ChartConfigDTO.chartType | UC-SEC002B-001 | LOADED | Click → type_changing | BC-6 |

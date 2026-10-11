@@ -199,7 +199,7 @@ interface MatrixRowDTO {
 
 > §6.1 screen item traceability — ≥30 rows required.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
+| # | Screen Item | Type | Domain Source | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|
 | 1 | periodSelector | select | ReportingPeriod | MatrixQuery.from/to | UC-CFO-011 | idle → loading → loaded | change → reload |
 | 2 | grainToggle | toggle | Grain | MatrixQuery.grain | UC-CFO-011 | loaded | click → reload |

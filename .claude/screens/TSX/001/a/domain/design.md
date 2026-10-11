@@ -124,7 +124,7 @@ interface MetricRow {
 > **Screen Type**: S1 Analysis | **Density**: D1 | **Anchor**: workspaceMatrix
 > **Screen Role**: main | **Pattern**: PATTERN-004 (Dashboard + Chart + Table)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | workspaceTitle | DISPLAY | Page title | — | — | Static | — | BC-3 |
 | 2 | grainSelector | COMMAND | Grain enum (M/Q/Y) | MatrixQuery.grain | UC-TSX-002 | LOADED | Click → re-fetch | BC-3 |

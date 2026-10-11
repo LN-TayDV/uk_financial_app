@@ -301,7 +301,7 @@ Order filled
 > **Screen Type**: S1 Transaction | **Density**: D1 | **Anchor**: ordersTable
 > **Screen Role**: main | **Pattern**: PATTERN-007 (List Table + Filter Bar)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Lệnh | — | — | Static | — | — |
 | 2 | buyBtn | COMMAND | CreateBuyOrder command — mở modal mua | — | UC-ORD-001 | LOADED | Click → ORD-002b modal | — |

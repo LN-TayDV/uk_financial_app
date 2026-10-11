@@ -228,7 +228,7 @@ ACC-002c: WithdrawRequest (accountId pre-filled) → Transaction (PENDING) → b
 > **Screen Type**: S3 Detail | **Density**: D2 | **Anchor**: accountCard
 > **Screen Role**: main | **Pattern**: R-fin-R-01
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
 |---|---|---|---|---|---|---|---|
 | 1 | accountCard | DISPLAY | Thông tin tài khoản chính | AccountSummary | — | Loaded | — |
 | 2 | accountNumber | DISPLAY | Số tài khoản | AccountSummary.accountNumber | — | Loaded | Copyable |

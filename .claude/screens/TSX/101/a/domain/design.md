@@ -217,7 +217,7 @@ TS-01 / TS-02 (Time Series hub)
 > **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: workspaceForm
 > **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Cài đặt View & Preset | — | — | Static | — | — |
 | 2 | defaultGrainDropdown | SELECT | DefaultGrainVO — grain mặc định | UserWorkspaceSettingsDTO.defaultGrain | UC-TSX101-002 | LOADED | Change → dirty | BC-3 |

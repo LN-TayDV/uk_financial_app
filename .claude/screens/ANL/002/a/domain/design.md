@@ -342,7 +342,7 @@ ANL-001 (Portfolio Metrics)
 > **Screen Type**: S2 Analysis | **Density**: D1 | **Anchor**: targetAllocTable
 > **Screen Role**: main | **Pattern**: PATTERN-003 (Form + Table)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
 |---|---|---|---|---|---|---|---|
 | 1 | pageHeader | DISPLAY | Page header: portfolio name | — | — | Loaded | — |
 | 2 | targetAllocTable | DISPLAY | Target allocation table | — | — | Loaded | — |

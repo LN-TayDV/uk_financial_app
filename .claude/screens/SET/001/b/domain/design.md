@@ -198,7 +198,7 @@ Avatar storage: S3/CDN
 > **Screen Type**: S2 Detail Tab | **Density**: D2 | **Anchor**: profileForm
 > **Screen Role**: detail-tab | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | profileForm | FORM | UserProfileVO — form thong tin ca nhan | UserProfileDTO | UC-SET001B-001 | LOADED | — | — |
 | 2 | avatarDisplay | DISPLAY | User.avatarUrl — avatar hien tai | UserProfileDTO.avatarUrl | UC-SET001B-001 | LOADED | — | — |

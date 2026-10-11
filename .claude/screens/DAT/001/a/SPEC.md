@@ -107,12 +107,14 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
-| readinessMatrix | — | `ReadinessMatrixDTO.packs[]` |
-| sourceCell | — | `SourceReadinessDTO.status / deepLink` |
-| overallReadyPct | — | `ReadinessMatrixDTO.overallReadyPct` |
-| certificationBadge | — | `ReadinessMatrixDTO.certificationStatus` |
-| todoList | — | `ReadinessMatrixDTO.todoList[]` |
-| historyTable (tab Lịch sử) | — | `ReadinessHistoryDTO[]` |
+| readinessMatrix | ALGO-DAT001-001 (getMatrix) | `ReadinessMatrixDTO.packs[]` |
+| sourceCell | ALGO-DAT001-005 (evaluateCellStatus) | `SourceReadinessDTO.status / deepLink` |
+| overallReadyPct | ALGO-DAT001-001 (getMatrix) | `ReadinessMatrixDTO.overallReadyPct` |
+| certificationBadge | ALGO-DAT001-001 (getMatrix) | `ReadinessMatrixDTO.certificationStatus` |
+| todoList | ALGO-DAT001-001 (getMatrix) | `ReadinessMatrixDTO.todoList[]` |
+| historyTable (tab Lịch sử) | ALGO-DAT001-002 (getHistory) | `ReadinessHistoryDTO[]` |
+| refreshBtn action | ALGO-DAT001-003 (refresh) | `ReadinessMatrixDTO` |
+| publishDraftBtn action | ALGO-DAT001-004 (publishDraft) | `PublishResult` |
 
 ## §5. Trường & control
 
@@ -158,7 +160,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+> **Traceability:** DTOs trace to `domain/design.md` §4 Value Objects, §5 Entity & Aggregate Root, §8 Domain Service API Endpoints (Request/Response).
 
 | Method | Resource                                   | DTO                              |
 |--------|---------------------------------------------|----------------------------------|
@@ -294,24 +296,24 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 2 | periodSelector | dropdown | Analysis period | `ReadinessMatrixQuery.periodId` | — | UC-DATA-01 | LOADED |
 | 3 | dateRange | period input | History range | `ReadinessHistoryQuery.from / to` | — | UC-DATA-01 | HISTORY |
 | 4 | accountingStandard | label | Accounting guidance | — | — | — | LOADED |
-| 5 | certificationBadge | badge | Draft/Certified | `ReadinessMatrixDTO.certificationStatus` | — | — | LOADED |
+| 5 | certificationBadge | badge | Draft/Certified | `ReadinessMatrixDTO.certificationStatus` | ALGO-DAT001-001 | — | LOADED |
 | 6 | currentTab / historyTab | tab strip | View mode | — | — | UC-DATA-01 | LOADED / HISTORY |
-| 7 | overallReadyPct | KPI % | Ready pack % | `ReadinessMatrixDTO.overallReadyPct` | — | UC-DATA-01 | LOADED |
-| 8 | historyCoverage | KPI | BCTC history coverage | `ReadinessHistoryDTO[]` | — | UC-DATA-01 | HISTORY |
-| 9 | missingPeriodCount | KPI | Missing periods | — | — | — | HISTORY |
-| 10 | readinessMatrix | grid | Pack × source matrix | `ReadinessMatrixDTO.packs[]` | — | UC-DATA-01 | LOADED |
-| 11 | packRow | row | Single pack | `PackReadinessDTO` | — | — | LOADED |
-| 12 | sourceCell | cell | Source readiness | `SourceReadinessDTO` | — | — | LOADED |
-| 13 | cellStatusBadge | badge | Cell status | `SourceReadinessDTO.status` | — | — | LOADED |
-| 14 | todoList | list | Action items | `ReadinessMatrixDTO.todoList[]` | — | UC-DATA-01 | LOADED |
-| 15 | todoItem | list item | Single action | `TodoItemDTO` | — | — | LOADED |
-| 16 | refreshBtn | button [PRI] | Refresh matrix | — | — | UC-DATA-01 | REFRESHING |
+| 7 | overallReadyPct | KPI % | Ready pack % | `ReadinessMatrixDTO.overallReadyPct` | ALGO-DAT001-001 | UC-DATA-01 | LOADED |
+| 8 | historyCoverage | KPI | BCTC history coverage | `ReadinessHistoryDTO[]` | ALGO-DAT001-002 | UC-DATA-01 | HISTORY |
+| 9 | missingPeriodCount | KPI | Missing periods | — | ALGO-DAT001-002 | — | HISTORY |
+| 10 | readinessMatrix | grid | Pack × source matrix | `ReadinessMatrixDTO.packs[]` | ALGO-DAT001-001 | UC-DATA-01 | LOADED |
+| 11 | packRow | row | Single pack | `PackReadinessDTO` | ALGO-DAT001-001 | — | LOADED |
+| 12 | sourceCell | cell | Source readiness | `SourceReadinessDTO` | ALGO-DAT001-005 | — | LOADED |
+| 13 | cellStatusBadge | badge | Cell status | `SourceReadinessDTO.status` | ALGO-DAT001-005 | — | LOADED |
+| 14 | todoList | list | Action items | `ReadinessMatrixDTO.todoList[]` | ALGO-DAT001-001 | UC-DATA-01 | LOADED |
+| 15 | todoItem | list item | Single action | `TodoItemDTO` | ALGO-DAT001-001 | — | LOADED |
+| 16 | refreshBtn | button [PRI] | Refresh matrix | — | ALGO-DAT001-003 | UC-DATA-01 | REFRESHING |
 | 17 | loadSourceBtn | button [SEC] | Open source screen | — | — | UC-DATA-01 | LOADED |
 | 18 | loadHistoryBtn | button [SEC] | Load history bulk | — | — | UC-DATA-01 | LOADED |
-| 19 | publishDraftBtn | button [SEC] | Publish draft | — | — | UC-DATA-01 | PUBLISHING |
+| 19 | publishDraftBtn | button [SEC] | Publish draft | — | ALGO-DAT001-004 | UC-DATA-01 | PUBLISHING |
 | 20 | certifyPeriodBtn | button [PRI] | Certify period | — | — | UC-DATA-01 | LOADED |
 | 21 | downloadTemplateBtn | button [SEC] | Download template | — | — | — | LOADED |
-| 22 | historyTable | table | Period spine | `ReadinessHistoryDTO[]` | — | UC-DATA-01 | HISTORY |
+| 22 | historyTable | table | Period spine | `ReadinessHistoryDTO[]` | ALGO-DAT001-002 | UC-DATA-01 | HISTORY |
 | 23 | missingPeriodBanner | banner | Missing period warning | — | — | — | MISSING_PERIOD |
 | 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 

@@ -184,7 +184,7 @@ No external domain dependencies for notification preferences.
 > **Screen Type**: S2 Detail Tab | **Density**: D2 | **Anchor**: notificationToggleList
 > **Screen Role**: detail-tab | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | emailSectionHeader | DISPLAY | Email channel — email header | — | UC-SET001C-001 | LOADED | — | — |
 | 2 | emailOrderToggle | COMMAND | emailOrder — thong bao lenh | NotificationPreferencesDTO.emailOrder | UC-SET001C-002 | LOADED | Toggle → toggling | — |

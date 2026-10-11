@@ -198,7 +198,7 @@ BC-14 lineage:
 > **Screen Type**: S1 Main | **Density**: D1 | **Anchor**: portfolioList
 > **Screen Role**: main | **Pattern**: PATTERN-007 (List Table + Action Bar)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | portfolioList | TABLE | Portfolio[] — danh sach danh muc | PortfolioDTO[] | UC-PFL001-001 | LOADED | — | BC-14 |
 | 2 | portfolioListHeader | DISPLAY | Page title — Danh sach danh muc | — | — | LOADED | — | — |

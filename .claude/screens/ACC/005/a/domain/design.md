@@ -215,7 +215,7 @@ ACC-005:
 > **Screen Type**: S11 Config | **Density**: D2 | **Anchor**: codeTable
 > **Screen Role**: main | **Pattern**: PATTERN-005
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | DISPLAY | "Danh mục mã mô tả" — page header | — | — | LOADED | — |
 | 2 | purposeLine | DISPLAY | Purpose explanation (LINT-L1) | — | — | LOADED | — |

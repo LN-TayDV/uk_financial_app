@@ -177,7 +177,7 @@ interface CovenantHeadroomDTO {
 
 > §6.1 screen item traceability — ≥30 rows required.
 
-| # | Screen Item | Type | Domain Source | DTO Field | Use Case | State(s) |
+| # | Screen Item | Type | Domain Source | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|
 | 1 | periodSelector | select | ReportingPeriod | ZScoreQuery.from/to | UC-CFO-021 | idle → loading → loaded | change → reload |
 | 2 | grainToggle | toggle | Grain | ZScoreQuery.grain | UC-CFO-021 | loaded | click → reload |

@@ -103,11 +103,14 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
-| accountGrid | — | `BankBalanceDTO[]` |
-| totalAvailable | — | `BankBalanceSummaryDTO.totalAvailable` |
-| lechBctcNh | — | `BankBalanceSummaryDTO.lechBctcNh` |
-| txnGrid | — | `BankTransactionDTO[]` |
-| nguonSo | — | `BankBalanceDTO.nguonSo` |
+| accountGrid | ALGO-DAT003-001 (getBalances) | `BankBalanceDTO[]` |
+| totalAvailable | ALGO-DAT003-006 (reconcileWithBCTC) | `BankBalanceSummaryDTO.totalAvailable` |
+| lechBctcNh | ALGO-DAT003-006 (reconcileWithBCTC) | `BankBalanceSummaryDTO.lechBctcNh` |
+| txnGrid | ALGO-DAT003-002 (getTransactions) | `BankTransactionDTO[]` |
+| nguonSo | ALGO-DAT003-001 (getBalances) | `BankBalanceDTO.nguonSo` |
+| importBtn action | ALGO-DAT003-003 (importBank) | `ImportResult` |
+| feedBtn action | ALGO-DAT003-004 (syncBank) | `SyncResult` |
+| publishBtn action | ALGO-DAT003-005 (publishDraft) | `PublishResult` |
 
 ## §5. Trường & control
 
@@ -157,7 +160,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+> **Traceability:** DTOs trace to `domain/design.md` §4 Value Objects, §5 Entity & Aggregate Root, §8 Domain Service API Endpoints (Request/Response).
 
 | Method | Resource                            | DTO                                      |
 |--------|-------------------------------------|------------------------------------------|
@@ -285,25 +288,25 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 |---|---|---|---|---|---|---|---|
 | 1 | pageTitle | display | Bank data title | — | — | — | LOADED |
 | 2 | asOfSelector | date input | Snapshot date | `BankBalanceQuery.asOf` | — | UC-DATA-03 | LOADED |
-| 3 | importBtn | button [PRI] | Import CSV/JSON | — | — | UC-DATA-03 | IMPORTING |
-| 4 | feedBtn | button [SEC] | Bank feed sync | — | — | UC-DATA-03 | SYNCING |
-| 5 | publishBtn | button [PRI] | Publish draft | — | — | UC-DATA-03 | PUBLISHING |
-| 6 | totalAvailable | KPI money | Total available | `BankBalanceSummaryDTO.totalAvailable` | — | UC-DATA-03 | LOADED |
-| 7 | lechBctcNh | KPI % | BCTC–NH variance | `BankBalanceSummaryDTO.lechBctcNh` | — | UC-DATA-03 | LOADED |
+| 3 | importBtn | button [PRI] | Import CSV/JSON | — | ALGO-DAT003-003 | UC-DATA-03 | IMPORTING |
+| 4 | feedBtn | button [SEC] | Bank feed sync | — | ALGO-DAT003-004 | UC-DATA-03 | SYNCING |
+| 5 | publishBtn | button [PRI] | Publish draft | — | ALGO-DAT003-005 | UC-DATA-03 | PUBLISHING |
+| 6 | totalAvailable | KPI money | Total available | `BankBalanceSummaryDTO.totalAvailable` | ALGO-DAT003-006 | UC-DATA-03 | LOADED |
+| 7 | lechBctcNh | KPI % | BCTC–NH variance | `BankBalanceSummaryDTO.lechBctcNh` | ALGO-DAT003-006 | UC-DATA-03 | LOADED |
 | 8 | accountTab / txnTab / importHistoryTab | tab strip | View mode | — | — | UC-DATA-03 | LOADED |
 | 9 | dateFilter | date range | Transaction filter | `TransactionQuery.from / to` | — | UC-DATA-03 | TXN_VIEW |
-| 10 | accountGrid | table | Bank accounts | `BankBalanceDTO[]` | — | UC-DATA-03 | LOADED |
-| 11 | accountRow | row | Single account | `BankBalanceDTO` | — | — | LOADED |
-| 12 | tenNganHang | column text | Bank name | `BankBalanceDTO.tenNganHang` | — | — | LOADED |
-| 13 | soTaiKhoan | column text | Account number | `BankBalanceDTO.soTaiKhoan` | — | — | LOADED |
-| 14 | soDu | column money | Balance | `BankBalanceDTO.soDu` | — | — | LOADED |
-| 15 | asOfCol | column date | As-of | `BankBalanceDTO.asOf` | — | — | LOADED |
-| 16 | nguonSo | column badge | Source type | `BankBalanceDTO.nguonSo` | — | — | LOADED |
-| 17 | txnGrid | table | Transactions | `BankTransactionDTO[]` | — | UC-DATA-03 | TXN_VIEW |
-| 18 | txnRow | row | Single transaction | `BankTransactionDTO` | — | — | TXN_VIEW |
-| 19 | txnDate / noiDung | column | Date / description | `BankTransactionDTO.txnDate / noiDung` | — | — | TXN_VIEW |
-| 20 | soTienThu / soTienChi | column money | Inflow / outflow | `BankTransactionDTO.soTienThu / soTienChi` | — | — | TXN_VIEW |
-| 21 | soDuSauGD | column money | Balance after txn | `BankTransactionDTO.soDuSauGD` | — | — | TXN_VIEW |
+| 10 | accountGrid | table | Bank accounts | `BankBalanceDTO[]` | ALGO-DAT003-001 | UC-DATA-03 | LOADED |
+| 11 | accountRow | row | Single account | `BankBalanceDTO` | ALGO-DAT003-001 | — | LOADED |
+| 12 | tenNganHang | column text | Bank name | `BankBalanceDTO.tenNganHang` | ALGO-DAT003-001 | — | LOADED |
+| 13 | soTaiKhoan | column text | Account number | `BankBalanceDTO.soTaiKhoan` | ALGO-DAT003-001 | — | LOADED |
+| 14 | soDu | column money | Balance | `BankBalanceDTO.soDu` | ALGO-DAT003-001 | — | LOADED |
+| 15 | asOfCol | column date | As-of | `BankBalanceDTO.asOf` | ALGO-DAT003-001 | — | LOADED |
+| 16 | nguonSo | column badge | Source type | `BankBalanceDTO.nguonSo` | ALGO-DAT003-001 | — | LOADED |
+| 17 | txnGrid | table | Transactions | `BankTransactionDTO[]` | ALGO-DAT003-002 | UC-DATA-03 | TXN_VIEW |
+| 18 | txnRow | row | Single transaction | `BankTransactionDTO` | ALGO-DAT003-002 | — | TXN_VIEW |
+| 19 | txnDate / noiDung | column | Date / description | `BankTransactionDTO.txnDate / noiDung` | ALGO-DAT003-002 | — | TXN_VIEW |
+| 20 | soTienThu / soTienChi | column money | Inflow / outflow | `BankTransactionDTO.soTienThu / soTienChi` | ALGO-DAT003-002 | — | TXN_VIEW |
+| 21 | soDuSauGD | column money | Balance after txn | `BankTransactionDTO.soDuSauGD` | ALGO-DAT003-002 | — | TXN_VIEW |
 | 22 | exportErrorBtn | button [SEC] | Export errors | — | — | UC-DATA-03 | LOADED |
 | 23 | openSetCf01Btn | button [NAV] | Open SET-CF-01 | — | — | — | LOADED |
 | 24 | openCf01Btn | button [NAV] | Open CF-01 | — | — | — | LOADED |

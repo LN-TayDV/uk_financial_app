@@ -154,7 +154,7 @@ interface UpdateScenariosCommand {
 
 ### §6.1 Screen Item Traceability
 
-| Screen Item | Data Source | Field / API |
+| Screen Item | Data Source | Field / API | ALGO |
 |---|---|---|
 | Page title "Kich ban Du bao Dong tien" | Static | I18N: `cas_102_title` |
 | Scenario list: scenario card | CAS-102 | `ForecastScenarioDTO[]` |

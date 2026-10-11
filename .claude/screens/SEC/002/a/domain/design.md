@@ -314,7 +314,7 @@ Upstream consumers:
 > **Screen Type**: S2 Detail + Tabs | **Density**: D2 | **Anchor**: kpiStrip
 > **Screen Role**: detail | **Pattern**: PATTERN-004 (Detail + Tabbed)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | securityHeader | DISPLAY | Security.name — ten CK | SecurityDTO.name | UC-SEC002A-001 | LOADED | — | BC-6 |
 | 2 | symbolBadge | DISPLAY | Security.symbol — ma CK | SecurityDTO.symbol | UC-SEC002A-001 | LOADED | — | BC-6 |

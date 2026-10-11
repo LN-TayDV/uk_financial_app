@@ -218,7 +218,7 @@ interface HomeAlertPayload {
 
 ### §6.1 Screen Item Traceability
 
-| Screen Item | Data Source | Field / API |
+| Screen Item | Data Source | Field / API | ALGO |
 |---|---|---|
 | Page title "Du bao Dong tien" | Static | I18N: `cas_002_title` |
 | Scenario dropdown selector | CAS-102 | GET `/settings/cf/scenarios` → `tenKichBan` |

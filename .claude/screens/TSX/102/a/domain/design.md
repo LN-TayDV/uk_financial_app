@@ -213,7 +213,7 @@ TS-01 / TS-02 (Time Series hub)
 > **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: spineForm
 > **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Period spine & Horizon | — | — | Static | — | — |
 | 2 | maxHistoryMonthsInput | INPUT | MaxHistoryMonthsVO — max tháng lịch sử | SystemSpineConfigDTO.maxHistoryMonths | UC-TSX102-002 | LOADED | Change → dirty | BC-3 |

@@ -72,7 +72,7 @@
 > **Screen Type**: S1 Analysis | **Density**: D1 | **Anchor**: heatmapMatrix
 > **Screen Role**: main | **Pattern**: PATTERN-007 (List Table + Action Bar)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | heatmapTitle | DISPLAY | Page title - Ma tran chi tieu x ky | — | — | Static | — | BC-5 |
 | 2 | presetPackSelector | COMMAND | PresetPackVO — goi chi tieu | MatrixQuery.pack | UC-TSX-002 | LOADED | Click → re-fetch | BC-5 |

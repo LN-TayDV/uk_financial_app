@@ -106,7 +106,7 @@ LOCKED_V2: CashFlow[] (locked, read-only) → no edit category
 > **Screen Type**: S2 Analysis | **Density**: D1 | **Anchor**: movementsTable
 > **Screen Role**: main | **Pattern**: R-fin-L-02
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
 |---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Cash Flow detail | HomeDecisionCenterResponse.screenTitle | — | Static | — |
 | 2 | periodSelector | SELECT | Ky bao cao - thoi gian xem | CashFlowRequest.period | UC-ACC-001 | Idle/Selected | Change -> reload + scroll to breach |

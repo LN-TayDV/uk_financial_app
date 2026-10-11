@@ -96,13 +96,16 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
-| itemGrid | — | `BCTCDTO.items[]` |
-| giaTri (DT, LNST, EBIT, TS, VCSH, NO…) | — | `BCTCItemDTO.giaTri` |
-| packBatBuoc | — | `BCTCItemDTO.packBatBuoc[]` |
-| loiValidate | — | `BCTCItemDTO.loiValidate` |
-| deltaKyTruoc | — | `BCTCItemDTO.deltaKyTruoc` |
-| versionHistoryTab | — | `BCTCVersionDTO[]` |
-| importErrorTable | — | `BCTCImportResult.errors[]` |
+| itemGrid | ALGO-DAT002-001 (getBCTC) | `BCTCDTO.items[]` |
+| giaTri (DT, LNST, EBIT, TS, VCSH, NO…) | ALGO-DAT002-001 (getBCTC) | `BCTCItemDTO.giaTri` |
+| packBatBuoc | ALGO-DAT002-001 (getBCTC) | `BCTCItemDTO.packBatBuoc[]` |
+| loiValidate | ALGO-DAT002-006 (validateRow) | `BCTCItemDTO.loiValidate` |
+| deltaKyTruoc | ALGO-DAT002-005 (compare) | `BCTCItemDTO.deltaKyTruoc` |
+| versionHistoryTab | ALGO-DAT002-004 (getVersions) | `BCTCVersionDTO[]` |
+| importErrorTable | ALGO-DAT002-002 (importBCTC) | `BCTCImportResult.errors[]` |
+| importBtn action | ALGO-DAT002-002 (importBCTC) | `BCTCImportResult` |
+| publishBtn action | ALGO-DAT002-003 (publishDraft) | `PublishResult` |
+| compareBtn action | ALGO-DAT002-005 (compare) | `CompareDTO` |
 
 ## §5. Trường & control
 
@@ -151,7 +154,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+> **Traceability:** DTOs trace to `domain/design.md` §4 Value Objects, §5 Entity & Aggregate Root, §8 Domain Service API Endpoints (Request/Response).
 
 | Method | Resource                                      | DTO                                      |
 |--------|-----------------------------------------------|------------------------------------------|
@@ -281,25 +284,25 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 1 | pageTitle | display | BCTC data title | — | — | — | LOADED |
 | 2 | statementTabs | tab strip | Statement selector | — | — | UC-DATA-02 | LOADED |
 | 3 | periodSelector | dropdown | Reporting period | `BCTCQuery.periodId` | — | UC-DATA-02 | LOADED |
-| 4 | accountingStandard | label | Accounting standard | `BCTCDTO.accountingStandard` | — | — | LOADED |
-| 5 | importBtn | button [PRI] | Import JSON/Excel | — | — | UC-DATA-02 | IMPORTING |
-| 6 | previewBtn | button [SEC] | Preview before publish | — | — | UC-DATA-02 | PREVIEWING |
-| 7 | compareBtn | button [SEC] | Compare vs prev period | — | — | UC-DATA-02 | COMPARING |
-| 8 | publishBtn | button [PRI] | Publish draft | — | — | UC-DATA-02 | PUBLISHING |
-| 9 | itemGrid | table | BCTC items | `BCTCDTO.items[]` | — | UC-DATA-02 | LOADED |
-| 10 | itemRow | row | Single item | `BCTCItemDTO` | — | — | LOADED |
-| 11 | maChiTieu | column text | Item code | `BCTCItemDTO.maChiTieu` | — | — | LOADED |
-| 12 | nhanVN | column text | Vietnamese label | `BCTCItemDTO.nhanVN` | — | — | LOADED |
-| 13 | giaTri | column money | Value | `BCTCItemDTO.giaTri` | — | — | LOADED |
-| 14 | donVi | column label | Unit | `BCTCItemDTO.donVi` | — | — | LOADED |
-| 15 | packBatBuoc | column badge | Required packs | `BCTCItemDTO.packBatBuoc[]` | — | — | LOADED |
-| 16 | nguonCotFile | column text | Import source column | `BCTCItemDTO.nguonCotFile` | — | — | LOADED |
-| 17 | loiValidate | column text | Validation error | `BCTCItemDTO.loiValidate` | — | — | LOADED |
-| 18 | deltaKyTruoc | column % | Δ vs prev period | `BCTCItemDTO.deltaKyTruoc` | — | — | COMPARING |
-| 19 | versionHistoryTab | tab | Version history | `BCTCVersionDTO[]` | — | UC-DATA-02 | VERSION_HISTORY |
-| 20 | importErrorTable | table | Import errors | `BCTCImportResult.errors[]` | — | — | IMPORT_RESULT |
-| 21 | certificationStatus | hidden | Draft/Certified | `BCTCDTO.status` | — | — | LOADED |
-| 22 | dataHash | hidden | Data integrity hash | `BCTCDTO.hash` | — | — | LOADED |
+| 4 | accountingStandard | label | Accounting standard | `BCTCDTO.accountingStandard` | ALGO-DAT002-001 | — | LOADED |
+| 5 | importBtn | button [PRI] | Import JSON/Excel | — | ALGO-DAT002-002 | UC-DATA-02 | IMPORTING |
+| 6 | previewBtn | button [SEC] | Preview before publish | — | ALGO-DAT002-002 | UC-DATA-02 | PREVIEWING |
+| 7 | compareBtn | button [SEC] | Compare vs prev period | — | ALGO-DAT002-005 | UC-DATA-02 | COMPARING |
+| 8 | publishBtn | button [PRI] | Publish draft | — | ALGO-DAT002-003 | UC-DATA-02 | PUBLISHING |
+| 9 | itemGrid | table | BCTC items | `BCTCDTO.items[]` | ALGO-DAT002-001 | UC-DATA-02 | LOADED |
+| 10 | itemRow | row | Single item | `BCTCItemDTO` | ALGO-DAT002-001 | — | LOADED |
+| 11 | maChiTieu | column text | Item code | `BCTCItemDTO.maChiTieu` | ALGO-DAT002-001 | — | LOADED |
+| 12 | nhanVN | column text | Vietnamese label | `BCTCItemDTO.nhanVN` | ALGO-DAT002-001 | — | LOADED |
+| 13 | giaTri | column money | Value | `BCTCItemDTO.giaTri` | ALGO-DAT002-001 | — | LOADED |
+| 14 | donVi | column label | Unit | `BCTCItemDTO.donVi` | ALGO-DAT002-001 | — | LOADED |
+| 15 | packBatBuoc | column badge | Required packs | `BCTCItemDTO.packBatBuoc[]` | ALGO-DAT002-001 | — | LOADED |
+| 16 | nguonCotFile | column text | Import source column | `BCTCItemDTO.nguonCotFile` | ALGO-DAT002-001 | — | LOADED |
+| 17 | loiValidate | column text | Validation error | `BCTCItemDTO.loiValidate` | ALGO-DAT002-006 | — | LOADED |
+| 18 | deltaKyTruoc | column % | Δ vs prev period | `BCTCItemDTO.deltaKyTruoc` | ALGO-DAT002-005 | — | COMPARING |
+| 19 | versionHistoryTab | tab | Version history | `BCTCVersionDTO[]` | ALGO-DAT002-004 | UC-DATA-02 | VERSION_HISTORY |
+| 20 | importErrorTable | table | Import errors | `BCTCImportResult.errors[]` | ALGO-DAT002-002 | — | IMPORT_RESULT |
+| 21 | certificationStatus | hidden | Draft/Certified | `BCTCDTO.status` | ALGO-DAT002-001 | — | LOADED |
+| 22 | dataHash | hidden | Data integrity hash | `BCTCDTO.hash` | ALGO-DAT002-001 | — | LOADED |
 | 23 | certifiedLockState | banner | Certified lock | — | — | — | CERTIFIED_LOCK |
 | 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
 

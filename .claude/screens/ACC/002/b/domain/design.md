@@ -145,7 +145,7 @@ DepositRequested event fires
 > **Screen Type**: S6 Modal (set-modal) | **Density**: D3 | **Anchor**: depositForm
 > **Screen Role**: modal | **Pattern**: R-fin-M-01
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
 |---|---|---|---|---|---|---|---|
 | 1 | modalTitle | DISPLAY | "Nạp tiền" — header | — | — | Loaded | — |
 | 2 | accountInfo | DISPLAY | Tài khoản nguồn (readonly) | Account.accountNumber | — | Loaded | — |

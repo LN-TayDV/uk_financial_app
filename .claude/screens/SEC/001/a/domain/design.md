@@ -271,7 +271,7 @@ PriceHistory entity
 > **Screen Type**: S1 Reference | **Density**: D1 | **Anchor**: searchResultsTable
 > **Screen Role**: main | **Pattern**: PATTERN-007 (List Table + Filter Bar)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|
 | 1 | headerTitle | DISPLAY | Page title - Tìm kiếm chứng khoán | — | — | Static | — | — |
 | 2 | searchBox | INPUT | SearchQuery — tìm kiếm mã/tên CK | Query param: q | UC-ORD-004 | LOADED | Enter → search | — |
