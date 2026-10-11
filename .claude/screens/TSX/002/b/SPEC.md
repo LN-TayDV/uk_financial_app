@@ -154,6 +154,10 @@ Domain events (domain §2): VarianceLoaded, VarianceColorRefreshed, ThresholdCha
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.1 Request DTO
+### 7.2 Result DTO
+
 > **No direct API** — variance matrix computed CLIENT-SIDE from parent TSX-002/a `MatrixResponse` (periods + rows[].cells). Domain §8 signatures take `values: Decimal[][]` as input — không gọi server.
 
 | Source | Data | Consumer |

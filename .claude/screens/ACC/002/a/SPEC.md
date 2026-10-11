@@ -209,6 +209,8 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 
 ## §7. API / DTO
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 ### 7.1 Shared Types
 ```typescript
 interface AccountSummary {

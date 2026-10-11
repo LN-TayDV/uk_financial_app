@@ -171,6 +171,9 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.1 Request DTO
+
 | Method | Resource | DTO |
 |--------|---------------------|----------------------------------------------|
 | GET | `/api/users/profile` | `UserProfileDTO` (UC-SET001B-001) |

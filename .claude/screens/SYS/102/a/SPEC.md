@@ -163,6 +163,10 @@ SAVED: "Đã lưu cài đặt thuế" → WACC trên CFN-001 được tính lạ
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.1 Request DTO
+### 7.2 Result DTO
+
 | Method | Resource | DTO |
 |--------|-------------------------------|------------------------------------------------|
 | GET | `/settings/sys/tax-model` | `TaxModelSettingsDTO` (UC-SYS102-001) |

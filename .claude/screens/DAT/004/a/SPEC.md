@@ -151,6 +151,8 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ## §7. API / Dữ liệu (DTO definitions)
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 | Method | Resource                       | DTO                                          |
 |--------|--------------------------------|----------------------------------------------|
 | GET    | `/data/arap?type=AR&asOf=`     | `ARAPQuery` → `OpenItemDTO[]`               |

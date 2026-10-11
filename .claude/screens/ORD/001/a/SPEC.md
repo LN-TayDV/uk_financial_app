@@ -147,6 +147,9 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.1 Request DTO
+
 | Method | Resource               | DTO                            |
 |--------|------------------------|-------------------------------|
 | GET    | `/api/orders`           | `OrderDTO[]`                  |

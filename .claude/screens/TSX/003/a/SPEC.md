@@ -166,6 +166,8 @@ Domain Use Cases (domain design.md): UC-TSX-030 Compare Two Periods, UC-TSX-031 
 > **UC gap**: domain §6.1 UC column references UC-TSX-003/UC-TSX-004 (stale pre-canonical IDs) — domain's own Use Cases section defines UC-TSX-030..033. §36A below maps to canonical UC-TSX-030..033; exportBtn keeps UC-TSX-004 per domain §6.1 with flag. usecase/ folder contains stale UC-TSX-004.md (TSX-002's UC ID).
 
 ## 7. API / dữ liệu
+### 7.1 Request DTO
+### 7.2 Result DTO
 
 | Method | Resource | DTO |
 |---|---|---|

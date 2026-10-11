@@ -148,6 +148,8 @@
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 | Method | Resource | DTO |
 |---|---|---|
 | GET | `/settings/sys/current-period` | `CurrentPeriodSettingsDTO` |

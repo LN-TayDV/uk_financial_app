@@ -207,6 +207,9 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.2 Result DTO
+
 | Method | Resource | DTO |
 |--------|------------------------|------------------------------|
 | GET | `/api/portfolios/:id` | `PortfolioDTO` (edit load — UC-PFL002B-001) |

@@ -198,6 +198,9 @@ Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ t�
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.1 Request DTO
+
 | Method | Resource | DTO |
 |--------|----------------------------------------------|----------------------------|
 | GET | `/api/portfolios/:id/transactions` | `TransactionDTO[]` |

@@ -188,6 +188,9 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.1 Request DTO
+
 | Method | Resource                                    | DTO                          |
 |--------|--------------------------------------------|------------------------------|
 | GET    | `/api/portfolios/:id`                    | `PortfolioDetailDTO`         |

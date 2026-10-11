@@ -133,6 +133,8 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 
 ## §7. API / DTO
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 ### 7.1 Response — `AccountSettingsDto`
 ```typescript
 interface AccountSettingsDto {

@@ -247,6 +247,9 @@ TAB CONTENT (L3+)
 
 ## §7. API / DTO
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.2 Result DTO
+
 ### 7.1 View Models (TypeScript)
 
 ```typescript

@@ -211,6 +211,8 @@ type PartnerType = 'CUSTOMER' | 'SUPPLIER';
 
 ## §7. API / Dữ liệu (DTO definitions)
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 ### 7.1 Request DTO
 
 ```typescript

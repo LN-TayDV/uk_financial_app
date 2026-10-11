@@ -299,6 +299,9 @@ interface QuoteDTO {
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.2 Result DTO
+
 | Method | Resource | DTO |
 |--------|-------------------------------------------------|------------------------|
 | GET | `/api/securities/:symbol` | `SecurityDetailDTO` (UC-SEC002A-001) |

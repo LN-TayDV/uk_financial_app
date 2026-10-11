@@ -161,6 +161,8 @@ Domain events (domain §2): ExportConfigured, ExportTriggered, ExportCompleted, 
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 | Method | Resource | DTO | UC |
 |---|---|---|---|
 | POST | `/api/tsx/export/configure` | ExportConfigureRequest → ExportJob | configureExport |

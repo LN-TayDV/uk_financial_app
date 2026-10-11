@@ -219,6 +219,7 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 | Link **Xem trên HOME**  | Preview alert E2                  | CFO      |
 
 ## §7. API / DTO
+### 7.1 Request DTO
 
 > **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
 

@@ -158,6 +158,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | **Đối chiếu CF-01**   | Deep-link                       | CFO, KTT |
 
 ## §7. API / Dữ liệu (DTO definitions)
+### 7.1 Request DTO
 
 > **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
 

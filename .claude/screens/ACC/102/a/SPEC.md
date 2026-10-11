@@ -169,6 +169,8 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 
 ## §7. API / DTO
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 ### 7.1 Response — `TransactionDetailDto`
 ```typescript
 interface TransactionDetailDto {

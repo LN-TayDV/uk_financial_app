@@ -157,6 +157,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 | **Xem dự báo**    | → CF-02             | CFO      |
 
 ## §7. API / Dữ liệu (DTO definitions)
+### 7.1 Request DTO
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints and §4 Value Objects.
 

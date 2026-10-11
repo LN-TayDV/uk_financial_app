@@ -223,6 +223,8 @@ Spatial grammar: spacing `--uk-app-gap: 15px` (section gaps); section padding 20
 > **Domain events**: domain design.md có NO §2 Domain Events section (chỉ có UL + UCs) — DOMAIN_GAP, pending step-2 backfill.
 
 ## 7. API / dữ liệu
+### 7.1 Request DTO
+### 7.2 Result DTO
 
 | Method | Resource | DTO |
 |---|---|---|

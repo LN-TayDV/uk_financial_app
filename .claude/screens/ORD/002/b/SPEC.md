@@ -161,6 +161,8 @@ Modal tạo lệnh BUY hoặc SELL — nhập mã CK, số lượng, giá (LIMIT
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 | Method | Resource           | DTO                              |
 |--------|---------------------|----------------------------------|
 | POST   | `/api/orders`       | `CreateOrderDTO` → `OrderDTO`  |

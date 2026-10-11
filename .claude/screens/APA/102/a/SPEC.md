@@ -176,6 +176,10 @@ type DataFreshness = 'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA';
 
 ## §7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+### 7.1 Request DTO
+### 7.2 Result DTO
+
 | Method | Resource                        | DTO                           |
 |--------|---------------------------------|-------------------------------|
 | GET    | `/api/apar/settings?companyId=`  | `APARSettingsDto`             |

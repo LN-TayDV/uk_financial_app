@@ -182,6 +182,8 @@ Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ fil
 
 ## 7. API / dữ liệu
 
+> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 | Method | Resource | DTO |
 |---|---|---|
 | GET | `/settings/sys/locale-data` | `LocaleDataDTO` |
