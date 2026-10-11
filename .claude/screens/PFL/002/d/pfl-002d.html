@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="PFL002D_1">Giao dịch</title>
+    <style>
+        /*
+         * PFL-002d — Transactions Tab
+         * Screen Type: Tab — List Table
+         * Pattern: SDL-A / T1 — List Table variant
+         * Density: D1 (Financial Decision Dense)
+         * Anchor: transactionsTable (primary)
+         *
+         * Domain trace:
+         *   ALGO-PFL002D-001: getTransactions -> transactionsTable + 10 cols
+         *   ALGO-PFL002D-002: exportTransactions -> exportBtn
+         *
+         * §6.1 Screen Item Traceability: 27 items
+         * §36B Canonical Standard: 14/14
+         * §36D Damodaran BC Mapping: 6/6
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* === Container === */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        /* === Z-CMD: Page Header === */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .section-header__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        /* === Z-AUX: Filter Toolbar === */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap-sm);
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            height: var(--uk-app-action-height);
+            padding: 0 32px 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M3 4.5L6 7.5L9 4.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            cursor: pointer;
+        }
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+        }
+
+        .filter-input {
+            width: 200px;
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+        }
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+        }
+
+        .date-input {
+            width: 140px;
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+        }
+        .date-input:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+        }
+
+        /* === Buttons === */
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn--outline {
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            border-color: var(--uk-app-border);
+        }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+
+        /* === Z-WORK: Table Section === */
+        .table-section {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            overflow: hidden;
+        }
+
+        .data-table-wrap { overflow-x: auto; }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            background: var(--uk-app-surface-sunken);
+            border-bottom: 1px solid var(--uk-app-border);
+            white-space: nowrap;
+            user-select: none;
+        }
+        .data-table th.sortable { cursor: pointer; }
+        .data-table th.sortable:hover { color: var(--uk-app-text); }
+
+        .data-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+            vertical-align: middle;
+        }
+        .data-table tr:hover { background: var(--uk-app-surface-sunken); }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        /* Symbol link */
+        .symbol-link {
+            color: var(--uk-app-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .symbol-link:hover { text-decoration: underline; }
+
+        /* Money / Gain formatting */
+        .money {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            text-align: right;
+        }
+        .gain--positive { color: var(--uk-app-success); font-weight: 600; }
+        .gain--negative { color: var(--uk-app-danger); font-weight: 600; }
+
+        /* Type badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge--buy { background: var(--uk-app-info-bg); color: var(--uk-app-info); }
+        .badge--sell { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--dividend { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--fee { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); }
+        .badge--deposit { background: #e0e7ff; color: #4338ca; }
+        .badge--withdraw { background: #fef3c7; color: #b45309; }
+
+        /* Status badges */
+        .status--completed { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .status--pending { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .status--failed { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+
+        /* State: Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+            border-radius: 4px;
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-row td { padding: 12px 14px; }
+        .skeleton-cell { height: 16px; border-radius: 4px; }
+
+        /* State: Empty */
+        .state-empty {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-empty__icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+        .state-empty__message { font-size: 14px; margin-bottom: 8px; font-weight: 500; }
+
+        /* State: Error */
+        .state-error {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-error__icon { font-size: 48px; margin-bottom: 12px; color: var(--uk-app-danger); opacity: 0.6; }
+        .state-error__message { font-size: 14px; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+    <!-- Z-CMD: Header -->
+    <div class="section-header">
+        <h1 class="section-header__title" id="page-title" data-i18n="PFL002D_1">Giao dịch</h1>
+        <div>
+            <button class="btn btn--primary" id="btn-export" type="button" data-i18n="PFL002D_2">Xuất</button>
+        </div>
+    </div>
+
+    <!-- Z-AUX: Filter Toolbar -->
+    <div class="toolbar">
+        <select id="filter-type" class="filter-select">
+            <option value="" data-i18n="PFL002D_4">Loại</option>
+            <option value="BUY" data-i18n="PFL002D_18">Mua</option>
+            <option value="SELL" data-i18n="PFL002D_19">Bán</option>
+            <option value="DIVIDEND" data-i18n="PFL002D_20">Cổ tức</option>
+            <option value="FEE" data-i18n="PFL002D_21">Phí</option>
+            <option value="DEPOSIT" data-i18n="PFL002D_22">Nạp tiền</option>
+            <option value="WITHDRAW" data-i18n="PFL002D_23">Rút tiền</option>
+        </select>
+        <input type="date" id="filter-date-from" class="date-input">
+        <input type="date" id="filter-date-to" class="date-input">
+        <input type="text" id="filter-search" class="filter-input" data-i18n-placeholder="PFL002D_7" placeholder="Tìm kiếm...">
+        <button class="btn btn--outline" id="btn-clear" type="button" data-i18n="PFL002D_3">Xóa bộ lọc</button>
+    </div>
+
+    <!-- Z-WORK: Table -->
+    <div class="table-section">
+        <div class="data-table-wrap">
+            <table class="data-table" id="transactions-table" aria-labelledby="page-title">
+                <thead>
+                    <tr>
+                        <th class="sortable" data-sort="executedAt" data-i18n="PFL002D_8">Ngày</th>
+                        <th data-i18n="PFL002D_9">Loại</th>
+                        <th data-i18n="PFL002D_10">Mã</th>
+                        <th data-i18n="PFL002D_11">SL</th>
+                        <th data-i18n="PFL002D_12">Giá</th>
+                        <th data-i18n="PFL002D_13">Tổng</th>
+                        <th data-i18n="PFL002D_14">Phí</th>
+                        <th data-i18n="PFL002D_15">Lãi đã thực hiện</th>
+                        <th data-i18n="PFL002D_17">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  PFL-002d — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "PFL002D_1": "Giao dịch",
+        "PFL002D_2": "Xuất",
+        "PFL002D_3": "Xóa bộ lọc",
+        "PFL002D_4": "Loại",
+        "PFL002D_5": "Từ ngày",
+        "PFL002D_6": "Đến ngày",
+        "PFL002D_7": "Tìm kiếm",
+        "PFL002D_8": "Ngày",
+        "PFL002D_9": "Loại",
+        "PFL002D_10": "Mã",
+        "PFL002D_11": "SL",
+        "PFL002D_12": "Giá",
+        "PFL002D_13": "Tổng",
+        "PFL002D_14": "Phí",
+        "PFL002D_15": "Lãi đã thực hiện",
+        "PFL002D_16": "Cổ tức",
+        "PFL002D_17": "Trạng thái",
+        "PFL002D_18": "Mua",
+        "PFL002D_19": "Bán",
+        "PFL002D_20": "Cổ tức",
+        "PFL002D_21": "Phí",
+        "PFL002D_22": "Nạp tiền",
+        "PFL002D_23": "Rút tiền",
+        "PFL002D_24": "Chờ khớp",
+        "PFL002D_25": "Đã khớp",
+        "PFL002D_26": "Thất bại",
+        "PFL002D_27": "Đã hủy",
+        "PFL002D_28": "Chưa có giao dịch nào",
+        "PFL002D_29": "Đã xảy ra lỗi khi tải. Thử lại?",
+        "PFL002D_30": "Xuất file thất bại. Thử lại?",
+        "PFL002D_31": "Đang tải..."
+    },
+    en: {
+        "PFL002D_1": "Transactions",
+        "PFL002D_2": "Export",
+        "PFL002D_3": "Clear Filters",
+        "PFL002D_4": "Type",
+        "PFL002D_5": "From Date",
+        "PFL002D_6": "To Date",
+        "PFL002D_7": "Search",
+        "PFL002D_8": "Date",
+        "PFL002D_9": "Type",
+        "PFL002D_10": "Symbol",
+        "PFL002D_11": "Qty",
+        "PFL002D_12": "Price",
+        "PFL002D_13": "Amount",
+        "PFL002D_14": "Fee",
+        "PFL002D_15": "Realized Gain",
+        "PFL002D_16": "Dividend",
+        "PFL002D_17": "Status",
+        "PFL002D_18": "Buy",
+        "PFL002D_19": "Sell",
+        "PFL002D_20": "Dividend",
+        "PFL002D_21": "Fee",
+        "PFL002D_22": "Deposit",
+        "PFL002D_23": "Withdraw",
+        "PFL002D_24": "Pending",
+        "PFL002D_25": "Completed",
+        "PFL002D_26": "Failed",
+        "PFL002D_27": "Cancelled",
+        "PFL002D_28": "No transactions yet",
+        "PFL002D_29": "Failed to load. Retry?",
+        "PFL002D_30": "Export failed. Retry?",
+        "PFL002D_31": "Loading..."
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    // Mock: 10 transactions
+    getTransactions: function() {
+        return [
+            {
+                id: 'TXN-001',
+                type: 'BUY',
+                symbol: 'VNM',
+                securityId: 'SEC-VNM',
+                quantity: 100,
+                executedPrice: 85000,
+                executedValue: 8500000,
+                brokerFee: 10000,
+                realizedGain: null,
+                status: 'COMPLETED',
+                executedAt: '2026-09-19T10:30:00'
+            },
+            {
+                id: 'TXN-002',
+                type: 'SELL',
+                symbol: 'VNM',
+                securityId: 'SEC-VNM',
+                quantity: 50,
+                executedPrice: 90000,
+                executedValue: 4500000,
+                brokerFee: 5000,
+                realizedGain: 250000,
+                status: 'COMPLETED',
+                executedAt: '2026-09-20T14:15:00'
+            },
+            {
+                id: 'TXN-003',
+                type: 'DIVIDEND',
+                symbol: null,
+                securityId: null,
+                quantity: null,
+                executedPrice: null,
+                executedValue: 1200000,
+                brokerFee: 0,
+                realizedGain: null,
+                status: 'COMPLETED',
+                executedAt: '2026-09-21T09:00:00'
+            },
+            {
+                id: 'TXN-004',
+                type: 'DEPOSIT',
+                symbol: null,
+                securityId: null,
+                quantity: null,
+                executedPrice: null,
+                executedValue: 10000000,
+                brokerFee: 0,
+                realizedGain: null,
+                status: 'COMPLETED',
+                executedAt: '2026-09-22T08:00:00'
+            },
+            {
+                id: 'TXN-005',
+                type: 'BUY',
+                symbol: 'HPG',
+                securityId: 'SEC-HPG',
+                quantity: 200,
+                executedPrice: 28500,
+                executedValue: 5700000,
+                brokerFee: 15000,
+                realizedGain: null,
+                status: 'COMPLETED',
+                executedAt: '2026-09-15T11:00:00'
+            },
+            {
+                id: 'TXN-006',
+                type: 'FEE',
+                symbol: null,
+                securityId: null,
+                quantity: null,
+                executedPrice: null,
+                executedValue: 50000,
+                brokerFee: 0,
+                realizedGain: null,
+                status: 'COMPLETED',
+                executedAt: '2026-09-10T16:00:00'
+            },
+            {
+                id: 'TXN-007',
+                type: 'WITHDRAW',
+                symbol: null,
+                securityId: null,
+                quantity: null,
+                executedPrice: null,
+                executedValue: 5000000,
+                brokerFee: 0,
+                realizedGain: null,
+                status: 'COMPLETED',
+                executedAt: '2026-09-05T15:30:00'
+            },
+            {
+                id: 'TXN-008',
+                type: 'BUY',
+                symbol: 'FPT',
+                securityId: 'SEC-FPT',
+                quantity: 150,
+                executedPrice: 92000,
+                executedValue: 13800000,
+                brokerFee: 20000,
+                realizedGain: null,
+                status: 'COMPLETED',
+                executedAt: '2026-09-01T09:45:00'
+            },
+            {
+                id: 'TXN-009',
+                type: 'SELL',
+                symbol: 'HPG',
+                securityId: 'SEC-HPG',
+                quantity: 100,
+                executedPrice: 28000,
+                executedValue: 2800000,
+                brokerFee: 5000,
+                realizedGain: -50000,
+                status: 'COMPLETED',
+                executedAt: '2026-08-25T13:20:00'
+            },
+            {
+                id: 'TXN-010',
+                type: 'DIVIDEND',
+                symbol: 'VIC',
+                securityId: 'SEC-VIC',
+                quantity: null,
+                executedPrice: null,
+                executedValue: 800000,
+                brokerFee: 0,
+                realizedGain: null,
+                status: 'COMPLETED',
+                executedAt: '2026-08-20T10:00:00'
+            }
+        ];
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showExportDialog: function() {
+        alert('Export transactions (XLSX/CSV)');
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadTransactions: function(callback) {
+        var self = this;
+        setTimeout(function() {
+            callback(DomainDataSource.getTransactions());
+        }, 500);
+    },
+    exportTransactions: function() {
+        DialogService.showExportDialog();
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    showLoading: function() {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+        for (var i = 0; i < 5; i++) {
+            var tr = document.createElement('tr');
+            tr.className = 'skeleton-row';
+            tr.innerHTML = '<td><div class="skeleton skeleton-cell" style="width:140px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:70px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:60px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:50px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:100px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:60px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:90px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>';
+            tbody.appendChild(tr);
+        }
+    },
+
+    showError: function() {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '<tr><td colspan="9"><div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + i18nGetText('PFL002D_29') + '</div><button class="btn btn--outline" onclick="ScreenController._loadData()">Thử lại</button></div></td></tr>';
+    },
+
+    showEmpty: function() {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '<tr><td colspan="9"><div class="state-empty"><div class="state-empty__icon">&#x1F4CB;</div><div class="state-empty__message">' + i18nGetText('PFL002D_28') + '</div></div></td></tr>';
+    },
+
+    renderTable: function(transactions) {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+
+        if (!transactions || transactions.length === 0) {
+            this.showEmpty();
+            return;
+        }
+
+        var self = this;
+        transactions.forEach(function(t) {
+            var tr = document.createElement('tr');
+
+            // Date
+            var td = document.createElement('td');
+            td.textContent = self._formatDate(t.executedAt);
+            tr.appendChild(td);
+
+            // Type badge
+            td = document.createElement('td');
+            td.innerHTML = self._getTypeBadge(t.type);
+            tr.appendChild(td);
+
+            // Symbol
+            td = document.createElement('td');
+            if (t.symbol) {
+                td.innerHTML = '<a href="#" class="symbol-link" onclick="event.preventDefault(); goToSec(\'' + t.symbol + '\')">' + t.symbol + '</a>';
+            } else {
+                td.textContent = '—';
+            }
+            tr.appendChild(td);
+
+            // Quantity
+            td = document.createElement('td');
+            td.textContent = t.quantity ? t.quantity.toLocaleString('vi-VN') : '—';
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Price
+            td = document.createElement('td');
+            td.textContent = t.executedPrice ? self._formatMoney(t.executedPrice) : '—';
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Amount
+            td = document.createElement('td');
+            td.textContent = self._formatMoney(t.executedValue);
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Fee
+            td = document.createElement('td');
+            td.textContent = t.brokerFee > 0 ? self._formatMoney(t.brokerFee) : '—';
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Realized Gain
+            td = document.createElement('td');
+            if (t.realizedGain !== null) {
+                var gainClass = t.realizedGain >= 0 ? 'gain--positive' : 'gain--negative';
+                var gainSign = t.realizedGain >= 0 ? '+' : '';
+                td.innerHTML = '<span class="' + gainClass + '">' + gainSign + self._formatMoney(t.realizedGain) + '</span>';
+            } else {
+                td.textContent = '—';
+            }
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Status
+            td = document.createElement('td');
+            td.innerHTML = self._getStatusBadge(t.status);
+            tr.appendChild(td);
+
+            tbody.appendChild(tr);
+        });
+    },
+
+    _formatMoney: function(amount) {
+        return amount.toLocaleString('vi-VN') + ' đ';
+    },
+
+    _formatDate: function(dateStr) {
+        var d = new Date(dateStr);
+        return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    },
+
+    _getTypeBadge: function(type) {
+        var badges = {
+            'BUY': '<span class="badge badge--buy">Mua</span>',
+            'SELL': '<span class="badge badge--sell">Bán</span>',
+            'DIVIDEND': '<span class="badge badge--dividend">Cổ tức</span>',
+            'FEE': '<span class="badge badge--fee">Phí</span>',
+            'DEPOSIT': '<span class="badge badge--deposit">Nạp tiền</span>',
+            'WITHDRAW': '<span class="badge badge--withdraw">Rút tiền</span>'
+        };
+        return badges[type] || '<span class="badge">' + type + '</span>';
+    },
+
+    _getStatusBadge: function(status) {
+        var badges = {
+            'COMPLETED': '<span class="badge status--completed">Đã khớp</span>',
+            'PENDING': '<span class="badge status--pending">Chờ khớp</span>',
+            'FAILED': '<span class="badge status--failed">Thất bại</span>',
+            'CANCELLED': '<span class="badge" style="background:#f1f5f9;color:#64748b">Đã hủy</span>'
+        };
+        return badges[status] || '<span class="badge">' + status + '</span>';
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    transactions: [],
+    currentQuery: {
+        type: '',
+        dateFrom: '',
+        dateTo: '',
+        search: '',
+        sort: 'executedAt',
+        order: 'desc'
+    },
+
+    init: function() {
+        i18nApplyAll();
+        this._initDateDefaults();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _initDateDefaults: function() {
+        var today = new Date();
+        var thirtyDaysAgo = new Date(today);
+        thirtyDaysAgo.setDate(today.getDate() - 30);
+
+        document.getElementById('filter-date-from').value = this._toDateInput(thirtyDaysAgo);
+        document.getElementById('filter-date-to').value = this._toDateInput(today);
+        this.currentQuery.dateFrom = this._toDateInput(thirtyDaysAgo);
+        this.currentQuery.dateTo = this._toDateInput(today);
+    },
+
+    _toDateInput: function(d) {
+        return d.toISOString().split('T')[0];
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        ComponentFactory.showLoading();
+
+        MockService.loadTransactions(function(transactions) {
+            self.transactions = transactions;
+            var filtered = self._applyFilters(transactions);
+            ComponentFactory.renderTable(filtered);
+            self.state = 'LOADED';
+        });
+    },
+
+    _applyFilters: function(transactions) {
+        var result = transactions;
+        var self = this;
+
+        // Type filter
+        if (this.currentQuery.type) {
+            result = result.filter(function(t) { return t.type === self.currentQuery.type; });
+        }
+
+        // Date from
+        if (this.currentQuery.dateFrom) {
+            var fromDate = new Date(this.currentQuery.dateFrom);
+            result = result.filter(function(t) {
+                return new Date(t.executedAt) >= fromDate;
+            });
+        }
+
+        // Date to
+        if (this.currentQuery.dateTo) {
+            var toDate = new Date(this.currentQuery.dateTo);
+            toDate.setHours(23, 59, 59, 999);
+            result = result.filter(function(t) {
+                return new Date(t.executedAt) <= toDate;
+            });
+        }
+
+        // Search
+        if (this.currentQuery.search) {
+            var search = this.currentQuery.search.toLowerCase();
+            result = result.filter(function(t) {
+                return (t.symbol && t.symbol.toLowerCase().indexOf(search) >= 0);
+            });
+        }
+
+        // Sort
+        var sort = this.currentQuery.sort;
+        var order = this.currentQuery.order;
+        result.sort(function(a, b) {
+            var av = a[sort], bv = b[sort];
+            if (typeof av === 'string' && sort === 'executedAt') {
+                return order === 'asc' ? new Date(av) - new Date(bv) : new Date(bv) - new Date(av);
+            }
+            if (typeof av === 'number') {
+                return order === 'asc' ? av - bv : bv - av;
+            }
+            return 0;
+        });
+
+        return result;
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Export
+        document.getElementById('btn-export').addEventListener('click', function() {
+            MockService.exportTransactions();
+        });
+
+        // Clear filters
+        document.getElementById('btn-clear').addEventListener('click', function() {
+            document.getElementById('filter-type').value = '';
+            document.getElementById('filter-search').value = '';
+            self._initDateDefaults();
+            self.currentQuery.type = '';
+            self.currentQuery.search = '';
+            var filtered = self._applyFilters(self.transactions);
+            ComponentFactory.renderTable(filtered);
+        });
+
+        // Type filter
+        document.getElementById('filter-type').addEventListener('change', function() {
+            self.currentQuery.type = this.value;
+            var filtered = self._applyFilters(self.transactions);
+            ComponentFactory.renderTable(filtered);
+        });
+
+        // Date filters
+        document.getElementById('filter-date-from').addEventListener('change', function() {
+            self.currentQuery.dateFrom = this.value;
+            var filtered = self._applyFilters(self.transactions);
+            ComponentFactory.renderTable(filtered);
+        });
+        document.getElementById('filter-date-to').addEventListener('change', function() {
+            self.currentQuery.dateTo = this.value;
+            var filtered = self._applyFilters(self.transactions);
+            ComponentFactory.renderTable(filtered);
+        });
+
+        // Search
+        document.getElementById('filter-search').addEventListener('input', function() {
+            self.currentQuery.search = this.value;
+            var filtered = self._applyFilters(self.transactions);
+            ComponentFactory.renderTable(filtered);
+        });
+
+        // Sort
+        document.querySelectorAll('.sortable').forEach(function(th) {
+            th.addEventListener('click', function() {
+                var field = this.getAttribute('data-sort');
+                if (self.currentQuery.sort === field) {
+                    self.currentQuery.order = self.currentQuery.order === 'asc' ? 'desc' : 'asc';
+                } else {
+                    self.currentQuery.sort = field;
+                    self.currentQuery.order = 'desc';
+                }
+                var filtered = self._applyFilters(self.transactions);
+                ComponentFactory.renderTable(filtered);
+            });
+        });
+    }
+};
+
+// Global helper
+function goToSec(symbol) {
+    alert('Navigate to SEC-002 for symbol: ' + symbol);
+}
+
+// Boot
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

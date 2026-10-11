@@ -827,7 +827,7 @@ function addLegacyDotNote(spec, id) {
   const t = blockText(b);
   if (/I18N_MIGRATION_PENDING|LEGACY_DOT|migration PENDING|migration pending/i.test(t)) return;
   const prefix = i18nPrefix(id);
-  setBlockText(b, t.replace(/\s*$/, '\n') + '\n> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của ' + id + ' vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 liệt kê keys legacy dot. Migration sang registry numeric `{' + prefix + '}_{N}` sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.\n');
+  setBlockText(b, t.replace(/\s*$/, '\n') + '\n> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của ' + id + ' vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 liệt kê keys legacy dot. Migration sang registry numeric `{' + prefix + '}_{N}` sẽ thực hiện cùng bước step5 (code) — không đổi registry trong bước design.\n');
 }
 
 /** Add SDL zone mapping note to §4.2 (for screens using custom zone names). */

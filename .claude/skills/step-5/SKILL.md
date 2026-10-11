@@ -1,5 +1,5 @@
 ---
-name: step-5
+name: step5
 description: >-
   Implementation skill — code domain layer + UI layer cho toàn bộ 68 màn hình.
   DOMAIN DESIGN PHẢI DONE và uk-review PHẢI PASS.

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="PFL002C_1">Vị thế</title>
+    <style>
+        /*
+         * PFL-002c — Positions Tab
+         * Screen Type: Tab — List Table
+         * Pattern: SDL-A / T1 — List Table variant
+         * Density: D1 (Financial Decision Dense)
+         * Anchor: positionsTable (primary)
+         *
+         * Domain trace:
+         *   ALGO-PFL002C-001: getPositions -> positionsTable + 9 cols
+         *   ALGO-PFL002C-002: getPositionSummary -> positionSummaryBar
+         *   ALGO-PFL002C-005: getMarketPrices -> currentPriceCol
+         *
+         * §6.1 Screen Item Traceability: 27 items
+         * §36B Canonical Standard: 14/14
+         * §36D Damodaran BC Mapping: 6/6
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* === Container === */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        /* === Z-CMD: Page Header === */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .section-header__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .section-header__nav {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-xs);
+        }
+
+        /* === Z-AUX: Filter Toolbar === */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap-sm);
+            flex-wrap: wrap;
+        }
+
+        .toolbar__search {
+            flex: 1;
+            min-width: 150px;
+            max-width: 250px;
+        }
+
+        .filter-input {
+            width: 100%;
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+        }
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+        }
+
+        .filter-select {
+            height: var(--uk-app-action-height);
+            padding: 0 32px 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M3 4.5L6 7.5L9 4.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            cursor: pointer;
+        }
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+        }
+
+        /* === Buttons === */
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn--outline {
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            border-color: var(--uk-app-border);
+        }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+
+        /* === Z-WORK: Table Section === */
+        .table-section {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            overflow: hidden;
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .data-table-wrap { overflow-x: auto; }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            background: var(--uk-app-surface-sunken);
+            border-bottom: 1px solid var(--uk-app-border);
+            white-space: nowrap;
+            user-select: none;
+        }
+        .data-table th.sortable { cursor: pointer; }
+        .data-table th.sortable:hover { color: var(--uk-app-text); }
+
+        .data-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+            vertical-align: middle;
+        }
+        .data-table tr:hover { background: var(--uk-app-surface-sunken); }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        /* Symbol link */
+        .symbol-link {
+            color: var(--uk-app-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .symbol-link:hover { text-decoration: underline; }
+
+        /* Money / Gain formatting */
+        .money {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            text-align: right;
+        }
+        .gain--positive { color: var(--uk-app-success); font-weight: 600; }
+        .gain--negative { color: var(--uk-app-danger); font-weight: 600; }
+        .gain--neutral { color: var(--uk-app-text-muted); }
+
+        /* Row actions */
+        .row-actions {
+            display: flex;
+            gap: 4px;
+        }
+        .btn--xs {
+            height: 28px;
+            padding: 0 10px;
+            font-size: 12px;
+        }
+
+        /* Summary bar */
+        .summary-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-lg);
+            padding: var(--uk-app-gap-sm) var(--uk-app-card-pad);
+            background: var(--uk-app-surface-sunken);
+            border-top: 1px solid var(--uk-app-border);
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .summary-item__label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+        }
+
+        .summary-item__value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+        .summary-item__value--positive { color: var(--uk-app-success); }
+        .summary-item__value--negative { color: var(--uk-app-danger); }
+
+        .summary-divider {
+            width: 1px;
+            height: 40px;
+            background: var(--uk-app-border);
+        }
+
+        /* State: Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+            border-radius: 4px;
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-row td { padding: 12px 14px; }
+        .skeleton-cell {
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        /* State: Empty */
+        .state-empty {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-empty__icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+        .state-empty__message { font-size: 14px; margin-bottom: 8px; font-weight: 500; }
+        .state-empty__hint { font-size: 12px; color: var(--uk-app-text-lv3); }
+
+        /* State: Error */
+        .state-error {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+        }
+        .state-error__icon { font-size: 48px; margin-bottom: 12px; color: var(--uk-app-danger); opacity: 0.6; }
+        .state-error__message { font-size: 14px; margin-bottom: 16px; }
+
+        /* Price loading */
+        .price-loading {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--uk-app-border);
+            border-top-color: var(--uk-app-primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+    <!-- Z-CMD: Header -->
+    <div class="section-header">
+        <h1 class="section-header__title" id="page-title" data-i18n="PFL002C_1">Vị thế</h1>
+        <div class="section-header__nav">
+            <button class="btn btn--primary" id="btn-add" type="button" data-i18n="PFL002C_2">Thêm Vị thế</button>
+        </div>
+    </div>
+
+    <!-- Z-AUX: Filter Toolbar -->
+    <div class="toolbar">
+        <div class="toolbar__search">
+            <input type="text" id="filter-symbol" class="filter-input" data-i18n-placeholder="PFL002C_3" placeholder="Lọc theo mã...">
+        </div>
+        <select id="filter-gain" class="filter-select">
+            <option value="" data-i18n="PFL002C_5">Tất cả</option>
+            <option value="gain" data-i18n="PFL002C_6">Lãi</option>
+            <option value="loss" data-i18n="PFL002C_7">Lỗ</option>
+        </select>
+        <select id="sort-by" class="filter-select">
+            <option value="symbol" data-i18n="PFL002C_3">Mã</option>
+            <option value="gain" data-i18n="PFL002C_15">Lãi/Lỗ</option>
+            <option value="marketValue" data-i18n="PFL002C_14">Giá trị</option>
+        </select>
+    </div>
+
+    <!-- Z-WORK: Table -->
+    <div class="table-section">
+        <div class="data-table-wrap">
+            <table class="data-table" id="positions-table" aria-labelledby="page-title">
+                <thead>
+                    <tr>
+                        <th class="sortable" data-sort="symbol" data-i18n="PFL002C_8">Mã</th>
+                        <th data-i18n="PFL002C_9">Tên</th>
+                        <th class="sortable" data-sort="quantity" data-i18n="PFL002C_10">SL</th>
+                        <th class="sortable" data-sort="averageCost" data-i18n="PFL002C_11">Giá mua TB</th>
+                        <th data-i18n="PFL002C_12">Tổng vốn</th>
+                        <th data-i18n="PFL002C_13">Giá hiện tại</th>
+                        <th class="sortable" data-sort="marketValue" data-i18n="PFL002C_14">Giá trị</th>
+                        <th class="sortable" data-sort="unrealizedGain" data-i18n="PFL002C_15">Lãi/Lỗ</th>
+                        <th data-i18n="PFL002C_16">%</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary Bar -->
+        <div class="summary-bar" id="summary-bar">
+            <div class="summary-item">
+                <span class="summary-item__label" data-i18n="PFL002C_20">Tổng giá trị</span>
+                <span class="summary-item__value" id="total-market-value">0 đ</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-item__label" data-i18n="PFL002C_21">Tổng giá mua</span>
+                <span class="summary-item__value" id="total-cost-basis">0 đ</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-item__label" data-i18n="PFL002C_22">Tổng Lãi/Lỗ</span>
+                <span class="summary-item__value" id="total-unrealized-gain">0 đ</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-item__label" data-i18n="PFL002C_23">% tổng</span>
+                <span class="summary-item__value" id="total-unrealized-gain-pct">0%</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-item__label" data-i18n="PFL002C_24">Số vị thế</span>
+                <span class="summary-item__value" id="position-count">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  PFL-002c — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "PFL002C_1": "Vị thế",
+        "PFL002C_2": "Thêm Vị thế",
+        "PFL002C_3": "Mã",
+        "PFL002C_4": "Sắp xếp",
+        "PFL002C_5": "Tất cả",
+        "PFL002C_6": "Lãi",
+        "PFL002C_7": "Lỗ",
+        "PFL002C_8": "Mã",
+        "PFL002C_9": "Tên",
+        "PFL002C_10": "SL",
+        "PFL002C_11": "Giá mua TB",
+        "PFL002C_12": "Tổng vốn",
+        "PFL002C_13": "Giá hiện tại",
+        "PFL002C_14": "Giá trị",
+        "PFL002C_15": "Lãi/Lỗ",
+        "PFL002C_16": "%",
+        "PFL002C_17": "Sửa",
+        "PFL002C_18": "Xóa",
+        "PFL002C_19": "Tổng hợp",
+        "PFL002C_20": "Tổng giá trị",
+        "PFL002C_21": "Tổng giá mua",
+        "PFL002C_22": "Tổng Lãi/Lỗ",
+        "PFL002C_23": "% tổng",
+        "PFL002C_24": "Số vị thế",
+        "PFL002C_25": "Chưa có position nào",
+        "PFL002C_26": "Thêm position",
+        "PFL002C_27": "Đã xảy ra lỗi khi tải. Thử lại?",
+        "PFL002C_28": "Đang tải...",
+        "PFL002C_29": "Đang cập nhật giá..."
+    },
+    en: {
+        "PFL002C_1": "Positions",
+        "PFL002C_2": "Add Position",
+        "PFL002C_3": "Symbol",
+        "PFL002C_4": "Sort",
+        "PFL002C_5": "All",
+        "PFL002C_6": "Gain",
+        "PFL002C_7": "Loss",
+        "PFL002C_8": "Symbol",
+        "PFL002C_9": "Name",
+        "PFL002C_10": "Qty",
+        "PFL002C_11": "Avg Cost",
+        "PFL002C_12": "Cost Basis",
+        "PFL002C_13": "Current Price",
+        "PFL002C_14": "Market Value",
+        "PFL002C_15": "Gain/Loss",
+        "PFL002C_16": "%",
+        "PFL002C_17": "Edit",
+        "PFL002C_18": "Delete",
+        "PFL002C_19": "Summary",
+        "PFL002C_20": "Total Market Value",
+        "PFL002C_21": "Total Cost Basis",
+        "PFL002C_22": "Total Gain/Loss",
+        "PFL002C_23": "Total %",
+        "PFL002C_24": "Positions",
+        "PFL002C_25": "No positions yet",
+        "PFL002C_26": "Add position",
+        "PFL002C_27": "Failed to load. Retry?",
+        "PFL002C_28": "Loading...",
+        "PFL002C_29": "Updating prices..."
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    // Mock: 5 positions
+    getPositions: function() {
+        return [
+            {
+                id: 'POS-001',
+                securityId: 'SEC-VNM',
+                symbol: 'VNM',
+                name: 'Vinamilk',
+                quantity: 100,
+                averageCost: 80000,
+                costBasis: 8000000,
+                currentPrice: 85000,
+                marketValue: 8500000,
+                unrealizedGain: 500000,
+                unrealizedGainPct: 6.25
+            },
+            {
+                id: 'POS-002',
+                securityId: 'SEC-HPG',
+                symbol: 'HPG',
+                name: 'Hòa Phát',
+                quantity: 200,
+                averageCost: 30000,
+                costBasis: 6000000,
+                currentPrice: 28500,
+                marketValue: 5700000,
+                unrealizedGain: -300000,
+                unrealizedGainPct: -5.0
+            },
+            {
+                id: 'POS-003',
+                securityId: 'SEC-VIC',
+                symbol: 'VIC',
+                name: 'Vingroup',
+                quantity: 50,
+                averageCost: 120000,
+                costBasis: 6000000,
+                currentPrice: 125000,
+                marketValue: 6250000,
+                unrealizedGain: 250000,
+                unrealizedGainPct: 4.17
+            },
+            {
+                id: 'POS-004',
+                securityId: 'SEC-FPT',
+                symbol: 'FPT',
+                name: 'FPT Software',
+                quantity: 150,
+                averageCost: 90000,
+                costBasis: 13500000,
+                currentPrice: 92000,
+                marketValue: 13800000,
+                unrealizedGain: 300000,
+                unrealizedGainPct: 2.22
+            },
+            {
+                id: 'POS-005',
+                securityId: 'SEC-MSN',
+                symbol: 'MSN',
+                name: 'Masan Group',
+                quantity: 80,
+                averageCost: 75000,
+                costBasis: 6000000,
+                currentPrice: 72000,
+                marketValue: 5760000,
+                unrealizedGain: -240000,
+                unrealizedGainPct: -4.0
+            }
+        ];
+    },
+
+    getPositionSummary: function(positions) {
+        var totalMarketValue = 0;
+        var totalCostBasis = 0;
+        var totalUnrealizedGain = 0;
+
+        positions.forEach(function(p) {
+            totalMarketValue += p.marketValue;
+            totalCostBasis += p.costBasis;
+            totalUnrealizedGain += p.unrealizedGain;
+        });
+
+        var totalGainPct = totalCostBasis > 0 ? (totalUnrealizedGain / totalCostBasis * 100) : 0;
+
+        return {
+            totalMarketValue: totalMarketValue,
+            totalCostBasis: totalCostBasis,
+            totalUnrealizedGain: totalUnrealizedGain,
+            totalUnrealizedGainPct: totalGainPct,
+            positionCount: positions.length
+        };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showAddPosition: function() {
+        alert('Open Add Position modal (UC-PFL-006)');
+    },
+    showEditPosition: function(positionId) {
+        alert('Open Edit Position modal for ' + positionId + ' (UC-PFL-007)');
+    },
+    confirmDeletePosition: function(positionId) {
+        if (confirm(i18nGetText('PFL002C_18') + ' position ' + positionId + '?')) {
+            alert('Delete position ' + positionId + ' (UC-PFL-008)');
+        }
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadPositions: function(callback) {
+        var self = this;
+        setTimeout(function() {
+            callback(DomainDataSource.getPositions());
+        }, 600);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    showLoading: function() {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+        for (var i = 0; i < 5; i++) {
+            var tr = document.createElement('tr');
+            tr.className = 'skeleton-row';
+            tr.innerHTML = '<td><div class="skeleton skeleton-cell" style="width:60px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:120px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:40px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:100px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:100px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:50px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>';
+            tbody.appendChild(tr);
+        }
+    },
+
+    showError: function() {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '<tr><td colspan="10"><div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + i18nGetText('PFL002C_27') + '</div><button class="btn btn--outline" onclick="ScreenController._loadData()">' + i18nGetText('PFL002C_22') + '</button></div></td></tr>';
+    },
+
+    showEmpty: function() {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '<tr><td colspan="10"><div class="state-empty"><div class="state-empty__icon">&#x1F4CB;</div><div class="state-empty__message">' + i18nGetText('PFL002C_25') + '</div><div class="state-empty__hint"><button class="btn btn--primary" onclick="DialogService.showAddPosition()">' + i18nGetText('PFL002C_26') + '</button></div></div></td></tr>';
+    },
+
+    renderTable: function(positions) {
+        var tbody = document.getElementById('table-body');
+        tbody.innerHTML = '';
+
+        if (!positions || positions.length === 0) {
+            this.showEmpty();
+            return;
+        }
+
+        var self = this;
+        positions.forEach(function(p) {
+            var tr = document.createElement('tr');
+
+            // Symbol
+            var td = document.createElement('td');
+            td.innerHTML = '<a href="#" class="symbol-link" onclick="event.preventDefault(); goToSec(\'' + p.symbol + '\')">' + p.symbol + '</a>';
+            tr.appendChild(td);
+
+            // Name
+            td = document.createElement('td');
+            td.textContent = p.name;
+            tr.appendChild(td);
+
+            // Quantity
+            td = document.createElement('td');
+            td.textContent = p.quantity.toLocaleString('vi-VN');
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Avg Cost
+            td = document.createElement('td');
+            td.textContent = self._formatMoney(p.averageCost);
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Cost Basis
+            td = document.createElement('td');
+            td.textContent = self._formatMoney(p.costBasis);
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Current Price
+            td = document.createElement('td');
+            td.innerHTML = self._formatMoney(p.currentPrice) + '<span class="price-loading"></span>';
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Market Value
+            td = document.createElement('td');
+            td.textContent = self._formatMoney(p.marketValue);
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Unrealized Gain
+            td = document.createElement('td');
+            var gainClass = p.unrealizedGain >= 0 ? 'gain--positive' : 'gain--negative';
+            var gainSign = p.unrealizedGain >= 0 ? '+' : '';
+            td.innerHTML = '<span class="' + gainClass + '">' + gainSign + self._formatMoney(p.unrealizedGain) + '</span>';
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Gain %
+            td = document.createElement('td');
+            var pctClass = p.unrealizedGainPct >= 0 ? 'gain--positive' : 'gain--negative';
+            var pctSign = p.unrealizedGainPct >= 0 ? '+' : '';
+            td.innerHTML = '<span class="' + pctClass + '">' + pctSign + p.unrealizedGainPct.toFixed(2) + '%</span>';
+            td.className = 'money';
+            tr.appendChild(td);
+
+            // Actions
+            td = document.createElement('td');
+            td.innerHTML = '<div class="row-actions"><button class="btn btn--outline btn--xs" onclick="DialogService.showEditPosition(\'' + p.id + '\')">' + i18nGetText('PFL002C_17') + '</button><button class="btn btn--outline btn--xs" onclick="DialogService.confirmDeletePosition(\'' + p.id + '\')">' + i18nGetText('PFL002C_18') + '</button></div>';
+            tr.appendChild(td);
+
+            tbody.appendChild(tr);
+        });
+    },
+
+    renderSummary: function(summary) {
+        document.getElementById('total-market-value').textContent = this._formatMoney(summary.totalMarketValue);
+        document.getElementById('total-cost-basis').textContent = this._formatMoney(summary.totalCostBasis);
+
+        var gainEl = document.getElementById('total-unrealized-gain');
+        var gainSign = summary.totalUnrealizedGain >= 0 ? '+' : '';
+        var gainClass = summary.totalUnrealizedGain >= 0 ? 'summary-item__value--positive' : 'summary-item__value--negative';
+        gainEl.textContent = gainSign + this._formatMoney(summary.totalUnrealizedGain);
+        gainEl.className = 'summary-item__value ' + gainClass;
+
+        var pctEl = document.getElementById('total-unrealized-gain-pct');
+        var pctSign = summary.totalUnrealizedGainPct >= 0 ? '+' : '';
+        var pctClass = summary.totalUnrealizedGainPct >= 0 ? 'summary-item__value--positive' : 'summary-item__value--negative';
+        pctEl.textContent = pctSign + summary.totalUnrealizedGainPct.toFixed(2) + '%';
+        pctEl.className = 'summary-item__value ' + pctClass;
+
+        document.getElementById('position-count').textContent = summary.positionCount;
+    },
+
+    _formatMoney: function(amount) {
+        return amount.toLocaleString('vi-VN') + ' đ';
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    positions: [],
+    currentQuery: {
+        symbol: '',
+        gainFilter: '',
+        sort: 'symbol',
+        order: 'asc'
+    },
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        ComponentFactory.showLoading();
+
+        MockService.loadPositions(function(positions) {
+            self.positions = positions;
+            var filtered = self._applyFilters(positions);
+            ComponentFactory.renderTable(filtered);
+            ComponentFactory.renderSummary(DomainDataSource.getPositionSummary(filtered));
+            self.state = 'LOADED';
+        });
+    },
+
+    _applyFilters: function(positions) {
+        var result = positions;
+
+        // Symbol filter
+        if (this.currentQuery.symbol) {
+            var symbol = this.currentQuery.symbol.toLowerCase();
+            result = result.filter(function(p) {
+                return p.symbol.toLowerCase().indexOf(symbol) >= 0 || p.name.toLowerCase().indexOf(symbol) >= 0;
+            });
+        }
+
+        // Gain filter
+        if (this.currentQuery.gainFilter === 'gain') {
+            result = result.filter(function(p) { return p.unrealizedGain >= 0; });
+        } else if (this.currentQuery.gainFilter === 'loss') {
+            result = result.filter(function(p) { return p.unrealizedGain < 0; });
+        }
+
+        // Sort
+        var sort = this.currentQuery.sort;
+        var order = this.currentQuery.order;
+        result.sort(function(a, b) {
+            var av = a[sort], bv = b[sort];
+            if (typeof av === 'string') {
+                return order === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+            }
+            return order === 'asc' ? av - bv : bv - av;
+        });
+
+        return result;
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Add button
+        document.getElementById('btn-add').addEventListener('click', function() {
+            DialogService.showAddPosition();
+        });
+
+        // Symbol filter
+        document.getElementById('filter-symbol').addEventListener('input', function() {
+            self.currentQuery.symbol = this.value;
+            var filtered = self._applyFilters(self.positions);
+            ComponentFactory.renderTable(filtered);
+            ComponentFactory.renderSummary(DomainDataSource.getPositionSummary(filtered));
+        });
+
+        // Gain filter
+        document.getElementById('filter-gain').addEventListener('change', function() {
+            self.currentQuery.gainFilter = this.value;
+            var filtered = self._applyFilters(self.positions);
+            ComponentFactory.renderTable(filtered);
+            ComponentFactory.renderSummary(DomainDataSource.getPositionSummary(filtered));
+        });
+
+        // Sort
+        document.querySelectorAll('.sortable').forEach(function(th) {
+            th.addEventListener('click', function() {
+                var field = this.getAttribute('data-sort');
+                if (self.currentQuery.sort === field) {
+                    self.currentQuery.order = self.currentQuery.order === 'asc' ? 'desc' : 'asc';
+                } else {
+                    self.currentQuery.sort = field;
+                    self.currentQuery.order = 'asc';
+                }
+                var filtered = self._applyFilters(self.positions);
+                ComponentFactory.renderTable(filtered);
+                ComponentFactory.renderSummary(DomainDataSource.getPositionSummary(filtered));
+            });
+        });
+    }
+};
+
+// Global helper
+function goToSec(symbol) {
+    alert('Navigate to SEC-002 for symbol: ' + symbol);
+}
+
+// Boot
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

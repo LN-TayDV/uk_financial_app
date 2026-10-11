@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="ACC101_1">ACC-101 — Cài đặt tài khoản</title>
+    <style>
+        /*
+         * ACC-101 — Cai dat tai khoan
+         * Screen Type: S4 Detail-Settings
+         * Pattern: SDL-A rút gọn / T2 (Settings Form)
+         * Density: D1 (Financial Decision Dense)
+         * Anchor: settingsForm (primary)
+         *
+         * Domain trace:
+         *   ALGO-006: AccountSettingsDto -> settingsForm
+         *   ALGO-007: BankAccountsList -> bankAccountsTable
+         *
+         * §36B Canonical: 19/13 items
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        /* Section header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+
+        .section-header__title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            margin-top: 4px;
+        }
+        .breadcrumb a { color: var(--uk-app-text-muted); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        /* Z-CMD */
+        .cmd-bar {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn--outline {
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            border-color: var(--uk-app-border);
+        }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Bank accounts table */
+        .bank-accounts-section {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            background: var(--uk-app-surface-sunken);
+            border-bottom: 1px solid var(--uk-app-border);
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+            vertical-align: middle;
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover { background: var(--uk-app-surface-sunken); }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge--success { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--danger  { background: var(--uk-app-danger-bg);  color: var(--uk-app-danger); }
+        .badge--warning { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+
+        /* Settings form card */
+        .settings-card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .settings-section {
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+        .settings-section:last-child { margin-bottom: 0; }
+
+        .settings-section__title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+            margin-bottom: var(--uk-app-gap-sm);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        /* Form fields */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--uk-app-text-muted);
+        }
+
+        .form-input {
+            height: 36px;
+            padding: 0 10px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+        }
+        .form-input:focus {
+            outline: 2px solid var(--uk-app-primary);
+            outline-offset: 1px;
+            border-color: var(--uk-app-primary);
+        }
+        .form-input:disabled {
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
+        }
+
+        /* Toggle switch */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .toggle-row:last-child { border-bottom: none; }
+
+        .toggle-label {
+            font-size: 13px;
+            color: var(--uk-app-text);
+        }
+
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+        }
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--uk-app-border);
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        .toggle input:checked + .toggle-slider {
+            background-color: var(--uk-app-primary);
+        }
+        .toggle input:checked + .toggle-slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Warning message */
+        .warning-message {
+            font-size: 12px;
+            color: var(--uk-app-warning);
+            margin-top: 4px;
+            display: none;
+        }
+        .warning-message.visible { display: block; }
+
+        /* Error message */
+        .error-message {
+            font-size: 12px;
+            color: var(--uk-app-danger);
+            margin-top: 4px;
+            display: none;
+        }
+        .error-message.visible { display: block; }
+
+        /* Error banner */
+        .error-banner {
+            background: var(--uk-app-danger-bg);
+            border: 1px solid var(--uk-app-danger);
+            border-radius: var(--uk-app-radius-sm);
+            padding: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap);
+            display: none;
+        }
+        .error-banner.visible { display: block; }
+        .error-banner__text { color: var(--uk-app-danger); font-size: 13px; }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--uk-app-success);
+            color: white;
+            padding: var(--uk-app-gap-sm) var(--uk-app-gap);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        .toast.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Skeleton loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+            border-radius: 4px;
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-input {
+            height: 36px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" state="LOADED">
+
+    <!-- Page Header -->
+    <div class="section-header">
+        <div>
+            <h1 class="section-header__title" data-i18n="ACC101_1">Cài đặt tài khoản</h1>
+            <nav class="breadcrumb">
+                <a href="#" data-i18n="ACC101_26">Trang chủ</a>
+                <span>/</span>
+                <a href="#" data-i18n="ACC101_27">Tài khoản</a>
+                <span>/</span>
+                <span data-i18n="ACC101_1">Cài đặt tài khoản</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner" id="error-banner">
+        <span class="error-banner__text" id="error-text"></span>
+    </div>
+
+    <!-- Z-CMD -->
+    <div class="cmd-bar">
+        <button id="btn-save" class="btn btn--primary" type="button" data-i18n="ACC101_14" disabled>Lưu cài đặt</button>
+        <button id="btn-cancel" class="btn btn--outline" type="button" data-i18n="ACC101_15" disabled>Hủy</button>
+    </div>
+
+    <!-- Bank Accounts Section -->
+    <div class="bank-accounts-section">
+        <div class="section-title" data-i18n="ACC101_28">Tài khoản ngân hàng</div>
+        <div class="data-table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th data-i18n="ACC101_29">Số TK</th>
+                        <th data-i18n="ACC101_30">Tên tài khoản</th>
+                        <th data-i18n="ACC101_31">Loại</th>
+                        <th data-i18n="ACC101_32">TK kế toán</th>
+                        <th data-i18n="ACC101_33">Trạng thái</th>
+                        <th data-i18n="ACC101_34">Lần đồng bộ cuối</th>
+                    </tr>
+                </thead>
+                <tbody id="bank-accounts-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Settings Form -->
+    <form id="settings-form" class="settings-form">
+        <!-- Section 1: Limit Settings -->
+        <div class="settings-card">
+            <div class="settings-section">
+                <div class="settings-section__title" data-i18n="ACC101_3">Cài đặt hạn mức</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="daily-deposit-limit" data-i18n="ACC101_4">Hạn mức nạp hàng ngày (VND)</label>
+                        <input type="number" id="daily-deposit-limit" class="form-input" value="1000000000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="daily-withdraw-limit" data-i18n="ACC101_5">Hạn mức rút hàng ngày (VND)</label>
+                        <input type="number" id="daily-withdraw-limit" class="form-input" value="500000000">
+                    </div>
+                </div>
+                <div class="warning-message" id="limit-warning" data-i18n="ACC101_6">Hạn mức rút nên <= 50% hạn mức nạp</div>
+            </div>
+        </div>
+
+        <!-- Section 2: Notification Settings -->
+        <div class="settings-card">
+            <div class="settings-section">
+                <div class="settings-section__title" data-i18n="ACC101_7">Cài đặt thông báo</div>
+
+                <div class="toggle-row">
+                    <span class="toggle-label" data-i18n="ACC101_8">Email khi có tiền vào</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="email-on-deposit" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <span class="toggle-label" data-i18n="ACC101_9">Email khi có tiền ra</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="email-on-withdraw" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <span class="toggle-label" data-i18n="ACC101_10">Email khi số dư thay đổi lớn</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="email-on-large-change">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-group" id="threshold-group" style="margin-top: 12px; display: none;">
+                    <label class="form-label" for="large-balance-threshold" data-i18n="ACC101_11">Ngưỡng thay đổi lớn (VND)</label>
+                    <input type="number" id="large-balance-threshold" class="form-input" value="100000000" style="max-width: 200px;">
+                </div>
+
+                <div class="toggle-row">
+                    <span class="toggle-label" data-i18n="ACC101_12">SMS khi có tiền vào</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="sms-on-deposit">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <span class="toggle-label" data-i18n="ACC101_13">SMS khi có tiền ra</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="sms-on-withdraw">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" data-i18n="ACC101_16">Cài đặt đã được lưu</div>
+</div>
+
+<script>
+/* ====================================================================
+ *  ACC-101 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "ACC101_1": "Cài đặt tài khoản",
+        "ACC101_2": "Tài khoản",
+        "ACC101_3": "Cài đặt hạn mức",
+        "ACC101_4": "Hạn mức nạp hàng ngày (VND)",
+        "ACC101_5": "Hạn mức rút hàng ngày (VND)",
+        "ACC101_6": "Hạn mức rút nên <= 50% hạn mức nạp",
+        "ACC101_7": "Cài đặt thông báo",
+        "ACC101_8": "Email khi có tiền vào",
+        "ACC101_9": "Email khi có tiền ra",
+        "ACC101_10": "Email khi số dư thay đổi lớn",
+        "ACC101_11": "Ngưỡng thay đổi lớn (VND)",
+        "ACC101_12": "SMS khi có tiền vào",
+        "ACC101_13": "SMS khi có tiền ra",
+        "ACC101_14": "Lưu cài đặt",
+        "ACC101_15": "Hủy",
+        "ACC101_16": "Cài đặt đã được lưu",
+        "ACC101_17": "Hạn mức nạp phải lớn hơn 0",
+        "ACC101_18": "Hạn mức rút phải lớn hơn 0",
+        "ACC101_19": "Ngưỡng thông báo phải >= 0",
+        "ACC101_20": "Vượt quá hạn mức hệ thống",
+        "ACC101_21": "Tài khoản không hoạt động — không thể sửa",
+        "ACC101_22": "Đang tải cài đặt...",
+        "ACC101_23": "Không thể tải cài đặt",
+        "ACC101_24": "Không thể lưu cài đặt",
+        "ACC101_25": "VND",
+        "ACC101_26": "Trang chủ",
+        "ACC101_27": "Tài khoản",
+        "ACC101_28": "Tài khoản ngân hàng",
+        "ACC101_29": "Số TK",
+        "ACC101_30": "Tên tài khoản",
+        "ACC101_31": "Loại",
+        "ACC101_32": "TK kế toán",
+        "ACC101_33": "Trạng thái",
+        "ACC101_34": "Lần đồng bộ cuối",
+        "ACC101_35": "Hoạt động",
+        "ACC101_36": "Lỗi"
+    },
+    en: {
+        "ACC101_1": "Account Settings",
+        "ACC101_2": "Account",
+        "ACC101_3": "Limit Settings",
+        "ACC101_4": "Daily Deposit Limit (VND)",
+        "ACC101_5": "Daily Withdrawal Limit (VND)",
+        "ACC101_6": "Withdrawal limit should be <= 50% of deposit limit",
+        "ACC101_7": "Notification Settings",
+        "ACC101_8": "Email on Deposit",
+        "ACC101_9": "Email on Withdrawal",
+        "ACC101_10": "Email on Large Balance Change",
+        "ACC101_11": "Large Change Threshold (VND)",
+        "ACC101_12": "SMS on Deposit",
+        "ACC101_13": "SMS on Withdrawal",
+        "ACC101_14": "Save Settings",
+        "ACC101_15": "Cancel",
+        "ACC101_16": "Settings Saved",
+        "ACC101_17": "Deposit Limit Must Be > 0",
+        "ACC101_18": "Withdrawal Limit Must Be > 0",
+        "ACC101_19": "Alert Threshold Must Be >= 0",
+        "ACC101_20": "Exceeds System Limit",
+        "ACC101_21": "Account Inactive — Cannot Edit",
+        "ACC101_22": "Loading Settings...",
+        "ACC101_23": "Failed to Load Settings",
+        "ACC101_24": "Failed to Save Settings",
+        "ACC101_25": "VND",
+        "ACC101_26": "Home",
+        "ACC101_27": "Account",
+        "ACC101_28": "Bank Accounts",
+        "ACC101_29": "Account No.",
+        "ACC101_30": "Account Name",
+        "ACC101_31": "Type",
+        "ACC101_32": "GL Account",
+        "ACC101_33": "Status",
+        "ACC101_34": "Last Sync",
+        "ACC101_35": "Active",
+        "ACC101_36": "Error"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    getSettings: function() {
+        return {
+            accountId: 'ACC-001',
+            dailyDepositLimit: 1000000000,
+            dailyWithdrawLimit: 500000000,
+            notifications: {
+                emailOnDeposit: true,
+                emailOnWithdraw: true,
+                emailOnLargeBalanceChange: false,
+                largeBalanceThreshold: 100000000,
+                smsOnDeposit: false,
+                smsOnWithdraw: false
+            },
+            updatedAt: '2026-09-30T10:00:00Z'
+        };
+    },
+
+    getBankAccounts: function() {
+        return [
+            { accountNumber: '1234567890', name: 'TK Chinh VND', type: 'TK chinh', glAccount: '1121', status: 'ACTIVE', lastSync: '30/06/2026 10:00' },
+            { accountNumber: '0987654321', name: 'TK Phu VND', type: 'TK phu', glAccount: '1121', status: 'ACTIVE', lastSync: '30/06/2026 10:00' },
+            { accountNumber: '5678901234', name: 'TK USD', type: 'TK ngoai te', glAccount: '1122', status: 'ERROR', lastSync: '28/06/2026 14:23' }
+        ];
+    },
+
+    updateSettings: function(data) {
+        return { success: true, updatedAt: new Date().toISOString() };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showAlert: function(message) { alert(message); },
+    showConfirm: function(message, callback) { callback(confirm(message)); }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadSettings: function(callback) {
+        setTimeout(function() {
+            callback(DomainDataSource.getSettings());
+        }, 500);
+    },
+    loadBankAccounts: function(callback) {
+        setTimeout(function() {
+            callback(DomainDataSource.getBankAccounts());
+        }, 300);
+    },
+    saveSettings: function(data, callback) {
+        setTimeout(function() {
+            callback(DomainDataSource.updateSettings(data));
+        }, 800);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    populateForm: function(data) {
+        document.getElementById('daily-deposit-limit').value = data.dailyDepositLimit;
+        document.getElementById('daily-withdraw-limit').value = data.dailyWithdrawLimit;
+        document.getElementById('email-on-deposit').checked = data.notifications.emailOnDeposit;
+        document.getElementById('email-on-withdraw').checked = data.notifications.emailOnWithdraw;
+        document.getElementById('email-on-large-change').checked = data.notifications.emailOnLargeBalanceChange;
+        document.getElementById('large-balance-threshold').value = data.notifications.largeBalanceThreshold;
+        document.getElementById('sms-on-deposit').checked = data.notifications.smsOnDeposit;
+        document.getElementById('sms-on-withdraw').checked = data.notifications.smsOnWithdraw;
+    },
+
+    renderBankAccounts: function(accounts) {
+        var tbody = document.getElementById('bank-accounts-body');
+        tbody.innerHTML = '';
+        accounts.forEach(function(acc) {
+            var tr = document.createElement('tr');
+            var statusBadge = acc.status === 'ACTIVE'
+                ? '<span class="badge badge--success">&#x2713; ' + i18nGetText('ACC101_35') + '</span>'
+                : '<span class="badge badge--danger">&#x26A0; ' + i18nGetText('ACC101_36') + '</span>';
+            tr.innerHTML = '<td>' + acc.accountNumber + '</td>' +
+                '<td>' + acc.name + '</td>' +
+                '<td>' + acc.type + '</td>' +
+                '<td>' + acc.glAccount + '</td>' +
+                '<td>' + statusBadge + '</td>' +
+                '<td>' + acc.lastSync + '</td>';
+            tbody.appendChild(tr);
+        });
+    },
+
+    showError: function(message) {
+        var banner = document.getElementById('error-banner');
+        var text = document.getElementById('error-text');
+        text.textContent = message;
+        banner.classList.add('visible');
+    },
+
+    hideError: function() {
+        document.getElementById('error-banner').classList.remove('visible');
+    },
+
+    showToast: function(message) {
+        var toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('visible');
+        setTimeout(function() { toast.classList.remove('visible'); }, 3000);
+    },
+
+    setFormDirty: function(isDirty) {
+        document.getElementById('btn-save').disabled = !isDirty;
+        document.getElementById('btn-cancel').disabled = !isDirty;
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    originalData: null,
+    currentData: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        MockService.loadSettings(function(data) {
+            self.currentData = data;
+            self.originalData = JSON.parse(JSON.stringify(data));
+            ComponentFactory.populateForm(data);
+            self.state = 'LOADED';
+            ComponentFactory.setFormDirty(false);
+        });
+
+        MockService.loadBankAccounts(function(accounts) {
+            ComponentFactory.renderBankAccounts(accounts);
+        });
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // All form inputs trigger dirty state
+        var inputs = document.querySelectorAll('#settings-form input');
+        inputs.forEach(function(input) {
+            input.addEventListener('change', function() { self._onFormChange(); });
+        });
+
+        // Toggle for large balance change shows/hides threshold
+        document.getElementById('email-on-large-change').addEventListener('change', function() {
+            var thresholdGroup = document.getElementById('threshold-group');
+            thresholdGroup.style.display = this.checked ? 'block' : 'none';
+            self._onFormChange();
+        });
+
+        // Save button
+        document.getElementById('btn-save').addEventListener('click', function() {
+            self._save();
+        });
+
+        // Cancel button
+        document.getElementById('btn-cancel').addEventListener('click', function() {
+            self._cancel();
+        });
+    },
+
+    _onFormChange: function() {
+        this.state = 'DIRTY';
+        ComponentFactory.setFormDirty(true);
+        this._validateForm();
+    },
+
+    _validateForm: function() {
+        var depositLimit = parseInt(document.getElementById('daily-deposit-limit').value) || 0;
+        var withdrawLimit = parseInt(document.getElementById('daily-withdraw-limit').value) || 0;
+        var warningEl = document.getElementById('limit-warning');
+
+        // INV-SET-003: withdraw should be <= 50% of deposit
+        if (withdrawLimit > depositLimit * 0.5 && depositLimit > 0) {
+            warningEl.classList.add('visible');
+        } else {
+            warningEl.classList.remove('visible');
+        }
+    },
+
+    _save: function() {
+        var self = this;
+        this.state = 'SAVING';
+        ComponentFactory.hideError();
+
+        var data = {
+            dailyDepositLimit: parseInt(document.getElementById('daily-deposit-limit').value),
+            dailyWithdrawLimit: parseInt(document.getElementById('daily-withdraw-limit').value),
+            notifications: {
+                emailOnDeposit: document.getElementById('email-on-deposit').checked,
+                emailOnWithdraw: document.getElementById('email-on-withdraw').checked,
+                emailOnLargeBalanceChange: document.getElementById('email-on-large-change').checked,
+                largeBalanceThreshold: parseInt(document.getElementById('large-balance-threshold').value) || 0,
+                smsOnDeposit: document.getElementById('sms-on-deposit').checked,
+                smsOnWithdraw: document.getElementById('sms-on-withdraw').checked
+            }
+        };
+
+        MockService.saveSettings(data, function(result) {
+            if (result.success) {
+                self.state = 'SAVED';
+                self.originalData = data;
+                ComponentFactory.showToast(i18nGetText('ACC101_16'));
+                ComponentFactory.setFormDirty(false);
+                self.state = 'LOADED';
+            } else {
+                self.state = 'ERROR';
+                ComponentFactory.showError(i18nGetText('ACC101_24'));
+            }
+        });
+    },
+
+    _cancel: function() {
+        if (this.originalData) {
+            ComponentFactory.populateForm(this.originalData);
+        }
+        this.state = 'LOADED';
+        ComponentFactory.setFormDirty(false);
+        ComponentFactory.hideError();
+    }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

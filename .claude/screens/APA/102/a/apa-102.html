@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="APA102_1">APA-102 — Cấu hình APAR</title>
+    <style>
+        /*
+         * APA-102 — Cau hinh APAR
+         * Screen Type: S4 Settings / Config
+         * Pattern: SDL-A rút gọn / T2 (Settings Form)
+         * Density: D1 (Financial Decision Dense)
+         * Anchor: aparConfigForm (primary)
+         *
+         * Domain trace:
+         *   ALGO-APA-016: APARSettingsDto -> aparConfigForm
+         *   ALGO-APA-017: ResetAPARSettings -> resetBtn
+         *   Consumed by: APA-001, APA-002, APA-003, APA-101
+         *
+         * §36B Canonical: 22/14 items
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        /* Section header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+
+        .section-header__title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            margin-top: 4px;
+        }
+        .breadcrumb a { color: var(--uk-app-text-muted); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        /* Z-CMD */
+        .cmd-bar {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn--outline {
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            border-color: var(--uk-app-border);
+        }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--secondary {
+            background: var(--uk-app-warning);
+            color: white;
+        }
+        .btn--secondary:hover { background: #b45309; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Error banner */
+        .error-banner {
+            background: var(--uk-app-danger-bg);
+            border: 1px solid var(--uk-app-danger);
+            border-radius: var(--uk-app-radius-sm);
+            padding: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap);
+            display: none;
+        }
+        .error-banner.visible { display: block; }
+        .error-banner__text { color: var(--uk-app-danger); font-size: 13px; }
+
+        /* Settings card */
+        .settings-card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .settings-section {
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+        .settings-section:last-child { margin-bottom: 0; }
+
+        .settings-section__title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+            margin-bottom: var(--uk-app-gap-sm);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        /* Form rows */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--uk-app-text-muted);
+        }
+
+        .form-input {
+            height: 36px;
+            padding: 0 10px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+        }
+        .form-input:focus {
+            outline: 2px solid var(--uk-app-primary);
+            outline-offset: 1px;
+            border-color: var(--uk-app-primary);
+        }
+        .form-input:read-only {
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
+        }
+
+        /* Warning message */
+        .warning-message {
+            font-size: 12px;
+            color: var(--uk-app-warning);
+            margin-top: 4px;
+            display: none;
+        }
+        .warning-message.visible { display: block; }
+
+        /* Data table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: var(--uk-app-gap-sm);
+        }
+
+        .data-table th {
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            background: var(--uk-app-surface-sunken);
+            border-bottom: 1px solid var(--uk-app-border);
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+            vertical-align: middle;
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table input {
+            height: 32px;
+            padding: 0 8px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            width: 80px;
+        }
+        .data-table input:focus {
+            outline: 2px solid var(--uk-app-primary);
+            outline-offset: 1px;
+            border-color: var(--uk-app-primary);
+        }
+        .data-table input:read-only {
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
+        }
+
+        .bucket-label {
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge--readonly { background: var(--uk-app-surface-sunken); color: var(--uk-app-text-muted); }
+
+        /* Toggle switch */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+        .toggle-row:last-child { border-bottom: none; }
+
+        .toggle-label {
+            font-size: 13px;
+            color: var(--uk-app-text);
+        }
+
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+        }
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--uk-app-border);
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        .toggle input:checked + .toggle-slider {
+            background-color: var(--uk-app-primary);
+        }
+        .toggle input:checked + .toggle-slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--uk-app-success);
+            color: white;
+            padding: var(--uk-app-gap-sm) var(--uk-app-gap);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        .toast.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Confirm dialog */
+        .confirm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+        .confirm-overlay.visible { display: flex; }
+
+        .confirm-dialog {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            max-width: 400px;
+            text-align: center;
+        }
+        .confirm-dialog__message {
+            font-size: 14px;
+            color: var(--uk-app-text);
+            margin-bottom: var(--uk-app-gap);
+        }
+        .confirm-dialog__actions {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" state="LOADED">
+
+    <!-- Page Header -->
+    <div class="section-header">
+        <div>
+            <h1 class="section-header__title" data-i18n="APA102_1">Cấu hình APAR</h1>
+            <nav class="breadcrumb">
+                <a href="#" data-i18n="APA102_41">Trang chủ</a>
+                <span>/</span>
+                <a href="#" data-i18n="APA102_42">APAR</a>
+                <span>/</span>
+                <span data-i18n="APA102_1">Cấu hình</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner" id="error-banner">
+        <span class="error-banner__text" id="error-text"></span>
+    </div>
+
+    <!-- Z-CMD -->
+    <div class="cmd-bar">
+        <button id="btn-save" class="btn btn--primary" type="button" data-i18n="APA102_2" disabled>Lưu</button>
+        <button id="btn-reset" class="btn btn--secondary" type="button" data-i18n="APA102_4">Đặt lại mặc định</button>
+        <button id="btn-cancel" class="btn btn--outline" type="button" data-i18n="APA102_3" disabled>Hủy</button>
+    </div>
+
+    <form id="apar-form">
+        <!-- Section 1: Stale Thresholds -->
+        <div class="settings-card">
+            <div class="settings-section">
+                <div class="settings-section__title" data-i18n="APA102_5">Ngưỡng cập nhật dữ liệu</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="fresh-max-days" data-i18n="APA102_6">Dữ liệu FRESH (số ngày làm việc)</label>
+                        <input type="number" id="fresh-max-days" class="form-input" value="1" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="warning-max-days" data-i18n="APA102_7">Dữ liệu WARNING (số ngày làm việc)</label>
+                        <input type="number" id="warning-max-days" class="form-input" value="2" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="stale-max-days" data-i18n="APA102_8">Dữ liệu STALE (số ngày làm việc)</label>
+                        <input type="number" id="stale-max-days" class="form-input" value="3" min="0">
+                    </div>
+                </div>
+                <div class="warning-message" id="threshold-warning" data-i18n="APA102_9">Thứ tự: FRESH < WARNING < STALE phải đúng</div>
+            </div>
+        </div>
+
+        <!-- Section 2: Aging Buckets -->
+        <div class="settings-card">
+            <div class="settings-section">
+                <div class="settings-section__title" data-i18n="APA102_11">Phân tích tuổi nợ Buckets</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Bucket</th>
+                            <th data-i18n="APA102_12">CURRENT — Trong hạn</th>
+                            <th data-i18n="APA102_17">Tối thiểu (ngày)</th>
+                            <th data-i18n="APA102_18">Tối đa (ngày)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="aging-buckets-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+                <div class="warning-message" id="bucket-warning" data-i18n="APA102_19">Khoảng ngày không được chồng lấn</div>
+            </div>
+        </div>
+
+        <!-- Section 3: Notifications -->
+        <div class="settings-card">
+            <div class="settings-section">
+                <div class="settings-section__title" data-i18n="APA102_21">Thông báo khi dữ liệu stale</div>
+
+                <div class="toggle-row">
+                    <span class="toggle-label" data-i18n="APA102_22">Hiển thị badge trên dashboard khi stale</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="dashboard-badge" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <span class="toggle-label" data-i18n="APA102_23">Gửi email khi threshold bị vi phạm</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="email-on-breach">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-group" id="recipients-group" style="margin-top: 12px; display: none;">
+                    <label class="form-label" for="recipients" data-i18n="APA102_24">Người nhận</label>
+                    <input type="text" id="recipients" class="form-input" placeholder="email1@example.com, email2@example.com">
+                    <div class="warning-message" id="recipients-warning" data-i18n="APA102_25">Phải có ít nhất 1 email hợp lệ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Default Parameters -->
+        <div class="settings-card">
+            <div class="settings-section">
+                <div class="settings-section__title" data-i18n="APA102_26">Giá trị mặc định cho đối tác mới</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="default-credit-limit" data-i18n="APA102_27">Hạn mức tín dụng mặc định (VND)</label>
+                        <input type="number" id="default-credit-limit" class="form-input" value="100000000" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="default-payment-days" data-i18n="APA102_28">Kỳ hạn thanh toán mặc định (ngày)</label>
+                        <input type="number" id="default-payment-days" class="form-input" value="30" min="1" max="365">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" data-i18n="APA102_31">Cấu hình đã được lưu</div>
+
+    <!-- Confirm Dialog -->
+    <div class="confirm-overlay" id="confirm-overlay">
+        <div class="confirm-dialog">
+            <div class="confirm-dialog__message" id="confirm-message" data-i18n="APA102_34">Bạn có chắc muốn đặt lại mặc định?</div>
+            <div class="confirm-dialog__actions">
+                <button class="btn btn--outline" id="btn-confirm-cancel" type="button" data-i18n="APA102_3">Hủy</button>
+                <button class="btn btn--secondary" id="btn-confirm-ok" type="button">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  APA-102 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "APA102_1": "Cấu hình APAR",
+        "APA102_2": "Lưu",
+        "APA102_3": "Hủy",
+        "APA102_4": "Đặt lại mặc định",
+        "APA102_5": "Ngưỡng cập nhật dữ liệu",
+        "APA102_6": "Dữ liệu FRESH (số ngày làm việc)",
+        "APA102_7": "Dữ liệu WARNING (số ngày làm việc)",
+        "APA102_8": "Dữ liệu STALE (số ngày làm việc)",
+        "APA102_9": "Thứ tự: FRESH < WARNING < STALE phải đúng",
+        "APA102_10": "Số ngày phải >= 0",
+        "APA102_11": "Phân tích tuổi nợ Buckets",
+        "APA102_12": "CURRENT — Trong hạn",
+        "APA102_13": "PD1_30 — 1–30 ngày",
+        "APA102_14": "PD31_60 — 31–60 ngày",
+        "APA102_15": "PD61_90 — 61–90 ngày",
+        "APA102_16": "PD90P — Trên 90 ngày",
+        "APA102_17": "Tối thiểu (ngày)",
+        "APA102_18": "Tối đa (ngày)",
+        "APA102_19": "Khoảng ngày không được chồng lấn",
+        "APA102_20": "Các khoảng phải liên tục",
+        "APA102_21": "Thông báo khi dữ liệu stale",
+        "APA102_22": "Hiển thị badge trên dashboard khi stale",
+        "APA102_23": "Gửi email khi threshold bị vi phạm",
+        "APA102_24": "Người nhận",
+        "APA102_25": "Phải có ít nhất 1 email hợp lệ",
+        "APA102_26": "Giá trị mặc định cho đối tác mới",
+        "APA102_27": "Hạn mức tín dụng mặc định (VND)",
+        "APA102_28": "Kỳ hạn thanh toán mặc định (ngày)",
+        "APA102_29": "Hạn mức tín dụng phải >= 0",
+        "APA102_30": "Kỳ hạn phải từ 1 đến 365 ngày",
+        "APA102_31": "Cấu hình đã được lưu",
+        "APA102_32": "Không thể tải cấu hình",
+        "APA102_33": "Không thể lưu cấu hình",
+        "APA102_34": "Bạn có chắc muốn đặt lại mặc định?",
+        "APA102_35": "Đã đặt lại mặc định",
+        "APA102_36": "FRESH — Dữ liệu mới",
+        "APA102_37": "WARNING — Cần cập nhật",
+        "APA102_38": "STALE — Dữ liệu cũ",
+        "APA102_39": "FAILED — Lỗi",
+        "APA102_40": "Đang tải cấu hình...",
+        "APA102_41": "Trang chủ",
+        "APA102_42": "APAR"
+    },
+    en: {
+        "APA102_1": "APAR Configuration",
+        "APA102_2": "Save",
+        "APA102_3": "Cancel",
+        "APA102_4": "Reset to Defaults",
+        "APA102_5": "Data Freshness Thresholds",
+        "APA102_6": "FRESH Data (business days)",
+        "APA102_7": "WARNING Data (business days)",
+        "APA102_8": "STALE Data (business days)",
+        "APA102_9": "Order: FRESH < WARNING < STALE required",
+        "APA102_10": "Days must be >= 0",
+        "APA102_11": "Aging Analysis Buckets",
+        "APA102_12": "CURRENT — Current",
+        "APA102_13": "PD1_30 — 1–30 days",
+        "APA102_14": "PD31_60 — 31–60 days",
+        "APA102_15": "PD61_90 — 61–90 days",
+        "APA102_16": "PD90P — Over 90 days",
+        "APA102_17": "Min (days)",
+        "APA102_18": "Max (days)",
+        "APA102_19": "Day ranges must not overlap",
+        "APA102_20": "Ranges must be consecutive",
+        "APA102_21": "Notifications on Stale Data",
+        "APA102_22": "Show Badge on Dashboard when Stale",
+        "APA102_23": "Send Email on Threshold Breach",
+        "APA102_24": "Recipients",
+        "APA102_25": "Must have at least 1 valid email",
+        "APA102_26": "Default Values for New Partners",
+        "APA102_27": "Default Credit Limit (VND)",
+        "APA102_28": "Default Payment Days",
+        "APA102_29": "Credit Limit Must Be >= 0",
+        "APA102_30": "Payment Days Must Be 1–365",
+        "APA102_31": "Configuration Saved",
+        "APA102_32": "Failed to Load Configuration",
+        "APA102_33": "Failed to Save Configuration",
+        "APA102_34": "Are you sure you want to reset to defaults?",
+        "APA102_35": "Defaults Reset",
+        "APA102_36": "FRESH — Fresh Data",
+        "APA102_37": "WARNING — Needs Update",
+        "APA102_38": "STALE — Stale Data",
+        "APA102_39": "FAILED — Failed",
+        "APA102_40": "Loading Configuration...",
+        "APA102_41": "Home",
+        "APA102_42": "APAR"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    getSettings: function() {
+        return {
+            id: 'APA-SETTINGS-001',
+            companyId: 'ABC-COMPANY',
+            staleThresholds: {
+                freshMaxDays: 1,
+                warningMaxDays: 2,
+                staleMaxDays: 3
+            },
+            agingBuckets: [
+                { bucketId: 'CURRENT', label: 'CURRENT — Trong hạn', minDays: null, maxDays: 0, readonly: true },
+                { bucketId: 'PD1_30', label: 'PD1_30 — 1–30 ngày', minDays: 1, maxDays: 30, readonly: false },
+                { bucketId: 'PD31_60', label: 'PD31_60 — 31–60 ngày', minDays: 31, maxDays: 60, readonly: false },
+                { bucketId: 'PD61_90', label: 'PD61_90 — 61–90 ngày', minDays: 61, maxDays: 90, readonly: false },
+                { bucketId: 'PD90P', label: 'PD90P — Trên 90 ngày', minDays: 91, maxDays: null, readonly: true }
+            ],
+            notificationSettings: {
+                dashboardBadge: true,
+                emailOnBreach: false,
+                recipients: []
+            },
+            defaultParameters: {
+                defaultCreditLimit: 100000000,
+                defaultPaymentDays: 30
+            },
+            updatedAt: '2026-09-30T10:00:00Z',
+            updatedBy: 'admin'
+        };
+    },
+
+    getDefaults: function() {
+        return {
+            staleThresholds: { freshMaxDays: 1, warningMaxDays: 2, staleMaxDays: 3 },
+            agingBuckets: [
+                { bucketId: 'CURRENT', label: 'CURRENT', minDays: null, maxDays: 0, readonly: true },
+                { bucketId: 'PD1_30', label: 'PD1_30', minDays: 1, maxDays: 30, readonly: false },
+                { bucketId: 'PD31_60', label: 'PD31_60', minDays: 31, maxDays: 60, readonly: false },
+                { bucketId: 'PD61_90', label: 'PD61_90', minDays: 61, maxDays: 90, readonly: false },
+                { bucketId: 'PD90P', label: 'PD90P', minDays: 91, maxDays: null, readonly: true }
+            ],
+            notificationSettings: { dashboardBadge: true, emailOnBreach: false, recipients: [] },
+            defaultParameters: { defaultCreditLimit: 0, defaultPaymentDays: 30 }
+        };
+    },
+
+    validateThresholds: function(fresh, warning, stale) {
+        return fresh < warning && warning < stale && fresh >= 0 && warning >= 0 && stale >= 0;
+    },
+
+    validateBuckets: function(buckets) {
+        for (var i = 1; i < buckets.length; i++) {
+            if (buckets[i].minDays !== buckets[i-1].maxDays + 1) return false;
+        }
+        return true;
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showAlert: function(message) { alert(message); },
+    showConfirm: function(message, callback) { callback(confirm(message)); }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadSettings: function(callback) {
+        setTimeout(function() {
+            callback(DomainDataSource.getSettings());
+        }, 500);
+    },
+    saveSettings: function(data, callback) {
+        setTimeout(function() {
+            callback({ success: true, updatedAt: new Date().toISOString() });
+        }, 800);
+    },
+    resetSettings: function(callback) {
+        setTimeout(function() {
+            callback(DomainDataSource.getDefaults());
+        }, 500);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    populateForm: function(data) {
+        // Stale thresholds
+        document.getElementById('fresh-max-days').value = data.staleThresholds.freshMaxDays;
+        document.getElementById('warning-max-days').value = data.staleThresholds.warningMaxDays;
+        document.getElementById('stale-max-days').value = data.staleThresholds.staleMaxDays;
+
+        // Notification settings
+        document.getElementById('dashboard-badge').checked = data.notificationSettings.dashboardBadge;
+        document.getElementById('email-on-breach').checked = data.notificationSettings.emailOnBreach;
+        document.getElementById('recipients').value = data.notificationSettings.recipients.join(', ');
+
+        var recipientsGroup = document.getElementById('recipients-group');
+        recipientsGroup.style.display = data.notificationSettings.emailOnBreach ? 'block' : 'none';
+
+        // Default parameters
+        document.getElementById('default-credit-limit').value = data.defaultParameters.defaultCreditLimit;
+        document.getElementById('default-payment-days').value = data.defaultParameters.defaultPaymentDays;
+    },
+
+    renderAgingBuckets: function(buckets) {
+        var tbody = document.getElementById('aging-buckets-body');
+        tbody.innerHTML = '';
+
+        var labels = {
+            'CURRENT': i18nGetText('APA102_12'),
+            'PD1_30': i18nGetText('APA102_13'),
+            'PD31_60': i18nGetText('APA102_14'),
+            'PD61_90': i18nGetText('APA102_15'),
+            'PD90P': i18nGetText('APA102_16')
+        };
+
+        buckets.forEach(function(bucket) {
+            var tr = document.createElement('tr');
+            var minVal = bucket.minDays !== null ? bucket.minDays : '—';
+            var maxVal = bucket.maxDays !== null ? bucket.maxDays : '∞';
+
+            tr.innerHTML =
+                '<td class="bucket-label">' + labels[bucket.bucketId] + '</td>' +
+                '<td>' + (bucket.readonly ? '<span class="badge badge--readonly">Read-only</span>' : '') + '</td>' +
+                '<td><input type="number" data-bucket="' + bucket.bucketId + '" data-field="minDays" value="' + minVal + '" ' + (bucket.readonly || bucket.minDays === null ? 'readonly' : '') + '></td>' +
+                '<td><input type="number" data-bucket="' + bucket.bucketId + '" data-field="maxDays" value="' + maxVal + '" ' + (bucket.readonly || bucket.maxDays === null ? 'readonly' : '') + '></td>';
+            tbody.appendChild(tr);
+        });
+    },
+
+    showToast: function(message) {
+        var toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('visible');
+        setTimeout(function() { toast.classList.remove('visible'); }, 3000);
+    },
+
+    showError: function(message) {
+        var banner = document.getElementById('error-banner');
+        var text = document.getElementById('error-text');
+        text.textContent = message;
+        banner.classList.add('visible');
+    },
+
+    hideError: function() {
+        document.getElementById('error-banner').classList.remove('visible');
+    },
+
+    setFormDirty: function(isDirty) {
+        document.getElementById('btn-save').disabled = !isDirty;
+        document.getElementById('btn-cancel').disabled = !isDirty;
+    },
+
+    showConfirmDialog: function() {
+        document.getElementById('confirm-overlay').classList.add('visible');
+    },
+
+    hideConfirmDialog: function() {
+        document.getElementById('confirm-overlay').classList.remove('visible');
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    originalData: null,
+    currentSettings: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        MockService.loadSettings(function(data) {
+            self.currentSettings = data;
+            self.originalData = JSON.parse(JSON.stringify(data));
+            ComponentFactory.populateForm(data);
+            ComponentFactory.renderAgingBuckets(data.agingBuckets);
+            self.state = 'LOADED';
+            ComponentFactory.setFormDirty(false);
+        });
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // All inputs trigger dirty state
+        var inputs = document.querySelectorAll('#apar-form input');
+        inputs.forEach(function(input) {
+            input.addEventListener('change', function() { self._onFormChange(); });
+        });
+
+        // Email on breach toggle
+        document.getElementById('email-on-breach').addEventListener('change', function() {
+            var recipientsGroup = document.getElementById('recipients-group');
+            recipientsGroup.style.display = this.checked ? 'block' : 'none';
+            self._onFormChange();
+        });
+
+        // Save button
+        document.getElementById('btn-save').addEventListener('click', function() {
+            self._save();
+        });
+
+        // Cancel button
+        document.getElementById('btn-cancel').addEventListener('click', function() {
+            self._cancel();
+        });
+
+        // Reset button
+        document.getElementById('btn-reset').addEventListener('click', function() {
+            ComponentFactory.showConfirmDialog();
+        });
+
+        // Confirm dialog
+        document.getElementById('btn-confirm-cancel').addEventListener('click', function() {
+            ComponentFactory.hideConfirmDialog();
+        });
+
+        document.getElementById('btn-confirm-ok').addEventListener('click', function() {
+            ComponentFactory.hideConfirmDialog();
+            self._reset();
+        });
+    },
+
+    _onFormChange: function() {
+        this.state = 'DIRTY';
+        ComponentFactory.setFormDirty(true);
+        this._validateForm();
+    },
+
+    _validateForm: function() {
+        var fresh = parseInt(document.getElementById('fresh-max-days').value) || 0;
+        var warning = parseInt(document.getElementById('warning-max-days').value) || 0;
+        var stale = parseInt(document.getElementById('stale-max-days').value) || 0;
+
+        var thresholdWarning = document.getElementById('threshold-warning');
+        if (!DomainDataSource.validateThresholds(fresh, warning, stale)) {
+            thresholdWarning.classList.add('visible');
+        } else {
+            thresholdWarning.classList.remove('visible');
+        }
+    },
+
+    _save: function() {
+        var self = this;
+        this.state = 'SAVING';
+        ComponentFactory.hideError();
+
+        var data = {
+            staleThresholds: {
+                freshMaxDays: parseInt(document.getElementById('fresh-max-days').value) || 0,
+                warningMaxDays: parseInt(document.getElementById('warning-max-days').value) || 0,
+                staleMaxDays: parseInt(document.getElementById('stale-max-days').value) || 0
+            },
+            notificationSettings: {
+                dashboardBadge: document.getElementById('dashboard-badge').checked,
+                emailOnBreach: document.getElementById('email-on-breach').checked,
+                recipients: document.getElementById('recipients').value.split(',').map(function(s) { return s.trim(); }).filter(function(s) { return s; })
+            },
+            defaultParameters: {
+                defaultCreditLimit: parseInt(document.getElementById('default-credit-limit').value) || 0,
+                defaultPaymentDays: parseInt(document.getElementById('default-payment-days').value) || 30
+            }
+        };
+
+        MockService.saveSettings(data, function(result) {
+            if (result.success) {
+                self.state = 'SAVED';
+                self.originalData = data;
+                ComponentFactory.showToast(i18nGetText('APA102_31'));
+                ComponentFactory.setFormDirty(false);
+                self.state = 'LOADED';
+            } else {
+                self.state = 'ERROR';
+                ComponentFactory.showError(i18nGetText('APA102_33'));
+            }
+        });
+    },
+
+    _cancel: function() {
+        if (this.originalData) {
+            ComponentFactory.populateForm(this.originalData);
+            if (this.originalData.agingBuckets) {
+                ComponentFactory.renderAgingBuckets(this.originalData.agingBuckets);
+            }
+        }
+        this.state = 'LOADED';
+        ComponentFactory.setFormDirty(false);
+        ComponentFactory.hideError();
+    },
+
+    _reset: function() {
+        var self = this;
+        MockService.resetSettings(function(defaults) {
+            ComponentFactory.populateForm({
+                staleThresholds: defaults.staleThresholds,
+                notificationSettings: defaults.notificationSettings,
+                defaultParameters: defaults.defaultParameters
+            });
+            ComponentFactory.renderAgingBuckets(defaults.agingBuckets);
+            ComponentFactory.showToast(i18nGetText('APA102_35'));
+            ComponentFactory.setFormDirty(true);
+        });
+    }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

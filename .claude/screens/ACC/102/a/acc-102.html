@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="ACC102_1">ACC-102 — Chi tiết giao dịch</title>
+    <style>
+        /*
+         * ACC-102 — Chi tiet giao dich
+         * Screen Type: S3 Detail
+         * Pattern: SDL-A / T1 (Read-only Detail)
+         * Density: D1 (Financial Decision Dense)
+         * Anchor: transactionDetail (primary)
+         *
+         * Domain trace:
+         *   ALGO-001: TransactionDetailDto -> transactionDetail
+         *   Balance reconciliation: balanceAfter = balanceBefore + amount (INV-TXN-V-004)
+         *
+         * §36B Canonical: 24/13 items
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        /* Section header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+
+        .section-header__title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            margin-top: 4px;
+        }
+        .breadcrumb a { color: var(--uk-app-text-muted); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        /* Z-CMD */
+        .cmd-bar {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn--outline {
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            border-color: var(--uk-app-border);
+        }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+
+        /* Detail card */
+        .detail-card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            overflow: hidden;
+        }
+
+        /* Card header with badges */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--uk-app-card-pad);
+            background: var(--uk-app-surface-sunken);
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge--completed { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--pending  { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--failed   { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+        .badge--deposit { background: var(--uk-app-info-bg); color: var(--uk-app-info); }
+        .badge--withdraw { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+
+        /* Card body */
+        .card-body {
+            padding: var(--uk-app-card-pad);
+        }
+
+        /* Sections */
+        .detail-section {
+            margin-bottom: var(--uk-app-gap-lg);
+        }
+        .detail-section:last-child { margin-bottom: 0; }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--uk-app-text-muted);
+            margin-bottom: var(--uk-app-gap-sm);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        /* Detail rows */
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--uk-app-border);
+        }
+        .detail-row:last-child { border-bottom: none; }
+
+        .detail-label {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+            flex-shrink: 0;
+        }
+
+        .detail-value {
+            font-size: 13px;
+            color: var(--uk-app-text);
+            text-align: right;
+            word-break: break-all;
+        }
+
+        .detail-value--mono {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+        }
+
+        .detail-value--positive { color: var(--uk-app-success); font-weight: 600; }
+        .detail-value--negative { color: var(--uk-app-danger); font-weight: 600; }
+
+        /* Amount card */
+        .amount-card {
+            background: var(--uk-app-surface-sunken);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            padding: var(--uk-app-gap);
+            text-align: center;
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .amount-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--uk-app-success);
+            margin-bottom: 4px;
+        }
+        .amount-value--negative { color: var(--uk-app-danger); }
+        .amount-label {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+        }
+
+        /* Balance reconciliation */
+        .balance-check {
+            background: var(--uk-app-success-bg);
+            border: 1px solid var(--uk-app-success);
+            border-radius: var(--uk-app-radius-sm);
+            padding: var(--uk-app-gap-sm);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: var(--uk-app-gap);
+        }
+        .balance-check__icon { color: var(--uk-app-success); }
+        .balance-check__text { font-size: 13px; color: var(--uk-app-success); }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 4px;
+            bottom: 4px;
+            width: 2px;
+            background: var(--uk-app-border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--uk-app-gap);
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-dot {
+            position: absolute;
+            left: -24px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--uk-app-surface);
+            border: 2px solid var(--uk-app-primary);
+        }
+        .timeline-dot--done {
+            background: var(--uk-app-success);
+            border-color: var(--uk-app-success);
+        }
+        .timeline-dot--current {
+            background: var(--uk-app-primary);
+            border-color: var(--uk-app-primary);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+            50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+        }
+
+        .timeline-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+            margin-bottom: 2px;
+        }
+
+        .timeline-time {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+        }
+
+        /* Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+            border-radius: 4px;
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-row { height: 20px; margin: 8px 0; }
+        .skeleton-amount { height: 40px; width: 150px; margin: 0 auto; }
+
+        /* Error state */
+        .error-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .error-state__icon { font-size: 48px; color: var(--uk-app-danger); margin-bottom: var(--uk-app-gap); }
+        .error-state__message { font-size: 14px; color: var(--uk-app-text); margin-bottom: var(--uk-app-gap); }
+    </style>
+</head>
+<body>
+<div class="container" id="app" state="LOADED">
+
+    <!-- Page Header -->
+    <div class="section-header">
+        <div>
+            <h1 class="section-header__title" data-i18n="ACC102_1">Chi tiết giao dịch</h1>
+            <nav class="breadcrumb">
+                <a href="#" data-i18n="ACC102_34">Trang chủ</a>
+                <span>/</span>
+                <a href="#" data-i18n="ACC102_35">Quay lại danh sách</a>
+                <span>/</span>
+                <span data-i18n="ACC102_1">Chi tiết giao dịch</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Z-CMD -->
+    <div class="cmd-bar">
+        <button id="btn-back" class="btn btn--outline" type="button">
+            <span>&#x2190;</span>
+            <span data-i18n="ACC102_33">Quay lại</span>
+        </button>
+    </div>
+
+    <!-- Detail Card -->
+    <div class="detail-card" id="detail-card">
+        <!-- Header -->
+        <div class="card-header">
+            <span class="card-title" id="transaction-id">GD-001</span>
+            <div class="badges">
+                <span class="badge badge--deposit" id="type-badge" data-i18n="ACC102_9">Nạp tiền</span>
+                <span class="badge badge--completed" id="status-badge" data-i18n="ACC102_6">Đã hoàn thành</span>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+            <!-- Amount Section -->
+            <div class="detail-section">
+                <div class="amount-card">
+                    <div class="amount-value" id="amount-value">+50.000.000</div>
+                    <div class="amount-label" data-i18n="ACC102_16">Số tiền</div>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_17">Phí giao dịch</span>
+                    <span class="detail-value" id="fee-value">0 VND</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_18">Thực nhận</span>
+                    <span class="detail-value detail-value--positive" id="net-amount-value">+50.000.000 VND</span>
+                </div>
+            </div>
+
+            <!-- Identity Section -->
+            <div class="detail-section">
+                <div class="section-title" data-i18n="ACC102_36">Thông tin giao dịch</div>
+
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_2">Mã giao dịch</span>
+                    <span class="detail-value detail-value--mono" id="transaction-id-detail">GD-001</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_3">Mã tham chiếu</span>
+                    <span class="detail-value detail-value--mono" id="reference">NAP-001</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_15">Tài khoản</span>
+                    <span class="detail-value" id="account-number">1234567890 (TK Chinh VND)</span>
+                </div>
+            </div>
+
+            <!-- Balance Section -->
+            <div class="detail-section">
+                <div class="section-title" data-i18n="ACC102_37">Số dư</div>
+
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_19">Số dư trước</span>
+                    <span class="detail-value" id="balance-before">138.500.000 VND</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_16">Số tiền</span>
+                    <span class="detail-value detail-value--positive" id="balance-amount">+50.000.000 VND</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_20">Số dư sau</span>
+                    <span class="detail-value" id="balance-after">188.500.000 VND</span>
+                </div>
+
+                <div class="balance-check">
+                    <span class="balance-check__icon">&#x2714;</span>
+                    <span class="balance-check__text" data-i18n="ACC102_21">Số dư reconcile đúng</span>
+                </div>
+            </div>
+
+            <!-- Bank Section -->
+            <div class="detail-section">
+                <div class="section-title" data-i18n="ACC102_22">Thông tin ngân hàng</div>
+
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_24">Ngân hàng</span>
+                    <span class="detail-value" id="bank-name">Vietcombank</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_38">Mã ngân hàng</span>
+                    <span class="detail-value detail-value--mono" id="bank-code">VCB</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_23">Mã giao dịch NH</span>
+                    <span class="detail-value detail-value--mono" id="bank-transaction-id">NH-20260630-001</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label" data-i18n="ACC102_27">Phương thức</span>
+                    <span class="detail-value" id="payment-method">Chuyển khoản</span>
+                </div>
+            </div>
+
+            <!-- Timeline Section -->
+            <div class="detail-section">
+                <div class="section-title" data-i18n="ACC102_29">Dòng thời gian</div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot timeline-dot--done"></div>
+                        <div class="timeline-label" data-i18n="ACC102_39">Tạo giao dịch</div>
+                        <div class="timeline-time" id="created-at">30/06/2026 08:00:00</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot timeline-dot--done"></div>
+                        <div class="timeline-label" data-i18n="ACC102_40">Xử lý</div>
+                        <div class="timeline-time" id="processed-at">30/06/2026 08:15:00</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot timeline-dot--done"></div>
+                        <div class="timeline-label" data-i18n="ACC102_41">Hoàn thành</div>
+                        <div class="timeline-time" id="completed-at">30/06/2026 08:30:00</div>
+                    </div>
+                </div>
+
+                <div class="detail-row" style="margin-top: 12px;">
+                    <span class="detail-label" data-i18n="ACC102_30">Thời gian xử lý</span>
+                    <span class="detail-value" id="duration">30 phút</span>
+                </div>
+            </div>
+
+            <!-- Description Section -->
+            <div class="detail-section">
+                <div class="section-title" data-i18n="ACC102_28">Mô tả</div>
+                <div class="detail-row">
+                    <span class="detail-value" id="description" style="text-align:left">Thanh toan tu khach hang ABC</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error State (hidden by default) -->
+    <div class="detail-card" id="error-state" style="display:none">
+        <div class="error-state">
+            <div class="error-state__icon">&#x26A0;</div>
+            <div class="error-state__message" id="error-message" data-i18n="ACC102_31">Không tìm thấy giao dịch</div>
+            <button class="btn btn--outline" id="btn-retry" type="button">Thử lại</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  ACC-102 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "ACC102_1": "Chi tiết giao dịch",
+        "ACC102_2": "Mã giao dịch",
+        "ACC102_3": "Mã tham chiếu",
+        "ACC102_4": "Đang chờ",
+        "ACC102_5": "Đang xử lý",
+        "ACC102_6": "Đã hoàn thành",
+        "ACC102_7": "Thất bại",
+        "ACC102_8": "Đã hủy",
+        "ACC102_9": "Nạp tiền",
+        "ACC102_10": "Rút tiền",
+        "ACC102_11": "Giao dịch",
+        "ACC102_12": "Cổ tức",
+        "ACC102_13": "Phí",
+        "ACC102_14": "Lãi",
+        "ACC102_15": "Tài khoản",
+        "ACC102_16": "Số tiền",
+        "ACC102_17": "Phí giao dịch",
+        "ACC102_18": "Thực nhận",
+        "ACC102_19": "Số dư trước",
+        "ACC102_20": "Số dư sau",
+        "ACC102_21": "Số dư reconcile đúng",
+        "ACC102_22": "Thông tin ngân hàng",
+        "ACC102_23": "Mã giao dịch NH",
+        "ACC102_24": "Ngân hàng",
+        "ACC102_25": "STK người nhận",
+        "ACC102_26": "Tên người nhận",
+        "ACC102_27": "Phương thức",
+        "ACC102_28": "Mô tả",
+        "ACC102_29": "Dòng thời gian",
+        "ACC102_30": "Thời gian xử lý",
+        "ACC102_31": "Không tìm thấy giao dịch",
+        "ACC102_32": "Bạn không có quyền xem giao dịch này",
+        "ACC102_33": "Quay lại",
+        "ACC102_34": "Trang chủ",
+        "ACC102_35": "Quay lại danh sách",
+        "ACC102_36": "Thông tin giao dịch",
+        "ACC102_37": "Số dư",
+        "ACC102_38": "Mã ngân hàng",
+        "ACC102_39": "Tạo giao dịch",
+        "ACC102_40": "Xử lý",
+        "ACC102_41": "Hoàn thành",
+        "ACC102_42": "Chuyển khoản",
+        "TRANSACTION_TYPE.DEPOSIT": "Nạp tiền",
+        "TRANSACTION_TYPE.WITHDRAW": "Rút tiền",
+        "TRANSACTION_STATUS.COMPLETED": "Đã hoàn thành",
+        "TRANSACTION_STATUS.PENDING": "Đang chờ",
+        "TRANSACTION_STATUS.PROCESSING": "Đang xử lý",
+        "TRANSACTION_STATUS.FAILED": "Thất bại",
+        "TRANSACTION_STATUS.CANCELLED": "Đã hủy"
+    },
+    en: {
+        "ACC102_1": "Transaction Detail",
+        "ACC102_2": "Transaction ID",
+        "ACC102_3": "Reference Code",
+        "ACC102_4": "Pending",
+        "ACC102_5": "Processing",
+        "ACC102_6": "Completed",
+        "ACC102_7": "Failed",
+        "ACC102_8": "Cancelled",
+        "ACC102_9": "Deposit",
+        "ACC102_10": "Withdrawal",
+        "ACC102_11": "Trade",
+        "ACC102_12": "Dividend",
+        "ACC102_13": "Fee",
+        "ACC102_14": "Interest",
+        "ACC102_15": "Account",
+        "ACC102_16": "Amount",
+        "ACC102_17": "Transaction Fee",
+        "ACC102_18": "Net Amount",
+        "ACC102_19": "Balance Before",
+        "ACC102_20": "Balance After",
+        "ACC102_21": "Balance Reconciled",
+        "ACC102_22": "Bank Information",
+        "ACC102_23": "Bank Transaction ID",
+        "ACC102_24": "Bank",
+        "ACC102_25": "Recipient Account",
+        "ACC102_26": "Recipient Name",
+        "ACC102_27": "Payment Method",
+        "ACC102_28": "Description",
+        "ACC102_29": "Timeline",
+        "ACC102_30": "Processing Duration",
+        "ACC102_31": "Transaction Not Found",
+        "ACC102_32": "You Don't Have Permission to View This Transaction",
+        "ACC102_33": "Back",
+        "ACC102_34": "Home",
+        "ACC102_35": "Back to List",
+        "ACC102_36": "Transaction Info",
+        "ACC102_37": "Balance",
+        "ACC102_38": "Bank Code",
+        "ACC102_39": "Created",
+        "ACC102_40": "Processed",
+        "ACC102_41": "Completed",
+        "ACC102_42": "Bank Transfer",
+        "TRANSACTION_TYPE.DEPOSIT": "Deposit",
+        "TRANSACTION_TYPE.WITHDRAW": "Withdrawal",
+        "TRANSACTION_STATUS.COMPLETED": "Completed",
+        "TRANSACTION_STATUS.PENDING": "Pending",
+        "TRANSACTION_STATUS.PROCESSING": "Processing",
+        "TRANSACTION_STATUS.FAILED": "Failed",
+        "TRANSACTION_STATUS.CANCELLED": "Cancelled"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    getTransactionDetail: function(transactionId) {
+        // Mock data: 1 transaction row
+        return {
+            transactionId: 'GD-001',
+            accountId: 'ACC-001',
+            accountNumber: '1234567890 (TK Chinh VND)',
+            type: 'DEPOSIT',
+            amount: 50000000,
+            fee: 0,
+            netAmount: 50000000,
+            balanceBefore: 138500000,
+            balanceAfter: 188500000,
+            status: 'COMPLETED',
+            reference: 'NAP-001',
+            bankTransactionId: 'NH-20260630-001',
+            bankCode: 'VCB',
+            bankName: 'Vietcombank',
+            bankAccountNumber: '1234567890',
+            bankAccountName: 'Cong ty TNHH ABC',
+            paymentMethod: 'BANK_TRANSFER',
+            description: 'Thanh toan tu khach hang ABC',
+            createdAt: '2026-06-30T08:00:00Z',
+            processedAt: '2026-06-30T08:15:00Z',
+            completedAt: '2026-06-30T08:30:00Z'
+        };
+    },
+
+    // Balance reconciliation check (INV-TXN-V-004)
+    checkBalanceReconciliation: function(data) {
+        var expectedBalance = data.balanceBefore + data.netAmount;
+        return expectedBalance === data.balanceAfter;
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showAlert: function(message) { alert(message); },
+    navigateTo: function(path) { window.location.href = path; }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadTransaction: function(transactionId, callback) {
+        setTimeout(function() {
+            var data = DomainDataSource.getTransactionDetail(transactionId);
+            callback({ success: true, data: data });
+        }, 500);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    renderTransaction: function(data) {
+        var formatMoney = function(amount) {
+            return amount.toLocaleString('vi-VN') + ' VND';
+        };
+        var formatDateTime = function(isoString) {
+            var d = new Date(isoString);
+            return d.toLocaleString('vi-VN');
+        };
+        var formatDuration = function(start, end) {
+            var ms = new Date(end) - new Date(start);
+            var minutes = Math.round(ms / 60000);
+            if (minutes < 60) return minutes + ' phút';
+            var hours = Math.floor(minutes / 60);
+            var mins = minutes % 60;
+            return hours + ' giờ ' + mins + ' phút';
+        };
+
+        // Identity
+        document.getElementById('transaction-id').textContent = data.transactionId;
+        document.getElementById('transaction-id-detail').textContent = data.transactionId;
+        document.getElementById('reference').textContent = data.reference;
+        document.getElementById('account-number').textContent = data.accountNumber;
+
+        // Type badge
+        var typeBadge = document.getElementById('type-badge');
+        typeBadge.textContent = i18nGetText('TRANSACTION_TYPE.' + data.type);
+        typeBadge.className = 'badge badge--' + (data.type === 'DEPOSIT' ? 'deposit' : 'withdraw');
+
+        // Status badge
+        var statusBadge = document.getElementById('status-badge');
+        statusBadge.textContent = i18nGetText('TRANSACTION_STATUS.' + data.status);
+        statusBadge.className = 'badge badge--' + (data.status === 'COMPLETED' ? 'completed' : data.status === 'PENDING' ? 'pending' : 'failed');
+
+        // Amount
+        var amountEl = document.getElementById('amount-value');
+        var sign = data.type === 'DEPOSIT' ? '+' : '-';
+        amountEl.textContent = sign + formatMoney(data.amount).replace(' VND', '');
+        amountEl.className = 'amount-value' + (data.type === 'WITHDRAW' ? ' amount-value--negative' : '');
+
+        document.getElementById('fee-value').textContent = formatMoney(data.fee);
+        document.getElementById('net-amount-value').textContent = sign + formatMoney(data.netAmount);
+
+        // Balance
+        document.getElementById('balance-before').textContent = formatMoney(data.balanceBefore);
+        document.getElementById('balance-amount').textContent = sign + formatMoney(data.amount);
+        document.getElementById('balance-after').textContent = formatMoney(data.balanceAfter);
+
+        // Reconciliation check
+        var reconciled = DomainDataSource.checkBalanceReconciliation(data);
+        var balanceCheck = document.querySelector('.balance-check');
+        if (reconciled) {
+            balanceCheck.style.display = 'flex';
+        } else {
+            balanceCheck.querySelector('.balance-check__icon').innerHTML = '&#x26A0;';
+            balanceCheck.querySelector('.balance-check__text').textContent = 'Số dư không khớp!';
+            balanceCheck.style.background = 'var(--uk-app-danger-bg)';
+            balanceCheck.style.borderColor = 'var(--uk-app-danger)';
+            balanceCheck.querySelector('.balance-check__text').style.color = 'var(--uk-app-danger)';
+        }
+
+        // Bank info
+        document.getElementById('bank-name').textContent = data.bankName;
+        document.getElementById('bank-code').textContent = data.bankCode;
+        document.getElementById('bank-transaction-id').textContent = data.bankTransactionId;
+        document.getElementById('payment-method').textContent = i18nGetText('ACC102_42');
+
+        // Timeline
+        document.getElementById('created-at').textContent = formatDateTime(data.createdAt);
+        document.getElementById('processed-at').textContent = formatDateTime(data.processedAt);
+        document.getElementById('completed-at').textContent = formatDateTime(data.completedAt);
+        document.getElementById('duration').textContent = formatDuration(data.createdAt, data.completedAt);
+
+        // Description
+        document.getElementById('description').textContent = data.description;
+    },
+
+    showError: function(message) {
+        document.getElementById('detail-card').style.display = 'none';
+        var errorState = document.getElementById('error-state');
+        errorState.style.display = 'block';
+        document.getElementById('error-message').textContent = message;
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    transactionId: 'GD-001',
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        MockService.loadTransaction(this.transactionId, function(result) {
+            if (result.success) {
+                self.state = 'LOADED';
+                ComponentFactory.renderTransaction(result.data);
+            } else {
+                self.state = 'NOT_FOUND';
+                ComponentFactory.showError(i18nGetText('ACC102_31'));
+            }
+        });
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Back button
+        document.getElementById('btn-back').addEventListener('click', function() {
+            DialogService.navigateTo('/acc/account');
+        });
+
+        // Retry button (for error state)
+        document.getElementById('btn-retry').addEventListener('click', function() {
+            document.getElementById('detail-card').style.display = 'block';
+            document.getElementById('error-state').style.display = 'none';
+            self._loadData();
+        });
+    }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>
