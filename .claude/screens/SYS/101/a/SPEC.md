@@ -86,6 +86,28 @@ SAVED: "Đã lưu thông tin doanh nghiệp."
 - TT 133/2016/TT-BTC: tương tự TT 200
 - Mã ngành KTQD: Thông tư 65/2020/TT-BTC (VSICP 2018) + QD 27/2018/QD-TTg
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Company name | Company.companyName | Legal entity name |
+| Ma so thue | Company.taxId | Tax identification number |
+| Dia chi | Company.address | Registered address (Street, Ward, District, City) |
+| Nganh nghe | Company.industry | Industry classification |
+| Loai hinh DN | LoaiHinhDN enum | 8 types: TNHH, CTCPH, Co phieu, Trai phieu, Nha nuoc, FDI, Cong ty, Ca nhan |
+| Che do ke toan | CheDoKeToan enum | TT 99/2025 (default), TT 200/2014, TT 133/2016 |
+| Migration confirmation modal | BR-SYS101-02 | Shown when CheDoKeToan changes; requires user confirmation |
+| DIRTY/SAVED/ERROR states | UI state | DIRTY when form modified, SAVED after save, ERROR on failure |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Company name | companyName | Company.companyName |
+| Ma so thue | taxId | Company.taxId |
+| Dia chi | address | Company.address |
+| Loai hinh DN | loaiHinhDN | LoaiHinhDN enum |
+| Che do ke toan | cheDoKeToan | CheDoKeToan enum |
+
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |

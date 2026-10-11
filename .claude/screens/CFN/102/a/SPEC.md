@@ -122,6 +122,21 @@ N/A.
 | **Hủy**           | Discard        |               |
 | **Thêm covenant** | Row mới        | KTT, QTV      |
 | **Xóa**           | Modal xác nhận | QTV           |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Scenario matrix | ScenarioAnalysisVO | KPI metrics across multiple scenarios |
+| Scenario columns | ScenarioVO[] | e.g., Base / Bull / Bear case |
+| KPI rows | MatrixRowVO[] | Financial metrics |
+| Scenario delta | ScenarioDeltaVO | Difference between scenarios per KPI |
+| WACC per scenario | WACCVO | Different discount rates per scenario |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Scenario columns | scenarios[] | ScenarioVO[] |
+| KPI rows | metrics[] | MatrixRowVO[] |
+
 
 ## §7. API / Dữ liệu (DTO definitions)
 

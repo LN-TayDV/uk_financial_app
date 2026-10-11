@@ -116,6 +116,24 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 - **Z-CMD**: [NAV] luôn enabled; [PRI Lưu & K.A.] và [SEC Lưu nháp] disabled khi biểu thức có lỗi cú pháp hoặc tên trống (R36/R37).
 - **Z-SUB**: mỗi mục biến hiển thị tên (DoanhThu) + mã (B01, B02…); click chèn tên biến tại vị trí con trỏ trong editor.
 - **Z-WORK**: editor hiển thị lỗi cú pháp inline (gạch đỏ dưới text lỗi) khi validation fails.
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Formula name | Formula.name | Vietnamese name from formula catalog |
+| Formula expression | Formula.expression | LaTeX expression from fn-formula.md SSOT |
+| Variable inputs | Formula.variables[] | Required input KPIs (e.g., Revenue, NetIncome) |
+| Test case | Formula.testCase | Example numeric evaluation |
+| [Kiem tra] -> execute | POST /formulas/{id}/evaluate | Real-time formula execution |
+| Formula catalog SSOT | fn-formula.md #1-521 | Python FormulaCatalog is authoritative |
+| Dependency graph | fn-formula.md §dependency | Formula depends on other formulas (e.g., ROE depends on NPM, AT) |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Formula name | name | FormulaDTO.name |
+| Formula expression | expression | FormulaDTO.expression |
+| Variables | variables[] | FormulaDTO.variables[] |
+
 
 ## 5. Trường & control
 

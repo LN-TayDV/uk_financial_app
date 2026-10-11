@@ -47,190 +47,74 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 | Z-WORK | Center | Tabs: {Bảng 13 tuần} | Thực tế 12 tháng | Tóm tắt + Chart + Filter Chips + Table | R09, R18 |
 | Z-AUX | Inside Z-WORK | Filter chips [Tất cả] [Có breach] [Trong hạn] [Quá hạn] | R12, R27 |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+### 4.3 Wireframe
 
 ```
-FULL SCREEN (SDL-B / T2 -- 13-week rolling forecast, D1 density)
-Domain grain: ForecastRun (immutable snapshot per execution) seeded from CAS-001 opening balance
-BC: Cash Flow (BC-7) -- 13-Week Rolling Forecast sub-domain
-VPs: KyDuBao, KichBan, ForecastPeriodRow, NgayChamNguong, TienThieuHutToiDa, LockStatus
-Forecast = OpeningBalance + inflows - outflows per week
-
-Z-CMD:
-  [PRI Chay du bao] [SEC Luu phien ban] [DES Khoa] [NAV Trang chu]
-  [Ky ▼]  [Kich ban ▼]  [Mo khoa]  [So sanh]  [Xuat]
-  Mo khoa = [SEC] -- visible when LockStatus = DA_KHOA (unlock a locked version)
-  Khoa = [DES] -- visible when LockStatus = DA_LUU (lock a saved version)
-
-Z-WORK:
-  L1 -- Tabs
-  [Bang 13 tuan] [Thuc te 12 thang] [Tom tat]
-  Default: Bang 13 tuan active
-
-  L2 -- Forecast KPI Strip (6 KPIs)
-  KPI STRIP:
-  So du dau ky      Tong thu     Tong chi     So du cuoi ky
-  154.230 ty       +45.500 ty   -12.300 ty   187.430 ty
-  So du cuoi ky = OpeningBalance + sum(inflows) - sum(outflows)
-
-  Ngay cham nguong    Tien thieu hut     Nguong an toan
-  25/08/2026         -2,3 ty           50.000 ty
-  (if null = no breach)    (max shortfall)  (from KichBan)
-
-  Alert banner (if breach):
-  Cham nguong: 25/08/2026 -- thieu hut 2,3 ty dong
-  ClosingBalance falls below NguongAnToan at week 4.
-
-  L3 -- Forecast Chart
-  Line: So du cuoi ky (weekly closing balance)
-  Line: Nguong an toan (horizontal reference, red dashed)
-  Breach zone: shaded red area below threshold
-  X-axis: Tuan 1..13  Y-axis: Ty dong
-  Breached weeks shown with warning marker
-
-  L4 -- Filter Chips
-  [Tat ca] [Co breach] [Trong han] [Qua han]
-  Co breach = rows where ClosingBalance < NguongAnToan
-
-  L5 -- 13-Week Table
-  TABLE 13W (nts-t-grid, full-width):
-  | Tuan | Tu ngay | Den ngay | Thu    | Chi    | So du cuoi | Trang thai    |
-  |  W1  | 01/07   | 07/07   | +45    | -12    |   +187     | Hoan thanh    |
-  |  W2  | 08/07   | 14/07   | +38    | -15    |   +210     | Hoan thanh    |
-  |  W3  | 15/07   | 21/07   | +50    | -20    |   +240     | Breach        |
-  |  W4  | 22/07   | 28/07   | +42    | -25    |   +257     | Breach        |
-  ClosingBalance(w) = OpeningBalance(w) + inflows(w) - outflows(w)
-  OpeningBalance(w=0) = SoDuDauKy (from CAS-001)
-  OpeningBalance(w>0) = ClosingBalance(w-1) -- rolling forward per BR-001
-  Breach row (red background) when ClosingBalance < NguongAnToan
-  NOTE: Prior wireframe did not show So du dau ky and So du cuoi ky as table columns.
-  Domain design has colOpeningBalance + colClosingBalance in §6.1.1 as explicit columns.
+FULL SCREEN (SDL-B / T2 / D1 — Form density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Chạy dự báo]  [Lưu phiên bản]  [Khóa]  [Mở khóa]  [So sánh]  [Xuất]  │
+│ Ky: [Q3-2026 ▼]   Kịch bản: [Cơ sở ▼]   [So sánh ▼]                    │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ KPI STRIP:                                                                    │
+│ │ So du dau ky │ Tong thu  │ Tong chi   │ So du cuoi ky │ Ngày cham nguong│ Tien thieu hut│
+│ │   154.230 Tỷ│ +45.500 Tỷ│ -12.300 Tỷ │   187.430 Tỷ│   25/08/2026   │   -2.3 Tỷ   ││
+│ │              │            │             │              │ ⏳ cham ngưỡng  │ 🔴 shortfall  ││
+│ └──────────────────────────────────────────────────────────────────────────────┘    │
+│ Ngưỡng an toàn: 50.000 Tỷ ← từ CAS-102 KichBan                             │
+│                                                                              │
+│ ⚠ ALERT BANNER (nếu cham nguong):                                            │
+│ "Chạm ngưỡng: 25/08/2026 — thiếu hụt 2.3 Tỷ dong. Đóng tiền mặt thấp hơn   │
+│  ngưỡng an toàn 50.000 Tỷ tại tuần 4."                                      │
+├─ Z-WORK Tabs ──────────────────────────────────────────────────────────────────┤
+│ [Bang 13 tuan ▼] │ [Thuc te 12 thang] │ [Tom tat]          ← tab strip       │
+│                                                                              │
+│ ┌─ TAB: BẢNG 13 TUẦN (default) ────────────────────────────────────────┐    │
+│ │ [Tat ca] [Co breach ▼] [Trong han] [Qua han]   ← filter chips            │    │
+│ │                                                                              │    │
+│ │ ┌─ 13-WEEK TABLE (nts-t-grid, full width) ──────────────────────────┐  │    │
+│ │ │ Tuan │ Tu ngay  │ Den ngay  │   Thu    │   Chi    │ So du cuoi │ Trang thai │  │    │
+│ │ │──────┼──────────┼───────────┼──────────┼──────────┼────────────┼────────────┤  │    │
+│ │ │  W1  │ 01/07/26 │ 07/07/26 │ +45.500  │ -12.300  │  +187.430  │ Hoan thanh │  │    │
+│ │ │  W2  │ 08/07/26 │ 14/07/26 │ +38.000  │ -15.000  │  +210.430  │ Hoan thanh │  │    │
+│ │ │  W3  │ 15/07/26 │ 21/07/26 │ +50.000  │ -20.000  │  +240.430  │ 🔴 Breach │  │    │
+│ │ │  W4  │ 22/07/26 │ 28/07/26 │ +42.000  │ -25.000  │  +257.430  │ 🔴 Breach │  │    │
+│ │ │  W5  │ 29/07/26 │ 04/08/26 │ +40.000  │ -18.000  │  +279.430  │ Hoan thanh │  │    │
+│ │ │ ...  │          │          │          │          │            │            │  │    │
+│ │ └────────────────────────────────────────────────────────────────────────┘  │    │
+│ │ 🔴 Breach = So du cuoi < Ngưỡng an toàn (50.000 Tỷ) per CAS-102 KichBan    │  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ 13-WEEK FORECAST CHART ──────────────────────────────────────────────┐    │
+│ │ Line: So du cuoi ky (weekly closing balance)                             │    │
+│ │ Line: Ngưỡng an toàn (horizontal reference, red dashed)                 │    │
+│ │ Shaded red zone: breach area (below Ngưỡng an toàn)                     │    │
+│ │ X-axis: Tuan 1..13  Y-axis: Tỷ đồng                                    │    │
+│ │ Warning marker ● on breached weeks (W3, W4)                              │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Formula: ClosingBalance(w) = OpeningBalance(w) + Σ inflows(w) − Σ outflows(w) │
+│ OpeningBalance(w=0) = SoDuDauKy (from CAS-001 opening balance)             │
+│                                                                              │
+│ ┌─ TAB: THỰC TẾ 12 THÁNG ──────────────────────────────────────────────┐    │
+│ │ Read-only actual cash flow (from CAS-001 bank feed)                       │    │
+│ │ Table: Month │ inflows │ outflows │ closing balance │ vs forecast delta     │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: TÓM TẮT ────────────────────────────────────────────────────────┐    │
+│ │ KPI summary: Total inflows · Total outflows · Net cash · Avg weekly balance│    │
+│ │ Mini chart: weekly cash flow bar + cumulative line                        │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Domain alignment notes (§ 4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| So du dau ky | ForecastRun.openingBalance = SoDuDauKy | Opening balance from CAS-001 |
-| ClosingBalance per row | ForecastPeriodRow.closingBalance | OpeningBalance + inflows - outflows per week (BR-001) |
-| OpeningBalance rolling | BR-001 | OpeningBalance(w=0)=SoDuDauKy; OpeningBalance(w>0)=ClosingBalance(w-1) |
-| Ngay cham nguong | NgayChamNguong | first d where ClosingBalance(d) < NguongAnToan (BR-003) |
-| Tien thieu hut | TienThieuHutToiDa | max shortfall = min(ClosingBalance - NguongAnToan) (BR-004) |
-| Nguong an toan KPI | KichBan.NguongAnToan | Safety threshold from scenario params (missing from prior wireframe) |
-| Inflows formula | domain § 3 | AR_schedule x (1 - HeSoGiamDoanhThu/100) + recurring inflows |
-| Outflows formula | domain § 3 | AP entries + recurring expenses + loan payments |
-| Revenue haircut | BR-002 | AR inflows x (1 - HeSoGiamDoanhThu/100) |
-| LockStatus DA_KHOA | LockStatus | Triggers HOME E2 alert when breach exists (BR-005) |
-| Khoa (DES) | LockStatus | Visible when status=DA_LUU; locks and triggers alert if breach |
-| Mo khoa | LockStatus | Visible when status=DA_KHOA; revokes HOME E2 alert |
-| HOME E2 alert | HomeAlertPayload | Published when LockStatus=DA_KHOA AND breach exists (BR-005) |
-| Thuc te 12 thang tab | -- | Data lineage undocumented in domain (gap per domain analysis) |
+**Behavior annotations:**
+- 🔴 Breach = ClosingBalance < NgưỡngAnToàn (from CAS-102 KichBan)
+- ⏳ cham ngưỡng = ClosingBalance approaches NgưỡngAnToàn (within 10%)
+- Alert banner = breach detected (CAS-002 NgàyChạmNgưỡng event)
+- Filter chips: "Co breach" = rows where ClosingBalance < NgưỡngAnToàn
+- Lock/Unlock: visible based on LockStatus (DA_KHOA vs DA_LUU per CAS-002 state)
+- ForecastRun = immutable snapshot per execution (BR-CAS-002-01)
 
-### § 4.3 --> § 5 field mapping:
-| § 4.3 Zone | § 5 Field | Domain Source |
-|---|---|---|
-| Ky selector | KyDuBao | KyDuBao enum (30/90/180 days) |
-| Kich ban selector | KichBan | KichBan VO (scenario params from CAS-102) |
-| So du dau ky | SoDuDauKy | From CAS-001 opening balance |
-| Tong thu | totalInflows | sum of weekly inflows |
-| Tong chi | totalOutflows | sum of weekly outflows |
-| So du cuoi ky | closingBalance (last week) | Rolling formula per BR-001 |
-| Ngay cham nguong | NgayChamNguong | first breach date (null = no breach) |
-| Tien thieu hut | TienThieuHutToiDa | max deficit below threshold |
-| Nguong an toan | NguongAnToan | KichBan parameter from CAS-102 |
-| Lock status | LockStatus | DANG_NHAP / DA_LUU / DA_KHOA |
-| Table week rows | ForecastPeriodRow[] | ForecastRun.periodRows[] |
-| Breach alert | NgayChamNguong != null | Domain BR-003 |
-
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| runForecastBtn | Z-CMD | [PRI] | — | M | CFO, KTT |
-| saveVersionBtn | Z-CMD | [SEC] | — | M | CFO, KTT |
-| lockBtn | Z-CMD | [DES] | — | M | CFO, KTT & version DRAFT |
-| unlockBtn | Z-CMD | [SEC] | — | M | CFO, KTT & version LOCKED |
-| homeBtn | Z-CMD | [NAV] | — | S | always |
-| periodSelector | Z-CMD | [▼] select | ✓ | S | always |
-| scenarioSelector | Z-CMD | [▼] select | ✓ | S | always |
-| breachWarning | Z-CMD | banner | — | L | visible when breach exists |
-| compareBtn | Z-CMD | [SEC] | — | M | CFO |
-| exportBtn | Z-CMD | [SEC] | — | M | CFO |
-| configBtn | Z-CMD | [SEC] | — | M | KTT |
-| explainBtn | Z-CMD | [?] | — | S | CFO |
-| kpiOpeningBalance | Z-SUB | KPI money | — | M | LOADED |
-| kpiTotalInflow | Z-SUB | KPI money | — | M | LOADED |
-| kpiTotalOutflow | Z-SUB | KPI money | — | M | LOADED |
-| kpiClosingBalance | Z-SUB | KPI money | — | M | LOADED |
-| kpiBreachDate | Z-SUB | KPI date | — | S | LOADED (null if none) |
-| kpiMaxShortfall | Z-SUB | KPI money | — | S | LOADED |
-| kpiSafetyThreshold | Z-SUB | KPI money | — | M | LOADED |
-| tab13Week | Z-WORK | tab | — | M | LOADED (default) |
-| tabActual12M | Z-WORK | tab | — | M | LOADED |
-| tabSummary | Z-WORK | tab | — | M | LOADED |
-| forecastChart | Z-WORK | chart line | — | XL | LOADED |
-| safetyThresholdLine | Z-WORK | chart line (red) | — | L | LOADED |
-| filterChips | Z-WORK | chip group | — | M | LOADED |
-| table13W | Z-WORK | table | — | XL | LOADED |
-| colWeek | Z-WORK | table-col | — | S | LOADED |
-| colTuNgay | Z-WORK | table-col date | — | S | LOADED |
-| colDenNgay | Z-WORK | table-col date | — | S | LOADED |
-| colInflow | Z-WORK | table-col money | — | M | LOADED |
-| colOutflow | Z-WORK | table-col money | — | M | LOADED |
-| colClosingBalance | Z-WORK | table-col money | — | M | LOADED |
-| colStatus | Z-WORK | table-col badge | — | S | LOADED |
-| pagination | Z-WORK | pager | — | M | LOADED |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| runForecastBtn | click | run forecast | ALGO-CF-004 | LOADING → LOADED | CAS002_3 |
-| saveVersionBtn | click | save version | ALGO-CF-005 | LOADED | CAS002_4 |
-| lockBtn | click | lock version | ALGO-CF-006 | LOADED | CAS002_5 |
-| unlockBtn | click | unlock version | ALGO-CF-006 | LOADED | CAS002_25 |
-| periodSelector/scenarioSelector | change | reload data | ALGO-CF-001/003 | LOADING → LOADED | — |
-| compareBtn | click | open compare modal | ALGO-CF-007 | MODAL_OPEN | CAS002_26 |
-| exportBtn | click | export report | ALGO-CF-008 | EXPORTING | CAS002_6 |
-| configBtn | click | navigate SET-CF-02 | — | → CAS-102 | CAS002_27 |
-| explainBtn | click | open explain panel | ALGO-CF-010 | — | CAS002_28 |
-| filterChips | click | filter table | ALGO-CF-003 | LOADED | — |
-| table13W pagination | click | paginate | — | LOADED | — |
-
-### 4.6 Exceptions
-
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Multiple modals | Export, Compare, Config are distinct tasks | SDL-G modal per task | — |
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| KPI: Số dư đầu kỳ | ALGO-CF-001 | `ForecastRunResult.openingBalance` |
-| KPI: Tổng thu dự kiến | ALGO-CF-001 | `ForecastRunResult.weekRows[].inflow` (sum) |
-| KPI: Tổng chi dự kiến | ALGO-CF-001 | `ForecastRunResult.weekRows[].outflow` (sum) |
-| KPI: Số dư cuối dự kiến | ALGO-CF-001 | `ForecastRunResult.weekRows[].closingBalance` (last) |
-| KPI: Ngày chạm ngưỡng | ALGO-CF-001 | `ForecastRunResult.firstBreachDate` |
-| KPI: Thiếu hụt lớn nhất | ALGO-CF-001 | `ForecastRunResult.maxShortfall` |
-| KPI: Ngưỡng an toàn | ALGO-CF-002 | `ScenarioVersionDTO.safetyThreshold` (from SET-CF-02) |
-| Chart: Line closing balance | ALGO-CF-001 | `ForecastRunResult.weekRows[].closingBalance` |
-| Chart: Ngưỡng an toàn (đường đỏ) | ALGO-CF-002 | `ScenarioVersionDTO.safetyThreshold` |
-| Table 13W: weekRows | ALGO-CF-001 | `ForecastRunResult.weekRows[]` |
-| Table: colWeek | ALGO-CF-001 | `ForecastWeekRow.week` |
-| Table: colTuNgay | ALGO-CF-001 | `ForecastWeekRow.weekStart` |
-| Table: colThu | ALGO-CF-001 | `ForecastWeekRow.inflow` |
-| Table: colChi | ALGO-CF-001 | `ForecastWeekRow.outflow` |
-| Table: colSoDuCuoi | ALGO-CF-001 | `ForecastWeekRow.closingBalance` |
-| Table: colTrangThai | ALGO-CF-001 | `ForecastWeekRow.isBreachWeek` |
-| Filter Chips | ALGO-CF-003 | `ForecastWeekRow.isBreachWeek` filter |
-| Chạy dự báo Button | ALGO-CF-004 | `POST /cf/forecast/run` |
-| Lưu phiên bản Button | ALGO-CF-005 | `POST /cf/forecast/versions` |
-| Khóa phiên bản Button | ALGO-CF-006 | `POST /cf/forecast/versions/{id}/lock` |
-| Mở khóa Button | ALGO-CF-006 | `POST /cf/forecast/versions/{id}/unlock` |
-| So sánh Button | ALGO-CF-007 | `GET /cf/forecast/compare?a=&b=` |
-| Xuất Button | ALGO-CF-008 | `ExportPayload` (download) |
-| Cài đặt Button | ALGO-CF-009 | Navigate to SET-CF-02 (CAS-102) |
-| Explain Button | ALGO-CF-010 | `UI-EXPLAIN` closing balance |
 
 ## §5. Trường & control
 

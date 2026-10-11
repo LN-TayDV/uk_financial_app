@@ -46,67 +46,74 @@ SDL-B / T2 — Strategy command room: filter (tab WC what-if / Cơ cấu vốn A
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD: Tab: [WC what-if] [Cơ cấu vốn / APV #456–495] ──────────────────────────┐
-├─ Z-WORK (Tab1) ──────────────────────────────────────────────────────────────────────────┤
-│ Slider DSO/DPO/leverage · FCFE chart · heatmap · gợi ý VN                              │
-├─ Z-WORK (Tab2) ──────────────────────────────────────────────────────────────────────────┤
-│ Scenario EBIT stress #488 · max APV #493 · debt path #491–495                          │
-│ Bảng so sánh Cơ sở vs Kịch bản · line/APV                                                │
-├─ Z-CMD (actions) ──────────────────────────────────────────────────────────────────────────┤
-│ [Chạy] [Lưu kế hoạch] [So sánh] [? FORM #n]                                                │
-└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / D2 — Analytical density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [WC what-if ▼] [Cơ cấu vốn / APV]  ·  [Chạy]  [Lưu kế hoạch]  [So sánh]  │
+│                                              [? FORM #n]  [Xuất PDF]          │
+├─ Z-WORK Tab1: WC What-If ────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ KPI RESULT ─────────────────────────────────────────────────────────┐       │
+│ │ ROE           │ Economic Spread │ WACC (CFN-101) │ FCFE yield  │ NPV    │    │
+│ │   18.5%       │     +8.3%      │     10.2%       │   +5.2%    │+125 Tỷ│    │
+│ │ (auto-compute) │  (ROIC−WACC)   │   (readonly)    │             │ ✅ > 0 │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ SLIDER PANEL (left) ─────────────┐  ┌─ FCFE CHART (right) ────────────┐    │
+│ │ DSO: [────●───────────] +15 ngày │  │ Line: FCFE over horizon        │    │
+│ │     baseline 45 → sim 60 ngày     │  │ Dashed: baseline              │    │
+│ │ DPO: [───────●────────]  +5 ngày │  │ Solid:  scenario             │    │
+│ │     baseline 30 → sim 35 ngày     │  │                               │    │
+│ │ Leverage: [────────●────]   0.45   │  │ X: Year 1..5  Y: Tỷ VND      │    │
+│ │     range [0, 0.80] (quy tắc 8b.1)│  │                               │    │
+│ │                                    │  │                               │    │
+│ │ Revenue growth: [─────●─────]  -5% │  │                               │    │
+│ │     range [-0.50, 0] (BR-CFN-004) │  │                               │    │
+│ └────────────────────────────────────┘  └───────────────────────────────┘    │
+│                                                                              │
+│ ┌─ SENSITIVITY HEATMAP ──────────────────────────────────────────────────┐    │
+│ │         │  DSO −15  │ DSO 0  │ DSO +15  │ DSO +30 │                  │    │
+│ │ DPO −15 │  +180 Tỷ │ +145 Tỷ│  +110 Tỷ │  +75 Tỷ│                  │    │
+│ │ DPO 0   │  +155 Tỷ │ +125 Tỷ│   +95 Tỷ │  +65 Tỷ│ 🔴 < 0          │    │
+│ │ DPO +15 │  +130 Tỷ │ +105 Tỷ│   +80 Tỷ  │  +55 Tỷ│                  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│ 🔴 NPV < 0 → cell red (reject project per BR-CFN-004-02)                    │
+│ Click heatmap cell → sliders snap to that combination                      │
+│                                                                              │
+│ Gợi ý VN bullet list:                                                       │
+│ • Tăng DPO thêm 15 ngày → cải thiện FCFE +95 Tỷ                          │
+│ • Kết hợp DSO −15 + DPO +15 → FCFE tối ưu +180 Tỷ                        │
+│                                                                              │
+├─ Z-WORK Tab2: Cơ cấu vốn / APV ─────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ SCENARIO INPUT ────────────────────┐  ┌─ DEBT PATH CHART ──────────────┐    │
+│ │ EBIT stress: [______] %            │  │ Line: Debt balance over 5Y    │    │
+│ │ (range: −50% to 0%, BR-CFN-004-03)│  │ Stacked: Senior / Sub / KTV  │    │
+│ │ Scenario: [Cơ sở ▼]               │  │                               │    │
+│ │   [Cơ sở] [Kịch bản 1] [Kịch bản 2]│ │                               │    │
+│ └────────────────────────────────────┘  └───────────────────────────────┘    │
+│                                                                              │
+│ ┌─ COMPARISON TABLE ────────────────────────────────────────────────────┐    │
+│ │ Chỉ tiêu      │ Cơ sở  │ Kịch bản 1 │ Kịch bản 2 │ Đã lưu      │    │
+│ │────────────────┼─────────┼─────────────┼─────────────┼─────────────┤    │
+│ │ NPV            │ +125 Tỷ │  +95 Tỷ    │  +55 Tỷ    │   —         │    │
+│ │ IRR            │  18.5%  │   15.2%    │   12.1%    │   —         │    │
+│ │ Max APV #493  │  +200 Tỷ│  +155 Tỷ   │  +110 Tỷ   │   —         │    │
+│ │ Debt/Equity    │   0.45  │    0.60    │    0.80    │   —         │    │
+│ │ WACC           │  10.2%  │   11.5%    │   12.8%    │   —         │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│ ⏳ row = saved version chưa chạy lại · ✅ row = active run               │
+│ NPV > 0 = ✅ green (chấp nhận dự án) · NPV < 0 = 🔴 red (BR-CFN-004-02) │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 NPV < 0 → heatmap cell / NPV row red (reject per BR-CFN-004-02)
+- ✅ NPV > 0 → green (accept project)
+- ⏳ = draft/saved version chưa active
+- Slider snap: click heatmap → sliders animate to that DSO/DPO combination
+- WACC readonly from CFN-101 (GOV-001 certified)
+- IRR solved by Newton-Raphson iteration (BR-CFN-004-04)
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| simTabs | Z-CMD | tab strip | ✓ | L | WC what-if default |
-| dsoSlider | Z-WORK | slider | ✓ | L | ±30 ngày so baseline (quy tắc 8b.1) |
-| dpoSlider | Z-WORK | slider | ✓ | L | ±30 ngày so baseline (quy tắc 8b.1) |
-| leverageSlider | Z-WORK | slider % | ✓ | L | [0, 0.80] |
-| ebitStressInput | Z-WORK | [__] % | — | M | [-0.5, 0] (Tab2) |
-| scenarioSelector | Z-WORK | [▼] enum | — | M | #456–495 pack (Tab2) |
-| runBtn | Z-CMD | [PRI] | — | M | CFO |
-| savePlanBtn | Z-CMD | [PRI] | — | M | CFO |
-| compareBtn | Z-CMD | [SEC] | — | M | CFO |
-| explainBtn | Z-CMD | [?] | — | S | CFO |
-| roeResult | Z-WORK | KPI % | — | M | auto |
-| waccResult | Z-WORK | KPI % | — | M | auto (quy tắc 8b.2) |
-| fcfeChart | Z-WORK | chart line | — | L | `cfo.fcfe.sim` |
-| economicSpread | Z-WORK | KPI % | — | M | auto |
-| maxApv | Z-WORK | KPI money | — | M | auto (Tab2) |
-| heatmap | Z-WORK | heatmap | — | L | ±10% sensitivity |
-| deXuatChienLuoc | Z-WORK | text list | — | L | bullet VN (quy tắc 8b.3) |
-| comparisonTable | Z-WORK | table | — | L | Cơ sở vs Mô phỏng vs Đã lưu |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| simTabs | select | switch tab | — | LOADED (tab view) | CFN004_1 |
-| dsoSlider / dpoSlider / leverageSlider | change | validate range | ±30 ngày / [0, 0.80] | valid | — |
-| runBtn | click | simulate | POST /cfo/command/simulate | SIMULATING → SIMULATED | CFN004_2 |
-| savePlanBtn | click | save plan | POST /cfo/command/save-plan | SAVING → SAVED | CFN004_3 |
-| compareBtn | click | compare | GET /cfo/command/plans | COMPARING | CFN004_4 |
-| explainBtn | click | explain | UI-EXPLAIN FORM #n | EXPLAIN panel | — |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| roeResult | simulation | `SimulateResult.roeMoPhong` |
-| waccResult | simulation + SET-CFO-01 | `SimulateResult.waccMoPhong` |
-| fcfeChart | `#166` | `SimulateResult.fcfeMoPhong[]` |
-| economicSpread | — | `SimulateResult.economicSpread` |
-| maxApv | `#493` | `SimulateResult.maxApv` |
-| heatmap | ±10% sensitivity | `SimulateResult.heatmap[][]` |
-| deXuatChienLuoc | rule-based VN | `SimulateResult.deXuatChienLuoc[]` |
-| comparisonTable | — | `ComparisonResult` |
 
 ## §5. Trường & control
 

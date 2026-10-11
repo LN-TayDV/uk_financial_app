@@ -94,6 +94,24 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | nguongTienMatAnToan | — | `ForecastScenarioDTO.nguongTienMatAnToan` (CF-02 alert threshold) |
 | macDinhCheckbox | — | `ForecastScenarioDTO.macDinh` |
 | saveAllBtn | — | `UpdateScenariosCommand` (full list replace) |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Scenario grid | ForecastScenarioVO[] | 3 scenarios: Co so / Than trong / Lac quan |
+| Ten kich ban | ForecastScenarioVO.name | Must be unique per DN (BR-CAS-102-06) |
+| He so giam doanh thu | ForecastScenarioVO.revenueDiscountPct | 0-100%; impacts revenue forecast |
+| So ngay tre thu | ForecastScenarioVO.collectionDelayDays | Additional days past due for AR |
+| Bien dong lai suat | ForecastScenarioVO.interestRateChangePct | +/- interest rate shift applied to existing debt |
+| Nguong TM an toan | ForecastScenarioVO.nguongTienMatAnToan | CAS-002 alert threshold (BR-CAS-102-05); must be > 0 |
+| Mac dinh checkbox | BR-CAS-102-03 | Exactly one scenario must be default |
+| CAS-002 dependency | KichBan.domain | CAS-002 uses the default scenario |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Scenario grid | scenarios[] | ForecastScenarioVO[] |
+| Nguong TM | nguongTienMatAnToan | ForecastScenarioVO |
+
 
 ## §5. Trường & control
 

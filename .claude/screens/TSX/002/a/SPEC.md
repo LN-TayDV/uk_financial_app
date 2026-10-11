@@ -54,85 +54,54 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 | Z-WORK | BẢNG: Hàng metric × Cột kỳ (scroll ngang) + heatmap overlay + gradient legend | heatmapTable, heatmapMetricRow, heatmapMetricLabel, heatmapPeriodCol, heatmapCell, heatmapColorPositive, heatmapColorNegative, heatmapColorNeutral, heatmapGradientScale, drillDownRow, certifiedBadge |
 | Z-FB | Loading / error feedback | loadingState, errorState |
 
-### 4.3 ASCII wireframe
+### 4.3 Wireframe
 
 ```
-┌─ Pack: [Sinh lời ▼]  Grain: [Quý]  Dải: [2021-Q1→2026-Q2]  ☑ Heatmap Δ%  [Xuất Excel] ─┐
-├─ BẢNG: Hàng metric × Cột kỳ (scroll ngang, max 60 cột — TSX-102 horizon) ──────────┐
-│            │ 21Q1 │ 21Q2 │ …        │ 26Q2 │ ✓CERT                              │
-│ ROE        │ 15%  │ 16%  │            │ 18%  │ [gradient xanh/đỏ trên ô Δ%]     │
-│ DSO        │ 42   │ 40   │            │ 38   │                                    │
-│ CCC        │  —   │ 35   │            │ 30   │ (— nếu kỳ gap / DIO N/A thiếu inventory) │
-├─ Legend: [đỏ = Δ% < 0] [vàng = 0–5%] [xanh = > 5%] (intensity ∝ \|Δ%\|) ────┤
-└─ [Mở TS-01 chart (click row)] [Lưu preset → TSX-101] ───────────────────────────────┘
+FULL SCREEN (SDL-B / D1 — Analysis density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ Pack: [Sinh lời ▼]  ·  Grain: [Quý ▼]  ·  Dải: [2021-Q1 → 2026-Q2 ▼]      │
+│ ☑ Heatmap Δ%  [Xuất Excel]  [Lưu preset → TSX-101]                          │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ ┌─ HEATMAP TABLE (scroll ngang, max 60 cột = TSX-102 horizon) ──────────┐    │
+│ │              │ 21Q1  │ 21Q2  │ 21Q3  │ ... │ 26Q1  │ 26Q2  │ CERT       │    │
+│ │──────────────┼────────┼────────┼────────┼───────┼────────┼─────────┼─────────┤    │
+│ │ ROE         │  15.2% │  16.8% │  17.5% │       │  18.3% │  18.5%  │ ✅✅    │    │
+│ │ ΔQoQ (row)  │   —    │  +1.6% │  +0.7% │       │  +0.2% │  +2.3%  │         │    │
+│ │ Biên LN ròng│  11.5% │  12.0% │  12.2% │       │  12.3% │  12.3%  │ ✅✅    │    │
+│ │ Vòng quay TS│  1.32x │  1.40x │  1.43x │       │  1.49x │  1.50x  │ ✅      │    │
+│ │ DSO         │     42  │     40  │     38  │       │     39  │     38  │ ✅      │    │
+│ │ CCC         │     —   │     35  │     33  │       │     32  │     30  │ ⏳      │    │
+│ │             │        │        │        │       │        │        │          │    │
+│ │             │  red   │ yellow │ green  │ gray  │ green  │  green  │          │    │
+│ │             │  < 0%  │ 0–5%   │ > 5%   │ gap   │ > 5%   │  > 5%   │          │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ 🔴 cell = ΔQoQ < 0%  ·  🟡 cell = 0–5%  ·  ✅ cell = > 5%  ·  ⬜ cell = gap│    │
+│ — = thiếu dữ liệu (period not in DAT spine, TSX-102 rule)                    │
+│ CERT col: ✅ = all certified · ⏳ = some draft · 🔴 = majority draft           │
+│ Heatmap Δ% = (current − prev) / |prev| × 100 per BC-5                        │
+│                                                                              │
+│ ┌─ LEGEND ──────────────────────────────────────────────────────────────┐    │
+│ │ Δ% color:  [███ red] < 0%   [███ yellow] 0–5%   [███ green] > 5%        │    │
+│ │ Intensity: màu đậm hơn = |Δ%| lớn hơn (BR-TSX-002)                     │    │
+│ │ Row click → drill to TSX-001 chart (ANL-001 time series)                  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ⏳ = draft period chưa CERT (GOV-001)                                        │
+│ Scroll ngang: tất cả periods trong TSX-102 horizon · sticky: first 2 cols    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet (19 slots — matches domain §6.1)
-
-| # | Slot | Type | Zone |
-|---|---|---|---|
-| 1 | heatmapTitle | DISPLAY | Z-CMD |
-| 2 | presetPackSelector | COMMAND | Z-CMD |
-| 3 | grainSelector | COMMAND | Z-CMD |
-| 4 | periodRangeSelector | COMMAND | Z-CMD |
-| 5 | heatmapTable | TABLE | Z-WORK |
-| 6 | heatmapMetricRow | TABLE-ROW | Z-WORK |
-| 7 | heatmapMetricLabel | DISPLAY | Z-WORK |
-| 8 | heatmapPeriodCol | TABLE-COL | Z-WORK |
-| 9 | heatmapCell | DISPLAY | Z-WORK |
-| 10 | heatmapColorPositive | STATUS | Z-WORK |
-| 11 | heatmapColorNegative | STATUS | Z-WORK |
-| 12 | heatmapColorNeutral | STATUS | Z-WORK |
-| 13 | heatmapGradientScale | DISPLAY | Z-WORK |
-| 14 | heatmapToggle | COMMAND | Z-CMD |
-| 15 | drillDownRow | COMMAND | Z-WORK |
-| 16 | certifiedBadge | BADGE | Z-WORK |
-| 17 | exportBtn | COMMAND | Z-CMD |
-| 18 | loadingState | FEEDBACK | Z-FB |
-| 19 | errorState | FEEDBACK | Z-FB |
-
-### 4.5 Binding Sheet
-
-| Slot | Binds to | Direction | Source |
-|---|---|---|---|
-| presetPackSelector | MatrixQuery.pack (presetPackId) | ↕ | PresetPackDTO[] GET /settings/ts/packs — TSX-101 — UC-TSX-021 |
-| grainSelector | MatrixQuery.grain | ↕ | M/Q/Y — UC-TSX-020 |
-| periodRangeSelector | MatrixQuery.fromPeriodId / toPeriodId | ↕ | Period spine (TSX-102) — UC-TSX-020 |
-| heatmapToggle | MatrixQuery.showHeatmap | ↕ | Toggle → HeatmapToggled event — UC-TSX-022 |
-| heatmapTable | MatrixResponse.rows | ← | GET /analytics/matrix?pack= — UC-TSX-020 |
-| heatmapMetricRow | MatrixRow | ← | hàng metric |
-| heatmapMetricLabel | MatrixRow.metricName | ← | e.g. "Tỷ suất lợi nhuận" |
-| heatmapPeriodCol | MatrixResponse.periods | ← | PeriodInfo[] |
-| heatmapCell | MatrixRow.cells[] | ← | giá trị từng kỳ — "—" nếu gap |
-| heatmapColorPositive/Negative/Neutral | MatrixRow.deltaCells[] | ← | Δ% = (current − prev)/\|prev\| × 100 — BC-5 |
-| heatmapGradientScale | HeatmapColor legend | ← | đỏ < 0 / vàng 0–5% / xanh > 5%, intensity ∝ \|Δ%\| |
-| drillDownRow | MetricRow.metricId | → | Click row → TSX-001 prefill metric — UC-TSX-023 |
-| certifiedBadge | MatrixResponse.certified | ← | GOV-001 KPI freeze |
-| exportBtn | Client XLSX | → | MatrixExport — export full matrix |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | heatmapCell #9 + heatmapColorPositive/Negative/Neutral #10-#12 | BC-5 Performance KPIs | Metric values + Δ% per cell = (current − prev)/\|prev\| × 100 — heatmap color from deltaCells |
-| 2 | heatmapMetricLabel #7 + heatmapMetricRow #6 | BC-5 Performance KPIs | KPI rows from preset pack (ROE/DSO/Z/OCF…) |
-| 3 | presetPackSelector #2 | BC-5 Performance KPIs + TSX-101 | Preset metric packs (Sinh lời/Thanh khoản/WC/Đòn bẩy/Distress/Dòng tiền) — PresetPackDTO[] |
-| 4 | heatmapGradientScale #13 | BC-5 Performance KPIs | Color legend — đỏ < 0 / vàng 0–5% / xanh > 5%, intensity ∝ \|Δ%\| |
-| 5 | heatmapToggle #14 | BC-5 Performance KPIs | Heatmap Δ% overlay — client-side render, không thay đổi số gốc (UC-TSX-022) |
-| 6 | drillDownRow #15 | BC-5 Performance KPIs | Drill into single metric → TSX-001 chart (UC-TSX-023) |
-| 7 | heatmapCell #9 (DIO/CCC) | BC-4 Liquidity Cycles | CCC/DIO = "—" khi inventory = 0 (liquidity cycle metrics need inventory input) |
-| 8 | periodRangeSelector #4 + heatmapPeriodCol #8 | BC-4 Liquidity Cycles + BC-3 Time Spine | Period range trên liquidity cycle horizon (12–60 kỳ) |
-| 9 | grainSelector #3 | BC-3 Time Spine | Grain resolution M/Q/Y trên time spine |
-| 10 | certifiedBadge #16 | BC-3 Time Spine + GOV-001 | Period certified indicator — KPI freeze (GOV-001) |
-| 11 | periodRangeSelector #4 | BC-3 Time Spine | Max 60 cột — TSX-102 horizon max (BC-3) |
-| 12 | exportBtn #17 | Internal policy | MatrixExport — export full matrix ra Excel |
-| 13 | heatmapTable #5 | Internal policy | Metric × period matrix — batch query (series_id batch) |
-| 14 | heatmapTitle #1 + loadingState #18 + errorState #19 | Internal policy | Page chrome + feedback states |
-
-
+**Behavior annotations:**
+- 🔴 ΔQoQ < 0% → cell red
+- 🟡 ΔQoQ 0–5% → cell yellow
+- ✅ ΔQoQ > 5% → cell green
+- ⬜ = gap (period not on spine) → gray/hatched cell, click → TSX-003
+- — = missing value (DIO N/A if no inventory data)
+- CERT col: ✅ all periods CERT · ⏳ some draft · 🔴 majority draft
+- Row click → opens TSX-001 chart for that metric (ANL-001 drill-down)
+- Heatmap is client-side overlay only — does not modify source data
 
 
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
@@ -174,6 +143,27 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 **Planned keys (20, design SoT for step-5):** fields.grain (Độ mịn), fields.grainMonth (Tháng), fields.grainQuarter (Quý), fields.grainYear (Năm), fields.fromPeriod (Từ kỳ), fields.toPeriod (Đến kỳ), fields.heatmapLegend (Thang màu), fields.heatmapNegative (Δ% < 0 — giảm), fields.heatmapNeutral (Δ% 0–5% — ổn định), fields.heatmapPositive (Δ% > 5% — tăng mạnh), fields.certified (Đã chứng thực), fields.drillDownHint (Click row để mở chart TS-01), fields.packSinhLoi (Sinh lời), fields.packThanhKhoan (Thanh khoản), fields.packWC (Vốn lưu động), fields.packDeonBay (Đòn bẩy), fields.packDistress (Distress), fields.packDongTien (Dòng tiền), messages.noPackSelected (Chọn gói chỉ tiêu hoặc tùy chỉnh hàng.), messages.retry (Thử lại).
 
 **§13 total: 21 actual keys + 20 planned = 41 keys.**
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Preset pack selector | PresetPackDTO | Saved metric packs from TSX-101 |
+| Grain selector | GrainVO | Month / Quarter / Year |
+| Period range | fromPeriodId / toPeriodId | Bounds from DAT period spine (TSX-102) |
+| Heatmap toggle | MatrixQuery.showHeatmap | Show/hide delta% heatmap coloring |
+| Heatmap rows | MatrixRow | KPI metrics (rows) |
+| Heatmap columns | MatrixResponse.periods | Periods (columns) |
+| Heatmap cell delta | MatrixRow.deltaCells[] | Delta% = (current - prev) / |prev| x 100 per BC-5 |
+| Color coding | BR-TSX-002 | Red < 0; Yellow 0-5%; Green > 5% |
+| CERT badge | GOV-001 | Certified periods show green checkmark |
+| Row click -> chart | TSX-001 (ANL-001) | Drill from matrix row to time series chart |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Preset pack | pack (presetPackId) | PresetPackDTO |
+| Heatmap rows | rows[] | MatrixRow[] |
+| CERT badge | certificationId | GOV-001 |
+
 
 ## 14. Liên kết
 

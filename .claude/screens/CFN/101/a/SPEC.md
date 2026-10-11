@@ -101,6 +101,27 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | afterTaxCostAuto | formula Rd×(1−T) | `WACCPreviewDTO.chiPhiVaySauThue` |
 | waccAuto | formula E/V×Re + D/V×Rd×(1−T) | `WACCPreviewDTO.wacc` |
 | paramHash | — | `WACCDTO.paramHash` (GOV audit) |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Rf (Risk-free rate) | RiskFreeRateVO | Fetched from SET-MKT (P1); or manually entered 0-30% |
+| Equity premium (Rm-Rf) | EquityRiskPremiumVO | Historical spread; 0-20% |
+| Beta | BetaVO | 0-5; warn > 3 (BR-CFN-101-08b.1) |
+| Debt ratio (D/V) | DebtToValueVO | 0-80% |
+| Pre-tax cost of debt | PreTaxCostOfDebtVO | 0-30% |
+| Tax rate | TaxRateVO | Readonly from SYS-102 (SET-SYS-02) |
+| Re (Cost of equity) | CostOfEquityVO | Re = Rf + Beta x (Rm-Rf); auto-computed |
+| WACC | WACCVO | WACC = E/V x Re + D/V x Rd x (1-T); auto-computed |
+| paramHash | WACCDTO.paramHash | SHA-256 for GOV-001 certification audit trail |
+| paramHash affects CFN-002 | domain §9 | WACC locked at certification time |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Rf input | rf | RiskFreeRateVO |
+| Beta | beta | BetaVO |
+| WACC | wacc | WACCVO |
+
 
 ## §5. Trường & control
 

@@ -74,6 +74,24 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 ```
 *Legend: ● Cấu hình (EDIT) · ○ Xem (VIEW) · ✗ Không (NONE) · 🔒 QTV locked (BR-SYS104-01)*
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Matrix: Role x Screen | PermissionMatrixVO | 4 roles (KTT/CFO/GD/QTV) x 7 screen groups |
+| Permission levels | PermissionLevelVO | NONE / VIEW / EDIT per cell |
+| QTV always EDIT (locked) | BR-SYS104 invariant | QTV role always has EDIT on all screens; shown with lock icon |
+| Restore default button | BR-SYS104 | Resets matrix to system defaults; shows session invalidation warning |
+| Session invalidation | BR-SYS104 | Changing own permissions invalidates current session |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Matrix rows | roleId | RoleVO |
+| Matrix cols | screenId | ScreenVO |
+| Cell value | permissionLevel | PermissionLevelVO (NONE/VIEW/EDIT) |
+| Lock icon | QTV invariant | BR-SYS104 |
+
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Type | §36A # |

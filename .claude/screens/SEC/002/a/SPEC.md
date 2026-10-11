@@ -139,6 +139,36 @@ LOADING STATE: Skeleton KPI strip (4 cards) + tab bar skeleton
 ### 4.6 Exceptions
 
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Price | PriceQuoteVO.currentPrice | Must be > 0 (BR-SEC002A-01) |
+| Bid/Ask spread | QuoteVO.bid/ask | bid < ask enforced per BR-SEC002A-02 |
+| Volume | OHLCVBarVO.volume | Today's trading volume |
+| Market Cap | ValuationMetricsVO.marketCap | shares × price |
+| P/E ratio | ValuationMetricsVO.peRatio | price / EPS per BC-6 |
+| P/B ratio | ValuationMetricsVO.pbRatio | price / bookValue per BC-6 |
+| P/S ratio | ValuationMetricsVO.psRatio | price / revenuePerShare per BC-6 |
+| EV/EBITDA | ValuationMetricsVO.evEbitda | enterpriseValue / EBITDA per BC-6 |
+| EPS | ValuationMetricsVO.eps | earningsPerShare per BC-6 |
+| Dividend Yield | ValuationMetricsVO.dividendYield | dividend / price × 100 per BC-6 |
+| Beta | SecurityStatisticsVO.beta | Cov(Rp,Rm)/Var(Rm) per BC-15 |
+| 52W range | PriceQuoteVO.high52w / low52w | 52-week high/low |
+| Watchlist toggle | SEC-003 Watchlist AR | Add/remove from watchlist |
+| Corporate actions tab | CorporateActionVO | Dividend, stock split, rights issue, M&A, spin-off |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Price | currentPrice | SecurityDetailDTO.currentPrice |
+| Bid/Ask | bid/ask | QuoteDTO.bid/ask |
+| Market Cap | marketCap | ValuationMetricsDTO.marketCap |
+| P/E | peRatio | ValuationMetricsDTO.peRatio |
+| P/B | pbRatio | ValuationMetricsDTO.pbRatio |
+| EV/EBITDA | evEbitda | ValuationMetricsDTO.evEbitda |
+| Beta | beta | SecurityDetailDTO.beta |
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |

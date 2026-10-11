@@ -71,6 +71,20 @@
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Bank account dropdown | BankDefaultVO.bankAccountId | Select default from SET-CF-01 bank account list |
+| Default badge | defaultMatrix = true | Indicates which bank account is the system default |
+| Save/cancel | BankDefaultService | Save or revert changes |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Bank dropdown | bankAccountId | BankDefaultVO.bankAccountId |
+| Default badge | defaultMatrix | BankDefaultVO.defaultMatrix |
+
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Type | §36A # |

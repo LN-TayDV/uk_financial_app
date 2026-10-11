@@ -69,6 +69,25 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 ```
 *🔒 = MVP lock indicator (languageLabel #2-#4, dateFormatLabel #5-#7, currencyFormatLabel #8-#10)*
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Language [vi-VN locked] | LanguageVO | MVP locked to vi-VN; shown with lock icon |
+| Date format [dd/MM/yyyy locked] | DateFormatVO | MVP locked; shown with lock icon |
+| Currency format [#.### ₫ locked] | CurrencyFormatVO | MVP locked; shown with lock icon |
+| defaultCurrency selector | CurrencyVO | VND (default) / USD -- only editable field in MVP |
+| Global broadcast | domain §9 | Currency change broadcasts to all screens |
+| PDF export impact | domain §9 | Currency format affects PDF export rendering |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Language | languageId | LanguageVO (MVP locked) |
+| Date format | dateFormat | DateFormatVO (MVP locked) |
+| Currency format | currencyFormat | CurrencyFormatVO (MVP locked) |
+| defaultCurrency | defaultCurrency | CurrencyVO (editable) |
+
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Type | §36A # |

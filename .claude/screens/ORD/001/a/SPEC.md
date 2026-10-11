@@ -49,74 +49,43 @@ Trang quản lý lệnh — hiển thị danh sách lệnh với trạng thái, 
 
 ### 4.3 Wireframe
 
-```text
-┌─ Z-CMD ─────────────────────────────────────────────────────────┐
-│ [NAV ←]  Lệnh              [PRI Mua] [PRI Bán] [+ Lệnh mới]     │
-├─ Z-SUB ─────────────────────────────────────────────────────────┤
-│ Trạng thái [Tất cả ▾]  Từ ngày [__]  Đến ngày [__]  [Tìm kiếm] │
-├─ Z-WORK ─────────────────────────────────────────────────────────┤
-│ Ngày        │ Mã CK │ Loại │ Số lượng │ Giá     │ Tổng   │ Trạng thái │ Hành động │
-│ 19/09/2026  │ VNM   │ Mua  │ 100      │ 85.000  │ 8.5M   │ Đã khớp  │           │
-│ 18/09/2026  │ FPT   │ Bán  │ 50       │ 120.000 │ 6.0M   │ Chờ khớp │ [Hủy lệnh] │
-│ ...                                                                          │
-│ ◄ 1 2 3 ►                                                  Tổng: 128 lệnh    │
-└───────────────────────────────────────────────────────────────────┘
+```
+FULL SCREEN (SDL-A / D1 — List density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [← Quay lại]  "Lệnh"              [Mua]  [Bán]  [+ Lệnh mới]                 │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ Trạng thái [Tất cả ▼]   Từ ngày [__]   Đến ngày [__]   [Tìm kiếm]       │
+│ Filter: Mã CK [________]                                                  │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│ ┌─ ORDERS TABLE ───────────────────────────────────────────────────────────┐    │
+│ │ Ngày        │ Mã CK │ Tên       │ Loại │ SL    │ Giá      │ Thành tiền  │Trạng thái│ Hành động│
+│ │─────────────┼───────┼────────────┼──────┼───────┼──────────┼─────────────┼───────────┼──────────┤
+│ │ 19/09/2026 │ VNM   │ Vinamilk   │ Mua  │  100  │  85.000  │   8.500.000 │ Đã khớp  │           │
+│ │ 18/09/2026 │ FPT   │ FPT Corp   │ Bán  │   50  │ 120.000  │   6.000.000 │ Đã khớp  │           │
+│ │ 18/09/2026 │ VHM   │ Vinhomes   │ Mua  │  200  │  38.000  │   7.600.000 │ Chờ khớp │[Hủy lệnh]│⏳│
+│ │ 17/09/2026 │ VCB   │ Vietcombank│ Mua  │   30  │  95.000  │   2.850.000 │ Hủy lệnh │           │🔴│
+│ │ 17/09/2026 │ VNM   │ Vinamilk   │ Mua  │   50  │  84.500  │   4.225.000 │ Khớp 1 phần│         │⚠│
+│ └───────────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ 🔴 = Hủy lệnh (rejected/cancelled)                                         │
+│ ⏳ = Chờ khớp (pending/open) → [Hủy lệnh] visible; click → ORD-002        │
+│ ⚠ = Khớp 1 phần (partial fill) → qty khớp < qty đặt                       │
+│ ✅ = Đã khớp (filled) → no row action                                       │
+│                                                                              │
+│ [◄ 1] [2] [3] [►]   ← pagination · 20 rows/page · Tổng: 47 lệnh          │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 = Hủy lệnh / Rejected / Cancelled (OrderStatus REJECTED/CANCELLED)
+- ⏳ = Chờ khớp (pending/open) → [Hủy lệnh] button visible
+- ⚠ = Khớp 1 phần (partial fill) → show qty filled vs ordered
+- ✅ = Đã khớp (FILLED) → no action button
+- Màu row: 🔴 row = red background tint · ⏳ row = amber tint
+- Click row → navigate to ORD-002 detail
+- Notional = price × quantity; must ≤ Available cash balance (BR-ORD-001-04)
+- Available balance shown in Z-SUB filter bar (PortfolioAvailableCashVO)
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| pageTitle | Z-CMD | display | — | S | always |
-| backBtn | Z-CMD | [NAV] | — | S | always |
-| buyBtn | Z-CMD | [PRI] | — | M | enabled iff user has Edit right (UC-ORD-001) |
-| sellBtn | Z-CMD | [PRI] | — | M | enabled iff user has Edit right (UC-ORD-002) |
-| newOrderBtn | Z-CMD | [PRI +] | — | M | enabled iff user has Edit right (UC-ORD-003) |
-| statusFilter | Z-SUB | [▾] select | — | S | always |
-| dateFrom | Z-SUB | [__] date | — | S | always |
-| dateTo | Z-SUB | [__] date | — | S | always |
-| searchBtn | Z-SUB | [Search] | — | S | always |
-| ordersTable | Z-WORK | table | — | XL | LOADED |
-| orderRow | Z-WORK | row link | — | — | LOADED (click → ORD-002) |
-| cancelBtn | Z-WORK | [Cancel] row action | — | S | enabled iff status = PENDING hoặc PARTIAL (UC-ORD-004) |
-| pagination | Z-WORK | pager | — | M | result > page size |
-| loadingSkeleton | Z-WORK | skeleton | — | — | LOADING |
-| emptyState | Z-WORK | empty | — | — | LOADED & empty |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| statusFilter | change | refetch list | GET /api/orders?status= | LOADING → LOADED | — |
-| dateFrom / dateTo | change | refetch list | GET /api/orders?from=&to= | LOADING → LOADED | — |
-| searchBtn | click | refetch list | GET /api/orders?q= | LOADING → LOADED | — |
-| buyBtn | click | open modal | UC-ORD-001 | MODAL (ORD-002b, type=BUY) | — |
-| sellBtn | click | open modal | UC-ORD-002 | MODAL (ORD-002b, type=SELL) | — |
-| newOrderBtn | click | open modal | UC-ORD-003 | MODAL (ORD-002b) | — |
-| orderRow | click | navigate | — | ORD-002 (detail) | — |
-| cancelBtn | click | UC-ORD-004 | PUT /api/orders/:id/cancel | CANCELLING → LOADED | cancel success / error toast |
-| retryBtn | click | refetch list | GET /api/orders | LOADING | — |
-
-**Why this pattern:** Master list lệnh với filter bar — T1 (full-width table, detail tách riêng ORD-002). Action [PRI] Mua/Bán/Lệnh mới ở Z-CMD (R19-R24). Filter Trạng thái/Từ ngày/Đến ngày/Tìm kiếm ở Z-SUB (R12-R16). Row link + inline [Hủy lệnh] row action trong table (R07).
-
-### 4.6 Exceptions
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| pageTitle | ALGO-ORD001-001 | — (static "Lệnh") |
-| statusFilter / dateFrom / dateTo / searchBtn | ALGO-ORD001-002 | Query parameters |
-| ordersTable | ALGO-ORD001-003 | `OrderDTO[]` |
-| colCreatedAt / colSymbol / colType / colQuantity / colPrice / colTotalAmount / colStatus | ALGO-ORD001-004 | `OrderDTO` (individual fields) |
-| orderRow | ALGO-ORD001-005 | `OrderDTO` (full object) |
-| cancelBtn | ALGO-ORD001-006 | `PUT /api/orders/:id/cancel` (void) |
-| pagination | ALGO-ORD001-007 | Pagination metadata |
-| loadingSkeleton / emptyState / errorState | ALGO-ORD001-008 | UI state only |
-| retryBtn | ALGO-ORD001-009 | Retry command |
-| buyBtn / sellBtn / newOrderBtn | ALGO-ORD001-010 | Navigation to ORD-002b |
 
 ## 5. Trường & control
 

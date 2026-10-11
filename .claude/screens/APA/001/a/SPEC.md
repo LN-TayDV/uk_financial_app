@@ -67,100 +67,54 @@ FULL SCREEN (SDL-A)
 ### 4.3 Wireframe
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ Z-CMD:  [Xuất Excel] [Lọc quá hạn] [? DSO] [Mở DATA-04] [→ CF-02 thu]       │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ asOf: [30/06/2026 ▼]  Mode: [RANGE 24M ▼]  Dải DSO: [24 tháng ▼]  [Stale ▲] │
-│ KPI: [Tổng PT: 1.234 Tỷ] [Tỷ lệ quá hạn: 23%] [DSO: 45] [CCC: 67]           │
-│ Chips: [Tất cả] [Trong hạn] [1–30] [31–60] [61–90] [>90]                   │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ Aging Grid (Primary)                                                         │
-│ ┌─────────────────────────────────────────────────────────────────────────┐ │
-│ │ KH | HĐ | Ngày PH | Hạn | Còn nợ | dpd | Bucket | % HM                  │ │
-│ ├────┼────┼─────────┼─────┼────────┼─────┼────────┼───────────────────────┤ │
-│ │ Cty A │ INV-001 │ 01/05 │ 31/05 │ 500M │ 30 │ PD1_30 │ 45%              │ │
-│ │ Cty B │ INV-002 │ 15/04 │ 15/05 │ 300M │ 46 │ PD31_60 │ 120% 🔴          │ │
-│ └─────────────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ DSO 24M Table                    │  Stacked 5-Bucket Aging Chart + DSO Line │
-│ ┌─────────────────────────────┐  │  ┌────────────────────────────────────┐  │
-│ │ Kỳ   │ DSO │ Δ  │ YoY │ CERT │  │  │ ████████████████████████████████ │  │
-│ ├──────┼─────┼────┼─────┼──────┤  │  │ ████████████████████████████     │  │
-│ │ 2025-06 │ 45 │ +2 │ -1  │ ✅   │  │  │ ──────────────── DSO line ───── │  │
-│ │ 2025-07 │ 47 │ +2 │ +0  │ ⏳   │  │  └────────────────────────────────┘  │
-│ └─────────────────────────────┘  │                                       │
-└──────────────────────────────────┴───────────────────────────────────────┘
+FULL SCREEN (SDL-A / D2 — Analytical density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [Xuất Excel]  [Lọc quá hạn]  [? DSO]  [Mở DATA-04]  [→ CF-02 thu]        │
+├─ Z-WORK L0 ────────────────────────────────────────────────────────────────┤
+│ asOf: [30/06/2026 ▼]   Mode: [RANGE 24M ▼]   Dải DSO: [24 tháng ▼]       │
+│         [Stale ▲]  ← red badge: dữ liệu cũ > 30 ngày (BR-APA-001-11)     │
+│                                                                              │
+│ KPI: [Tổng PT: 1.234 Tỷ] [Tỷ lệ quá hạn: 23%] [DSO: 45 ngày] [CCC: 67] │
+│      └─ Stacked bucket %: [████████████████████░░░░] 77% trong hạn          │
+│                                                                              │
+│ Chips: [Tất cả 128] [Trong hạn 98] [1–30 18] [31–60 8] [61–90 3] [>90 1] │
+│        ↑ active chip = blue/bold highlight                                      │
+├─ Z-WORK L1 ────────────────────────────────────────────────────────────────┤
+│ Aging Grid (Primary — scroll ngang nếu > 20 cột)                               │
+│ ┌─ TABLE ────────────────────────────────────────────────────────────────┐    │
+│ │ KH       │ HĐ     │ Ngày PH  │ Hạn    │ Còn nợ    │ dpd │ Bucket  │ %HM│
+│ │──────────┼────────┼──────────┼─────────┼────────────┼─────┼─────────┼────┤
+│ │ Cty A    │ INV-001│ 01/05/26 │ 31/05/26│ 500.000.000│  30 │ PD1_30  │ 45%│
+│ │ Cty B    │ INV-002│ 15/04/26 │ 15/05/26│ 300.000.000│  46 │ PD31_60  │120%│ 🔴
+│ │ Cty C    │ INV-003│ 28/02/26 │ 30/04/26│ 800.000.000│  91 │ PD90P    │250%│ 🔴
+│ │ Cty D    │ INV-004│ 10/05/26 │ 10/06/26│ 200.000.000│   0 │ CURRENT │ 22%│
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│ 🔴 = %HM ≥ 100% → row highlight red (BR-APA-006)                              │
+│ Bucket dạng chip: CURRENT / PD1_30 / PD31_60 / PD61_90 / PD90P              │
+│ dpd = daysPastDue (số ngày quá hạn tính từ due_date)                       │
+├─ Z-WORK L2 ────────────────────────────────────────────────────────────────┤
+│ ┌─ DSO 24M Table ─────────────────┐  ┌─ Stacked 5-Bucket Aging Chart ──┐    │
+│ │ Kỳ      │ DSO │ ΔQoQ │ YoY │CERT│  │ █ Current █ PD1_30           │    │
+│ │─────────┼─────┼──────┼─────┼────│  │ █ PD31_60 █ PD61_90 █ PD90P │    │
+│ │ 2025-Q2 │  45 │  +2  │ -1  │ ✅ │  │                               │    │
+│ │ 2025-Q3 │  47 │  +2  │  0  │ ✅ │  │ - - - DSO line (red) - - - - │    │
+│ │ 2025-Q4 │  52 │  +5  │ +2  │ ⏳ │  │                               │    │
+│ └──────────────────────────────↑───┘  └───────────────────────────────────┘    │
+│ ⏳ = draft (chưa CERT) · ✅ = CERT OK · table có ΔQoQ% + ΔYoY% + CERT col   │
+│ Chart: stacked bar 5 bucket % + DSO line overlay. Click row → drill filter.    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 row = `%HM ≥ 100%` (over-limit, BR-APA-006) — highlight entire row red
+- 🔴 KPI = value > threshold (so hạn cao)
+- ✅ badge = CERT OK period (GOV-001 certified)
+- ⏳ badge = draft period (chưa CERT, amber)
+- Stale ▲ badge = dữ liệu cũ > staleDays threshold (BR-APA-001-11)
+- Chip active = blue/bold; count in chip = số invoice
+- Bucket dạng: CURRENT ≤ 0d, PD1_30 1–30d, PD31_60 31–60d, PD61_90 61–90d, PD90P ≥ 91d
+- Grid dpd = daysPastDue = (asOf date − invoice due_date); negative = trong hạn
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| asOfInput | L0 (Z-WORK) | [__] date | ✓ | S | always |
-| modeSelector | L0 (Z-WORK) | [▼] select | ✓ | S | always |
-| dsoRangeSelector | L0 (Z-WORK) | [▼] select | ✓ | S | always |
-| kpiTotalReceivables | L0 (Z-WORK) | KPI card money | — | M | LOADED |
-| kpiOverdueRate | L0 (Z-WORK) | KPI card % | — | M | LOADED |
-| kpiDSO | L0 (Z-WORK) | KPI card # | — | M | LOADED |
-| kpiCCC | L0 (Z-WORK) | KPI card # | — | M | LOADED |
-| kpiStackBucket | L0 (Z-WORK) | KPI stack % | — | M | LOADED |
-| staleBadge | L0 (Z-WORK) | badge | — | S | STALE |
-| chipAll | L1 (Z-WORK) | [chip] | — | S | LOADED |
-| chipCurrent | L1 (Z-WORK) | [chip] | — | S | LOADED |
-| chipPD1_30 | L1 (Z-WORK) | [chip] | — | S | LOADED |
-| chipPD31_60 | L1 (Z-WORK) | [chip] | — | S | LOADED |
-| chipPD61_90 | L1 (Z-WORK) | [chip] | — | S | LOADED |
-| chipPD90P | L1 (Z-WORK) | [chip] | — | S | LOADED |
-| agingGrid | L2 (Z-WORK) | nts-t-grid | — | XL | LOADED |
-| dsoTable | L3 (Z-WORK) | table | — | L | LOADED |
-| agingChart | L3 (Z-WORK) | chart | — | L | LOADED |
-| btnExportExcel | Z-CMD | [PRI] | — | M | LOADED |
-| btnFilterOverdue | Z-CMD | [SEC] | — | M | LOADED |
-| btnDSOExplain | Z-CMD | [?] link | — | S | LOADED |
-| btnOpenData04 | Z-CMD | [link] | — | S | KTT role |
-| btnToCF02 | Z-CMD | [link] | — | S | CFO role |
-| loadingSkeleton | L0/L1/L2/L3 | skeleton | — | — | LOADING |
-| emptyState | L2 | empty | — | — | EMPTY |
-| errorState | L2 | banner | — | — | ERROR |
-| retryBtn | errorState | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| asOfInput | change | reload aging + series | UC-APAR-001 | LOADING → LOADED | — |
-| modeSelector | change | switch mode | UC-APAR-001 | LOADING → LOADED | — |
-| dsoRangeSelector | change | reload DSO series | UC-APAR-001 | LOADING → LOADED | — |
-| chipAll/chipCurrent/chipPD1_30/chipPD31_60/chipPD61_90/chipPD90P | click | filter grid | UC-APAR-001 | LOADED | — |
-| btnExportExcel | click | export aging grid | UC-APAR-002 | — | download |
-| btnFilterOverdue | click | apply PD* chips | UC-APAR-001 | LOADED | — |
-| btnDSOExplain | click | open explain panel | UC-UI-001 | — | `#17` |
-| btnOpenData04 | click | navigate | — | DATA-04 | — |
-| btnToCF02 | click | navigate | — | CF-02 | — |
-| retryBtn | click | retry failed requests | UC-APAR-001 | LOADING | — |
-
-### 4.6 Exceptions
-
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| No card decoration on KPI | KPI strip is L1 chunk | Cleaner visual density | — |
-| Grid ratio 12 (full width) | Primary task = drill each customer | No split column for secondary | Secondary stacks below grid |
-| Stale badge on asOf | Data freshness matters for AR | Visual indicator only, no blocking | User decides to reload |
-
-### 4.7 ALGO Mapping
-
-| Screen Element | ALGO ID | Description |
-|----------------|---------|-------------|
-| Aging Grid buckets | ALGO-APA-001 | 5-bucket assignment by daysPastDue (BR-003) |
-| KPI: Total Receivables | ALGO-APA-001 | Σ openAmount across all buckets |
-| KPI: Overdue Rate | ALGO-APA-001 | Σ PD* buckets / Total × 100 (BR-007) |
-| KPI: DSO | ALGO-APA-002 | Avg AR / Net Credit Sales × Days in Period (BR-008) |
-| KPI: CCC | ALGO-APA-003 | DSO + DIO − DPO (BR-009) |
-| DSO 24M Table | ALGO-APA-002 | DSOSeries per month with delta/YoY |
-| Stacked Aging Chart | ALGO-APA-001 | ARBuckets stacked bar per period |
-| DSO Line Chart | ALGO-APA-002 | DSOSeries line overlay |
-| Credit Limit Util % | ALGO-APA-001 | openAmount / creditLimit × 100 (BR-005) |
-| Over-limit Row Red | BR-006 | Render row red when utilization ≥ 100% |
 
 ## §5 Trường & control (field list)
 

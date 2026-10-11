@@ -100,6 +100,23 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | mappedLedgerAccount | — | `CreateBankAccountCommand.taiKhoanKeToan` |
 | connectionStatus / lastSync | — | `BankAccountDTO.trangThaiKetNoi / lanDongBoCuoi` |
 | testConnectionBtn | — | `TestConnectionCommand` → `TestConnectionResult` |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Bank account list | BankAccountVO[] | Connected bank accounts with GL mapping |
+| So TK | BankAccountVO.accountNumber | 10-20 digits; unique per DN (BR-CAS-101-03) |
+| TK ke toan anh xa | LedgerAccountVO | GL account mapping: 1111 (Tien mat VND), 1121 (Tien gui) |
+| Trang thai ket noi | ConnectionStatus enum | HOAT_DONG / LOI / CHUA_KET_NOI |
+| Lan dong bo cuoi | BankAccountVO.lastSync | Readonly; timestamp of last successful sync |
+| Kiem tra ket noi | BR-CAS-101-02 | Test connection before first save (recommended) |
+| Connection affects CAS-001 | domain §9 | Bank accounts drive cash feed in CAS-001 (ACC-001) |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Bank account list | accounts[] | BankAccountVO[] |
+| So TK | accountNumber | BankAccountVO.accountNumber |
+
 
 ## §5. Trường & control
 

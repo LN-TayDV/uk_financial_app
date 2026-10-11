@@ -143,6 +143,32 @@ LOADING STATE: Skeleton search + filter bar + skeleton table rows (10)
 ### 4.6 Exceptions
 
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| searchBox | SecurityFilters.query | Case-insensitive search by symbol or name (BR-SEC-008) |
+| exchangeFilter | SecurityFilters.exchange | HOSE / HNX / UPCOM |
+| sectorFilter | SecurityFilters.sector | Sector classification |
+| assetClassFilter | SecurityFilters.assetClass | Stock / Bond / Fund / ETF |
+| All/Watchlist scope | SecurityFilters.inWatchlist | Filter by watchlist membership |
+| Price column | Security.currentPrice | Must be > 0 (BR-SEC-003) |
+| Thay doi column | dayChangePercent | (currentPrice - previousClose) / previousClose × 100; color-coded +/- |
+| KLGD column | Security.volume | Shares traded today |
+| Watchlist toggle | Watchlist AR | Add/remove security from watchlist (BR-SEC-005: no duplicates) |
+| Watchlist is source for SEC-003 | Watchlist AR | ORD, PFL, ANL, TAX domains consume security master data |
+| Security uniqueness | BR-SEC-001 | Symbol unique within exchange |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| searchBox | SecurityFilters.query | SecurityDTO[] |
+| exchangeFilter | SecurityFilters.exchange | SecurityDTO[] |
+| sectorFilter | SecurityFilters.sector | SecurityDTO[] |
+| Price | currentPrice | SecurityDTO.currentPrice (BC-6) |
+| Thay doi | dayChangePercent | SecurityDTO.dayChangePercent (BC-6) |
+| KLGD | volume | SecurityDTO.volume (BC-6) |
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |

@@ -176,6 +176,49 @@ Spatial grammar: spacing `--uk-app-gap: 15px` (section gaps); section padding 20
 ### 4.6 Exceptions
 
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| KPI Identity: KPI Name | ExplainVO.kpiName | KPI code + name from FormulaCatalog |
+| KPI Identity: Category | KPIIdentity.kpiCategory | Profitability / Liquidity / Solvency / CashFlow |
+| KPI Identity: Formula | ExplainVO.formulaRef | Formula reference from fn-formula.md SSOT |
+| KPI Identity: Value | ExplainVO.value | Raw computed value formatted with unit |
+| KPI Identity: Source | ExplainVO.source | DAT domain data source label |
+| KPI Identity: Certification | certificationId | GOV-001 sign-off ID; null = uncertified |
+| [Da chung thuc] badge | certificationId != null | Green badge when KPI is certified |
+| Input Breakdown table | InputComponent[] | All components used in KPI formula |
+| Input: Component | InputComponent.name | Component name (e.g., LNST, VCSH BQ) |
+| Input: Value | InputComponent.value | Raw value from source |
+| Input: Source | InputComponent.source | Source screen ID (CFN-001, CFN-002, etc.) |
+| Input: Period | InputComponent.periodId | Period of the input value |
+| Input: Formula | InputComponent.formula | How component is derived |
+| Calculation Lineage | LineageStep[] | Step-by-step audit trail of formula computation |
+| Lineage: Step | LineageStep.description | Human-readable step description |
+| Lineage: Formula | LineageStep.formula | Formula expression (English) |
+| Lineage: Result | LineageStep.result | Numeric result of step |
+| [Drill to detail] | UC-UID-002 | Navigate to source screen from input sourceId |
+| [Sao chep cong thuc] | UC-UID-001 | Copy formula to clipboard |
+| paramHash | KPIIdentity.paramHash | Hash of inputs for tamper evidence |
+| 11 KPIs covered | ROE, ROA, NPM, DSO, DPO, DIO, CCC, ICR, CR, QR, OCF, FCF | Per fn-formula.md #30-#41 |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| KPI Name | kpiName | ExplainDTO.kpiName |
+| KPI Value | value | ExplainDTO.value |
+| KPI Unit | unit | ExplainDTO.unit (% / days / x / B VND) |
+| KPI Category | kpiCategory | KPIIdentity.kpiCategory |
+| Formula ref | formulaRef | ExplainDTO.formulaRef |
+| Certification ID | certificationId | ExplainDTO.certificationId |
+| Input Breakdown rows | inputs[] | ExplainDTO.inputs[] |
+| Input: Component | inputs[].name | InputComponent.name |
+| Input: Value | inputs[].value | InputComponent.value |
+| Input: Source | inputs[].source | InputComponent.source |
+| Lineage steps | lineageSteps[] | ExplainDTO.lineageSteps[] |
+| Lineage: Formula | lineageSteps[].formula | LineageStep.formula |
+| Lineage: Result | lineageSteps[].result | LineageStep.result |
+
 ### 4.7 ALGO Mapping
 
 | 7 | kpiSourceLabel | DISPLAY | ExplainVO.source — nguồn dữ liệu | ExplainDTO.source | UC-UID-001 | LOADED | — | BC-1 |

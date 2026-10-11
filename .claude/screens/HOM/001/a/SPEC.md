@@ -168,6 +168,43 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ---
 
+
+
+### Domain Alignment Notes (�4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Company + Period selector | Company / ReportingPeriodVM | Global context; changes reload all data |
+| Cert badge | Certification.status | Certified / Stamped / Not certified |
+| Primary CTA Banner | CashShortfallVM | Visible when ClosingBalance < NguongAnToan (NgayChamNguong != null) |
+| CTA: Xu ly thieu hut | CAS-002 (13-week forecast) | Nav to CAS-002 with scenario for breach date |
+| KPI: Tien mat | CashPosition.liquidityAmount | TongSoDuKhaDung from CAS-001 |
+| KPI: Khach chua tra | FinancialKPIStripVM | AR overdue amount |
+| KPI: Cong no 7 ngay | FinancialKPIStripVM | AP due within 7 days |
+| KPI: Kha nang tra no | FinancialKPIStripVM | Current Ratio or ICR |
+| KPI: Vong quay tien | FinancialKPIStripVM | Cash Conversion Cycle |
+| KPI: Dong bao dam vay | FinancialKPIStripVM | Debt service coverage ratio |
+| Mini 12M table | QuarterlyMetricVM[] | 12 months of ROE / DSO / CCC / Cash per quarter |
+| Cash trend chart | CashTrendVM | ECharts line: Portfolio vs Benchmark (VN-Index) |
+| Alert: Cash shortfall | CashShortfallVM | From CAS-002 NgayChamNguong / TienThieuHutToiDa |
+| Alert: Covenant headroom | DecisionAlertVM | From CFN-002 covenant monitoring (ICR, Debt/EBITDA) |
+| Alert: AP aging | DecisionAlertVM | From APAR-001: partners overdue > 30 days |
+| Shortcuts strip | NavigationShortcutVM[] | 7 deep-links to key screens |
+| Uncertified overlay | dataHash | If period not certified: overlay + link to GOV-001 |
+| Scenario indicator | ScenarioVM | Shows locked/unlocked version indicator |
+
+### �4.3 --> �5 field mapping:
+| �4.3 Zone | �5 Field | Domain Source |
+|---|---|---|
+| Company | company | HomeDecisionCenterVM.company |
+| Period selector | currentPeriod | HomeDecisionCenterVM.currentPeriod |
+| Cert badge | certification.status | HomeDecisionCenterVM.certification |
+| Primary CTA | cashShortfall | CashShortfallVM |
+| KPI strip | kpis[] | FinancialKPIStripVM[] |
+| Mini table | quarterlyMetrics[] | QuarterlyMetricVM[] |
+| Cash chart | cashTrend | CashTrendVM |
+| Alert list | alerts[] | DecisionAlertVM[] |
+| Shortcuts | shortcuts[] | NavigationShortcutVM[] |
+
 ## 5. Trường & control
 
 | Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |

@@ -172,6 +172,21 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | **Lưu test case** | Persist regression suite   | QTV           | UC-FRM-106   |
 | **Xóa test case** | Remove from suite          | QTV           | UC-FRM-107   |
 | **Chạy batch**    | Run entire test suite      | KTT, CFO, QTV | UC-FRM-108   |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Version history list | FormulaVersionVO[] | All versions of a formula |
+| Version number | FormulaVersionVO.version | e.g., v1.0, v1.1, v2.0 |
+| Changed by | FormulaVersionVO.changedBy | User who made the change |
+| Changed at | FormulaVersionVO.changedAt | Timestamp of change |
+| Restore version | UC-FRM-102 | Restore a previous formula version |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Version list | versions[] | FormulaVersionVO[] |
+| Version number | version | FormulaVersionVO.version |
+
 
 ## 7. API / DTO
 

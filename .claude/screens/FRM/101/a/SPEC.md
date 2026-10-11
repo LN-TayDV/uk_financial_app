@@ -173,6 +173,21 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | **Lưu**       | Persist create/update | QTV, CFO | UC-FRM-101/2 |
 | **Hủy**       | Discard form         | —        | —            |
 | **Làm mới**   | Refresh giá trị từ DATA | QTV, CFO | UC-FRM-104   |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Formula grid/list | FormulaVO[] | Formula catalog entries from fn-formula.md SSOT |
+| Formula name | Formula.name | Vietnamese name from formula catalog |
+| Formula group | Formula.group | Ross taxonomy classification |
+| Status | Formula.status | ACTIVE / DRAFT / DEPRECATED |
+| Formula catalog SSOT | fn-formula.md #1-521 | Python FormulaCatalog is authoritative |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Formula list | formulas[] | FormulaVO[] |
+| Name | name | Formula.name |
+
 
 ## 7. API / DTO
 

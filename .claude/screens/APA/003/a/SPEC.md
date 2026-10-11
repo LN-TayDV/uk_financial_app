@@ -195,6 +195,31 @@ MODAL — Tạo / Sửa Phiếu thu:
 | Open Items Table | ALGO-APAR-003 | `AROpenItemDto[]` |
 | Auto Match | ALGO-APAR-003 | `AutoMatchResultDto[]` |
 | Apply Lines | ALGO-APAR-003 | `ReceiptLineDto` |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| KPI: Tong thu thang | ARReceiptVO.totalReceived | Sum received amounts in current month |
+| KPI: Da doi soat | ARReceiptVO.totalApplied | Sum applied to open invoices |
+| KPI: Chua doi soat | ARReceiptVO.totalUnapplied | Total received - Total applied |
+| KPI: KH co no | ARReceiptVO.customerCount | Count of customers with outstanding balance |
+| Tab1: Phieu thu list | ReceiptVO | AR receipt records: number + customer + date + amount + discount |
+| Tab2: Doi soat | ARReconciliationVO | Match receipts to open invoices; auto-match algorithm |
+| Tab3: KH no | CustomerDebtsVO | Customers with AR aging; record new receipt action |
+| Receipt modal: Auto Match | ReceiptLineItemVO | System matches receipt amount to open invoices |
+| Tab2: Customer list (left) | CustomerVO | Customers with open invoices; radio selection |
+| Tab2: Open items (right) | InvoiceVO | Open invoices for selected customer; checkbox for matching |
+| Apply selected | ReconciliationVO | Confirm receipt-invoice matches |
+| Receipt status badges | ReceiptStatusEnum | DA SOAT = APPLIED; DANG CHO = OPEN; DANG DOI = PENDING_MATCH |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| KPI: Tong thu | totalReceived | ARReceiptVO.totalReceived |
+| KPI: Da doi soat | totalApplied | ARReceiptVO.totalApplied |
+| Tab2: Customer list | customers[] | CustomerVO[] |
+| Tab2: Open items | invoices[] | InvoiceVO[] |
+| Receipt status | status | ReceiptStatusEnum |
+
 
 ## §5. Trường & Control
 

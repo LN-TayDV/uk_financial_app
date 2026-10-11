@@ -115,6 +115,23 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | historyTable (tab Lịch sử) | ALGO-DAT001-002 (getHistory) | `ReadinessHistoryDTO[]` |
 | refreshBtn action | ALGO-DAT001-003 (refresh) | `ReadinessMatrixDTO` |
 | publishDraftBtn action | ALGO-DAT001-004 (publishDraft) | `PublishResult` |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Import type selector | ImportTypeVO | BCTC / NH / ARAP / WACC / Inventory |
+| Template download | TemplateVO | Excel template with correct column headers |
+| File upload zone | FileUploadVO | Drag-drop or browse; validates .xlsx/.csv |
+| Import progress | ImportProgressVO | % complete + row count |
+| Validation errors | ValidationErrorVO[] | Per-row or per-cell errors with line numbers |
+| Import log | ImportLogVO | Full audit trail: who/when/rows/success/fail |
+| Stale threshold | DataFreshnessVO | Days since last import -> WARNING/STALE/FAILED |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Import type | importType | ImportTypeVO |
+| Validation errors | errors[] | ValidationErrorVO[] |
+
 
 ## §5. Trường & control
 

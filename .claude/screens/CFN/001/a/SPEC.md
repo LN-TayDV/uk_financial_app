@@ -47,64 +47,64 @@ SDL-B / T2 — Phân tích đa kỳ: filter (UI-PERIOD-BAR RANGE 8Q + grain + On
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD: Tab [Dupont ROE] [ROIC / Kinh tế] · UI-PERIOD-BAR RANGE 8Q · [Only CERT] ──┐
-├─ Z-SUB: KPI strip ────────────────────────────────────────────────────────────────┤
-│ ROE kỳ cuối 18,5%   | ΔQoQ | ΔYoY | CAGR                                            │
-├─ Z-WORK ──────────────────────────────────────────────────────────────────────────┤
-│ Tree Dupont: ROE = Biên LN ròng × Vòng quay TS × Đòn bẩy                          │
-│ Tab2 (Kinh tế): ROIC #234 | Spread ROIC−WACC #233 | EVA #141 | WACC #88 (SET)    │
-│ BẢNG đa kỳ (hàng chỉ tiêu, cột kỳ + Δ/YoY/CERT) + CHART (cùng dải)            │
-├─ Z-CMD (actions) ────────────────────────────────────────────────────────────────┤
-│ [→ TS Hub] [Xuất Excel] [? Explain] [→ BCTC kỳ]                                  │
-└──────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / D2 — Analytical density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [→ TS Hub]  [Xuất Excel]  [? Explain]  [→ BCTC kỳ]                        │
+│ [Dupont ROE ▼] [ROIC/Kinh tế]  ·  Ky: [2025-Q1 → 2026-Q2 ▼]  [Chỉ CERT ☑] │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ ROE kỳ cuối │ ΔQoQ      │ ΔYoY      │ CAGR 3Y   │ WACC    │ Economic Spread │
+│    18.5%    │   +2.3%   │   +1.8%   │   12.4%   │  10.2%  │    +8.3%      │
+│    ↑ bold   │ 🟡 nếu │ ✅/🔴 │ ✅/🔴 │ readonly │ ✅ > 0  │
+│              │   < 0%   │  so với   │  so với   │ (CFN-101)│ (= ROIC−WACC)│
+│              │           │  cùng Q    │  3Y trước │          │               │
+│              │           │  năm trước │            │          │               │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│ Tab1: Dupont ROE  │ Tab2: ROIC/Kinh tế                                       │
+│                                                                              │
+│ ┌─ Dupont Tree (Tab1) ──────────────────────────────────────────────────┐    │
+│ │  ROE = 18.5%                                                            │    │
+│ │  ├── Biên LN ròng (NPM)  = 12.3%  ← ┬── #22 (Doanh thu thuần)      │    │
+│ │  │                              │      └── #23–25 (LNST)              │    │
+│ │  ├── Vòng quay TS (AT)       = 1.50x ← #26 (Tổng TS bình quân)      │    │
+│ │  └── Đòn bẩy (EM)            = 1.00x ← #29 (Vốn CSH)                │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ BẢNG đa kỳ (Tab1) ────────────────────────────────────────────────────┐    │
+│ │ Chỉ tiêu      │ 25-Q1  │ 25-Q2  │ 25-Q3  │ 25-Q4  │ 26-Q1  │ 26-Q2 │ CERT│
+│ │───────────────┼─────────┼─────────┼─────────┼─────────┼─────────┼──────┼─────┤
+│ │ ROE           │  15.2%  │  16.8%  │  17.5%  │  18.1%  │  18.3%  │ 18.5%│  ✅ │
+│ │ ΔQoQ          │   —     │  +1.6%  │  +0.7%  │  +0.6%  │  +0.2%  │ +2.3%│     │
+│ │ ΔYoY          │   —     │   —     │  +1.8%  │  +2.4%  │  +3.1%  │ +3.3%│     │
+│ │ Bien LN ròng  │  11.5%  │  12.0%  │  12.2%  │  12.3%  │  12.3%  │ 12.3%│     │
+│ │ Vòng quay TS  │  1.32x  │  1.40x  │  1.43x  │  1.48x  │  1.49x  │ 1.50x│     │
+│ │ Đòn bẩy       │  1.00x  │  1.00x  │  1.00x  │  1.00x  │  1.00x  │ 1.00x│     │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ 🔴 ΔQoQ/ΔYoY < 0% · 🟡 Δ% 0–2% · ✅ Δ% > 2% · ⏳ = draft (chưa CERT)     │
+│ CERT col: ✅/⏳ per cell (GOV-001) · Δ col = tô màu heatmap                │
+│                                                                              │
+│ ┌─ CHART (inline Tab1) ──────────────────────────────────────────────────┐    │
+│ │ Line: ROE + 3 nhân tố (NPM · AT · EM) over 8Q · right Y = %         │    │
+│ │ Click row trong bảng → highlight series tương ứng trong chart           │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB2: ROIC / Kinh tế ────────────────────────────────────────────────┐    │
+│ │ ROIC #234 │ Spread (ROIC−WACC) #233 │ EVA #141 │ WACC #88 (CFN-101)    │    │
+│ │   22.7%    │         +12.5%            │ +8.2 Tỷ  │     10.2%           │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 ΔQoQ/ΔYoY < 0% → cell/tick red (BR-CFN-001-06)
+- 🟡 Δ% 0–2% → cell/tick amber/yellow
+- ✅ Δ% > 2% → cell/tick green
+- ⏳ = draft period chưa CERT → ⏳ badge (amber)
+- ✅ = CERT OK → ✅ badge (green checkmark)
+- Economic Spread = ROIC − WACC; ✅ nếu > 0, 🔴 nếu < 0
+- Chart brush: chọn range trong chart → bảng filter theo kỳ đó
+- Tab2 ROIC/Kinh tế: ROIC = #234, Spread = #233, EVA = #141, WACC = #88
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| analysisTabs | Z-CMD | tab strip | ✓ | M | Dupont ROE default |
-| periodBar | Z-CMD | UI-PERIOD-BAR | ✓ | L | RANGE 8Q default |
-| grainSelector | Z-CMD | [▼] Q/M | ✓ | S | Q default |
-| onlyCertifiedCheckbox | Z-CMD | [⟷] | — | S | — |
-| roeKpi | Z-SUB | KPI % | — | M | readonly |
-| deltaQoQ / deltaYoY / cagr | Z-SUB | KPI % | — | S | readonly |
-| dupontTree | Z-WORK | tree | — | M | 3 nhân tố |
-| matrixTable | Z-WORK | table | — | L | hàng metric, cột kỳ |
-| timeSeriesChart | Z-WORK | chart line | — | L | cùng dải với bảng |
-| roicKpi / economicSpread / eva | Z-WORK | KPI | — | S | tab Kinh tế |
-| exportBtn | Z-CMD | [SEC] | — | S | CFO, GD |
-| explainBtn | Z-CMD | [?] | — | S | UI-EXPLAIN #30 |
-| tsHubLink | Z-CMD | [NAV] | — | S | → MAIN-TS-01 |
-| bctcLink | Z-CMD | [NAV] | — | S | → DATA-02 |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| periodBar / grainSelector | change | reload | — | LOADING → LOADED | CFN001_6 |
-| onlyCertifiedCheckbox | change | filter CERT | — | LOADED | — |
-| analysisTabs | select | switch tab | — | LOADED | CFN001_1 |
-| matrixTable row | click | select period | — | LOADED (SINGLE sync) | — |
-| exportBtn | click | export | GET /analytics/matrix → xlsx | EXPORTING | CFN001_3 |
-| explainBtn | click | explain | UI-EXPLAIN #30 | EXPLAIN panel | CFN001_4 |
-| tsHubLink | click | navigate | — | → MAIN-TS-01 | CFN001_2 |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| roeKpi | `#30` | `MatrixRowDTO.values[]` (ROE) |
-| bienLoiNhuanRong | `#22–25` pack | `MatrixRowDTO.values[]` |
-| vongQuayTaiSan / heSoDonBay | — | `MatrixRowDTO.values[]` |
-| roicKpi / economicSpread / eva | `#234` / `#233` / `#141` | `MatrixRowDTO.values[]` (tab Kinh tế) |
-| matrixTable | — | `MatrixDTO.rows[]` + `deltaQoQ / deltaYoY / cagr` |
-| timeSeriesChart | — | `SeriesDTO.values[]` (series_id `cfo.roe`…) |
-| certBadge | — | `MatrixRowDTO.certBadge[]` |
 
 ## §5. Trường & control
 

@@ -163,6 +163,72 @@ FULL SCREEN (SDL-A)
 | DPO Line Chart | ALGO-APA-006 | DPOSeries line overlay |
 | AP Aging Buckets | ALGO-APA-004 | 5-bucket by daysPastDue (BR-003) |
 
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| KPI: Tong PT | APTotalVO.totalPayables | Σ openAmount across all AP aging buckets |
+| KPI: DPO | DPOVO | Avg AP / Cost of Sales x Days in Period (BR-APA-006) |
+| KPI: Tiet kiem CK | EarlyPaymentSavingsVO | Σ(amount x discount% x days_saved / 365) (BR-APA-004) |
+| KPI: Den han 7N | DueIn7DaysVO | Σ(amount) WHERE due_date in [asOf, asOf + 7] (BR-APA-005) |
+| Payment schedule table | PaymentScheduleItemVO | Weekly schedule: supplier + invoice + amount + discount + status |
+| AP Aging buckets | APBucketStandard | 5-bucket by daysPastDue (BR-APA-003) |
+| DPO 24M table | DPOSeriesVO | Monthly DPO with QoQ delta and YoY delta |
+| [Duang vao CF-02] | CFN-002 | Feed AP aging assumptions into cash flow forecast |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| KPI: Tong PT | totalPayables | APTotalVO |
+| KPI: DPO | dpo | DPOVO |
+| KPI: Tiet kiem CK | earlyPaymentSavings | EarlyPaymentSavingsVO |
+| Payment schedule | scheduleItems[] | PaymentScheduleItemVO |
+| DPO 24M table | dpoSeries[] | DPOSeriesVO |
+
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| KPI: Tong PT | APTotalVO.totalPayables | Σ openAmount across all AP aging buckets |
+| KPI: DPO | DPOVO | Avg AP / Cost of Sales x Days in Period (BR-APA-006) |
+| KPI: Tiet kiem CK | EarlyPaymentSavingsVO | Σ(amount x discount% x days_saved / 365) (BR-APA-004) |
+| KPI: Den han 7N | DueIn7DaysVO | Σ(amount) WHERE due_date in [asOf, asOf + 7] (BR-APA-005) |
+| Payment schedule table | PaymentScheduleItemVO | Weekly schedule: supplier + invoice + amount + discount + status |
+| AP Aging buckets | APBucketStandard | 5-bucket by daysPastDue (BR-APA-003) |
+| DPO 24M table | DPOSeriesVO | Monthly DPO with QoQ delta and YoY delta |
+| [Duang vao CF-02] | CFN-002 | Feed AP aging assumptions into cash flow forecast |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| KPI: Tong PT | totalPayables | APTotalVO |
+| KPI: DPO | dpo | DPOVO |
+| KPI: Tiet kiem CK | earlyPaymentSavings | EarlyPaymentSavingsVO |
+| Payment schedule | scheduleItems[] | PaymentScheduleItemVO |
+| DPO 24M table | dpoSeries[] | DPOSeriesVO |
+
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| KPI: Tong PT | APTotalVO.totalPayables | Σ openAmount across all AP aging buckets |
+| KPI: DPO | DPOVO | Avg AP / Cost of Sales x Days in Period (BR-APA-006) |
+| KPI: Tiet kiem CK | EarlyPaymentSavingsVO | Σ(amount x discount% x days_saved / 365) (BR-APA-004) |
+| KPI: Den han 7N | DueIn7DaysVO | Σ(amount) WHERE due_date in [asOf, asOf + 7] (BR-APA-005) |
+| Payment schedule table | PaymentScheduleItemVO | Weekly schedule: supplier + invoice + amount + discount + status |
+| AP Aging buckets | APBucketStandard | 5-bucket by daysPastDue (BR-APA-003) |
+| DPO 24M table | DPOSeriesVO | Monthly DPO with QoQ delta and YoY delta |
+| [Duang vao CF-02] | CFN-002 | Feed AP aging assumptions into cash flow forecast |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| KPI: Tong PT | totalPayables | APTotalVO |
+| KPI: DPO | dpo | DPOVO |
+| KPI: Tiet kiem CK | earlyPaymentSavings | EarlyPaymentSavingsVO |
+| Payment schedule | scheduleItems[] | PaymentScheduleItemVO |
+| DPO 24M table | dpoSeries[] | DPOSeriesVO |
+
+
 ## §5 Trường & control (field list)
 
 | Mã               | Nhãn VN user           | Kiểu   | BB | Nguồn / Ghi chú               |

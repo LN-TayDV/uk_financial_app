@@ -114,6 +114,29 @@ UID-002 PERIOD SELECTOR BAR
 
 ---
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Grain selector | GrainVO | Month / Quarter / Year |
+| Horizon presets | HorizonPresetVO | 8Q, 12Q, 4Q recent, YTD, LTM, QTD, MTD |
+| From/To period | PeriodId range | Bounds from DAT period spine (TSX-102) |
+| Period validation | ValidationErrorVO | 12 business rules; period must be on spine |
+| State machine | PeriodQueryVO | INITIAL -> VALID -> APPLYING -> APPLIED / CALENDAR_UNAVAILABLE |
+| State: VALID | Validated | All BR checks pass |
+| State: APPLYING | Applying | Broadcasting PeriodSelected to parent |
+| State: APPLIED | Applied | Period confirmed, parent screen updated |
+| State: CALENDAR_UNAVAILABLE | Error | Selected period not on DAT spine |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Grain selector | grain | PeriodQueryVO.grain |
+| Horizon presets | horizon | HorizonPresetVO |
+| From period | fromPeriodId | PeriodQueryVO.from |
+| To period | toPeriodId | PeriodQueryVO.to |
+| Validation errors | validationErrors[] | ValidationErrorVO[] |
+
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width | Enable Rule |

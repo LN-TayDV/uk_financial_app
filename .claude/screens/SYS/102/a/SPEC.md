@@ -77,6 +77,24 @@ SAVED: "Đã lưu cài đặt thuế" → WACC trên CFN-001 được tính lạ
 - `PhuongPhapVAT`: meta reference only, không tính toán (BR-SYS102-04)
 - `KyKeKhaiVAT`: meta reference only (BR-SYS102-04)
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Ty le thue TNDN | TaxRateVO.rate | Tax rate 0-50%; downstream: CFN-001 WACC tab (1-T factor) |
+| afterTaxFactorHint = (1 - rate/100) | ALGO-SYS102-003 | LIVE computed hint -- not static; shows current after-tax factor |
+| Default = 20% if no saved value | TaxRateVO default | If no TaxRate saved, default to 20% |
+| VAT method | VatMethodVO | Inclusion / Exclusion |
+| VAT reporting period | VatPeriodVO | Monthly / Quarterly |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Ty le thue TNDN | TaxRateVO.rate | TaxRateVO |
+| afterTaxFactorHint | (1 - rate/100) | ALGO-SYS102-003 |
+| VAT method | VatMethodVO | VatMethodVO |
+| VAT reporting period | VatPeriodVO | VatPeriodVO |
+
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |

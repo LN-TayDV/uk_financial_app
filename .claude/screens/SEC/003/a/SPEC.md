@@ -130,6 +130,30 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 ### 4.6 Exceptions
 
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Watchlist tabs | Watchlist aggregate root | One tab per user watchlist |
+| Default watchlist | BR-SEC003A-01 | Default watchlist non-deletable |
+| Security count badge | WatchlistItemVO | Count of securities in each watchlist |
+| Price/Change columns | Security.currentPrice / dayChange | From SEC domain (BC-6) |
+| Create watchlist dialog | Watchlist.name | Unique name per BR-SEC003A-02 |
+| Add security dialog | WatchlistItemVO | Search by symbol/name; 50-security limit per BR-SEC003A-03 |
+| Max 50 securities | BR-SEC003A-03 | Capacity warning shown when watchlist >= 50 items |
+| Remove button | WatchlistItem AR | Remove security from watchlist |
+| Delete watchlist | BR-SEC003A-01 | Cannot delete default watchlist |
+| Live prices | WatchlistItemVO.currentPrice | From SEC domain -- live subscription |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Watchlist tabs | Watchlist.name | Watchlist[] |
+| Price column | currentPrice | WatchlistItemDTO.currentPrice |
+| Change column | dayChange | WatchlistItemDTO.dayChange |
+| % Change | dayChangePercent | WatchlistItemDTO.dayChangePercent |
+| Security count | itemCount | WatchlistDTO.itemCount |
+
 ### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |

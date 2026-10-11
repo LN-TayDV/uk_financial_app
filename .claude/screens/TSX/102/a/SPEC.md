@@ -177,6 +177,21 @@ Cấu hình hệ thống spine kỳ: giới hạn lịch sử (60M/20Q/10Y), th�
 **§13 total: 27 actual keys + 24 planned = 51 keys (canonical namespace: tsx_102_*).**
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX102_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Period settings | PeriodSettingsVO | Global period spine configuration |
+| Current period | PeriodSettingsVO.currentPeriodId | Active reporting period |
+| Grain | GrainVO | Month / Quarter / Year |
+| Period range | fromPeriodId / toPeriodId | Valid range for TSX-002 horizon |
+| Used by all screens | domain §9 | Period spine broadcast to HOME, CFN, CAS, APAR, TSX, FRM, DAT |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Current period | currentPeriodId | PeriodSettingsVO.currentPeriodId |
+| Period range | fromPeriodId / toPeriodId | PeriodSettingsVO |
+
 
 ## 14. Liên kết
 

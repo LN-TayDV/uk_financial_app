@@ -153,6 +153,31 @@ Xem báo cáo thuế theo năm — tổng hợp giá bán chứng khoán và thu
 
 
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Tong gia ban (totalGrossProceeds) | TaxReportVO.totalGrossProceeds | Σ(gia tri ban) -- gross proceeds per TT 111/2013 |
+| Tong gia mua (totalCostBasis) | TaxReportVO.totalCostBasis | Σ(gia tri mua) -- cost basis |
+| Thue TNCN | TaxLiabilityVO | Σ(proceeds) × 0.001 -- 0.1% on gross proceeds (NOT gains), TT 111/2013 Đieu 11.b.2 |
+| Thue da nop | paidTax | From TaxPayment entity |
+| Con phai nop | outstandingTax | taxLiability - paidTax |
+| Lot holding term | HoldingTerm enum | SHORT_TERM < 12 months; LONG_TERM >= 12 months |
+| Export PDF / Excel | TaxReport aggregate | Generate from closed tax lots for selected year |
+| Wash sale disallowed | BR-TAX002A-04 | Losses on wash sale positions are disallowed |
+| Scope: listed securities only | BR-TAX002A-02 | Only listed securities subject to TNCN |
+| Scope: closed lots only | BR-TAX002A-03/07 | Only lots disposed in the selected year |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Tong gia ban | totalGrossProceeds | TaxReportDTO.totalGrossProceeds |
+| Tong gia mua | totalCostBasis | TaxReportDTO.totalCostBasis |
+| Thue TNCN | taxLiability | TaxReportDTO.taxLiability = totalProceeds × 0.001 |
+| Thue da nop | paidTax | TaxReportDTO.paidTax |
+| Con phai nop | outstandingTax | TaxReportDTO.outstandingTax = taxLiability - paidTax |
+| Lot: Ky han | holdingTerm | TaxLotSummaryDTO.holdingTerm |
+
 ## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (33 keys per file)
 
 | Key | vi | en |

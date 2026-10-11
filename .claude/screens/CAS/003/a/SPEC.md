@@ -53,59 +53,57 @@ SDL-B / T2 — Báo cáo LCTT: filter (UI-PERIOD-BAR grain Y + phương pháp TT
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD ─────────────────────────────────────────────────────────────┐
-│ UI-PERIOD-BAR (grain Y) + [Phương pháp TT|GT] + ViewMode [RANGE 5Y ▼|2 cột] │
-│ Chế độ KT: TT 99/2025 (readonly)                                    │
-├─ Z-WORK ────────────────────────────────────────────────────────────┤
-│ RANGE_5Y: bảng dòng B03 × 5 cột năm | Line cf.b03.cash_end | Waterfall kỳ neo │
-│ FILING_2COL: bảng dòng × (Năm nay | Năm trước) — layout mẫu B03   │
-├─ Z-CMD (actions) ───────────────────────────────────────────────────┤
-│ [Tạo báo cáo] [Xuất PDF → luôn FILING_2COL của KyBaoCao] [Đối chiếu CF-01] │
-└─────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-B / T2 / D1 — Analysis density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ Ky: [2021-Y ▼] → [2025-Y ▼]   Phuong phap: [TT ▼] [GT]   [RANGE 5Y ▼]  │
+│ Che do KT: TT 99/2025 (readonly ← SET-SYS-01)                            │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│ ViewMode: [RANGE 5Y ▼]  [2 cot]   ← toggle: RANGE_5Y / FILING_2COL       │
+│                                                                              │
+│ ┌─ RANGE_5Y VIEW ────────────────────────────────────────────────────────┐    │
+│ │                                                                              │    │
+│ │ ┌─ B03 TABLE (rows × years) ────────────────────────────────────────┐  │    │
+│ │ │ Chỉ tiêu           │ 2021  │ 2022  │ 2023  │ 2024  │ 2025  │ YoY │  │    │
+│ │ │─────────────────────┼───────┼───────┼───────┼───────┼───────┼──────┤  │    │
+│ │ │ I. Tiền đầu kỳ    │  120  │  145  │  138  │  152  │  165  │ +8.5%│  │    │
+│ │ │ II. Thu tiền       │  580  │  620  │  650  │  690  │  720  │ +4.3%│  │    │
+│ │ │ III. Chi tiền      │ -555  │ -627  │ -646  │ -680  │ -715  │ +5.1%│  │    │
+│ │ │ IV. Tiền cuối kỳ  │  145  │  138  │  152  │  165  │  170  │ +3.0%│✅ │    │
+│ │ │                     │       │       │       │       │       │       │  │    │
+│ │ │ [⚠ 2022: missing half-year data — click to fill DATA-02/06]      │  │    │
+│ │ └────────────────────────────────────────────────────────────────────────┘  │    │
+│ │ ✅ = B03 ending cash matches CAS-001 closing balance (cross-check OK)     │  │    │
+│ │ 🔴 YoY < 0% → red · 🟡 YoY 0–5% → amber · ✅ YoY > 5% → green          │  │    │
+│ │                                                                              │  │    │
+│ │ ┌─ LINE CHART: cf.b03.cash_end over 5Y ──────────────────────────────┐  │    │
+│ │ │  Y: Tỷ đồng · X: Year · Tooltip: Year + cash_end + YoY%         │  │    │
+│ │ └────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                              │  │    │
+│ │ ┌─ WATERFALL CHART (FILING_2COL only) ───────────────────────────────┐  │    │
+│ │ │ Beginning → +inflows → -outflows → Ending                          │  │    │
+│ │ └────────────────────────────────────────────────────────────────────────┘  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ FILING_2COL VIEW (toggle) ─────────────────────────────────────────────┐    │
+│ │ Bảng B03 × 2 cot: Năm nay (2025) | Năm trước (2024) | Δ%               │    │
+│ │ Same row structure as RANGE_5Y but horizontal comparison layout          │    │
+│ │ Luôn render 2 cột + Δ% · PDF export always uses this view (BR-CAS-003)   │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ [Tạo báo cáo]  [Xuất PDF]  [Đối chiếu CF-01]   ← Z-CMD action buttons   │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- 🔴 YoY < 0% → value red
+- 🟡 YoY 0–5% → value amber
+- ✅ YoY > 5% → value green
+- ⚠ missing year badge = gap in 5Y range → click → DATA-02/06 (TSX-003)
+- ✅ = B03 cash_end matches CAS-001 closing balance (cross-check BR-CAS-003-08)
+- PDF always renders FILING_2COL regardless of UI ViewMode (BR-CAS-003-04)
+- Che do KT label readonly từ SYS-101 (SET-SYS-01)
+- TT = Tăng thuần / GT = Giảm tiến (PhuongPhap enum)
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| periodBar | Z-CMD | UI-PERIOD-BAR | ✓ | L | grain Y + preset 5Y |
-| methodRadio | Z-CMD | [TT\|GT] radio | ✓ | M | default TT |
-| accountingModeLabel | Z-CMD | label | — | S | readonly (SET-SYS-01) |
-| viewModeToggle | Z-CMD | [▼] enum | ✓ | M | RANGE_5Y default |
-| b03Table | Z-WORK | table | — | L | RANGE_5Y: 5 cột năm; FILING_2COL: 2 cột |
-| lineChart5Y | Z-WORK | chart line | — | L | series `cf.b03.cash_end`, RANGE_5Y only |
-| waterfallChart | Z-WORK | chart waterfall | — | M | kỳ neo `KyBaoCao` |
-| createReportBtn | Z-CMD | [PRI] | — | M | KTT, CFO |
-| exportPdfBtn | Z-CMD | [SEC] | — | M | KTT, CFO; luôn render FILING_2COL |
-| crossCheckBtn | Z-CMD | [SEC] | — | M | CFO, KTT → CF-01 |
-| missingYearBadge | Z-WORK | badge | — | S | khi thiếu năm trong dải 5Y |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| periodBar | change | reload | — | LOADING → LOADED | CAS003_1 |
-| methodRadio | change | reload | — | LOADING → LOADED | CAS003_18/19 |
-| viewModeToggle | change | switch view (giữ KyBaoCao) | — | LOADED | CAS003_4/5 |
-| createReportBtn | click | generate | POST /cf/b03/generate | GENERATING → LOADED | CAS003_9 |
-| exportPdfBtn | click | export | GET /cf/b03/export/pdf | EXPORTING | CAS003_8 |
-| crossCheckBtn | click | cross-check | B03 ending vs CF-01 | CROSS_CHECKING | CAS003_10 |
-| missingYearBadge | click | deep-link | — | → DATA-02/06 | CAS003_23 |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| b03Table (RANGE_5Y) | — | `B03RangeDTO.rows[]` × `years[]` |
-| b03Table (FILING_2COL) | — | `B03FilingDTO.rows[]` |
-| lineChart5Y | — | `B03RangeDTO.rows[].currentYear` per year |
-| waterfallChart | — | `B03FilingDTO.cashBeginning / cashEnding` |
-| cashBeginning / cashEnding | — | `B03FilingDTO.cashBeginning / cashEnding` |
-| missingYearBadge | — | `B03RangeDTO.years[]` gap check |
 
 ## §5. Trường & control
 

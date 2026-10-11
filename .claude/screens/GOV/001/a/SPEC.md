@@ -153,6 +153,35 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 ---
 
+
+
+### Domain Alignment Notes (�4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Mode tabs: Single / Wizard | GovCertificationVM.mode | Single = certify one period; Wizard = certify batch |
+| Readiness checklist | ReadinessChecklistDTO | BCTC / AR/AP / NH / WACC -- import + validation + balance |
+| Status badge | CertificationDTO.status | CERTIFIED (green) / DRAFT (amber) / REOPENED (red) |
+| Certification ID | certId | SHA-256 hash chain identifier |
+| KPI strip | SummaryKPIDTO | # Transactions / # Adjustments / Last Update / Status |
+| [Chot ky] button | UC-GOV-010 | Disabled when status=CERTIFIED or readiness=not_ready (BR-GOV-02/05) |
+| [Mo lai ky] button | UC-GOV-011/012 | Reopen certified period; requires reason >= 10 chars |
+| Wizard: WillCert checkbox | PeriodMatrixRow.willCert | Per-period certification flag |
+| Wizard: Chap nhan nguon cu | acceptStale | Allow stale data (BR-GOV-03) |
+| Hash chain (paramHash) | ALGO-GOV001-003 | SHA-256 of KPI parameters for tamper evidence |
+| WACC lock | BR-GOV-01 | WACC locked at certification time |
+| CERT prerequisites | BR-GOV-05 | 100% data readiness required |
+| Cascade reopen | domain �4 | Reopening one period may reopen downstream periods |
+
+### �4.3 --> �5 field mapping:
+| �4.3 Zone | �5 Field | Domain Source |
+|---|---|---|
+| Mode tabs | mode | GovCertificationVM.mode |
+| Readiness checklist | items[] | ReadinessChecklistDTO.items[] |
+| Status badge | status | CertificationDTO.status |
+| Certification ID | id | CertificationDTO.id |
+| KPI strip | SummaryKPIDTO | SummaryKPIDTO |
+| Period chips | reportingPeriodOptions[] | ReportingPeriodOption[] |
+
 ## 5. Trường & control
 
 | Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |

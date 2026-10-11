@@ -49,117 +49,80 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 | Z-WORK | Center | Tab bar (Tổng quan/Vị thế/Giao dịch/Phân bổ) + tab panels | R07 |
 | Z-AUX | — | Không dùng | — |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+### 4.3 Wireframe
 
-```text
-┌─ Z-CMD ─────────────────────────────────────────────────────┐
-│ [NAV ←] "Danh mục chính"                    [PRI Sửa] [DES Xóa] │
-├─ Z-SUB ─────────────────────────────────────────────────────┤
-│ [Tổng NAV] [Lãi/Lỗ] [Tổng lợi nhuận] [%]                     │
-├─ Z-WORK ─────────────────────────────────────────────────────┤
-│ [Tổng quan] [Vị thế] [Giao dịch] [Phân bổ]        ← tab bar  │
-│ ┌─ TAB: TỔNG QUAN (default) ────────────────────────────┐ │
-│ │ [Total Return] [YTD] [1Y] [3Y CAGR] [Alpha] [Beta] [Sharpe] │ │
-│ │ Line chart: Portfolio value over time vs Benchmark (VN-Index) │ │
-│ │ Period: [1W] [1M] [3M] [6M] [1Y] [3Y] [All]               │ │
-│ │ Recent Activity: Ngày │ Loại │ Mã │ SL │ Giá │ Trạng thái │ │
-│ └──────────────────────────────────────────────────────────────┘ │
-│ Tab Vị thế → PFL-002c (positions table + [PRI + Thêm Position])   │
-│ Tab Giao dịch → PFL-002d (transactions table + type filter)       │
-│ Tab Phân bổ: [Pie ▼] [Bar] + table (Category │ Current % │ Target % │ Drift │ Value │ Count) │
-└────────────────────────────────────────────────────────────────────┘
+```
+FULL SCREEN (SDL-A / D2 — Analytical density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [← Về danh sách]  "Danh mục chính"           [Sửa]  [Xóa]  [Xuất Excel]  │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ [Tổng NAV: 10.234 Tỷ] [Lãi/Lỗ: +1.823 Tỷ] [Tổng lợi nhuận: +18.5%]      │
+│ NAV = Σ(qty × currentPrice) · P&L = NAV − CostBasis                         │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│ [Tổng quan ▼] │ [Vị thế] │ [Giao dịch] │ [Phân bổ]        ← tab bar       │
+│                                                                              │
+│ ┌─ TAB: TỔNG QUAN (default) ────────────────────────────────────────────┐    │
+│ │                                                                              │
+│ │ KPI strip: [Total Return +18.5%] [YTD +8.2%] [1Y +15.3%] [3Y CAGR 12.4%]│    │
+│ │            [Alpha +2.35%] [Beta 1.24] [Sharpe 1.45] [Max DD -12.5%]    │    │
+│ │                                                                              │
+│ │ Period: [1W] [1M] [3M] [6M] [1Y ▼] [3Y] [All]  ← radio chips            │    │
+│ │         ↑ active = blue · benchmark VN-Index                              │    │
+│ │                                                                              │
+│ │ ┌─ LINE CHART (60% height) ──────────────────────────────────────────┐  │    │
+│ │ │ Portfolio value (solid blue) vs VN-Index (dashed gray) normalized   │  │    │
+│ │ │ X: Date range  Y: Normalized (base=100)                            │  │    │
+│ │ │ Tooltip on hover: Date │ Portfolio │ Benchmark │ Alpha             │  │    │
+│ │ └─────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                              │
+│ │ Recent Activity (last 5):                                                  │    │
+│ │ │ Ngày       │ Loại  │ Mã    │ SL    │ Giá       │ Giá trị   │ Trạng thái│
+│ │ │ 19/09/2026 │ Mua   │ VNM   │  100  │  85.000   │  8.5M     │ Đã khớp   ││
+│ │ │ 18/09/2026 │ Bán   │ FPT   │   50  │ 120.000   │  6.0M     │ Đã khớp   ││
+│ │ │ [Xem tất cả →]                                                        │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: VỊ THẾ (→ PFL-002c) ────────────────────────────────────────────┐    │
+│ │ [Tổng quan ▼] │ [Vị thế ✓] │ [Giao dịch] │ [Phân bổ]                │    │
+│ │                                                                              │
+│ │ Positions table:                                                           │    │
+│ │ │ Mã │ Tên      │ KL    │ Giá TB │ Giá hiện tại │ Giá trị │ Lãi/Lỗ │%│    │
+│ │ │────┼──────────┼───────┼─────────┼──────────────┼─────────┼─────────┼──│    │
+│ │ │VNM │ Vinamilk │ 1.000 │ 82.000  │      85.000  │ 85.0M   │ +3.0M  │+3.7%│    │
+│ │ │FPT │ FPT Corp │   500 │110.000   │     120.000  │ 60.0M   │ +5.0M  │+9.1%│🔴│    │
+│ │ │VHM │ Vinhomes │ 2.000 │ 38.000   │      35.000  │ 70.0M   │ -6.0M  │-7.9%│🔴│    │
+│ │ 🔴 = P&L < −5% (vị thế thua lỗ nặng)                                    │    │
+│ │ [+] Thêm Position  ← PRI button top-right of table                        │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: GIAO DỊCH (→ PFL-002d) ──────────────────────────────────────────┐    │
+│ │ [Tất cả ▼] filter chips: [All] [Mua] [Bán] [Cổ tức] [Phí]              │    │
+│ │ Transactions table: date, type, symbol, qty, price, value, status        │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: PHÂN BỔ ───────────────────────────────────────────────────────┐    │
+│ │ [Pie ▼] [Bar] chart toggle  · Sector / Asset Class / Security          │    │
+│ │                                                                              │
+│ │ Allocation table:                                                          │    │
+│ │ │ Category    │ Current% │ Target% │ Drift │ Giá trị │ Count │           │    │
+│ │ │─────────────┼──────────┼─────────┼───────┼──────────┼───────┤           │    │
+│ │ │ Financial   │   25.3%  │  20.0%  │ +5.3% │  2.53B   │    5  │ 🟡     │    │
+│ │ │ Real Estate │   15.0%  │  20.0%  │ -5.0% │  1.50B   │    3  │         │    │
+│ │ │ Consumer    │   20.0%  │  20.0%  │  0.0% │  2.00B   │    4  │ ✅     │    │
+│ │ 🟡 Drift > threshold (ANL-002 → Rebalance trigger)                        │    │
+│ │ [↺ Rebalance → ANL-002]  ← shown when Σ|drift| > 10%                  │    │
+│ └───────────────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Tab structure (4 tabs, default = Tổng quan):**
-
-| Tab | Content | Child Screen | DTO |
-|-----|---------|--------------|-----|
-| Tổng quan (default) | Performance KPIs (BC-15) + value chart vs VN-Index + recent activity | inline (PFL-002a) | `PerformanceMetricsDTO`, `TransactionDTO[]` (recent) |
-| Vị thế | Positions table + [PRI + Thêm Position] + row actions [Sửa]/[Xóa] | PFL-002c | `PositionDTO[]` |
-| Giao dịch | Transactions table + type filter (All/Mua/Bán/Cổ tức/Phí) | PFL-002d | `TransactionDTO[]` |
-| Phân bổ | Pie/Bar chart + target vs actual allocation table (drift) | inline (PFL-002a) | `AllocationDTO` |
-
-### 4.4 Slot Sheet
-
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
-|------|------|-------|----------|------------------|------------------------|
-| backBtn | Z-CMD | [NAV] | — | S | always |
-| portfolioContext | Z-CMD | display | — | M | LOADED |
-| editBtn | Z-CMD | [PRI] | — | M | LOADED, Edit right (UC-PFL-003) |
-| deleteBtn | Z-CMD | [DES] | — | M | LOADED, Edit right (UC-PFL-005) |
-| kpiTotalValue | Z-SUB | KPI card money | — | M | LOADED |
-| kpiTotalGainLoss | Z-SUB | KPI card signed money | — | M | LOADED |
-| kpiTotalReturn | Z-SUB | KPI card percentage | — | M | LOADED |
-| kpiTotalReturnPercent | Z-SUB | KPI card percentage | — | M | LOADED |
-| tabBar | Z-WORK | [Tabs] | — | M | always |
-| tabTongQuan | Z-WORK | tab panel | — | XL | LOADED (default) |
-| tabViThe | Z-WORK | tab panel | — | XL | LOADED (PFL-002c) |
-| tabGiaoDich | Z-WORK | tab panel | — | XL | LOADED (PFL-002d) |
-| tabPhanBo | Z-WORK | tab panel | — | XL | LOADED (inline) |
-| perfKpiGroup | Z-WORK | KPI group | — | L | LOADED (Tổng quan) |
-| valueChart | Z-WORK | line chart | — | XL | LOADED (Tổng quan) |
-| periodSelector | Z-WORK | button group | — | M | LOADED (Tổng quan) |
-| recentActivityTable | Z-WORK | table | — | L | LOADED (Tổng quan) |
-| addPositionBtn | Z-WORK | [PRI +] | — | M | LOADED (Vị thế tab), Edit right (UC-PFL-006) |
-| positionsTable | Z-WORK | table | — | XL | LOADED (Vị thế tab) |
-| positionRowActions | Z-WORK | [Sửa]/[Xóa] row actions | — | M | LOADED (Vị thế tab), Edit right |
-| transactionFilter | Z-WORK | [▾] select | — | S | LOADED (Giao dịch tab) |
-| transactionsTable | Z-WORK | table | — | XL | LOADED (Giao dịch tab) |
-| allocationChartToggle | Z-WORK | [Pie]/[Bar] toggle | — | S | LOADED (Phân bổ tab) |
-| allocationChart | Z-WORK | pie/bar chart | — | L | LOADED (Phân bổ tab) |
-| allocationTable | Z-WORK | table | — | L | LOADED (Phân bổ tab) |
-| loadingSkeleton | Z-SUB/Z-WORK | skeleton | — | — | LOADING |
-| emptyState | Z-WORK | empty | — | — | EMPTY_TAB |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| backBtn | click | navigate | — | PFL-001 | — |
-| editBtn | click | open modal | UC-PFL-003 | MODAL (PFL-002b, mode=EDIT) | — |
-| deleteBtn | click | confirm + delete | UC-PFL-005 | CONFIRMING → DELETING → PFL-001 | delete confirm / error toast |
-| tabBar | click | switch tab | — | LOADING (tab) → LOADED | — |
-| periodSelector | click | refetch performance | GET /api/portfolios/:id/performance?period= | LOADING → LOADED | — |
-| addPositionBtn | click | open modal | UC-PFL-006 | MODAL (position modal, mode=CREATE) | — |
-| positionRowActions [Sửa] | click | open modal | UC-PFL-007 | MODAL (position modal, mode=EDIT) | — |
-| positionRowActions [Xóa] | click | confirm + delete | UC-PFL-008 | CONFIRMING → DELETING → LOADED | delete confirm / error toast |
-| transactionFilter | change | filter list | GET /api/portfolios/:id/transactions?type= | LOADING → LOADED | — |
-| allocationChartToggle | click | switch chart type | — | LOADED | — |
-| retryBtn | click | refetch failed tab | per-tab GET | LOADING | — |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Header: Back Button | ALGO-PFL-001 | Navigate to PFL-001 |
-| Header: Edit Button | ALGO-PFL-002 | `UC-PFL-003` (open PFL-002b) |
-| Header: Delete Button | ALGO-PFL-002 | `DELETE /api/portfolios/:id` |
-| KPI: Tổng NAV | ALGO-PFL-003 | `PortfolioDetailDTO.totalValue` (BC-14) |
-| KPI: Lãi/Lỗ | ALGO-PFL-003 | `PortfolioDetailDTO.totalGainLoss` (BC-14) |
-| KPI: Tổng lợi nhuận | ALGO-PFL-004 | `PerformanceMetricsDTO.totalReturn` (BC-15) |
-| KPI: % Lợi nhuận | ALGO-PFL-004 | `PerformanceMetricsDTO.totalReturnPercent` (BC-15) |
-| Performance KPIs (Tab Tổng quan) | ALGO-PFL-004 | `PerformanceMetricsDTO` (all fields) |
-| Portfolio Value Chart | ALGO-PFL-004 | `PerformanceMetricsDTO` (time-series) |
-| Period Buttons | ALGO-PFL-004 | `PerformanceRequest.period` |
-| Recent Activity Table | ALGO-PFL-005 | `TransactionDTO[]` (recent) |
-| Tab: Vị thế - Add Position | ALGO-PFL-006 | `UC-PFL-006` (open Position Modal) |
-| Tab: Vị thế - Positions Table | ALGO-PFL-007 | `PositionDTO[]` |
-| Tab: Vị thế - Position Actions | ALGO-PFL-006 | `UC-PFL-007` (Edit), `UC-PFL-008` (Delete) |
-| Tab: Giao dịch - Filter | ALGO-PFL-005 | `TransactionFilters.type` |
-| Tab: Giao dịch - Transactions Table | ALGO-PFL-005 | `TransactionDTO[]` |
-| Tab: Phân bổ - Pie/Bar Chart | ALGO-PFL-008 | `AllocationDTO.bySector[]` / `byAssetClass[]` |
-| Tab: Phân bổ - Allocation Table | ALGO-PFL-008 | `AllocationDTO.bySector[]` (with drift) |
-| Portfolio Detail Load | ALGO-PFL-003 | `GET /api/portfolios/:id` → `PortfolioDetailDTO` |
-| Positions Load | ALGO-PFL-007 | `GET /api/portfolios/:id/positions` → `PositionDTO[]` |
-| Transactions Load | ALGO-PFL-005 | `GET /api/portfolios/:id/transactions` → `TransactionDTO[]` |
-| Performance Load | ALGO-PFL-004 | `GET /api/portfolios/:id/performance` → `PerformanceMetricsDTO` |
-
-
+**Behavior annotations:**
+- 🔴 P&L < −5% → value column red
+- 🟡 Drift > threshold → row amber (ANL-002 rebalance alert per drift formula)
+- ✅ Drift within ±threshold → green
+- NAV = Σ(qty × currentPrice) · CostBasis = Σ(qty × avgCost)
+- Period chips: active = blue background
+- Chart: hover tooltip → date + Portfolio + Benchmark + Alpha per BC-15
+- PFL-002a inline for Tổng quan; child screens PFL-002c/d for Vị thế/Giao dịch
 
 
 ## 5. Trường & control
@@ -185,6 +148,26 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 | **Thêm Position**   | Mở modal            | Edit  | UC-PFL-006 |
 | **Edit Position**   | Mở modal            | Edit  | UC-PFL-007 |
 | **Delete Position**  | Confirm + DELETE    | Edit  | UC-PFL-008 |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| NAV (Tong NAV) | PortfolioVO.totalNAV | qty x currentPrice for all positions |
+| Lai/Lo | PortfolioVO.totalGainLoss | NAV - CostBasis |
+| Performance KPIs | PerformanceMetricsDTO | Total Return / YTD / 1Y / 3Y CAGR / Alpha / Beta / Sharpe |
+| Value chart | PortfolioVO.timeSeries | Portfolio value vs VN-Index benchmark over time |
+| Recent activity | TransactionDTO[] | Recent transactions for this portfolio |
+| Positions tab | PositionDTO[] | Holdings: security + qty + avg cost + current price + P&L |
+| Transactions tab | TransactionDTO[] | Full transaction history with type filter |
+| Allocation tab | AllocationDTO | Category breakdown: current % vs target % vs drift |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| NAV | totalNAV | PortfolioVO.totalNAV |
+| Lai/Lo | totalGainLoss | PortfolioVO.totalGainLoss |
+| Positions | positions[] | PositionDTO[] |
+| Allocation | allocations[] | AllocationDTO[] |
+
 
 ## 7. API / dữ liệu
 

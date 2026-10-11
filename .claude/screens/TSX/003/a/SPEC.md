@@ -176,6 +176,20 @@ So sánh kỳ theo 4 chế độ — COMPARE_2 (2 kỳ tùy chọn), YoY (cùng 
 **§13 total: 19 actual keys + 24 planned = 43 keys (canonical namespace: tsx_003_*).**
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-003A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX003_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Period spine table | PeriodVO[] | All available reporting periods |
+| Period ID | PeriodVO.periodId | e.g., 2026-Q2, 2026-M03 |
+| Status | PeriodVO.status | DRAFT / ACTIVE / LOCKED |
+| Used by | PeriodVO.usedBy[] | Screens referencing this period (CFN, CAS, etc.) |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Period list | periods[] | PeriodVO[] |
+| Period ID | periodId | PeriodVO.periodId |
+
 
 ## 14. Liên kết
 

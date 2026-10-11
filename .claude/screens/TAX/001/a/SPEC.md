@@ -147,6 +147,36 @@ Trang quản lý thuế đầu tư — hiển thị tax lots, wash sales, harves
 
 ---
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| KPI: Thue phai nop | TaxLiabilityVO | Σ(proceeds) × 0.001 -- TNCN 0.1% on gross proceeds (TT 111/2013 Đieu 11.b.2) |
+| KPI: Da thuc hien | realizedGains | Σ(realized capital gains) from closed tax lots |
+| KPI: Chua thuc hien | unrealizedGains | Σ(unrealized gains) from open tax lots |
+| KPI: Thue da nop | paidTax | From TaxPayment entity |
+| Tax Lots tab | TaxLot aggregate root | FIFO lot closing per BR-TAX-005; sourced from PFL transactions |
+| Lot: Wash? column | WashSale entity | Wash sale detected = disallowed loss per BR-TAX-002/003 |
+| Wash Sales tab | WashSale aggregate | BUY within 61 days before/after SELL at loss; disallowed = loss × (replaced qty / sold qty) |
+| Harvesting tab | HarvestingOpportunityVO | Unrealized loss positions with estimated tax benefit |
+| [Thu hoach] button | UC-TAX-006 | Execute tax-loss harvesting -- replace sold security with similar one |
+| Holding term: Ngan han / Dai han | HoldingTerm enum | < 12 months = SHORT_TERM; >= 12 months = LONG_TERM per BR-TAX-001/001b |
+| Wash sale window | BR-TAX-002/008 | NOTE: domain inconsistency -- BR says 61 days; WashSale concept says 365 days |
+| Lot closing order | BR-TAX-005 | FIFO unless specific lot ID specified |
+| Offset ordering | BR-TAX-006 | Short-term losses offset short-term gains first; long-term offsets long-term |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| KPI: Thue phai nop | taxLiabilities | TaxSummaryDTO.taxLiabilities |
+| KPI: Da thuc hien | realizedGains | TaxSummaryDTO.realizedGains |
+| KPI: Chua thuc hien | unrealizedGains | TaxSummaryDTO.unrealizedGains |
+| KPI: Thue da nop | paidTax | TaxSummaryDTO.paidTax |
+| Tax Lots table | TaxLotDTO[] | TaxLot AR |
+| Lot: Wash? | washStatus | WashSale.detected |
+| Wash Sales table | WashSaleDTO[] | WashSale entity |
+| Harvesting table | HarvestingOpportunityDTO[] | HarvestingOpportunityVO |
+
 ## 13. I18N Keys
 
 ### 13.1 Actual keys — `./i18n/vi.json` + `./i18n/en.json` (26 keys per file, vi/en parity OK, en properly translated)

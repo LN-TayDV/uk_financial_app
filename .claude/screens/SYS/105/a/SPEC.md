@@ -69,6 +69,23 @@
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
+
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Period selector | CurrentPeriodSettingsVO.currentPeriodId | Global period; options from DAT period spine (TSX-102) |
+| Data readiness badge | DataReadinessVO.status | READY / INCOMPLETE / STALE per domain §4 |
+| Annual deadline | CurrentPeriodSettingsVO.annualDeadline | Optional year-end cutoff date |
+| Broadcast indicator | GlobalPeriodChanged event | Change broadcasts to all screens (HOME, CFO-*, FORM, CF, APAR, DATA) |
+| Period not on spine error | BR-SYS105 | Error if selected period is not on DAT period spine |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Period selector | currentPeriodId | CurrentPeriodSettingsVO.currentPeriodId |
+| Readiness badge | dataReadiness.status | DataReadinessVO.status |
+| Annual deadline | annualDeadline | CurrentPeriodSettingsVO.annualDeadline |
+
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Type | §36A # |

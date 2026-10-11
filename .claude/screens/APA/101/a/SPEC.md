@@ -144,6 +144,25 @@
 | searchInput | ALGO-APAR-101 | `PartnerListQuery.query` |
 | formSaveBtn | ALGO-APAR-101 | `CreatePartnerInput` / `UpdatePartnerInput` |
 | agingTable | ALGO-APAR-101 | `AgingBucketDto[]` (shared) |
+### Domain Alignment Notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Tab: Han muc doi tac | APARSettings.partnerLimits | Credit limits per partner |
+| Tab: Chuan Aging | AgingBucketStandard | Read-only bucket definitions |
+| Partner: Loai | PartnerType enum | KH = Customer; NCC = Supplier |
+| Partner: Han muc | CreditLimit.amount | Must be > 0 (BR-APA-102-14) |
+| Partner: Ky han | PaymentTerms.days | Must be in [1, 365] (BR-APA-102-15) |
+| Partner: % CK som | EarlyPaymentDiscountPct | Early payment discount % (BR-APA-102-17) |
+| Partner: % Canh bao | AgingBucketStandard | Warning threshold per partner |
+| Aging standard table | AgingBucketStandard | CURRENT<=0, PD1_30 1-30, PD31_60 31-60, PD61_90 61-90, PD90P >=91 (readonly) |
+| Import master | BR-APA-102-13 | Bulk import partner limits from Excel |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| Tab: Han muc | partnerLimits[] | APARSettings.partnerLimits[] |
+| Tab: Chuan Aging | agingBuckets[] | AgingBucketStandard (readonly) |
+
 
 ## §5. Trường & control
 

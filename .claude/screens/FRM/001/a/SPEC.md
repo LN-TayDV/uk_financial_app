@@ -48,114 +48,55 @@ SDL-A / T1 — Thư viện công thức: list master (grid # | Tên | Nhóm | Tr
 ### 4.3 Wireframe
 
 ```
-┌─ Z-CMD ────────────────────────────────────────────────────────────────┐
-│ [NAV ←]  "Thư viện Công thức"      [SEC Nhân bản] [SEC Đóng băng]    │
-├─ Z-SUB: {Tabs} nhóm Ross + bộ lọc ───────────────────────────────────┤
-│ [Danh mục] [BCTC & Ross] [Rủi ro & vốn] [Tăng trưởng] [Lộ trình]    │
-│ Tìm kiếm [________]   Trạng thái [▼____]                             │
-├─ Z-WORK ─────────────────────────────────────────────────────────────┤
-│ ┌─ Grid catalog ───────────────────────────────────────────────────┐  │
-│ │ #   | Tên (VN) | Nhóm  | Trạng thái | Phiên bản | [Xem] [Tính] │  │
-│ │ #30 | ROE      | RATIO | Hoạt động  | v1.0      | [  ] [  ]    │  │
-│ │ #45 | D/E      | LEVER | Hoạt động  | v1.0      | [  ] [  ]    │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-│ ┌─ Panel chi tiết (select row) ────────────────────────────────────┐  │
-│ │ Biểu thức: [LaTeX] · Mô tả · Biến đầu vào · Ví dụ số            │  │
-│ │ [Xem lộ trình]                                                    │  │
-│ └──────────────────────────────────────────────────────────────────┘  │
-└───────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (SDL-A / D1 — List density)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ [← Quay lai]  "Thu vien Cong thuc"          [Nhan ban]  [Dong bang]        │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ [Danh muc ▼] [BCTC & Ross] [Rui ro & von] [Tang truong] [Lo trinh]  ←tabs│
+│ Tim kiem: [____________]   Trang thai: [Tat ca ▼]                           │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│ ┌─ CATALOG GRID ───────────────────────────────────────────────────────────┐    │
+│ │ #   │ Ten (VN)        │ Nhom      │ Trang thai   │ Phien ban │ [Xem] [Tinh] │    │
+│ │─────┼─────────────────┼───────────┼──────────────┼───────────┼────────────┤    │
+│ │ #30 │ ROE             │ BCTC & Ross│ Hoat dong   │  v1.0    │ [  ] [  ]     │    │
+│ │ #45 │ D/E             │ BCTC & Ross│ Hoat dong   │  v1.0    │ [  ] [  ]     │    │
+│ │ #22 │ Bien LN rong    │ BCTC & Ross│ Hoat dong   │  v1.2    │ [  ] [  ]     │ ✅ │    │
+│ │ #88 │ WACC            │ Rui ro & von│ Dong bang   │  v1.0    │ [  ] [  ]     │ ⏳ │    │
+│ │ #17 │ EBITDA margin   │ BCTC & Ross│ Hoat dong   │  v1.0    │ [  ] [  ]     │    │    │
+│ └───────────────────────────────────────────────────────────────────────────────┘    │
+│ ✅ = formula used by active screen (GOV-001 dependency)                         │
+│ ⏳ = draft / deprecated (BR-FRM-001-05)                                       │
+│                                                                              │
+│ ┌─ DETAIL PANEL (click row to expand) ────────────────────────────────────┐    │
+│ │ ROE (#30) · v1.0 · Nhom: BCTC & Ross                                    │    │
+│ │────────────────────────────────────────────────────────────────────────────│    │
+│ │ LaTeX: ROE = {NetIncome \over ShareholdersEquity}                      │    │
+│ │                                                                              │    │
+│ │ Bien dong dau vao:                                                        │    │
+│ │   • NetIncome (#31) — from BCTC B02 KQHĐKD                                │    │
+│ │   • ShareholdersEquity (#50) — from BCTC B01 CDKT                         │    │
+│ │                                                                              │    │
+│ │ Vi du: NetIncome = 1.234 Tỷ / Equity = 6.678 Tỷ → ROE = 18.5%            │    │
+│ │                                                                              │    │
+│ │ Phu thuoc: #31 (NetIncome), #50 (Equity)                                  │    │
+│ │ [Xem lo trinh →] [Tinh thu nghiem → FRM-002]                             │    │
+│ └───────────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ Catalog SSOT = fn-formula.md Python FormulaCatalog (#1-521)                   │
+│ Status: ACTIVE = Hoat dong · DRAFT = Nhap · DEPRECATED = Dong bang (⏳)      │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet
+**Behavior annotations:**
+- ✅ = formula used by ≥1 active screen (GOV-001 dependency graph)
+- ⏳ = DRAFT / DEPRECATED → row amber tint
+- 🔴 = formula has validation error → row red tint
+- Click row → expand detail panel (inline accordion)
+- [Xem] → open FRM-101 version history
+- [Tính] → navigate to FRM-002 test environment
+- LaTeX rendered inline (no image)
+- Catalog SSOT: fn-formula.md Python FormulaCatalog
 
-| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
-|------|------|-------|----------|------------------|-------------|
-| groupTabs | Z-SUB | {Tabs} | — | M | 5 nhóm Ross; empty → EMPTY |
-| searchBox | Z-SUB | [__] | — | M | debounce 300ms |
-| statusFilter | Z-SUB | [▼] | — | S | ACTIVE / DRAFT / DEPRECATED |
-| formulaGrid | Z-WORK | table | ✓ | L | 20 rows/page |
-| colMaCongThuc | Z-WORK | grid-col | ✓ | S | readonly |
-| colTenCongThuc | Z-WORK | grid-col | ✓ | M | readonly |
-| colNhom | Z-WORK | grid-col | ✓ | S | readonly |
-| colTrangThai | Z-WORK | grid-col badge | ✓ | S | Hoạt động / Đóng băng |
-| colPhienBan | Z-WORK | grid-col | — | S | readonly |
-| rowViewBtn | Z-WORK | [SEC] per-row | — | S | always |
-| rowEvalBtn | Z-WORK | [RUN] per-row | — | S | CFO+; DEPRECATED → disabled |
-| detailPanel | Z-WORK | panel | — | L | visible khi SELECTED |
-| btnXemLichTrinh | Z-WORK | [SEC] in panel | — | S | visible khi SELECTED |
-| cloneBtn | Z-CMD | [SEC] | — | S | QTV; DEPRECATED → disabled |
-| deprecateBtn | Z-CMD | [SEC] | — | S | QTV; gated: selected + confirm |
-
-### 4.5 Binding Sheet
-
-| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
-|------|-------|---------------|------------------|---------------|---------|
-| groupTabs | select | filter | FormulaQuery.theLoai | LOADED (filtered) | frm001_tab_* |
-| searchBox | input | filter (debounce) | FormulaQuery.q | LOADED (filtered) | frm001_empty_no_result |
-| statusFilter | change | filter | FormulaQuery.status | LOADED (filtered) | — |
-| formulaGrid | select | load detail | GET /formulas/{id} | SELECTED | — |
-| rowViewBtn | click | load detail | GET /formulas/{id} | SELECTED | — |
-| rowEvalBtn | click | evaluate | POST /formulas/{id}/evaluate | EVALUATING → LOADED | frm001_error_evaluate |
-| btnXemLichTrinh | click | load graph | GET /formulas/{id}/dependency-graph | GRAPH_LOAD | — |
-| cloneBtn | click | navigate | CreateFormulaCommand (FRM-002) | → FRM-002 | — |
-| deprecateBtn | click | deprecate | DeprecateCommand | DEPRECATING → LOADED | — |
-
-### 4.6 Exceptions
-
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
-
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| Tab filter | ALGO-FRM001-001 | `FormulaQuery.theLoai` |
-| Search box | ALGO-FRM001-001 | `FormulaQuery.q` |
-| Status filter | ALGO-FRM001-001 | `FormulaQuery.status` |
-| Grid rows | ALGO-FRM001-001 | `FormulaCatalogDTO.formulas[]` |
-| Detail panel | ALGO-FRM001-002 | `FormulaDTO` |
-| Evaluate button | ALGO-FRM001-003 | `POST /formulas/{id}/evaluate` |
-| Dependency button | ALGO-FRM001-004 | `GET /formulas/{id}/dependency-graph` |
-| Clone button | ALGO-FRM001-005 | `CreateFormulaCommand` (from FRM-002) |
-| Deprecate button | ALGO-FRM001-005 | `DeprecateCommand` |
-
-*Wire §4 — SDL-A compliant.*
-
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Tab filter | FormulaQuery.theLoai | 5 formula groups per Ross taxonomy |
-| Search box | FormulaQuery.q | Search by formula name or #ID |
-| Status filter | FormulaQuery.status | ACTIVE / DRAFT / DEPRECATED |
-| Grid: Ma cong thuc (#) | Formula.id | e.g., #30 = ROE, #45 = D/E |
-| Grid: Ten cong thuc | Formula.name | Vietnamese name |
-| Grid: Nhom | Formula.group | Ross group classification |
-| Grid: Trang thai | Formula.status | ACTIVE / DEPRECATED |
-| Grid: Phien ban | Formula.version | e.g., v1.0 |
-| Detail: Bieu thuc | Formula.expression | LaTeX expression |
-| Detail: Bien dau vao | Formula.variables | Input variable list |
-| Detail: Vi du so | Formula.testCase | Example numeric evaluation |
-| [Tinh] -> POST /formulas/{id}/evaluate | Real-time execution |
-| [Xem] -> GET /formulas/{id} | Load detail |
-| [Xem lich trinh] -> dependency graph | UC-FRM-002 |
-| [Nhan ban] -> FRM-002 | UC-FRM-003 clone |
-| [Dong bang] | UC-FRM-004 deprecate |
-| Formula catalog SSOT | fn-formula.md #1-521 | Python FormulaCatalog |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Group tabs | FormulaQuery.theLoai | FormulaCatalogDTO |
-| Search | FormulaQuery.q | FormulaQuery.q |
-| Status filter | FormulaQuery.status | FormulaQuery.status |
-| Grid rows | formulas[] | FormulaCatalogDTO.formulas[] |
-| Ma cong thuc | formula.id | FormulaDTO.id |
-| Ten cong thuc | formula.name | FormulaDTO.name |
-| Nhom | formula.group | FormulaDTO.group |
-| Trang thai | formula.status | FormulaDTO.status |
-| Phien ban | formula.version | FormulaDTO.version |
-| Bieu thuc | formula.expression | FormulaDTO.expression |
-| Bien dau vao | formula.variables | FormulaDTO.variables[] |
-| Vi du so | formula.testCase | FormulaDTO.testCase |
 
 ## 5. Trường & control
 
