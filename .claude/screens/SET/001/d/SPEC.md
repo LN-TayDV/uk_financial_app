@@ -142,16 +142,20 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| OTP expiry | BR-SET001D-08/09 (CRITICAL) | OTP 6 digits, hết hạn sau 5 phút | Resend flow (sendOtpBtn) |
-| Disable 2FA needs password | BR-SET001D-10 (CRITICAL) | Yêu xác nhận mật khẩu trước khi tắt | DISABLING_2FA state + password confirm |
-| Cannot revoke current session | BR-SET001D-06 (CRITICAL) | revokeSessionBtn disabled/hidden trên row hiện tại | currentSessionBadge "Hiện tại" |
-| Max 5 sessions | BR-SET001D-07 (WARNING) | Login mới đẩy session cũ nhất | Warning message |
-| Password invalidates sessions | BR-SET001D-05 (CRITICAL) | Đổi mật khẩu → tất cả phiên khác bị đăng xuất | PASSWORD_CHANGED state + message |
-| Danger zone (i18n-only) | vi.json có dangerZone/deleteAccount nhưng domain §6.1 không có | Không trace được về domain §6.1 | Giữ trên UI (i18n-present), KHÔNG đưa vào §36A — pending domain update |
+### 4.7 ALGO Mapping
 
-**ALGO Mapping in Wireframe:**
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| twoFactorSection (load) | ALGO-SET001D-001 getSecuritySettings | `TwoFactorSettingsDTO` |
+| changePasswordBtn | ALGO-SET001D-002 changePassword | `ChangePasswordDTO` → `void` |
+| sendOtpBtn / twoFactorToggle (on) | ALGO-SET001D-003 sendTwoFactorOtp | `OtpRequestDTO { phone, purpose }` → `void` |
+| verifyOtpBtn | ALGO-SET001D-004 verifyAndEnableTwoFactor | `VerifyOTPRequestDTO { otp }` → `TwoFactorSettingsDTO` |
+| disable2FaBtn | ALGO-SET001D-005 disableTwoFactor | `{ currentPassword }` → `void` |
+| sessionsTable | ALGO-SET001D-006 getSessions | `SessionDTO[]` |
+| revokeSessionBtn | ALGO-SET001D-007 revokeSession | `SessionDTO.id` → `void` |
+| revokeAllSessionsBtn | ALGO-SET001D-008 revokeAllSessions | `{ exceptSessionId }` → `void` |
+
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

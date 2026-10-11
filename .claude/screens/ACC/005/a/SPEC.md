@@ -153,7 +153,8 @@ EDIT MODAL (SDL-G):
 | No date picker | Not filtering by date | — | `createdAt`/`updatedAt` display only |
 | No tabs/toggle/drawer | No mutually exclusive views | — | 2-field modal sufficient |
 
-### ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | codeTable | ALGO-101 | `DescriptionCodeListVM.items[]` |
@@ -168,6 +169,7 @@ EDIT MODAL (SDL-G):
 | editModalCategory | ALGO-103 | `UpdateDescriptionCodePatch.category` (locked if usageCount>0) |
 | btnDeactivate | ALGO-104 | `DELETE /api/acc/description-codes/{code}` |
 | btnReactivate | ALGO-106 | `POST /api/acc/description-codes/{code}/reactivate` |
+
 
 ## §5. Fields & Controls
 

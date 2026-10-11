@@ -89,9 +89,12 @@
 
 ### 4.6 Exceptions
 
-Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
-
-### 4.7 ALGO Mapping in Wireframe
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| No data returned | Empty dataset or API returns null | Show empty state with guidance message | Prompt user to configure data source or retry |
+| Network error / timeout | API unreachable or slow response | Toast error; screen may show stale cached data | Retry button; fallback to cached data if available |
+| Permission denied | User lacks role/privilege for this screen | Screen locked or shows access-denied message | Redirect to accessible screen; prompt admin |
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

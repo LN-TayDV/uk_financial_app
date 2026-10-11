@@ -114,14 +114,16 @@ SAVED: "Đã lưu cài đặt thuế" → WACC trên CFN-001 được tính lạ
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Range 0–50% | BR-SYS102-01 (CRITICAL) | Thuế suất ngoài khoảng | rangeValidationError + save blocked |
-| Default 20% | BR-SYS102-02 (WARNING) | Chưa lưu → default 20% | Default value trên input |
-| WACC recalculation | BR-SYS102-03 (WARNING) | Đổi thuế suất → WACC tính lại trên CFN-001 | TaxRateChanged event downstream |
-| VAT reference only | BR-SYS102-04 (WARNING) | PP VAT / Kỳ VAT không ảnh hưởng tính toán | referenceNote + ℹ️ tooltips |
+### 4.7 ALGO Mapping
 
-**ALGO Mapping in Wireframe:**
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| taxForm (load) | ALGO-SYS102-001 getTaxModelSettings | `TaxModelSettingsDTO` |
+| saveBtn (save) | ALGO-SYS102-002 saveTaxModelSettings | `UpdateTaxModelSettingsDTO` → `TaxModelSettingsDTO` |
+| afterTaxFactorHint (live (1−T)) | ALGO-SYS102-003 getAfterTaxCostFactor | `number` = (1 − taxRate/100) |
+| waccFormulaHint | Damodaran BC-12 | — (formula display) |
+
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

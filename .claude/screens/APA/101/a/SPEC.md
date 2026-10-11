@@ -136,7 +136,7 @@
 |-----------|--------|--------|-------------|
 | Form card toggles visibility (not modal) | Inline edit pattern per R-fin-L-01 | Form appears in same page | Use SDL-G modal if mobile |
 
-### 4.7 ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

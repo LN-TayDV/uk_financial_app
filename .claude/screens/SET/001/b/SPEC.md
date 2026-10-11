@@ -124,15 +124,18 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Email read-only | Domain §6.1: emailDisplay DISPLAY (không phải INPUT) | Email không sửa được tại tab này | Xác thực email qua UC-SET001B-004 (verify flow riêng) |
-| Avatar constraints | BR-SET001B-03/04 | Max 5MB, JPG/PNG/GIF; auto-resize 200×200px | Client-side validation trước upload |
-| FullName required | BR-SET001B-05 (CRITICAL) | Save blocked khi rỗng | Inline validation "Họ tên là bắt buộc" |
-| DOB must be past | BR-SET001B-06 | Validation error | Date picker max = today |
-| Phone VN format | BR-SET001B-02 (WARNING) | Validation warning | Format hint + validation message |
+### 4.7 ALGO Mapping
 
-**ALGO Mapping in Wireframe:**
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| profileForm (load) | ALGO-SET001B-001 getProfile | `UserProfileDTO` |
+| avatarDisplay | ALGO-SET001B-001 | `UserProfileDTO.avatarUrl` |
+| emailDisplay + badges | ALGO-SET001B-001 | `UserProfileDTO.email` / `emailVerified` |
+| statusDisplay | ALGO-SET001B-001 | `UserProfileDTO.status` (UserStatus enum) |
+| saveBtn (save) | ALGO-SET001B-002 updateProfile | `ProfileUpdateDTO` → `UserProfileDTO` |
+| avatarUpload | ALGO-SET001B-003 uploadAvatar | `File` → `AvatarDTO.avatarUrl` (string) |
+
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

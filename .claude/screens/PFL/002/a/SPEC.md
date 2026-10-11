@@ -135,7 +135,7 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 |-----------|--------|--------|-------------|
 | Tab Vị thế / Giao dịch | Child screen SPEC (PFL-002c / PFL-002d) | Tab content được thiết kế trong SPEC riêng | Tab bar host ở screen này |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -161,6 +161,7 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 | Positions Load | ALGO-PFL-007 | `GET /api/portfolios/:id/positions` → `PositionDTO[]` |
 | Transactions Load | ALGO-PFL-005 | `GET /api/portfolios/:id/transactions` → `TransactionDTO[]` |
 | Performance Load | ALGO-PFL-004 | `GET /api/portfolios/:id/performance` → `PerformanceMetricsDTO` |
+
 
 ## 5. Trường & control
 

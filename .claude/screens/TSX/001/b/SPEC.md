@@ -118,163 +118,17 @@ Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổ
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Trigger | Handling | Rule |
-|---|---|---|---|
-| Stale FX rate | rate effectiveDate > 24h | stale badge + warning banner (không block view) | BR-TSX-001b-01/14 |
-| No direct pair | VND/JPY không có direct rate | Cross-rate qua VND/USD × USD/JPY + crossRateBadge | BR-TSX-001b-02 |
-| Stale intermediate | Cross-rate component stale | Cảnh báo user | BR-TSX-001b-12 |
-| Null FX rate | Missing rate | Cell hiển thị "N/A" — không break table | BR-TSX-001b-18 |
-| < 2 currencies | Chọn < 2 đơn vị | Validation "Cần chọn tối thiểu 2 loại tiền tệ" | BR-TSX-001b-03 |
-| Base = target | Base trùng target | Validation | BR-TSX-001b-04 |
-| Refresh spam | Click refresh < 30s | Debounce — max 1 request/30s | BR-TSX-001b-13 |
-| All stale | Mọi rate đều stale | Warning banner, view vẫn hiển thị | BR-TSX-001b-14 |
+### 4.7 ALGO Mapping
 
-| ALGO | Mapping | UC |
-|---|---|---|
-| ALGO-TSX-001b-001 | Multi-Currency Load — fetch time series + FX rates + conversions | loadCurrencyView |
-| ALGO-TSX-001b-002 | Cross Rate Calculation — triangulation | calculateCrossRate |
-| ALGO-TSX-001b-003 | Display Mode Conversion — raw/converted/percentage | toggleConversion |
-| ALGO-TSX-001b-004 | FX Rate Freshness Check — stale flag + refresh warning | refreshFXRates |
+| 18 | fxSourceCol | TABLE-COL | FXRateVO.source — nguồn | FXRateVO.source | loadCurrencyView | LOADED | — | BC-1 |
+| 19 | fxAgeCol | TABLE-COL | FXRateVO.effectiveDate — độ tuổi | FXRateVO.effectiveDate | loadCurrencyView | LOADED | — | BC-1 |
+| 20 | staleWarningBanner | STATUS | Stale rates > 24h | FreshnessReport.stalePairs | refreshFXRates | LOADED | Banner không block | BC-1 |
+| 21 | lastRefreshLabel | DISPLAY | CurrencyView.refreshedAt | CurrencyView.refreshedAt | loadCurrencyView | LOADED | — | — |
+| 22 | loadingState | FEEDBACK | FX rates loading | — | loadCurrencyView | LOADING | — | — |
+| 23 | errorState | FEEDBACK | Error message | — | loadCurrencyView | ERROR | — + retry | — |
 
-> **ALGO index**: ALGO-TSX-001b-001..004 defined INLINE in domain §10 with full pseudocode. No domain/service/ directory for TSX-001/b — ALGO files pending step-5.
+### 4.7 ALGO Mapping
 
-## 5. Trường & control
-
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Domain |
-|---|---|---|:--:|---|
-| `baseCurrencyDropdown` | Tiền tệ gốc | Dropdown (ISO 4217) | ✓ | CurrencyView.baseCurrency — default VND (BR-TSX-001b-08) |
-| `targetCurrencySelector` | Đơn vị quy đổi | Multi-select (ISO 4217) | ✓ | CurrencyView.targetCurrencies[] — max 8 (BR-TSX-001b-17), ≥ 2 (BR-TSX-001b-03), ≠ base (BR-TSX-001b-04); VND/USD/EUR/GBP/JPY/CNY/SGD/AUD/CHF (BR-TSX-001b-09) |
-| `displayModeRadio` | Chế độ hiển thị | Radio (raw/converted/percentage) | ✓ | CurrencyView.displayMode — BR-TSX-001b-05/11/19 |
-| `fxRateTable` | Bảng tỷ giá | Table (read-only) | | FXRateVO[] — pair/rate/bid/ask/spread/source/effectiveDate |
-| `refreshRatesBtn` | Làm mới tỷ giá | Button | | refreshFXRates — debounce 30s (BR-TSX-001b-13) |
-
-> Legacy codes kept as canonical (SPEC §5 codes match domain concepts): baseCurrency→baseCurrencyDropdown, targetCurrencies[]→targetCurrencySelector, displayMode→displayModeRadio, FXRateTable→fxRateTable, refreshBtn→refreshRatesBtn.
-
-## 6. Hành động
-
-| Nút | Kết quả | Quyền | Use Case |
-|---|---|---|---|
-| **Làm mới tỷ giá** | Refresh FX rate cache (debounced 30s) → FXRateRefreshed | CFO | refreshFXRates (domain §8) |
-| **Thêm tiền tệ** | Add/remove target currencies → CurrencyFilterChanged | CFO | applyCurrencyFilter (domain §8) |
-| **Chuyển chế độ** | Toggle raw/converted/percentage → ConversionToggled | Xem | toggleConversion (domain §8) |
-
-Domain events (domain §2): CurrencyViewLoaded, CurrencyFilterChanged, FXRateRefreshed, ConversionToggled.
-
-> **UC gap**: domain §8 TypeScript signatures have NO UC IDs (no usecase/ folder for TSX-001/b) — pending step-2 UC backfill.
-
-## 7. API / dữ liệu
-
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-
-| Method | Resource | DTO | UC |
-|---|---|---|---|
-| GET | `/api/tsx/fx-rates?base=&targets=&date=` | FXRateQuery → FXRateResponse | loadCurrencyView |
-| POST | `/api/tsx/fx-rates/refresh` | RefreshFXRequest {viewId, pairs[]} → FXRateVO[] | refreshFXRates |
-| PUT | `/api/tsx/currency-view/filter` | CurrencyFilterRequest {viewId, added[], removed[]} → CurrencyView | applyCurrencyFilter |
-| PUT | `/api/tsx/currency-view/display-mode` | DisplayModeRequest {viewId, newMode} → ConversionToggled | toggleConversion |
-
-> Historical FX rates fetched per the time series date range from parent tab TSX-001/a (BR-TSX-001b-20).
-
-### 7.1 Request DTO — FXRateQuery
-
-```typescript
-interface FXRateQuery {
-    baseCurrency: string;       // ISO 4217
-    targetCurrencies: string[]; // ISO 4217[]
-    effectiveDate: string;      // YYYY-MM-DD
-}
-```
-
-### 7.2 Result DTOs
-
-```typescript
-interface FXRateResponse {
-    pairs: FXRateVO[];
-}
-
-// FXRateVO — aligned to domain §4 (SPEC old version was missing mid + spread)
-interface FXRateVO {
-    pair: CurrencyPairVO;    // { base, quote, pairCode }
-    rate: Decimal;           // 1 base = rate quote
-    bid: Decimal;
-    ask: Decimal;
-    mid: Decimal;            // mid rate — dùng cho display conversion (BR-TSX-001b-15)
-    effectiveDate: Date;
-    source: string;          // e.g. "vietcombank", "manual", "cross"
-    freshness: "live" | "stale" | "manual";
-    spread: Decimal;         // ask - bid
-}
-
-interface CurrencyPairVO {
-    base: string;    // ISO 4217, e.g. "VND"
-    quote: string;   // ISO 4217, e.g. "USD"
-    pairCode: string; // e.g. "VND/USD"
-}
-
-interface ConvertedValueVO {
-    originalValue: Decimal;
-    originalCurrency: string;
-    convertedValue: Decimal;
-    convertedCurrency: string;
-    rate: Decimal;
-    conversionMode: "mid" | "bid" | "ask";
-}
-```
-
-## 8. Empty / Error states
-
-| State | Trigger | Copy VN | Rule |
-|---|---|---|---|
-| No FX data | Không có tỷ giá cho cặp nào | "Không có dữ liệu tỷ giá" | BR-TSX-001b-18 |
-| Stale warning | Rate > 24h | "Tỷ giá có thể chưa cập nhật" (banner, không block) | BR-TSX-001b-01/14 |
-| Loading | Đang fetch FX rates | "Đang tải tỷ giá..." | — |
-| Error | FX rate fetch failed | "Đã xảy ra lỗi" + retry | — |
-| Min currencies | < 2 target currencies | "Cần chọn tối thiểu 2 loại tiền tệ" | BR-TSX-001b-03 |
-
-## 9. State Machine (domain §7 — 5 states)
-
-| State | Description |
-|---|---|
-| `INITIAL` | Tab opened, no data loaded |
-| `LOADING` | Fetching FX rates and currency list |
-| `LOADED` | Data ready, user can interact |
-| `CURRENCY_FILTERED` | User modified currency selection |
-| `ERROR` | FX rate fetch failed or invalid state |
-
-```
-INITIAL ──tab open──→ LOADING ──success──→ LOADED ──add/remove currency──→ CURRENCY_FILTERED ──re-fetch──→ LOADING
- (CurrencyViewLoaded)                    │                                   (CurrencyFilterChanged, BR-TSX-001b-10:
-                                    ├──refresh──→ LOADING (FXRateRefreshed,   không reset other tab state)
-                                    │              debounce 30s BR-TSX-001b-13)
-                                    ├──mode toggle──→ ConversionToggled (trạng thái vẫn LOADED, BR-TSX-001b-11 persist)
-                               failure│
-                                    →
-                                  ERROR ──retry──→ LOADING
-```
-
-## 10. §36A — Domain Traceability (DOMAIN_GAP — derived, 23 items)
-
-> **DOMAIN_GAP**: domain/design.md có NO §6.1 Screen Item Traceability (domain §6.1 là Rule Index với 20 BR-TSX-001b-01..20). 23 screen items dưới đây DERIVED từ SPEC §5 field table + §6 actions + §4.4 slot sheet + domain §3/§4/§5/§7 concepts — không invent concept mới. **Pending step-2 backfill §6.1 Screen Item Traceability vào domain/design.md.**
-
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | baseCurrencyDropdown | SELECT | BaseCurrency VO — tiền tệ gốc | CurrencyView.baseCurrency | loadCurrencyView | LOADED | Change → re-fetch | BC-1 |
-| 2 | targetCurrencySelector | MULTI | Target currencies — đơn vị quy đổi | CurrencyView.targetCurrencies[] | applyCurrencyFilter | LOADED | Add/remove | BC-1 |
-| 3 | displayModeRadio | RADIO | DisplayMode — chế độ hiển thị | CurrencyView.displayMode | toggleConversion | LOADED | Change → re-render | — |
-| 4 | refreshRatesBtn | COMMAND | Refresh FX rates | — | refreshFXRates | LOADED | Click → LOADING (debounce 30s) | BC-1 |
-| 5 | addCurrencyBtn | COMMAND | Add currency to filter | — | applyCurrencyFilter | LOADED | Click → CURRENCY_FILTERED | BC-1 |
-| 6 | convertedMatrix | TABLE | ConvertedValueVO[][] — bảng quy đổi | ConvertedValueVO[] | loadCurrencyView | LOADED | — | BC-1 |
-| 7 | convertedCell | TABLE-COL | ConvertedValueVO.convertedValue | ConvertedValueVO.convertedValue | loadCurrencyView | LOADED | — | BC-1 |
-| 8 | rawCell | TABLE-COL | ConvertedValueVO.originalValue | ConvertedValueVO.originalValue | loadCurrencyView | LOADED | — | — |
-| 9 | percentageCell | TABLE-COL | (converted − original) / original × 100 | — | toggleConversion | LOADED | — | — |
-| 10 | naCell | TABLE-COL | Null FX rate — "N/A" | — | loadCurrencyView | LOADED | — | BC-1 |
-| 11 | crossRateBadge | STATUS | CrossRate VO — tỷ giá chéo | FXRateVO.source = "cross" | calculateCrossRate | LOADED | — | BC-1 |
-| 12 | fxRateTable | TABLE | FXRateVO[] — bảng tỷ giá | FXRateResponse.pairs | loadCurrencyView | LOADED | — | BC-1 |
-| 13 | fxPairCol | TABLE-COL | CurrencyPairVO.pairCode | CurrencyPairVO.pairCode | loadCurrencyView | LOADED | — | BC-1 |
-| 14 | fxRateCol | TABLE-COL | FXRateVO.rate / mid | FXRateVO.rate | loadCurrencyView | LOADED | — | BC-1 |
-| 15 | fxBidCol | TABLE-COL | FXRateVO.bid — giá mua | FXRateVO.bid | loadCurrencyView | LOADED | — | BC-1 |
-| 16 | fxAskCol | TABLE-COL | FXRateVO.ask — giá bán | FXRateVO.ask | loadCurrencyView | LOADED | — | BC-1 |
-| 17 | fxSpreadCol | TABLE-COL | FXRateVO.spread — chênh lệch | FXRateVO.spread | loadCurrencyView | LOADED | — | BC-1 |
 | 18 | fxSourceCol | TABLE-COL | FXRateVO.source — nguồn | FXRateVO.source | loadCurrencyView | LOADED | — | BC-1 |
 | 19 | fxAgeCol | TABLE-COL | FXRateVO.effectiveDate — độ tuổi | FXRateVO.effectiveDate | loadCurrencyView | LOADED | — | BC-1 |
 | 20 | staleWarningBanner | STATUS | Stale rates > 24h | FreshnessReport.stalePairs | refreshFXRates | LOADED | Banner không block | BC-1 |

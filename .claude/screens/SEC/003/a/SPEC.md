@@ -129,15 +129,22 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| Default tab delete | BR-SEC003A-01 (CRITICAL) | deleteWatchlistBtn hidden/disabled on default tab | Chỉ xóa watchlist custom |
-| Duplicate name | BR-SEC003A-02 (CRITICAL) | Create/rename rejected | Validation message |
-| Max 50 securities | BR-SEC003A-03 (WARNING) | addSecurityBtn disabled + maxCapacityWarning | Không thêm được |
-| Duplicate security | BR-SEC003A-04 (WARNING) + unique constraint (watchlist_id, security_id) | Add rejected | sec003_duplicate message |
-| Live price lag | WatchlistPriceUpdated event (WS) | Giá có thể trễ | Refetch UC-SEC003A-002 |
+### 4.7 ALGO Mapping
 
-**ALGO Mapping in Wireframe:**
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| watchlistTabs | ALGO-SEC003A-001 getWatchlists | `WatchlistDTO[]` |
+| defaultWatchlistTab | ALGO-SEC003A-001 | `WatchlistDTO.isDefault=true` |
+| securityCountBadge | ALGO-SEC003A-001 | `WatchlistDTO.securityCount` |
+| watchlistTable | ALGO-SEC003A-002 getWatchlistItems | `WatchlistItemDTO[]` |
+| priceCol | ALGO-SEC003A-002 | `WatchlistItemDTO.currentPrice` |
+| dayChangeCol / dayChangePctCol | ALGO-SEC003A-002 | `WatchlistItemDTO.dayChange` / `dayChangePercent` |
+| createWatchlistBtn | ALGO-SEC003A-003 createWatchlist | `WatchlistDTO` |
+| deleteWatchlistBtn | ALGO-SEC003A-004 deleteWatchlist | `void` |
+| addSecurityBtn | ALGO-SEC003A-005 addSecurity | `void` |
+| removeBtn | ALGO-SEC003A-006 removeSecurity | `void` |
+
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

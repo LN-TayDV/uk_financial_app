@@ -64,33 +64,83 @@ FULL SCREEN (SDL-A)
 | Z-WORK L2 | Aging Grid (Primary) | Main analysis — drill per customer |
 | Z-WORK L3 | DSO Table + Chart (Secondary) | Trend comparison |
 
-### 4.3 Wireframe
+### 4.3 ASCII Wireframe (SDL glyphs)
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ Z-CMD:  [Xuất Excel] [Lọc quá hạn] [? DSO] [Mở DATA-04] [→ CF-02 thu]       │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ asOf: [30/06/2026 ▼]  Mode: [RANGE 24M ▼]  Dải DSO: [24 tháng ▼]  [Stale ▲] │
-│ KPI: [Tổng PT: 1.234 Tỷ] [Tỷ lệ quá hạn: 23%] [DSO: 45] [CCC: 67]           │
-│ Chips: [Tất cả] [Trong hạn] [1–30] [31–60] [61–90] [>90]                   │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ Aging Grid (Primary)                                                         │
-│ ┌─────────────────────────────────────────────────────────────────────────┐ │
-│ │ KH | HĐ | Ngày PH | Hạn | Còn nợ | dpd | Bucket | % HM                  │ │
-│ ├────┼────┼─────────┼─────┼────────┼─────┼────────┼───────────────────────┤ │
-│ │ Cty A │ INV-001 │ 01/05 │ 31/05 │ 500M │ 30 │ PD1_30 │ 45%              │ │
-│ │ Cty B │ INV-002 │ 15/04 │ 15/05 │ 300M │ 46 │ PD31_60 │ 120% 🔴          │ │
-│ └─────────────────────────────────────────────────────────────────────────┘ │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ DSO 24M Table                    │  Stacked 5-Bucket Aging Chart + DSO Line │
-│ ┌─────────────────────────────┐  │  ┌────────────────────────────────────┐  │
-│ │ Kỳ   │ DSO │ Δ  │ YoY │ CERT │  │  │ ████████████████████████████████ │  │
-│ ├──────┼─────┼────┼─────┼──────┤  │  │ ████████████████████████████     │  │
-│ │ 2025-06 │ 45 │ +2 │ -1  │ ✅   │  │  │ ──────────────── DSO line ───── │  │
-│ │ 2025-07 │ 47 │ +2 │ +0  │ ⏳   │  │  └────────────────────────────────┘  │
-│ └─────────────────────────────┘  │                                       │
-└──────────────────────────────────┴───────────────────────────────────────┘
+FULL SCREEN (SDL-A) -- AR Aging Analysis
+Domain grain: AROpenItem (invoice-level, not Customer)
+BC: Accounts Receivable Analysis | Damodaran: BC-14 (DSO)
+VPs: AROpenItem, AccountsReceivable, ARBucket, DataFreshness, CreditLimitStatus
+
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│ Z-CMD:  [Xuất Excel] [Lọc quá hạn] [? DSO] [-> DATA-04] [-> CF-02 thu]  │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ asOf: [30/06/2026 ▼]  Mode: [RANGE 24M ▼]  DSO: [24 tháng ▼]  [● FRESH] │
+│ KPI: [Tổng PT: 1.234 Tỷ] [Quá hạn: 23%] [DSO: 45 ngày]               │
+│ Chips: [Tất cả (47)] [Trong hạn (32)] [1-30 (8)] [31-60 (4)] [61-90 (2)] [>90 (1)] │
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ Aging Grid -- AROpenItem grain (not Customer)                                   │
+│                                                                              │
+│ ┌─ AGING GRID (nts-t-grid, full-width) ───────────────────────────────────┐ │
+│ │ KH       │ Hoá dơn │ Ngày PH │ Han TT  │ Còn nợ │ DPD │ Bucket   │% HM│ │
+│ ├───────────┼──────────┼──────────┼─────────┼─────────┼─────┼───────────┼────┤ │
+│ │ Cty A     │ INV-001  │ 01/05   │ 31/05   │ 500M    │  -- │ CURRENT  │ 45%│ │
+│ │ Cty B     │ INV-002  │ 15/04   │ 15/05   │ 300M    │  46 │ PD31_60  │120%│ │  ← RED (BR-006)
+│ │ Cty C     │ INV-003  │ 01/03   │ 01/04   │ 200M    │  91 │ PD90P    │ 80%│ │
+│ └────────────────────────────────────────────────────────────────────────────┘ │
+│   %HM = openAmount / creditLimit x 100 (null if no limit = "--")
+│   RED row when %HM >= 100% per BR-006 (CreditLimitStatus = OVER_LIMIT)
+│   DPD = daysPastDue (null for CURRENT, where dpd <= 0)
+│   Bucket = ARBucket enum: CURRENT | PD1_30 | PD31_60 | PD61_90 | PD90P
+├──────────────────────────────────────────────────────────────────────────────────┤
+│ DSO 24M Trend                                                           │
+│                                                                              │
+│ ┌─ DSO 24M TABLE ──────────────────────────────────┐ ┌─ CHART ──────────┐ │
+│ │ Ky       │ DSO  │ ΔQoQ │ ΔYoY                    │ │ 5-bucket stacked │ │
+│ ├──────────┼───────┼──────┼──────────────────────────┤ │   bar + DSO line │ │
+│ │ 2025-Q2  │  42   │   -- │    --                   │ │ ████████████████│ │
+│ │ 2025-Q1  │  40   │  +2  │    --                   │ │ ██████████████  │ │
+│ │ 2024-Q4  │  38   │  +2  │    --                   │ │ ---- DSO ----  │ │
+│ └──────────┴───────┴──────┴──────────────────────────┘ └─────────────────┘ │
+│   ΔQoQ, ΔYoY = DSO change vs prior period / same period prior year
+│   Chart: stacked bar (5 buckets) + DSO trend line
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+VIEW CREATE (payment recording -- APA-003):
+┌── Ghi nhận thanh toán ────────────────────────────────────────────────────────┐
+│ KH: [Cty B ▼]         -- filtered by selected AROpenItem                    │
+│ Hoá don: [INV-002 ▼]  -- AROpenItem filtered by customer                   │
+│ Số tiền *: [_______________]                                                │
+│ Ngày TT *: [__/__/____]                                                    │
+│ Ghi chú  : [__________________________________________________________]        │
+│                                              [Huỷ]  [Ghi nhận thanh toán]   │
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
+
+### Domain alignment notes (§4.3 --> domain/design.md):
+| Wireframe Element | Domain VO/Entity | Domain Meaning |
+|---|---|---|
+| Grid row (AROpenItem) | AROpenItem entity | One invoice-level AR line; grain is invoice NOT customer |
+| %HM column | creditLimitUtilizationPct | openAmount / creditLimit x 100 -- nullable (no limit = "--") |
+| RED row (Cty B) | CreditLimitStatus = OVER_LIMIT | BR-006: rows with %HM >= 100% rendered red |
+| DPD = -- | daysPastDue = null | null when dpd <= 0 (CURRENT bucket per domain §4) |
+| Bucket column | ARBucket enum | CURRENT (dpd<=0) | PD1_30 | PD31_60 | PD61_90 | PD90P |
+| DSO KPI (45 ngày) | DSO = Σ(openAmount x days) / Σ(openAmount) | Damodaran BC-14 metric |
+| Quá hạn: 23% | OverdueRate = Σ(PD* buckets) / totalReceivables x 100 | Domain §3 |
+| DataFreshness badge | DataFreshness enum | FRESH | WARNING | STALE | FAILED -- shown in header |
+| Bucket chip counts | BucketFilter event | FE-side filter -- domain §2 confirms BucketFiltered event |
+| CCC removed | -- | CCC = DSO + DIO - DPO -- belongs to CAS-001 (liquidity), not AR aging scope |
+
+### §4.3 --> §5 field mapping:
+| §4.3 Zone | §5 Field | Domain Source |
+|---|---|---|
+| asOf date | TuNgay / asOfDate | AROpenItem.asOfDate |
+| DSO Range | Mode (RANGE 12M/24M) | ALGO-APA001-DSO |
+| KPI Tổng PT | totalReceivables | AccountsReceivable.totalReceivables |
+| KPI Quá hạn | OverdueRate | Domain §3 calculation |
+| KPI DSO | DSO | ALGO-APA001-DSO output |
+| %HM column | creditLimitUtilizationPct | AROpenItem |
+| Bucket chips | ARBucket filter | FE-side BucketFiltered event |
 
 ### 4.4 Slot Sheet
 

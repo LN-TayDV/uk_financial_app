@@ -106,160 +106,29 @@ Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ fil
 
 ### 4.6 Exceptions & ALGO Mapping
 
-| Exception | Trigger | Handling | Rule |
-|---|---|---|---|
-| Locale JSON parse error | GET `/locales/{localeId}.json` fails | errorState "Không tải được file locale. [Tải lại]" | LOCALE_FILE_INVALID |
-| Separators identical | decimalSep = thousandSep | Block + validation error | BR-SYS-106-04 / BR-SYS-106-07 |
-| Invalid currency symbol | Symbol not ISO 4217 3-letter | Block + validation error | BR-SYS-106-03 |
-| Invalid date pattern | Pattern not in registry / bad strftime tokens | Block + validation error | BR-SYS-106-02 / BR-SYS-106-09 / BR-SYS-106-17 |
+### 4.7 ALGO Mapping
 
-| ALGO-ID | Service Method | Input | Output | File |
-|---|---|---|---|---|
-| ALGO-SYS-106-001 | Locale Data Load — load/parse locale JSON, merge defaults, validate required keys | localeId | LocaleSetting | domain §10 (inline in design.md) |
-| ALGO-SYS-106-002 | Locale Format Validation — validate date pattern, currency format, separators; return formatted preview | dateFormat, currencyFormat, localeId | ValidationResult[] | domain §10 (inline in design.md) |
+| # | Screen Item ID | Type | Domain Meaning | Domain Source | DTO Field | State | Interaction | BC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | headerTitle | DISPLAY | Page title - Cài đặt Ngôn ngữ & Địa phương | domain §6.3 `sys_106_header` | — | LOADED | — | — |
+| 2 | localeCodeDropdown | SELECT | LocaleSetting.localeId — mã địa phương | domain §5 AR + BR-SYS-106-01 | LocaleDataDTO.localeId | LOADED/EDITING | Change → reload locale JSON | BC-1 |
+| 3 | languageDisplay | DISPLAY | LocaleSetting.language — ISO 639-1 | domain §5 AR + BR-SYS-106-12 | LocaleDataDTO.language | LOADED | — (readonly, derived from localeId) | — |
+| 4 | countryDisplay | DISPLAY | LocaleSetting.country — ISO 3166-1 alpha-2 | domain §5 AR + BR-SYS-106-12 | LocaleDataDTO.country | LOADED | — (readonly, derived from localeId) | — |
+| 5 | dateFormatDropdown | SELECT | DatePatternVO.pattern | domain §4 + BR-SYS-106-02/09/17 | LocaleDataDTO.dateFormat.pattern | LOADED/EDITING | Change → recompute example | BC-1 |
+| 6 | dateExampleDisplay | DISPLAY | Computed sample date | domain §8 previewLocaleOutput | — | LOADED/EDITING | — (computed) | — |
+| 7 | decimalSepDropdown | SELECT | LocaleSetting.decimalSeparator | domain §5 AR + BR-SYS-106-04/07/19 | LocaleDataDTO.decimalSeparator | LOADED/EDITING | Change → validate ≠ thousandSep | BC-1 |
+| 8 | thousandSepDropdown | SELECT | LocaleSetting.thousandSeparator | domain §5 AR + BR-SYS-106-04/07/20 | LocaleDataDTO.thousandSeparator | LOADED/EDITING | Change → validate ≠ decimalSep | BC-1 |
+| 9 | numberExampleDisplay | DISPLAY | Computed sample number | domain §8 previewLocaleOutput | — | LOADED/EDITING | — (computed) | — |
+| 10 | currencySymbolInput | INPUT | CurrencyFormatVO.symbol — ISO 4217 | domain §4 + BR-SYS-106-03 | LocaleDataDTO.currencyFormat.symbol | LOADED/EDITING | Change → validate ISO 4217 | BC-1 |
+| 11 | symbolPositionDropdown | SELECT | CurrencyFormatVO.symbolPosition | domain §4 + BR-SYS-106-16 | LocaleDataDTO.currencyFormat.symbolPosition | LOADED/EDITING | Change → recompute example | BC-1 |
+| 12 | decimalPlacesDropdown | SELECT | CurrencyFormatVO.decimalPlaces 0–4 | domain §4 + BR-SYS-106-08 | LocaleDataDTO.currencyFormat.decimalPlaces | LOADED/EDITING | Change → recompute example | BC-1 |
+| 13 | currencyExampleDisplay | DISPLAY | Computed sample currency | domain §8 previewLocaleOutput | — | LOADED/EDITING | — (computed) | — |
+| 14 | previewPanel | DISPLAY | LocaleFormat composite preview (number + date + currency) | domain §3 LocaleFormat + §8 previewLocaleOutput | — | LOADED/EDITING | — (live computed) | — |
+| 15 | saveBtn | COMMAND | saveLocaleData + refreshLocaleCache | domain §8 + BR-SYS-106-10 | UpdateLocaleDataDTO | EDITING | Click → validate (ALGO-SYS-106-002) → save | BC-1 |
+| 16 | cancelBtn | COMMAND | DiscardChanges | — | — | EDITING | Click → discard → LOADED | — |
+| 17 | errorState | FEEDBACK | ValidationResult[] / LOCALE_FILE_INVALID | domain §8 validateLocaleFormat + ALGO-SYS-106-001 | — | ERROR | — + retry | — |
 
----
-
-## 5. Trường & control
-
-| Mã | Nhãn VN | Kiểu | BB | Validation | DTO Field |
-|---|---|---|:--:|---|---|
-| `localeCode` | Mã địa phương | Dropdown | ✓ | ISO 639-1 + ISO 3166-1 alpha-2 (BR-SYS-106-01) | `LocaleDataDTO.localeId` |
-| `language` | Ngôn ngữ | Display | | ISO 639-1 (BR-SYS-106-12) | `LocaleDataDTO.language` |
-| `country` | Quốc gia | Display | | ISO 3166-1 alpha-2 (BR-SYS-106-12) | `LocaleDataDTO.country` |
-| `dateFormat` | Pattern ngày | Dropdown | ✓ | Valid strftime + registry (BR-SYS-106-02/09/17) | `LocaleDataDTO.dateFormat.pattern` |
-| `dateExample` | Ví dụ ngày | Display | | Computed | — |
-| `decimalSep` | Dấu thập phân | Dropdown | ✓ | ≠ thousandSep (BR-SYS-106-04/07/19) | `LocaleDataDTO.decimalSeparator` |
-| `thousandSep` | Dấu phân nghìn | Dropdown | ✓ | ≠ decimalSep (BR-SYS-106-04/07/20) | `LocaleDataDTO.thousandSeparator` |
-| `numberExample` | Ví dụ số | Display | | Computed | — |
-| `currencySymbol` | Ký hiệu tiền tệ | Text | ✓ | ISO 4217 3-letter (BR-SYS-106-03) | `LocaleDataDTO.currencyFormat.symbol` |
-| `symbolPosition` | Vị trí ký hiệu | Dropdown | ✓ | before/after (BR-SYS-106-16) | `LocaleDataDTO.currencyFormat.symbolPosition` |
-| `decimalPlaces` | Số thập phân | Dropdown | ✓ | 0–4 (BR-SYS-106-08) | `LocaleDataDTO.currencyFormat.decimalPlaces` |
-| `currencyExample` | Ví dụ tiền tệ | Display | | Computed | — |
-
-### 5.1 Enums
-
-**LocaleCode:**
-
-| Value | Label VN |
-|---|---|
-| `vi-VN` | Tiếng Việt (VN) |
-| `en-US` | English (US) |
-| `en-GB` | English (UK) |
-
-**DecimalSeparator:**
-
-| Value | Label VN |
-|---|---|
-| `,` | Dấu phẩy (,) |
-| `.` | Dấu chấm (.) |
-
-**ThousandSeparator:**
-
-| Value | Label VN |
-|---|---|
-| `.` | Dấu chấm (.) |
-| `,` | Dấu phẩy (,) |
-| ` ` | Dấu cách ( ) |
-
-**SymbolPosition:**
-
-| Value | Label VN |
-|---|---|
-| `before` | Trước số |
-| `after` | Sau số |
-
-## 6. Hành động
-
-| Nút | Kết quả | Quyền | Domain function (§8) |
-|---|---|---|---|
-| **Lưu** | PUT locale data + cache invalidation | QTV | `saveLocaleData` → `refreshLocaleCache` (BR-SYS-106-10) |
-| **Hủy** | Discard | QTV | — |
-| **Xem trước** | Computed preview (live, client-side) | — | `previewLocaleOutput` (pure function — không phải server command) |
-
-> **MVP scope note (§1):** Kích hoạt/Vô hiệu hóa locale (`setActiveLocale`, keys `sys_106_activate`/`sys_106_deactivate` trong domain §6.3) **ngoài MVP** — MVP lock ngôn ngữ về vi-VN (BR-SYS-106-11: system default vi-VN không thể vô hiệu hóa).
-> **UC gap note:** domain §8 định nghĩa service functions không có UC IDs (không có usecase/ folder) — pending step-2 UC backfill.
-
-## 7. API / dữ liệu
-
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-
-| Method | Resource | DTO |
-|---|---|---|
-| GET | `/settings/sys/locale-data` | `LocaleDataDTO` |
-| PUT | `/settings/sys/locale-data` | `UpdateLocaleDataDTO` → DTO |
-| GET | `/locales/{localeId}.json` | Locale JSON file |
-
-### 7.1 Result DTO — `LocaleDataDTO` (aligned to LocaleSetting AR, domain §5)
-
-```typescript
-interface LocaleDataDTO {
-    localeId: string;           // UUID PK — "vi-VN", "en-US" (BR-SYS-106-01)
-    localeName: string;         // AR display name (domain §5)
-    language: string;           // ISO 639-1, e.g. "vi" — lowercase (BR-SYS-106-12)
-    country: string;            // ISO 3166-1 alpha-2, e.g. "VN" — uppercase (BR-SYS-106-12)
-    dateFormat: {
-        pattern: string;       // e.g. "dd/MM/yyyy" (BR-SYS-106-02/09/17)
-        localeName: string;    // e.g. "vi-VN"
-    };
-    currencyFormat: {
-        symbol: string;        // ISO 4217 3-letter, e.g. "VND" (BR-SYS-106-03)
-        symbolPosition: "before" | "after";  // consistent for +/- (BR-SYS-106-16)
-        decimalPlaces: number; // 0–4 (BR-SYS-106-08)
-        negativeFormat: "parentheses" | "minus-prefix" | "minus-suffix"; // domain §4 CurrencyFormatVO
-    };
-    decimalSeparator: string;  // "," or "." (BR-SYS-106-04/07/19)
-    thousandSeparator: string; // "." or "," or " " (BR-SYS-106-04/07/20)
-    isActive: boolean;         // at least one locale active (BR-SYS-106-05)
-    loadedAt: string;
-    updatedAt: string;
-}
-```
-
-### 7.2 Request DTO — `UpdateLocaleDataDTO`
-
-```typescript
-interface UpdateLocaleDataDTO {
-    localeId: string;                          // phải là locale tồn tại (BR-SYS-106-01/13)
-    dateFormat: { pattern: string };           // registry pattern (BR-SYS-106-02/09)
-    currencyFormat: { symbol: string; symbolPosition: 'before' | 'after'; decimalPlaces: number }; // ISO 4217 + 0–4 (BR-SYS-106-03/08/16)
-    decimalSeparator: string;                  // ≠ thousandSeparator (BR-SYS-106-04/07)
-    thousandSeparator: string;                 // ≠ decimalSeparator (BR-SYS-106-04/07)
-}
-```
-
-## 8. Empty / Error
-
-| State | Copy VN | Domain Meaning |
-|---|---|---|
-| File load fail | "Không tải được file locale. [Tải lại]" | LOCALE_FILE_INVALID — JSON parse error (ALGO-SYS-106-001 step 2) |
-| Invalid pattern | "Pattern ngày không hợp lệ" | BR-SYS-106-09 (+ BR-SYS-106-02 registry, BR-SYS-106-17 ambiguity) |
-| Same separator | "Dấu thập phân và dấu phân nghìn phải khác nhau" | BR-SYS-106-04 / BR-SYS-106-07 |
-| Invalid symbol | "Ký hiệu tiền tệ phải là mã ISO 4217 (3 chữ)" | BR-SYS-106-03 |
-| API error | "Đã xảy ra lỗi khi lưu. [Thử lại]" | Save failed |
-
-## 9. State Machine
-
-> Canonical — mirror `domain/design.md` §7 Domain State (4 states — domain defines no INITIAL/LOADING; load resolves synchronously into LOADED per domain §8 `loadLocaleData`).
-
-```
-LOADED ⇄ EDITING → SAVED
-   ↓          ↓
- ERROR ← ─────┘ (validation failed / file load error → fix → LOADED)
-```
-
-| State | Description |
-|---|---|
-| `LOADED` | User has loaded locale data and is viewing it |
-| `EDITING` | User is modifying locale configuration |
-| `SAVED` | Configuration has been persisted |
-| `ERROR` | Validation failed or file load error |
-
----
-
-## 10. §36A Screen Items
-
-> **DOMAIN_GAP note:** `domain/design.md` **không có §6.1 Screen Item Traceability** (§6.1 của domain là Rule Index — 20 BRs). Bảng dưới đây được **derive từ §5 Trường & control + §6 Hành động + §8 States đã có trong SPEC** (không invent concept mới), mỗi item map tới domain §3/§4/§5 concept + §6.1 BR. Pending step-2 backfill §6.1 Screen Item Traceability vào domain/design.md.
+### 4.7 ALGO Mapping
 
 | # | Screen Item ID | Type | Domain Meaning | Domain Source | DTO Field | State | Interaction | BC |
 |---|---|---|---|---|---|---|---|---|

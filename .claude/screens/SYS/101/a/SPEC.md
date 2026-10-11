@@ -145,18 +145,17 @@ SAVED: "Đã lưu thông tin doanh nghiệp."
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Reason | Impact | Alternative |
-|-----------|--------|--------|-------------|
-| MST format | BR-SYS101-01 (CRITICAL) | MST phải đúng 10 hoặc 13 chữ số | taxIdError inline + save blocked |
-| Regime change remap | BR-SYS101-02 (CRITICAL) | Đổi thông tư → remap mapping dòng BCTC (DAT-002), không xóa số cũ | MIGRATING modal xác nhận [Đổi & Remap] |
-| CTCP no listing date | BR-SYS101-03 (WARNING) | CTCP mà không có ngày niêm yết | ctcpNoListingWarning badge |
-| Legal name required | BR-SYS101-04 (CRITICAL) | Tên DN required, 1–200 chars | Validation + save blocked |
-| Legal field audit | BR-SYS101-05 (WARNING) | Thay đổi field pháp lý → audit log | Backend audit (SYS-102) |
-| Industry code 5 digits | BR-SYS101-06 (WARNING) | Mã ngành phải 5 chữ số VSICP 2018 | Validation message |
-| Fiscal year start | BR-SYS101-07 (CRITICAL) | Tháng bắt đầu 1–12 | Dropdown options 1/4/7/10 (i18n enum.thangBatDau) |
-| Singleton | Domain §5 | Chỉ 1 Company — no CRUD list | GET/PUT singleton endpoints |
+### 4.7 ALGO Mapping
 
-**ALGO Mapping in Wireframe:**
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| companyForm (load) | ALGO-SYS101-001 getCompanySettings | `CompanySettingsDTO` |
+| saveBtn (save) | ALGO-SYS101-002 updateCompanySettings | `CompanyUpdateDTO` → `CompanySettingsDTO` |
+| accountingRegimeSelect change → modal | ALGO-SYS101-003 migrateAccountingRegime | `MigrateRegimeDTO { companyId, from, to }` → `CompanySettingsDTO` |
+| regimeChangeAlert | BR-SYS101-02 | — |
+| fiscalYearStartSelect | BC-3 (period spine → SYS-105) | `CompanySettingsDTO.fiscalYearStartMonth` |
+
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

@@ -124,7 +124,7 @@ Trang cấu hình toàn bộ module APAR — thiết lập ngưỡng stale (FRES
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-### 4.7 ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

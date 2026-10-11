@@ -89,7 +89,8 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-### ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | formatRadio | ALGO-004 | `ExportRequest.format` |
@@ -97,6 +98,7 @@ Modal xuất báo cáo dòng tiền — cho phép người dùng chọn định 
 | recordEstimate | ALGO-001 | `ExportResponse.recordCount` (estimated) |
 | downloadLink | ALGO-004 | `ExportResponse.downloadUrl` (signed, 1h expiry) |
 | exportBtn | ALGO-004 | `POST /api/acc/cashflow/export` → `ExportResponse` |
+
 
 ## §5. Fields & Controls
 

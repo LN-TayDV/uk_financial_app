@@ -139,7 +139,7 @@ LOADING STATE: Chart skeleton + loading indicator
 | Intraday 1D | BR-SEC002B-07 — minute-level data | ~78 points, 5m interval | Hiển thị tooltip theo phút |
 | Cache | BR-SEC002B-08 — Redis 15-min TTL | Dữ liệu có thể trễ ≤15 phút | Cache miss → query price_history |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -152,6 +152,7 @@ LOADING STATE: Chart skeleton + loading indicator
 | periodSelector | UI config | `ChartConfigDTO.period` |
 | volumeToggle | UI config | `ChartConfigDTO.showVolume` |
 | Adjustment factors (adjustedClose calc) | ALGO-SEC002B-004 | `{ date, factor }[]` (CorporateAction adjustment — BR-SEC002B-04) |
+
 
 ## 5. Result DTO / View Model
 

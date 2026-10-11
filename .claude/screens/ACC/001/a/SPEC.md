@@ -180,7 +180,8 @@ Mục tiêu: Cho phép nhà phân tích tài chính và quản lý tiền mặt 
 | Tab content switching | Three tabs share same Z-WORK zone with different Z-AUX needs | Must preserve scroll/state per tab | Each tab maintains own filter state; Phân bổ/Xu hướng have minimal Z-AUX |
 | Period selector in Z-AUX not Z-CMD | Per R27, search/run/filter belongs in Work/Aux when serving Work | Differs from some dashboard patterns | Consistent with SDL: filter controls serve table/charts in Z-WORK |
 
-### ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | KPI: Tiền vào | ALGO-001 | `CashFlowResponse.totalInflow` |
@@ -198,6 +199,7 @@ Mục tiêu: Cho phép nhà phân tích tài chính và quản lý tiền mặt 
 | Filter chips (status) | ALGO-001 | `CashFlowQuery.FilterByStatus` |
 | Chart view mode | ALGO-002 | `CategoryBreakdownVM.viewMode` |
 | Chart inflow/outflow toggle | ALGO-002 | `CategoryBreakdownVM.showInflowOutflow` |
+
 
 ## §5. Fields & Controls
 

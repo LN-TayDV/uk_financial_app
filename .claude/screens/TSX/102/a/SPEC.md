@@ -115,191 +115,24 @@ Cấu hình hệ thống spine kỳ: giới hạn lịch sử (60M/20Q/10Y), th�
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Trigger | Handling | Rule |
+### 4.7 ALGO Mapping
+
+| # | §36A item | Damodaran BC / Source | Mapping |
 |---|---|---|---|
-| Months out of range | maxHistoryMonths ngoài 3..120 | Inline error, block save | BR-TSX102-001 (CRITICAL) |
-| Years out of range | maxHistoryYears ngoài 1..20 | Inline error, block save | BR-TSX102-002 (CRITICAL) |
-| Months < years×12 | maxHistoryMonths < maxHistoryYears × 12 | Inline error | BR-TSX102-003 (WARNING) |
-| Horizon reduction | Giảm max < dữ liệu hiện có | Warn before save: "Một số view có thể bị cắt dải" + ReductionImpact | BR-TSX102-004 — UC-TSX102-003 |
-| DATA-06 upload exceeds | Upload vượt maxHistory | Rejected | BR-TSX102-005 (DATA-06 H-03) |
-| Fiscal year sync | Mọi load | fiscalYearStartMonth synced from SYS-101 | BR-TSX102-006 |
-| Quarters computed | maxHistoryMonths thay đổi | maxHistoryQuarters = floor(months/3) | BR-TSX102-007 |
-| Hide drafts | showUncertified=false | Ẩn kỳ nháp khỏi TSX-001/TSX-002 | BR-TSX102-008 |
+| 1 | maxHistoryMonthsInput #2 + horizonInfo #9 | BC-3 Time Spine | MaxHistoryMonthsVO 1..120 default 60; maxHistoryQuarters = floor(months/3) (BR-TSX102-007); effectiveMaxQuarters = min(months/3, years×4) — time spine horizon limit |
+| 2 | maxHistoryYearsInput #3 | BC-3 Time Spine | MaxHistoryYearsVO 1..20 default 10 — year-based horizon limit |
+| 3 | fiscalYearStartMonthDropdown #4 + fiscalYearSyncIndicator #5 | BC-3 Time Spine | FiscalYearStartMonthVO 1..12 — synced from SYS-101/a company settings on every load (BR-TSX102-006); fiscal year anchor for the spine |
+| 4 | allowFutureActualCheckbox #6 | BC-3 Time Spine | SpineDisplayRulesVO.allowFutureActual default false — future-period actual entries on the spine |
+| 5 | showUncertifiedCheckbox #7 + uncertifiedPreview #8 | BC-3 Time Spine | SpineDisplayRulesVO.showUncertified default true + "NHÁP" badge preview; false hides draft periods from TSX-001/TSX-002 users (BR-TSX102-008) |
+| 6 | reductionWarning #10 | BC-3 Time Spine | ReductionImpactVO — horizon reduction may cut existing data views (BR-TSX102-004): affectedViewCount/affectedPeriodCount/oldestAvailablePeriod/newOldestAvailablePeriod/warnings[] |
+| 7 | rangeValidation #13 | BC-3 Time Spine | Range validation on the spine config: months 3..120 / years 1..20 / months ≥ years×12 (BR-TSX102-001/002/003) |
+| 8 | saveBtn #11 + cancelBtn #12 | Internal policy | Save/discard spine config — DIRTY→CHECKING→SAVING→SAVED (UC-TSX102-002); save triggers global SpineConfigChanged affecting all TS analytics screens |
+| 9 | headerTitle #1 | — | Page title anchor |
+| 10 | loadingState #14 + savedIndicator #15 + errorState #16 | — | Async feedback states — LOADING/SAVED/ERROR |
+| 11 | — (DATA-06 validation row) | Internal policy | DATA-06 upload exceeding maxHistory → rejected (BR-TSX102-005, DATA-06 H-03) |
+| 12 | — (format row) | Internal policy | Audit fields updatedAt/updatedBy (ISO 8601); configId AR identity; defaults 60M/10Y |
 
-| ALGO | Mapping | UC |
-|---|---|---|
-| ALGO-TSX102-001 | getSpineConfig — → SystemSpineConfig | UC-TSX102-001 |
-| ALGO-TSX102-002 | saveSpineConfig — validates + persists | UC-TSX102-002 |
-| ALGO-TSX102-003 | checkDataImpact — newMaxMonths → ReductionImpact | UC-TSX102-003 |
-| ALGO-TSX102-004 | syncFiscalYearStart — sysFiscalMonth → void | UC-TSX102-004 |
-
-> **ALGO index**: ALGO-TSX102-001..004 indexed in domain §10 with file paths `domain/service/ALGO-TSX102-001..004_*.md` — **files DO NOT EXIST** (no domain/service/ directory for TSX-102) — pending step-5.
-
-## 5. Trường & control
-
-| Mã (canonical §36A) | Nhãn VN | Kiểu | BB | Nguồn / Domain |
-|---|---|---|:--:|---|
-| `maxHistoryMonthsInput` | Max tháng lịch sử | Số | ✓ | MaxHistoryMonthsVO 1..120 default 60 (BR-TSX102-001) — old SPEC `MaxHistoryMonths` |
-| `maxHistoryYearsInput` | Max năm lịch sử | Số | ✓ | 1..20 default 10 (BR-TSX102-002) — old SPEC `MaxHistoryYears` |
-| `fiscalYearStartMonthDropdown` | Tháng NT bắt đầu | Dropdown | ✓ | 1..12 synced from SYS-101/a (BR-TSX102-006) — old SPEC `FiscalYearStartMonth` |
-| `fiscalYearSyncIndicator` | Đã đồng bộ từ SYS-101 | Status | | FiscalYearSyncVO — UC-TSX102-004 — old SPEC (missing) |
-| `allowFutureActualCheckbox` | Cho phép actual tương lai | Checkbox | | SpineDisplayRulesVO.allowFutureActual default false — old SPEC `AllowFutureActual` |
-| `showUncertifiedCheckbox` | Hiện nháp CFO | Checkbox | | SpineDisplayRulesVO.showUncertified default true + badge (BR-TSX102-008) — old SPEC `ShowUncertified` |
-| `uncertifiedPreview` | Xem trước badge nháp | Display | | UncertifiedBadgeVO — old SPEC (missing) |
-| `horizonInfo` | Tương đương ~{n} quý | Display | | computed maxHistoryMonths/3 (BR-TSX102-007) + effectiveMaxQuarters — old SPEC (missing; old §15 #1 resolved) |
-
-> Legacy codes → canonical §36A IDs (domain §6.1 SoT): MaxHistoryMonths→maxHistoryMonthsInput, MaxHistoryYears→maxHistoryYearsInput, FiscalYearStartMonth→fiscalYearStartMonthDropdown, AllowFutureActual→allowFutureActualCheckbox, ShowUncertified→showUncertifiedCheckbox.
-
-## 6. Hành động
-
-| Nút | Kết quả | Quyền | Use Case |
-|---|---|---|---|
-| **Lưu** | PUT /settings/ts/spine — check data impact first (CHECKING), then save — SpineConfigSaved + SpineConfigChanged (ảnh hưởng toàn cục mọi màn hình TS) | QTV | UC-TSX102-002 |
-| **Hủy** | Discard changes — revert to LOADED | QTV | UC-TSX102-002 (discard) |
-| (implicit) Check data impact | checkDataImpact(newMaxMonths) → ReductionImpact — DataImpactWarning | QTV | UC-TSX102-003 (triggered on save khi giảm max) |
-| (implicit) Sync fiscal year | syncFiscalYearStart từ SYS-101/a — mọi load | System | UC-TSX102-004 |
-
-Domain Events (domain §2): SpineConfigLoaded, SpineConfigSaved, SpineConfigChanged, DataImpactWarning.
-
-## 7. API / dữ liệu
-
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-### 7.1 Request DTO
-### 7.2 Result DTO
-
-| Method | Resource | DTO |
-|---|---|---|
-| GET | `/settings/ts/spine` | → `SystemSpineConfigDTO` |
-| PUT | `/settings/ts/spine` | `UpdateSpineConfigDTO` → `SystemSpineConfigDTO` |
-
-```typescript
-// PUT /settings/ts/spine
-interface UpdateSpineConfigDTO {
-  maxHistoryMonths?: number;     // 1..120, required >= 3 (BR-TSX102-001 CRITICAL)
-  maxHistoryYears?: number;      // 1..20, required (BR-TSX102-002 CRITICAL)
-  fiscalYearStartMonth?: number; // 1..12, synced from SYS-101 (BR-TSX102-006)
-  displayRules?: SpineDisplayRulesVO;
-}
-
-interface SpineDisplayRulesVO {
-  allowFutureActual: boolean;  // default false
-  showUncertified: boolean;    // default true + badge
-}
-
-// GET /settings/ts/spine
-interface SystemSpineConfigDTO {
-  configId: string;
-  maxHistoryMonths: number;     // 1..120, default 60
-  maxHistoryYears: number;      // 1..20, default 10
-  maxHistoryQuarters: number;   // computed: floor(maxHistoryMonths / 3) (BR-TSX102-007) — domain §4 PeriodSpineConfigVO
-  fiscalYearStartMonth: number; // 1..12, from SYS-101/a
-  displayRules: SpineDisplayRulesVO;
-  updatedAt: string;            // ISO 8601
-  updatedBy: string;
-}
-
-// Domain §5 computed
-// effectiveMaxQuarters = min(maxHistoryMonths / 3, maxHistoryYears * 4)
-
-// Domain §8 — ReductionImpact (UC-TSX102-003 checkDataImpact)
-interface ReductionImpact {
-  affectedViewCount: number;
-  affectedPeriodCount: number;
-  oldestAvailablePeriod: string;
-  newOldestAvailablePeriod: string;
-  warnings: string[];
-}
-```
-
-> Old SPEC SystemSpineConfigDTO missing `maxHistoryQuarters` (computed) — added per domain §4 PeriodSpineConfigVO SoT (resolves old §15 review #1 "MaxHistoryQuarters explicit field P1 Sync H-03").
-
-## 8. Empty / Error states
-
-| State | Trigger | Copy VN | Rule |
-|---|---|---|---|
-| Horizon reduction | Giảm max < dữ liệu hiện có | "Một số view có thể bị cắt dải" + ReductionImpact detail | BR-TSX102-004 |
-| Months out of range | maxHistoryMonths ngoài 3..120 | "Giá trị phải trong khoảng hợp lệ" (3–120 tháng) | BR-TSX102-001 |
-| Years out of range | maxHistoryYears ngoài 1..20 | "Giá trị phải trong khoảng hợp lệ" (1–20 năm) | BR-TSX102-002 |
-| Months < years×12 | maxHistoryMonths < maxHistoryYears × 12 | "Giá trị phải trong khoảng hợp lệ" | BR-TSX102-003 |
-| DATA-06 rejected | Upload vượt maxHistory | Upload bị từ chối (DATA-06 H-03) | BR-TSX102-005 |
-| Fiscal sync | Mọi load | "Đã đồng bộ từ SYS-101" | BR-TSX102-006 |
-| Loading | GET in-flight | "Đang tải cấu hình..." | — |
-| Save success | PUT thành công | "Cấu hình đã được lưu" | SpineConfigSaved |
-| Save error | PUT thất bại | "Đã xảy ra lỗi khi lưu." + retry | — |
-| Generic error | Load/other error | "Đã xảy ra lỗi" | i18n messages.error |
-
-## 9. State Machine (domain §7 — 9 states)
-
-| State | Description |
-|---|---|
-| `INITIAL` | Page loaded, config not yet fetched |
-| `LOADING` | GET config in-flight |
-| `LOADED` | Form displayed with current config |
-| `DIRTY` | User changed a field, save available |
-| `CHECKING` | Checking data impact of reduction |
-| `SAVING` | PUT config in-flight |
-| `SAVED` | Save confirmed |
-| `WARNING` | Data impact warning shown (reduction) |
-| `ERROR` | Save or load error |
-
-```
-INITIAL ──enter──→ LOADING ──success──→ LOADED ──field change──→ DIRTY ──Lưu──→ CHECKING ──impact found──→ WARNING ──confirm──→ SAVING ──success──→ SAVED ──→ LOADED
- (SpineConfigLoaded)                                       (SpineConfigChanged)      (DataImpactWarning, BR-TSX102-004)              (SpineConfigSaved)
-                                                        │                                    │
-                                                        │ no impact                          │ discard
-                                                        →                                    →
-                                                      SAVING                              DIRTY (re-edit)
-                     LOADED/DIRTY ──Hủy──→ LOADED (DiscardChanges)
-                                              failure│ (CHECKING/SAVING)
-                                                   →
-                                                 ERROR ──retry──→ LOADING
-```
-
-## 10. §36A — Domain Traceability (16 items — mirror domain §6.1)
-
-> Canonical traceability = domain/design.md §6.1 Screen Item Traceability (16 items). §36A mirrors — no new rows, no new columns, no invented items.
-
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Page title — Period spine & Horizon | — | — | Static | — | — |
-| 2 | maxHistoryMonthsInput | INPUT | MaxHistoryMonthsVO — max tháng lịch sử | SystemSpineConfigDTO.maxHistoryMonths | UC-TSX102-002 | LOADED | Change → dirty | BC-3 |
-| 3 | maxHistoryYearsInput | INPUT | MaxHistoryYearsVO — max năm lịch sử | SystemSpineConfigDTO.maxHistoryYears | UC-TSX102-002 | LOADED | Change → dirty | BC-3 |
-| 4 | fiscalYearStartMonthDropdown | SELECT | FiscalYearStartMonthVO — tháng NT bắt đầu | SystemSpineConfigDTO.fiscalYearStartMonth | UC-TSX102-002 | LOADED | Change → dirty | BC-3 |
-| 5 | fiscalYearSyncIndicator | STATUS | FiscalYearSyncVO — synced from SYS-101 | — | UC-TSX102-004 | LOADED | — | — |
-| 6 | allowFutureActualCheckbox | CHECKBOX | SpineDisplayRulesVO.allowFutureActual | SpineDisplayRulesVO.allowFutureActual | UC-TSX102-002 | LOADED | Toggle → dirty | BC-3 |
-| 7 | showUncertifiedCheckbox | CHECKBOX | SpineDisplayRulesVO.showUncertified | SpineDisplayRulesVO.showUncertified | UC-TSX102-002 | LOADED | Toggle → dirty | BC-3 |
-| 8 | uncertifiedPreview | DISPLAY | UncertifiedBadgeVO — preview badge | — | UC-TSX102-002 | LOADED | — | — |
-| 9 | horizonInfo | DISPLAY | HorizonInfoVO — computed maxQuarters display | computed: maxHistoryMonths/3 | UC-TSX102-002 | LOADED | — | BC-3 |
-| 10 | reductionWarning | STATUS | ReductionImpactVO — cảnh báo cắt dữ liệu | — | UC-TSX102-003 | WARNING | — | BC-3 |
-| 11 | saveBtn | COMMAND | SaveSpineConfig command — lưu | — | UC-TSX102-002 | DIRTY | Click → save (check impact first) | — |
-| 12 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-TSX102-002 | DIRTY | Click → discard, revert | — |
-| 13 | rangeValidation | STATUS | ValidationErrorVO — range validation | — | UC-TSX102-002 | DIRTY | — (inline error) | — |
-| 14 | loadingState | FEEDBACK | Loading skeleton | — | UC-TSX102-001 | LOADING | — | — |
-| 15 | savedIndicator | FEEDBACK | Saved confirmation | — | UC-TSX102-002 | SAVED | — | — |
-| 16 | errorState | FEEDBACK | ErrorMessageVO — lỗi | — | UC-TSX102-002 | ERROR | — + retry | — |
-
-**Total: 16 screen items (mirror domain §6.1). Target: ≥ 10. Status: PASS.**
-
-## 11. §36B — Canonical Checklist
-
-| # | Criterion | Status | Evidence |
-|---|---|---|---|
-| 1 | §1 Mục đích + User story present | PASS | §1–§2 |
-| 2 | §3 Entry conditions / deep-link | PASS | §3 (settings hub menu + sau SYS-101/a) |
-| 3 | §4 SDL wireframe with zones | PASS | §4.1–4.6 (Z-CMD/Z-FORM-S1/S2/S3/Z-FB, 16 slots, binding sheet) |
-| 4 | §5 Fields bound to domain | PASS | 8 fields → canonical §36A IDs (legacy mapping documented) |
-| 5 | §6 Actions mapped to domain | PASS | save/cancel + implicit checkDataImpact/syncFiscalYearStart + 4 domain events |
-| 6 | §7 API + DTOs defined | PASS | GET/PUT /settings/ts/spine + UpdateSpineConfigDTO + SystemSpineConfigDTO (+maxHistoryQuarters) + SpineDisplayRulesVO + ReductionImpact |
-| 7 | §8 Empty/Error states | PASS | 10 states (reduction/range×3/DATA-06/fiscal-sync/loading/saved/save-error/generic) |
-| 8 | §9 State machine | PASS | 9 states mirrored from domain §7 (INITIAL/LOADING/LOADED/DIRTY/CHECKING/SAVING/SAVED/WARNING/ERROR) |
-| 9 | §36A traceability ≥10 items | PASS | 16 items mirrored from domain §6.1 |
-| 10 | §36B checklist itself | PASS | This section |
-| 11 | §36D Damodaran BC mapping | PASS | §12 — BC-3 ×7 + internal policy ×4 + format row |
-| 12 | §13 I18N keys match files | PASS | 27 actual keys + defects flagged |
-| 13 | §14 Liên kết verified | PASS | Upstream SYS-101/a + downstream DATA-06/TSX-101/TSX-001/TSX-002/SYS-105/UID-002 + domain/entity/i18n/HTML mock; broken old links flagged |
-| 14 | Pattern consistency | PASS | PATTERN-006 per domain §6.1 header |
-
-## 12. §36D — Damodaran BC Mapping
+### 4.7 ALGO Mapping
 
 | # | §36A item | Damodaran BC / Source | Mapping |
 |---|---|---|---|

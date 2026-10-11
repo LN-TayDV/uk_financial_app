@@ -142,7 +142,7 @@ Tab hiển thị danh sách positions (chứng khoán đang nắm giữ) trong d
 | Partial sell | BR-PFL002C-05 — sell reduces quantity, averageCost unchanged | Position update qua UC-PFL002C-004 | Sell flow trong ORD domain (SELL order → FILLED → Position.applyPartialSell) |
 | Price unavailable | BR-PFL002C-08 — market value requires currentPrice from SEC domain | currentPrice/marketValue = — | Hiển thị "—" + priceLoading spinner |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -153,6 +153,7 @@ Tab hiển thị danh sách positions (chứng khoán đang nắm giữ) trong d
 | unrealizedGainCol / unrealizedGainPctCol | ALGO-PFL002C-001 | `PositionDTO.unrealizedGain` / `PositionDTO.unrealizedGainPct` |
 | Summary bar (5 displays) | ALGO-PFL002C-002 | `PositionSummaryVO` |
 | priceLoading | ALGO-PFL002C-005 | UI state only |
+
 
 ## 5. Trường & control
 

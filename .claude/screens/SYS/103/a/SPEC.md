@@ -98,158 +98,18 @@
 
 ### 4.6 Exceptions & ALGO Mapping
 
-| Exception | Trigger | Handling | Rule |
+### 4.7 ALGO Mapping
+
+| Damodaran BC | §36A Item | Regulation / Source | Notes |
 |---|---|---|---|
-| SET-CF-01 chưa có tài khoản | `GET /settings/cf/accounts` trả `[]` | Empty state + link → SET-CF-01 (dropdown disabled) | BR-SYS103-02 |
-| defaultAccountId không tồn tại | Lưu với id ngoài danh sách | Block + validation error | BR-SYS103-01 |
-| Lưu thất bại | PUT lỗi | errorState + retry | — |
+| BC-1 (Data Sources) | #3 `defaultAccountDropdown` | Damodaran — Data Sources (bank account data feeding CF dashboard) | defaultAccountId chọn nguồn dữ liệu thanh khoản cho CF-01 |
+| BC-1 (Data Sources) | #4 `accountOption`, #5 `accountOptionLabel` | Damodaran — Data Sources | CashFlowAccountVO[] đọc read-only từ SET-CF-01 |
+| BC-1 (Data Sources) | #2 `linkSetCf01`, #7 `emptyAccountsLink` | Damodaran — Data Sources | Navigation tới nguồn cấu hình dữ liệu (SET-CF-01) |
+| Internal policy | #3 `defaultAccountDropdown` | BR-SYS103-01 | defaultAccountId phải tồn tại trong SET-CF-01 account list (CRITICAL) |
+| Internal policy | #6 `emptyAccountsWarning`, #7 `emptyAccountsLink` | BR-SYS103-02 | SET-CF-01 rỗng → empty state + link (WARNING) |
+| Internal policy | #3 `defaultAccountDropdown` → CF-01 | BR-SYS103-03 | Thay đổi defaultAccountId → CF-01 hiển thị TK mới ngay (WARNING) |
 
-| ALGO-ID | Service Method | Input | Output | File |
-|---|---|---|---|---|
-| ALGO-SYS103-001 | getBankDefaultSettings | — | BankDefaultSettings | domain §10 (file pending step-5) |
-| ALGO-SYS103-002 | saveBankDefaultSettings | BankDefaultSettings | BankDefaultSettings | domain §10 (file pending step-5) |
-| ALGO-SYS103-003 | getCashFlowAccounts | — | CashFlowAccountVO[] | domain §10 (file pending step-5) |
-
----
-
-## 5. Trường & control
-
-| Mã | Nhãn VN | Kiểu | BB | Validation | DTO Field |
-|---|---|---|:--:|---|---|
-| `linkSetCf01` | Cấu hình chi tiết | Link | | Navigate → SET-CF-01 | — |
-| `defaultAccountDropdown` | TK mặc định CF-01 | Dropdown | ✓ | Must exist in SET-CF-01 list (BR-SYS103-01) | `BankDefaultSettingsDTO.defaultAccountId` |
-
-## 6. Hành động
-
-| Nút | Kết quả | Quyền | Use Case | Domain Event |
-|---|---|---|---|---|
-| **Mở SET-CF-01** | Navigate chi tiết TK | View | — | — |
-| **Lưu** | Lưu TK mặc định | KTT, QTV | UC-SYS103-002 | `BankDefaultSaved` |
-| **Hủy** | Discard | KTT, QTV | — | — |
-| *(auto)* | Load settings + accounts | View | UC-SYS103-001, UC-SYS103-003 | `BankDefaultLoaded`, `AccountsLoaded` |
-
-> **BR-SYS103-03:** DefaultAccountId thay đổi → CF-01 hiển thị TK mặc định mới ngay (downstream, không cần reload).
-
-## 7. API / dữ liệu
-
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-
-| Method | Resource | DTO |
-|---|---|---|
-| GET | `/settings/sys/bank-default` | `BankDefaultSettingsDTO` |
-| PUT | `/settings/sys/bank-default` | `UpdateBankDefaultSettingsDTO` → DTO |
-| GET | `/settings/cf/accounts` | `CashFlowAccountDTO[]` (read-only, nguồn SET-CF-01) |
-
-### 7.1 Result DTO — `BankDefaultSettingsDTO`
-
-```typescript
-interface BankDefaultSettingsDTO {
-    configId: string;          // AR identity (domain §5)
-    defaultAccountId: string;  // FK → CashFlowAccount (BR-SYS103-01)
-    defaultAccountName: string; // cached from CashFlowAccount
-    updatedAt: string;
-    updatedBy: string;
-}
-```
-
-### 7.2 Result DTO — `CashFlowAccountDTO` (CashFlowAccountVO, domain §4)
-
-```typescript
-interface CashFlowAccountDTO {
-    id: string;
-    bankName: string;      // e.g., "VCB"
-    accountNumber: string; // e.g., "1234567890"
-    accountName: string;
-    currency: 'VND' | 'USD';
-}
-```
-
-### 7.3 Request DTO — `UpdateBankDefaultSettingsDTO`
-
-```typescript
-interface UpdateBankDefaultSettingsDTO {
-    defaultAccountId: string;  // phải tồn tại trong CashFlowAccount[] (BR-SYS103-01)
-}
-```
-
-## 8. Empty / Error
-
-| State | Copy VN | Domain Meaning |
-|---|---|---|
-| Chưa có tài khoản (BR-SYS103-02) | *"Chưa có tài khoản — [Cấu hình CF]"* | SET-CF-01 chưa cấu hình TK nào → dropdown disabled |
-| API error | "Đã xảy ra lỗi khi lưu. [Thử lại]" | Save hoặc load thất bại |
-| Loading | "Đang tải..." | GET settings + accounts in-flight |
-| Saved | "Đã lưu tài khoản mặc định" | PUT thành công (SAVED) |
-
-## 9. State Machine
-
-> Canonical — mirror `domain/design.md` §7 Domain State (7 states).
-
-```
-INITIAL → LOADING → LOADED ⇄ DIRTY → SAVING → SAVED
-                        ↓                ↓
-                      ERROR ← ──────────┘ (retry → LOADING)
-```
-
-| State | Description |
-|---|---|
-| `INITIAL` | Page loaded, settings not yet fetched |
-| `LOADING` | GET accounts + settings in-flight |
-| `LOADED` | Form displayed |
-| `DIRTY` | User changed selection, save available |
-| `SAVING` | PUT settings in-flight |
-| `SAVED` | Save confirmed |
-| `ERROR` | Save or load error |
-
----
-
-## 10. §36A Screen Items
-
-> Canonical mirror of `domain/design.md` §6.1 (12 items).
-
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Page title - Ngân hàng — nguồn thanh khoản | — | — | Static | — | — |
-| 2 | linkSetCf01 | NAVIGATION | LinkSetCf01VO — link cấu hình chi tiết | — | — | LOADED | Click → navigate SET-CF-01 | — |
-| 3 | defaultAccountDropdown | SELECT | BankDefaultVO — TK mặc định CF-01 | BankDefaultSettingsDTO.defaultAccountId | UC-SYS103-002 | LOADED | Change → dirty | BC-1 |
-| 4 | accountOption | DISPLAY | CashFlowAccountVO — tài khoản option | CashFlowAccountVO[] | UC-SYS103-003 | LOADED | — | BC-1 |
-| 5 | accountOptionLabel | DISPLAY | CashFlowAccountVO — label: "VCB 1234..." | CashFlowAccountVO.accountNumber | UC-SYS103-003 | LOADED | — | BC-1 |
-| 6 | emptyAccountsWarning | STATUS | EmptyDataVO — chưa có tài khoản | — | UC-SYS103-003 | LOADED | — (shown when no accounts) | — |
-| 7 | emptyAccountsLink | NAVIGATION | LinkSetCf01VO — [Cấu hình CF] | — | — | LOADED | Click → navigate SET-CF-01 | — |
-| 8 | saveBtn | COMMAND | SaveBankDefaultSettings command — lưu | — | UC-SYS103-002 | DIRTY | Click → save | — |
-| 9 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-SYS103-002 | DIRTY | Click → discard | — |
-| 10 | loadingState | FEEDBACK | Loading skeleton | — | UC-SYS103-001 | LOADING | — | — |
-| 11 | savedIndicator | FEEDBACK | Saved confirmation | — | UC-SYS103-002 | SAVED | — | — |
-| 12 | errorState | FEEDBACK | ErrorMessageVO — lỗi | — | UC-SYS103-002 | ERROR | — + retry | — |
-
-**Total: 12 screen items. Target: >= 10. Status: PASS.**
-
----
-
-## 11. §36B Canonical Checklist
-
-| # | Checklist Item | Status | Evidence |
-|---|---|---|---|
-| 1 | §1 Mục đích (1–2 câu) | PASS | §1: điểm vào cấu hình thanh khoản + link SET-CF-01 |
-| 2 | §2 User story (Actor + hành động + giá trị) | PASS | §2: KTT + chọn TK mặc định + CF-01 đúng tài khoản |
-| 3 | §3 Điều kiện vào / Deep-link | PASS | §3: SYS-101 menu + `/settings/bank-default` |
-| 4 | §4 SDL pattern + zones + wireframe + slot/binding sheet | PASS | §4.1–4.6 SDL-G canonical |
-| 5 | §5 Trường & control (DTO mapping) | PASS | §5: 2 fields, BR-SYS103-01 validation |
-| 6 | §6 Hành động (Use Case IDs) | PASS | §6: UC-SYS103-001..003 + domain events |
-| 7 | §7 API + DTO definitions | PASS | §7.1–7.3: BankDefaultSettingsDTO, CashFlowAccountDTO, UpdateBankDefaultSettingsDTO |
-| 8 | §8 Empty / Error states | PASS | §8: 4 states (empty per BR-SYS103-02, error, loading, saved) |
-| 9 | §9 State Machine (canonical domain §7) | PASS | §9: 7 states INITIAL→…→SAVED/ERROR |
-| 10 | §10 §36A traceability (mirror domain §6.1) | PASS | §10: 12 items, all DTO/UC/state filled |
-| 11 | §11 §36B Canonical Checklist | PASS | This section (14 rows) |
-| 12 | §12 §36D Damodaran BC Mapping (≥5 rows, real §36A items) | PASS | §12: 6 rows (BC-1 ×3 + internal policy ×3) |
-| 13 | §13 I18N keys (≥15, vi/en parity) | PASS | §13: 18 actual keys side-by-side; defects + planned keys flagged |
-| 14 | §14 Liên kết (parent/siblings/entity/usecase/ALGO) | PASS | §14: parent SYS-101 + 5 siblings + entity + stale-UC note + ALGO index note |
-
-**Checklist: 14 PASS / 0 FAIL**
-
----
-
-## 12. §36D Damodaran BC Mapping
+### 4.7 ALGO Mapping
 
 | Damodaran BC | §36A Item | Regulation / Source | Notes |
 |---|---|---|---|

@@ -145,7 +145,7 @@ LOADING STATE: Skeleton KPI strip (4 cards) + tab bar skeleton
 | Biểu đồ tab | Child screen SEC-002b | Tab content thiết kế trong SPEC riêng | Tab host ở screen này |
 | Statistics/Corporate tabs | Inline tabs (domain §6.1 #19/20 "Click → tab") | Content tải inline | Dữ liệu từ UC-SEC002A-003/005 |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -163,6 +163,7 @@ LOADING STATE: Skeleton KPI strip (4 cards) + tab bar skeleton
 | Tab Thống kê | ALGO-SEC-004 | `SecurityStatisticsDTO` + `ValuationMetricsDTO` |
 | Tab Sự kiện DN | ALGO-SEC-005 | `CorporateActionDTO[]` |
 | Watchlist toggle | ALGO-SEC-004/005 (SEC-001 domain) | POST/DELETE /api/watchlist |
+
 
 ## 5. Result DTO / View Model
 

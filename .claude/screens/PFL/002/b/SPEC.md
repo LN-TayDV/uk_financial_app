@@ -148,7 +148,7 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 | ARCHIVED bị chặn khi có positions | BR-PFL002B-03 | Status select không cho ARCHIVED | Đóng/thanh lý positions trước (PFL-002c) |
 | Nested deposit/withdrawal dialogs | Domain §7 states DEPOSITING/WITHDRAWING | Dialog lồng trong modal edit | Thiết kế nested dialog ngay trong SPEC này (§4.3) |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -163,6 +163,7 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 | submitBtn | UC-PFL-001 / UC-PFL-003 | POST /api/portfolios · PUT /api/portfolios/:id |
 | cancelBtn / closeBtn | — | close modal |
 | loadingState / errorState | UC-PFL002B-001 | UI state only |
+
 
 ## 5. Trường & control
 

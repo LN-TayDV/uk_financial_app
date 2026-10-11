@@ -133,244 +133,30 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Trigger | Handling | Rule |
+### 4.7 ALGO Mapping
+
+| # | §36A item | Damodaran BC / Source | Mapping |
 |---|---|---|---|
-| No metric selected | MetricIds[] rỗng | "Chọn ít nhất một chỉ tiêu." | — |
-| Empty range | Không có dữ liệu trên dải | "Không có dữ liệu trên dải — [Nạp lịch sử]" | — |
-| Missing period | Kỳ thiếu dữ liệu | nullCell "—" + chart vẽ gap | BC-3 gap handling |
-| Max metrics | > 8 metrics | Chặn thêm series | BR-TSX-001 |
-| CAGR < 3 kỳ | Dải < 3 kỳ | kpiCagr không hiển thị | BC-3 (dải ≥ 3 kỳ) |
-| TTM grain ≠ M | Grain Q/Y | kpiTtm không hiển thị | BC-3 (grain M only) |
+| 1 | fromPeriodSelector #4 + toPeriodSelector #5 | BC-3 Time Spine | Period spine selection — DAT.Period, range bounds cho mọi query |
+| 2 | grainSelector #2 | BC-3 Time Spine | Grain resolution M/Q/Y trên time spine |
+| 3 | periodColHeader #9 | BC-3 Time Spine | Period columns rendered from spine (PeriodInfo[]) |
+| 4 | nullCell #16 | BC-3 Time Spine | Gap handling — kỳ thiếu → "—" trong bảng, chart vẽ gap |
+| 5 | kpiTtm #23 | BC-3 Time Spine | TTM = Σ last 12 months (grain M only) |
+| 6 | kpiCagr #22 | BC-3 Time Spine | CAGR = (end_value / start_value)^(1/n) − 1, dải ≥ 3 kỳ |
+| 7 | workspaceMatrix #8 + matrixCell #11 | BC-5 Performance KPIs | Metric × period value grid — MetricRow.values[] |
+| 8 | metricRowLabel #10 + metricSelector #3 | BC-5 Performance KPIs | KPI selection & labeling (#CT30 / kpiCode) |
+| 9 | deltaQoQCell #12 + deltaYoYCell #13 | BC-5 Performance KPIs | Δ QoQ = (current − prev)/\|prev\|; Δ YoY = (current − py_same_period)/\|py_same_period\| |
+| 10 | positiveDelta #14 + negativeDelta #15 | BC-5 Performance KPIs | Delta sign coloring (xanh/đỏ) |
+| 11 | workspaceChart #17 + chartSeriesLine #19 + chartTooltip #20 | BC-5 Performance KPIs | Time-series chart line/area max 8 series (BR-TSX-001) |
+| 12 | kpiTomTatStrip #21 | BC-5 Performance KPIs | KPIHeadline VM — latest + Δ QoQ + Δ YoY |
+| 13 | certifiedOnlyToggle #6 | Internal policy + GOV-001 | Only certified periods (GOV-001 KPI freeze — entity design.md Data Source) |
+| 14 | metricSelector #3 | Internal policy | BR-TSX-001: max 8 metrics/series |
+| 15 | scenarioSelector #7 | Internal policy | Scenario Actual/Budget/Forecast |
+| 16 | brushChart #18 | Internal policy | BrushRangeSelected event → lọc cột bảng |
+| 17 | exportBtn #26 | Internal policy | UC-TSX-004 — client export bảng hiển thị |
+| 18 | saveViewBtn #27 | Internal policy | ViewSaved event → favorite view cho TSX-101 (UC-TSX-007 pending step-2) |
 
-| ALGO | Mapping | UC |
-|---|---|---|
-| ALGO-TSX001-001 | getMatrix — fetch MetricRow[] × PeriodId[] | UC-TSX-001 |
-| ALGO-TSX001-002 | getSeries — fetch SeriesPoint[] per series | UC-TSX-001 |
-| ALGO-TSX001-003 | evaluateFormulaRange — formula over period range | UC-TSX-001 |
-
-> **ALGO index**: domain §10 lists ALGO-TSX001-001..003, but `domain/service/` currently contains `ALGO-001_get-tax-summary.md` + `ALGO-002_generate-tax-report.md` which belong to TAX-002, **not** time-series — mismatch flagged, ALGO files pending step-5.
-
-## 5. Trường & control
-
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Domain |
-|---|---|---|:--:|---|
-| `grainSelector` | Tháng/Quý/Năm | Radio (M/Q/Y) | ✓ | Grain VO — UC-TSX-002 |
-| `fromPeriodSelector` | Từ kỳ | Period | ✓ | MatrixQuery.fromPeriodId — spine TSX-102 |
-| `toPeriodSelector` | Đến kỳ | Period | ✓ | MatrixQuery.toPeriodId — spine TSX-102 |
-| `metricSelector` | Chỉ tiêu | Multi-select (#CT30/kpiCode) | ✓ | MatrixQuery.metrics — max 8 (BR-TSX-001) |
-| `certifiedOnlyToggle` | Chỉ kỳ đã chứng thực | Checkbox | | MatrixQuery.certifiedOnly — GOV-001 KPI freeze |
-| `scenarioSelector` | Kịch bản | Dropdown (Actual/Budget/Forecast) | | MatrixQuery.scenario — default Actual |
-| `analysisMode` | Chế độ | Enum (RANGE/YTD/QTD/CAGR) | | AnalysisWorkspaceConfig.analysisMode — **saved-view config only, không phải query param** (MatrixQuery không có analysisMode) |
-
-> Legacy codes replaced: `Grain`→grainSelector, `TuKy`/`DenKy`→fromPeriodSelector/toPeriodSelector, `MetricIds[]`→metricSelector, `OnlyCertified`→certifiedOnlyToggle, `Scenario`→scenarioSelector, `TablePivot`→(không có trong domain §6.1 — TablePivot pivot mode không được domain §6.1 support, loại khỏi SPEC), `KpiTomTat`→kpiTomTatStrip.
-
-## 6. Hành động
-
-| Nút | Kết quả | Quyền | Use Case |
-|---|---|---|---|
-| **Xuất Excel** | Client export bảng hiển thị ra XLSX | CFO | UC-TSX-004 |
-| **Mở Explain** | openKpiExplain(kpiCode, periodId, scenario) → UID-001 | Xem | UC-TSX-005 |
-| **Lưu view** | PUT /settings/ts/views → ViewSaved → TSX-101 | CFO | UC-TSX-007* |
-| **Gửi sang CFO-01** | Deep-link CFO-01 cùng dải kỳ + metric | CFO | UC-TSX-006 |
-
-Domain events (domain §2): AnalysisRangeChanged, MetricAdded, ViewSaved, BrushRangeSelected.
-
-> *UC-TSX-007 pending step-2 backfill (referenced in domain §6.1 #27, not defined in domain Use Cases).
-
-## 7. API / dữ liệu
-
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-
-| Method | Resource | DTO | UC |
-|---|---|---|---|
-| GET | `/analytics/matrix?metrics=&grain=&from=&to=&certifiedOnly=&scenario=` | MatrixQuery → MatrixResponse | UC-TSX-001 |
-| GET | `/analytics/series?series_id=&from=&to=` | SeriesQuery → SeriesResponse | UC-TSX-001 |
-| POST | `/formulas/evaluate-range` | FormulaRangeRequest → FormulaRangeResponse | UC-TSX-001 |
-| GET | `/settings/ts/views` | SavedViewDTO[] | UC-TSX-007* |
-| PUT | `/settings/ts/views` | SaveViewRequest | UC-TSX-007* |
-
-### 7.1 Request DTOs
-
-```typescript
-// GET /analytics/matrix
-interface MatrixQuery {
-    metrics: string[];        // KPI codes, max 8 (BR-TSX-001)
-    grain: 'M' | 'Q' | 'Y';
-    fromPeriodId: string;     // e.g. "2023-Q1"
-    toPeriodId: string;       // e.g. "2026-Q2"
-    certifiedOnly: boolean;   // GOV-001 KPI freeze
-    scenario: 'Actual' | 'Budget' | 'Forecast';
-}
-
-// GET /analytics/series
-interface SeriesQuery {
-    series_id: string[];      // Dynamic per metric
-    fromPeriodId: string;
-    toPeriodId: string;
-}
-
-// POST /formulas/evaluate-range
-interface FormulaRangeRequest {
-    formulaId: string;
-    fromPeriodId: string;
-    toPeriodId: string;
-}
-
-// PUT /settings/ts/views
-interface SaveViewRequest {
-    workspace: AnalysisWorkspaceConfig;
-}
-
-interface AnalysisWorkspaceConfig {
-    grain: 'M' | 'Q' | 'Y';
-    fromPeriodId: string;
-    toPeriodId: string;
-    analysisMode: 'RANGE' | 'YTD' | 'QTD' | 'CAGR';
-    metricIds: string[];
-    onlyCertified: boolean;
-    scenario: 'Actual' | 'Budget' | 'Forecast';
-}
-```
-
-### 7.2 Result DTOs
-
-```typescript
-interface MatrixResponse {
-    periods: PeriodInfo[];
-    rows: MetricRowDTO[];
-    certified: Record<string, string[]>;  // periodId → certIds (domain §8 SoT — NOT boolean)
-}
-
-interface PeriodInfo {
-    periodId: string;          // "2026-Q2"
-    label: string;             // "Q2/2026"
-    year: number;
-    grain: 'M' | 'Q' | 'Y';
-}
-
-interface MetricRowDTO {
-    metricId: string;          // e.g. "ROE" / "#CT30"
-    metricName: string;        // e.g. "Tỷ suất lợi nhuận"
-    values: (number | null)[]; // Giá trị từng kỳ — null = kỳ thiếu
-    deltaQoQ: (number | null)[];  // (current − prev) / |prev| — BC-5
-    deltaYoY: (number | null)[];  // (current − py_same_period) / |py_same_period| — BC-5
-}
-
-interface SeriesResponse {
-    seriesId: string;
-    points: SeriesPoint[];
-}
-
-interface SeriesPoint {
-    periodId: string;
-    value: number | null;
-}
-
-interface FormulaRangeResponse {
-    formulaId: string;
-    values: (number | null)[];
-}
-
-// KPI tóm tắt — entity KPIHeadline VM (domain §6.1 #21 calls it KpiTomTatVO — VO not defined in domain; KPIHeadline is the entity-level match)
-interface KPIHeadline {
-    latest: number;            // Giá trị kỳ cuối
-    deltaQoQ: number;          // Δ so với kỳ trước — BC-5
-    deltaYoY: number;          // Δ so với cùng kỳ năm trước — BC-5
-    cagr: number;              // CAGR dải (n ≥ 3 kỳ) — BC-3
-    ttm: number;               // Trailing 12M (grain M only) — BC-3
-}
-```
-
-## 8. Empty / Error / Stale states
-
-| State | Trigger | Copy VN | Rule |
-|---|---|---|---|
-| No metric | MetricIds[] rỗng | "Chọn ít nhất một chỉ tiêu." | — |
-| Empty range | Không có dữ liệu trên dải | "Không có dữ liệu trên dải — [Nạp lịch sử]" | — |
-| Missing period | Kỳ thiếu dữ liệu | nullCell "—" + chart gap | BC-3 gap handling |
-| Loading | Đang fetch matrix + series | "Đang tải..." | — |
-| Error | API error | "Đã xảy ra lỗi" + Thử lại | — |
-
-## 9. State Machine
-
-> **DOMAIN_GAP**: domain/design.md có NO §7 Domain State section — states DERIVED từ domain §6.1 State column (LOADED/LOADING/ERROR) + INITIAL. Pending step-2 backfill §7 vào domain/design.md.
-
-| State | Description |
-|---|---|
-| `INITIAL` | Page loaded, default grain/horizon từ TSX-101 chưa apply |
-| `LOADING` | Đang fetch matrix + series |
-| `LOADED` | Bảng × chart hiển thị metrics × kỳ |
-| `ERROR` | API error |
-
-```
-INITIAL ──open/prefill──→ LOADING ──success──→ LOADED ──grain/metric/period/scenario/CERT change──→ LOADING
-                                                        │                                            (UC-TSX-001/002/003)
-                                                        ├──brush drag──→ BrushRangeSelected (lọc cột bảng, vẫn LOADED)
-                                                   failure│
-                                                        →
-                                                      ERROR ──retry──→ LOADING
-```
-
-## 10. §36A — Domain Traceability (mirror domain §6.1 — 29 items)
-
-> Canonical traceability table = `domain/design.md` §6.1. Mirror nguyên trạng, không thêm/bớt item.
-
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | workspaceTitle | DISPLAY | Page title | — | — | Static | — | BC-3 |
-| 2 | grainSelector | COMMAND | Grain enum (M/Q/Y) | MatrixQuery.grain | UC-TSX-002 | LOADED | Click → re-fetch | BC-3 |
-| 3 | metricSelector | COMMAND | MetricIds[] — KPIs selected | MatrixQuery.metrics | UC-TSX-003 | LOADED | Add/remove | BC-5 |
-| 4 | fromPeriodSelector | COMMAND | FromPeriodId | MatrixQuery.fromPeriodId | UC-TSX-001 | LOADED | Change → re-fetch | BC-3 |
-| 5 | toPeriodSelector | COMMAND | ToPeriodId | MatrixQuery.toPeriodId | UC-TSX-001 | LOADED | Change → re-fetch | BC-3 |
-| 6 | certifiedOnlyToggle | COMMAND | OnlyCertified | MatrixQuery.certifiedOnly | UC-TSX-001 | LOADED | Toggle → re-fetch | BC-3 |
-| 7 | scenarioSelector | COMMAND | Scenario (Actual/Budget/Forecast) | MatrixQuery.scenario | UC-TSX-001 | LOADED | Change → re-fetch | — |
-| 8 | workspaceMatrix | TABLE | MetricRow[] — bảng KPI × kỳ | MatrixResponse.rows | UC-TSX-001 | LOADED | — | BC-5 |
-| 9 | periodColHeader | DISPLAY | PeriodId — cột kỳ | MatrixResponse.periods | UC-TSX-001 | LOADED | — | BC-3 |
-| 10 | metricRowLabel | DISPLAY | MetricRow.metricName — dòng metric | MetricRow.metricName | UC-TSX-001 | LOADED | — | BC-5 |
-| 11 | matrixCell | DISPLAY | MetricRow.values[] — giá trị | MetricRow.values | UC-TSX-001 | LOADED | Click → UID-001 | BC-5 |
-| 12 | deltaQoQCell | DISPLAY | MetricRow.deltaQoQ[] | MetricRow.deltaQoQ | UC-TSX-001 | LOADED | — | BC-5 |
-| 13 | deltaYoYCell | DISPLAY | MetricRow.deltaYoY[] | MetricRow.deltaYoY | UC-TSX-001 | LOADED | — | BC-5 |
-| 14 | positiveDelta | STATUS | Delta > 0 — xanh | MetricRow.values | UC-TSX-001 | LOADED | — | BC-5 |
-| 15 | negativeDelta | STATUS | Delta < 0 — đỏ | MetricRow.values | UC-TSX-001 | LOADED | — | BC-5 |
-| 16 | nullCell | DISPLAY | null value — chấm ngang | MetricRow.values = null | UC-TSX-001 | LOADED | — | BC-3 |
-| 17 | workspaceChart | CHART | Chart series — line/area chart | SeriesResponse | UC-TSX-001 | LOADED | — | BC-5 |
-| 18 | brushChart | COMMAND | Brush selection on chart | BrushRangeSelected | UC-TSX-004* | LOADED | Drag → filter table | BC-5 |
-| 19 | chartSeriesLine | CHART | Metric series lines | SeriesResponse.series | UC-TSX-001 | LOADED | Hover | BC-5 |
-| 20 | chartTooltip | FEEDBACK | Tooltip on hover | SeriesPoint | UC-TSX-001 | LOADED | Hover | BC-5 |
-| 21 | kpiTomTatStrip | DISPLAY | KpiTomTatVO — KPI tóm tắt kỳ cuối | KpiTomTatVO | UC-TSX-001 | LOADED | — | BC-5 |
-| 22 | kpiCagr | DISPLAY | CAGR cho dải kỳ | CAGR result | UC-TSX-001 | LOADED | — | BC-5 |
-| 23 | kpiTtm | DISPLAY | TTM (trailing 12 months) | TTM result | UC-TSX-001 | LOADED | — | BC-3 |
-| 24 | openKpiExplainBtn | COMMAND | Open KPI Explain — mở UID-001 | — | UC-TSX-005 | LOADED | Click → UID-001 | BC-5 |
-| 25 | sendToCfo01Btn | COMMAND | Send to CFO-01 — gửi sang CFO-01 | — | UC-TSX-006 | LOADED | Click → navigate | BC-5 |
-| 26 | exportBtn | COMMAND | Export table to XLSX | — | UC-TSX-004 | LOADED | Click → export | — |
-| 27 | saveViewBtn | COMMAND | Save favorite view | — | UC-TSX-007* | LOADED | Click → save | — |
-| 28 | loadingState | FEEDBACK | Matrix + chart loading | — | UC-TSX-001 | LOADING | — | — |
-| 29 | errorState | FEEDBACK | Error message | — | UC-TSX-001 | ERROR | — + retry | — |
-
-**Total: 29 screen items. Target: ≥ 10. Status: PASS.**
-
-> *Domain inconsistency flagged for step-2: (1) #18 brushChart mapped to UC-TSX-004 (export) — flow description "Drag → filter table" belongs to UC-TSX-001 flow step 5; mirrored as domain SoT. (2) #27 saveViewBtn → UC-TSX-007 not defined in domain Use Cases (only UC-TSX-001..006). (3) #21 KpiTomTatVO referenced but not defined in domain — entity KPIHeadline VM is the closest match.
-
-## 11. §36B — Canonical Checklist
-
-| # | Criterion | Status | Evidence |
-|---|---|---|---|
-| 1 | §1 Mục đích + User story present | PASS | §1–§2 |
-| 2 | §3 Entry conditions / deep-link | PASS | §3 (HOM-001, TSX-101, ?metrics=&from=&to=) |
-| 3 | §4 SDL wireframe with zones | PASS | §4.1–4.6 (Z-CMD/Z-KPI/Z-WORK/Z-FB, 29 slots, binding sheet) |
-| 4 | §5 Fields bound to domain | PASS | 7 fields → MatrixQuery + AnalysisWorkspaceConfig |
-| 5 | §6 Actions mapped to UC | PASS | 4 actions → UC-TSX-004/005/006/007* |
-| 6 | §7 API + DTOs defined | PASS | 5 endpoints, MatrixQuery/MatrixResponse/SeriesQuery/SeriesResponse/FormulaRange*/SaveViewRequest + KPIHeadline |
-| 7 | §8 Empty/Error states | PASS | 5 states |
-| 8 | §9 State machine | PASS | 4 states (DOMAIN_GAP: derived from §6.1 State column) + ASCII |
-| 9 | §36A traceability ≥10 items | PASS | 29 items (domain §6.1 mirror) |
-| 10 | §36B checklist itself | PASS | This section |
-| 11 | §36D Damodaran BC mapping | PASS | §12 — BC-3 ×6 + BC-5 ×6 + internal policy ×4 |
-| 12 | §13 I18N keys match files | PASS | 21 actual keys side-by-side + defects flagged |
-| 13 | §14 Liên kết verified | PASS | HOM-001/TSX-101/TSX-102/UID-001/siblings verified; CFO-01 LINK-PENDING |
-| 14 | Pattern consistency | PASS | SPEC PATTERN-004 = domain §6.1 header PATTERN-004 |
-
-## 12. §36D — Damodaran BC Mapping
+### 4.7 ALGO Mapping
 
 | # | §36A item | Damodaran BC / Source | Mapping |
 |---|---|---|---|

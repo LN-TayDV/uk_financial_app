@@ -111,54 +111,13 @@ Tab phân tích biến động trên ma trận chỉ tiêu — hiển thị Δ% 
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Trigger | Handling | Rule |
-|---|---|---|---|
-| Null variance | current hoặc prior missing | Cell "N/A" xám trung tính | BR-TSX-002b-04 |
-| Zero change | Δ% = 0 | Trung tính trắng/xám bất kể ngưỡng | BR-TSX-002b-05 |
-| Infinity variance | priorValue = 0, current ≠ 0 | ±Infinity → hiển thị "N/A" | BR-TSX-002b-17/18 |
-| First period | Cột kỳ đầu tiên | Variance = N/A (không có kỳ trước) | BR-TSX-002b-11 |
-| Threshold change | User đổi ngưỡng | Chỉ tính lại màu, KHÔNG tính lại variance | BR-TSX-002b-13 |
-| No data | Không có dữ liệu biến động | "Không có dữ liệu biến động" | — |
+### 4.7 ALGO Mapping
 
-| ALGO | Mapping | UC |
+| Source | Data | Consumer |
 |---|---|---|
-| ALGO-TSX-002b-001 | Variance Matrix Load — build 2D varianceCells from upstream values | loadVarianceMatrix |
-| ALGO-TSX-002b-002 | Variance Calculation — absolute + percentage + null/Inf handling | computeVariance |
-| ALGO-TSX-002b-003 | Color Assignment — variance → color category + intensity | calculateVarianceColor |
-| ALGO-TSX-002b-004 | Threshold Recalculation — recolor only, no recompute | applyThreshold |
+| Parent TSX-002/a | MatrixResponse.periods + MatrixResponse.rows[].cells | loadVarianceMatrix (client) |
 
-> **ALGO index**: ALGO-TSX-002b-001..004 defined INLINE in domain §10 with full pseudocode. No domain/service/ directory for TSX-002/b — ALGO files pending step-5.
-
-## 5. Trường & control
-
-| Mã | Nhãn VN | Kiểu | BB | Nguồn / Domain |
-|---|---|---|:--:|---|
-| `thresholdInput` | Ngưỡng biến động (%) | Input (Decimal %) | ✓ | ThresholdVO — default ±5% (BR-TSX-002b-02), symmetric (BR-TSX-002b-07), negative threshold −5% (BR-TSX-002b-15) |
-| `colorSchemeSelector` | Bảng màu | Dropdown | | ColorScheme — "default" \| "red-green" \| "blue-orange" \| "monochrome" (BR-TSX-002b-03/08) |
-| `varianceTable` | Bảng biến động | Table (read-only) | ✓ | VarianceMatrix.varianceCells[periodIdx][metricIdx] (BR-TSX-002b-12) |
-| `drillDownCell` | Drill-down ô | Click | | drilldownCell → VarianceBreakdown (BR-TSX-002b-09) |
-
-> Legacy codes kept as canonical (SPEC §5 codes match domain concepts): thresholdInput→thresholdInput (ThresholdVO), colorSchemeSelector→colorSchemeSelector, varianceTable→varianceTable, drillDownCell→drillDownCell.
-
-## 6. Hành động
-
-| Nút | Kết quả | Quyền | Use Case |
-|---|---|---|---|
-| **Áp dụng** | Apply threshold → ThresholdChanged (recolor only, BR-TSX-002b-13) | CFO | applyThreshold (domain §8) |
-| **Làm mới** | Refresh colors → VarianceColorRefreshed | CFO | refreshColors (domain §8) |
-| **Xem chi tiết** (click ô) | Drill-down → DrilldownTriggered → VarianceBreakdown | Xem | drilldownCell (domain §8) |
-
-Domain events (domain §2): VarianceLoaded, VarianceColorRefreshed, ThresholdChanged, DrilldownTriggered.
-
-> **UC gap**: domain §8 TypeScript signatures have NO UC IDs (no usecase/ folder for TSX-002/b) — pending step-2 UC backfill.
-
-## 7. API / dữ liệu
-
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-### 7.1 Request DTO
-### 7.2 Result DTO
-
-> **No direct API** — variance matrix computed CLIENT-SIDE from parent TSX-002/a `MatrixResponse` (periods + rows[].cells). Domain §8 signatures take `values: Decimal[][]` as input — không gọi server.
+### 4.7 ALGO Mapping
 
 | Source | Data | Consumer |
 |---|---|---|

@@ -100,7 +100,8 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-### ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | accountContext | ALGO-011 | `AccountSettingsDto.accountId` |
@@ -109,6 +110,7 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 | email/SMS toggles | ALGO-004 | `AccountSettingsDto.notifications.*` |
 | largeBalanceThreshold | ALGO-004 | `AccountSettingsDto.notifications.largeBalanceThreshold` |
 | saveBtn | ALGO-004 | `PUT /api/acc/settings` → `UpdateSettingsResponse` |
+
 
 ## §5. Fields & Controls
 

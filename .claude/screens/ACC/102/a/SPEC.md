@@ -118,7 +118,8 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-### ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | transactionId / reference / account | ALGO-001 | `TransactionDetailDto.transactionId` / `.reference` / `.accountNumber` |
@@ -128,6 +129,7 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 | bankInfoSection | ALGO-001 | `TransactionDetailDto.bankTransactionId` / `.bankCode` / ... |
 | timeline | ALGO-001 | `TransactionDetailDto.createdAt` / `.processedAt` / `.completedAt` |
 | processingDuration | ALGO-001 | computed: `completedAt − createdAt` |
+
 
 ## §5. Fields & Controls
 

@@ -106,7 +106,7 @@ Xem chi tiết lệnh — thông tin lệnh, fills, status. BUY/SELL orders sinh
 
 ### 4.6 Exceptions
 
-### 4.7 ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

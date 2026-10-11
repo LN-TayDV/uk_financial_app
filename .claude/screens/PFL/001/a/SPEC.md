@@ -116,8 +116,11 @@ Trang tổng quan các danh mục đầu tư — hiển thị KPI strip (tổng 
 | Exception | Reason | Impact | Alternative |
 |-----------|--------|--------|-------------|
 | Checkbox column ☐ | Reserved cho batch action tương lai (SDL-E) | Không có batch command trong screen này | Ẩn column nếu BA không yêu cầu batch |
+| No portfolios | User has zero portfolios | Empty state with CTA to create | Navigate to PFL-001 create view |
+| API timeout | Network slow / server busy | Error banner + retry | Retry; fallback to cached data if available |
+| Permission denied | User lacks portfolio view permission | Screen locked | Redirect to HOM-001 |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

@@ -100,7 +100,7 @@ Xem số dư thực tế và biến động thu/chi theo thời gian — thanh k
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-### 4.7 ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

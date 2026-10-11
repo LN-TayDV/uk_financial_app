@@ -156,7 +156,7 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 |-----------|--------|--------|-------------|
 | Multiple modals | Export, Compare, Config are distinct tasks | SDL-G modal per task | — |
 
-### 4.7 ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|

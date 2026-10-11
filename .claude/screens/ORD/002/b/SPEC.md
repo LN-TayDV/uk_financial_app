@@ -113,7 +113,7 @@ Modal tạo lệnh BUY hoặc SELL — nhập mã CK, số lượng, giá (LIMIT
 |-----------|--------|--------|-------------|
 | — | — | — | — |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -126,6 +126,7 @@ Modal tạo lệnh BUY hoặc SELL — nhập mã CK, số lượng, giá (LIMIT
 | portfolioSelect | ALGO-ORD002b-006 | `CreateOrderDTO.portfolioId` |
 | submitBtn / cancelBtn / closeBtn | ALGO-ORD002b-002/013 | POST /api/orders / close modal |
 | loadingSpinner / errorBanner | ALGO-ORD002b-015 | UI state only |
+
 
 ## 5. Trường & control
 

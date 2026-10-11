@@ -155,7 +155,8 @@ Số tiền nạp *
 | Amount input width `[______]` | VND amounts up to 500M (9 digits + formatting) | Wider than standard `[__]` | Per R10: money = MEDIUM/LONG width |
 | Reference as display not input | Auto-generated, read-only | Cannot edit reference | Prevents user error; copy buttons provided |
 
-### ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | Account display (read-only) | ALGO-011 | `AccountSummary.accountNumber` |
@@ -165,6 +166,7 @@ Số tiền nạp *
 | Bank transfer info panel | ALGO-005 | `AccountSummary.bankName`, `AccountSummary.accountNumber` |
 | Confirm button | ALGO-005 | `executeDeposit → DepositResponseVO` |
 | Cancel button | — | — (close modal) |
+
 
 ## §5. Fields & Controls
 

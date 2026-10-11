@@ -128,7 +128,7 @@ Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ t�
 | SELL realized gain | BR-PFL002D-08 — proceeds − proportional cost basis | Lãi ĐTH chỉ hiển thị cho SELL | "—" cho các loại khác |
 | Export failure | Export service error | Blob không sinh | Error toast + Retry |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -139,6 +139,7 @@ Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ t�
 | realizedGainCol | ALGO-PFL002D-001 | `TransactionDTO.realizedGain` (BR-PFL002D-08) |
 | exportBtn | ALGO-PFL002D-002 | Blob (XLSX/CSV) |
 | (transaction creation) | ALGO-PFL002D-003 | Ghi nhận qua ORD domain (order FILLED → Transaction) — không phải UI screen này |
+
 
 ## 5. Trường & control
 

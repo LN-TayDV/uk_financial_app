@@ -162,7 +162,8 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 |-----------|--------|--------|-------------|
 | (none) | — | — | — |
 
-### ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | KPI: Alpha | ALGO-ANL-001 | `PerformanceDTO.alpha` |
@@ -181,6 +182,7 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 | Refresh Button | ALGO-ANL-001/002/003 | All three DTOs |
 | Export Button | ALGO-ANL-005 | `ExportPayload` (download) |
 | Rebalance Button | ALGO-ANL-004 | Navigate to ANL-002 |
+
 
 ## §5. Fields & Controls
 

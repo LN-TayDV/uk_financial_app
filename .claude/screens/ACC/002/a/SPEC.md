@@ -143,7 +143,8 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 |-----------|--------|--------|-------------|
 | Duplicate Z-CMD bar at bottom (removed) | Mirror top actions for long tables | Two [PRI Nạp tiền]/[PRI Rút tiền] bars | Single Z-CMD at TOP kept per SDL R06 |
 
-### ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | Balance Card: Tiền khả dụng | ALGO-001 | `AccountSummary.availableBalance` |
@@ -166,6 +167,7 @@ Xem chi tiết tài khoản — số dư, lịch sử giao dịch, thông tin t�
 | Deposit Button | ALGO-002 | `POST /api/accounts/:id/deposit` |
 | Withdraw Button | ALGO-002 | `POST /api/accounts/:id/withdraw` |
 | Back Button | ALGO-004 | `UC-ACC-002` (navigate back) |
+
 
 ## §5. Fields & Controls
 

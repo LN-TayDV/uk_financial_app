@@ -120,182 +120,24 @@ Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack 
 
 ### 4.6 Exceptions + ALGO Mapping
 
-| Exception | Trigger | Handling | Rule |
+### 4.7 ALGO Mapping
+
+| # | §36A item | Damodaran BC / Source | Mapping |
 |---|---|---|---|
-| Horizon exceeds max | defaultHorizonBack > TSX-102 maxHistoryMonths/3 | Warning + block save | BR-TSX101-001 |
-| Duplicate pack name | presetPacks[].packName trùng | Validation error | BR-TSX101-002 |
-| Pack metric count | metricIds ngoài 1..8 | Validation error | BR-TSX101-003 |
-| Favorites overflow | favoriteMetrics > 20 | Validation error | BR-TSX101-004 |
-| Grain change | defaultGrain thay đổi | Horizon recomputed vs TSX-102 max | BR-TSX101-005 |
-| CAGR mode invalid | openMode=CAGR mà grain≠Y | Validation error | BR-TSX101-006 |
+| 1 | defaultGrainDropdown #2 | BC-3 Time Spine | DefaultGrainVO M/Q/Y — Q quarterly standard reporting default; grain = time spine resolution |
+| 2 | defaultHorizonBackDropdown #3 | BC-3 Time Spine | DefaultHorizonBackVO {value, unit} — 12Q/24M/5Y lookback; ≤ SET-TS-02 (TSX-102) maxHistoryMonths/3 (BR-TSX101-001) |
+| 3 | openModeDropdown #4 + horizonValidationError #16 | BC-3 Time Spine | OpenModeVO RANGE/YTD/QTD/MTD/CAGR — period-window open modes; CAGR requires grain=Y (BR-TSX101-006); horizon validation vs TSX-102 (BR-TSX101-001/005) |
+| 4 | favoriteMetricsSelector #5 + favoriteMetricChip #6 | Internal policy | FavoriteMetricVO[] — user KPI quick-access, max 20 codes (BR-TSX101-004); add/remove/reorder (UC-TSX101-004) |
+| 5 | presetPacksGrid #7 + presetPackName #8 + presetPackMetrics #9 | Internal policy | PresetPackVO[] — saved metric groupings; unique names (BR-TSX101-002), 1..8 KPI codes per pack (BR-TSX101-003) |
+| 6 | presetPackDefault #10 | Internal policy | isDefault toggle — auto-load pack when TS hub opens |
+| 7 | createPresetPackBtn #11 + deletePresetPackBtn #12 | Internal policy | PresetPack lifecycle — PresetPackCreated/PresetPackDeleted events (UC-TSX101-005) |
+| 8 | saveBtn #13 + cancelBtn #14 | Internal policy | Save/discard workspace settings — DIRTY→SAVING→SAVED (UC-TSX101-002, WorkspaceSettingsSaved) |
+| 9 | resetBtn #15 | Internal policy | Factory defaults reset — WorkspaceSettingsReset (UC-TSX101-003) |
+| 10 | headerTitle #1 | — | Page title anchor |
+| 11 | loadingState #17 + savingIndicator #18 + savedIndicator #19 + errorState #20 | — | Async feedback states — LOADING/SAVING/SAVED/ERROR |
+| 12 | — (format row) | Internal policy | System default fallback 8Q RANGE khi chưa lưu; PresetPackVO createdAt/updatedAt timestamps |
 
-| ALGO | Mapping | UC |
-|---|---|---|
-| ALGO-TSX101-001 | getWorkspaceSettings — userId → UserWorkspaceSettings | UC-TSX101-001 |
-| ALGO-TSX101-002 | saveWorkspaceSettings — validates horizon vs TSX-102 max | UC-TSX101-002 |
-| ALGO-TSX101-003 | resetToDefaults | UC-TSX101-003 |
-| ALGO-TSX101-004 | updateFavoriteMetrics | UC-TSX101-004 |
-| ALGO-TSX101-005 | managePresetPacks | UC-TSX101-005 |
-
-> **ALGO index**: ALGO-TSX101-001..005 indexed in domain §10 with file paths `domain/service/ALGO-TSX101-001..005_*.md` — **files DO NOT EXIST** (no domain/service/ directory for TSX-101) — pending step-5.
-
-## 5. Trường & control
-
-| Mã (canonical §36A) | Nhãn VN | Kiểu | BB | Nguồn / Domain |
-|---|---|---|:--:|---|
-| `defaultGrainDropdown` | Grain mặc định | Dropdown | ✓ | DefaultGrainVO M/Q/Y (Q default) — old SPEC `DefaultGrain` |
-| `defaultHorizonBackDropdown` | Dải kỳ lùi mặc định | Dropdown | ✓ | DefaultHorizonBackVO {value, unit} — 12Q/24M/5Y — old SPEC `DefaultHorizonBack` |
-| `openModeDropdown` | Mode mở | Dropdown | ✓ | OpenModeVO RANGE/YTD/QTD/MTD/CAGR (RANGE default) — old SPEC `OpenMode` |
-| `favoriteMetricsSelector` | Chỉ tiêu yêu thích | Multi-select | | FavoriteMetricVO[] — max 20 (BR-TSX101-004) — old SPEC `FavoriteMetrics[]` |
-| `favoriteMetricChip` | Chip metric đã chọn | Chip | | Click → remove — old SPEC (missing) |
-| `presetPacksGrid` | Gói preset | Table grid | | PresetPackVO[] — old SPEC `PresetPacks` (JSON editor dropped) |
-| `presetPackName` | Tên gói | Table col | | unique (BR-TSX101-002) |
-| `presetPackMetrics` | Chỉ tiêu trong gói | Table col | | 1..8 (BR-TSX101-003) |
-| `presetPackDefault` | Mặc định | Table col (toggle) | | isDefault |
-
-> Legacy codes → canonical §36A IDs (domain §6.1 SoT): DefaultGrain→defaultGrainDropdown, DefaultHorizonBack→defaultHorizonBackDropdown, OpenMode→openModeDropdown, FavoriteMetrics[]→favoriteMetricsSelector, PresetPacks→presetPacksGrid.
-
-## 6. Hành động
-
-| Nút | Kết quả | Quyền | Use Case |
-|---|---|---|---|
-| **Lưu** | PUT /settings/ts/views — WorkspaceSettingsSaved | CFO/KTT/QTV | UC-TSX101-002 |
-| **Hủy** | Discard changes — revert to LOADED | CFO/KTT/QTV | UC-TSX101-002 (discard) |
-| **Khôi phục mặc định** | resetToDefaults — WorkspaceSettingsReset | CFO/KTT/QTV | UC-TSX101-003 |
-| **Tạo gói mới** | createPresetPack — PresetPackCreated | CFO/KTT/QTV | UC-TSX101-005 |
-| **Xóa gói** | deletePresetPack — PresetPackDeleted | CFO/KTT/QTV | UC-TSX101-005 |
-| Metric chip × | removeFavoriteMetric — FavoriteMetricRemoved | CFO/KTT/QTV | UC-TSX101-004 |
-
-Domain Events (domain §2): WorkspaceSettingsLoaded, WorkspaceSettingsSaved, WorkspaceSettingsReset, FavoriteMetricAdded, FavoriteMetricRemoved, PresetPackCreated, PresetPackDeleted.
-
-## 7. API / dữ liệu
-
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-### 7.1 Request DTO
-### 7.2 Result DTO
-
-| Method | Resource | DTO |
-|---|---|---|
-| GET | `/settings/ts/views` | → `UserWorkspaceSettingsDTO` |
-| PUT | `/settings/ts/views` | `UpdateWorkspaceSettingsDTO` → `UserWorkspaceSettingsDTO` |
-
-```typescript
-// PUT /settings/ts/views
-interface UpdateWorkspaceSettingsDTO {
-  defaultGrain?: 'M' | 'Q' | 'Y';
-  defaultHorizonBack?: {
-    value: number;             // e.g. 12 — ≤ TSX-102 maxHistoryMonths/3 (BR-TSX101-001)
-    unit: 'Q' | 'M' | 'Y';
-  };
-  openMode?: 'RANGE' | 'YTD' | 'QTD' | 'MTD' | 'CAGR';   // CAGR requires grain=Y (BR-TSX101-006)
-  favoriteMetricIds?: string[];  // max 20 (BR-TSX101-004)
-  presetPacks?: PresetPackVO[];  // names unique (BR-TSX101-002), 1..8 codes each (BR-TSX101-003)
-}
-
-// GET /settings/ts/views
-interface UserWorkspaceSettingsDTO {
-  defaultGrain: 'M' | 'Q' | 'Y';       // Q default
-  defaultHorizonBack: { value: number; unit: 'Q' | 'M' | 'Y' };
-  openMode: 'RANGE' | 'YTD' | 'QTD' | 'MTD' | 'CAGR';   // RANGE default
-  favoriteMetricIds: string[];
-  presetPacks: PresetPackVO[];
-}
-
-interface PresetPackVO {
-  packId: string;              // Unique ID
-  packName: string;            // e.g. "Sinh lời", "Thanh khoản" — unique per user
-  metricIds: string[];         // 1..8 KPI codes
-  isDefault: boolean;          // Auto-load when TS hub opens
-  createdAt: string;           // domain §4
-  updatedAt: string;           // domain §4
-}
-```
-
-> Old SPEC PresetPackVO missing `createdAt`/`updatedAt` — added per domain §4 SoT.
-
-## 8. Empty / Error states
-
-| State | Trigger | Copy VN | Rule |
-|---|---|---|---|
-| Chưa lưu (no settings) | User chưa có settings | Dùng system default 8Q RANGE | Entity data source defaults |
-| Horizon validation | Horizon vượt TSX-102 max | "Dải kỳ vượt quá giới hạn TSX-102" | BR-TSX101-001 |
-| Save error | PUT thất bại | "Đã xảy ra lỗi khi lưu." + retry | — |
-| Save success | PUT thành công | "Cài đặt đã được lưu" (brief) | WorkspaceSettingsSaved |
-| Loading | GET in-flight | "Đang tải cài đặt..." | — |
-| Generic error | Load/other error | "Đã xảy ra lỗi" | i18n messages.error |
-
-## 9. State Machine (domain §7 — 8 states)
-
-| State | Description |
-|---|---|
-| `INITIAL` | Page loaded, settings not yet fetched |
-| `LOADING` | GET settings in-flight |
-| `LOADED` | Form displayed with current settings |
-| `DIRTY` | User changed a field, save available |
-| `SAVING` | PUT settings in-flight |
-| `SAVED` | Save confirmed, brief success indicator |
-| `ERROR` | Save or load error |
-| `RESETTING` | Reset to defaults in progress |
-
-```
-INITIAL ──enter──→ LOADING ──success──→ LOADED ──field change──→ DIRTY ──Lưu──→ SAVING ──success──→ SAVED ──→ LOADED
-                                  (WorkspaceSettingsLoaded)                          (WorkspaceSettingsSaved)      failure│
-                                       failure│                                                         →
-                                            →                                                       ERROR ──retry──→ LOADING
-                                          ERROR
-                     LOADED ──Khôi phục mặc định──→ RESETTING ──success──→ LOADED (WorkspaceSettingsReset)
-                     DIRTY ──Hủy──→ LOADED (DiscardChanges)
-```
-
-## 10. §36A — Domain Traceability (20 items — mirror domain §6.1)
-
-> Canonical traceability = domain/design.md §6.1 Screen Item Traceability (20 items). §36A mirrors — no new rows, no new columns, no invented items.
-
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Page title — Cài đặt View & Preset | — | — | Static | — | — |
-| 2 | defaultGrainDropdown | SELECT | DefaultGrainVO — grain mặc định | UserWorkspaceSettingsDTO.defaultGrain | UC-TSX101-002 | LOADED | Change → dirty | BC-3 |
-| 3 | defaultHorizonBackDropdown | SELECT | DefaultHorizonBackVO — horizon lùi mặc định | UserWorkspaceSettingsDTO.defaultHorizonBack | UC-TSX101-002 | LOADED | Change → dirty | BC-3 |
-| 4 | openModeDropdown | SELECT | OpenModeVO — mode mở mặc định | UserWorkspaceSettingsDTO.openMode | UC-TSX101-002 | LOADED | Change → dirty | BC-3 |
-| 5 | favoriteMetricsSelector | MULTI-SELECT | FavoriteMetricVO[] — metric yêu thích | UserWorkspaceSettingsDTO.favoriteMetricIds | UC-TSX101-004 | LOADED | Change → dirty | — |
-| 6 | favoriteMetricChip | DISPLAY | FavoriteMetricVO — chip metric đã chọn | UserWorkspaceSettingsDTO.favoriteMetricIds | UC-TSX101-004 | LOADED | Click → remove | — |
-| 7 | presetPacksGrid | TABLE | PresetPackVO[] — danh sách gói preset | UserWorkspaceSettingsDTO.presetPacks | UC-TSX101-005 | LOADED | — | — |
-| 8 | presetPackName | TABLE-COL | PresetPackVO.packName — tên gói | PresetPackVO.packName | UC-TSX101-005 | LOADED | — | — |
-| 9 | presetPackMetrics | TABLE-COL | PresetPackVO.metricIds — metrics trong gói | PresetPackVO.metricIds | UC-TSX101-005 | LOADED | — | — |
-| 10 | presetPackDefault | TABLE-COL | PresetPackVO.isDefault — default pack | PresetPackVO.isDefault | UC-TSX101-005 | LOADED | Toggle → set default | — |
-| 11 | createPresetPackBtn | COMMAND | CreatePresetPack command — tạo gói mới | — | UC-TSX101-005 | LOADED | Click → create pack | — |
-| 12 | deletePresetPackBtn | COMMAND | DeletePresetPack command — xóa gói | — | UC-TSX101-005 | LOADED | Click → delete pack | — |
-| 13 | saveBtn | COMMAND | SaveWorkspaceSettings command — lưu | — | UC-TSX101-002 | DIRTY | Click → save | — |
-| 14 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-TSX101-002 | DIRTY | Click → discard, revert | — |
-| 15 | resetBtn | COMMAND | ResetToDefaults command — khôi phục mặc định | — | UC-TSX101-003 | LOADED | Click → reset | — |
-| 16 | horizonValidationError | STATUS | ValidationErrorVO — horizon vượt max | — | UC-TSX101-002 | DIRTY | — (warning if exceeds TSX-102) | BC-3 |
-| 17 | loadingState | FEEDBACK | Loading skeleton | — | UC-TSX101-001 | LOADING | — | — |
-| 18 | savingIndicator | FEEDBACK | Saving feedback | — | UC-TSX101-002 | SAVING | — | — |
-| 19 | savedIndicator | FEEDBACK | Saved confirmation | — | UC-TSX101-002 | SAVED | — | — |
-| 20 | errorState | FEEDBACK | ErrorMessageVO — lỗi | — | UC-TSX101-002 | ERROR | — + retry | — |
-
-**Total: 20 screen items (mirror domain §6.1). Target: ≥ 10. Status: PASS.**
-
-## 11. §36B — Canonical Checklist
-
-| # | Criterion | Status | Evidence |
-|---|---|---|---|
-| 1 | §1 Mục đích + User story present | PASS | §1–§2 |
-| 2 | §3 Entry conditions / deep-link | PASS | §3 (settings hub menu + TSX-001 Lưu view) |
-| 3 | §4 SDL wireframe with zones | PASS | §4.1–4.6 (Z-CMD/Z-FORM-S1/Z-FORM-S2/Z-FB, 20 slots, binding sheet) |
-| 4 | §5 Fields bound to domain | PASS | 9 fields → canonical §36A IDs (legacy mapping documented) |
-| 5 | §6 Actions mapped to domain | PASS | 6 actions → UC-TSX101-002/003/004/005 + 7 domain events |
-| 6 | §7 API + DTOs defined | PASS | GET/PUT /settings/ts/views + UpdateWorkspaceSettingsDTO + UserWorkspaceSettingsDTO + PresetPackVO (aligned domain §4) |
-| 7 | §8 Empty/Error states | PASS | 6 states (incl. system default 8Q RANGE fallback) |
-| 8 | §9 State machine | PASS | 8 states mirrored from domain §7 (INITIAL/LOADING/LOADED/DIRTY/SAVING/SAVED/ERROR/RESETTING) |
-| 9 | §36A traceability ≥10 items | PASS | 20 items mirrored from domain §6.1 |
-| 10 | §36B checklist itself | PASS | This section |
-| 11 | §36D Damodaran BC mapping | PASS | §12 — BC-3 ×3 + internal policy ×9 + format row |
-| 12 | §13 I18N keys match files | PASS | 21 actual keys + defects flagged |
-| 13 | §14 Liên kết verified | PASS | Upstream TSX-102 + downstream TSX-001/002 + domain/entity/i18n/HTML mock; broken old links flagged |
-| 14 | Pattern consistency | PASS | PATTERN-006 per domain §6.1 header |
-
-## 12. §36D — Damodaran BC Mapping
+### 4.7 ALGO Mapping
 
 | # | §36A item | Damodaran BC / Source | Mapping |
 |---|---|---|---|

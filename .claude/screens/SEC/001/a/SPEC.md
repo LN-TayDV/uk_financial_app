@@ -148,7 +148,7 @@ LOADING STATE: Skeleton search + filter bar + skeleton table rows (10)
 | Duplicate watchlist | BR-SEC-005 | ★ disabled nếu đã thêm | Warning toast |
 | Export / Column picker | UI-only features — không có domain ALGO | Không trace về ALGO | Trace về UC-SEC-003 (export) / UI config |
 
-**ALGO Mapping in Wireframe:**
+### 4.7 ALGO Mapping
 
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
@@ -163,6 +163,7 @@ LOADING STATE: Skeleton search + filter bar + skeleton table rows (10)
 | exportBtn | UC-SEC-003 (no domain ALGO) | Blob (export service) |
 | columnPicker | UI config (no domain ALGO) | `TableColumnConfig` |
 | Exchange/Sector/AssetClass options | ALGO-SEC-001 | `ExchangeDTO[]` / `SectorDTO[]` / `AssetClassDTO[]` |
+
 
 ## 5. Trường & control
 

@@ -110,7 +110,8 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 |-----------|--------|--------|-------------|
 | None | Standard SDL-G dialog | — | — |
 
-### ALGO Mapping in Wireframe
+### 4.7 ALGO Mapping
+
 | Wireframe Element | ALGO Source | DTO Output Field |
 |---|---|---|
 | Account source display | ALGO-011 | `AccountSummary.accountNumber` |
@@ -123,6 +124,7 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 | Net display (computed) | ALGO-003 | `FeeBreakdown.netAmount` |
 | Confirm button | ALGO-007 | `executeWithdrawal → WithdrawResponseVO` |
 | Cancel button | — | — (close modal) |
+
 
 ## §5. Fields & Controls
 
