@@ -1,0 +1,151 @@
+/*
+ * SYS-104 — Phân quyền màn hình
+ * Styles copied from .claude/screens/SYS/104/a/sys-104.html
+ */
+
+.sys104 {
+    --primary: #2563eb;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-light: #64748b;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.sys104 .card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.sys104 .card__header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sys104 .card__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.sys104 .perm-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sys104 .perm-table th,
+.sys104 .perm-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.sys104 .perm-table th {
+    background: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+}
+
+.sys104 .perm-table th:first-child {
+    text-align: left;
+}
+
+.sys104 .perm-table td:first-child {
+    text-align: left;
+    font-weight: 500;
+}
+
+.sys104 .perm-table tr:last-child td {
+    border-bottom: none;
+}
+
+.sys104 .perm-cell {
+    display: flex;
+    justify-content: center;
+}
+
+.sys104 .perm-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.sys104 .perm-icon--view {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.sys104 .perm-icon--edit {
+    background: var(--primary);
+    color: white;
+}
+
+.sys104 .perm-icon--none {
+    background: #f1f5f9;
+    color: var(--text-light);
+}
+
+/* Legend (converted from inline style padding/background/font-size/color) */
+.sys104 .legend {
+    padding: 12px 20px;
+    background: #f8fafc;
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.sys104 .action-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.sys104 .btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    transition: all 0.2s;
+}
+
+.sys104 .btn--primary {
+    background: var(--primary);
+    color: white;
+}
+.sys104 .btn--primary:hover { background: #1d4ed8; }
+
+.sys104 .btn--outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+.sys104 .btn--outline:hover { background: var(--bg); }

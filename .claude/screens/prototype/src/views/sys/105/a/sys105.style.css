@@ -1,0 +1,225 @@
+/*
+ * SYS-105 — Kỳ phân tích & báo cáo
+ * Styles copied from .claude/screens/SYS/105/a/sys-105.html
+ * (Wireframe-draft template: header + wire block + placeholder + KPI strip + filters)
+ */
+
+.sys105 {
+    --primary: #2563eb;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-light: #64748b;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.sys105 .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sys105 .header__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.sys105 .header__meta {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+}
+
+/* Header actions (converted from inline style display:flex;align-items:center;gap:12px) */
+.sys105 .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sys105 .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    transition: all 0.2s;
+}
+
+.sys105 .btn--primary {
+    background: var(--primary);
+    color: white;
+}
+.sys105 .btn--primary:hover { opacity: 0.9; }
+
+.sys105 .btn--outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.sys105 .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sys105 .kpi-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.sys105 .kpi-card__label {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.sys105 .kpi-card__value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.sys105 .kpi-card__change {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.sys105 .kpi-card__change--up {
+    color: var(--success);
+}
+
+.sys105 .kpi-card__change--down {
+    color: var(--danger);
+}
+
+.sys105 .filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.sys105 .filter-control {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sys105 .filter-control label {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.sys105 .filter-control input,
+.sys105 .filter-control select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    min-width: 140px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--card-bg);
+}
+
+.sys105 .wire-block {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+}
+
+.sys105 .wire-block__label {
+    font-size: 11px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.sys105 .wire-block__content {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: var(--text);
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 6px;
+    border: 1px dashed var(--border);
+    overflow-x: auto;
+}
+
+.sys105 .wire-block__content mark {
+    background: #fef9c3;
+    padding: 0 4px;
+    border-radius: 3px;
+}
+
+.sys105 .placeholder {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 48px;
+    text-align: center;
+    color: var(--text-light);
+    border: 2px dashed var(--border);
+    margin-bottom: 24px;
+}
+
+.sys105 .placeholder__icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.sys105 .placeholder__title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text);
+}
+
+.sys105 .placeholder__desc {
+    font-size: 13px;
+}
+
+.sys105 .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.sys105 .status--draft {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.sys105 .status--ready {
+    background: #dcfce7;
+    color: #166534;
+}
