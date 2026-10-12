@@ -1,349 +1,344 @@
-# GLOBAL SCREEN QUALITY AUDIT & REWORK
-## Rà soát, tái thiết kế, sửa lỗi và xác minh chất lượng toàn bộ màn hình
+# KILO TASK — GLOBAL SCREEN QUALITY AUDIT & REWORK
+
+## Rà soát, tái thiết kế, sửa lỗi và xác minh toàn bộ màn hình
 
 **Dự án:** `C:\Users\PC\Documents\AI_project\uk_financial_app`
 
-**Phạm vi:** Toàn bộ màn hình được quản lý trong `MATRIX.md`, bao gồm `PASS`, `DONE`, `IN_PROGRESS`, `TODO` và mọi trạng thái tương đương đang được dự án sử dụng.
+**Đối tượng thực thi:** Kilo Code Agent đang hoạt động trong repository.
 
-**Phương pháp:** `GLOBAL REVIEW → DOMAIN GAP ANALYSIS → REDESIGN → FIX → VERIFY`
+**Phạm vi:** Toàn bộ màn hình được quản lý trong `MATRIX.md`, bao gồm mọi trạng thái hiện hành như `PASS`, `DONE`, `IN_PROGRESS`, `TODO` và các trạng thái tương đương.
 
-**Nguyên tắc:** Tuần tự, dựa trên bằng chứng, sửa trực tiếp, nghiệm thu thực tế.
+**Quy trình bắt buộc:**
+
+`DISCOVER → REVIEW → DOMAIN GAP ANALYSIS → REDESIGN → IMPLEMENT → TEST → VERIFY → UPDATE STATUS → NEXT SCREEN`
 
 ---
 
 # 1. MỤC TIÊU
 
-Thực hiện một đợt kiểm định và cải thiện chất lượng trên toàn bộ màn hình của dự án.
+Thực hiện trực tiếp một đợt audit và rework toàn bộ màn hình của dự án.
 
-Không mặc định màn hình đã `PASS` hoặc `DONE` là đạt yêu cầu. Mọi màn hình phải được đánh giá lại dựa trên domain, tài liệu thiết kế, i18n, implementation và hành vi thực tế.
+Không dừng lại ở việc lập kế hoạch, tạo báo cáo, sửa riêng Wireframe hoặc cập nhật trạng thái. Phải sửa trực tiếp các artifact và implementation cần thiết, sau đó kiểm tra kết quả bằng bằng chứng thực tế.
 
-Các vấn đề cần đặc biệt phát hiện và xử lý:
+Các mục tiêu:
 
-- Domain và giao diện không phản ánh đúng nghiệp vụ.
-- Wireframe sơ sài, dùng template chung hoặc thiếu các luồng nghiệp vụ quan trọng.
-- Nhãn tiếng Việt không dấu, sai thuật ngữ, dịch máy móc hoặc còn tiếng Anh chưa được phê duyệt.
-- Tab, nút, bộ lọc, biểu đồ hoặc form chỉ thay đổi hình thức mà không thực hiện hành vi tương ứng.
-- KPI, công thức, dữ liệu hoặc trạng thái nghiệp vụ không có nguồn gốc rõ ràng.
-- Đặc tả, Wireframe, i18n và implementation mâu thuẫn.
-- Các trạng thái loading, empty, error, validation và permission chưa được xử lý đầy đủ.
-- Các chức năng được trình bày như thật nhưng thực tế chỉ là mock hoặc chưa triển khai.
-- Các lỗi dùng chung ở kiến trúc, routing, state management, component và i18n.
+* Đối chiếu từng màn hình với domain, use case và business rules.
+* Tái thiết kế Wireframe theo nghiệp vụ thực tế, không dùng template chung một cách máy móc.
+* Bảo đảm toàn bộ giao diện tiếng Việt có dấu, đúng thuật ngữ và đúng ngữ cảnh.
+* Bảo đảm các locale được hỗ trợ, tối thiểu `vi` và `en` nếu đó là quy ước hiện hành, có nội dung chính xác và tương thích.
+* Xác minh tab, nút, bộ lọc, form, biểu đồ, modal, điều hướng và dữ liệu thực sự hoạt động.
+* Phát hiện và sửa lỗi kiến trúc, component dùng chung, routing, state management, i18n và các lỗi có ảnh hưởng nhiều màn hình.
+* Duy trì tính nhất quán giữa domain, specification, Wireframe, i18n, frontend, backend và test.
+* Không công nhận `PASS` khi chưa có đủ bằng chứng nghiệm thu.
 
-**Đây là nhiệm vụ cải thiện chất lượng sản phẩm, không phải nhiệm vụ làm đẹp giao diện, tạo thêm báo cáo hoặc hợp thức hóa trạng thái PASS.**
+**Kết quả cần đạt là sản phẩm thực sự tốt hơn, không phải số lượng file được sửa hoặc số lượng màn hình được đánh dấu hoàn thành.**
 
-Mục tiêu cuối cùng là bảo đảm từng màn hình đạt chất lượng nghiệp vụ, thiết kế, ngôn ngữ và tương tác có thể kiểm chứng.
+# 2. QUY TẮC VẬN HÀNH RIÊNG CHO KILO CODE
 
-# 2. QUY TẮC THỰC THI BẮT BUỘC
+## 2.1. Khảo sát cách dự án sử dụng Kilo trước khi thực thi
 
-## 2.1. Chỉ sử dụng một luồng tuần tự
+Trước tiên, xác định các quy ước thực tế của repository:
 
-- Chỉ chạy một luồng thực thi.
-- Không xử lý song song nhiều màn hình.
-- Không khởi tạo nhiều agent để chia nhau thực hiện màn hình.
-- Mỗi lần chỉ xử lý một màn hình từ đầu đến cuối.
-- Chỉ chuyển sang màn hình tiếp theo khi màn hình hiện tại đã được nghiệm thu hoặc đã ghi nhận chính xác trạng thái `BLOCKED` cùng nguyên nhân và bằng chứng.
-- Không chạy vòng lặp chỉ để lập kế hoạch, đọc lại tài liệu hoặc tạo báo cáo.
-- Không bỏ qua màn hình đã `PASS`.
-- Không xóa bằng chứng đã xác minh hoặc tạo lại artifact khi không cần thiết.
+1. Đọc hướng dẫn dự án như `AGENTS.md`, `README.md` và các file hướng dẫn liên quan nếu tồn tại.
+2. Xác định cấu hình Kilo Code và các quy tắc agent hiện hành nếu có.
+3. Tìm và đọc skill STEP-3 thực tế được cài đặt hoặc được dự án tham chiếu.
+4. Xác định cách kích hoạt skill, mode, workflow và công cụ phù hợp trong môi trường Kilo đang chạy.
+5. Đọc `MATRIX.md`, `SCREEN_DESIGN_LANGUAGE.md` và các nguồn chuẩn cần thiết.
+6. Xác minh vị trí thật của từng artifact trước khi sử dụng.
 
-## 2.2. Một màn hình phải được xử lý trọn vẹn
+Không giả định đường dẫn, tên skill, tên mode hoặc khả năng của công cụ nếu chưa xác minh.
 
-Với từng màn hình, thực hiện theo thứ tự:
+Nếu dự án có quy trình hoặc skill chuẩn, phải tuân thủ và kế thừa. Không tạo workflow thay thế chỉ vì agent chưa đọc hết tài liệu.
 
-1. Đọc các nguồn sự thật và artifact liên quan.
-2. Kiểm tra domain, use case và implementation hiện tại.
-3. Xác định lỗi cụ thể và nguyên nhân gốc.
-4. Bổ sung domain artifact nếu có domain gap.
-5. Thiết kế lại Wireframe theo nghiệp vụ.
-6. Sửa i18n, layout, dữ liệu, tương tác và code liên quan.
-7. Chạy các kiểm tra phù hợp.
-8. Đọc lại các file đã sửa.
-9. Xác minh kết quả thực tế.
-10. Cập nhật trạng thái và bằng chứng.
-11. Chuyển sang màn hình tiếp theo.
+## 2.2. Chỉ thực hiện một luồng tuần tự
 
-Không được chỉ sửa đặc tả trong khi implementation vẫn sai. Không được chỉ sửa code trong khi domain hoặc Wireframe vẫn mâu thuẫn.
+* Không khởi chạy nhiều agent để chia nhau audit.
+* Không xử lý nhiều màn hình song song.
+* Mỗi thời điểm chỉ có một màn hình đang được xử lý.
+* Hoàn thành hoặc ghi nhận `BLOCKED` có bằng chứng cho màn hình hiện tại trước khi chuyển sang màn hình kế tiếp.
+* Không dùng vòng lặp lập kế hoạch, audit lại hoặc tạo báo cáo mà không tạo ra tiến triển thực tế.
+* Không bỏ qua màn hình đã `PASS` hoặc `DONE`.
+* Không chạy lại toàn bộ quy trình chỉ vì phiên làm việc hoặc context được tiếp tục.
 
-## 2.3. Không PASS hình thức
+Khi phát hiện lỗi dùng chung, có thể sửa component hoặc artifact dùng chung ngay trong quá trình xử lý màn hình hiện tại. Sau đó kiểm tra ảnh hưởng, xác minh lại màn hình hiện tại và tiếp tục tuần tự.
 
-Chỉ đánh dấu `PASS` khi tất cả tiêu chí nghiệm thu bắt buộc đều đạt và có bằng chứng tương ứng.
+## 2.3. Sử dụng công cụ Kilo theo khả năng thực tế
 
-Nếu chưa đạt, sử dụng trạng thái phù hợp theo governance hiện hành. Không tự tạo trạng thái mới nếu dự án đã có quy ước.
+Sử dụng các công cụ đọc file, tìm kiếm, chỉnh sửa, terminal, kiểm thử và browser/UI mà phiên Kilo thực sự cung cấp.
 
-Không tuyên bố đã kiểm thử, xác minh giao diện, kiểm tra locale hoặc chạy build khi chưa thực sự thực hiện.
+* Đọc file trước khi sửa.
+* Dùng công cụ chỉnh sửa phù hợp với định dạng và phạm vi thay đổi.
+* Chạy lệnh kiểm tra trong terminal của repository.
+* Dùng browser hoặc công cụ kiểm tra giao diện nếu môi trường thực sự hỗ trợ.
+* Không giả định một công cụ đã tồn tại nếu chưa xác minh.
+* Không tuyên bố build, test, browser verification hoặc thao tác UI đã thành công nếu chưa thực hiện.
+* Không yêu cầu người dùng phê duyệt từng thay đổi nhỏ nếu task và quyền hiện hành đã cho phép thực hiện.
 
-# 3. KHẢO SÁT NGUỒN SỰ THẬT
+Nếu công cụ hoặc môi trường không hỗ trợ một bước, tiếp tục những bước khả thi và ghi nhận giới hạn chính xác. Chỉ chuyển sang `BLOCKED` khi phần việc thực sự không thể tiếp tục theo governance hiện hành.
 
-Trước khi sửa, xác định vị trí thực tế của các tài liệu. Không tự giả định đường dẫn và không kết luận một file không tồn tại chỉ vì lần tìm kiếm đầu tiên không tìm thấy.
+# 3. XÁC ĐỊNH NGUỒN SỰ THẬT
 
-Đọc và kế thừa tối thiểu các nguồn sau:
+Đọc và kế thừa các nguồn hiện hành, bao gồm:
 
-- `MATRIX.md`: danh sách màn hình, trạng thái và tiến độ.
-- `SCREEN_DESIGN_LANGUAGE.md`: tiêu chuẩn thiết kế giao diện.
-- Skill STEP-3 hiện hành và checklist 14 phần, nếu được quy định.
-- Domain design và các artifact liên quan đến từng màn hình.
-- Bounded Context, Entity, Value Object, Aggregate, Business Rule, Domain Service, Domain Event, Use Case và Calculation.
-- Screen specification, Wireframe, i18n và implementation hiện có.
-- Frontend/backend conventions, routing, state management, component dùng chung và các quy trình kiểm thử.
-- Các nguồn chuẩn về thuật ngữ tài chính, công thức và quy tắc nghiệp vụ.
+* `MATRIX.md`: danh sách màn hình, trạng thái và thứ tự.
+* `SCREEN_DESIGN_LANGUAGE.md`: tiêu chuẩn thiết kế.
+* Skill STEP-3 và checklist 14 phần nếu được quy định.
+* Domain model, bounded context, entity, value object, aggregate và business rules.
+* Use case, domain service, domain event và calculation liên quan.
+* Screen specification, Wireframe, i18n và implementation.
+* Frontend/backend conventions, routing, state management và shared components.
+* Test, validator và các bằng chứng nghiệm thu hiện có.
+* Glossary và nguồn nghiệp vụ có thẩm quyền.
 
-Xác định rõ vai trò của từng nguồn:
+Phân biệt rõ:
 
-- Nguồn chuẩn có thẩm quyền.
-- Tài liệu tham khảo.
-- Artifact triển khai.
-- Bằng chứng kiểm thử.
-- Tài liệu chưa xác minh hoặc có mâu thuẫn.
+* Nguồn chuẩn có thẩm quyền.
+* Tài liệu tham khảo.
+* Artifact triển khai.
+* Bằng chứng kiểm thử.
+* Nội dung chưa xác minh.
+* Mâu thuẫn hoặc domain gap chưa giải quyết.
 
-Nếu thiếu nguồn chuẩn hoặc phát hiện mâu thuẫn, xử lý theo governance hiện hành. Không tự tạo nguồn chuẩn thay thế, không ghi đè tài liệu có thẩm quyền chỉ để làm cho quy trình hoàn chỉnh.
+Không tự tạo nguồn chuẩn thay thế. Không ghi đè quyết định đã được phê duyệt chỉ để làm cho màn hình dễ triển khai hơn.
 
-Đọc nguồn theo nhu cầu. Không quét lại toàn bộ repository sau mỗi màn hình và không đọc lại file đã xác minh nếu nội dung không thay đổi.
+Không đọc lại toàn bộ repository sau mỗi màn hình. Chỉ đọc những phần liên quan trực tiếp hoặc những file đã thay đổi.
 
-# 4. GLOBAL REVIEW — CÁC NHÓM KIỂM ĐỊNH
+# 4. THỰC HIỆN TUẦN TỰ TỪNG MÀN HÌNH
 
-## 4.1. Domain và nghiệp vụ
+Mỗi màn hình phải đi qua toàn bộ quy trình dưới đây trước khi chuyển sang màn hình tiếp theo.
 
-Với từng màn hình, xác minh:
+## Bước 1 — Xác minh màn hình
 
-- Mục tiêu nghiệp vụ và trách nhiệm của màn hình.
-- Bounded Context và ranh giới nghiệp vụ.
-- Entity, Value Object, Aggregate và các quan hệ liên quan.
-- Actor, Use Case, Business Rule và điều kiện chuyển trạng thái.
-- Dữ liệu đầu vào, đầu ra, nguồn dữ liệu và quan hệ backend.
-- Quyền truy cập, validation, ngoại lệ và các trường hợp biên.
-- Công thức tài chính, đơn vị đo, quy ước dấu, kỳ tính và ngày hiệu lực.
-- Quy tắc tổng hợp, làm tròn, dữ liệu thiếu và dữ liệu không hợp lệ.
-- Các thành phần giao diện không có căn cứ domain.
-- Các nghiệp vụ cần có nhưng domain chưa mô tả.
+* Xác nhận mã màn hình trong `MATRIX.md`.
+* Xác định trạng thái hiện hành.
+* Tìm đúng specification, Wireframe, i18n, code và test.
+* Ghi nhận các artifact có liên quan.
+* Không tạo mã màn hình hoặc đường dẫn thay thế nếu nguồn chuẩn đã xác định.
+
+## Bước 2 — Audit domain
+
+Xác minh:
+
+* Mục tiêu nghiệp vụ và trách nhiệm màn hình.
+* Bounded Context và các quan hệ domain.
+* Entity, Value Object, Aggregate khi phù hợp.
+* Actor, use case, business rules và điều kiện chuyển trạng thái.
+* Input, output, nguồn dữ liệu và hợp đồng backend.
+* Permission, validation, ngoại lệ và trường hợp biên.
+* Công thức tài chính, đơn vị, quy ước dấu, kỳ tính và ngày hiệu lực.
+* Dữ liệu thiếu, dữ liệu không hợp lệ, cách tổng hợp và làm tròn.
 
 Nếu phát hiện domain gap:
 
-1. Xác định chính xác nội dung còn thiếu.
-2. Tìm bằng chứng từ nguồn nghiệp vụ có thẩm quyền.
-3. Bổ sung hoặc sửa domain artifact tại đúng vị trí.
-4. Kiểm tra ảnh hưởng đến các use case và màn hình phụ thuộc.
-5. Chỉ hoàn thiện Wireframe sau khi domain đã đủ căn cứ hoặc gap được ghi nhận đúng trạng thái.
+1. Xác định chính xác phần thiếu.
+2. Kiểm tra nguồn có thẩm quyền.
+3. Bổ sung domain artifact tại đúng vị trí nếu có đủ bằng chứng và được phép.
+4. Kiểm tra ảnh hưởng đến các use case hoặc màn hình phụ thuộc.
+5. Nếu chưa đủ căn cứ, ghi nhận gap theo governance hiện hành.
 
-Không tự suy diễn nghiệp vụ thành sự thật.
+Sử dụng các trạng thái bằng chứng hiện có, bao gồm `VERIFIED`, `DERIVED`, `FINANCIAL_REFERENCE`, `MOCK`, `UNVERIFIED` và `DOMAIN_GAP` khi phù hợp.
 
-Tuân thủ các trạng thái bằng chứng hiện hành, bao gồm:
+Không trình bày dữ liệu mock hoặc quy tắc chưa xác minh như sự thật nghiệp vụ.
 
-- `VERIFIED`
-- `DERIVED`
-- `FINANCIAL_REFERENCE`
-- `MOCK`
-- `UNVERIFIED`
-- `DOMAIN_GAP`
+## Bước 3 — Audit và tái thiết kế Wireframe
 
-Không trình bày `MOCK`, `UNVERIFIED` hoặc `DOMAIN_GAP` như chức năng đã được xác minh.
+Wireframe phải xuất phát từ domain và use case, không phải từ template giao diện có sẵn.
 
-## 4.2. Layout và Wireframe
+Kiểm tra và sửa:
 
-Đánh giá lại toàn bộ bố cục theo domain và use case. Không giới hạn ở màu sắc, khoảng cách hoặc căn chỉnh.
+* Thứ bậc thông tin.
+* KPI và định nghĩa nghiệp vụ.
+* Bảng, cột, đơn vị, định dạng và tổng hợp.
+* Bộ lọc, tìm kiếm, phân trang và sắp xếp.
+* Biểu đồ, trục, đơn vị, kỳ và ý nghĩa tài chính.
+* Tab, modal, drawer, dialog và menu.
+* Luồng thao tác chính và ngoại lệ.
+* Loading, empty, error, validation, permission-denied và dữ liệu không đầy đủ.
+* Khả năng sử dụng trên các kích thước màn hình được hỗ trợ.
+* Tính khả thi với kiến trúc hiện tại.
 
-Kiểm tra:
+Mỗi màn hình phải có bố cục và hành vi đặc thù phù hợp nghiệp vụ.
 
-- Thứ bậc thông tin có phản ánh mục tiêu nghiệp vụ.
-- KPI có cần thiết, có định nghĩa và có dữ liệu tính toán hợp lệ.
-- Bộ lọc có tác động đến dữ liệu tương ứng.
-- Bảng có đủ cột, kiểu dữ liệu, đơn vị, định dạng, sắp xếp và tổng hợp.
-- Biểu đồ có đúng loại, trục, đơn vị, kỳ và ý nghĩa tài chính.
-- Tab, modal, drawer, dialog và menu phục vụ use case thực tế.
-- Luồng thao tác hợp lý và nhất quán với các màn hình liên quan.
-- Không trùng lặp thông tin hoặc thiếu ngữ cảnh.
-- Trạng thái loading, empty, error, validation, permission-denied và dữ liệu không đầy đủ.
-- Layout khả thi trên các kích thước màn hình được dự án hỗ trợ.
-- Thành phần giao diện có khả năng triển khai với kiến trúc hiện tại.
+Không chỉ đổi tiêu đề, KPI hoặc tên cột của một template chung rồi coi là thiết kế xong.
 
-Mỗi màn hình phải có thiết kế riêng dựa trên domain. Không sao chép template chung rồi chỉ thay tiêu đề, KPI hoặc tên bảng.
+## Bước 4 — Hoàn thiện i18n trước và trong quá trình triển khai UI
 
-Wireframe phải mô tả đủ các trạng thái và luồng quan trọng để implementation có thể dựa vào đó triển khai chính xác.
+I18n là điều kiện bắt buộc ngay từ bước thiết kế.
 
-## 4.3. I18N — ĐÚNG NGAY TỪ ĐẦU
+### Locale `vi`
 
-I18N là một phần của thiết kế và nghiệm thu, không phải công việc dịch bổ sung sau khi hoàn thành giao diện.
-
-**Không tạo giao diện trước rồi mới dịch. Không chấp nhận lỗi i18n đã xác định nhưng chưa sửa.**
-
-### A. Rà soát toàn bộ nội dung
-
-Bao gồm tất cả nội dung có thể hiển thị:
-
-- Page title, section title và description.
-- Nút, tab, bộ lọc, placeholder và helper text.
-- Tên cột, tiêu đề bảng, biểu đồ, tooltip và chú giải.
-- Modal, drawer, dialog, menu và dropdown.
-- Loading, empty, error, success và permission-denied.
-- Validation, thông báo nghiệp vụ và kết quả thao tác.
-- Nội dung động, chuỗi nội suy và thông báo có tham số.
-- Nội dung chỉ xuất hiện sau khi chuyển tab, mở modal hoặc thực hiện thao tác.
-
-Không chỉ rà soát các chuỗi xuất hiện ở trạng thái mặc định.
-
-### B. Locale tiếng Việt (`vi`)
-
-Bắt buộc:
-
-- Sử dụng tiếng Việt có dấu, đúng chính tả, ngữ pháp và tự nhiên.
-- Dùng đúng thuật ngữ tài chính, kế toán, đầu tư và quản trị.
-- Không có tiếng Việt không dấu.
-- Không giữ nguyên tiếng Anh chỉ vì thuận tiện lập trình.
-- Không dùng bản dịch máy móc hoặc diễn đạt không phù hợp ngữ cảnh.
-- Không để sót các nhãn như `Search`, `Submit`, `Cancel`, `Loading`, `Error`, `Select date` hoặc `Explanation of DPO` nếu chúng cần được Việt hóa.
-- Giữ nguyên tên riêng, mã chứng khoán, ký hiệu và thuật ngữ chuyên ngành chỉ khi có căn cứ từ glossary hoặc quy ước đã xác nhận.
+* Tiếng Việt phải có dấu, đúng chính tả, tự nhiên và đúng thuật ngữ.
+* Không để tiếng Việt không dấu.
+* Không để sót tiếng Anh chưa được phê duyệt.
+* Không dịch máy móc hoặc dịch sai ngữ cảnh.
+* Thống nhất thuật ngữ với glossary và các màn hình cùng Bounded Context.
 
 Ví dụ:
 
-| Không đạt | Đạt |
-|---|---|
-| `Tim kiem chung khoan` | `Tìm kiếm chứng khoán` |
-| `Nhap ma hoac ten chung khoan...` | `Nhập mã hoặc tên chứng khoán...` |
-| `Search` | `Tìm kiếm` |
-| `Cancel` | `Hủy` |
-| `Explanation of DPO` | `Giải thích DPO` |
-| `Select date` | `Chọn ngày` |
+* `Search` → `Tìm kiếm`
+* `Cancel` → `Hủy`
+* `Select date` → `Chọn ngày`
+* `Explanation of DPO` → `Giải thích DPO`
+* `Tim kiem chung khoan` → `Tìm kiếm chứng khoán`
 
-Đây là ví dụ minh họa, không phải danh sách đầy đủ. Phải rà soát toàn bộ nội dung thực tế.
+Chỉ giữ tên riêng, mã, ký hiệu hoặc thuật ngữ tiếng Anh khi có căn cứ từ glossary hoặc quy ước đã được xác nhận.
 
-### C. Locale tiếng Anh (`en`)
+### Locale `en`
 
-- Sử dụng tiếng Anh tự nhiên, đúng ngữ cảnh nghiệp vụ.
-- Không trộn tiếng Việt vào nội dung giao diện, ngoại trừ ngoại lệ được quy định.
-- Dùng thuật ngữ tài chính chính xác.
-- Không tạo bản dịch tiếng Anh bằng cách sao chép nội dung tiếng Việt.
-- Giữ nhất quán thuật ngữ với glossary và các màn hình cùng Bounded Context.
+* Sử dụng tiếng Anh tự nhiên và chính xác về nghiệp vụ.
+* Không trộn tiếng Việt vào nội dung giao diện, trừ ngoại lệ được phê duyệt.
+* Không sao chép nguyên văn tiếng Việt sang locale tiếng Anh.
+* Dùng thuật ngữ tài chính nhất quán.
 
-Phải kiểm tra riêng từng locale. Không suy luận rằng locale này đúng chỉ vì locale còn lại đã đúng.
+### Key và placeholder
 
-### D. Quy tắc key và cấu trúc dữ liệu
+* Tuân thủ cấu trúc i18n hiện hành.
+* Giữ nguyên quy ước key như `SEC001_1` nếu đó là chuẩn của dự án.
+* Không tự đổi namespace hoặc cơ chế tải locale.
+* Không xóa hoặc đổi key khi chưa xác minh toàn bộ nơi sử dụng.
+* Không tạo key trùng nghĩa hoặc gán sai ngữ cảnh.
+* Không để thiếu key, key rỗng, `undefined`, `null` hoặc key hiển thị trực tiếp.
+* Bảo toàn placeholder, tham số nội suy và cú pháp hiện hành.
+* Đảm bảo các locale có cấu trúc placeholder tương thích.
+* Không hardcode chuỗi giao diện trái quy định.
 
-- Tuân thủ cấu trúc i18n hiện hành.
-- Nếu dự án dùng key dạng `SEC001_1`, phải giữ đúng quy ước cho đến khi có quyết định thay đổi được phê duyệt.
-- Không tự ý đổi namespace, cấu trúc JSON, cơ chế import hoặc cách tải locale.
-- Không đổi key đã được tham chiếu nếu chưa cập nhật và xác minh toàn bộ nơi sử dụng.
-- Không tạo key trùng nghĩa hoặc tái sử dụng một key cho các ngữ cảnh nghiệp vụ khác nhau một cách tùy tiện.
-- Không tạo key chỉ để làm validator hết báo lỗi.
-- Không để thiếu key, key rỗng, key không được tham chiếu đúng, `undefined`, `null` hoặc key hiển thị trực tiếp trên giao diện.
-- Bảo toàn placeholder và cú pháp nội suy hiện hành.
-- Các locale phải có placeholder và tham số tương thích.
-- Không hardcode chuỗi giao diện ngoài những trường hợp kiến trúc cho phép rõ ràng.
+### Quy trình i18n
 
-### E. Quy trình tạo và xác minh i18n
+1. Đọc domain và glossary.
+2. Liệt kê toàn bộ nội dung có thể hiển thị.
+3. Xác định ý nghĩa nghiệp vụ.
+4. Tạo hoặc tái sử dụng key theo quy ước.
+5. Viết bản dịch chuẩn cho từng locale.
+6. Đối chiếu key và placeholder.
+7. Kiểm tra nơi gọi key trong code.
+8. Chạy validator và test hiện có.
+9. Kiểm tra các trạng thái động như modal, tab, validation và error.
+10. Xác minh giao diện riêng cho từng locale nếu môi trường hỗ trợ.
+11. Đọc lại file sau sửa.
 
-Với mỗi màn hình:
+Không PASS nếu còn lỗi i18n đã xác định mà chưa xử lý.
 
-1. Đọc domain, glossary và use case.
-2. Liệt kê toàn bộ nội dung giao diện.
-3. Xác định ý nghĩa nghiệp vụ của từng nội dung.
-4. Đặt hoặc tái sử dụng key đúng quy ước.
-5. Viết nội dung tiếng Việt chuẩn.
-6. Viết bản dịch cho tất cả locale được hỗ trợ.
-7. Đối chiếu tập key, placeholder và tham số.
-8. Kiểm tra các key được gọi trong implementation.
-9. Chạy validator và test i18n hiện có.
-10. Kiểm tra trực tiếp giao diện ở cả `vi` và `en`, nếu môi trường cho phép.
-11. Đọc lại nội dung sau sửa.
-12. Chỉ xác nhận `I18N PASS` khi tất cả tiêu chí đều đạt.
+Nếu không thể xác minh giao diện do hạn chế môi trường, phải ghi rõ phần chưa kiểm tra; không tuyên bố đã xác minh trực tiếp.
 
-Một validator thành công không thay thế việc review ngữ nghĩa.
+## Bước 5 — Sửa implementation
 
-Nếu phát hiện lỗi, phải sửa tại nguồn dữ liệu hoặc nơi sử dụng sai, kiểm tra các màn hình dùng chung key và chạy lại các kiểm tra bị ảnh hưởng trước khi tiếp tục.
+Đối chiếu code với domain, specification và Wireframe.
 
-### F. Cổng chặn i18n
+Kiểm tra và sửa:
 
-Không được nghiệm thu màn hình nếu còn:
+* Routing và điều hướng.
+* State management.
+* Component và event handler.
+* API, dữ liệu và hợp đồng frontend/backend.
+* Tab và nội dung thực tế của từng tab.
+* Bộ lọc và dữ liệu sau lọc.
+* Tìm kiếm, sắp xếp và phân trang.
+* Form, validation và kết quả thao tác.
+* Biểu đồ và dữ liệu đầu vào.
+* Modal, drawer và dialog.
+* Loading, empty, error và permission.
+* Định dạng số, tiền tệ, ngày tháng và đơn vị.
 
-- Tiếng Việt không dấu hoặc lỗi ngữ nghĩa đã xác định.
-- Tiếng Anh chưa được phê duyệt trong locale `vi`.
-- Tiếng Việt chưa được phê duyệt trong locale `en`.
-- Thiếu key hoặc sai namespace.
-- Placeholder không tương thích.
-- Chuỗi giao diện hardcode trái quy định.
-- Nội dung bị gán nhầm key.
-- Lỗi validator chưa xử lý.
-- Nội dung modal, tab hoặc trạng thái đặc biệt chưa được kiểm tra.
+Không chỉ sửa trạng thái active hoặc thêm event handler để tạo cảm giác chức năng hoạt động.
 
-Nếu chưa thể xác minh vì hạn chế môi trường, ghi nhận `BLOCKED` hoặc trạng thái tương đương theo governance; không tuyên bố đã PASS.
+Không giả lập thành công cho thao tác chưa được thực hiện. Không dùng mock thay dữ liệu thật mà không khai báo rõ.
 
-## 4.4. Interaction và dữ liệu thực tế
+Phân biệt:
 
-Kiểm tra trực tiếp các thành phần tương tác:
+* Đã triển khai và xác minh được.
+* Đã triển khai nhưng chưa đủ bằng chứng.
+* Mock có khai báo.
+* Chưa triển khai.
+* Bị chặn bởi backend, API, quyền hoặc môi trường.
 
-- Tab phải thay đổi nội dung thực tế.
-- Bộ lọc phải tác động đến dữ liệu tương ứng.
-- Nút phải thực hiện đúng hành động nghiệp vụ.
-- Form phải validate, xử lý kết quả và thông báo đúng.
-- Tìm kiếm, sắp xếp, phân trang và lựa chọn phải hoạt động nếu được thiết kế.
-- Biểu đồ phải nhận đúng dữ liệu và cập nhật theo điều kiện.
-- Điều hướng phải dẫn đến đúng màn hình.
-- Modal và drawer phải mở, đóng và trả kết quả đúng luồng.
-- Trạng thái loading, empty và error phải phản ánh trạng thái thực tế.
-- Hành động không được phép phải bị chặn theo quyền và quy tắc nghiệp vụ.
+## Bước 6 — Kiểm tra lỗi dùng chung
 
-Với từng chức năng, phân loại rõ:
+Phân loại lỗi thành:
 
-- Đã triển khai và có thể xác minh.
-- Đã triển khai nhưng chưa đủ bằng chứng xác minh.
-- Mock có khai báo.
-- Chưa triển khai.
-- Bị chặn do thiếu backend, API, quyền hoặc môi trường.
+* `SYSTEMIC`
+* `DOMAIN`
+* `SCREEN-SPECIFIC`
+* `IMPLEMENTATION`
+* `VERIFICATION`
 
-Không tạo dữ liệu giả rồi trình bày như dữ liệu thật. Không làm nút hoặc tab chỉ thay đổi trạng thái hình thức. Không giả lập thành công nếu thao tác nghiệp vụ chưa thực sự được thực hiện.
+Nếu lỗi thuộc `SYSTEMIC`:
 
-Nếu không thể chạy ứng dụng, vẫn phải kiểm tra code, test và wiring phù hợp, nhưng ghi rõ giới hạn xác minh giao diện.
+1. Xác định nguồn lỗi chung.
+2. Sửa tại đúng vị trí.
+3. Chạy kiểm tra phù hợp.
+4. Xác định màn hình và component bị ảnh hưởng.
+5. Xác minh lại màn hình hiện tại.
+6. Ghi nhận phạm vi ảnh hưởng để các màn hình tiếp theo không lặp lại cùng công việc.
 
-## 4.5. Consistency và khả năng triển khai
+Không tạo một bản sửa riêng cho từng màn hình khi nguyên nhân thực sự nằm trong shared component hoặc framework.
 
-Đối chiếu với các màn hình cùng Bounded Context và component dùng chung:
+Không sửa một màn hình theo cách làm hỏng màn hình khác.
 
-- Thuật ngữ cho cùng khái niệm nghiệp vụ phải nhất quán.
-- Định dạng, đơn vị và quy ước dấu phải nhất quán.
-- Trạng thái và hành động phải tương thích domain model.
-- Frontend không được tự tạo quy tắc mâu thuẫn backend.
-- Không tạo component trùng lặp khi đã có giải pháp dùng chung phù hợp.
-- Không giả định API, dữ liệu hoặc trạng thái chưa được xác minh là đã tồn tại.
-- Không thay đổi kiến trúc hoặc hợp đồng dữ liệu nếu chưa xác định ảnh hưởng.
+## Bước 7 — Kiểm thử
 
-# 5. PHÂN LOẠI LỖI VÀ XỬ LÝ NGUYÊN NHÂN GỐC
+Ưu tiên sử dụng các script, test và validator hiện có.
 
-Mỗi lỗi được phân loại thành một trong các nhóm:
+Chạy các kiểm tra phù hợp với phạm vi thay đổi:
 
-- `SYSTEMIC`: lỗi dùng chung trong i18n framework, routing, state management, shared components hoặc design rules.
-- `DOMAIN`: lỗi domain model, business rule, use case hoặc dữ liệu nghiệp vụ.
-- `SCREEN-SPECIFIC`: lỗi chỉ thuộc một màn hình.
-- `IMPLEMENTATION`: lỗi code, wiring, API hoặc xử lý trạng thái.
-- `VERIFICATION`: thiếu bằng chứng kiểm thử hoặc xác minh.
+* Kiểm tra specification và Wireframe.
+* Validator i18n.
+* Test component hoặc unit test.
+* Test tích hợp.
+* Kiểm tra routing và state.
+* Build hoặc type-check khi phù hợp.
+* Kiểm tra giao diện thực tế nếu môi trường hỗ trợ.
+* Kiểm tra ảnh hưởng đến các màn hình sử dụng chung.
 
-Quy tắc xử lý:
+Đối với i18n, kiểm tra riêng `vi` và `en`.
 
-1. Xác định nguyên nhân gốc trước khi sửa.
-2. Nếu là `SYSTEMIC`, sửa tại nguồn dùng chung.
-3. Chạy kiểm tra phù hợp để xác minh bản sửa dùng chung.
-4. Kiểm tra ảnh hưởng đến màn hình hiện tại và các màn hình liên quan.
-5. Không lặp lại cùng một bản sửa ở từng màn hình nếu nguyên nhân đã được xử lý.
-6. Không gộp các lỗi khác nguyên nhân thành một giải pháp chung thiếu chính xác.
-7. Không sửa một màn hình bằng cách làm hỏng màn hình khác.
+Đối với tương tác, xác minh kết quả hành vi thay vì chỉ xác nhận code có event handler.
 
-# 6. THỨ TỰ THỰC HIỆN
+Đối với công thức tài chính, kiểm tra công thức, dữ liệu đầu vào, đơn vị, quy ước dấu, kỳ tính và kết quả.
 
-## Giai đoạn 1 — Xác định phạm vi
+Không tự tạo script kiểm tra trùng lặp nếu dự án đã có công cụ phù hợp. Chỉ tạo hoặc sửa test khi cần thiết và đúng vị trí.
 
-Đọc `MATRIX.md` tại vị trí thực tế và lấy danh sách đầy đủ các màn hình cùng trạng thái hiện hành.
+## Bước 8 — Đọc lại và xác minh
 
-Không tự giới hạn phạm vi theo phase, nhóm chức năng hoặc những màn hình đang được ưu tiên.
+Sau khi sửa:
 
-## Giai đoạn 2 — Kiểm định và sửa tuần tự
+* Đọc lại các file đã thay đổi.
+* Kiểm tra nội dung, key, import, tham chiếu và hợp đồng liên quan.
+* Xác nhận test thực sự chạy và ghi nhận kết quả.
+* Kiểm tra lỗi mới phát sinh.
+* Xác minh UI nếu có môi trường phù hợp.
+* Phân biệt rõ bằng chứng trực tiếp và suy luận từ code.
 
-Bắt đầu bằng:
+Không được coi việc ghi file thành công là bằng chứng rằng chức năng hoạt động đúng.
+
+## Bước 9 — Cập nhật trạng thái
+
+Cập nhật trạng thái trong đúng artifact quản lý theo governance hiện hành.
+
+Chỉ đánh dấu `PASS` khi mọi tiêu chí bắt buộc đạt và có bằng chứng.
+
+Nếu còn lỗi hoặc thiếu bằng chứng, sử dụng trạng thái phù hợp đã tồn tại.
+
+Không tự tạo trạng thái mới nếu chưa được governance cho phép.
+
+Không nâng trạng thái trước khi hoàn tất kiểm tra.
+
+## Bước 10 — Chuyển màn hình tiếp theo
+
+Chỉ chuyển tiếp sau khi:
+
+* Màn hình hiện tại đã được nghiệm thu; hoặc
+* Màn hình hiện tại đã được ghi nhận `BLOCKED` chính xác, có bằng chứng và không còn bước khả thi nào có thể thực hiện trong phạm vi được phép.
+
+Ghi nhận ngắn gọn kết quả rồi tiếp tục. Không dừng để tạo báo cáo dài sau từng màn hình.
+
+# 5. THỨ TỰ THỰC HIỆN
+
+Bắt đầu với:
 
 1. `ANL-001`
 2. `ANL-002`
 
-Mục tiêu là xác định cả lỗi riêng của từng màn hình và lỗi hệ thống có thể ảnh hưởng đến các màn hình khác.
-
-Nếu phát hiện lỗi `SYSTEMIC`, sửa và xác minh nguyên nhân dùng chung trước khi tiếp tục. Sau đó xác minh lại màn hình hiện tại.
-
-Tiếp theo, ưu tiên các màn hình nghiệp vụ phức tạp:
+Sau đó ưu tiên:
 
 1. `APA-002`
 2. `APA-003`
@@ -358,179 +353,148 @@ Tiếp theo, ưu tiên các màn hình nghiệp vụ phức tạp:
 11. `PFL-002`
 12. `TSX-001`
 
-Sau nhóm ưu tiên, tiếp tục tất cả màn hình còn lại theo thứ tự xuất hiện trong `MATRIX.md`.
+Tiếp tục tất cả màn hình còn lại theo thứ tự xuất hiện trong `MATRIX.md`.
 
-Nếu cách đánh số hoặc danh sách thực tế khác với dự kiến, sử dụng mã màn hình và trạng thái trong nguồn chuẩn, không tự tạo màn hình thay thế.
+Danh sách ưu tiên không thay thế phạm vi chính thức. Nếu mã màn hình không tồn tại hoặc danh sách thực tế khác dự kiến, xác minh bằng `MATRIX.md` và tuân thủ nguồn chuẩn.
 
-Không lấy việc sửa một màn hình mẫu làm bằng chứng cho toàn bộ dự án.
+Không giới hạn phạm vi theo phase, trạng thái hoặc nhóm chức năng.
 
-# 7. TIÊU CHÍ NGHIỆM THU MỖI MÀN HÌNH
+Không coi việc hoàn thành màn hình mẫu là bằng chứng cho các màn hình khác.
 
-Một màn hình chỉ được đánh dấu `PASS` khi có bằng chứng cho tất cả tiêu chí bắt buộc sau:
+# 6. QUẢN LÝ CHECKPOINT VÀ CONTEXT
 
-## Domain
+Sử dụng cơ chế checkpoint hiện có của dự án.
 
-- Đã đối chiếu domain và use case.
-- Đã xác định Entity, Value Object, Aggregate, Business Rule và các quan hệ liên quan khi cần.
-- Domain gap đã được xử lý hoặc được ghi nhận đúng governance.
-- Công thức, đơn vị, dữ liệu và nguồn dữ liệu có căn cứ.
+Trước khi tạo file mới, kiểm tra nơi lưu trạng thái và checkpoint đang được skill quy định. Không tạo thêm hệ thống theo dõi song song.
 
-## Wireframe và layout
+Sau mỗi màn hình, ghi nhận tối thiểu:
 
-- Wireframe phản ánh đúng nghiệp vụ.
-- Layout có thứ bậc thông tin hợp lý và đủ các luồng quan trọng.
-- KPI, bảng, biểu đồ, bộ lọc và trạng thái có ý nghĩa rõ ràng.
-- Thiết kế khả thi với kiến trúc và kích thước màn hình được hỗ trợ.
+* Mã màn hình.
+* Trạng thái hiện tại.
+* Artifact đã sửa.
+* Lỗi chính đã xử lý.
+* Test đã chạy và kết quả.
+* Domain gap hoặc blocker còn mở.
+* Màn hình tiếp theo.
 
-## I18N
+Khi phiên sắp hết context:
 
-- Đã kiểm tra toàn bộ nội dung giao diện.
-- Locale `vi` đúng tiếng Việt có dấu và đúng ngữ nghĩa.
-- Locale `en` đúng tiếng Anh và đúng ngữ nghĩa.
-- Các locale bắt buộc có đầy đủ key và placeholder tương thích.
-- Không còn lỗi i18n đã xác định.
-- Không còn chuỗi hardcode trái quy định.
-- Validator và các kiểm tra i18n phù hợp đã chạy thành công.
+1. Không bắt đầu màn hình mới nếu không đủ khả năng hoàn thành và xác minh.
+2. Hoàn thành công việc hiện tại hoặc dừng ở ranh giới an toàn.
+3. Cập nhật checkpoint và trạng thái.
+4. Ghi rõ phần đã hoàn thành, chưa hoàn thành và bằng chứng.
+5. Bảo đảm phiên sau có thể tiếp tục từ checkpoint mà không cần audit lại từ đầu.
 
-## Interaction và implementation
+Không ghi lại toàn bộ lịch sử thao tác.
 
-- Tab, nút, bộ lọc, form và điều hướng hoạt động theo thiết kế.
-- Dữ liệu và công thức được sử dụng đúng.
-- Các trạng thái loading, empty, error, validation và quyền truy cập phù hợp.
-- Mock và chức năng chưa triển khai được phân biệt rõ.
-- Không có lỗi nghiêm trọng đã xác định nhưng chưa xử lý.
+Không lặp lại các kiểm tra đã có kết quả còn hiệu lực nếu không có thay đổi ảnh hưởng.
 
-## Verification và governance
+# 7. TIÊU CHÍ PASS
 
-- Đã chạy kiểm tra kỹ thuật phù hợp.
-- Đã đọc lại các artifact đã sửa.
-- Đã xác minh kết quả thực tế trong phạm vi môi trường cho phép.
-- Đã cập nhật trạng thái và bằng chứng tại đúng artifact quản lý.
-- Không tuyên bố những kiểm tra chưa thực hiện.
+Một màn hình chỉ được công nhận `PASS` khi đáp ứng đầy đủ các tiêu chí áp dụng.
 
-**Bất kỳ tiêu chí bắt buộc nào chưa đạt đều không được PASS toàn diện.**
+### Domain
 
-# 8. QUẢN LÝ TIẾN ĐỘ VÀ CHECKPOINT
+* Đã đối chiếu domain và use case.
+* Business rules, dữ liệu và công thức có căn cứ.
+* Domain gap được xử lý hoặc ghi nhận theo governance.
+* Không trình bày dữ liệu hoặc quy tắc chưa xác minh như sự thật.
 
-Sử dụng cơ chế quản lý hiện hành của dự án. Không tạo thêm hệ thống theo dõi song song nếu đã có nơi lưu trạng thái phù hợp.
+### Wireframe
 
-Sau mỗi màn hình, chỉ ghi nhận ngắn gọn:
+* Thiết kế đúng nghiệp vụ.
+* Đủ các luồng quan trọng và trạng thái cần thiết.
+* KPI, bảng, biểu đồ, bộ lọc và thao tác có ý nghĩa rõ ràng.
+* Khả thi với kiến trúc và kích thước màn hình được hỗ trợ.
 
-- Mã màn hình và trạng thái.
-- Các lỗi chính đã sửa.
-- Domain gap đã xử lý hoặc còn mở.
-- Kiểm tra đã chạy và kết quả.
-- Vấn đề còn tồn tại.
+### I18N
 
-Khi cần checkpoint, chỉ ghi:
+* Nội dung giao diện đã được rà soát đầy đủ.
+* `vi` đúng tiếng Việt có dấu, đúng thuật ngữ.
+* `en` đúng tiếng Anh, đúng ngữ cảnh.
+* Key và placeholder tương thích.
+* Không còn lỗi i18n đã xác định.
+* Validator và test phù hợp đã chạy thành công.
 
-- Màn hình cuối cùng đã xác minh.
-- Màn hình tiếp theo.
-- Lỗi `SYSTEMIC` còn mở.
-- Thay đổi dùng chung đã thực hiện.
-- Các vấn đề chưa giải quyết và lý do.
+### Implementation
 
-Nếu context hoặc phiên sắp kết thúc:
+* Hành vi tương ứng với thiết kế.
+* Dữ liệu và công thức đúng.
+* Các trạng thái loading, empty, error, validation và permission được xử lý.
+* Mock và chức năng chưa triển khai được phân biệt rõ.
+* Không có lỗi nghiêm trọng đã xác định mà chưa xử lý.
 
-1. Không bắt đầu màn hình mới nếu không đủ thời gian để hoàn thành và xác minh.
-2. Hoàn thành đơn vị công việc hiện tại hoặc dừng tại ranh giới an toàn.
-3. Cập nhật trạng thái và checkpoint.
-4. Ghi chính xác phần đã hoàn thành và chưa hoàn thành.
-5. Phiên tiếp theo tiếp tục từ checkpoint, không chạy lại toàn bộ từ đầu.
+### Verification
 
-Không ghi lại toàn bộ lịch sử thao tác. Không sao chép nội dung tài liệu vào checkpoint khi không cần thiết.
+* Đã chạy các kiểm tra kỹ thuật phù hợp.
+* Đã đọc lại artifact đã sửa.
+* Bằng chứng phản ánh đúng những gì thực sự được kiểm tra.
+* Đã cập nhật trạng thái tại đúng nơi quản lý.
 
-# 9. QUẢN LÝ TOKEN VÀ KIỂM THỬ
+**Nếu một tiêu chí bắt buộc chưa đạt, không được PASS toàn diện.**
 
-## 9.1. Tối ưu token
+Nếu chỉ có thể xác minh code mà không thể chạy UI, phải ghi rõ giới hạn. Không khẳng định đã xác minh hành vi trực tiếp.
 
-- Ưu tiên sửa lỗi thực tế thay vì giải thích dài hoặc lập kế hoạch lặp lại.
-- Chỉ đọc tài liệu liên quan trực tiếp đến màn hình đang xử lý.
-- Tái sử dụng kết quả đã xác minh về domain mapping, glossary, checklist và component mapping.
-- Không đọc lại file nếu nội dung không thay đổi.
-- Không tìm kiếm lại thông tin đã có bằng chứng đầy đủ.
-- Không tạo báo cáo trung gian ngoài quy trình.
-- Không hiển thị suy luận dài; chỉ ghi nhận kết luận, bằng chứng, lỗi và hành động.
-- Không giảm chất lượng kiểm tra để tiết kiệm token.
+# 8. QUY TẮC PHẠM VI THAY ĐỔI
 
-## 9.2. Kiểm thử theo phạm vi ảnh hưởng
+* Sửa đúng file và đúng vị trí theo skill, governance và cấu trúc repository.
+* Không tạo nguồn chuẩn thay thế.
+* Không tạo báo cáo thay cho việc sửa artifact.
+* Không xóa bằng chứng kiểm định đã xác minh.
+* Không sửa ngoài phạm vi nếu không có quan hệ phụ thuộc rõ ràng.
+* Không thực hiện refactor diện rộng nếu chưa xác định nguyên nhân và phạm vi ảnh hưởng.
+* Không đổi kiến trúc, API contract, namespace hoặc cấu trúc dữ liệu một cách tùy tiện.
+* Khi sửa tài nguyên dùng chung, xác minh ảnh hưởng đến các màn hình phụ thuộc.
+* Không cập nhật trạng thái hoàn thành trước khi kiểm tra kết quả.
 
-Ưu tiên:
+# 9. BÁO CÁO TỔNG KẾT
 
-1. Validator và test hiện có.
-2. Kiểm tra theo phạm vi thay đổi.
-3. Kiểm tra tích hợp khi thay đổi component dùng chung, domain contract hoặc kiến trúc.
-4. Kiểm tra giao diện trực tiếp khi môi trường hỗ trợ.
-5. Kiểm tra toàn diện hơn khi có thay đổi ảnh hưởng rộng.
+Chỉ lập báo cáo tổng kết khi toàn bộ phạm vi đã được xử lý hoặc không còn khả năng tiếp tục trong phiên.
 
-Với i18n, phải kiểm tra `vi` và `en`.
-
-Với interaction, phải xác minh hành vi thực tế, không chỉ đọc trạng thái active hoặc sự tồn tại của event handler.
-
-Với công thức tài chính, phải đối chiếu công thức, đơn vị, quy ước dấu, kỳ tính và dữ liệu đầu vào.
-
-Nếu môi trường không cho phép kiểm thử trực tiếp, ghi rõ kiểm tra nào đã chạy, kiểm tra nào chưa chạy và lý do.
-
-# 10. QUY ĐỊNH SỬA ARTIFACT
-
-- Chỉ sửa hoặc tạo file trong đúng vị trí được skill, governance và cấu trúc dự án quy định.
-- Không tự tạo nguồn chuẩn thay thế.
-- Không tạo báo cáo thay cho việc sửa trực tiếp artifact cần sửa.
-- Không xóa bằng chứng kiểm định đã xác minh.
-- Không sửa nội dung ngoài phạm vi nếu không có quan hệ phụ thuộc rõ ràng.
-- Sau khi sửa, phải đọc lại phần nội dung liên quan để xác nhận file thực sự đã thay đổi đúng.
-- Nếu sửa component hoặc tài nguyên dùng chung, xác minh ảnh hưởng đến các màn hình phụ thuộc.
-- Không cập nhật trạng thái hoàn thành trước khi kiểm tra kết quả.
-
-# 11. BÁO CÁO TỔNG KẾT CUỐI ĐỢT
-
-Chỉ tạo báo cáo tổng hợp cuối đợt tại vị trí được dự án quy định.
+Lưu báo cáo tại vị trí được dự án quy định. Nếu chưa xác định, tìm quy ước hiện hành trước khi tạo file mới.
 
 Báo cáo phải nêu:
 
-- Tổng số màn hình trong phạm vi.
-- Số màn hình đã `PASS`.
-- Số màn hình `FAIL`.
-- Số màn hình `BLOCKED` hoặc trạng thái tương đương.
-- Số màn hình chưa xử lý.
-- Các lỗi `SYSTEMIC` đã sửa và bằng chứng kiểm thử.
-- Các domain gap còn mở.
-- Các lỗi i18n còn tồn tại.
-- Các chức năng hoặc màn hình chưa thể xác minh.
-- Những kiểm tra đã chạy và giới hạn môi trường.
-- Vị trí artifact quản lý trạng thái và checkpoint.
+* Tổng số màn hình chính thức.
+* Số màn hình `PASS`.
+* Số màn hình `FAIL`.
+* Số màn hình `BLOCKED` hoặc trạng thái tương đương.
+* Số màn hình chưa xử lý.
+* Các lỗi `SYSTEMIC` đã sửa và kết quả kiểm tra.
+* Domain gap còn mở.
+* Lỗi i18n còn tồn tại.
+* Chức năng chưa triển khai hoặc chưa xác minh.
+* Test đã chạy và kết quả.
+* Giới hạn môi trường.
+* Vị trí quản lý trạng thái và checkpoint.
 
-Không tuyên bố toàn bộ dự án đạt yêu cầu nếu vẫn còn màn hình chưa xử lý hoặc tiêu chí nghiệm thu bắt buộc chưa đạt.
+Không tuyên bố toàn bộ dự án đã đạt nếu còn màn hình chưa xử lý hoặc tiêu chí nghiệm thu chưa đạt.
 
-# 12. LỆNH BẮT ĐẦU THỰC THI
+# 10. LỆNH BẮT ĐẦU
 
-**Bắt đầu ngay với `ANL-001`. Không chỉ lập kế hoạch và không dừng lại sau khi khảo sát.**
+**Bắt đầu thực thi ngay. Không chỉ lập kế hoạch.**
 
-Thực hiện:
+1. Khảo sát cấu trúc repository và quy ước Kilo hiện hành.
+2. Xác định đúng `MATRIX.md`, `SCREEN_DESIGN_LANGUAGE.md`, skill STEP-3 và domain artifact.
+3. Xác minh `ANL-001` trong danh sách chính thức.
+4. Audit domain, Wireframe, i18n, implementation và tương tác hiện tại.
+5. Kiểm tra trực tiếp hành vi chuyển tab và các tương tác liên quan.
+6. Xác định nguyên nhân gốc.
+7. Sửa trực tiếp các artifact cần thiết.
+8. Kiểm tra riêng `vi` và `en`.
+9. Chạy test phù hợp, đọc lại file và xác minh kết quả.
+10. Cập nhật trạng thái theo governance.
+11. Tiếp tục `ANL-002`.
+12. Tiếp tục lần lượt toàn bộ màn hình còn lại trong `MATRIX.md`.
 
-1. Xác định vị trí thực tế của `MATRIX.md`, `SCREEN_DESIGN_LANGUAGE.md`, skill STEP-3 và các nguồn domain liên quan.
-2. Xác minh `ANL-001` trong danh sách màn hình chính thức.
-3. Audit domain, Wireframe, i18n, implementation và hành vi hiện tại.
-4. Kiểm tra trực tiếp lỗi chuyển tab và các tương tác liên quan.
-5. Xác định nguyên nhân gốc.
-6. Sửa trực tiếp các artifact cần thiết.
-7. Kiểm tra riêng locale `vi` và `en`.
-8. Chạy kiểm thử phù hợp, đọc lại file đã sửa và xác minh kết quả.
-9. Cập nhật trạng thái theo governance hiện hành.
-10. Tiếp tục `ANL-002`, sau đó xử lý lần lượt các màn hình còn lại theo thứ tự quy định.
+Nếu phát hiện lỗi dùng chung, sửa tại nguồn, kiểm thử ảnh hưởng và xác minh lại màn hình hiện tại trước khi tiếp tục.
 
-Không kết thúc công việc chỉ vì đã sửa xong một màn hình. Không bỏ sót bất kỳ màn hình nào trong `MATRIX.md`.
-
-Nếu gặp lỗi hệ thống, xử lý tại nguồn dùng chung, kiểm thử ảnh hưởng rồi tiếp tục tuần tự.
-
-Nếu gặp trở ngại không thể xử lý, ghi nhận chính xác bằng chứng, nguyên nhân và trạng thái; tiếp tục các bước khả thi theo governance, không giả vờ hoàn thành.
-
----
+Nếu gặp blocker, xử lý các bước còn khả thi, ghi bằng chứng và trạng thái chính xác. Không giả vờ hoàn thành và không dừng chỉ để lập kế hoạch lại.
 
 ## NGUYÊN TẮC CUỐI CÙNG
 
-**Một màn hình chỉ được công nhận hoàn thành khi domain đúng, Wireframe đúng, i18n đúng, implementation đúng và kết quả đã được xác minh bằng bằng chứng thực tế.**
+**Domain đúng → Wireframe đúng → I18N đúng → Implementation đúng → Test đạt → Bằng chứng đầy đủ → Cập nhật trạng thái.**
 
-Không làm qua loa. Không PASS hình thức. Không dịch bổ sung qua loa sau khi thiết kế. Không chạy đa luồng. Không lặp lại thao tác vô ích. Không bỏ sót màn hình.
+Không chạy đa luồng. Không PASS hình thức. Không bỏ sót màn hình đã PASS. Không tạo báo cáo thay cho sửa lỗi. Không lặp lại thao tác vô ích.
 
-**Ưu tiên chất lượng có thể kiểm chứng, sửa đúng nguyên nhân gốc và hoàn thành tuần tự toàn bộ phạm vi.**
+**Ưu tiên sửa đúng nguyên nhân gốc, kiểm chứng bằng công cụ thực tế của Kilo và hoàn thành toàn bộ phạm vi theo trình tự.**
