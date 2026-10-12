@@ -1,112 +1,138 @@
 <template>
-    <aside class="sidebar flex flex-col h-full">
-        <!-- Sidebar Header -->
-        <div class="sidebar-header flex items-center justify-between px-4 py-3 border-b border-neutral-200">
-            <div class="flex items-center gap-3">
-                <div class="avatar">
-                    <div
-                        class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-medium">
-                        {{ userInitials }}
-                    </div>
-                </div>
-                <div>
-                    <p class="text-sm font-medium text-primary">{{ userName }}</p>
-                    <p class="text-xs text-muted">{{ userRole }}</p>
-                </div>
+    <aside class="sidebar">
+        <!-- Brand -->
+        <div class="brand">
+            <div class="logo">F</div>
+            <div class="brand-text">
+                <b>finora<span style="color:#6be0c4">.</span></b>
+                <small>Investment workspace</small>
             </div>
-
-            <!-- Collapse Button -->
-            <button :aria-label="isCollapsed ? 'Mở rộng menu' : 'Thu gọn menu'"
-                    class="p-2 rounded-md hover:bg-neutral-100 focus:outline-none focus:ring-2 focus-ring-primary focus-ring-offset-2"
-                    @toggle="isCollapsed = !isCollapsed">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                     xmlns="http://www.w3.org/2000/svg">
-                    <path :d="isCollapsed ? 'M9 5l7 7-7 7' : 'M16 12l-7-7 7-7'" stroke-linecap="round" stroke-linejoin="round"
-                          stroke-width="2"/>
-                </svg>
-            </button>
         </div>
 
-        <!-- Navigation -->
-        <nav class="flex-1 overflow-y-auto">
-            <ul class="space-y-1">
-                <li v-for="item in mainMenu" :key="item.id" class="nav-item">
-                    <router-link
-                        :class="{ 'bg-primary text-white': $route.path.startsWith(item.path) && !item.children }"
-                        :to="item.path"
-                        class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-neutral-50"
-                        exact-active-class="active"
-                    >
-                        <svg :class="{ 'text-white': $route.path.startsWith(item.path) && !item.children, 'text-neutral-400': !$route.path.startsWith(item.path) || item.children }"
-                             :fill="$route.path.startsWith(item.path) && !item.children ? 'white' : 'none'"
-                             class="w-5 h-5"
-                             stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path :d="item.icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
-                        </svg>
-                        <span class="flex-1 truncate">{{ item.label }}</span>
-                        <template v-if="item.children && item.children.length > 0">
-                            <svg :class="{ 'text-white': $route.path.startsWith(item.path) && !item.children, 'text-neutral-400': !$route.path.startsWith(item.path) || item.children }"
-                                 class="w-4 h-4"
-                                 fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                 xmlns="http://www.w3.org/2000/svg">
-                                <path :d="isCollapsed ? 'M9 5l7 7-7 7' : 'M19 9l-7 7-7-7'" stroke-linecap="round" stroke-linejoin="round"
-                                      stroke-width="2"/>
-                            </svg>
-                        </template>
+        <!-- Navigation Groups -->
+        <div class="nav-content">
+            <!-- KHÔNG GIAN ĐẦU TƯ -->
+            <div class="navgroup">
+                <label>KHÔNG GIAN ĐẦU TƯ</label>
+                <nav class="nav">
+                    <router-link to="/home" :class="{ active: isActive('/home') }">
+                        <span class="ico">▦</span>
+                        Tổng quan
                     </router-link>
+                    <router-link to="/portfolio/list" :class="{ active: isActive('/portfolio') }">
+                        <span class="ico">◫</span>
+                        Danh mục đầu tư
+                    </router-link>
+                    <router-link to="/securities/search" :class="{ active: isActive('/securities') }">
+                        <span class="ico">⌕</span>
+                        Chứng khoán
+                    </router-link>
+                    <router-link to="/orders/list" :class="{ active: isActive('/orders') }">
+                        <span class="ico">⇄</span>
+                        Lệnh
+                        <span class="badge">3</span>
+                    </router-link>
+                    <router-link to="/transactions/list" :class="{ active: isActive('/transactions') }">
+                        <span class="ico">↔</span>
+                        Giao dịch
+                    </router-link>
+                    <router-link to="/analytics/portfolio" :class="{ active: isActive('/analytics') }">
+                        <span class="ico">⌁</span>
+                        Hiệu quả đầu tư
+                    </router-link>
+                    <router-link to="/accounts/balance" :class="{ active: isActive('/accounts') }">
+                        <span class="ico">▣</span>
+                        Tài khoản
+                    </router-link>
+                    <router-link to="/cash/deposit" :class="{ active: isActive('/cash') }">
+                        <span class="ico">▤</span>
+                        Tiền & Thanh toán
+                    </router-link>
+                    <router-link to="/tax" :class="{ active: isActive('/tax') }">
+                        <span class="ico">▤</span>
+                        Thuế & Chi phí
+                    </router-link>
+                </nav>
+            </div>
 
-                    <!-- Submenu -->
-                    <div v-if="item.children && item.children.length > 0 && !isCollapsed" class="ml-4">
-                        <ul class="space-y-0.5 pl-2">
-                            <li v-for="child in item.children" :key="child.id" class="nav-item">
-                                <router-link
-                                    :class="{ 'bg-primary/20 text-primary': $route.path === child.path }"
-                                    :to="child.path"
-                                    class="flex items-center gap-3 px-2 py-1 rounded-md text-xs font-medium transition-colors hover:bg-neutral-50"
-                                    exact-active-class="active"
-                                >
-                                    <svg :class="{ 'text-primary': $route.path === child.path, 'text-neutral-400': $route.path !== child.path }"
-                                         class="w-4 h-4"
-                                         fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                         xmlns="http://www.w3.org/2000/svg">
-                                        <path :d="child.icon" stroke-linecap="round" stroke-linejoin="round"
-                                              stroke-width="2"/>
-                                    </svg>
-                                    <span class="flex-1 truncate">{{ child.label }}</span>
-                                </router-link>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-            </ul>
-        </nav>
+            <!-- NGHIÊN CỨU & HOẠCH ĐỊNH -->
+            <div class="navgroup">
+                <label>NGHIÊN CỨU & HOẠCH ĐỊNH</label>
+                <nav class="nav">
+                    <router-link to="/data/import" :class="{ active: isActive('/data') }">
+                        <span class="ico">◈</span>
+                        Quản trị dữ liệu
+                    </router-link>
+                    <router-link to="/approval/list" :class="{ active: isActive('/approval') }">
+                        <span class="ico">✓</span>
+                        Phê duyệt
+                    </router-link>
+                    <router-link to="/forms/list" :class="{ active: isActive('/forms') }">
+                        <span class="ico">☰</span>
+                        Biểu mẫu
+                    </router-link>
+                </nav>
+            </div>
+
+            <!-- QUẢN TRỊ HỆ THỐNG -->
+            <div class="navgroup">
+                <label>QUẢN TRỊ</label>
+                <nav class="nav">
+                    <router-link to="/system/users" :class="{ active: isActive('/system') }">
+                        <span class="ico">⚙</span>
+                        Hệ thống
+                    </router-link>
+                    <router-link to="/governance" :class="{ active: isActive('/governance') }">
+                        <span class="ico">◎</span>
+                        Quản trị
+                    </router-link>
+                    <router-link to="/settings/general" :class="{ active: isActive('/settings') }">
+                        <span class="ico">⚙</span>
+                        Cấu hình
+                    </router-link>
+                </nav>
+            </div>
+
+            <!-- THIẾT KẾ UI (không cần auth) -->
+            <div class="navgroup">
+                <label>PHÁT TRIỂN</label>
+                <nav class="nav">
+                    <router-link to="/design/prototype" :class="{ active: isActive('/design') }">
+                        <span class="ico">◉</span>
+                        Screen Registry
+                    </router-link>
+                </nav>
+            </div>
+        </div>
 
         <!-- Sidebar Footer -->
-        <div class="sidebar-footer flex items-center px-4 py-3 border-t border-neutral-200">
-            <button class="flex items-center gap-2 text-sm text-muted hover:text-neutral-600" @click="logout">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                     xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 7.5V4.5m0 0l3-3m-3 3l3 3M7.5 9l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"
-                          stroke-width="2"/>
-                </svg>
-                Đăng xuất
-            </button>
+        <div class="sidebar-bottom">
+            <div class="user-info">
+                <div style="font-weight:800;color:#e5edf8;margin-bottom:5px">Không gian cá nhân</div>
+                <div>Danh mục mô phỏng · VND</div>
+            </div>
+            <div class="user">
+                <div class="avatar">{{ userInitials }}</div>
+                <div class="user-details">
+                    <b>{{ userName }}</b>
+                    <small>{{ userRole }}</small>
+                </div>
+            </div>
         </div>
     </aside>
 </template>
 
 <script lang="ts" setup>
-import {computed, ref} from 'vue'
-import {useRouter} from 'vue-router'
-import {useAuthStore} from '@/store/auth'
-import {useAppStore} from '@/store/app'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { useAuthStore } from '@/store/auth'
 
-const router = useRouter()
+const route = useRoute()
 const authStore = useAuthStore()
-// const appStore = useAppStore()
 
-const isCollapsed = ref(false)
-const userName = ref(authStore.user?.name || 'Người dùng')
+const userName = computed(() => authStore.user?.name || 'Người dùng')
+const userRole = computed(() => authStore.user?.role || 'Quản trị hệ thống')
+
 const userInitials = computed(() => {
     const name = userName.value
     if (!name) return 'U'
@@ -116,191 +142,159 @@ const userInitials = computed(() => {
     }
     return name[0]
 })
-const userRole = ref(authStore.user?.role || 'Quản trị hệ thống')
 
-// Main menu items based on domains from MATRIX.md
-const mainMenu = ref([
-    {
-        id: 1,
-        label: 'Trang chủ',
-        icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3',
-        path: '/home',
-        children: []
-    },
-    {
-        id: 2,
-        label: 'Danh mục',
-        icon: 'M9 12l2 2 4-4M7 8h14M7 16h14',
-        path: '/portfolio',
-        children: [
-            {
-                id: 21,
-                label: 'Danh mục đầu tư',
-                icon: 'M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496',
-                path: '/portfolio/list'
-            },
-            {id: 22, label: 'Chi tiết danh mục', icon: 'M9 12l2 2 4-4M7 8h14M7 16h14', path: '/portfolio/detail'}
-        ]
-    },
-    {
-        id: 3,
-        label: 'Chứng khoán',
-        icon: 'M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496',
-        path: '/securities',
-        children: [
-            {
-                id: 31,
-                label: 'Tìm kiếm chứng khoán',
-                icon: 'M21 21l-4.35-4.35M10.5 10.5a6 6 0 1012 0-6 6 0 00-12 0z',
-                path: '/securities/search'
-            },
-            {id: 32, label: 'Chi tiết chứng khoán', icon: 'M9 12l2 2 4-4M7 8h14M7 16h14', path: '/securities/detail'}
-        ]
-    },
-    {
-        id: 4,
-        label: 'Lệnh',
-        icon: 'M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496',
-        path: '/orders',
-        children: [
-            {id: 41, label: 'Danh sách lệnh', icon: 'M9 12l2 2 4-4M7 8h14M7 16h14', path: '/orders/list'},
-            {
-                id: 42,
-                label: 'Chi tiết lệnh',
-                icon: 'M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496',
-                path: '/orders/detail'
-            }
-        ]
-    },
-    {
-        id: 5,
-        label: 'Tài khoản',
-        icon: 'M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496',
-        path: '/accounts',
-        children: [
-            {id: 51, label: 'Số dư tài khoản', icon: 'M9 12l2 2 4-4M7 8h14M7 16h14', path: '/accounts/balance'},
-            {
-                id: 52,
-                label: 'Chi tiết tài khoản',
-                icon: 'M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496',
-                path: '/accounts/detail'
-            }
-        ]
-    },
-    {
-        id: 6,
-        label: 'Phân tích',
-        icon: 'M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496',
-        path: '/analytics',
-        children: [
-            {id: 61, label: 'Phân tích danh mục', icon: 'M9 12l2 2 4-4M7 8h14M7 16h14', path: '/analytics/portfolio'},
-            {
-                id: 62,
-                label: 'Cân bằng lại danh mục',
-                icon: 'M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496',
-                path: '/analytics/rebalance'
-            }
-        ]
-    },
-    {
-        id: 7,
-        label: 'Cài đặt',
-        icon: 'M12 8v4l3 3',
-        path: '/settings',
-        children: [
-            {id: 71, label: 'Cài đặt chung', icon: 'M12 8v4l3 3', path: '/settings/general'},
-            {
-                id: 72,
-                label: 'Thông báo',
-                icon: 'M8.865 15.254A8.148 8.148 0 007.827 9.5C8 5.674 10.794 3 14 3h4a1 1 0 011 1v1.416A7.936 7.936 0 0119.5 8a7.936 7.936 0 014.796 2.089',
-                path: '/settings/notifications'
-            }
-        ]
-    }
-])
-
-function logout() {
-    authStore.logout()
-    router.push('/login')
+function isActive(path: string): boolean {
+    return route.path.startsWith(path)
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .sidebar {
-    width: var(--sidebar-width);
-    background-color: var(--card-bg);
-    border-right: 1px solid var(--border);
+    background: var(--nav);
+    color: #dce4f2;
+    padding: 22px 14px;
     display: flex;
     flex-direction: column;
-
-    @media (max-width: var(--breakpoint-md)) {
-        width: var(--sidebar-collapsed-width);
-    }
+    height: 100%;
+    overflow-y: auto;
 }
 
-.sidebar-header,
-.sidebar-footer {
-    flex-shrink: 0;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 10px 22px;
+    border-bottom: 1px solid #29364b;
+    margin-bottom: 22px;
 }
 
-.nav-item {
-    &:hover {
-        background-color: var(--neutral-50);
-    }
+.logo {
+    height: 38px;
+    width: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg, #8da7ff, #57dbc0);
+    color: #142238;
+    font-weight: 900;
+    font-size: 20px;
+}
 
-    &.active {
-        background-color: var(--primary);
+.brand-text {
+    b {
+        display: block;
+        font-size: 16px;
+        letter-spacing: -0.03em;
         color: white;
+    }
 
-        svg,
-        span {
+    small {
+        font-size: 11px;
+        color: #9ba9bf;
+    }
+}
+
+.nav-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.navgroup {
+    margin-bottom: 22px;
+
+    label {
+        display: block;
+        font-size: 10px;
+        color: #7f8da5;
+        letter-spacing: 0.14em;
+        font-weight: 800;
+        margin: 0 11px 9px;
+    }
+}
+
+.nav {
+    display: grid;
+    gap: 4px;
+
+    a {
+        border: 0;
+        background: transparent;
+        color: #b9c5d8;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.15s;
+
+        &:hover {
+            background: var(--nav2);
             color: white;
         }
-    }
 
-    svg {
-        flex-shrink: 0;
-    }
+        &.active {
+            background: var(--nav2);
+            color: white;
+        }
 
-    span {
-        flex-grow: 1;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        .ico {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .badge {
+            margin-left: auto;
+            background: #34445e;
+            border-radius: 7px;
+            padding: 2px 6px;
+            font-size: 10px;
+        }
     }
 }
 
-@media (max-width: var(--breakpoint-md)) {
-    .sidebar {
-        width: var(--sidebar-collapsed-width);
+.sidebar-bottom {
+    margin-top: auto;
+    border: 1px solid #2b3a52;
+    background: #18253a;
+    border-radius: 13px;
+    padding: 14px;
+    font-size: 12px;
+    color: #aab8cd;
+}
 
-        .sidebar-header,
-        .sidebar-footer {
-            justify-content: center;
-            padding: var(--space-2);
-        }
+.user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 14px;
+}
 
-        .sidebar-header .avatar {
-            display: none;
-        }
+.avatar {
+    height: 34px;
+    width: 34px;
+    border-radius: 50%;
+    background: #dbe5ff;
+    color: #334da8;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+}
 
-        .sidebar-header p,
-        .sidebar-footer button span {
-            display: none;
-        }
+.user-details {
+    b {
+        display: block;
+        color: white;
+        font-size: 12px;
+    }
 
-        .nav-item {
-            justify-content: center;
-            padding: var(--space-2);
-
-            span {
-                display: none;
-            }
-        }
-
-        .nav-item:hover {
-            background-color: var(--neutral-50);
-        }
+    small {
+        color: #8e9cb3;
+        font-size: 10px;
     }
 }
 </style>

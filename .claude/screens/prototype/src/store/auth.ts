@@ -8,11 +8,20 @@ export interface User {
     avatar?: string
 }
 
+// Mock user for prototype
+const mockUser: User = {
+    id: '1',
+    name: 'Nguyễn Văn A',
+    email: 'nguyenvana@example.com',
+    role: 'admin',
+    avatar: 'https://i.pravatar.cc/150?img=1'
+}
+
 export const useAuthStore = defineStore('auth', {
     state: () => ({
-        user: null as User | null,
-        isAuthenticated: false,
-        token: null as string | null
+        user: mockUser as User, // Auto-login for prototype
+        isAuthenticated: true, // Auto-login for prototype
+        token: 'mock-token-' + Date.now()
     }),
     getters: {
         userName: (state) => state.user?.name || '',

@@ -1,123 +1,149 @@
 <template>
-    <div class="app">
-        <!-- App Header -->
-        <app-header class="app-header"/>
-
-        <!-- Main Content -->
-        <div class="app-main flex flex-col h-full">
-            <!-- Sidebar Navigation -->
-            <app-sidebar class="app-sidebar"/>
-
-            <!-- Workspace Area -->
-            <div class="app-workspace flex-1 flex flex-col relative">
-                <!-- Workspace Tabs -->
-                <workspace-tabs class="workspace-tabs"/>
-
-                <!-- Router View (Screen Content) -->
-                <router-view class="flex-1 overflow-hidden"/>
-            </div>
-
-            <!-- Footer -->
-            <app-footer class="app-footer"/>
-        </div>
+    <div class="finora-app">
+        <router-view />
     </div>
 </template>
 
 <script lang="ts" setup>
-import AppHeader from '@/layouts/AppHeader.vue'
-import AppSidebar from '@/layouts/AppSidebar.vue'
-import WorkspaceTabs from '@/components/WorkspaceTabs.vue'
-import AppFooter from '@/layouts/AppFooter.vue'
+// App root component
 </script>
 
-<style lang="scss" scoped>
-.app {
+<style lang="scss">
+@import '@/assets/styles/global.scss';
+
+.finora-app {
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+// App Layout - Desktop with Sidebar
+.app-layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    min-height: 100vh;
+}
+
+.app-main {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    background-color: var(--bg);
-    color: var(--text);
 
     .app-header {
         height: var(--header-height);
-        background-color: var(--card-bg);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border);
-        z-index: var(--z-fixed);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
     }
 
-    .app-main {
+    .app-content {
+        flex: 1;
+        overflow: auto;
+    }
+
+    .app-footer {
+        height: var(--footer-height);
+        background: var(--card-bg);
+        border-top: 1px solid var(--border);
         display: flex;
-        height: calc(100vh - var(--header-height) - var(--footer-height));
+        align-items: center;
+        justify-content: center;
+        font-size: var(--font-size-xs);
+        color: var(--text-muted);
+    }
+}
 
-        .app-sidebar {
-            width: var(--sidebar-width);
-            background-color: var(--card-bg);
-            border-right: 1px solid var(--border);
+// Mobile menu toggle
+.mobile-menu-btn {
+    display: none;
+    height: 36px;
+    width: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    cursor: pointer;
 
-            @media (max-width: var(--breakpoint-md)) {
-                width: var(--sidebar-collapsed-width);
-            }
+    @media (max-width: 768px) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+// Topbar right actions
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box {
+    position: relative;
+
+    input {
+        width: 210px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: #f9fafc;
+        padding: 9px 12px 9px 32px;
+        font-size: var(--font-size-sm);
+        outline: none;
+
+        &:focus {
+            border-color: var(--primary);
         }
+    }
 
-        .app-workspace {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
+    span {
+        position: absolute;
+        left: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #8b95a8;
+    }
+}
 
-            .workspace-tabs {
-                height: var(--workspace-tabs-height);
-                background-color: var(--card-bg);
-                border-bottom: 1px solid var(--border);
+// Breadcrumb
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
 
-                @media (max-width: var(--breakpoint-md)) {
-                    display: none;
-                }
-            }
+    strong {
+        color: var(--text);
+    }
+}
 
-            > router-view {
-                flex: 1;
-                overflow: hidden;
-                background-color: var(--bg);
+@media (max-width: 768px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
 
-                /* Mobile-only navigation */
-                @media (max-width: var(--breakpoint-md)) {
-                    display: flex;
-                    flex-direction: column;
+    .app-sidebar {
+        position: fixed;
+        left: -270px;
+        top: 0;
+        width: var(--sidebar-width);
+        z-index: 20;
+        transition: left 0.2s;
+        height: 100vh;
 
-                    .mobile-nav {
-                        height: 56px;
-                        background-color: var(--card-bg);
-                        border-bottom: 1px solid var(--border);
-                        display: flex;
-                        align-items: center;
-                        padding: 0 var(--space-3);
-
-                        .mobile-nav-toggle {
-                            margin-right: auto;
-                            font-size: 1.5rem;
-                            color: var(--text-secondary);
-                        }
-
-                        .mobile-screen-title {
-                            font-size: var(--font-size-lg);
-                            font-weight: var(--font-weight-semibold);
-                            color: var(--text-primary);
-                        }
-                    }
-                }
-            }
+        &.open {
+            left: 0;
+            box-shadow: 15px 0 50px rgba(17, 27, 45, 0.3);
         }
+    }
 
-        .app-footer {
-            height: var(--footer-height);
-            background-color: var(--card-bg);
-            border-top: 1px solid var(--border);
-            font-size: var(--font-size-sm);
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    .mobile-menu-btn {
+        display: flex;
     }
 }
 </style>

@@ -14,6 +14,14 @@
       "port": 8085
     },
     {
+      "name": "prototype",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": ".claude/screens/prototype",
+      "port": 5176,
+      "autoPort": true
+    },
+    {
       "name": "APA-003 HTML",
       "url": "file:///.claude/screens/APA/003/a/apa-003.html"
     },

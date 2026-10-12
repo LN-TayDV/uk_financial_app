@@ -1,178 +1,561 @@
-# KILO MASTER TASK — HOÀN THIỆN VUE.JS PROTOTYPE CHO TOÀN BỘ MÀN HÌNH TÀI CHÍNH
+# MASTER TASK — CHUYỂN ĐỔI HTML MOCK SANG VUE.JS APPLICATION
 
-## 1. PHẠM VI VÀ QUY TẮC BẮT BUỘC
+## MỤC TIÊU NHIỆM VỤ
 
-**Thư mục làm việc duy nhất:**
+Nghiên cứu toàn bộ HTML mock và artifact thiết kế trong `.claude\screens`; tái thiết kế theo Finora; chuyển đổi và hợp nhất **tất cả màn hình** vào một Vue.js application duy nhất trong `prototype`; dùng thư viện Vue có sẵn để hạn chế CSS tự viết; kiểm thử; sau khi có bản thay thế đạt yêu cầu mới xóa HTML mock cũ.
 
-`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens\`
+**Không phải** nhiệm vụ chỉ thống kê màn hình, lập kế hoạch, tạo báo cáo hoặc chuyển vài trang demo. Đây là migration thực sự.
 
-Mọi file được tạo, sửa, xóa, đổi tên, kiểm thử hoặc dùng làm checkpoint đều phải nằm trong thư mục này.
+---
 
-- Không đọc, khảo sát hoặc chỉnh sửa code production.
-- Không truy tìm `uk.fn`, backend, API thật, database hoặc cấu hình của ứng dụng chính.
-- Không sửa `package.json`, lockfile, cấu hình hay bất kỳ file nào bên ngoài thư mục được phép.
-- Không tạo dự án ở thư mục gốc repository hoặc nơi khác.
-- Không để thiếu backend, API hoặc dependency trở thành lý do dừng triển khai UI. Hãy tận dụng công cụ hiện có và mock data.
-- Không tuyên bố đã tích hợp vào ứng dụng chính. Kết quả của task là **Vue.js prototype nằm trong `.claude\screens`**.
+## 1. PHẠM VI VÀ RÀNG BUỘC
 
-Danh sách Screen ID phải dựa trên `MATRIX.md` đã được cung cấp hoặc bản sao, mapping hiện có bên trong `.claude\screens`. Không tự ý tạo, xóa hoặc suy đoán Screen ID. Nếu không thể xác minh đầy đủ danh sách, ghi rõ giới hạn thay vì tự tìm kiếm code production.
+### 1.1. Thư mục duy nhất được phép thay đổi
 
-## 2. QUY TẮC ĐẶT TÊN FILE VUE — KHÔNG ĐƯỢC VI PHẠM
-
-Trước khi tạo code, kiểm tra các file và quy ước đặt tên hiện có **bên trong `.claude\screens`**.
-
-Phải giữ đúng cấu trúc tên file theo Screen ID và phần tương ứng, ví dụ:
-
-- `acc.001.a.vue`
-- `acc.001.b.vue`
-- `acc.001.c.vue`
-
-Các ví dụ trên minh họa quy tắc, không thay thế việc xác minh quy ước thực tế của dự án.
-
-**Cấm tự ý đổi sang tên khác**, chẳng hạn `Acc001.vue`, `ACC-001.vue`, `acc001.vue` hoặc dùng `index.vue` để thay thế file có mã định danh riêng.
-
-Không gộp, đổi tên hoặc di chuyển file làm mất cấu trúc hiện có. Registry, routing và import phải tham chiếu đúng đường dẫn thực tế. Trước khi nghiệm thu, kiểm tra toàn bộ file Vue mới và các mapping liên quan.
-
-## 3. QUY TẮC TYPESCRIPT — PHẢI KHAI BÁO KIỂU DỮ LIỆU
-
-Với toàn bộ code TypeScript, bao gồm file `.ts`, `.tsx` và `<script lang="ts">` trong Vue:
-
-- Khai báo kiểu cho biến, tham số, giá trị trả về, props, emits, state, event handlers, mock data, services, adapter và dữ liệu nghiệp vụ.
-- Ưu tiên kiểu cụ thể; tạo `type` hoặc `interface` khi dữ liệu có cấu trúc rõ ràng.
-- Nếu không xác định được kiểu phù hợp, sử dụng `any` tường minh. Không bỏ khai báo kiểu chỉ vì chưa biết kiểu chính xác.
-- Không dùng `@ts-ignore` hoặc thủ thuật tương đương để che giấu lỗi.
-- Không dùng `any` tùy tiện khi đã biết kiểu chính xác.
-
-Ví dụ:
-
-```ts
-interface Account {
-  id: string;
-  name: string;
-  balance: number;
-  status: string;
-}
-
-const accounts: Account[] = [];
-const externalData: any = {};
-const handleChange = (value: any): void => {
-  // Xử lý theo nhu cầu prototype.
-};
+```
+C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens
 ```
 
-Chạy kiểm tra TypeScript khi môi trường cho phép. Không thể kiểm tra thì báo `NOT TESTED`, không tự tuyên bố đạt.
+Mọi thay đổi mã nguồn, tài liệu tiến độ, checkpoint và file kiểm thử đều phải nằm trong thư mục này.
 
-## 4. MOCK DATA FIRST — KHÔNG TRUY TÌM BACKEND
+### 1.2. Các đường dẫn quan trọng
 
-Prototype phải sử dụng **fake/mock data**, không phụ thuộc dữ liệu production.
+| Mục đích | Đường dẫn |
+|-----------|------------|
+| Ứng dụng Vue.js đích | `.claude\screens\prototype` |
+| Template Finora chuẩn | `.claude\screens\template\finora_portfolio_all_tabs_prototype_v3.html` |
+| HTML mock nguồn | Các context directory: `ACC`, `APA`, `ANL`, `CAS`, `CFN`, `DAT`, `FRM`, `GOV`, `HOM`, `ORD`, `PFL`, `SEC`, `SET`, `SYS`, `TAX`, `TSX`, `UID` |
+| Checkpoint | `.claude\screens\prototype\MIGRATION_CHECKPOINT.md` |
 
-- Ưu tiên tái sử dụng mock data và fixtures đã có trong `.claude\screens`.
-- Nếu thiếu, chủ động tạo mock data mới trong thư mục này.
-- Dữ liệu mock phải có cấu trúc rõ ràng, được đánh dấu `MOCK` và không giả vờ là dữ liệu thật.
-- Tách dữ liệu và xử lý mock khỏi UI component khi phù hợp; dùng adapter/service để thuận lợi cho việc thay bằng API sau này.
-- Dữ liệu và state phải nhất quán giữa những màn hình có quan hệ nghiệp vụ.
-- Mô phỏng các hành vi xem, tìm kiếm, lọc, sắp xếp, phân trang, tạo, sửa, lưu, hủy và chuyển trạng thái theo chức năng màn hình.
-- Bổ sung loading, empty, error và validation states khi phù hợp.
+### 1.3. Những việc BỊ CẤM
 
-Không liên tục tìm kiếm dữ liệu thật, lần theo `uk.fn`, mở backend hoặc truy vết API để hoàn thiện prototype. Nếu chưa biết chi tiết nghiệp vụ, dùng giả định mock hợp lý, ghi rõ giả định và không trình bày nó như quy tắc đã xác minh.
+1. **Không đọc hoặc khảo sát code production.**
+2. **Không truy tìm** `uk.fn`, backend, API thật, database hoặc cấu hình ứng dụng chính.
+3. **Không chỉnh sửa** bất kỳ file nào ngoài `.claude\screens`.
+4. **Không tạo** ứng dụng thứ hai ở thư mục gốc repository hoặc nơi khác.
+5. **Không tự ý cập nhật** dependency hoặc ghi ra ngoài phạm vi.
+6. **Không tự bịa** nghiệp vụ, công thức tài chính, Screen ID hoặc mapping.
+7. **Không tuyên bố** đã tích hợp vào production khi chỉ mới có mock application.
 
-## 5. FINORA DESIGN SYSTEM VÀ KIẾN TRÚC CHUNG
+### 1.4. Khi thiếu nguồn
 
-Phân tích trực tiếp template nằm trong thư mục được phép:
+Nếu thiếu nguồn, thiếu dependency hoặc thiếu môi trường kiểm thử, **phải tiếp tục những phần độc lập** có thể hoàn thành bằng nguồn hiện có và mock data, đồng thời **ghi rõ giới hạn**.
 
-`template\finora_portfolio_all_tabs_prototype_v3.html`
+---
 
-Tái sử dụng hợp lý giao diện, CSS, design tokens, typography, spacing, màu sắc, bảng, biểu đồ, biểu mẫu, modal, drawer và các tương tác hiện có. Không sao chép máy móc khiến mọi màn hình trở nên giống nhau.
+## 2. QUY TẮC SCREEN ID, MODULE PATH VÀ URL ROUTE — ƯU TIÊN CAO NHẤT
 
-Xây dựng prototype Vue.js thống nhất với các thành phần chính:
+### 2.1. Screen ID
 
-- Application Shell.
-- Tree Navigation theo nhóm nghiệp vụ.
-- Workspace Tabs quản lý nhiều màn hình đang mở.
-- In-page Tabs cho các phần nội dung của một màn hình.
-- Screen Registry và routing.
-- Shared UI components.
-- State management.
-- Mock services/data adapters.
-- i18n Việt/Anh.
+**Định dạng bắt buộc:** `{CONTEXT}{NUMBER}{SECTION}` (không dấu gạch ngang, có section)
 
-Phải phân biệt rõ ba lớp điều hướng: Tree Navigation dùng để tìm và mở chức năng; Workspace Tabs để chuyển đổi các màn hình đang mở; In-page Tabs để chuyển đổi nội dung bên trong màn hình.
+| Nguồn cũ | Screen ID đúng | Ghi chú |
+|-----------|----------------|---------|
+| SYS-101 | `SYS101A` | Section A |
+| SYS-101 | `SYS101B` | Section B (nếu có) |
+| SYS-105 | `SYS105A` | Section A |
+| ACC-001 | `ACC001A` | Section A |
 
-Hỗ trợ mở màn hình, chuyển tab, đóng tab, giữ ngữ cảnh cần thiết, cảnh báo dữ liệu chưa lưu khi phù hợp và điều hướng giữa các màn hình liên quan.
+**Cấm:**
+- Dùng `SYS-101` làm `screenId` (sai định dạng)
+- Bỏ section khi màn hình có section
+- Tự thêm section B, C... khi chưa có căn cứ từ artifact
 
-Không tạo kiến trúc trùng lặp, không nhồi toàn bộ logic vào một component và không tạo hàng loạt màn hình chỉ thay tiêu đề hoặc dữ liệu.
+### 2.2. Module Path
 
-Ưu tiên Vue 3 và công nghệ đã được sử dụng hoặc hiện có thể chạy trong phạm vi prototype. Không cập nhật dependency hoặc sửa cấu hình bên ngoài thư mục cho phép.
+**Quy ước:** `view/{context}/{number}/{variant}`
 
-## 6. TRIỂN KHAI TOÀN BỘ MÀN HÌNH
+| Screen ID | Module Path đúng |
+|-----------|------------------|
+| `SYS101A` | `view/sys/101/a` |
+| `SYS102A` | `view/sys/102/a` |
+| `SYS105A` | `view/sys/105/a` |
+| `ACC001A` | `view/acc/001/a` |
+| `ACC002B` | `view/acc/002/b` |
 
-Với từng Screen ID xác định được, triển khai đầy đủ trong khả năng của prototype:
+**Cấm:**
+- Tự đổi thành `view/system/email` cho SYS105A
+- Tự tạo module path theo tiêu đề chức năng
+- Đổi cấu trúc thư mục tùy ý
 
-1. Xác định mục đích và nội dung màn hình từ các artifact có sẵn trong `.claude\screens`.
-2. Xác định vai trò, điểm truy cập và presentation mode phù hợp: page, tab, modal, drawer, wizard hoặc component con.
-3. Bảo toàn mã Screen ID và quy tắc đặt tên file.
-4. Xây dựng giao diện theo Finora, đồng thời giữ đặc thù riêng của màn hình.
-5. Bổ sung mock data, state, tương tác và validation.
-6. Tích hợp vào Tree Navigation, Workspace Tabs, registry và routing khi phù hợp.
-7. Kết nối với màn hình liên quan bằng dữ liệu và ngữ cảnh nhất quán.
-8. Hoàn thiện tiếng Việt có dấu và tiếng Anh; không để thiếu key i18n hoặc hiển thị key nội bộ.
-9. Kiểm tra lại code, import, mapping, kiểu dữ liệu và hành vi đã triển khai.
+### 2.3. URL Route
 
-Không mặc định một Screen ID phải tương ứng một route hoặc một file Vue. Tuy nhiên, mọi màn hình chính thức phải có thể truy vết và kiểm chứng, kể cả khi được triển khai dưới dạng tab hoặc component con.
+**Module path và URL route là hai khái niệm khác nhau.**
 
-Ưu tiên hoàn thành một vertical slice có thể thao tác được, sau đó triển khai lần lượt các màn hình còn lại. Không dừng ở kế hoạch, wireframe hoặc báo cáo.
+URL route trong Vue prototype phải tuân thủ quy ước đã được xác minh từ cấu trúc và mapping hiện có bên trong `.claude\screens`. Không tự sáng tạo URL theo tên nghiệp vụ.
 
-## 7. CHẤT LƯỢNG VÀ KIỂM THỬ
+**Nếu chưa xác minh được URL route, ghi nhận `UNVERIFIED`; không tự đoán.**
 
-Kiểm tra các nhóm sau trong giới hạn của môi trường:
+### 2.4. Tên file Vue
 
-- **Structure:** tên file, import, registry, mapping và routing.
-- **Functional:** điều hướng, tab, biểu mẫu, nút, modal, validation và thao tác.
-- **Data/State:** mock data có cấu trúc và trạng thái được duy trì nhất quán.
-- **I18n:** tiếng Việt, tiếng Anh và chuyển đổi ngôn ngữ.
-- **Visual:** bố cục Finora, responsive, bảng rộng, nội dung dài và trạng thái giao diện.
-- **Domain:** không tự trình bày giả định mock thành nghiệp vụ đã xác minh.
-- **Integration:** các màn hình và luồng thao tác hoạt động cùng nhau.
-- **Regression:** không làm hỏng shared components hoặc màn hình đã hoàn thiện.
-- **Scope:** không có file nào bị thay đổi bên ngoài `.claude\screens`.
+Giữ chính xác quy ước đặt tên file đã được xác định. Kiểm tra cấu trúc thực tế trong `prototype` trước khi tạo file mới.
 
-Nút phải có hành vi; không dùng giao diện tĩnh để giả lập chức năng đã hoàn thành. Không dùng `alert()` thay thế luồng xử lý cần thiết.
+**Cấm:**
+- Tự chuyển sang `Acc001.vue`, `ACC-001.vue`, `acc001.vue`
+- Dùng `index.vue` thay thế file màn hình có định danh riêng
 
-Chỉ sử dụng công cụ kiểm thử hiện có. Nếu thiếu khả năng chạy build, browser hoặc screenshot, ghi rõ phần chưa kiểm tra; không được tuyên bố thành công khi chưa có bằng chứng.
+### 2.5. Nguyên tắc tổng quát
 
-## 8. QUY TRÌNH THỰC THI
+> **Không đoán. Không tự đặt ID. Không tự tạo mapping. Không đổi path theo tên nghiệp vụ. Khi chưa có đủ căn cứ, ghi `UNVERIFIED` và tiếp tục phần độc lập có thể thực hiện.**
 
-Thực hiện tuần tự:
+---
 
-`KIỂM TRA SCOPE → KHẢO SÁT FILE TRONG SCREENS → KIỂM TRA TEMPLATE → XÁC ĐỊNH SCREEN ID → XÂY DỰNG SHELL VÀ ROUTING → HOÀN THÀNH VERTICAL SLICE → KIỂM THỬ → TRIỂN KHAI CÁC MÀN HÌNH CÒN LẠI → KẾT NỐI LUỒNG → REGRESSION TEST → KIỂM TRA TOÀN BỘ FILE`
+## 3. KHẢO SÁT TOÀN BỘ MÀN HÌNH
 
-Nguyên tắc:
+### 3.1. Yêu cầu
 
-- Không quét repository hoặc đọc production code.
-- Không audit lặp lại khi không có lý do.
-- Không tạo tài liệu dài dòng hoặc nhiều checkpoint trùng nhau.
-- Có thể dùng script hỗ trợ kiểm tra, nhưng mọi script phải nằm trong `.claude\screens`.
-- Đọc lại file sau khi sửa và xác minh các import/reference liên quan.
-- Cập nhật trạng thái tiến độ ngắn gọn trong checkpoint thuộc `.claude\screens` khi cần tiếp tục công việc.
-- Khi gặp blocker, hoàn thiện phần độc lập có thể làm bằng mock data và ghi rõ phần bị giới hạn.
+Khảo sát **từng HTML mock và artifact** trong `.claude\screens`, không chỉ đọc tên file hoặc chọn vài màn hình đại diện.
 
-## 9. NGHIỆM THU VÀ BÁO CÁO
+### 3.2. Thông tin cần xác định với mỗi màn hình
 
-Trạng thái của từng màn hình và kiểm thử phải phân biệt rõ:
+| STT | Thông tin | Mô tả |
+|-----|-----------|--------|
+| 1 | Screen ID, context, section | Định danh chính xác theo quy ước |
+| 2 | Module path nguồn | Đường dẫn file HTML nguồn |
+| 3 | Chức năng, mục tiêu | Mục đích nghiệp vụ |
+| 4 | Bố cục, phân cấp | Layout và hierarchy |
+| 5 | KPI, bảng, chart, form | Các thành phần UI |
+| 6 | Tabs, modal, drawer | Presentation modes |
+| 7 | Hành động, trạng thái | Interactions |
+| 8 | Dữ liệu vào/ra | Data model |
+| 9 | Quan hệ màn hình | Navigation flow |
+| 10 | Component dùng chung | Reusable elements |
+| 11 | Điểm cần giữ/tái thiết kế | Finora adaptation |
+| 12 | Mapping Vue module | Module path đích |
+| 13 | Trạng thái chuyển đổi | Status |
 
-- `PASS`: có bằng chứng đạt tiêu chí.
-- `FAIL`: đã kiểm tra và phát hiện lỗi.
-- `BLOCKED`: không thể tiếp tục do blocker xác định được.
-- `NOT TESTED`: chưa thực hiện được kiểm tra tương ứng.
+### 3.3. Đếm số lượng
 
-Báo cáo cuối phải ngắn gọn, có bằng chứng và nêu rõ:
+Xác định tổng số HTML thực tế và danh sách Screen ID từ artifact được phép đọc. **Con số ~75 là mục tiêu dự kiến, không phải lý do tự thêm hoặc bỏ màn hình.** Nếu số lượng thực tế khác, ghi nhận chênh lệch.
 
-1. Tổng Screen ID xác minh được; số đã triển khai, PASS, FAIL, BLOCKED và NOT TESTED.
-2. Trạng thái Tree Navigation, Workspace Tabs, routing và các luồng nghiệp vụ.
-3. Kết quả build, TypeScript, i18n và runtime nếu đã thực sự kiểm tra.
-4. Những lỗi hoặc giới hạn còn lại.
-5. Đường dẫn checkpoint nếu có.
-6. Xác nhận mọi thay đổi chỉ nằm trong `.claude\screens`.
-7. Xác nhận dữ liệu sử dụng là mock data và prototype chưa tích hợp vào ứng dụng chính.
+---
 
-**LỆNH THỰC THI:** Bắt đầu làm việc trực tiếp trong `.claude\screens`, ưu tiên hoàn thiện sản phẩm prototype có thể tương tác, sau đó triển khai và kiểm tra toàn bộ màn hình có thể xác minh. Không chỉ lập kế hoạch; không truy tìm backend; không sửa code production; không vi phạm quy tắc đặt tên Vue hoặc khai báo kiểu TypeScript.
+## 4. FINORA LÀ CHUẨN THIẾT KẾ
+
+### 4.1. Đọc Finora trực tiếp
+
+Đọc file nguồn (không phụ thuộc localhost hoặc trạng thái trình duyệt):
+
+```
+.claude\screens\template\finora_portfolio_all_tabs_prototype_v3.html
+```
+
+### 4.2. Hai khía cạnh cần kế thừa
+
+**A. Layout và Design System:**
+- Application shell, sidebar, header
+- Tree Navigation
+- Workspace Tabs
+- In-page Tabs
+- Typography, spacing, màu sắc
+- Bảng, biểu mẫu, modal, responsive
+
+**B. Tư duy trình bày dữ liệu tài chính:**
+- Cách tổ chức KPI và chỉ số tổng hợp
+- Cách bố trí bảng số liệu
+- Cách chọn loại biểu đồ phù hợp
+- Cách thể hiện trục, đơn vị, legend, tooltip
+- Cách kết hợp chart với KPI và bảng chi tiết
+- Màu trạng thái: xanh (positive), đỏ (negative), vàng (warning)
+- Phân cấp thông tin: tổng quan → chi tiết
+
+### 4.3. Lưu ý
+
+- **Không ép mọi màn hình** thành cùng bố cục nội dung
+- **Không thêm chart trang trí** nếu mục tiêu nghiệp vụ không cần
+- **Không sao chép** cùng chart sang mọi màn hình
+- Mỗi màn hình phải phù hợp với **chức năng riêng**, đồng thời tận dụng **mẫu trình bày Finora**
+
+---
+
+## 5. MỘT VUE.JS APPLICATION DUY NHẤT
+
+### 5.1. Mở rộng prototype hiện có
+
+Không tạo ứng dụng độc lập cho mỗi màn hình. Mở rộng Vue prototype trong `prototype`.
+
+### 5.2. Các thành phần bắt buộc
+
+| Thành phần | Mô tả |
+|------------|--------|
+| Application Shell | Theo Finora |
+| Tree Navigation | Theo nhóm nghiệp vụ |
+| Workspace Tabs | Quản lý màn hình đang mở |
+| In-page Tabs | Nội dung trong màn hình |
+| Screen Registry | Ánh xạ Screen ID |
+| Vue Router | Routing tương thích |
+| Vue Screen Modules | Từng màn hình |
+| Shared UI Components | Reusable components |
+| Mock Services | Data adapters |
+| State Management | Pinia/Context |
+| TypeScript Types | Kiểu dữ liệu |
+| i18n | Tiếng Việt/Anh |
+
+### 5.3. Phân biệt ba lớp điều hướng
+
+| Lớp | Trách nhiệm |
+|------|--------------|
+| Tree Navigation | Tìm và mở chức năng |
+| Workspace Tabs | Chuyển đổi màn hình đang mở |
+| In-page Tabs | Chuyển đổi nội dung trong màn hình |
+
+### 5.4. Yêu cầu
+
+- Mỗi màn hình tích hợp vào cùng shell bằng Vue component
+- Dùng dynamic import hoặc cơ chế phù hợp
+- **Không dùng iframe** thay thế chuyển HTML sang Vue
+- Các màn hình liên quan truyền dữ liệu nhất quán
+- **Không tạo hàng loạt** component chỉ thay tiêu đề
+- **Không dùng placeholder** để giả vờ hoàn thành
+- **Không nhồi** toàn bộ ứng dụng vào một component
+
+---
+
+## 6. UI LIBRARY FIRST — HẠN CHẾ CSS TỰ VIẾT
+
+### 6.1. Thứ tự ưu tiên
+
+```
+TÁI SỬ DỤNG LIBRARY
+→ CẤU HÌNH THEME
+→ DÙNG SHARED COMPONENT
+→ VIẾT COMPONENT RIÊNG KHI CẦN
+→ CSS TÙY CHỈNH CHO PHẦN ĐẶC THÙ
+```
+
+### 6.2. Thành phần cần ưu tiên dùng thư viện
+
+| Loại | Ví dụ |
+|------|-------|
+| DataTable | PrimeVue, Element Plus, Naive UI, Vuetify |
+| Input/Select | Form components từ UI library |
+| Date picker | Date picker từ thư viện |
+| Tabs/Toolbar | Tab và menu components |
+| Modal/Drawer | Dialog components |
+| Tooltip/Notification | Toast, tooltip components |
+| Form validation | Validation từ thư viện |
+| Icons | Icon library |
+| Charts | ECharts, Chart.js, ApexCharts |
+| Loading/Skeleton | Loading states |
+
+*Tên thư viện chỉ là tham khảo, không yêu cầu cài tất cả.*
+
+### 6.3. Cấm
+
+- **Không tự viết lại** table, form, button, dropdown, tabs hoặc modal nếu thư viện đã cung cấp
+- **Không tạo CSS framework riêng**
+- **Không dành phần lớn thời gian** căn chỉnh thủ công component phổ biến
+- Nếu môi trường không có thư viện phù hợp, **nêu rõ giới hạn**
+
+---
+
+## 7. TYPESCRIPT — KHAI BÁO KIỂU BẮT BUỘC
+
+### 7.1. Yêu cầu
+
+| Đối tượng | Yêu cầu |
+|-----------|----------|
+| Biến, tham số, return | Khai báo kiểu |
+| Props, emits | Định nghĩa interface |
+| State, handlers | Kiểu tường minh |
+| Mock data, services | Type/interface cụ thể |
+| Generic | Sử dụng khi phù hợp |
+
+### 7.2. Xử lý khi chưa biết kiểu
+
+- Nếu không xác định được kiểu phù hợp: dùng `any` tường minh
+- Không bỏ khai báo kiểu vì chưa biết
+- Không dùng `@ts-ignore`
+- Không dùng `any` tùy tiện khi đã biết kiểu
+
+### 7.3. Nhất quán
+
+Kiểu phải nhất quán giữa UI, state và mock services. Kiểm tra TypeScript khi môi trường cho phép. Nếu chưa chạy được, ghi `NOT TESTED`.
+
+---
+
+## 8. MOCK DATA FIRST
+
+### 8.1. Nguyên tắc
+
+- Tái sử dụng mock data và fixtures đã có
+- Tạo mock data có cấu trúc khi cần
+- **Gắn nhãn `MOCK`** cho dữ liệu giả lập
+- Tách dữ liệu và xử lý mock khỏi UI khi phù hợp
+- **Không truy tìm** backend, API, `uk.fn` hoặc database
+
+### 8.2. Thiết kế Data Adapter
+
+Thiết kế adapter để về sau có thể thay mock bằng API thật mà không phải viết lại toàn bộ UI. Không triển khai backend trong task này.
+
+### 8.3. Mô phỏng hành vi
+
+- Tìm kiếm, lọc, sắp xếp, phân trang
+- Xem chi tiết, tạo, sửa, lưu, hủy
+- Chuyển trạng thái
+- Loading, empty, error, validation states
+
+---
+
+## 9. QUY TRÌNH MIGRATION
+
+### 9.1. Chu trình thực hiện
+
+```
+INVENTORY
+→ READ SOURCE
+→ ANALYZE FUNCTION
+→ REDESIGN WITH FINORA
+→ IMPLEMENT VUE MODULE
+→ REGISTER (Registry/Router)
+→ CONNECT MOCK DATA
+→ TEST
+→ READ BACK
+→ UPDATE STATUS
+```
+
+### 9.2. Bắt đầu
+
+Bắt đầu bằng **vertical slice có thể sử dụng** để kiểm chứng:
+- Application shell
+- UI library
+- Module loading
+- Registry
+- Routing
+- State
+- Mock data
+
+Sau đó tiếp tục toàn bộ màn hình còn lại.
+
+### 9.3. Triển khai mỗi màn hình
+
+1. Đọc HTML nguồn và artifact liên quan
+2. Xác định Screen ID, module path đúng
+3. Áp dụng Finora pattern phù hợp
+4. Implement Vue component
+5. Đăng ký vào registry/router
+6. Kết nối mock data
+7. Kiểm thử
+
+---
+
+## 10. XÓA HTML MOCK CŨ
+
+### 10.1. Điều kiện xóa
+
+Trước khi xóa từng HTML, xác minh:
+
+| STT | Điều kiện | Kiểm tra |
+|-----|-----------|----------|
+| 1 | Có mapping Vue thay thế | Đã đăng ký |
+| 2 | Nội dung và chức năng chính đã chuyển | Kiểm tra UI |
+| 3 | Vue module truy cập được | Route hoạt động |
+| 4 | Import/tài nguyên không phụ thuộc HTML cũ | Kiểm tra references |
+| 5 | Kiểm thử cần thiết đã thực hiện | Test results |
+| 6 | Không lỗi nghiêm trọng | Không có critical issues |
+
+### 10.2. Không xóa
+
+- Finora template
+- `SPEC.md`, `domain/design.md`, `entity/design.md`
+- `i18n/vi.json`, `i18n/en.json`
+- Wireframe và artifact còn cần
+- File Vue, TypeScript, mock data cần thiết
+- Entry point chạy ứng dụng
+- Bất kỳ file nào **bên ngoài `.claude\screens`**
+
+### 10.3. Sau khi xóa
+
+Kiểm tra lại toàn bộ import, mapping và ứng dụng để phát hiện **tham chiếu bị hỏng**.
+
+---
+
+## 11. KIỂM THỬ VÀ TIÊU CHÍ NGHIỆM THU
+
+### 11.1. Nhóm kiểm thử
+
+| Nhóm | Nội dung |
+|------|----------|
+| Screen coverage | Mapping và screen count |
+| Architecture | Shell, UI library, module loading |
+| Naming | Screen ID, file naming |
+| Registry/Routing | Module loading, navigation |
+| Finora consistency | Layout, colors, spacing |
+| Functional | Forms, buttons, modals, validation |
+| TypeScript | Type declarations |
+| Mock data | Structure, consistency |
+| i18n | Vietnamese/English |
+| Responsive | Layout, tables, content |
+| Charts/KPI | Consistency |
+| Integration | Cross-screen navigation |
+| Regression | Shared components |
+| Cleanup | HTML deletion |
+
+### 11.2. Trạng thái kiểm thử
+
+| Status | Ý nghĩa |
+|--------|---------|
+| `PASS` | Có bằng chứng đã kiểm tra và đạt |
+| `FAIL` | Đã kiểm tra và phát hiện lỗi |
+| `BLOCKED` | Có blocker xác định được |
+| `NOT TESTED` | Chưa thực hiện kiểm tra |
+
+### 11.3. Xác nhận
+
+Không tuyên bố build, browser, runtime, screenshot thành công **nếu chưa thực sự kiểm tra**.
+
+---
+
+## 12. CHECKPOINT VÀ HANDOFF — TIẾP TỤC QUA NHIỀU PHIÊN
+
+### 12.1. Checkpoint chính
+
+**Đường dẫn:** `.claude\screens\prototype\MIGRATION_CHECKPOINT.md`
+
+**Cập nhật khi:**
+- Bắt đầu phiên mới
+- Kết thúc phiên làm việc
+- Hoàn thành milestone quan trọng
+- Phát hiện blocker
+
+### 12.2. Nội dung checkpoint
+
+```markdown
+# Migration Checkpoint
+
+## Trạng thái tổng thể
+[Trạng thái: IN_PROGRESS / BLOCKED / COMPLETE]
+
+## Đường dẫn Master Task
+`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\tasks\MIGRATE_TO_VUEJS_COMPLETE_SCREEN_PROTOTYPE.md`
+
+## Inventory
+- Tổng số HTML: [số]
+- Tổng số Screen ID: [số]
+- Đã hoàn thành: [số]
+- Đang triển khai: [số]
+- Chưa bắt đầu: [số]
+
+## Danh sách đã hoàn thành
+| Screen ID | Module Path | Status |
+|-----------|-------------|--------|
+| ACC001A | view/acc/001/a | PASS |
+
+## Mapping đã xác minh / UNVERIFIED
+[List]
+
+## File đã tạo/sửa
+[List đường dẫn]
+
+## File đã xóa
+[List đường dẫn]
+
+## UI Library
+[Tên thư viện đang sử dụng]
+
+## Kiểm thử
+- Build: [PASS/FAIL/NOT TESTED]
+- TypeScript: [PASS/FAIL/NOT TESTED]
+- Runtime: [PASS/FAIL/NOT TESTED]
+
+## Lỗi còn tồn tại
+[List]
+
+## HTML đã xóa
+[List]
+
+## HTML chưa xóa
+[List + Lý do]
+
+## Bước tiếp theo
+[Bước cụ thể cần làm]
+
+## Quy tắc cần nhớ khi tiếp tục
+[Quy tắc quan trọng]
+```
+
+### 12.3. Khi sắp hết token/đổi phiên
+
+**Phải làm:**
+
+1. Hoàn tất thao tác đang thực hiện hoặc dừng tại ranh giới an toàn
+2. Cập nhật checkpoint chính xác theo trạng thái file thực tế
+3. Ghi lại test đã chạy và kết quả
+4. Ghi rõ file còn dang dở và bước tiếp theo
+5. **Không đánh dấu `PASS`** cho việc chưa kiểm chứng
+6. **Không xóa HTML** nếu bản Vue chưa đạt tiêu chí
+
+**Không hứa chạy background.** Chỉ ghi trạng thái và hướng dẫn tiếp tục.
+
+### 12.4. Khi khởi động lại
+
+**Trình tự bắt buộc:**
+
+1. Đọc lại master task này
+2. Đọc `prototype\MIGRATION_CHECKPOINT.md`
+3. Kiểm tra nhanh file và trạng thái checkpoint chỉ ra
+4. Đối chiếu checkpoint với thực tế để tránh dùng thông tin lỗi thời
+5. **Tiếp tục từ công việc còn dang dở đầu tiên**
+6. Không khảo sát lại toàn bộ từ đầu
+7. Không hỏi người dùng chọn giai đoạn
+8. **Không chỉ trả lời bằng báo cáo; phải tiếp tục code**
+
+---
+
+## 13. BÁO CÁO CUỐI
+
+### 13.1. Nội dung báo cáo
+
+| Thông tin | Yêu cầu |
+|-----------|----------|
+| Tổng HTML nguồn khảo sát | Số lượng |
+| Tổng Screen ID xác minh | Số lượng |
+| Vue module đã triển khai | Số lượng |
+| PASS / FAIL / BLOCKED / NOT TESTED | Số lượng từng loại |
+| Application shell | Trạng thái |
+| Registry / Routing | Trạng thái |
+| UI Library | Tên và phạm vi CSS tự viết |
+| TypeScript | Kết quả nếu kiểm tra |
+| HTML đã xóa | Số lượng |
+| HTML còn giữ lại | Số lượng + Lý do |
+| Mapping UNVERIFIED | Danh sách |
+| Checkpoint | Đường dẫn |
+| Xác nhận phạm vi | Chỉ `.claude\screens` |
+| Xác nhận mock | Chưa kết nối backend |
+
+### 13.2. Xác nhận cuối
+
+```
+✓ Tất cả thay đổi nằm trong: .claude\screens
+✓ Prototype chưa kết nối backend thật
+✓ Prototype chưa được tích hợp vào production
+```
+
+---
+
+## 14. LỆNH THỰC THI
+
+**Bắt đầu làm việc trực tiếp trong `.claude\screens`.**
+
+**Ưu tiên:**
+1. Kiểm tra cấu trúc prototype hiện có
+2. Xác minh Screen ID và module paths từ HTML nguồn
+3. Hoàn thiện vertical slice có thể tương tác
+4. Triển khai các màn hình còn lại
+5. Kiểm thử toàn bộ
+6. Xóa HTML sau khi Vue đạt tiêu chí
+
+**Cấm:**
+- Không chỉ lập kế hoạch
+- Không truy tìm backend
+- Không sửa code production
+- Không vi phạm quy tắc Screen ID/module path
+- Không tự sáng tạo định danh
+
+---
+
+**Đường dẫn Master Task:**
+`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\tasks\MIGRATE_TO_VUEJS_COMPLETE_SCREEN_PROTOTYPE.md`
+
+**Đường dẫn Checkpoint:**
+`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens\prototype\MIGRATION_CHECKPOINT.md`

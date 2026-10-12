@@ -70,9 +70,23 @@
 
 <script lang="ts" setup>
 import {computed, ref} from 'vue'
+import {useRouter, useRoute} from 'vue-router'
 import {useWorkspaceStore} from '@/store/workspace'
 
+const router = useRouter()
+const route = useRoute()
 const workspaceStore = useWorkspaceStore()
+
+// Sync active tab with current route
+function getActiveTabFromRoute(): number {
+    const path = route.path
+    if (path.startsWith('/home')) return 1
+    if (path.startsWith('/portfolio')) return 2
+    if (path.startsWith('/securities')) return 3
+    if (path.startsWith('/orders')) return 4
+    if (path.startsWith('/accounts')) return 5
+    return 1
+}
 
 const tabs = ref([
     {id: 1, label: 'Trang chủ', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3', active: true, count: 0},
@@ -119,9 +133,10 @@ function activateTab(tabId: number) {
         5: '/accounts/balance'
     }
 
-    // In a real app, we'd use router.push here
-    // For prototype, we'll just log
-    console.log(`Navigating to ${routeMap[tabId]}`)
+    const targetRoute = routeMap[tabId]
+    if (targetRoute) {
+        router.push(targetRoute)
+    }
 }
 
 function newWorkspace() {

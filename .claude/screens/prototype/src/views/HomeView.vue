@@ -34,7 +34,8 @@
                     <div>
                         <p class="text-sm font-medium text-muted">Lợi nhuận tháng</p>
                         <p class="text-2xl font-bold text-success">+12.5%</p>
-                        <p class="text-xs text-success mt-1">↑ 3.1% so với mục tiêu</p</div>
+                        <p class="text-xs text-success mt-1">↑ 3.1% so với mục tiêu</p>>
+                    </div>
                     <div class="w-10 h-10 bg-success/10 rounded flex items-center justify-center text-success">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                              xmlns="http://www.w3.org/2000/svg">

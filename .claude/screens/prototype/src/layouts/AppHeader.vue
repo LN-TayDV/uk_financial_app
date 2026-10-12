@@ -83,17 +83,13 @@
 <script lang="ts" setup>
 import {ref} from 'vue'
 import {useAuthStore} from '@/store/auth'
-import {useI18n} from 'vue-i18n'
 
 const authStore = useAuthStore()
-const {t, locale} = useI18n()
 
 const userName = ref(authStore.user?.name || 'Người dùng')
-const currentLanguage = ref(locale.value === 'vi' ? 'Tiếng Việt' : 'English')
+const currentLanguage = ref('Tiếng Việt')
 
 function changeLanguage(lang: string) {
-    // In a real app, this would call i18n.changeLanguage(lang)
-    // For prototype, we'll just update the display
     currentLanguage.value = lang === 'vi' ? 'Tiếng Việt' : 'English'
 }
 </script>

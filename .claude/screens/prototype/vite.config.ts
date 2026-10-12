@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import path from 'path'
 
 export default defineConfig({
+    base: '/',
     plugins: [vue()],
     resolve: {
         alias: {
@@ -11,18 +12,13 @@ export default defineConfig({
         }
     },
     server: {
-        port: 5173,
-        host: true
+        port: 5175,
+        host: true,
+        open: false
     },
     build: {
         outDir: 'dist',
         sourcemap: true
     },
-    css: {
-        preprocessorOptions: {
-            scss: {
-                additionalData: `@use "@/assets/styles/variables" as *;`
-            }
-        }
-    }
+    css: {}
 })

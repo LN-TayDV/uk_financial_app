@@ -56,34 +56,31 @@
 </template>
 
 <script lang="ts" setup>
-import {ref} from 'vue'
+import {onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 import {useAuthStore} from '@/store/auth'
 
 const router = useRouter()
 const authStore = useAuthStore()
 
-const isLoading = ref(false)
-const credentials = ref({
-    email: 'nguyenvana@example.com',
-    password: 'password'
+// For prototype: redirect if already authenticated
+onMounted(() => {
+    if (authStore.isAuthenticated) {
+        router.push('/home')
+    }
 })
 
 async function handleLogin() {
-    isLoading.value = true
-    try {
-        await authStore.login(credentials.value)
-        router.push('/home')
-    } catch (error) {
-        console.error('Login failed:', error)
-    } finally {
-        isLoading.value = false
-    }
+    // For prototype, just redirect
+    router.push('/home')
 }
 </script>
 
 <style scoped>
 .login {
+    position: fixed;
+    inset: 0;
     background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg) 100%);
+    z-index: 9999;
 }
 </style>
