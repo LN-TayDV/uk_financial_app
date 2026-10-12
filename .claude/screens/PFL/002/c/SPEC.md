@@ -337,7 +337,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 10 | TypeScript DTO interfaces present | PASS | §7.1–7.4 (4 interfaces) |
 | 11 | State Machine present (≥3 states) | PASS | §9: 7 states (canonical domain §7) |
 | 12 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 29 keys `pfl002c_*` (vi/en paired) |
+| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 32 keys `PFL002C_N` (vi/en paired) |
 | 14 | §14 Liên kết (back links) | PASS | §14: PFL-002a, PFL-002b, domain, entity |
 
 **Checklist Result: 14/14 PASS**
@@ -363,6 +363,8 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## 13. I18N Keys
 
+> **Convention (verified 2026-10-12):** numeric registry `PFL002C_N` (N = 1..32). Flat keys in `i18n/vi.json` + `i18n/en.json`; HTML wireframe embeds the identical registry as its `i18nData` service (authoritative consumer). All UI text rendered via `i18nGetText('PFL002C_N')` / `data-i18n` / `data-i18n-aria` attributes — no hardcoded user-facing strings.
+
 ### vi.json
 
 | Key | Vietnamese | Notes |
@@ -370,7 +372,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002C_1` | Vị thế | Tab header |
 | `PFL002C_2` | Thêm Vị thế | Primary button |
 | `PFL002C_3` | Mã | Filter input |
-| `PFL002C_4` | Sắp xếp | Filter dropdown |
+| `PFL002C_4` | Sắp xếp | Sort dropdown label |
 | `PFL002C_5` | Tất cả | Gain filter option |
 | `PFL002C_6` | Lãi | Gain filter option |
 | `PFL002C_7` | Lỗ | Gain filter option |
@@ -391,11 +393,14 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002C_22` | Tổng Lãi/Lỗ | Summary bar |
 | `PFL002C_23` | % tổng | Summary bar |
 | `PFL002C_24` | Số vị thế | Summary bar |
-| `PFL002C_25` | Chưa có position nào | Empty state |
-| `PFL002C_26` | Thêm position | Empty state action |
+| `PFL002C_25` | Chưa có vị thế nào | Empty state |
+| `PFL002C_26` | Thêm vị thế | Empty state action |
 | `PFL002C_27` | Đã xảy ra lỗi khi tải. Thử lại? | Error |
-| `PFL002C_28` | Đang tải... | Loading |
-| `PFL002C_29` | Đang cập nhật giá... | Price fetch loading |
+| `PFL002C_28` | Đang tải... | Loading status |
+| `PFL002C_29` | Đang cập nhật giá... | Price fetch loading (spinner title) |
+| `PFL002C_30` | Hành động | Table column (row actions) |
+| `PFL002C_31` | đ | Currency symbol (money display) |
+| `PFL002C_32` | Thử lại | Retry button (error state) |
 
 ### en.json
 
@@ -404,7 +409,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002C_1` | Positions | Tab header |
 | `PFL002C_2` | Add Position | Primary button |
 | `PFL002C_3` | Symbol | Filter input |
-| `PFL002C_4` | Sort | Filter dropdown |
+| `PFL002C_4` | Sort | Sort dropdown label |
 | `PFL002C_5` | All | Gain filter option |
 | `PFL002C_6` | Gain | Gain filter option |
 | `PFL002C_7` | Loss | Gain filter option |
@@ -428,10 +433,13 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002C_25` | No positions yet | Empty state |
 | `PFL002C_26` | Add position | Empty state action |
 | `PFL002C_27` | Failed to load. Retry? | Error |
-| `PFL002C_28` | Loading... | Loading |
-| `PFL002C_29` | Updating prices... | Price fetch loading |
+| `PFL002C_28` | Loading... | Loading status |
+| `PFL002C_29` | Updating prices... | Price fetch loading (spinner title) |
+| `PFL002C_30` | Action | Table column (row actions) |
+| `PFL002C_31` | VND | Currency code (money display) |
+| `PFL002C_32` | Retry | Retry button (error state) |
 
-**Total: 29 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+**Total: 32 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 
 ---
 

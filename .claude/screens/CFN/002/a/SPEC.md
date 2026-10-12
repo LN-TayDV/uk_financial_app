@@ -431,32 +431,57 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §13. I18N keys
 
-| Key | Label |
-|---|---|
-|CFN002_1|Dư địa covenant|
-| CFN002_2 | Xuất |
-|CFN002_3|Giải thích|
-| CFN002_4 | Trung tâm phân tích |
-| CFN002_5 | Cài đặt WACC |
-| CFN002_6 | Giá trị |
-|CFN002_7|Độ mịn · Dải kỳ|
-| CFN002_8 | Bảng |
-|CFN002_9|Biểu đồ|
-| CFN002_10 | Có |
-|CFN002_11|Phương pháp|
-|CFN002_12|Danh sách|
-| CFN002_13 | Tải |
-| CFN002_14 | Thử lại |
-| CFN002_15 | Đóng |
-| CFN002_16 | Đang tải... |
-| CFN002_17 | Không có dữ liệu |
-| CFN002_18 | Đã xảy ra lỗi |
+> **Migrated 2026-10-12:** legacy semantic registry (`fields`/`messages`) replaced with numeric registry `CFN002_{N}` (singleton prefix rule). Keys + values now match the wireframe `cfn-002.html` embedded registry exactly.
 
-**§13 total: 18 keys. Format: `{BC}_{N}`. Status: PASS.**
+| Key | Vietnamese | English |
+|---|---|---|
+| CFN002_1 | Đánh giá Sức khỏe Tài chính (Z-Score) | Financial Health Assessment (Z-Score) |
+| CFN002_2 | Z-Score | Z-Score |
+| CFN002_3 | Dư địa covenant | Covenant Headroom |
+| CFN002_4 | Dải kỳ | Range |
+| CFN002_5 | 12 quý | 12 Quarters |
+| CFN002_6 | 8 quý | 8 Quarters |
+| CFN002_7 | 4 quý | 4 Quarters |
+| CFN002_8 | Xuất Excel | Export Excel |
+| CFN002_9 | Giải thích | Explain |
+| CFN002_10 | TS Hub | TS Hub |
+| CFN002_11 | SET-CFN-02 | SET-CFN-02 |
+| CFN002_12 | Điểm Z | Z Score |
+| CFN002_13 | Vùng rủi ro | Risk Zone |
+| CFN002_14 | An toàn | Safe |
+| CFN002_15 | Cảnh báo | Warning |
+| CFN002_16 | Nguy hiểm | Danger |
+| CFN002_17 | Kỳ | Period |
+| CFN002_18 | Thành phần | Component |
+| CFN002_19 | Hệ số | Coefficient |
+| CFN002_20 | Giá trị | Value |
+| CFN002_21 | Đóng góp | Contribution |
+| CFN002_22 | X1 — Vốn lưu / Tổng tài sản | X1 — Working Capital / Total Assets |
+| CFN002_23 | X2 — Lợi nhuận giữ lại / Tổng tài sản | X2 — Retained Earnings / Total Assets |
+| CFN002_24 | X3 — EBIT / Tổng tài sản | X3 — EBIT / Total Assets |
+| CFN002_25 | X4 — Giá trị thị trường / Tổng nợ | X4 — Market Value / Total Debt |
+| CFN002_26 | X5 — Doanh thu / Tổng tài sản | X5 — Revenue / Total Assets |
+| CFN002_27 | Bộ trọng số | Weighting Scheme |
+| CFN002_28 | Altman gốc | Original Altman |
+| CFN002_29 | Điều chỉnh VN | VN Adjusted |
+| CFN002_30 | Khả năng trả lãi (ICR) | Interest Coverage (ICR) |
+| CFN002_31 | Nợ / EBITDA | Debt / EBITDA |
+| CFN002_32 | DSCR | DSCR |
+| CFN002_33 | Nợ ròng / EBITDA | Net Debt / EBITDA |
+| CFN002_34 | Ngưỡng | Threshold |
+| CFN002_35 | % còn tới ngưỡng | Headroom % |
+| CFN002_36 | Z theo kỳ | Z by Period |
+| CFN002_37 | Thiếu chỉ tiêu BCTC cho Z-Score. | Missing financial-statement items for Z-Score. |
+| CFN002_38 | Nháp | Draft |
+| CFN002_39 | Đang tải... | Loading... |
+| CFN002_40 | Không có dữ liệu | No data |
+| CFN002_41 | Đã xảy ra lỗi | An error occurred |
+| CFN002_42 | Thử lại | Retry |
+| CFN002_43 | Đang xuất... | Exporting... |
+| CFN002_44 | Đã xuất thành công | Export successful |
+| CFN002_45 | Công thức Z-Score | Z-Score Formula |
 
----
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CFN-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CFN002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 45 keys. Format: `CFN002_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

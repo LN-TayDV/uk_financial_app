@@ -255,18 +255,19 @@ interface RefreshResult {
 - [x] **Data Lineage** — produces for HOM-001, DATA-01; consumes CAS-101, BCTC BC-3; cross-checks CAS-003 (PASS)
 - [x] **Screen Traceability** — §6.1 with 27 items (PASS)
 - [x] **Algorithm Index** — §10 with ALGO-CAS-001 through ALGO-CAS-004 (PASS)
+- [x] **I18N** — §6.3 numeric registry `CAS001_N`, vi+en parity (36 keys), HTML wired via getText (PASS)
 
 ### §6.3 I18N Key Coverage
 
-| Key Prefix | Coverage |
-|---|---|
-| `cas_001_` | All screen labels, KPI names, column headers, button labels |
-| `cf_dashboard_` | Section headers, empty state messages |
-| `cf_position_` | API field labels, error messages |
-| `cf_source_` | NguonSo badge labels (IMPORT, FEED) |
-| `cf_ratio_` | Ratio display labels and unit |
-| `common_date_` | Date format labels |
-| `common_action_` | Common action labels (refresh, export) |
+**Convention (verified):** flat numeric registry `CAS001_N` in `i18n/vi.json` + `i18n/en.json` — NOT `xxx_000_` snake_case, NOT legacy semantic (`fields`/`messages`), NOT shared `common_*`/`cf_*` prefixes (singleton prefix rule). HTML wireframe embeds identical vi+en blocks; all labels render via `i18n.getText('CAS001_N')`.
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `CAS001_` | CAS001_1..CAS001_36 (dashboard title, bank account / cash fund / add tabs, KPI labels total-available / net-cash-flow-YTD / quick-ratio / cash-ratio, allocation-by-bank + weekly in/out chart titles, refresh / export-excel / data-source / view-forecast actions, currency / from-date / to-date filters, transaction table columns date / description / inflow / outflow / balance / reconciliation / action / data-source, no-bank-account empty state + configure CTA, no-transactions state, feed-error state, loading state, recent-transactions title, apply filter, week axis, pagination total / transactions / page) | 36 |
+
+**36 keys** total — `CAS001_1` … `CAS001_36`.
+
+**Traceability:** `CAS001_5/6/7/8` → TongSoDuKhaDung/DongTienThuanLuyKe/HeSoThanhToanNhanh/HeSoTienMat VOs; `CAS001_2/3/4` → TaiKhoanNH aggregate; `CAS001_15/16/17` → BoLocTienTe VO; `CAS001_18..22` → Transaction entity fields; `CAS001_25/26/27/28` → domain states EMPTY / NO_DATA / FEED_ERROR.
 
 ## §10 Service Algorithm Index
 

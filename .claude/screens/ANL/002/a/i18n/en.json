@@ -48,6 +48,8 @@
         "ANL002_44": "View Drift",
         "ANL002_45": "View Trades",
         "ANL002_46": "Confirm",
-        "ANL002_47": "Done"
+        "ANL002_47": "Done",
+        "ANL002_48": "In development",
+        "ANL002_49": "An error occurred while loading rebalance data."
     }
 }

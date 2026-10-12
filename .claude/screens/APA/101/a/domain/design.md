@@ -348,6 +348,7 @@ GET  /api/v1/aging-buckets   → AgingBucketDto[] (readonly catalog)
 | 10 | Data Lineage — produces for APA-001, APA-002, APA-003 (no upstream dependencies) | PASS |
 | 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.5 | PASS |
 | 12 | Algorithm Index — §10 with ALGO-APA-012 through ALGO-APA-014 | PASS |
+| 13 | I18N — 53 keys `APA101_N`, vi/en parity, aligned to wireframe registry | PASS |
 
 ## §6.2 Domain Traceability Summary
 
@@ -359,19 +360,22 @@ GET  /api/v1/aging-buckets   → AgingBucketDto[] (readonly catalog)
 
 ## §6.3 I18N Key Coverage
 
-| Prefix | Keys | Count |
-|---|---|---|
-| `apa_101_` | title | 1 |
-| `apa_101_tab_` | partnerLimits, agingStandard | 2 |
-| `apa_101_btn_` | addPartner, import, save, cancel, edit, delete | 6 |
-| `apa_101_column_` | name, type, creditLimit, paymentDays, discountRate, warningPct | 6 |
-| `apa_101_field_` | name, creditLimit, paymentDays, earlyDiscountRate, warningPct | 5 |
-| `apa_101_bucket_` | label, minDays, maxDays (READONLY) | 3 |
-| `apa_101_type_` | customer, supplier | 2 |
-| `apa_101_validation_` | creditLimitPositive, paymentDaysRange, nameUnique | 3 |
-| `apa_101_empty_` | noPartners | 1 |
-| `apa_101_error_` | load error | 1 |
-| **Total** | | **30 keys** |
+> **Convention (verified against `i18n/vi.json` + `i18n/en.json` and wireframe `apa-101.html`):** flat registry, prefix `APA101_`, numeric suffix `_{N}` — NOT `apa_101_` snake_case. Values aligned to the wireframe embedded registry in the 2026-10-12 rework (previously misaligned).
+
+| Range | Keys | Content | Count |
+|---|---|---|---|
+| `APA101_1`–`APA101_6` | screen title, Add Partner / Import Master / Partner Limits / Aging Standard tabs, search placeholder | 6 |
+| `APA101_7`–`APA101_15` | partner list title + table columns (partner, type, credit limit, payment terms, days unit, early discount %, warning %, action) | 9 |
+| `APA101_16`–`APA101_17` | row actions (edit, register) | 2 |
+| `APA101_18`–`APA101_26` | partner form (title, name, type, credit limit, payment terms, early discount rate, warning threshold, save, cancel) | 9 |
+| `APA101_27`–`APA101_31` | aging bucket chips (current, 1–30, 31–60, 61–90, 90+) | 5 |
+| `APA101_32`–`APA101_35` | aging standard columns (bucket id, label, days, readonly notice) | 4 |
+| `APA101_36`–`APA101_38` | empty state, load error, retry | 3 |
+| `APA101_39`–`APA101_43` | validation messages (name required, limit>0, terms 1–365, rate 0–100%, warning 50–100%) | 5 |
+| `APA101_44`–`APA101_48` | success toasts (added, updated), partner types (customer, supplier), generic error | 5 |
+| `APA101_49`–`APA101_52` | delete flow (delete, confirm, deleted toast, unique name error) | 4 |
+| `APA101_53` | in-development notice (Import Master toast) | 1 |
+| **Total** | | **53 keys** |
 
 ## §6.3 ORD Fee Calculation Verification
 

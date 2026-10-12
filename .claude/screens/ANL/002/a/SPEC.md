@@ -501,7 +501,7 @@ INITIAL ─[portfolio selected]─→ LOADING ─[GET /rebalance]─→ LOADED (
 |---|---|---|---|
 | 1 | CSS tokens: `--uk-app-*` design tokens | PASS | §4.3 wireframe uses design tokens |
 | 2 | CSS header comment: screen type · pattern · density · anchor | PASS | §4.1 specifies S3 / R-fin-L-08 / D2 / rebalanceWorkflow |
-| 3 | I18N service: `i18n.getText('ANL002_*')` + keys | PASS | §13 has 45 keys `ANL002_N` |
+| 3 | I18N service: `i18n.getText('ANL002_*')` + keys | PASS | §13 has 49 keys `ANL002_N` |
 | 4 | 5-layer architecture: I18N → DomainDataSource → DialogService → MockService → ComponentFactory | FAIL | Architecture layer not implemented in FE codegen; requires manual implementation |
 | 5 | State machine: INITIAL → LOADING → LOADED → DIRTY → SUBMITTING → TRADED/ERROR | PASS | §9 state machine with 9 states |
 | 6 | Skeleton loaders: drift cards + tables | PASS | §8 loadingSkeleton for KPI cards + tables |
@@ -598,10 +598,10 @@ Each proposed trade follows from: overweight sector → sell to reduce exposure;
 | ANL002_45 | Xem Trades | View Trades | Stepper label |
 | ANL002_46 | Xác nhận | Confirm | Stepper label |
 | ANL002_47 | Xong | Done | Success button |
+| ANL002_48 | Đang phát triển | In development | Toast suffix for unimplemented actions |
+| ANL002_49 | Đã xảy ra lỗi khi tải dữ liệu rebalance. | An error occurred while loading rebalance data. | Error banner |
 
-**§13 total: 47 keys. Format: `ANL002_{N}`. vi/en parity: PASS. Status: PASS (2026-01-14 fix).**
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của ANL-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `ANL002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 49 keys. Format: `ANL002_{N}`. vi/en parity: PASS. Status: PASS (2026-10-12 rework).**
 
 ## §14 Liên kết
 

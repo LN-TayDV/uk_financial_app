@@ -280,20 +280,19 @@ interface HomeAlertPayload {
 - [x] **Data Lineage** — consumes CAS-001 (opening balance), CAS-102 (scenario), AR/AP schedules, DATA-05 (PASS)
 - [x] **Screen Traceability** — §6.1 with 35 items (PASS)
 - [x] **Algorithm Index** — §10 with ALGO-CAS-005 through ALGO-CAS-008 (PASS)
+- [x] **I18N** — §6.3 numeric registry `CAS002_N`, vi+en parity (47 keys), HTML wired via getText (PASS)
 
 ### §6.3 I18N Key Coverage
 
-| Key Prefix | Coverage |
-|---|---|
-| `cas_002_` | All screen labels, column headers, button labels |
-| `cf_forecast_` | Forecast-specific labels, scenario terms |
-| `cf_scenario_` | Scenario dropdown and form labels |
-| `cf_horizon_` | Horizon selector labels |
-| `cf_lock_` | Lock/unlock action labels |
-| `cf_alert_` | E2 alert labels and payload fields |
-| `cf_compare_` | Compare view labels |
-| `common_action_` | Common action labels (run, save, lock, unlock) |
-| `common_status_` | Lock status labels |
+**Convention (verified):** flat numeric registry `CAS002_N` in `i18n/vi.json` + `i18n/en.json` — NOT `xxx_000_` snake_case, NOT legacy semantic (`fields`/`messages`), NOT shared `common_*`/`cf_*` prefixes (singleton prefix rule). HTML wireframe embeds identical vi+en blocks; all labels render via `i18n.getText('CAS002_N')`.
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `CAS002_` | CAS002_1..CAS002_47 (screen title, forecast period + scenario selectors, run/save/lock/unlock/compare/export actions, liquidity alert + breach date / max shortfall / safety threshold fields, APAR data + home badges, balance-threshold chart + scenario summary + 13-week forecast + actual 12-month tables, opening balance / total inflow / total outflow / closing balance KPIs, version + draft/live status, push-alert-to-home toggle, configure / explain / view-on-home / close actions, no-scenario empty state, missing AR/AP error state, below-threshold state, loading / retry, week/inflow/outflow/net/balance/month/total table columns) | 47 |
+
+**47 keys** total — `CAS002_1` … `CAS002_47`.
+
+**Traceability:** `CAS002_14..17` → SoDuDauKy/TongThuDuKien/TongChiDuKien/SoDuCuoiDuKien VOs; `CAS002_18/19/20` → NgayChamNguong/ThieuHutToiDa/NguongAnToan VOs; `CAS002_21/23/24/25` → LockStatus VO (DRAFT/LIVE/UNLOCK); `CAS002_22/29` → HomeAlertPayload (E2 event); `CAS002_31` → missing AR/AP precondition.
 
 ## §10 Service Algorithm Index
 

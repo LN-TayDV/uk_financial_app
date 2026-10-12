@@ -567,7 +567,7 @@ LOADING ─[error]─→ ERROR ─[retry]─→ LOADING
 | 7 | State Machine section present | PASS (§9) | §9 has 5 states |
 | 8 | State Machine has ≥3 states | PASS (5 states) | INITIAL/LOADING/LOADED/EMPTY/ERROR |
 | 9 | Damodaran BC mapping present | PASS (§12) | §12 has 6 mappings |
-| 10 | I18N keys section present | PASS (§13) | §13 has 29 keys |
+| 10 | I18N keys section present | PASS (§13) | §13 has 86 keys |
 | 11 | I18N keys use screen prefix (APA003_N) | PASS | Keys use APA003_ prefix |
 | 12 | Layout wireframe present | PASS (§4 with zones) | §4.3 wireframe with zones |
 | 13 | API endpoints present with DTO references | PASS (§7) | §7.1 has 13 endpoints |
@@ -586,41 +586,98 @@ LOADING ─[error]─→ ERROR ─[retry]─→ LOADING
 
 ## §13. I18N Keys
 
+> **Aligned 2026-10-12:** keys + values now match the wireframe `apa-003.html` embedded registry exactly (previously misaligned: i18n files assigned different meanings to the same numeric keys).
+
 | Key | Vietnamese | English |
 |---|---|---|
-| APA003_1 | Tổng thu tháng | Total Received This Month |
-| APA003_2 | Đã đối soát | Applied |
-| APA003_3 | Chưa đối soát | Unapplied |
-| APA003_4 | KH có nợ | Customers Owing |
-| APA003_5 | Phiếu thu | Receipts |
-| APA003_6 | Đối soát | Reconcile |
-| APA003_7 | Danh sách KH nợ | Customers Owing |
-| APA003_8 | Số phiếu | Receipt No |
-| APA003_9 | Khách hàng | Customer |
-| APA003_10 | Ngày | Date |
-| APA003_11 | Số tiền | Amount |
-| APA003_12 | CK sớm | Early Discount |
-| APA003_13 | Trạng thái | Status |
-| APA003_14 | Chưa đối soát | Unapplied |
-| APA003_15 | Đã đối soát | Applied |
-| APA003_16 | Một phần | Partial |
-| APA003_17 | Đã đóng | Closed |
-| APA003_18 | Tạo phiếu thu | Create Receipt |
-| APA003_19 | Tự động khớp | Auto Match |
-| APA003_20 | Áp dụng | Apply |
-| APA003_21 | Hoàn tác | Undo |
-| APA003_22 | Xóa nợ | Write Off |
-| APA003_23 | Hủy | Cancel |
-| APA003_24 | Hạch toán GL | GL Posting |
-| APA003_25 | Tìm kiếm KH... | Search Customer... |
-| APA003_26 | Số tiền mở | Open Amount |
-| APA003_27 | Số tiền áp dụng | Applied Amount |
-| APA003_28 | Số tiền chưa áp dụng | Unapplied Amount |
-| APA003_29 | Phương thức TT | Payment Method |
+| APA003_1 | Ghi nhận & Đối soát Thu | Receipt & Cash Application |
+| APA003_2 | Ghi nhận Thu | Record Receipt |
+| APA003_3 | Tạo phiếu thu | New Receipt |
+| APA003_4 | Phiếu thu | Receipt |
+| APA003_5 | Đối soát | Reconciliation |
+| APA003_6 | Danh sách KH nợ | Debtor List |
+| APA003_7 | Tổng thu tháng | Monthly Receipts |
+| APA003_8 | Đã đối soát | Applied |
+| APA003_9 | Chưa đối soát | Unapplied |
+| APA003_10 | KH có nợ | Customers with Debt |
+| APA003_11 | Số phiếu | Receipt No |
+| APA003_12 | Khách hàng | Customer |
+| APA003_13 | Ngày | Date |
+| APA003_14 | Số tiền | Amount |
+| APA003_15 | CK sớm | Early Discount |
+| APA003_16 | Trạng thái | Status |
+| APA003_17 | Hành động | Actions |
+| APA003_18 | Chi tiết | Details |
+| APA003_19 | Hành động | Actions |
+| APA003_20 | Tìm kiếm... | Search... |
+| APA003_21 | Ngày phiếu | Receipt Date |
+| APA003_22 | Phương thức TT | Payment Method |
+| APA003_23 | Tham chiếu | Reference |
+| APA003_24 | Ghi chú | Notes |
+| APA003_25 | Tổng tiền | Total Amount |
+| APA003_26 | Đã soát | Applied |
+| APA003_27 | Còn lại | Remaining |
+| APA003_28 | Hóa đơn mở | Open Invoices |
+| APA003_29 | Auto Match | Auto Match |
+| APA003_30 | Áp dụng đã chọn | Apply Selected |
+| APA003_31 | Chọn KH này | Select This Customer |
+| APA003_32 | Khách hàng nợ | Customers with Debt |
+| APA003_33 | Tổng nợ | Total Debt |
+| APA003_34 | Hạn mức | Credit Limit |
+| APA003_35 | % SD | % Used |
+| APA003_36 | Trạng thái | Status |
+| APA003_37 | Ghi nhận thu | Record Receipt |
+| APA003_38 | Sửa phiếu | Edit Receipt |
+| APA003_39 | Xóa phiếu | Delete Receipt |
+| APA003_40 | Lưu | Save |
+| APA003_41 | Hủy | Cancel |
+| APA003_42 | Phiếu thu: Tạo mới | Receipt: Create New |
+| APA003_43 | Phiếu thu: Chi tiết | Receipt: Details |
+| APA003_44 | Phiếu thu: Sửa | Receipt: Edit |
+| APA003_45 | Hóa đơn đã chọn | Selected Invoices |
+| APA003_46 | Auto Match — Tự động khớp với hóa đơn mở | Auto Match — Automatically match with open invoices |
+| APA003_47 | Số tiền khớp | Matched Amount |
+| APA003_48 | Số tiền phải lớn hơn 0 | Amount must be greater than 0 |
+| APA003_49 | Khách hàng không được để trống | Customer is required |
+| APA003_50 | Ngày phiếu không được trong tương lai | Receipt date cannot be in the future |
+| APA003_51 | Đã thêm phiếu thu thành công | Receipt added successfully |
+| APA003_52 | Đã cập nhật phiếu thu thành công | Receipt updated successfully |
+| APA003_53 | Đã hủy phiếu thu thành công | Receipt cancelled successfully |
+| APA003_54 | Đã đối soát thành công | Reconciliation successful |
+| APA003_55 | Bạn có chắc muốn hủy phiếu thu này? | Are you sure you want to cancel this receipt? |
+| APA003_56 | Hủy phiếu | Cancel Receipt |
+| APA003_57 | Đã đối soát | Applied |
+| APA003_58 | Chưa đối soát | Unapplied |
+| APA003_59 | Đã đóng | Closed |
+| APA003_60 | Tất cả | All |
+| APA003_61 | Tất cả KH | All Customers |
+| APA003_62 | Không có phiếu thu nào | No receipts |
+| APA003_63 | Không có KH nào có công nợ | No customers with outstanding debt |
+| APA003_64 | Không có hóa đơn mở cho KH này | No open invoices for this customer |
+| APA003_65 | Không tải được dữ liệu | Failed to load data |
+| APA003_66 | Thử lại | Retry |
+| APA003_67 | Đang tải... | Loading... |
+| APA003_68 | Ngày đáo hạn | Due Date |
+| APA003_69 | Số hóa đơn | Invoice Number |
+| APA003_70 | Số tiền còn mở | Open Amount |
+| APA003_71 | Ngày hóa đơn | Invoice Date |
+| APA003_72 | Số ngày quá hạn | Days Past Due |
+| APA003_73 | CK sớm khả dụng | Early Discount Available |
+| APA003_74 | An toàn | Within Limit |
+| APA003_75 | Cảnh báo | Warning |
+| APA003_76 | Quá hạn mức | Over Limit |
+| APA003_77 | Đã chọn | Selected |
+| APA003_78 | Ghi nhận | Record |
+| APA003_79 | Tiền mặt | Cash |
+| APA003_80 | Chuyển khoản | Bank Transfer |
+| APA003_81 | Sec | Cheque |
+| APA003_82 | Thẻ | Card |
+| APA003_83 | Đang xử lý... | Processing... |
+| APA003_84 | Khớp chính xác | Exact Match |
+| APA003_85 | Khớp một phần | Partial Match |
+| APA003_86 | Đã đối soát | Applied |
 
-**§13 total: 29 keys. Format: `APA003_{N}`. vi/en parity: OK. Status: PASS.**
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của APA-003A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `APA003_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 86 keys. Format: `APA003_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

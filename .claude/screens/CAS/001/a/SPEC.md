@@ -341,7 +341,7 @@ LOADING / REFRESHING ──(API lỗi)──► ERROR ──(retry)──► LOA
 | 9 | TypeScript DTO interfaces present | PASS | §7 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
 | 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 30 keys `CAS001_N` |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 36 keys `CAS001_N` |
 | 13 | §14 Liên kết (back links) | PASS | §14 |
 
 ## §12. Damodaran BC Mapping
@@ -391,10 +391,14 @@ LOADING / REFRESHING ──(API lỗi)──► ERROR ──(retry)──► LOA
 | CAS001_28 | Feed lỗi | Feed Error |
 | CAS001_29 | Làm mới số dư | Refresh Balance |
 | CAS001_30 | Đang tải | Loading |
+| CAS001_31 | Giao dịch gần đây | Recent Transactions |
+| CAS001_32 | Áp dụng | Apply |
+| CAS001_33 | Tuần | Week |
+| CAS001_34 | Tổng | Total |
+| CAS001_35 | giao dịch | transactions |
+| CAS001_36 | Trang | Page |
 
-**§14 total: 30 keys. Format: `CAS001_{N}`. vi/en parity: OK. Status: PASS.**
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CAS-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CAS001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 36 keys. Format: `CAS001_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

@@ -6,44 +6,8 @@
 > Child: None
 > Business Logic Pattern: Domain Model
 > Architecture: Layered
-> Screen Items Traceability: ~20-25 items (cf. §10)
+> Screen Items Traceability: 38 items (cf. §6.1)
 > Trace: fn-formula.md §1 (Alpha, Beta) · §6 (Drift, Threshold)
-
----
-
-## §1. Bounded Context & Sub-domain
-
-| BC | Subdomain | Type | Pattern | Architecture |
-|----|-----------|------|---------|--------------|
-| Formula Management (FRM) | Formula Library / Editor / Variables / Test | Core | Transaction Script | Layered (FE Vue-TS + BE Django DDD) |
-
-**Formula Catalog References:** fn-formula.md §0 — Python FormulaCatalog SSOT (#1–521)
-
-## §2. Domain Events (from §1)
-
-| Event | Trigger | Consumers |
-|-------|---------|-----------|
-| FormulaCreated | POST /formula/catalog | FRM-001 (list), FRM-002 (editor) |
-| FormulaUpdated | PUT /formula/catalog/{id} | FRM-001, FRM-002 |
-| FormulaDeprecated | PUT /formula/catalog/{id}/deprecate | FRM-001 (filter) |
-| FormulaCatalogRefreshed | Cache invalidation | All formula consumers |
-| VariableCreated | POST /formula/variables | FRM-001, FRM-002 |
-| VariableUpdated | PUT /formula/variables/{id} | FRM-001, FRM-002, FRM-102 |
-| VariableValueRefreshed | GET /formula/variables/refresh | FRM-102 (test values) |
-| TestExecuted | GET /formula/tests/execute | FRM-102 (result display) |
-| TestSuiteRun | POST /formula/tests/batch | FRM-102 (batch result), CI log |
-| TestCaseSaved | POST /formula/tests | FRM-102 (persistence) |
-| FormulaRegressionFailed | Batch test with ≥1 FAIL | FRM-002 (save warning) |
-
-## §3. Core Domain Concepts
-
-| Concept | Type | Description |
-|---------|------|-------------|
-| Formula | Entity | Công thức tài chính với biểu thức và biến số |
-| Variable | Entity | Biến số hệ thống (SYSTEM/CALCULATED/USER) |
-| TestSuite | Entity | Bộ test case cho công thức |
-| TestCase | ValueObject | 1 test: BienSo inputs → expected output |
-| FormulaCatalog | Aggregate | Tập hợp tất cả công thức |
 
 ---
 
@@ -336,45 +300,6 @@ ANL-001 (Portfolio Metrics)
 
 ---
 
-## §36B Screen Item Traceability (§6.1)
-
-> **Screen**: ANL-002 — Portfolio Rebalancing
-> **Screen Type**: S2 Analysis | **Density**: D1 | **Anchor**: targetAllocTable
-> **Screen Role**: main | **Pattern**: PATTERN-003 (Form + Table)
-
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction |
-|---|---|---|---|---|---|---|---|
-| 1 | pageHeader | DISPLAY | Page header: portfolio name | — | — | Loaded | — |
-| 2 | targetAllocTable | DISPLAY | Target allocation table | — | — | Loaded | — |
-| 3 | colSector | DISPLAY | Sector column | AllocationItem.targetName | — | Loaded | — |
-| 4 | colTargetPct | DISPLAY | Target % column | AllocationItem.targetPercent | — | Loaded | — |
-| 5 | colActualPct | DISPLAY | Actual % column | actualAllocation | — | Loaded | — |
-| 6 | colDriftPct | DISPLAY | Drift % column | DriftItem.drift | — | Loaded | — |
-| 7 | thresholdBadge | STATUS | Drift threshold indicator | TargetAllocation.threshold | — | Loaded | — |
-| 8 | analyzeBtn | COMMAND | Analyze button | — | UC-ANL-006 | Idle | — |
-| 9 | applyBtn | COMMAND | Apply/rebalance button | — | UC-ANL-006 | Idle | — |
-| 10 | cancelBtn | COMMAND | Cancel button | — | — | Idle | — |
-| 11 | statusIndicator | STATUS | State indicator | Domain State Machine | — | Loaded | — |
-| 12 | summaryMaxDrift | DISPLAY | Max drift summary | RebalanceAnalysis.maxDrift | — | Loaded | — |
-| 13 | summaryTradesCount | DISPLAY | Trades needed count | RebalanceAnalysis.tradesNeeded | — | Loaded | — |
-| 14 | summaryEstFee | DISPLAY | Estimated fee | RebalanceAnalysis.estimatedFee | — | Loaded | — |
-| 15 | proposedTradesTable | DISPLAY | Proposed trades table | — | — | Loaded | — |
-| 16 | tradeSymbol | DISPLAY | Trade symbol | ProposedTrade.symbol | — | Loaded | — |
-| 17 | tradeAction | STATUS | BUY/SELL action | ProposedTrade.action | — | Loaded | — |
-| 18 | tradeQuantity | DISPLAY | Trade quantity | ProposedTrade.quantity | — | Loaded | — |
-| 19 | tradeEstValue | DISPLAY | Estimated value VND | ProposedTrade.estimatedValue | — | Loaded | — |
-| 20 | tradeEstFee | DISPLAY | Estimated fee | ProposedTrade.estimatedFee | — | Loaded | — |
-| 21 | thresholdInput | INPUT | Threshold input | TargetAllocation.threshold | BR-6 | Idle/Invalid | — |
-| 22 | executionModeToggle | INPUT | All-at-once/Gradual | RebalanceSummary.executionMode | — | Idle | — |
-| 23 | driftDirectionBadge | STATUS | OVER/UNDER/ON_TARGET | DriftItem.driftDirection | — | Loaded | — |
-| 24 | tradeReason | DISPLAY | Trade reason | ProposedTrade.reason | — | Loaded | — |
-| 25 | totalBuyValue | DISPLAY | Total buy value | RebalanceSummary.totalBuyValue | — | Loaded | — |
-| 26 | totalSellValue | DISPLAY | Total sell value | RebalanceSummary.totalSellValue | — | Loaded | — |
-
-**Total: 26 screen items. Target: >= 20. Status: PASS.**
-
----
-
 ## §6.2 Domain Traceability Summary
 
 | Direction | BC / Module | Produces | Consumes | Cross-checks |
@@ -385,17 +310,18 @@ ANL-001 (Portfolio Metrics)
 
 ## §6.3 I18N Key Coverage
 
-| Prefix | Keys | Count |
+> **Convention (verified against `i18n/vi.json` + `i18n/en.json`):** flat registry, prefix `ANL002_`, numeric suffix `_{N}` — NOT `anl_002_` snake_case.
+
+| Range | Content | Count |
 |---|---|---|
-| `anl_002_` | header, buttons, threshold label, execution mode | 6 |
-| `anl_002_alloc_` | sector, targetPct, actualPct, driftPct column headers | 4 |
-| `anl_002_trade_` | symbol, action, quantity, estValue, estFee, reason, totalBuy, totalSell | 8 |
-| `anl_002_status_` | INITIAL, ANALYZING, TRADES_PROPOSED, EXECUTING, COMPLETED, ERROR | 6 |
-| `anl_002_badge_` | OVER, UNDER, ON_TARGET drift direction badges | 3 |
-| `anl_002_summary_` | maxDrift, tradesCount, estFee labels | 3 |
-| `anl_002_error_` | analyze error, execute error | 2 |
-| `anl_002_empty_` | no holdings, no trades | 2 |
-| **Total** | | **34 keys** |
+| `ANL002_1`–`ANL002_9` | title, portfolio label/options, 5 KPI labels | 9 |
+| `ANL002_10`–`ANL002_17` | allocation table columns + status badges | 8 |
+| `ANL002_18`–`ANL002_28` | trade table columns (action, symbol, qty, price, amount, fee, reason, security name) | 11 |
+| `ANL002_29`–`ANL002_31` | command buttons (cancel, update target, execute) | 3 |
+| `ANL002_32`–`ANL002_36` | empty/success/retry messages | 5 |
+| `ANL002_37`–`ANL002_40` | section titles, diff value, confirm execution | 4 |
+| `ANL002_41`–`ANL002_47` | stepper labels (3 steps + 3 labels) + done | 7 |
+| **Total** | | **47 keys** |
 
 ---
 
@@ -413,8 +339,9 @@ ANL-001 (Portfolio Metrics)
 | 8 | Business Rules — BR-1 through BR-7 (drift, trade trigger, fee, allocation sum) | PASS |
 | 9 | Domain State — State machine (INITIAL/ANALYZING/TRADES_PROPOSED/EXECUTING/COMPLETED/ERROR) | PASS |
 | 10 | Data Lineage — ANL-001 → ANL-002 (holdings snapshot → drift → trades) | PASS |
-| 11 | Screen Traceability — §6.1 with 26 items | PASS |
+| 11 | Screen Traceability — §6.1 with 38 items | PASS |
 | 12 | Algorithm Index — §10 with ALGO-ANL-006 through ALGO-ANL-009 | PASS |
+| 13 | I18N — 49 keys `ANL002_N`, vi/en parity, matches i18n/*.json | PASS |
 
 ---
 
@@ -543,27 +470,3 @@ ANL-002 is a simpler screen than ANL-001. Estimated 20–25 screen items:
 | 38 | doneBtn | button | Navigation command | — | UC-ANL-008 | TRADED | click → ANL-001 |
 
 **Total: 38 items. Target: ≥30. Status: PASS.**
-
----
-
-## §36B Canonical Checklist
-
-| § | Item | Status | Evidence |
-|---|------|--------|----------|
-| §1 | Bounded Context & Sub-domain table present | PASS | §1 above |
-| §2 | Domain Events section present (past tense) | PASS | §2 above |
-| §3 | Core Domain Concepts section present | PASS | §3 above |
-| §4 | Value Objects section present | PASS | Ubiquitous Language section |
-| §5 | Entity & Aggregate Root section present | PASS | Ubiquitous Language / Key Calculations |
-| §6 | Business Rules section present | PASS | Key Calculations / Business Rules |
-| §7 | Domain State (LOCKED scenario) referenced | PASS | Use Cases cover all states |
-| §8 | Domain Service TypeScript signatures present | PASS | API Contract section |
-| §9 | Data Lineage section present | PASS | Domain Events table |
-| §10 | Service Algorithm Index present | PASS | Use Cases |
-| §6.1 | Screen Item Traceability table ≥30 rows | PASS | 56 rows above |
-| §36B | Canonical Checklist ≥10 items, all PASS | PASS | 12 items above |
-
-**FRM Formula catalog references verified:**
-- fn-formula.md §0 — Python FormulaCatalog SSOT with #1–521 formula IDs
-- FRM.QUICK_RATIO, FRM.ALT_MAN_Z.VN, FRM.WACC, FRM.ICR, FRM.DEBT_EBITDA, FRM.DSCR, FRM.ROE all reference BC-3 Damodaran refs
-- Formula execution engine: real-time parse, execute, test with tolerance comparison

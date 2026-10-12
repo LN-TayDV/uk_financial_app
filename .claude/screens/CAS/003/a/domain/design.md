@@ -254,19 +254,19 @@ interface ReconciliationResult {
 - [x] **Data Lineage** — consumes B02, B01, DATA-02/06; produces HOM-001, GOV-001; cross-checks CAS-001 (PASS)
 - [x] **Screen Traceability** — §6.1 with 28 items (PASS)
 - [x] **Algorithm Index** — §10 with ALGO-CAS-009 through ALGO-CAS-012 (PASS)
+- [x] **I18N** — §6.3 numeric registry `CAS003_N`, vi+en parity (29 keys), HTML wired via getText (PASS)
 
 ### §6.3 I18N Key Coverage
 
-| Key Prefix | Coverage |
-|---|---|
-| `cas_003_` | All screen labels, B03 line item names |
-| `cf_b03_` | B03-specific labels, method names |
-| `cf_recon_` | Reconciliation alert labels |
-| `cf_method_` | Direct/indirect method labels |
-| `cf_viewmode_` | ViewMode labels (RANGE_5Y, FILING_2COL) |
-| `cf_vas24_` | VAS 24 line item labels |
-| `b01_label_` | B01 line labels used in reconciliation |
-| `common_export_` | Export action labels |
+**Convention (verified):** flat numeric registry `CAS003_N` in `i18n/vi.json` + `i18n/en.json` — NOT `xxx_000_` snake_case, NOT legacy semantic (`fields`/`messages`), NOT shared `common_*`/`cf_*`/`b01_*` prefixes (singleton prefix rule). HTML wireframe embeds identical vi+en blocks; all labels render via `i18n.getText('CAS003_N')`.
+
+| Prefix | Keys | Count |
+|---|---|---|
+| `CAS003_` | CAS003_1..CAS003_29 (anchor/filing period, method, accounting regime, 5-year range + 2-column anchor view tabs, current/prior year, export PDF / create report / reconcile CashFlow-01 actions, cash flow statement + B03 table titles, Group I/II/III sections, opening/closing cash, direct/indirect method tabs, 5-year closing cash line + anchor waterfall charts, no-B03 empty state, missing-year error state, CashFlow-01 variance alert, item column header, unit label, loading / retry / close) | 29 |
+
+**29 keys** total — `CAS003_1` … `CAS003_29`.
+
+**Traceability:** `CAS003_13/14/15` → B03Row group sections (VAS 24); `CAS003_16/17` → TienDauKy/TienCuoiKy VOs (B01 cross-check); `CAS003_18/19` → PhuongPhap VO (direct/indirect); `CAS003_24` → B03CrossChecked reconciliation rule; `CAS003_4/5` → ViewMode VO (RANGE_5Y / FILING_2COL).
 
 ## §10 Service Algorithm Index
 

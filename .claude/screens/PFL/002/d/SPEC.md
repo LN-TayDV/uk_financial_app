@@ -328,7 +328,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 10 | TypeScript DTO interfaces present | PASS | §7.1–7.2 (TransactionFilterVO, TransactionDTO) |
 | 11 | State Machine present (≥3 states) | PASS | §9: 6 states (canonical domain §7) |
 | 12 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 31 keys `pfl002d_*` (vi/en paired) |
+| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 32 keys `PFL002D_N` (vi/en paired) |
 | 14 | §14 Liên kết (back links) | PASS | §14: PFL-002a, PFL-002c, domain, entity |
 
 **Checklist Result: 14/14 PASS**
@@ -362,8 +362,8 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002D_2` | Xuất | Export button |
 | `PFL002D_3` | Xóa bộ lọc | Clear filters button |
 | `PFL002D_4` | Loại | Filter dropdown |
-| `PFL002D_5` | Từ ngày | Date picker |
-| `PFL002D_6` | Đến ngày | Date picker |
+| `PFL002D_5` | Từ ngày | Date picker (aria-label) |
+| `PFL002D_6` | Đến ngày | Date picker (aria-label) |
 | `PFL002D_7` | Tìm kiếm | Search input |
 | `PFL002D_8` | Ngày | Table column |
 | `PFL002D_9` | Loại | Table column |
@@ -373,22 +373,23 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002D_13` | Tổng | Table column |
 | `PFL002D_14` | Phí | Table column |
 | `PFL002D_15` | Lãi đã thực hiện | Table column (SELL rows) |
-| `PFL002D_16` | Cổ tức | Table column (DIVIDEND rows) |
-| `PFL002D_17` | Trạng thái | Table column |
-| `PFL002D_18` | Mua | Enum badge |
-| `PFL002D_19` | Bán | Enum badge |
-| `PFL002D_20` | Cổ tức | Enum badge |
-| `PFL002D_21` | Phí | Enum badge |
-| `PFL002D_22` | Nạp tiền | Enum badge |
-| `PFL002D_23` | Rút tiền | Enum badge |
-| `PFL002D_24` | Chờ khớp | Enum badge |
-| `PFL002D_25` | Đã khớp | Enum badge |
-| `PFL002D_26` | Thất bại | Enum badge |
-| `PFL002D_27` | Đã hủy | Enum badge |
-| `PFL002D_28` | Chưa có giao dịch nào | Empty state |
-| `PFL002D_29` | Đã xảy ra lỗi khi tải. Thử lại? | Error |
-| `PFL002D_30` | Xuất file thất bại. Thử lại? | Export error |
-| `PFL002D_31` | Đang tải... | Loading |
+| `PFL002D_16` | Trạng thái | Table column |
+| `PFL002D_17` | Mua | Enum badge + filter option |
+| `PFL002D_18` | Bán | Enum badge + filter option |
+| `PFL002D_19` | Cổ tức | Enum badge + filter option |
+| `PFL002D_20` | Phí | Enum badge + filter option |
+| `PFL002D_21` | Nạp tiền | Enum badge + filter option |
+| `PFL002D_22` | Rút tiền | Enum badge + filter option |
+| `PFL002D_23` | Chờ khớp | Status badge |
+| `PFL002D_24` | Đã khớp | Status badge |
+| `PFL002D_25` | Thất bại | Status badge |
+| `PFL002D_26` | Đã hủy | Status badge |
+| `PFL002D_27` | Chưa có giao dịch nào | Empty state |
+| `PFL002D_28` | Đã xảy ra lỗi khi tải. Thử lại? | Error |
+| `PFL002D_29` | Xuất file thất bại. Thử lại? | Export error |
+| `PFL002D_30` | Đang tải... | Loading status |
+| `PFL002D_31` | đ | Currency symbol |
+| `PFL002D_32` | Thử lại | Retry button |
 
 ### en.json
 
@@ -398,8 +399,8 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002D_2` | Export | Export button |
 | `PFL002D_3` | Clear Filters | Clear filters button |
 | `PFL002D_4` | Type | Filter dropdown |
-| `PFL002D_5` | From Date | Date picker |
-| `PFL002D_6` | To Date | Date picker |
+| `PFL002D_5` | From Date | Date picker (aria-label) |
+| `PFL002D_6` | To Date | Date picker (aria-label) |
 | `PFL002D_7` | Search | Search input |
 | `PFL002D_8` | Date | Table column |
 | `PFL002D_9` | Type | Table column |
@@ -409,24 +410,27 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002D_13` | Amount | Table column |
 | `PFL002D_14` | Fee | Table column |
 | `PFL002D_15` | Realized Gain | Table column (SELL rows) |
-| `PFL002D_16` | Dividend | Table column (DIVIDEND rows) |
-| `PFL002D_17` | Status | Table column |
-| `PFL002D_18` | Buy | Enum badge |
-| `PFL002D_19` | Sell | Enum badge |
-| `PFL002D_20` | Dividend | Enum badge |
-| `PFL002D_21` | Fee | Enum badge |
-| `PFL002D_22` | Deposit | Enum badge |
-| `PFL002D_23` | Withdraw | Enum badge |
-| `PFL002D_24` | Pending | Enum badge |
-| `PFL002D_25` | Completed | Enum badge |
-| `PFL002D_26` | Failed | Enum badge |
-| `PFL002D_27` | Cancelled | Enum badge |
-| `PFL002D_28` | No transactions yet | Empty state |
-| `PFL002D_29` | Failed to load. Retry? | Error |
-| `PFL002D_30` | Export failed. Retry? | Export error |
-| `PFL002D_31` | Loading... | Loading |
+| `PFL002D_16` | Status | Table column |
+| `PFL002D_17` | Buy | Enum badge + filter option |
+| `PFL002D_18` | Sell | Enum badge + filter option |
+| `PFL002D_19` | Dividend | Enum badge + filter option |
+| `PFL002D_20` | Fee | Enum badge + filter option |
+| `PFL002D_21` | Deposit | Enum badge + filter option |
+| `PFL002D_22` | Withdraw | Enum badge + filter option |
+| `PFL002D_23` | Pending | Status badge |
+| `PFL002D_24` | Completed | Status badge |
+| `PFL002D_25` | Failed | Status badge |
+| `PFL002D_26` | Cancelled | Status badge |
+| `PFL002D_27` | No transactions yet | Empty state |
+| `PFL002D_28` | Failed to load. Retry? | Error |
+| `PFL002D_29` | Export failed. Retry? | Export error |
+| `PFL002D_30` | Loading... | Loading status |
+| `PFL002D_31` | VND | Currency symbol |
+| `PFL002D_32` | Retry | Retry button |
 
-**Total: 31 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+**Total: 32 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+
+**Convention (verified 2026-10-12):** numeric registry `PFL002D_N` flat keys — matches wireframe embedded `i18nData` block 1:1; all keys referenced via `data-i18n` / `data-i18n-placeholder` / `data-i18n-aria` / `i18nGetText()`; 0 unused keys; badges and currency symbol resolved through i18n (no hardcoded Vietnamese/English UI text).
 
 ---
 

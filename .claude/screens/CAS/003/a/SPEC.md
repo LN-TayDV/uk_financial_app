@@ -333,7 +333,7 @@ LOADING / GENERATING / EXPORTING ──(lỗi)──► ERROR ──(retry)─�
 | 9 | TypeScript DTO interfaces present | PASS | §7 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
 | 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 24 keys `CAS003_N` |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 29 keys `CAS003_N` |
 | 13 | §14 Liên kết (back links) | PASS | §14 |
 | 14 | §36B checklist itself present | PASS | This section |
 
@@ -377,11 +377,14 @@ LOADING / GENERATING / EXPORTING ──(lỗi)──► ERROR ──(retry)─�
 | CAS003_21 | Waterfall kỳ neo |
 | CAS003_22 | Chưa có B03 |
 | CAS003_23 | Thiếu năm |
-|CAS003_24|Lệch Dòng tiền-01|
+| CAS003_24 | Lệch Dòng tiền-01 |
+| CAS003_25 | Chỉ tiêu |
+| CAS003_26 | Đơn vị |
+| CAS003_27 | Đang tải |
+| CAS003_28 | Thử lại |
+| CAS003_29 | Đóng |
 
----
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CAS-003A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CAS003_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 29 keys. Format: `CAS003_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

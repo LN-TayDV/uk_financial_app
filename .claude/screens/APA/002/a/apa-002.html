@@ -473,7 +473,7 @@
                 'APA002_7': 'Số ngày phải trả bình quân',
                 'APA002_8': 'Tiết kiệm chiết khấu sớm',
                 'APA002_9': 'Đến hạn trong 7 ngày',
-                'APA002_10': 'ngày',
+                'APA002_10': 'Ngày',
                 'APA002_11': 'Tất cả',
                 'APA002_12': 'Trong hạn',
                 'APA002_13': '1–30 ngày quá hạn',
@@ -513,7 +513,17 @@
                 'APA002_47': 'Hóa đơn',
                 'APA002_48': 'Quá hạn (ngày)',
                 'APA002_49': 'Giải thích DPO',
-                'APA002_50': 'Làm mới'
+                'APA002_50': 'Làm mới',
+                'APA002_51': 'Hành động',
+                'APA002_52': 'Lọc theo tuổi nợ',
+                'APA002_53': 'Chiết khấu sớm nếu trả trước',
+                'APA002_54': 'Phải trả trong 7 ngày tới',
+                'APA002_55': 'Snapshot có thể không còn chính xác',
+                'APA002_56': 'CERT: TBD',
+                'APA002_57': 'CERT không phải metric chuẩn AP — đang chờ formal definition',
+                'APA002_58': 'Bộ lọc: ',
+                'APA002_59': 'Tỷ',
+                'APA002_60': 'Triệu'
             };
         },
 
@@ -648,7 +658,7 @@
                         id: 'kpi-total-ap',
                         labelKey: 'APA002_6',
                         value: totalAP.toFixed(1),
-                        unit: 'tỷ',
+                        unit: i18n.getText('APA002_59'),
                         detail: null,
                         status: 'ok',
                         navigationTarget: null
@@ -666,8 +676,8 @@
                         id: 'kpi-saving',
                         labelKey: 'APA002_8',
                         value: '+' + totalSaving,
-                        unit: 'triệu',
-                        detail: 'Chiết khấu sớm nếu trả trước',
+                        unit: i18n.getText('APA002_60'),
+                        detail: i18n.getText('APA002_53'),
                         status: 'ok',
                         navigationTarget: null
                     },
@@ -675,8 +685,8 @@
                         id: 'kpi-due7',
                         labelKey: 'APA002_9',
                         value: due7Days.toFixed(1),
-                        unit: 'tỷ',
-                        detail: 'Phải trả trong 7 ngày tới',
+                        unit: i18n.getText('APA002_59'),
+                        detail: i18n.getText('APA002_54'),
                         status: due7Days > 3 ? 'warn' : 'ok',
                         navigationTarget: null
                     }
@@ -767,7 +777,7 @@
             const area = document.createElement('div');
             area.className = 'fn-area';
             area.setAttribute('role', 'toolbar');
-            area.setAttribute('aria-label', 'Hành động');
+            area.setAttribute('aria-label', i18n.getText('APA002_51'));
 
             const btnExport = document.createElement('button');
             btnExport.className = 'btn btn--outline';
@@ -822,21 +832,21 @@
             }
 
             var map = {
-                'WARNING': { cls: 'badge--warning', label: '⚠ Cảnh báo', title: 'Snapshot đã cũ hơn 1 business day' },
-                'STALE':  { cls: 'badge--stale',  label: '⚠ Rất cũ',  title: 'Snapshot đã cũ hơn 2 business days' },
-                'FAILED': { cls: 'badge--failed', label: '❌ Lỗi',    title: 'Snapshot generation thất bại' },
-                'NO_DATA':{ cls: 'badge--nodata', label: '—',         title: 'Chưa có snapshot' }
+                'WARNING': { cls: 'badge--warning', key: 'APA002_43', icon: '⚠' },
+                'STALE':  { cls: 'badge--stale',  key: 'APA002_44', icon: '⚠' },
+                'FAILED': { cls: 'badge--failed', key: 'APA002_45', icon: '❌' },
+                'NO_DATA':{ cls: 'badge--nodata', key: 'APA002_46', icon: '—' }
             };
             var m = map[dataFreshness];
             if (!m) return wrap;
 
             var badge = document.createElement('span');
             badge.className = 'badge ' + m.cls;
-            badge.textContent = m.label;
-            badge.title = m.title;
+            badge.textContent = m.icon + ' ' + i18n.getText(m.key);
+            badge.title = i18n.getText(m.key);
             var note = document.createElement('span');
             note.style.cssText = 'font-size:12px;color:var(--uk-app-text-muted);';
-            note.textContent = 'Snapshot có thể không còn chính xác';
+            note.textContent = i18n.getText('APA002_55');
             wrap.appendChild(badge); wrap.appendChild(note);
             return wrap;
         },
@@ -892,7 +902,7 @@
             const filter = document.createElement('div');
             filter.className = 'chip-filter';
             filter.setAttribute('role', 'group');
-            filter.setAttribute('aria-label', 'Lọc theo tuổi nợ');
+            filter.setAttribute('aria-label', i18n.getText('APA002_52'));
 
             const buckets = [
                 { key: 'all', labelKey: 'APA002_11', danger: false },
@@ -914,7 +924,7 @@
                     filter.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
                     chip.classList.add('active');
                     chip.setAttribute('aria-pressed', 'true');
-                    ScreenDialogService.explain('Filter: ' + b.key);
+                    ScreenDialogService.explain(i18n.getText('APA002_58') + b.key);
                 });
                 filter.appendChild(chip);
             });
@@ -975,10 +985,10 @@
                     { text: item.supplier },
                     { text: item.contract },
                     { text: item.dueDate },
-                    { text: item.amount.toFixed(0) + ' triệu', right: true, className: 'number' },
+                    { text: item.amount.toFixed(0) + ' ' + i18n.getText('APA002_60'), right: true, className: 'number' },
                     { text: item.earlyDiscountPct > 0 ? item.earlyDiscountPct + '%' : '—', right: true, className: 'number' },
                     {
-                        text: item.savingAmount > 0 ? '+' + item.savingAmount + ' triệu' : '—',
+                        text: item.savingAmount > 0 ? '+' + item.savingAmount + ' ' + i18n.getText('APA002_60') : '—',
                         right: true,
                         className: 'positive'
                     }
@@ -1018,8 +1028,8 @@
             // CERT = TBD per research §5
             const certBadge = document.createElement('span');
             certBadge.className = 'badge badge--nodata';
-            certBadge.textContent = 'CERT: TBD';
-            certBadge.title = 'CERT không phải metric chuẩn AP — đang chờ formal definition';
+            certBadge.textContent = i18n.getText('APA002_56');
+            certBadge.title = i18n.getText('APA002_57');
             header.appendChild(title);
             header.appendChild(certBadge);
 
@@ -1083,8 +1093,8 @@
                 // CERT = TBD per research §5 (not a standard AP metric)
                 const badge = document.createElement('span');
                 badge.className = 'badge badge--nodata';
-                badge.textContent = row.certStatus || 'TBD';
-                badge.title = 'CERT không phải metric chuẩn AP — đang chờ formal definition';
+                badge.textContent = i18n.getText('APA002_56');
+                badge.title = i18n.getText('APA002_57');
                 certTd.appendChild(badge);
                 tr.appendChild(certTd);
 

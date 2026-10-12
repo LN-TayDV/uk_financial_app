@@ -1,7 +1,7 @@
-# ALGO-004 — comparePortfolios
+# ALGO-ANL-004 — comparePortfolios
 
 **Service:** AnalyticsService
-**File:** domain/service/ALGO-004_compare-portfolios.md
+**File:** domain/service/ALGO-ANL-004_compare-portfolios.md
 **Screen:** ANL-001
 
 ---

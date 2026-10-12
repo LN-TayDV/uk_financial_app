@@ -304,6 +304,13 @@
             to { transform: translate(-50%, -50%) rotate(360deg); }
         }
 
+        /* Form status (loading indicator) */
+        .form-status {
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: var(--uk-app-gap-sm);
+        }
+
         /* Skeleton loader */
         .skeleton {
             background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
@@ -406,6 +413,7 @@
         <div class="modal-body" id="form-body">
             <!-- Loading state -->
             <div id="loading-state" class="hidden">
+                <div class="form-status" id="form-status"></div>
                 <div class="form-group">
                     <div class="skeleton skeleton-input"></div>
                 </div>
@@ -467,7 +475,7 @@
                     <label class="form-label" data-i18n="PFL002B_7">Số dư tiền mặt</label>
                     <div class="cash-balance-display">
                         <span class="cash-balance-display__label" data-i18n="PFL002B_7">Số dư tiền mặt</span>
-                        <span class="cash-balance-display__value" id="cash-balance-value">1.250.000.000 đ</span>
+                        <span class="cash-balance-display__value" id="cash-balance-value">0</span>
                     </div>
                     <div class="cash-actions">
                         <button class="btn btn--outline" id="btn-deposit" type="button" data-i18n="PFL002B_17">Nạp tiền</button>
@@ -496,7 +504,7 @@
         </div>
         <div class="form-group">
             <label class="form-label" for="deposit-description" data-i18n="PFL002B_4">Mô tả</label>
-            <input type="text" id="deposit-description" class="form-input" placeholder="Nhập mô tả (tùy chọn)">
+            <input type="text" id="deposit-description" class="form-input" data-i18n-placeholder="PFL002B_4" placeholder="Nhập mô tả (tùy chọn)">
         </div>
         <div class="nested-dialog__footer">
             <button class="btn btn--outline" id="btn-deposit-cancel" type="button" data-i18n="PFL002B_15">Hủy</button>
@@ -512,12 +520,12 @@
         <div class="form-group">
             <label class="form-label form-label--required" for="withdraw-amount" data-i18n="PFL002B_21">Số tiền</label>
             <input type="number" id="withdraw-amount" class="form-input" min="1" step="1000" placeholder="0">
-            <div class="form-hint" id="withdraw-hint">Tối đa: <span id="withdraw-max">1.250.000.000</span> đ</div>
+                            <div class="form-hint"><span data-i18n="PFL002B_35">Tối đa</span>: <span id="withdraw-max">0</span> <span data-i18n="PFL002B_36">đ</span></div>
             <div class="form-error" id="withdraw-error"></div>
         </div>
         <div class="form-group">
             <label class="form-label" for="withdraw-description" data-i18n="PFL002B_4">Mô tả</label>
-            <input type="text" id="withdraw-description" class="form-input" placeholder="Nhập mô tả (tùy chọn)">
+            <input type="text" id="withdraw-description" class="form-input" data-i18n-placeholder="PFL002B_4" placeholder="Nhập mô tả (tùy chọn)">
         </div>
         <div class="nested-dialog__footer">
             <button class="btn btn--outline" id="btn-withdraw-cancel" type="button" data-i18n="PFL002B_15">Hủy</button>
@@ -578,7 +586,10 @@ var i18nData = {
         "PFL002B_30": "Đã nạp tiền",
         "PFL002B_31": "Đã rút tiền",
         "PFL002B_32": "Đang tải...",
-        "PFL002B_33": "Đang lưu..."
+        "PFL002B_33": "Đang lưu...",
+        "PFL002B_34": "Số tiền phải lớn hơn 0",
+        "PFL002B_35": "Tối đa",
+        "PFL002B_36": "đ"
     },
     en: {
         "PFL002B_1": "Create Portfolio",
@@ -613,7 +624,10 @@ var i18nData = {
         "PFL002B_30": "Deposit recorded",
         "PFL002B_31": "Withdrawal recorded",
         "PFL002B_32": "Loading...",
-        "PFL002B_33": "Saving..."
+        "PFL002B_33": "Saving...",
+        "PFL002B_34": "Amount must be greater than 0",
+        "PFL002B_35": "Max",
+        "PFL002B_36": "VND"
     }
 };
 
@@ -687,7 +701,13 @@ var MockService = {
     createPortfolio: function(data, callback) {
         var self = this;
         setTimeout(function() {
-            callback({ success: true, id: 'NEW-' + Date.now() });
+            // Domain rule: portfolio name must be unique (BR-PFL002B-10)
+            var existingNames = ['Danh mục chính'];
+            if (existingNames.indexOf(data.name) >= 0) {
+                callback({ success: false, error: 'PFL002B_24' });
+            } else {
+                callback({ success: true, id: 'NEW-' + Date.now() });
+            }
         }, 800);
     },
     updatePortfolio: function(id, data, callback) {
@@ -719,6 +739,7 @@ var MockService = {
 // ============================================================
 var ComponentFactory = {
     showFormLoading: function() {
+        document.getElementById('form-status').textContent = i18nGetText('PFL002B_32');
         document.getElementById('loading-state').classList.remove('hidden');
         document.getElementById('form-fields').classList.add('hidden');
     },
@@ -823,7 +844,7 @@ var ScreenController = {
     },
 
     _formatMoney: function(amount) {
-        return amount.toLocaleString('vi-VN') + ' đ';
+        return amount.toLocaleString('vi-VN') + ' ' + i18nGetText('PFL002B_36');
     },
 
     _formatNumber: function(amount) {
@@ -929,6 +950,7 @@ var ScreenController = {
 
         this.state = 'SAVING';
         ComponentFactory.setButtonLoading('btn-submit', true);
+        document.getElementById('btn-submit').textContent = i18nGetText('PFL002B_33');
 
         var data = {
             name: name,
@@ -939,26 +961,28 @@ var ScreenController = {
             data.currency = document.getElementById('select-currency').value;
             MockService.createPortfolio(data, function(result) {
                 ComponentFactory.setButtonLoading('btn-submit', false);
+                document.getElementById('btn-submit').textContent = i18nGetText('PFL002B_14');
                 if (result.success) {
                     self.state = 'SAVED';
                     DialogService.showToast(i18nGetText('PFL002B_28'), 'success');
                     setTimeout(function() { self._close(); }, 1000);
                 } else {
                     self.state = 'ERROR';
-                    DialogService.showToast(i18nGetText('PFL002B_27'), 'error');
+                    DialogService.showToast(result.error ? i18nGetText(result.error) : i18nGetText('PFL002B_27'), 'error');
                 }
             });
         } else {
             data.status = document.getElementById('select-status').value;
             MockService.updatePortfolio(this.portfolioId, data, function(result) {
                 ComponentFactory.setButtonLoading('btn-submit', false);
+                document.getElementById('btn-submit').textContent = i18nGetText('PFL002B_13');
                 if (result.success) {
                     self.state = 'SAVED';
                     DialogService.showToast(i18nGetText('PFL002B_29'), 'success');
                     setTimeout(function() { self._close(); }, 1000);
                 } else {
                     self.state = 'ERROR';
-                    DialogService.showToast(i18nGetText('PFL002B_27'), 'error');
+                    DialogService.showToast(result.error ? i18nGetText(result.error) : i18nGetText('PFL002B_27'), 'error');
                 }
             });
         }
@@ -982,7 +1006,7 @@ var ScreenController = {
         var description = document.getElementById('deposit-description').value.trim();
 
         if (!amount || amount <= 0) {
-            document.getElementById('deposit-error').textContent = i18nGetText('PFL002B_22');
+            document.getElementById('deposit-error').textContent = i18nGetText('PFL002B_34');
             return;
         }
 
@@ -1019,7 +1043,7 @@ var ScreenController = {
         var description = document.getElementById('withdraw-description').value.trim();
 
         if (!amount || amount <= 0) {
-            document.getElementById('withdraw-error').textContent = i18nGetText('PFL002B_22');
+            document.getElementById('withdraw-error').textContent = i18nGetText('PFL002B_34');
             return;
         }
         if (amount > this.cashBalance) {

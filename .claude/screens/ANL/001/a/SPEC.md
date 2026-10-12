@@ -51,7 +51,7 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 ### 4.2 Zone Allocation (full-screen: đủ 4 zone)
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
-| Z-CMD | Top | [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance] + Period selector | R06 |
+| Z-CMD | Top | [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance] | R06 |
 | Z-SUB | KPI Strip | [Alpha +2.35%] [Beta 1.24] [Total Return +18.5%] [YTD +8.2%] | R07, R08 |
 | Z-WORK | Center | Tabs {Hiệu suất|Phân bổ|Rủi ro|Cân bằng lại} + Tab content (Chart/Table/KPI grid) | R09 |
 | Z-AUX | — | Không dùng | — |
@@ -474,7 +474,7 @@ LOADED ──(tab change)──► LOADED
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 61 items, PASS ≥10).
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 58 items, PASS ≥10).
 
 **§10 items traced (from this SPEC's actual UI):**
 
@@ -519,7 +519,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 61 items, 
 | 2 | §36A table has ≥10 items | PASS | 27 items |
 | 3 | §36A table has Domain Source column | PASS | — |
 | 4 | §36B Checklist section present | PASS | This section |
-| 5 | §36B has ≥13 rows | PASS | 13 rows |
+| 5 | §36B has ≥13 rows | PASS | 14 rows |
 | 6 | TypeScript DTO interfaces present | PASS | §5.1 |
 | 7 | State Machine section present | PASS | §9 |
 | 8 | State Machine has ≥3 states | PASS | 4 states: INITIAL, LOADING, LOADED, ERROR |
@@ -616,11 +616,15 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 61 items, 
 | ANL001_46 | So sánh | Compare | Compare button |
 | ANL001_47 | Cân bằng lại → | Rebalance → | Rebalance CTA |
 | ANL001_48 | Lợi nhuận YTD | YTD Return | KPI tooltip |
-| ANL001_49 | Hiện tại | Current | Table column (allocation) |
+| ANL001_49 | Hiện tại | Current | Table column (allocation/rebalance) |
 | ANL001_50 | Mục tiêu | Target | Table column (allocation) |
 | ANL001_51 | Lệch | Drift | Table column (allocation) |
+| ANL001_52 | Phân phối lợi nhuận | Return Distribution | Risk tab chart title |
+| ANL001_53 | Đang phát triển | In development | Toast suffix for unimplemented actions |
+| ANL001_54 | Kỳ | Period | Period-change toast prefix |
+| ANL001_55 | Tên | Name | Holdings table column |
 
-**§13 total: 51 keys. Format: `ANL001_{N}`. vi/en parity: PASS. Status: PASS (2026-01-14 fix).**
+**§13 total: 55 keys. Format: `ANL001_{N}`. vi/en parity: PASS. Status: PASS (2026-10-12 rework).**
 
 ## §14. Links
 

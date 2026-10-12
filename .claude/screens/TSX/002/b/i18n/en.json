@@ -1,38 +1,21 @@
 {
-  "screenId": "TSX-002/b",
-  "screenName": "TSX-002/b — Heatmap Variance Tab",
-  "keys": [
-    "TSX002B_1",
-    "TSX002B_2",
-    "TSX002B_3",
-    "TSX002B_4",
-    "TSX002B_5",
-    "TSX002B_6",
-    "TSX002B_7",
-    "TSX002B_8",
-    "TSX002B_9",
-    "TSX002B_10",
-    "TSX002B_11",
-    "TSX002B_12",
-    "TSX002B_13",
-    "TSX002B_14",
-    "TSX002B_15"
-  ],
-  "i18n": {
-    "TSX002B_1": "Variance Analysis",
-    "TSX002B_2": "Variance Threshold",
-    "TSX002B_3": "Color Scheme",
-    "TSX002B_4": "Variance Table",
-    "TSX002B_5": "Cell Drill-down",
-    "TSX002B_6": "Refresh",
-    "TSX002B_7": "Apply",
-    "TSX002B_8": "View Detail",
-    "TSX002B_9": "Customize Threshold",
-    "TSX002B_10": "No variance data",
-    "TSX002B_11": "Loading...",
-    "TSX002B_12": "An error occurred",
-    "TSX002B_13": "vs. Previous Period",
-    "TSX002B_14": "Increase",
-    "TSX002B_15": "Decrease"
-  }
+    "screenId": "TSX-002/b",
+    "screenName": "Variance Analysis",
+    "keys": {
+        "TSX002B_1": "Variance Analysis",
+        "TSX002B_2": "Variance Threshold",
+        "TSX002B_3": "Color Scheme",
+        "TSX002B_4": "Variance Table",
+        "TSX002B_5": "Cell Drill-down",
+        "TSX002B_6": "Refresh",
+        "TSX002B_7": "Apply",
+        "TSX002B_8": "View Detail",
+        "TSX002B_9": "Customize Threshold",
+        "TSX002B_10": "No variance data",
+        "TSX002B_11": "Loading...",
+        "TSX002B_12": "An error occurred",
+        "TSX002B_13": "vs. Previous Period",
+        "TSX002B_14": "Increase",
+        "TSX002B_15": "Decrease"
+    }
 }

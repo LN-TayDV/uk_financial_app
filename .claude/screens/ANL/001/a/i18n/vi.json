@@ -39,7 +39,7 @@
         "ANL001_35": "Đã xảy ra lỗi",
         "ANL001_36": "Thử lại",
         "ANL001_37": "Danh sách chứng khoán",
-        "ANL001_38": "Phân bổ theo ngành",
+        "ANL001_38": "Ngành",
         "ANL001_39": "Chỉ số rủi ro",
         "ANL001_40": "Đề xuất cân bằng lại",
         "ANL001_41": "1W",
@@ -50,8 +50,12 @@
         "ANL001_46": "So sánh",
         "ANL001_47": "Cân bằng lại →",
         "ANL001_48": "Lợi nhuận YTD",
-        "ANL001_49": "Tỷ trọng hiện tải",
-        "ANL001_50": "Tỷ trọng mục tiêu",
-        "ANL001_51": "Lệch"
+        "ANL001_49": "Hiện tại",
+        "ANL001_50": "Mục tiêu",
+        "ANL001_51": "Lệch",
+        "ANL001_52": "Phân phối lợi nhuận",
+        "ANL001_53": "Đang phát triển",
+        "ANL001_54": "Kỳ",
+        "ANL001_55": "Tên"
     }
 }

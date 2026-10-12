@@ -22,5 +22,10 @@
   "CAS003_21": "Anchor Waterfall",
   "CAS003_22": "No B03 Available",
   "CAS003_23": "Missing Year",
-  "CAS003_24": "CashFlow-01 Variance"
+  "CAS003_24": "CashFlow-01 Variance",
+  "CAS003_25": "Item",
+  "CAS003_26": "Unit",
+  "CAS003_27": "Loading",
+  "CAS003_28": "Retry",
+  "CAS003_29": "Close"
 }

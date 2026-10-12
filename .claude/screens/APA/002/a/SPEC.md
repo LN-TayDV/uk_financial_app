@@ -598,11 +598,21 @@ STALE ──[user reload]─→ LOADING
   "APA002_47": "Hóa đơn",
   "APA002_48": "Quá hạn (ngày)",
   "APA002_49": "Giải thích DPO",
-  "APA002_50": "Làm mới"
+  "APA002_50": "Làm mới",
+  "APA002_51": "Hành động",
+  "APA002_52": "Lọc theo tuổi nợ",
+  "APA002_53": "Chiết khấu sớm nếu trả trước",
+  "APA002_54": "Phải trả trong 7 ngày tới",
+  "APA002_55": "Snapshot có thể không còn chính xác",
+  "APA002_56": "CERT: TBD",
+  "APA002_57": "CERT không phải metric chuẩn AP — đang chờ formal definition",
+  "APA002_58": "Bộ lọc: ",
+  "APA002_59": "Tỷ",
+  "APA002_60": "Triệu"
 }
 ```
 
-**§13 total: 50 keys. Format: `APA002_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 60 keys. Format: `APA002_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14 Liên kết
 

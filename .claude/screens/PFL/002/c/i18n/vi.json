@@ -23,9 +23,12 @@
   "PFL002C_22": "Tổng Lãi/Lỗ",
   "PFL002C_23": "% tổng",
   "PFL002C_24": "Số vị thế",
-  "PFL002C_25": "Chưa có position nào",
-  "PFL002C_26": "Thêm position",
+  "PFL002C_25": "Chưa có vị thế nào",
+  "PFL002C_26": "Thêm vị thế",
   "PFL002C_27": "Đã xảy ra lỗi khi tải. Thử lại?",
   "PFL002C_28": "Đang tải...",
-  "PFL002C_29": "Đang cập nhật giá..."
+  "PFL002C_29": "Đang cập nhật giá...",
+  "PFL002C_30": "Hành động",
+  "PFL002C_31": "đ",
+  "PFL002C_32": "Thử lại"
 }

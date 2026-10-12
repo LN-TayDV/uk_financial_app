@@ -50,8 +50,12 @@
         "ANL001_46": "Compare",
         "ANL001_47": "Rebalance →",
         "ANL001_48": "YTD Return",
-        "ANL001_49": "Current %",
-        "ANL001_50": "Target %",
-        "ANL001_51": "Drift"
+        "ANL001_49": "Current",
+        "ANL001_50": "Target",
+        "ANL001_51": "Drift",
+        "ANL001_52": "Return Distribution",
+        "ANL001_53": "In development",
+        "ANL001_54": "Period",
+        "ANL001_55": "Name"
     }
 }

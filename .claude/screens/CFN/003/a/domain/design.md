@@ -235,9 +235,15 @@ interface ProjectDTO {
 
 ## §6.3 I18N Key Coverage
 
+**Convention (verified):** flat numeric registry `CFN003_N` in `i18n/vi.json` + `i18n/en.json` — NOT `xxx_000_` snake_case, NOT legacy semantic (`fields`/`messages`). HTML wireframe embeds identical vi+en blocks; all labels render via `i18n.getText('CFN003_N')`.
+
 | Prefix | Keys | Count |
 |---|---|---|
-| `cfn_003_` | header, title, label_project_name, label_initial_investment, label_discount_rate, label_cash_flow, label_year, column_result, label_npv, label_irr, label_payback, badge_recommend, badge_consider, badge_not_recommend, button_calculate, button_save, button_compare, tooltip_irr_not_converged, error_validation, empty_no_projects, loading_text | 20 |
+| `CFN003_` | CFN003_1..CFN003_40 (title, project name, description, capex, discount rate, cash flow grid, year/cash-flow columns, add/remove year, calculate/save/compare/explain/export actions, NPV/IRR/payback/recommendation labels, invest/avoid verdicts, years unit, WACC label + not-configured banner + settings link, IRR-error banner, calculating/saving/saved/loading states, no-data/error/retry/close, validation errors capex/rate/cf-count/name, chart + results titles) | 40 |
+
+**40 keys** total — `CFN003_1` … `CFN003_40`.
+
+**Traceability:** `CFN003_16/17/18` → NPV/IRR/ThoiGianHoanVon VOs (§3); `CFN003_2/3/4/5/6` → TenDuAn/MoTaDuAn/ChiPhiDauTu/LaiSuatChietKhau/DongTienNamN VOs (Ubiquitous Language); `CFN003_24/25` → WACC precondition (UC-CFO-031); `CFN003_26` → IRR non-convergence rule (§6 Business Rules).
 
 ---
 
@@ -256,6 +262,7 @@ interface ProjectDTO {
 | §9 | Data Lineage section present | PASS | Domain Events table |
 | §10 | Service Algorithm Index present | PASS | Use Cases |
 | §6.1 | Screen Item Traceability table ≥30 rows | PASS | 30 rows above |
+| I18N | §6.3 i18n registry numeric `CFN003_N`, vi+en parity, HTML wired via getText | PASS | §6.3 + i18n/{vi,en}.json + cfn-003.html (40 keys) |
 | §36B | Canonical Checklist ≥10 items, all PASS | PASS | 12 items above |
 
 **WACC chain verified:**

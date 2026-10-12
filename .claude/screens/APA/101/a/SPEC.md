@@ -352,39 +352,65 @@ LOADED ─[no records yet]─→ EMPTY ─[Thêm]─→ FORM_OPEN
 
 ## §13. I18N keys
 
+> **Aligned 2026-10-12:** keys + values now match the wireframe `apa-101.html` embedded registry exactly (previously misaligned: i18n files assigned different meanings to the same numeric keys). Key 53 added to replace the hardcoded "Coming soon" toast suffix.
+
 | Key | Vietnamese | English |
 |---|---|---|
-| APA101_1 | Hạn mức đối tác | Partner Credit Limits |
-| APA101_2 | Chuẩn Phân tích tuổi nợ | Aging Analysis Standard |
-| APA101_3 | Thêm đối tác | Add Partner |
-| APA101_4 | Nhập danh mục | Import Master |
-| APA101_5 | Lưu | Save |
-| APA101_6 | Hủy | Cancel |
-| APA101_7 | Sửa | Edit |
-| APA101_8 | Xóa | Delete |
-| APA101_9 | Đối tác | Partner |
-| APA101_10 | Loại | Type |
-| APA101_11 | Hạn mức | Credit Limit |
-| APA101_12 | Kỳ hạn | Payment Terms |
+| APA101_1 | Hạn mức tín dụng & Kỳ hạn | Credit Limits & Payment Terms |
+| APA101_2 | Thêm đối tác | Add Partner |
+| APA101_3 | Nhập danh sách | Import Master |
+| APA101_4 | Hạn mức đối tác | Partner Limits |
+| APA101_5 | Chuẩn Aging | Aging Standard |
+| APA101_6 | Tìm kiếm... | Search... |
+| APA101_7 | Danh sách đối tác | Partner List |
+| APA101_8 | Đối tác | Partner |
+| APA101_9 | Loại | Type |
+| APA101_10 | Hạn mức | Credit Limit |
+| APA101_11 | Kỳ hạn | Payment Terms |
+| APA101_12 | ngày | days |
 | APA101_13 | % CK sớm | Early Discount % |
 | APA101_14 | % Cảnh báo | Warning % |
-| APA101_15 | Tên đối tác | Partner Name |
-| APA101_16 | Kỳ hạn (ngày) | Payment Days |
-| APA101_17 | Nhãn | Label |
-| APA101_18 | Số ngày tối thiểu | Min Days |
-| APA101_19 | Số ngày tối đa | Max Days |
-| APA101_20 | Khách hàng | Customer |
-| APA101_21 | Nhà cung cấp | Supplier |
-| APA101_22 | Hạn mức phải lớn hơn 0 | Credit Limit Must Be > 0 |
-| APA101_23 | Kỳ hạn phải từ 1 đến 365 ngày | Payment Days Must Be 1–365 |
-| APA101_24 | Tên đối tác đã tồn tại với loại này | Partner Name Already Exists for This Type |
-| APA101_25 | Chưa có đối tác nào. | No Partners Yet |
-| APA101_26 | Không tìm thấy kết quả. | No Results Found |
-| APA101_27 | Không thể tải dữ liệu. | Failed to Load Data |
+| APA101_15 | Thao tác | Action |
+| APA101_16 | Sửa | Edit |
+| APA101_17 | Đăng ký | Register |
+| APA101_18 | Cập nhật đối tác | Update Partner |
+| APA101_19 | Tên đối tác | Partner Name |
+| APA101_20 | Loại đối tác | Partner Type |
+| APA101_21 | Hạn mức tín dụng | Credit Limit |
+| APA101_22 | Kỳ hạn thanh toán | Payment Terms |
+| APA101_23 | % Chiết khấu sớm | Early Discount Rate |
+| APA101_24 | % Cảnh báo | Warning Threshold |
+| APA101_25 | Lưu | Save |
+| APA101_26 | Hủy | Cancel |
+| APA101_27 | Trong hạn | Current |
+| APA101_28 | 1–30 ngày | 1–30 days |
+| APA101_29 | 31–60 ngày | 31–60 days |
+| APA101_30 | 61–90 ngày | 61–90 days |
+| APA101_31 | Trên 90 ngày | Over 90 days |
+| APA101_32 | Mã bucket | Bucket ID |
+| APA101_33 | Nhãn | Label |
+| APA101_34 | Số ngày | Days |
+| APA101_35 | Không thể chỉnh sửa | Cannot be modified |
+| APA101_36 | Chưa có đối tác nào. Nhấn "Thêm đối tác" để bắt đầu. | No partners configured. Click "Add Partner" to get started. |
+| APA101_37 | Không tải được danh sách đối tác. Thử lại. | Unable to load partner list. Please retry. |
+| APA101_38 | Thử lại | Retry |
+| APA101_39 | Tên đối tác không được để trống | Partner name is required |
+| APA101_40 | Hạn mức phải lớn hơn 0 | Credit limit must be greater than 0 |
+| APA101_41 | Kỳ hạn phải từ 1 đến 365 ngày | Payment terms must be between 1 and 365 days |
+| APA101_42 | Tỷ lệ phải từ 0% đến 100% | Rate must be between 0% and 100% |
+| APA101_43 | Ngưỡng cảnh báo phải từ 50% đến 100% | Warning threshold must be between 50% and 100% |
+| APA101_44 | Đã thêm đối tác thành công | Partner added successfully |
+| APA101_45 | Đã cập nhật đối tác thành công | Partner updated successfully |
+| APA101_46 | Khách hàng | Customer |
+| APA101_47 | Nhà cung cấp | Supplier |
+| APA101_48 | Có lỗi xảy ra. Vui lòng thử lại. | An error occurred. Please try again. |
+| APA101_49 | Xóa | Delete |
+| APA101_50 | Bạn có chắc chắn muốn xóa đối tác này? | Are you sure you want to delete this partner? |
+| APA101_51 | Đã xóa đối tác | Partner deleted |
+| APA101_52 | Tên đối tác đã tồn tại cho loại này | A partner with this name already exists for this type |
+| APA101_53 | Đang phát triển | In development |
 
-**§13 total: 27 keys. Format: `APA101_{N}`. vi/en parity: OK. Status: PASS.**
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của APA-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `APA101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 53 keys. Format: `APA101_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

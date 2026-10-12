@@ -257,7 +257,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 6 states |
 | 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 17 keys `PFL001_N` |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 68 keys `PFL001_N` |
 | 13 | §14 Liên kết (back links) | PASS | §14: HOM-001, PFL-002, PFL-002b |
 | 14 | §36B checklist itself present | PASS | This section |
 
@@ -277,27 +277,80 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## 13. I18N Keys
 
-| Key | Label |
-|---|---|
-| PFL001_1 | Danh sách danh mục đầu tư |
-| PFL001_2 | Tổng giá trị |
-| PFL001_3 | Tổng lãi/lỗ |
-| PFL001_4 | Số danh mục |
-| PFL001_5 | Lệnh chờ |
-| PFL001_6 | Tên |
-| PFL001_7 | Giá trị |
-| PFL001_8 | Lãi/Lỗ |
-| PFL001_9 | % |
-| PFL001_10 | Trạng thái |
-| PFL001_11 | Hành động |
-| PFL001_12 | Tạo mới |
-| PFL001_13 | Xem |
-| PFL001_14 | Sửa |
-| PFL001_15 | Làm mới |
-| PFL001_16 | Chưa có danh mục nào |
-| PFL001_17 | Không thể tải danh sách danh mục |
+**Registry:** `./i18n/vi.json` + `./i18n/en.json` (flat numeric registry). HTML wireframe embeds identical vi+en bundle (`var i18nData`); all labels render via `data-i18n` / `data-i18n-aria` / `i18nGetText`. Registry == HTML bundle (parity verified, 68 keys).
 
-**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
+| Key | Vietnamese | English |
+|-----|------------|---------|
+| PFL001_1 | Danh muc dau tu | Portfolio List |
+| PFL001_2 | Xuat Excel | Export Excel |
+| PFL001_3 | + Tao moi | + New |
+| PFL001_10 | Tong gia tri | Total AUM |
+| PFL001_11 | 250.000.000 dong | 250,000,000 VND |
+| PFL001_12 | ▲ 8.46% tu chi phi | ▲ 8.46% from cost |
+| PFL001_13 | Tat ca danh muc · 2 hoat dong | All portfolios · 2 active |
+| PFL001_14 | Tong lai/lo | Total P/L |
+| PFL001_15 | +19.500.000 dong | +19,500,000 VND |
+| PFL001_16 | ▲ 8.46% | ▲ 8.46% |
+| PFL001_17 | Tu 3 danh muc | From 3 portfolios |
+| PFL001_18 | So danh muc | Portfolio Count |
+| PFL001_19 | 3 | 3 |
+| PFL001_20 | ▲ 2 hoat dong | ▲ 2 active |
+| PFL001_21 | 1 ngung hoat dong | 1 inactive |
+| PFL001_22 | Lenh cho | Pending Orders |
+| PFL001_23 | 2 | 2 |
+| PFL001_24 | ▲ Cho khop | ▲ Awaiting fill |
+| PFL001_25 | TRC buy 100 · VNM sell 50 | TRC buy 100 · VNM sell 50 |
+| PFL001_26 | Tim kiem danh muc | Search portfolios |
+| PFL001_27 | Tim kiem danh muc... | Search portfolios... |
+| PFL001_28 | Loc theo trang thai | Filter by status |
+| PFL001_29 | Tat ca trang thai | All statuses |
+| PFL001_30 | Hoat dong | Active |
+| PFL001_31 | Ngung hoat dong | Inactive |
+| PFL001_32 | Danh sach danh muc | Portfolio List |
+| PFL001_33 | 3 danh muc | 3 portfolios |
+| PFL001_34 | Bang danh sach danh muc dau tu - click vao hang de xem chi tiet | Portfolio list table - click row to view details |
+| PFL001_40 | Ten danh muc | Portfolio Name |
+| PFL001_41 | Gia tri (dong) | Value (VND) |
+| PFL001_42 | Lai/Lo (dong) | P/L (VND) |
+| PFL001_43 | % | % |
+| PFL001_44 | Positions | Positions |
+| PFL001_45 | Trang thai | Status |
+| PFL001_46 | Hanh dong | Actions |
+| PFL001_50 | Xem | View |
+| PFL001_51 | Sua | Edit |
+| PFL001_52 | Xoa | Delete |
+| PFL001_60 | Ngung | Inactive |
+| PFL001_70 | Tao danh muc moi | Create New Portfolio |
+| PFL001_71 | Ten danh muc | Portfolio Name |
+| PFL001_72 | VD: Danh muc chinh | e.g., Main Portfolio |
+| PFL001_73 | Mo ta | Description |
+| PFL001_74 | Mo ta chien luoc dau tu danh muc... | Describe investment strategy... |
+| PFL001_75 | Tien te | Currency |
+| PFL001_76 | Viet Nam Dong (VND) | Vietnamese Dong (VND) |
+| PFL001_77 | US Dollar (USD) | US Dollar (USD) |
+| PFL001_80 | Trang thai | Status |
+| PFL001_90 | Huy | Cancel |
+| PFL001_91 | Tao | Create |
+| PFL001_92 | Xac nhan xoa | Confirm Delete |
+| PFL001_93 | Ban co chac muon xoa danh muc | Are you sure you want to delete portfolio |
+| PFL001_94 | khong? | ? |
+| PFL001_95 | Hanh dong nay khong the hoan tac. | This action cannot be undone. |
+| PFL001_ARIA_ACTIONS | Hanh dong | Actions |
+| PFL001_ARIA_APP | Man hinh PFL-001 - Danh sach danh muc dau tu | PFL-001 screen - Portfolio List |
+| PFL001_ARIA_EXPORT | Xuat du lieu Excel | Export data to Excel |
+| PFL001_ARIA_F_STATUS | Loc theo trang thai | Filter by status |
+| PFL001_ARIA_HEADER | Tieu de trang | Page header |
+| PFL001_ARIA_KPI | Tong quan KPI | KPI Summary |
+| PFL001_ARIA_KPI_AUM | Tong gia tri | Total AUM |
+| PFL001_ARIA_KPI_COUNT | So danh muc | Portfolio Count |
+| PFL001_ARIA_KPI_PENDING | Lenh cho | Pending Orders |
+| PFL001_ARIA_KPI_PL | Tong lai/lo | Total P/L |
+| PFL001_ARIA_MODAL_CREATE | Tao danh muc moi | Create new portfolio |
+| PFL001_ARIA_MODAL_DELETE | Xac nhan xoa danh muc | Confirm delete portfolio |
+| PFL001_ARIA_SEARCH | Tim kiem va loc | Search and filter |
+| PFL001_ARIA_TABLE | Bang danh muc dau tu | Portfolio list |
+
+**§13 total: 68 keys** — 54 numeric `PFL001_N` (header, KPI strip, search, table columns, badges, row actions, modals, filters, sort, pagination, empty/error states) + 14 ARIA labels (`PFL001_ARIA_*`). Format: `PFL001_{N}` singleton prefix. vi/en parity: OK. Status: PASS.
 
 ## 14. Liên kết
 

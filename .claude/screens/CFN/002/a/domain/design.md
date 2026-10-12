@@ -228,9 +228,20 @@ interface CovenantHeadroomDTO {
 
 ## §6.3 I18N Key Coverage
 
-| Prefix | Keys | Count |
-|---|---|---|
-| `cfn_002_` | header, title, tab_main, tab_covenant, column_period, column_zscore, column_zone, column_x1, column_x2, column_x3, column_x4, column_x5, column_cert, filter_weight_scheme, label_safe, label_grey, label_distress, button_compare, tooltip_x1, tooltip_icr, empty_no_data, error_load_failed, loading_text | 23 |
+> **Convention (verified against `i18n/vi.json` + `i18n/en.json` and wireframe `cfn-002.html`):** flat registry, prefix `CFN002_`, numeric suffix `_{N}` — NOT `cfn_002_` snake_case. Legacy semantic registry (`fields`/`messages`) migrated to numeric in the 2026-10-12 rework per SPEC §13 singleton-prefix rule.
+
+| Range | Keys | Content | Count |
+|---|---|---|---|
+| `CFN002_1`–`CFN002_7` | screen title, tabs (Z-Score, Covenant headroom), range label + 12Q/8Q/4Q options | 7 |
+| `CFN002_8`–`CFN002_11` | actions (export Excel, explain, TS Hub, SET-CFN-02) | 4 |
+| `CFN002_12`–`CFN002_17` | gauge labels (Z score, risk zone, safe/warning/danger, period) | 6 |
+| `CFN002_18`–`CFN002_21` | X1–X5 table columns (component, coefficient, value, contribution) | 4 |
+| `CFN002_22`–`CFN002_26` | Altman components X1–X5 (WC/TA, RE/TA, EBIT/TA, MV/Debt, Rev/TA) | 5 |
+| `CFN002_27`–`CFN002_29` | weighting scheme (original Altman, VN adjusted) | 3 |
+| `CFN002_30`–`CFN002_35` | covenant metrics (ICR, Debt/EBITDA, DSCR, Net Debt/EBITDA), threshold, headroom % | 6 |
+| `CFN002_36`–`CFN002_38` | Z-by-period chart title, missing-input message, draft badge | 3 |
+| `CFN002_39`–`CFN002_45` | loading, no data, error, retry, exporting, export success, Z-Score formula | 7 |
+| **Total** | | **45 keys** |
 
 ---
 
@@ -250,9 +261,9 @@ interface CovenantHeadroomDTO {
 | §10 | Service Algorithm Index present | PASS | Use Cases |
 | §6.1 | Screen Item Traceability table ≥30 rows | PASS | 37 rows above |
 | §36B | Canonical Checklist ≥10 items, all PASS | PASS | 12 items above |
+| I18N | 45 keys `CFN002_N`, vi/en parity, aligned to wireframe registry | PASS | i18n/*.json + cfn-002.html |
 
 **WACC chain verified:**
 - ICR = EBIT / Interest Expense — fn-formula.md §2a
 - Debt/EBITDA = Net Debt / EBITDA — fn-formula.md §2a
 - WACC used in CFN-102 covenant headroom calculations
-```

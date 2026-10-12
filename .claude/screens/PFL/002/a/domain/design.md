@@ -330,9 +330,13 @@ ANL domain: Performance
 
 ## §6.3 I18N Key Coverage
 
+> Convention (verified 2026-10-12): numeric registry `PFL002A_N` (N = 1..92), vi/en parity, flat keys in `i18n/vi.json` + `i18n/en.json`. HTML wireframe embeds the same registry as its messages service — the embedded block is the authoritative consumer and matches the i18n files exactly.
+
 | Prefix | Keys | Count |
 |---|---|---|
-| `pfl_002_` | header, title, label_portfolio_name, label_currency, kpi_total_nav, kpi_total_cost, kpi_total_gain, kpi_gain_pct, kpi_cash_balance, tab_positions, tab_performance, tab_allocation, table_header_symbol, table_header_name, table_header_quantity, table_header_avg_cost, table_header_cost_basis, table_header_current_price, table_header_market_value, table_header_gain, table_header_gain_pct, table_header_allocation, button_add_position, button_close_position, metric_xirr, metric_cagr, metric_sharpe, metric_alpha, metric_beta, metric_max_drawdown, chart_allocation, table_allocation, loading_text, empty_no_positions, error_load_failed | 37 |
+| `PFL002A_` | PFL002A_1 … PFL002A_92 (title, KPIs, tabs, table headers, buttons, filters, badges, period chips, money units, chart legends, empty/error/loading states, rebalance panel) | 92 |
+
+**Coverage:** all UI text rendered via `i18n.getText('PFL002A_N')` — no hardcoded user-facing strings. Enum values (BUY/SELL) mapped through keys PFL002A_79 (Mua) / PFL002A_80 (Bán). Money units tỷ/triệu/nghìn via keys PFL002A_76/77/78.
 
 ---
 

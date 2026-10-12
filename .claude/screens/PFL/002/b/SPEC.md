@@ -349,7 +349,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 9 | TypeScript DTO interfaces present | PASS | §7.1–7.4 (4 interfaces) |
 | 10 | State Machine present (≥3 states) | PASS | §9: 9 states (canonical domain §7) |
 | 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 32 keys `pfl002b_*` (vi/en paired) |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 36 keys `PFL002B_N` (vi/en paired) |
 | 13 | §14 Liên kết (back links) | PASS | §14: PFL-001a, PFL-002a, domain, entity, UCs |
 | 14 | §36B checklist itself present | PASS | This section |
 
@@ -374,6 +374,8 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 ---
 
 ## 13. I18N Keys
+
+> **Convention (verified 2026-10-12):** numeric registry `PFL002B_N` (N = 1..36). Flat keys in `i18n/vi.json` + `i18n/en.json`; HTML wireframe embeds the identical registry as its `i18nData` service (authoritative consumer). All UI text rendered via `i18nGetText('PFL002B_N')` / `data-i18n` attributes — no hardcoded user-facing strings.
 
 ### vi.json
 
@@ -400,9 +402,9 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002B_19` | Nạp tiền mặt | Nested dialog title |
 | `PFL002B_20` | Rút tiền mặt | Nested dialog title |
 | `PFL002B_21` | Số tiền | Nested dialog input |
-| `PFL002B_22` | Tên danh mục là bắt buộc | Validation error |
-| `PFL002B_23` | Tên không quá 255 ký tự | Validation error |
-| `PFL002B_24` | Tên danh mục đã tồn tại | Validation error |
+| `PFL002B_22` | Tên danh mục là bắt buộc | Validation error (BR-PFL002B-01) |
+| `PFL002B_23` | Tên không quá 255 ký tự | Validation error (BR-PFL002B-01) |
+| `PFL002B_24` | Tên danh mục đã tồn tại | Validation error (duplicate name) |
 | `PFL002B_25` | Danh mục có vị thế không thể đóng | BR-PFL002B-03 warning |
 | `PFL002B_26` | Số tiền rút vượt quá số dư | BR-PFL002B-02 error |
 | `PFL002B_27` | Đã xảy ra lỗi khi lưu. Thử lại? | API error |
@@ -410,8 +412,11 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002B_29` | Đã cập nhật danh mục | Success toast |
 | `PFL002B_30` | Đã nạp tiền | Success toast |
 | `PFL002B_31` | Đã rút tiền | Success toast |
-| `PFL002B_32` | Đang tải... | Loading |
-| `PFL002B_33` | Đang lưu... | Saving |
+| `PFL002B_32` | Đang tải... | Form loading status |
+| `PFL002B_33` | Đang lưu... | Saving button text |
+| `PFL002B_34` | Số tiền phải lớn hơn 0 | Amount validation (deposit/withdrawal dialogs) |
+| `PFL002B_35` | Tối đa | Withdraw hint prefix |
+| `PFL002B_36` | đ | Currency symbol (money display) |
 
 ### en.json
 
@@ -438,9 +443,9 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002B_19` | Cash Deposit | Nested dialog title |
 | `PFL002B_20` | Cash Withdrawal | Nested dialog title |
 | `PFL002B_21` | Amount | Nested dialog input |
-| `PFL002B_22` | Portfolio name is required | Validation error |
-| `PFL002B_23` | Name must be 255 characters or less | Validation error |
-| `PFL002B_24` | Portfolio name already exists | Validation error |
+| `PFL002B_22` | Portfolio name is required | Validation error (BR-PFL002B-01) |
+| `PFL002B_23` | Name must be 255 characters or less | Validation error (BR-PFL002B-01) |
+| `PFL002B_24` | Portfolio name already exists | Validation error (duplicate name) |
 | `PFL002B_25` | Portfolio with positions cannot be archived | BR-PFL002B-03 warning |
 | `PFL002B_26` | Withdrawal amount exceeds cash balance | BR-PFL002B-02 error |
 | `PFL002B_27` | Failed to save. Retry? | API error |
@@ -448,10 +453,13 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `PFL002B_29` | Portfolio updated | Success toast |
 | `PFL002B_30` | Deposit recorded | Success toast |
 | `PFL002B_31` | Withdrawal recorded | Success toast |
-| `PFL002B_32` | Loading... | Loading |
-| `PFL002B_33` | Saving... | Saving |
+| `PFL002B_32` | Loading... | Form loading status |
+| `PFL002B_33` | Saving... | Saving button text |
+| `PFL002B_34` | Amount must be greater than 0 | Amount validation (deposit/withdrawal dialogs) |
+| `PFL002B_35` | Max | Withdraw hint prefix |
+| `PFL002B_36` | VND | Currency code (money display) |
 
-**Total: 32 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+**Total: 36 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
 
 ---
 

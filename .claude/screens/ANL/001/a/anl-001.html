@@ -451,6 +451,33 @@
         }
 
         /* ============================================================
+         * LOADING SKELETON
+         * ============================================================ */
+        .kpi-strip,
+        .tab-container { position: relative; }
+
+        .skeleton-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, var(--uk-app-surface-sunken) 25%, var(--uk-app-border) 50%, var(--uk-app-surface-sunken) 75%);
+            background-size: 200% 100%;
+            animation: ukShimmer 1.2s infinite;
+            border-radius: var(--uk-app-radius-lg);
+            z-index: 5;
+        }
+
+        .is-loading .skeleton-overlay { display: block; }
+
+        @keyframes ukShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ============================================================
          * RESPONSIVE
          * ============================================================ */
         @media (max-width: 1200px) {
@@ -473,9 +500,9 @@
     <header class="cmd-bar">
         <div class="cmd-bar__left">
             <h1 class="cmd-bar__title" id="anl001-title"></h1>
-            <select class="form-select" id="anl001-portfolio-select">
-                <option value="main" data-i18n="ANL001_2">Danh mục</option>
-                <option value="longterm" data-i18n="ANL001_3">Chỉ số so sánh</option>
+            <select class="form-select" id="anl001-portfolio-select" aria-label="Danh mục">
+                <option value="main">Danh mục chính</option>
+                <option value="longterm">Danh mục dài hạn</option>
             </select>
         </div>
         <div class="cmd-bar__right">
@@ -495,6 +522,7 @@
 
     <!-- Z-SUB: KPI STRIP -->
     <section class="kpi-strip" id="anl001-kpi-strip">
+        <div class="skeleton-overlay" aria-hidden="true"></div>
         <div class="kpi-card kpi-card--positive" id="kpi-alpha-card">
             <div class="kpi-card__label" data-i18n="ANL001_20">Alpha</div>
             <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-alpha">+2.35%</div>
@@ -514,7 +542,8 @@
     </section>
 
     <!-- Z-WORK: TABS -->
-    <div class="tab-container">
+    <div class="tab-container" id="anl001-tab-container">
+        <div class="skeleton-overlay" aria-hidden="true"></div>
         <div class="tab-strip" id="anl001-tab-strip">
             <button class="tab active" data-tab="performance" data-i18n="ANL001_6">Hiệu suất</button>
             <button class="tab" data-tab="allocation" data-i18n="ANL001_7">Phân bổ</button>
@@ -529,7 +558,7 @@
                 <button class="period-btn" data-period="1M" data-i18n="ANL001_42">1M</button>
                 <button class="period-btn" data-period="3M" data-i18n="ANL001_43">3M</button>
                 <button class="period-btn" data-period="6M" data-i18n="ANL001_44">6M</button>
-                <button class="period-btn active" data-period="1Y" data-i18n="ANL001_14">1 năm</button>
+                <button class="period-btn active" data-period="1Y" data-i18n="ANL001_11">1 năm</button>
                 <button class="period-btn" data-period="3Y" data-i18n="ANL001_12">3 năm</button>
                 <button class="period-btn" data-period="ALL" data-i18n="ANL001_45">Tất cả</button>
             </div>
@@ -537,7 +566,7 @@
             <div class="chart-area" style="margin: 16px 0;">
                 <div class="chart-placeholder">
                     <div class="chart-placeholder__icon">📈</div>
-                    <div class="chart-placeholder__text" id="anl001-performance-chart-text"></div>
+                    <div class="chart-placeholder__text" id="anl001-performance-chart-text" data-i18n="ANL001_13">Biểu đồ so sánh</div>
                 </div>
             </div>
 
@@ -546,6 +575,7 @@
                 <thead>
                 <tr>
                     <th data-i18n="ANL001_15">Mã CK</th>
+                    <th data-i18n="ANL001_55">Tên</th>
                     <th data-i18n="ANL001_14">Ngành</th>
                     <th data-i18n="ANL001_16">% Trọng số</th>
                     <th data-i18n="ANL001_17">Giá trị</th>
@@ -556,7 +586,8 @@
                 <tbody id="anl001-holdings-tbody">
                 <tr>
                     <td><strong style="color: var(--uk-app-primary)">VNM</strong></td>
-                    <td data-i18n="ANL001_17">Tiêu dùng</td>
+                    <td>Vinamilk</td>
+                    <td>Tiêu dùng</td>
                     <td>15.2%</td>
                     <td>1.52 Tỷ</td>
                     <td class="text-success">+230 M (+3.7%)</td>
@@ -564,6 +595,7 @@
                 </tr>
                 <tr>
                     <td><strong style="color: var(--uk-app-primary)">FPT</strong></td>
+                    <td>FPT Corp</td>
                     <td>Công nghệ</td>
                     <td>10.5%</td>
                     <td>1.05 Tỷ</td>
@@ -572,6 +604,7 @@
                 </tr>
                 <tr>
                     <td><strong style="color: var(--uk-app-primary)">VHM</strong></td>
+                    <td>Vinhomes</td>
                     <td>Bất động sản</td>
                     <td>12.0%</td>
                     <td>1.20 Tỷ</td>
@@ -595,7 +628,7 @@
                     <thead>
                     <tr>
                         <th data-i18n="ANL001_14">Ngành</th>
-                        <th data-i18n="ANL001_49">Tỷ trọng hiện tải</th>
+                        <th data-i18n="ANL001_49">Hiện tại</th>
                         <th data-i18n="ANL001_50">Tỷ trọng mục tiêu</th>
                         <th data-i18n="ANL001_51">Lệch</th>
                     </tr>
@@ -661,7 +694,7 @@
                 </div>
             </div>
 
-            <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--uk-app-text);">Phân bổ lợi nhuận</h3>
+            <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--uk-app-text);" data-i18n="ANL001_52">Phân phối lợi nhuận</h3>
             <div class="chart-area">
                 <div class="chart-placeholder">
                     <div class="chart-placeholder__icon">📊</div>
@@ -782,7 +815,11 @@ var i18n = (function() {
             'ANL001_48': 'Lợi nhuận YTD',
             'ANL001_49': 'Hiện tại',
             'ANL001_50': 'Mục tiêu',
-            'ANL001_51': 'Lệch'
+            'ANL001_51': 'Lệch',
+            'ANL001_52': 'Phân phối lợi nhuận',
+            'ANL001_53': 'Đang phát triển',
+            'ANL001_54': 'Kỳ',
+            'ANL001_55': 'Tên'
         },
         en: {
             'ANL001_1': 'Portfolio Analytics',
@@ -835,7 +872,11 @@ var i18n = (function() {
             'ANL001_48': 'YTD Return',
             'ANL001_49': 'Current',
             'ANL001_50': 'Target',
-            'ANL001_51': 'Drift'
+            'ANL001_51': 'Drift',
+            'ANL001_52': 'Return Distribution',
+            'ANL001_53': 'In development',
+            'ANL001_54': 'Period',
+            'ANL001_55': 'Name'
         }
     };
     var _lang = 'vi';
@@ -874,9 +915,9 @@ var DomainData = {
         infoRatio: 0.56
     },
     holdings: [
-        { symbol: 'VNM', sector: 'Tiêu dùng', value: 1520000000, percentage: 15.2, gainLoss: 230000000, gainLossPct: 3.7, trend: 'up' },
-        { symbol: 'FPT', sector: 'Công nghệ', value: 1050000000, percentage: 10.5, gainLoss: 105000000, gainLossPct: 9.1, trend: 'up' },
-        { symbol: 'VHM', sector: 'Bất động sản', value: 1200000000, percentage: 12.0, gainLoss: -60000000, gainLossPct: -7.9, trend: 'down' }
+        { symbol: 'VNM', name: 'Vinamilk', sector: 'Tiêu dùng', value: 1520000000, percentage: 15.2, gainLoss: 230000000, gainLossPct: 3.7, trend: 'up' },
+        { symbol: 'FPT', name: 'FPT Corp', sector: 'Công nghệ', value: 1050000000, percentage: 10.5, gainLoss: 105000000, gainLossPct: 9.1, trend: 'up' },
+        { symbol: 'VHM', name: 'Vinhomes', sector: 'Bất động sản', value: 1200000000, percentage: 12.0, gainLoss: -60000000, gainLossPct: -7.9, trend: 'down' }
     ],
     allocation: [
         { sector: 'Tài chính', current: 25.3, target: 20.0, drift: 5.3 },
@@ -1016,7 +1057,7 @@ var ScreenApp = {
         });
 
         document.getElementById('anl001-btn-export').addEventListener('click', function() {
-            DialogService.showSuccess(i18n.getText('ANL001_5') + ' — Coming soon');
+            DialogService.showSuccess(i18n.getText('ANL001_5') + ' — ' + i18n.getText('ANL001_53'));
         });
 
         document.getElementById('anl001-btn-rebalance').addEventListener('click', function() {
@@ -1024,7 +1065,7 @@ var ScreenApp = {
         });
 
         document.getElementById('anl001-btn-rebalance-cta').addEventListener('click', function() {
-            DialogService.showSuccess(i18n.getText('ANL001_40') + ' — Coming soon');
+            DialogService.showSuccess(i18n.getText('ANL001_40') + ' — ' + i18n.getText('ANL001_53'));
         });
 
         // Portfolio selector
@@ -1056,7 +1097,7 @@ var ScreenApp = {
         });
 
         // Reload chart data
-        DialogService.showSuccess('Period: ' + period);
+        DialogService.showSuccess(i18n.getText('ANL001_54') + ': ' + period);
     },
 
     toggleAllocationChart: function(type) {
@@ -1075,6 +1116,8 @@ var ScreenApp = {
     loadData: function() {
         var self = this;
         this.state = 'LOADING';
+        var container = document.querySelector('.container');
+        if (container) container.classList.add('is-loading');
 
         Promise.all([
             MockService.getPortfolio(),
@@ -1083,12 +1126,14 @@ var ScreenApp = {
             MockService.getAllocation()
         ]).then(function(results) {
             self.state = 'LOADED';
+            if (container) container.classList.remove('is-loading');
             self._renderKPI(results[0]);
             self._renderRisk(results[1]);
             self._renderHoldings(results[2]);
             self._renderAllocation(results[3]);
         }).catch(function() {
             self.state = 'ERROR';
+            if (container) container.classList.remove('is-loading');
             DialogService.showError(i18n.getText('ANL001_35'));
         });
     },
@@ -1142,11 +1187,12 @@ var ScreenApp = {
             var tr = document.createElement('tr');
             var trendIcon = h.trend === 'up' ? '↗' : (h.trend === 'down' ? '↘' : '→');
             var gainClass = h.gainLoss >= 0 ? 'text-success' : 'text-danger';
-            var gainPrefix = h.gainLoss >= 0 ? '+' : '';
-            var gainText = gainPrefix + fmtMoney(Math.abs(h.gainLoss)) + ' (' + gainPrefix + h.gainLossPct + '%)';
+            var sign = h.gainLoss >= 0 ? '+' : '-';
+            var gainText = sign + fmtMoney(Math.abs(h.gainLoss)) + ' (' + sign + Math.abs(h.gainLossPct) + '%)';
 
             tr.innerHTML =
                 '<td><strong style="color: var(--uk-app-primary)">' + h.symbol + '</strong></td>' +
+                '<td>' + (h.name || h.symbol) + '</td>' +
                 '<td>' + h.sector + '</td>' +
                 '<td>' + h.percentage + '%</td>' +
                 '<td>' + fmtMoney(h.value) + '</td>' +

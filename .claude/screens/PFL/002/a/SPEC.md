@@ -44,9 +44,9 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
-| Z-CMD | Top | [NAV ←] "Tên danh mục" [PRI Sửa] [DES Xóa] | R06, R19-R24 |
-| Z-SUB | Below Z-CMD | KPI strip: [Tổng NAV] [Lãi/Lỗ] [Tổng lợi nhuận] [%] | R08 |
-| Z-WORK | Center | Tab bar (Tổng quan/Vị thế/Giao dịch/Phân bổ) + tab panels | R07 |
+| Z-CMD | Top | [NAV ←] "Tên danh mục" [PRI Sửa] [DES Xóa] [Xuất Excel] | R06, R19-R24 |
+| Z-SUB | Below Z-CMD | KPI strip: [Tổng NAV] [Lãi/Lỗ] [Tổng lợi nhuận] [Số vị thế] | R08 |
+| Z-WORK | Center | Tab bar (Tổng quan/Vị thế/Giao dịch/Phân bổ/Hiệu suất) + tab panels | R07 |
 | Z-AUX | — | Không dùng | — |
 
 ### 4.3 Wireframe
@@ -56,62 +56,59 @@ FULL SCREEN (SDL-A / D2 — Analytical density)
 ┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
 │ [← Về danh sách]  "Danh mục chính"           [Sửa]  [Xóa]  [Xuất Excel]  │
 ├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
-│ [Tổng NAV: 10.234 Tỷ] [Lãi/Lỗ: +1.823 Tỷ] [Tổng lợi nhuận: +18.5%]      │
-│ NAV = Σ(qty × currentPrice) · P&L = NAV − CostBasis                         │
+│ [Tổng NAV: 150,00 tỷ] [Lãi/Lỗ: +9,45 tỷ] [Tổng lợi nhuận: +18,5%] [Vị thế: 5] │
+│ NAV = Σ(qty × currentPrice) + Cash · P&L = NAV − CostBasis                   │
 ├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
-│ [Tổng quan ▼] │ [Vị thế] │ [Giao dịch] │ [Phân bổ]        ← tab bar       │
+│ [Tổng quan ▼] │ [Vị thế] │ [Giao dịch] │ [Phân bổ] │ [Hiệu suất]  ← tab bar │
 │                                                                              │
 │ ┌─ TAB: TỔNG QUAN (default) ────────────────────────────────────────────┐    │
-│ │                                                                              │
-│ │ KPI strip: [Total Return +18.5%] [YTD +8.2%] [1Y +15.3%] [3Y CAGR 12.4%]│    │
-│ │            [Alpha +2.35%] [Beta 1.24] [Sharpe 1.45] [Max DD -12.5%]    │    │
-│ │                                                                              │
-│ │ Period: [1W] [1M] [3M] [6M] [1Y ▼] [3Y] [All]  ← radio chips            │    │
-│ │         ↑ active = blue · benchmark VN-Index                              │    │
-│ │                                                                              │
+│ │                                                                        │    │
+│ │ Metric cards: [Total Return +18.5%] [YTD +8.2%] [1Y +15.3%]          │    │
+│ │               [3Y CAGR 12.4%] [Alpha +11.7%] [Beta 1.24]              │    │
+│ │               [Sharpe 1.45] [Max DD -12.5%] [Volatility 15.2%]        │    │
+│ │                                                                        │    │
+│ │ ┌─ LINE CHART (Portfolio vs VN-Index, normalized base=100) ─────────┐  │    │
+│ │ │ Tooltip on hover: Date │ Portfolio │ Benchmark │ Alpha (BC-15)       │  │    │
+│ │ └─────────────────────────────────────────────────────────────────────────┘  │    │
+│ │                                                                        │    │
+│ │ Recent Activity (last 5): Mua/Bán + Trạng thái (Đã khớp/Chờ khớp)        │    │
+│ │ │ Ngày       │ Loại  │ Mã    │ Giá trị   │ Trạng thái │                  │    │
+│ │ │ [Xem tất cả →]                                                        │    │
+│ └──────────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: VỊ THẾ ───────────────────────────────────────────────────────────┐    │
+│ │ Positions table: Mã CK │ SL │ Giá TB │ Giá hiện tại │ Giá trị │        │    │
+│ │   Tỷ trọng │ Lãi/Lỗ chưa thực hiện │ % Lợi nhuận │ Day % │ Hành động │    │
+│ │ 🔴 = P&L < −5% (vị thế thua lỗ nặng) · [+] Thêm Position (PRI)        │    │
+│ │ Hàng Tiền mặt (tỷ trọng = Cash/NAV) · Hàng Tổng cộng (Σ, %LN, Day %)  │    │
+│ └──────────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: GIAO DỊCH ──────────────────────────────────────────────────────┐    │
+│ │ [Loại ▼: Tất cả/Mua/Bán/Cổ tức/Phí] [Chứng khoán] [Từ ngày] [Đến ngày] │    │
+│ │ Transactions table: Ngày │ Loại │ Mã │ SL │ Giá │ Tổng │ Phí │ Trạng thái│    │
+│ │ Empty: "Chưa có giao dịch nào."                                          │    │
+│ └──────────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: PHÂN BỔ ────────────────────────────────────────────────────────┐    │
+│ │ Allocation list: Mã │ Nhóm ngành │ Giá trị │ Tỷ trọng (bar)            │    │
+│ │ Bảng Mục tiêu vs Thực tế (Sector): Nhóm ngành │ Mục tiêu │ Thực tế │    │    │
+│ │   Chênh lệch │ Trạng thái (Overweight/Gần mục tiêu/Underweight)         │    │
+│ │ 🟡 Drift > threshold (ANL-002 → Rebalance trigger)                      │    │
+│ │ [↺ Đề xuất cân đối lại]: bảng Nguồn → Đích (Mua/Bán, Số tiền)          │    │
+│ │   [Chạy Rebalance] ← shown when Σ|drift| > 10%                          │    │
+│ └──────────────────────────────────────────────────────────────────────────────┘    │
+│                                                                              │
+│ ┌─ TAB: HIỆU SUẤT ──────────────────────────────────────────────────────┐    │
+│ │ Period: [1W] [1M] [3M] [6M] [1Y ▼] [3Y] [All]  ← radio chips          │    │
+│ │         ↑ active = blue · benchmark VN-Index                            │    │
 │ │ ┌─ LINE CHART (60% height) ──────────────────────────────────────────┐  │    │
 │ │ │ Portfolio value (solid blue) vs VN-Index (dashed gray) normalized   │  │    │
-│ │ │ X: Date range  Y: Normalized (base=100)                            │  │    │
-│ │ │ Tooltip on hover: Date │ Portfolio │ Benchmark │ Alpha             │  │    │
-│ │ └─────────────────────────────────────────────────────────────────────┘  │    │
-│ │                                                                              │
-│ │ Recent Activity (last 5):                                                  │    │
-│ │ │ Ngày       │ Loại  │ Mã    │ SL    │ Giá       │ Giá trị   │ Trạng thái│
-│ │ │ 19/09/2026 │ Mua   │ VNM   │  100  │  85.000   │  8.5M     │ Đã khớp   ││
-│ │ │ 18/09/2026 │ Bán   │ FPT   │   50  │ 120.000   │  6.0M     │ Đã khớp   ││
-│ │ │ [Xem tất cả →]                                                        │    │
-│ └───────────────────────────────────────────────────────────────────────────┘    │
-│                                                                              │
-│ ┌─ TAB: VỊ THẾ (→ PFL-002c) ────────────────────────────────────────────┐    │
-│ │ [Tổng quan ▼] │ [Vị thế ✓] │ [Giao dịch] │ [Phân bổ]                │    │
-│ │                                                                              │
-│ │ Positions table:                                                           │    │
-│ │ │ Mã │ Tên      │ KL    │ Giá TB │ Giá hiện tại │ Giá trị │ Lãi/Lỗ │%│    │
-│ │ │────┼──────────┼───────┼─────────┼──────────────┼─────────┼─────────┼──│    │
-│ │ │VNM │ Vinamilk │ 1.000 │ 82.000  │      85.000  │ 85.0M   │ +3.0M  │+3.7%│    │
-│ │ │FPT │ FPT Corp │   500 │110.000   │     120.000  │ 60.0M   │ +5.0M  │+9.1%│🔴│    │
-│ │ │VHM │ Vinhomes │ 2.000 │ 38.000   │      35.000  │ 70.0M   │ -6.0M  │-7.9%│🔴│    │
-│ │ 🔴 = P&L < −5% (vị thế thua lỗ nặng)                                    │    │
-│ │ [+] Thêm Position  ← PRI button top-right of table                        │    │
-│ └───────────────────────────────────────────────────────────────────────────┘    │
-│                                                                              │
-│ ┌─ TAB: GIAO DỊCH (→ PFL-002d) ──────────────────────────────────────────┐    │
-│ │ [Tất cả ▼] filter chips: [All] [Mua] [Bán] [Cổ tức] [Phí]              │    │
-│ │ Transactions table: date, type, symbol, qty, price, value, status        │    │
-│ └───────────────────────────────────────────────────────────────────────────┘    │
-│                                                                              │
-│ ┌─ TAB: PHÂN BỔ ───────────────────────────────────────────────────────┐    │
-│ │ [Pie ▼] [Bar] chart toggle  · Sector / Asset Class / Security          │    │
-│ │                                                                              │
-│ │ Allocation table:                                                          │    │
-│ │ │ Category    │ Current% │ Target% │ Drift │ Giá trị │ Count │           │    │
-│ │ │─────────────┼──────────┼─────────┼───────┼──────────┼───────┤           │    │
-│ │ │ Financial   │   25.3%  │  20.0%  │ +5.3% │  2.53B   │    5  │ 🟡     │    │
-│ │ │ Real Estate │   15.0%  │  20.0%  │ -5.0% │  1.50B   │    3  │         │    │
-│ │ │ Consumer    │   20.0%  │  20.0%  │  0.0% │  2.00B   │    4  │ ✅     │    │
-│ │ 🟡 Drift > threshold (ANL-002 → Rebalance trigger)                        │    │
-│ │ [↺ Rebalance → ANL-002]  ← shown when Σ|drift| > 10%                  │    │
-│ └───────────────────────────────────────────────────────────────────────────┘    │
+│ │ │ X: Date range  Y: Normalized (base=100)                             │  │    │
+│ │ │ Tooltip on hover: Date │ Portfolio │ Benchmark │ Alpha              │  │    │
+│ │ └───────────────────────────────────────────────────────────────────────┘  │    │
+│ │ Metric cards: [Total Return] [YTD] [1Y] [3Y CAGR] [Alpha] [Beta]        │    │
+│ │               [Sharpe] [Max DD] [Volatility]   (BC-15, fn-formula.md §1) │    │
+│ └──────────────────────────────────────────────────────────────────────────────┘    │
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -119,10 +116,12 @@ FULL SCREEN (SDL-A / D2 — Analytical density)
 - 🔴 P&L < −5% → value column red
 - 🟡 Drift > threshold → row amber (ANL-002 rebalance alert per drift formula)
 - ✅ Drift within ±threshold → green
-- NAV = Σ(qty × currentPrice) · CostBasis = Σ(qty × avgCost)
+- NAV = Σ(qty × currentPrice) + cashBalance · CostBasis = Σ(qty × avgCost)
+- Position weight = position.marketValue / portfolio.totalValue × 100 (Σ weights + Cash = 100%)
 - Period chips: active = blue background
 - Chart: hover tooltip → date + Portfolio + Benchmark + Alpha per BC-15
-- PFL-002a inline for Tổng quan; child screens PFL-002c/d for Vị thế/Giao dịch
+- Loại (BUY/SELL/DIVIDEND/FEE) rendered via i18n keys PFL002A_79/80/52/56 — no raw enum text in UI
+- PFL-002a inline for Tổng quan/Hiệu suất; child screens PFL-002b/c/d for Sửa/Vị thế/Giao dịch detail
 
 
 ## 5. Trường & control
@@ -138,6 +137,19 @@ FULL SCREEN (SDL-A / D2 — Analytical density)
 | `positions[]`      | Positions         | Table      |    | API                       |
 | `transactions[]`    | Transactions      | Table      |    | API                       |
 | `performance`       | Performance KPIs  | Object     |    | PerformanceMetrics — BC-15 |
+| `performance.totalReturn` | Tổng lợi nhuận | Percentage | | BC-15 — fn-formula #TotalReturn |
+| `performance.ytdReturn` | Lợi nhuận YTD | Percentage | | BC-15 |
+| `performance.year1Return` | Lợi nhuận 1Y | Percentage | | BC-15 |
+| `performance.year3Cagr` | CAGR 3Y | Percentage | | BC-15 — fn-formula #CAGR |
+| `performance.alpha` | Alpha | Percentage | | BC-15 — fn-formula #Alpha |
+| `performance.beta` | Beta | Decimal | | BC-15 — fn-formula #Beta |
+| `performance.sharpeRatio` | Sharpe | Decimal | | BC-15 — fn-formula #Sharpe |
+| `performance.maxDrawdown` | Sụt giảm tối đa | Percentage | | BC-15 — fn-formula #MaxDrawdown |
+| `performance.volatility` | Biến động | Percentage | | BC-15 — fn-formula #Volatility |
+| `performance.benchmarkReturn` | Benchmark return | Percentage | | VN-Index — BC-15 |
+| `period` | Kỳ hiệu suất | Enum | | 1W/1M/3M/6M/1Y/3Y/All |
+| `allocation[]` | Phân bổ | Table | | AllocationDTO (target vs actual vs drift) |
+| `securityFilter` | Bộ lọc chứng khoán | Text | | TransactionFilter.securitySymbol |
 
 ## 6. Hành động
 
@@ -145,9 +157,11 @@ FULL SCREEN (SDL-A / D2 — Analytical density)
 |---------------------|---------------------|-------|------------|
 | **Sửa**             | Mở modal PFL-002b | Edit  | UC-PFL-003 |
 | **Xóa**             | Confirm + DELETE    | Edit  | UC-PFL-005 |
+| **Xuất Excel**      | Export positions    | View  | UC-PFL-002 |
 | **Thêm Position**   | Mở modal            | Edit  | UC-PFL-006 |
 | **Edit Position**   | Mở modal            | Edit  | UC-PFL-007 |
 | **Delete Position**  | Confirm + DELETE    | Edit  | UC-PFL-008 |
+| **Cân đối lại**     | Run rebalance (Σ\|drift\| > 10%) | Edit | ANL-002 |
 ### Domain Alignment Notes (§4.3 --> domain/design.md):
 | Wireframe Element | Domain VO/Entity | Domain Meaning |
 |---|---|---|
@@ -294,8 +308,14 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 39 | Retry Button | Button | Retry Fetch | — | — | UC-PFL-002 | ERROR |
 | 40 | Currency Display | Display | VND/USD | PortfolioDetailDTO.currency | — | — | LOADED |
 | 41 | Formatters (Money/%) | Formatter | Display Format | DTO fields | — | LOADED |
+| 42 | Tab: Hiệu suất | Tab | Performance Facet | — | — | UC-PFL-002 | LOADED |
+| 43 | Period Selector (1W/1M/3M/6M/1Y/3Y/All) | Button Group | Period Filter | PerformanceRequest.period | — | UC-PFL-002 | LOADED |
+| 44 | Metric Cards (Total Return/YTD/1Y/3Y CAGR/Alpha/Beta/Sharpe/Max DD/Volatility) | KPI | BC-15 Performance Analytics | PerformanceMetricsDTO | ALGO-002 | — | LOADED |
+| 45 | Rebalance Trade Table | Table | Rebalance Suggestion (source → target, side, amount) | RebalanceDTO.trades[] | — | ANL-002 | LOADED |
+| 46 | Run Rebalance Button | Button | Run Rebalance (Σ\|drift\| > 10%) | — | — | ANL-002 | LOADED |
+| 47 | Security Filter | Input | Transaction Security Filter | TransactionFilters.securitySymbol | — | UC-PFL-002 | LOADED |
 
-**Total: 41 items. Status: PASS (≥10).**
+**Total: 47 items. Status: PASS (≥10).**
 
 ## 11. §36B — Canonical Checklist
 
@@ -312,7 +332,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 9 | TypeScript DTO interfaces present | PASS | §7.1 PerformanceMetricsDTO |
 | 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
 | 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 23 keys `PFL002A_N` |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 92 keys `PFL002A_N` |
 | 13 | §14 Liên kết (back links) | PASS | §14: PFL-001a, PFL-002b/c/d |
 | 14 | §36B checklist itself present | PASS | This section |
 
@@ -338,35 +358,43 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## 13. I18N Keys
 
-| Key | Label |
-|---|---|
-| PFL002A_1 | Chi tiết danh mục đầu tư |
-| PFL002A_2 | Tổng giá trị tài sản ròng |
-| PFL002A_3 | Lãi/Lỗ |
-| PFL002A_4 | Tổng lợi nhuận |
-| PFL002A_5 | % Lợi nhuận |
-| PFL002A_6 | Sửa |
-| PFL002A_7 | Xóa |
-| PFL002A_8 | Thêm vị thế đầu tư |
-| PFL002A_9 | Chưa có vị thế đầu tư nào |
-| PFL002A_10 | Thêm vị thế đầu tư |
-| PFL002A_11 | Chưa có giao dịch nào |
-| PFL002A_12 | Đã xảy ra lỗi khi tải dữ liệu |
-| PFL002A_13 | Thử lại |
-| PFL002A_14 | Tổng quan |
-| PFL002A_15 | Vị thế đầu tư |
-| PFL002A_16 | Giao dịch |
-| PFL002A_17 | Phân bổ tài sản |
-| PFL002A_18 | Số lượng |
-| PFL002A_19 | Giá mua trung bình |
-| PFL002A_20 | Tổng giá trị |
-| PFL002A_21 | Quay lại |
-| PFL002A_22 | Đang tải... |
-| PFL002A_23 | Tên danh mục |
+> **Convention (verified 2026-10-12):** numeric registry `PFL002A_N` (N = 1..92). Flat keys in `i18n/vi.json` + `i18n/en.json`; HTML wireframe embeds the identical registry as its messages service (authoritative consumer). All UI text rendered via `i18n.getText('PFL002A_N')` — no hardcoded user-facing strings; enum values (BUY/SELL) mapped through keys PFL002A_79/80; money units tỷ/triệu/nghìn via PFL002A_76/77/78.
 
-**§13 total: 23 keys. Format: `{BC}_{N}`. Status: PASS.**
+| Key | Label VN | Key | Label VN | Key | Label VN |
+|---|---|---|---|---|---|
+| PFL002A_1 | Chi tiết danh mục đầu tư | PFL002A_32 | Biến động | PFL002A_63 | Chênh lệch |
+| PFL002A_2 | Tổng giá trị tài sản ròng | PFL002A_33 | Hoạt động gần đây | PFL002A_64 | Overweight |
+| PFL002A_3 | Lãi/Lỗ | PFL002A_34 | Xem tất cả | PFL002A_65 | Gần mục tiêu |
+| PFL002A_4 | Tổng lợi nhuận | PFL002A_35 | Ngày giao dịch | PFL002A_66 | Underweight |
+| PFL002A_5 | % Lợi nhuận | PFL002A_36 | Loại | PFL002A_67 | Đề xuất cân đối lại |
+| PFL002A_6 | Sửa | PFL002A_37 | Mã chứng khoán | PFL002A_68 | Chạy Rebalance |
+| PFL002A_7 | Xóa | PFL002A_38 | Giá | PFL002A_69 | Số tiền |
+| PFL002A_8 | Thêm vị thế đầu tư | PFL002A_39 | Trạng thái | PFL002A_70 | Nguồn → Đích |
+| PFL002A_9 | Chưa có vị thế đầu tư nào | PFL002A_40 | Đã khớp | PFL002A_71 | Tổng giao dịch |
+| PFL002A_10 | Thêm vị thế đầu tư | PFL002A_41 | Chờ khớp | PFL002A_72 | Net |
+| PFL002A_11 | Chưa có giao dịch nào | PFL002A_42 | Danh sách vị thế | PFL002A_73 | Phí ước tính |
+| PFL002A_12 | Đã xảy ra lỗi khi tải dữ liệu | PFL002A_43 | Giá hiện tại | PFL002A_74 | Danh mục chính |
+| PFL002A_13 | Thử lại | PFL002A_44 | Tỷ trọng | PFL002A_75 | Đơn vị |
+| PFL002A_14 | Tổng quan | PFL002A_45 | Lãi/Lỗ chưa thực hiện | PFL002A_76 | tỷ |
+| PFL002A_15 | Vị thế đầu tư | PFL002A_46 | Day % | PFL002A_77 | triệu |
+| PFL002A_16 | Giao dịch | PFL002A_47 | Hành động | PFL002A_78 | nghìn |
+| PFL002A_17 | Phân bổ tài sản | PFL002A_48 | Tiền mặt / Cash | PFL002A_79 | Mua |
+| PFL002A_18 | Số lượng | PFL002A_49 | Tổng cộng | PFL002A_80 | Bán |
+| PFL002A_19 | Giá mua trung bình | PFL002A_50 | Xuất Excel | PFL002A_81 | 1 tuần |
+| PFL002A_20 | Tổng giá trị | PFL002A_51 | Tất cả | PFL002A_82 | 1 tháng |
+| PFL002A_21 | Quay lại | PFL002A_52 | Cổ tức | PFL002A_83 | 3 tháng |
+| PFL002A_22 | Đang tải... | PFL002A_53 | Từ ngày | PFL002A_84 | 6 tháng |
+| PFL002A_23 | Tên danh mục | PFL002A_54 | Đến ngày | PFL002A_85 | 1 năm |
+| PFL002A_24 | Hiệu suất (12 tháng) | PFL002A_55 | Tổng | PFL002A_86 | 3 năm |
+| PFL002A_25 | Lợi nhuận YTD | PFL002A_56 | Phí | PFL002A_87 | CAGR 3 năm |
+| PFL002A_26 | Số vị thế | PFL002A_57 | Chứng khoán | PFL002A_88 | Alpha |
+| PFL002A_27 | Chưa thực hiện | PFL002A_58 | Tiền mặt | PFL002A_89 | Beta |
+| PFL002A_28 | Portfolio | PFL002A_59 | Mục tiêu vs Thực tế (Sector) | PFL002A_90 | Sharpe |
+| PFL002A_29 | Benchmark | PFL002A_60 | Nhóm ngành | PFL002A_91 | Sụt giảm tối đa |
+| PFL002A_30 | YTD | PFL002A_61 | Mục tiêu | PFL002A_92 | Hiệu suất |
+| PFL002A_31 | Lợi nhuận 1N | PFL002A_62 | Thực tế | — | — |
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của PFL-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `PFL002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 92 keys. Format: `{BC}{Variant}_{N}`. Status: PASS.**
 
 ## 14. Liên kết
 

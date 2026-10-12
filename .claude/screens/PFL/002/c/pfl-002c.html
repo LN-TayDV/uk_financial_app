@@ -311,6 +311,15 @@
         .state-error__icon { font-size: 48px; margin-bottom: 12px; color: var(--uk-app-danger); opacity: 0.6; }
         .state-error__message { font-size: 14px; margin-bottom: 16px; }
 
+        /* Table status (loading indicator) */
+        .table-status {
+            padding: 8px 14px;
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            display: none;
+        }
+        .table-status.visible { display: block; }
+
         /* Price loading */
         .price-loading {
             display: inline-block;
@@ -346,7 +355,8 @@
             <option value="gain" data-i18n="PFL002C_6">Lãi</option>
             <option value="loss" data-i18n="PFL002C_7">Lỗ</option>
         </select>
-        <select id="sort-by" class="filter-select">
+        <select id="sort-by" class="filter-select" data-i18n-aria="PFL002C_4" aria-label="Sắp xếp">
+            <option value="" data-i18n="PFL002C_4">Sắp xếp</option>
             <option value="symbol" data-i18n="PFL002C_3">Mã</option>
             <option value="gain" data-i18n="PFL002C_15">Lãi/Lỗ</option>
             <option value="marketValue" data-i18n="PFL002C_14">Giá trị</option>
@@ -355,6 +365,7 @@
 
     <!-- Z-WORK: Table -->
     <div class="table-section">
+        <div class="table-status" id="table-status"></div>
         <div class="data-table-wrap">
             <table class="data-table" id="positions-table" aria-labelledby="page-title">
                 <thead>
@@ -368,7 +379,7 @@
                         <th class="sortable" data-sort="marketValue" data-i18n="PFL002C_14">Giá trị</th>
                         <th class="sortable" data-sort="unrealizedGain" data-i18n="PFL002C_15">Lãi/Lỗ</th>
                         <th data-i18n="PFL002C_16">%</th>
-                        <th>Hành động</th>
+                        <th data-i18n="PFL002C_30">Hành động</th>
                     </tr>
                 </thead>
                 <tbody id="table-body">
@@ -379,19 +390,21 @@
 
         <!-- Summary Bar -->
         <div class="summary-bar" id="summary-bar">
+            <span class="summary-item__label" data-i18n="PFL002C_19">Tổng hợp</span>
+            <div class="summary-divider"></div>
             <div class="summary-item">
                 <span class="summary-item__label" data-i18n="PFL002C_20">Tổng giá trị</span>
-                <span class="summary-item__value" id="total-market-value">0 đ</span>
+                <span class="summary-item__value" id="total-market-value">0</span>
             </div>
             <div class="summary-divider"></div>
             <div class="summary-item">
                 <span class="summary-item__label" data-i18n="PFL002C_21">Tổng giá mua</span>
-                <span class="summary-item__value" id="total-cost-basis">0 đ</span>
+                <span class="summary-item__value" id="total-cost-basis">0</span>
             </div>
             <div class="summary-divider"></div>
             <div class="summary-item">
                 <span class="summary-item__label" data-i18n="PFL002C_22">Tổng Lãi/Lỗ</span>
-                <span class="summary-item__value" id="total-unrealized-gain">0 đ</span>
+                <span class="summary-item__value" id="total-unrealized-gain">0</span>
             </div>
             <div class="summary-divider"></div>
             <div class="summary-item">
@@ -448,11 +461,14 @@ var i18nData = {
         "PFL002C_22": "Tổng Lãi/Lỗ",
         "PFL002C_23": "% tổng",
         "PFL002C_24": "Số vị thế",
-        "PFL002C_25": "Chưa có position nào",
-        "PFL002C_26": "Thêm position",
+        "PFL002C_25": "Chưa có vị thế nào",
+        "PFL002C_26": "Thêm vị thế",
         "PFL002C_27": "Đã xảy ra lỗi khi tải. Thử lại?",
         "PFL002C_28": "Đang tải...",
-        "PFL002C_29": "Đang cập nhật giá..."
+        "PFL002C_29": "Đang cập nhật giá...",
+        "PFL002C_30": "Hành động",
+        "PFL002C_31": "đ",
+        "PFL002C_32": "Thử lại"
     },
     en: {
         "PFL002C_1": "Positions",
@@ -483,7 +499,10 @@ var i18nData = {
         "PFL002C_26": "Add position",
         "PFL002C_27": "Failed to load. Retry?",
         "PFL002C_28": "Loading...",
-        "PFL002C_29": "Updating prices..."
+        "PFL002C_29": "Updating prices...",
+        "PFL002C_30": "Action",
+        "PFL002C_31": "VND",
+        "PFL002C_32": "Retry"
     }
 };
 
@@ -501,6 +520,10 @@ function i18nApplyAll() {
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
         var key = el.getAttribute('data-i18n-placeholder');
         el.setAttribute('placeholder', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
     });
 }
 
@@ -612,11 +635,11 @@ var DialogService = {
     showEditPosition: function(positionId) {
         alert('Open Edit Position modal for ' + positionId + ' (UC-PFL-007)');
     },
-    confirmDeletePosition: function(positionId) {
-        if (confirm(i18nGetText('PFL002C_18') + ' position ' + positionId + '?')) {
-            alert('Delete position ' + positionId + ' (UC-PFL-008)');
+        confirmDeletePosition: function(positionId) {
+            if (confirm(i18nGetText('PFL002C_18') + ' ' + positionId + '?')) {
+                alert('Delete position ' + positionId + ' (UC-PFL-008)');
+            }
         }
-    }
 };
 
 // ============================================================
@@ -637,6 +660,9 @@ var MockService = {
 var ComponentFactory = {
     showLoading: function() {
         var tbody = document.getElementById('table-body');
+        var status = document.getElementById('table-status');
+        status.textContent = i18nGetText('PFL002C_28');
+        status.classList.add('visible');
         tbody.innerHTML = '';
         for (var i = 0; i < 5; i++) {
             var tr = document.createElement('tr');
@@ -657,16 +683,22 @@ var ComponentFactory = {
 
     showError: function() {
         var tbody = document.getElementById('table-body');
-        tbody.innerHTML = '<tr><td colspan="10"><div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + i18nGetText('PFL002C_27') + '</div><button class="btn btn--outline" onclick="ScreenController._loadData()">' + i18nGetText('PFL002C_22') + '</button></div></td></tr>';
+        var status = document.getElementById('table-status');
+        status.classList.remove('visible');
+        tbody.innerHTML = '<tr><td colspan="10"><div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + i18nGetText('PFL002C_27') + '</div><button class="btn btn--outline" onclick="ScreenController._loadData()">' + i18nGetText('PFL002C_32') + '</button></div></td></tr>';
     },
 
     showEmpty: function() {
         var tbody = document.getElementById('table-body');
+        var status = document.getElementById('table-status');
+        status.classList.remove('visible');
         tbody.innerHTML = '<tr><td colspan="10"><div class="state-empty"><div class="state-empty__icon">&#x1F4CB;</div><div class="state-empty__message">' + i18nGetText('PFL002C_25') + '</div><div class="state-empty__hint"><button class="btn btn--primary" onclick="DialogService.showAddPosition()">' + i18nGetText('PFL002C_26') + '</button></div></div></td></tr>';
     },
 
     renderTable: function(positions) {
         var tbody = document.getElementById('table-body');
+        var status = document.getElementById('table-status');
+        status.classList.remove('visible');
         tbody.innerHTML = '';
 
         if (!positions || positions.length === 0) {
@@ -708,7 +740,7 @@ var ComponentFactory = {
 
             // Current Price
             td = document.createElement('td');
-            td.innerHTML = self._formatMoney(p.currentPrice) + '<span class="price-loading"></span>';
+            td.innerHTML = self._formatMoney(p.currentPrice) + '<span class="price-loading" title="' + i18nGetText('PFL002C_29') + '"></span>';
             td.className = 'money';
             tr.appendChild(td);
 
@@ -763,7 +795,7 @@ var ComponentFactory = {
     },
 
     _formatMoney: function(amount) {
-        return amount.toLocaleString('vi-VN') + ' đ';
+        return amount.toLocaleString('vi-VN') + ' ' + i18nGetText('PFL002C_31');
     }
 };
 
@@ -851,6 +883,20 @@ var ScreenController = {
         // Gain filter
         document.getElementById('filter-gain').addEventListener('change', function() {
             self.currentQuery.gainFilter = this.value;
+            var filtered = self._applyFilters(self.positions);
+            ComponentFactory.renderTable(filtered);
+            ComponentFactory.renderSummary(DomainDataSource.getPositionSummary(filtered));
+        });
+
+        // Sort-by select
+        document.getElementById('sort-by').addEventListener('change', function() {
+            var val = this.value;
+            if (val) {
+                self.currentQuery.sort = val;
+            } else {
+                self.currentQuery.sort = 'symbol';
+            }
+            self.currentQuery.order = 'asc';
             var filtered = self._applyFilters(self.positions);
             ComponentFactory.renderTable(filtered);
             ComponentFactory.renderSummary(DomainDataSource.getPositionSummary(filtered));

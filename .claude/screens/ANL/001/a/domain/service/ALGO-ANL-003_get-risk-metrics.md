@@ -1,7 +1,7 @@
-# ALGO-003 — getRiskMetrics
+# ALGO-ANL-003 — getRiskMetrics
 
 **Service:** AnalyticsService
-**File:** domain/service/ALGO-003_get-risk-metrics.md
+**File:** domain/service/ALGO-ANL-003_get-risk-metrics.md
 **Screen:** ANL-001
 
 ---

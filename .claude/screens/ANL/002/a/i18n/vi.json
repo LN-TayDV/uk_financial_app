@@ -48,6 +48,8 @@
         "ANL002_44": "Xem Drift",
         "ANL002_45": "Xem Trades",
         "ANL002_46": "Xác nhận",
-        "ANL002_47": "Xong"
+        "ANL002_47": "Xong",
+        "ANL002_48": "Đang phát triển",
+        "ANL002_49": "Đã xảy ra lỗi khi tải dữ liệu rebalance."
     }
 }

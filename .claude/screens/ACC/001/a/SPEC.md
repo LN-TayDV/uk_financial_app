@@ -527,56 +527,114 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §13. I18N Keys
 
-**I18N status:** LEGACY dot-namespace registry (./i18n/vi.json + en.json, 37 keys). Numeric `ACC001_{N}` migration PENDING per CAS002_19 — do not issue new keys in legacy format; new texts must be registered as `ACC001_{N}` per G.1.
-
-**§13 total: 42 keys. Format: `ACC001_{N}`. Status: PASS (legacy registry with migration note).**
+**Registry:** `./i18n/vi.json` + `./i18n/en.json` (wrapped: `screenId`/`screenName`/`keys`/`enum`). HTML wireframe embeds identical vi+en bundle (`var i18nData`); all labels render via `i18nGetText('ACC001_N')` / `data-i18n` / `data-i18n-aria`. Registry == HTML bundle (verified parity, 102 keys).
 
 | Key | Vietnamese | English |
 |-----|------------|---------|
-| ACC001_1 | Báo cáo dòng tiền | Cash Flow Report |
-| ACC001_2 | Tổng dòng tiền vào | Total Inflow |
-| ACC001_3 | Tổng dòng tiền ra | Total Outflow |
-| ACC001_4 | Dòng tiền ròng | Net Cash Flow |
-| ACC001_5 | Ngày vi phạm ngưỡng | Breach Date |
-| ACC001_6 | Ngưỡng an toàn | Safety Threshold |
-| ACC001_7 | Ngày | Date |
-| ACC001_8 | Mô tả | Description |
-| ACC001_9 | Số tiền | Amount |
-| ACC001_10 | Loại | Type |
-| ACC001_11 | Trạng thái | Status |
-| ACC001_12 | Xuất Excel | Export Excel |
-| ACC001_13 | Làm mới | Refresh |
-| ACC001_14 | Thử lại | Retry |
-| ACC001_15 | Xem chi tiết | View Detail |
-| ACC001_16 | Tổng | Total |
-| ACC001_17 | Tổng hợp | Summary |
-| ACC001_18 | Đang tải dữ liệu... | Loading data... |
-| ACC001_19 | Không có dữ liệu | No data |
-| ACC001_20 | Đã xảy ra lỗi | Error occurred |
-| ACC001_21 | Kỳ báo cáo | Reporting Period |
-| ACC001_22 | Danh mục | Category |
-| ACC001_23 | Tất cả | All |
-| ACC001_24 | Hoàn thành | Completed |
-| ACC001_25 | Chờ xử lý | Pending |
-| ACC001_26 | Vi phạm | Breach |
-| ACC001_27 | Thất bại | Failed |
-| ACC001_28 | Áp dụng | Apply |
-| ACC001_29 | Xóa | Clear |
-| ACC001_30 | Xuất | Export |
-| ACC001_31 | Đóng | Close |
-| ACC001_32 | Hủy | Cancel |
-| ACC001_33 | Phân bổ | Allocation |
-| ACC001_34 | Xu hướng | Trend |
-| ACC001_35 | Cân đối tích lũy | Cumulative Balance |
-| ACC001_36 | Số tiền ròng | Net Amount |
-| ACC001_37 | Mã chứng từ | Reference Code |
-| ACC001_38 | Một số tab không tải được dữ liệu | Some tabs failed to load |
-| ACC001_39 | Bộ lọc không hợp lệ | Invalid filter combination |
-| ACC001_40 | Chế độ xem biểu đồ | Chart view mode |
-| ACC001_41 | Chỉ inflow/outflow | Inflow/Outflow only |
-| ACC001_42 | Reset zoom | Reset zoom |
+| ACC001_1 | ACC-001 — Chi tiết Dòng tiền & Thanh khoản | ACC-001 — Cash Flow & Liquidity Detail |
+| ACC001_2 | Chi tiết Dòng tiền | Cash Flow Detail |
+| ACC001_3 | Kỳ báo cáo | Reporting Period |
+| ACC001_4 | Xuất | Export |
+| ACC001_5 | Tổng tiền vào | Total Inflow |
+| ACC001_6 | Tổng tiền ra | Total Outflow |
+| ACC001_7 | Cân đối ròng | Net Cash Position |
+| ACC001_8 | Ngưỡng thanh khoản | Safety Threshold |
+| ACC001_9 | Xu hướng | Trend |
+| ACC001_10 | Biểu đồ xu hướng tích lũy | Cumulative Cash Flow Trend |
+| ACC001_11 | Phân bổ | Allocation |
+| ACC001_12 | Danh sách | List |
+| ACC001_13 | Danh mục | Category |
+| ACC001_14 | Trạng thái | Status |
+| ACC001_15 | Loại | Type |
+| ACC001_17 | Ngày | Date |
+| ACC001_18 | Số tiền | Amount |
+| ACC001_24 | Tiền vào | Inflow |
+| ACC001_25 | Tiền ra | Outflow |
+| ACC001_26 | Trang chủ | Home |
+| ACC001_27 | Quay lại | Back |
+| ACC001_29 | Áp dụng | Apply |
+| ACC001_30 | Xóa lọc | Clear |
+| ACC001_35 | Tổng cộng | Total |
+| ACC001_36 | Chưa có giao dịch nào trong kỳ này | No transactions in this period |
+| ACC001_37 | Đang tải dữ liệu... | Loading... |
+| ACC001_38 | Lỗi tải dữ liệu | Data load error |
+| ACC001_39 | Thử lại | Retry |
+| ACC001_44 | Vi phạm ngưỡng | Breach |
+| ACC001_45 | An toàn | Safe |
+| ACC001_46 | Cảnh báo | Warning |
+| ACC001_47 | Hoàn thành | Completed |
+| ACC001_48 | Đang xử lý | Pending |
+| ACC001_49 | Thất bại | Failed |
+| ACC001_52 | Mô tả | Description |
+| ACC001_57 | Hoạt động | Operating |
+| ACC001_58 | Đầu tư | Investing |
+| ACC001_59 | Tài trợ | Financing |
+| ACC001_70 | Tóm tắt phân bổ | Allocation Summary |
+| ACC001_71 | Số giao dịch | Transactions |
+| ACC001_72 | Danh mục lớn nhất | Largest Category |
+| ACC001_73 | Biểu đồ thanh theo danh mục | Category Bar Chart |
+| ACC001_74 | Tóm tắt xu hướng | Trend Summary |
+| ACC001_75 | Trung bình tiền vào/ngày | Avg Inflow / Day |
+| ACC001_76 | Trung bình tiền ra/ngày | Avg Outflow / Day |
+| ACC001_77 | Đỉnh tiền vào | Peak Inflow |
+| ACC001_78 | Đỉnh tiền ra | Peak Outflow |
+| ACC001_79 | Cân đối trung bình | Average Balance |
+| ACC001_80 | Cân đối thấp nhất | Min Balance |
+| ACC001_81 | Cân đối cao nhất | Max Balance |
+| ACC001_82 | Mức sụt giảm | Breach Depth |
+| ACC001_83 | Ngày vi phạm | Breach Date |
+| ACC001_84 | Vị trí tích lũy | Cumulative Position |
+| ACC001_85 | Ngưỡng an toàn | Safety Threshold |
+| ACC001_86 | Đường tích lũy theo ngày | Cumulative Line by Day |
+| ACC001_87 | Chưa có | None |
+| ACC001_88 | Tiền vào (tỷ) | Inflow (bn) |
+| ACC001_89 | Tiền ra (tỷ) | Outflow (bn) |
+| ACC001_90 | hàng | rows |
+| ACC001_91 | tỷ | bn |
+| ACC001_92 | triệu | mn |
+| ACC001_93 | Tích lũy (tỷ) | Cumulative (bn) |
+| ACC001_94 | Vi phạm | Breach |
+| ACC001_95 | Mã chứng từ | Reference |
+| ACC001_96 | Số tiền ròng | Net Amount |
+| ACC001_97 | Cân đối tích lũy | Cumulative Balance |
+| ACC001_98 | Ngày | Date |
+| ACC001_99 | Xóa ngày | Clear date |
+| ACC001_CAT_CAPTION | So sánh tiền vào / tiền ra theo 3 nhóm — kỳ Q3-2026 | Compare inflow / outflow across 3 groups — period Q3-2026 |
+| ACC001_CAT_TITLE | Phân bổ theo danh mục | Allocation by Category |
+| ACC001_LIST_CAPTION | Chuyển sang tab Phân bổ hoặc Xu hướng để xem biểu đồ | Switch to Allocation or Trend tab to view chart |
+| ACC001_PERIOD_Q1 | Quý 1-2026 | Q1-2026 |
+| ACC001_PERIOD_Q2 | Quý 2-2026 | Q2-2026 |
+| ACC001_PERIOD_Q3 | Quý 3-2026 | Q3-2026 |
+| ACC001_TREND_CAPTION | Vị trí thanh khoản theo thời gian — kỳ Q3-2026 | Liquidity position over time — period Q3-2026 |
+| ACC001_TREND_TITLE | Biểu đồ xu hướng tích lũy | Cumulative Trend Chart |
+| ACC001_ARIA_APP | Màn hình ACC-001 — Chi tiết dòng tiền | ACC-001 screen — Cash Flow Detail |
+| ACC001_ARIA_BREADCRUMB | Điều hướng | Breadcrumb |
+| ACC001_ARIA_CHART | Phân tích biểu đồ | Chart Analysis |
+| ACC001_ARIA_CHART_CAT | Biểu đồ phân bổ theo danh mục | Category breakdown chart |
+| ACC001_ARIA_CHART_TREND | Biểu đồ xu hướng dòng tiền | Cash flow trend chart |
+| ACC001_ARIA_EXPORT | Xuất dữ liệu | Export data |
+| ACC001_ARIA_FILTERS | Bộ lọc | Filters |
+| ACC001_ARIA_F_CAT | Lọc theo danh mục | Filter by category |
+| ACC001_ARIA_F_STATUS | Lọc theo trạng thái | Filter by status |
+| ACC001_ARIA_F_TYPE | Lọc theo loại | Filter by type |
+| ACC001_ARIA_KPI | Tổng quan KPI | KPI Summary |
+| ACC001_ARIA_KPI_INFLOW | Tổng tiền vào | Total Inflow |
+| ACC001_ARIA_KPI_NET | Cân đối ròng | Net Cash Position |
+| ACC001_ARIA_KPI_OUTFLOW | Tổng tiền ra | Total Outflow |
+| ACC001_ARIA_KPI_THRESHOLD | Ngưỡng thanh khoản | Safety Threshold |
+| ACC001_ARIA_LEGEND | Chú giải | Legend |
+| ACC001_ARIA_NAV | Hành động tiêu đề | Header actions |
+| ACC001_ARIA_NEXT | Trang sau | Next page |
+| ACC001_ARIA_PAGINATION | Phân trang | Pagination |
+| ACC001_ARIA_PAGINATION_GROUP | Điều hướng trang | Page navigation |
+| ACC001_ARIA_PREV | Trang trước | Previous page |
+| ACC001_ARIA_RETRY | Thử lại | Retry |
+| ACC001_ARIA_TABLE | Bảng chi tiết dòng tiền | Cash flow movements detail |
+| ACC001_ARIA_TABLE_LIST | Bảng giao dịch | Movements table |
+| ACC001_ARIA_TABLIST | Chế độ xem biểu đồ | Chart view mode |
+| ACC001_ARIA_TOOLBAR | Chức năng | Functions |
 
-**§13 total: 37 keys. Format: `ACC001_{N}`. Status: PASS (legacy registry with migration note).**
+**§13 total: 102 keys** — 68 numeric `ACC001_N` (wireframe labels/KPI/table/filters/states/units) + 8 chart caption keys (`ACC001_CAT_*`, `ACC001_TREND_*`, `ACC001_LIST_CAPTION`, `ACC001_PERIOD_Q1..Q3`) + 26 ARIA labels (`ACC001_ARIA_*`). Format: `ACC001_{N}` singleton prefix. vi/en parity: OK. Status: PASS.
 
 ## §14. Links
 

@@ -3,7 +3,7 @@
 **Screen:** PFL-002 — Chi tiết danh mục đầu tư
 **Bounded Context:** Portfolio Management (Supporting — Domain Service)
 **Source:** Damodaran BC-14 (Portfolio NAV) · BC-15 (Performance Analytics)
-**§36A Status:** 23 screen items traceable → §36A §12 in SPEC.md
+**§36A Status:** 47 screen items traceable → §36A §10 in SPEC.md
 
 ---
 
@@ -169,4 +169,4 @@ CREATE INDEX idx_transaction_portfolio_type ON transaction(portfolio_id, type);
 | Empty: Positions              | Position table empty | —                               | —             |
 | Empty: Transactions           | Transaction table empty | —                            | —             |
 
-**Total §36A traceable items: 23** ✅ (matching SPEC.md §11)
+**Total §36A traceable items: 47** ✅ (matching SPEC.md §10)

@@ -796,7 +796,9 @@ var i18n = (function() {
             'APA101_48': 'Có lỗi xảy ra. Vui lòng thử lại.',
             'APA101_49': 'Xóa',
             'APA101_50': 'Bạn có chắc chắn muốn xóa đối tác này?',
-            'APA101_51': 'Đã xóa đối tác'
+            'APA101_51': 'Đã xóa đối tác',
+            'APA101_52': 'Tên đối tác đã tồn tại cho loại này',
+            'APA101_53': 'Đang phát triển'
         },
         en: {
             'APA101_1': 'Credit Limits & Payment Terms',
@@ -815,7 +817,7 @@ var i18n = (function() {
             'APA101_14': 'Warning %',
             'APA101_15': 'Action',
             'APA101_16': 'Edit',
-            'APA101_17': 'Update',
+            'APA101_17': 'Register',
             'APA101_18': 'Update Partner',
             'APA101_19': 'Partner Name',
             'APA101_20': 'Partner Type',
@@ -850,7 +852,8 @@ var i18n = (function() {
             'APA101_49': 'Delete',
             'APA101_50': 'Are you sure you want to delete this partner?',
             'APA101_51': 'Partner deleted',
-            'APA101_52': 'A partner with this name already exists for this type'
+            'APA101_52': 'A partner with this name already exists for this type',
+            'APA101_53': 'In development'
         }
     };
     var _lang = 'vi';
@@ -1227,7 +1230,7 @@ var ScreenApp = {
             id: 'apa101-btn-import',
             label: i18n.getText('APA101_3'),
             disabled: false,
-            onclick: function() { DialogService.showSuccess(i18n.getText('APA101_3') + ' — Coming soon'); }
+            onclick: function() { DialogService.showSuccess(i18n.getText('APA101_3') + ' — ' + i18n.getText('APA101_53')); }
         });
         this._importBtn = importBtn;
         fnArea.appendChild(importBtn);

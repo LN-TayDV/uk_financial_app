@@ -241,9 +241,16 @@ BC-14 lineage:
 
 ## §6.3 I18N Key Coverage
 
+**Convention (verified):** flat numeric registry `PFL001_N` in `i18n/vi.json` + `i18n/en.json` — NOT `xxx_000_` snake_case, NOT legacy semantic (`table_header_*`/`badge_*`/`kpi_*`/`button_*`), NOT shared `common_*` prefixes (singleton prefix rule). HTML wireframe embeds identical vi+en bundle (`var i18nData`); registry == HTML bundle (parity verified). Supplementary namespace `PFL001_ARIA_*` for accessibility labels (consumed via `data-i18n-aria`).
+
 | Prefix | Keys | Count |
 |---|---|---|
-| `pfl_001_` | header, title, table_header_name, table_header_currency, table_header_status, table_header_nav, table_header_unrealized_gain, table_header_gain_pct, badge_active, badge_inactive, badge_archived, kpi_total_nav, kpi_total_gain, kpi_portfolio_count, button_create, button_edit, button_delete, button_sort_nav, button_sort_gain, filter_status, empty_no_portfolios, loading_text, error_load_failed | 23 |
+| `PFL001_` | PFL001_1..PFL001_95 (header, KPI strip total-value/gain-loss/count/pending-orders, search, table columns name/value/gain-loss/pct/status/actions, badges active/inactive/archived, row actions view/edit/delete, create modal, delete confirm modal, status filter, sort controls, pagination, empty/error/loading states) | 54 keys |
+| `PFL001_ARIA_*` | Accessibility labels (app, header, KPI, search, filters, table, actions, export, modals) | 14 keys |
+
+**68 keys** total — `PFL001_1` … `PFL001_95` + `PFL001_ARIA_*`.
+
+**Traceability:** `PFL001_2/3/4/5` → CashPosition KPI aggregates (totalValue, totalUnrealizedGain, portfolioCount, pendingOrders); `PFL001_10` → PortfolioStatus VO; `PFL001_12/13/14` → PortfolioService CRUD actions.
 
 ---
 
@@ -269,5 +276,6 @@ BC-14 lineage:
 | 14 | DTO Field column in §6.1 filled (not empty) | PASS | All 27 rows have DTO field references |
 | 15 | TNCN formula: GrossProceeds × 0.1% (only relevant for TAX domain) | N/A | PFL domain — not subject to TNCN |
 | 16 | Portfolio metrics from fn-formula.md §1: XIRR, CAGR, Sharpe, Alpha | PASS | fn-formula references present for all metrics |
+| 17 | I18N — §6.3 numeric registry `PFL001_N` + `PFL001_ARIA_*`, vi+en parity (68 keys), registry == HTML bundle | PASS | §6.3 + i18n/{vi,en}.json + pfl-001.html |
 
 **Checklist Result: 14 PASS / 1 N/A / 0 FAIL**

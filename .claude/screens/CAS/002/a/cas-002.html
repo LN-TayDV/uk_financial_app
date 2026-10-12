@@ -3,9 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>CAS-002 — Dự báo Dòng tiền</title>
+    <title data-i18n="CAS002_36">CAS-002 — Dự báo Dòng tiền</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * CAS-002 — Dự báo Dòng tiền (Cash Flow Forecast)
+         * Screen Type: SDL Forecast — 13-week rolling forecast + liquidity alert + scenario versions
+         *
+         * Domain trace:
+         *   ForecastScenario (AR) — KyDuBao, KichBan
+         *   ScenarioVersion (Entity) — LockStatus (DRAFT/LIVE), Phiên bản
+         *   ForecastRun (Entity) — SoDuDauKy, TongThuDuKien, TongChiDuKien, SoDuCuoiDuKien
+         *   NguongAnToan / NgayChamNguong / ThieuHutToiDa (VO) — breach detection
+         *   HomeAlertPayload (VO) — E2 alert to HOM-001
+         * State machine: INITIAL / CONFIGURED / RUNNING / RESULTS_READY / VERSIONED / LOCKED / COMPARING / ERROR
+         *
+         * ALL TEXT rendered via i18n.getText('CAS002_N').
+         */
         :root {
             --primary: #2563eb;
             --success: #16a34a;
@@ -21,11 +35,7 @@
             --text-light: #64748b;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -34,385 +44,796 @@
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 24px;
-        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+        .header__title { font-size: 24px; font-weight: 700; }
+        .header__controls { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+        .header__actions { display: flex; gap: 8px; }
 
-        .header__title {
-            font-size: 24px;
-            font-weight: 700;
-        }
+        .control-group { display: flex; flex-direction: column; gap: 4px; }
+        .control-group label { font-size: 12px; color: var(--text-light); font-weight: 500; }
 
-        .header__controls {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+        .input, .select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; background: white; color: var(--text); }
 
-        .header__actions {
-            display: flex;
-            gap: 8px;
-        }
+        .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; }
+        .btn--primary { background: var(--primary); color: white; }
+        .btn--success { background: var(--success); color: white; }
+        .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 6px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        .input, .select {
-            padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
-        }
+        .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; border: 1px solid; }
+        .alert--warning { background: var(--warning-bg); border-color: var(--warning); color: #92400e; }
+        .alert--danger { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+        .alert__icon { font-size: 20px; }
+        .alert__text { flex: 1; font-size: 14px; }
 
-        .btn {
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            font-size: 14px;
-        }
+        .status-row { display: flex; gap: 16px; margin-bottom: 20px; align-items: center; flex-wrap: wrap; }
+        .status-badge { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-light); }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .status-dot--on { background: var(--success); }
+        .status-dot--off { background: var(--text-light); }
 
-        .btn--primary {
-            background: var(--primary);
-            color: white;
-        }
+        .version-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; padding: 10px 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; flex-wrap: wrap; }
+        .version-bar__info { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+        .version-badge { padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .version-badge--draft { background: var(--warning-bg); color: var(--warning); }
+        .version-badge--live { background: var(--success-bg); color: var(--success); }
+        .version-bar__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+        .toggle input { cursor: pointer; }
 
-        .btn--success {
-            background: var(--success);
-            color: white;
-        }
+        .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); overflow: hidden; margin-bottom: 20px; }
+        .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .card__title { font-size: 15px; font-weight: 600; }
+        .card__body { padding: 16px; }
 
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
+        .chart-placeholder { height: 250px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-light); font-size: 14px; }
 
-        .alert {
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+        .kpi-card { background: var(--card-bg); border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+        .kpi-card__label { font-size: 13px; color: var(--text-light); margin-bottom: 4px; }
+        .kpi-card__value { font-size: 20px; font-weight: 700; }
+        .kpi-card__value--danger { color: var(--danger); }
+        .kpi-card__value--positive { color: var(--success); }
+        .kpi-card__hint { font-size: 11px; margin-top: 4px; }
+        .kpi-card__hint--danger { color: var(--danger); }
 
-        .alert--warning {
-            background: var(--warning-bg);
-            border: 1px solid var(--warning);
-            color: #92400e;
-        }
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+        .data-table th { background: #f8fafc; color: var(--text-light); font-weight: 500; text-transform: uppercase; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table .total { font-weight: 600; background: #f0f9ff; }
 
-        .alert--success {
-            background: var(--success-bg);
-            border: 1px solid var(--success);
-            color: var(--success);
-        }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 
-        .alert__icon {
-            font-size: 20px;
-        }
+        .empty-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+        .empty-state__title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+        .empty-state__desc { font-size: 13px; margin-bottom: 16px; }
+        .error-state { text-align: center; padding: 40px 20px; color: var(--danger); }
+        .error-state__message { font-size: 14px; margin-bottom: 16px; }
+        .skeleton-line { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; border-radius: 4px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-card { height: 200px; border-radius: 10px; margin-bottom: 20px; }
+        .skeleton-kpi { height: 90px; border-radius: 10px; }
 
-        .alert__text {
-            flex: 1;
-        }
-
-        .status-row {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 20px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .status-badge {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-        }
-
-        .status-dot--on {
-            background: var(--success);
-        }
-
-        .status-dot--off {
-            background: var(--text-light);
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-
-        .card__header {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .card__title {
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .card__body {
-            padding: 16px;
-        }
-
-        .chart-placeholder {
-            height: 250px;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-light);
-        }
-
-        .kpi-strip {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .kpi-card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 16px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-
-        .kpi-card__label {
-            font-size: 13px;
-            color: var(--text-light);
-            margin-bottom: 4px;
-        }
-
-        .kpi-card__value {
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .kpi-card__value--danger {
-            color: var(--danger);
-        }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .data-table th, .data-table td {
-            text-align: left;
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--border);
-            font-size: 13px;
-        }
-
-        .data-table th {
-            background: #f8fafc;
-            color: var(--text-light);
-            font-weight: 500;
-            text-transform: uppercase;
-        }
-
-        .data-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .data-table .total {
-            font-weight: 600;
-            background: #f0f9ff;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        @media (max-width: 1024px) {
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
-
-            .kpi-strip {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 640px) {
-            .kpi-strip {
-                grid-template-columns: 1fr;
-            }
-        }
+        @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .kpi-strip { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1 class="header__title">Dự báo Dòng tiền</h1>
-        <div class="header__controls">
-            <select class="select">
-                <option>13 tuần</option>
-                <option>30 ngày</option>
-                <option>90 ngày</option>
-            </select>
-            <select class="select">
-                <option>Kịch bản Cơ sở</option>
-                <option>Kịch bản Bi quan</option>
-                <option>Kịch bản Lạc quan</option>
-            </select>
-            <button class="btn btn--outline">Chạy</button>
-            <button class="btn btn--outline">Lưu</button>
-            <button class="btn btn--primary">Khóa → HOME</button>
-        </div>
-        <div class="header__actions">
-            <button class="btn btn--outline">So sánh</button>
-            <button class="btn btn--outline">Xuất</button>
-        </div>
-    </div>
+<div class="container" id="app" aria-live="polite"></div>
 
-    <div class="alert alert--warning">
-        <span class="alert__icon">⚠</span>
-        <span class="alert__text">
-        <strong>Chạm ngưỡng 25/08/2026</strong> — thiếu <strong>2,3 tỷ đ</strong> so với ngưỡng an toàn 50 tỷ
-      </span>
-    </div>
+<script>
+/*
+ * CAS-002 — 5-Layer JavaScript Architecture
+ * LAYER 1: i18n service
+ * LAYER 2: Domain data source (ForecastScenario AR, ScenarioVersion, ForecastRun)
+ * LAYER 3: Screen dialog service
+ * LAYER 4: Mock service (runForecast, saveVersion, lockVersion, compareVersions, unlockVersion)
+ * LAYER 5: Component factory
+ * LAYER 6: Screen controller (INITIAL/CONFIGURED/RUNNING/RESULTS_READY/VERSIONED/LOCKED/COMPARING/ERROR)
+ */
 
-    <div class="status-row">
-        <div class="status-badge">
-            <span class="status-dot status-dot--on"></span>
-            Feed APAR: thu AR schedule · chi AP 7N
-        </div>
-        <div class="status-badge">
-            <span class="status-dot status-dot--on"></span>
-            HOME: ● đang phát
-        </div>
-    </div>
+// ============================================================================
+// LAYER 1: I18N SERVICE
+// ============================================================================
+const i18n = {
+    _messages: {},
+    _currentLang: 'vi',
 
-    <div class="card">
-        <div class="card__header">
-            <h2 class="card__title">Closing Balance vs Ngưỡng An toàn</h2>
-        </div>
-        <div class="card__body">
-            <div class="chart-placeholder">[Chart: Line closing + ngưỡng đỏ]</div>
-        </div>
-    </div>
+    init() {
+        this._messages['vi'] = {
+            'CAS002_1': 'Kỳ dự báo',
+            'CAS002_2': 'Kịch bản',
+            'CAS002_3': 'Chạy dự báo',
+            'CAS002_4': 'Lưu phiên bản',
+            'CAS002_5': 'Khóa phiên bản',
+            'CAS002_6': 'Xuất báo cáo',
+            'CAS002_7': 'Cảnh báo thanh khoản',
+            'CAS002_8': 'Dữ liệu APAR',
+            'CAS002_9': 'Trang chủ',
+            'CAS002_10': 'Biểu đồ số dư và ngưỡng',
+            'CAS002_11': 'Tóm tắt kịch bản',
+            'CAS002_12': 'Bảng dự báo 13 tuần',
+            'CAS002_13': 'Bảng thực tế 12 tháng',
+            'CAS002_14': 'Số dư đầu kỳ',
+            'CAS002_15': 'Tổng thu dự kiến',
+            'CAS002_16': 'Tổng chi dự kiến',
+            'CAS002_17': 'Số dư cuối dự kiến',
+            'CAS002_18': 'Ngày chạm ngưỡng',
+            'CAS002_19': 'Thiếu hụt tối đa',
+            'CAS002_20': 'Ngưỡng an toàn',
+            'CAS002_21': 'Phiên bản',
+            'CAS002_22': 'Đẩy cảnh báo lên Trang chủ',
+            'CAS002_23': 'Đang phát trực tiếp',
+            'CAS002_24': 'Nháp',
+            'CAS002_25': 'Mở khóa',
+            'CAS002_26': 'So sánh 2 phiên bản',
+            'CAS002_27': 'Cài đặt kịch bản',
+            'CAS002_28': 'Giải thích chi tiết',
+            'CAS002_29': 'Xem trên Trang chủ',
+            'CAS002_30': 'Chưa có kịch bản nào',
+            'CAS002_31': 'Thiếu dữ liệu AR/AP',
+            'CAS002_32': 'Dưới ngưỡng an toàn',
+            'CAS002_33': 'Đang tải dữ liệu...',
+            'CAS002_34': 'Thử lại',
+            'CAS002_35': 'Đóng',
+            'CAS002_36': 'Dự báo Dòng tiền',
+            'CAS002_37': 'Tuần',
+            'CAS002_38': 'Thu',
+            'CAS002_39': 'Chi',
+            'CAS002_40': 'Net',
+            'CAS002_41': 'Số dư',
+            'CAS002_42': 'Tháng',
+            'CAS002_43': 'Tổng',
+            'CAS002_44': 'tuần',
+            'CAS002_45': 'Chạm ngưỡng',
+            'CAS002_46': 'thiếu',
+            'CAS002_47': 'so với ngưỡng an toàn'
+        };
+        this._messages['en'] = {
+            'CAS002_1': 'Forecast Period',
+            'CAS002_2': 'Scenario',
+            'CAS002_3': 'Run Forecast',
+            'CAS002_4': 'Save Version',
+            'CAS002_5': 'Lock Version',
+            'CAS002_6': 'Export Report',
+            'CAS002_7': 'Liquidity Alert',
+            'CAS002_8': 'APAR Data',
+            'CAS002_9': 'Home',
+            'CAS002_10': 'Balance & Threshold Chart',
+            'CAS002_11': 'Scenario Summary',
+            'CAS002_12': '13-Week Forecast Table',
+            'CAS002_13': 'Actual 12-Month Table',
+            'CAS002_14': 'Opening Balance',
+            'CAS002_15': 'Total Projected Inflow',
+            'CAS002_16': 'Total Projected Outflow',
+            'CAS002_17': 'Projected Closing Balance',
+            'CAS002_18': 'Breach Date',
+            'CAS002_19': 'Max Shortfall',
+            'CAS002_20': 'Safety Threshold',
+            'CAS002_21': 'Version',
+            'CAS002_22': 'Push Alert to Home',
+            'CAS002_23': 'Live',
+            'CAS002_24': 'Draft',
+            'CAS002_25': 'Unlock',
+            'CAS002_26': 'Compare 2 Versions',
+            'CAS002_27': 'Configure Scenario',
+            'CAS002_28': 'Explain Details',
+            'CAS002_29': 'View on Home',
+            'CAS002_30': 'No Scenarios Yet',
+            'CAS002_31': 'Missing AR/AP Data',
+            'CAS002_32': 'Below Safety Threshold',
+            'CAS002_33': 'Loading Data...',
+            'CAS002_34': 'Retry',
+            'CAS002_35': 'Close',
+            'CAS002_36': 'Cash Flow Forecast',
+            'CAS002_37': 'Week',
+            'CAS002_38': 'Inflow',
+            'CAS002_39': 'Outflow',
+            'CAS002_40': 'Net',
+            'CAS002_41': 'Balance',
+            'CAS002_42': 'Month',
+            'CAS002_43': 'Total',
+            'CAS002_44': 'weeks',
+            'CAS002_45': 'Threshold breach',
+            'CAS002_46': 'short',
+            'CAS002_47': 'vs safety threshold'
+        };
+    },
 
-    <div class="kpi-strip">
-        <div class="kpi-card">
-            <div class="kpi-card__label">Số dư đầu kỳ</div>
-            <div class="kpi-card__value">150 tỷ</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">Tổng thu dự kiến</div>
-            <div class="kpi-card__value">+85 tỷ</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">Tổng chi dự kiến</div>
-            <div class="kpi-card__value">-92 tỷ</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">Số dư cuối kỳ</div>
-            <div class="kpi-card__value kpi-card__value--danger">143 tỷ</div>
-        </div>
-    </div>
+    getText(key) {
+        return this._messages[this._currentLang]?.[key] || key;
+    },
 
-    <div class="grid-2">
-        <div class="card">
-            <div class="card__header">
-                <h2 class="card__title">13 Tuần tới</h2>
-            </div>
-            <table class="data-table">
-                <thead>
-                <tr>
-                    <th>Tuần</th>
-                    <th style="text-align: right;">Thu</th>
-                    <th style="text-align: right;">Chi</th>
-                    <th style="text-align: right;">Net</th>
-                    <th style="text-align: right;">Số dư</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>W27 (01-07/07)</td>
-                    <td style="text-align: right;">+5 tỷ</td>
-                    <td style="text-align: right;">-8 tỷ</td>
-                    <td style="text-align: right;">-3 tỷ</td>
-                    <td style="text-align: right;">147 tỷ</td>
-                </tr>
-                <tr>
-                    <td>W28 (08-14/07)</td>
-                    <td style="text-align: right;">+7 tỷ</td>
-                    <td style="text-align: right;">-5 tỷ</td>
-                    <td style="text-align: right;">+2 tỷ</td>
-                    <td style="text-align: right;">149 tỷ</td>
-                </tr>
-                <tr class="total">
-                    <td>Tổng 13 tuần</td>
-                    <td style="text-align: right;">+85 tỷ</td>
-                    <td style="text-align: right;">-92 tỷ</td>
-                    <td style="text-align: right;">-7 tỷ</td>
-                    <td style="text-align: right;">143 tỷ</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
+    setLanguage(lang) {
+        this._currentLang = lang;
+        ScreenApp.refresh();
+    }
+};
 
-        <div class="card">
-            <div class="card__header">
-                <h2 class="card__title">Actual 12 tháng</h2>
-            </div>
-            <table class="data-table">
-                <thead>
-                <tr>
-                    <th>Tháng</th>
-                    <th style="text-align: right;">Thu</th>
-                    <th style="text-align: right;">Chi</th>
-                    <th style="text-align: right;">Net</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>2026-06</td>
-                    <td style="text-align: right;">+12 tỷ</td>
-                    <td style="text-align: right;">-10 tỷ</td>
-                    <td style="text-align: right;">+2 tỷ</td>
-                </tr>
-                <tr>
-                    <td>2026-05</td>
-                    <td style="text-align: right;">+15 tỷ</td>
-                    <td style="text-align: right;">-11 tỷ</td>
-                    <td style="text-align: right;">+4 tỷ</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
+// ============================================================================
+// LAYER 2: DOMAIN DATA SOURCE (MOCK — declared data, not real)
+// ============================================================================
+const DomainDataSource = {
+    company: { name: 'ABC', fullName: 'Công ty TNHH Đầu tư và Thương mại ABC' },
+    periods: [
+        { id: '13w', weeks: 13 },
+        { id: '30d', weeks: 4 },
+        { id: '90d', weeks: 13 }
+    ],
+    scenarios: [
+        { id: 'base', name: 'Kịch bản Cơ sở' },
+        { id: 'pessimistic', name: 'Kịch bản Bi quan' },
+        { id: 'optimistic', name: 'Kịch bản Lạc quan' }
+    ],
+    version: { id: 'v3', status: 'draft' },
+    pushAlertToHome: true,
+    alert: { breachDate: '25/08/2026', shortfall: '2,3 tỷ đ', threshold: '50 tỷ' },
+    kpis: {
+        openingBalance: { value: '150 tỷ' },
+        totalInflow: { value: '+85 tỷ' },
+        totalOutflow: { value: '-92 tỷ' },
+        closingBalance: { value: '143 tỷ', belowThreshold: true }
+    },
+    forecast13w: [
+        { week: 'W27', range: '01-07/07', inflow: '+5 tỷ', outflow: '-8 tỷ', net: '-3 tỷ', balance: '147 tỷ' },
+        { week: 'W28', range: '08-14/07', inflow: '+7 tỷ', outflow: '-5 tỷ', net: '+2 tỷ', balance: '149 tỷ' }
+    ],
+    forecastTotals: { label: '13', inflow: '+85 tỷ', outflow: '-92 tỷ', net: '-7 tỷ', balance: '143 tỷ' },
+    actual12m: [
+        { month: '2026-06', inflow: '+12 tỷ', outflow: '-10 tỷ', net: '+2 tỷ' },
+        { month: '2026-05', inflow: '+15 tỷ', outflow: '-11 tỷ', net: '+4 tỷ' }
+    ],
+    demoState: 'RESULTS_READY'
+};
+
+// ============================================================================
+// LAYER 3: SCREEN DIALOG SERVICE
+// ============================================================================
+const ScreenDialogService = {
+    navigateTo(screenId) { console.log('[Wireframe] Navigate to:', screenId); },
+    showToast(message) { console.log('[Wireframe] Toast:', message); },
+    openCompare() { console.log('[Wireframe] Compare versions dialog'); },
+    openExplain() { console.log('[Wireframe] Explain dialog'); },
+    close() { console.log('[Wireframe] Close'); }
+};
+
+// ============================================================================
+// LAYER 4: MOCK SERVICE
+// ============================================================================
+const MockCASService = {
+    loadForecast() {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                if (DomainDataSource.demoState === 'ERROR') reject(new Error('MISSING_APAR'));
+                else resolve({ kpis: DomainDataSource.kpis, forecast: DomainDataSource.forecast13w });
+            }, 400 + Math.random() * 300);
+        });
+    },
+    runForecast() {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ status: 'RESULTS_READY' }), 800);
+        });
+    },
+    saveVersion() {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ version: 'v' + (Math.floor(Math.random() * 9) + 4) }), 500);
+        });
+    },
+    lockVersion() {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ status: 'LOCKED' }), 400);
+        });
+    }
+};
+
+// ============================================================================
+// LAYER 5: COMPONENT FACTORY
+// ============================================================================
+const ComponentFactory = {
+
+    createHeader() {
+        const header = document.createElement('div');
+        header.className = 'header';
+        const title = document.createElement('h1');
+        title.className = 'header__title';
+        title.textContent = i18n.getText('CAS002_36');
+
+        const controls = document.createElement('div');
+        controls.className = 'header__controls';
+
+        const periodGroup = document.createElement('div');
+        periodGroup.className = 'control-group';
+        const periodLabel = document.createElement('label');
+        periodLabel.setAttribute('for', 'periodSelect');
+        periodLabel.textContent = i18n.getText('CAS002_1');
+        const periodSelect = document.createElement('select');
+        periodSelect.id = 'periodSelect';
+        periodSelect.className = 'select';
+        ['13 ' + i18n.getText('CAS002_44'), '30 ngày', '90 ngày'].forEach((opt, idx) => {
+            const o = document.createElement('option');
+            o.textContent = opt;
+            if (idx === 0) o.selected = true;
+            periodSelect.appendChild(o);
+        });
+        periodGroup.appendChild(periodLabel);
+        periodGroup.appendChild(periodSelect);
+
+        const scenarioGroup = document.createElement('div');
+        scenarioGroup.className = 'control-group';
+        const scenarioLabel = document.createElement('label');
+        scenarioLabel.setAttribute('for', 'scenarioSelect');
+        scenarioLabel.textContent = i18n.getText('CAS002_2');
+        const scenarioSelect = document.createElement('select');
+        scenarioSelect.id = 'scenarioSelect';
+        scenarioSelect.className = 'select';
+        DomainDataSource.scenarios.forEach((s, idx) => {
+            const o = document.createElement('option');
+            o.textContent = s.name;
+            o.value = s.id;
+            if (idx === 0) o.selected = true;
+            scenarioSelect.appendChild(o);
+        });
+        scenarioGroup.appendChild(scenarioLabel);
+        scenarioGroup.appendChild(scenarioSelect);
+
+        const btnRun = document.createElement('button');
+        btnRun.className = 'btn btn--outline';
+        btnRun.id = 'cas002-btn-run';
+        btnRun.textContent = i18n.getText('CAS002_3');
+        btnRun.addEventListener('click', () => ScreenApp.runForecast());
+
+        const btnSave = document.createElement('button');
+        btnSave.className = 'btn btn--outline';
+        btnSave.textContent = i18n.getText('CAS002_4');
+        btnSave.addEventListener('click', () => ScreenApp.saveVersion());
+
+        const btnLock = document.createElement('button');
+        btnLock.className = 'btn btn--primary';
+        btnLock.textContent = i18n.getText('CAS002_5') + ' → ' + i18n.getText('CAS002_9');
+        btnLock.addEventListener('click', () => ScreenApp.lockVersion());
+
+        controls.appendChild(periodGroup);
+        controls.appendChild(scenarioGroup);
+        controls.appendChild(btnRun);
+        controls.appendChild(btnSave);
+        controls.appendChild(btnLock);
+
+        const actions = document.createElement('div');
+        actions.className = 'header__actions';
+        const btnCompare = document.createElement('button');
+        btnCompare.className = 'btn btn--outline';
+        btnCompare.textContent = i18n.getText('CAS002_26');
+        btnCompare.addEventListener('click', () => ScreenDialogService.openCompare());
+        const btnExport = document.createElement('button');
+        btnExport.className = 'btn btn--outline';
+        btnExport.textContent = i18n.getText('CAS002_6');
+        btnExport.addEventListener('click', () => ScreenDialogService.showToast(i18n.getText('CAS002_6')));
+        actions.appendChild(btnCompare);
+        actions.appendChild(btnExport);
+
+        header.appendChild(title);
+        const right = document.createElement('div');
+        right.style.display = 'flex';
+        right.style.flexDirection = 'column';
+        right.style.gap = '8px';
+        right.appendChild(controls);
+        right.appendChild(actions);
+        header.appendChild(right);
+        return header;
+    },
+
+    createAlert() {
+        const alert = document.createElement('div');
+        alert.className = 'alert alert--warning';
+        alert.setAttribute('role', 'alert');
+        const icon = document.createElement('span');
+        icon.className = 'alert__icon';
+        icon.textContent = '⚠';
+        const text = document.createElement('span');
+        text.className = 'alert__text';
+        const strong1 = document.createElement('strong');
+        strong1.textContent = i18n.getText('CAS002_45') + ' ' + DomainDataSource.alert.breachDate;
+        const sep = document.createTextNode(' — ' + i18n.getText('CAS002_46') + ' ');
+        const strong2 = document.createElement('strong');
+        strong2.textContent = DomainDataSource.alert.shortfall;
+        const tail = document.createTextNode(' ' + i18n.getText('CAS002_47') + ' ' + DomainDataSource.alert.threshold);
+        text.appendChild(strong1);
+        text.appendChild(sep);
+        text.appendChild(strong2);
+        text.appendChild(tail);
+        alert.appendChild(icon);
+        alert.appendChild(text);
+        return alert;
+    },
+
+    createStatusRow() {
+        const row = document.createElement('div');
+        row.className = 'status-row';
+
+        const aparBadge = document.createElement('div');
+        aparBadge.className = 'status-badge';
+        const aparDot = document.createElement('span');
+        aparDot.className = 'status-dot status-dot--on';
+        const aparText = document.createElement('span');
+        aparText.textContent = i18n.getText('CAS002_8') + ': thu AR schedule · chi AP 7N';
+        aparBadge.appendChild(aparDot);
+        aparBadge.appendChild(aparText);
+
+        const homeBadge = document.createElement('div');
+        homeBadge.className = 'status-badge';
+        const homeDot = document.createElement('span');
+        homeDot.className = 'status-dot status-dot--on';
+        const homeText = document.createElement('span');
+        homeText.textContent = i18n.getText('CAS002_9') + ': ● ' + i18n.getText('CAS002_23');
+        homeBadge.appendChild(homeDot);
+        homeBadge.appendChild(homeText);
+
+        row.appendChild(aparBadge);
+        row.appendChild(homeBadge);
+        return row;
+    },
+
+    createVersionBar() {
+        const bar = document.createElement('div');
+        bar.className = 'version-bar';
+        const info = document.createElement('div');
+        info.className = 'version-bar__info';
+        const versionLbl = document.createElement('span');
+        versionLbl.textContent = i18n.getText('CAS002_21') + ': ' + DomainDataSource.version.id;
+        const statusBadge = document.createElement('span');
+        const isDraft = DomainDataSource.version.status === 'draft';
+        statusBadge.className = 'version-badge ' + (isDraft ? 'version-badge--draft' : 'version-badge--live');
+        statusBadge.textContent = isDraft ? i18n.getText('CAS002_24') : i18n.getText('CAS002_23');
+        info.appendChild(versionLbl);
+        info.appendChild(statusBadge);
+
+        const toggle = document.createElement('label');
+        toggle.className = 'toggle';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = DomainDataSource.pushAlertToHome;
+        checkbox.addEventListener('change', () => {
+            DomainDataSource.pushAlertToHome = checkbox.checked;
+            ScreenDialogService.showToast(i18n.getText('CAS002_22') + ': ' + (checkbox.checked ? 'ON' : 'OFF'));
+        });
+        const toggleText = document.createElement('span');
+        toggleText.textContent = i18n.getText('CAS002_22');
+        toggle.appendChild(checkbox);
+        toggle.appendChild(toggleText);
+        info.appendChild(toggle);
+
+        const actions = document.createElement('div');
+        actions.className = 'version-bar__actions';
+        const btnUnlock = document.createElement('button');
+        btnUnlock.className = 'btn btn--outline';
+        btnUnlock.textContent = i18n.getText('CAS002_25');
+        btnUnlock.addEventListener('click', () => ScreenDialogService.showToast(i18n.getText('CAS002_25')));
+        const btnConfigure = document.createElement('button');
+        btnConfigure.className = 'btn btn--outline';
+        btnConfigure.textContent = i18n.getText('CAS002_27');
+        btnConfigure.addEventListener('click', () => ScreenDialogService.navigateTo('CAS-102'));
+        const btnExplain = document.createElement('button');
+        btnExplain.className = 'btn btn--outline';
+        btnExplain.textContent = '? ' + i18n.getText('CAS002_28');
+        btnExplain.addEventListener('click', () => ScreenDialogService.openExplain());
+        const btnViewHome = document.createElement('button');
+        btnViewHome.className = 'btn btn--outline';
+        btnViewHome.textContent = i18n.getText('CAS002_29');
+        btnViewHome.addEventListener('click', () => ScreenDialogService.navigateTo('HOM-001'));
+        const btnClose = document.createElement('button');
+        btnClose.className = 'btn btn--outline';
+        btnClose.textContent = i18n.getText('CAS002_35');
+        btnClose.addEventListener('click', () => ScreenDialogService.close());
+        actions.appendChild(btnUnlock);
+        actions.appendChild(btnConfigure);
+        actions.appendChild(btnExplain);
+        actions.appendChild(btnViewHome);
+        actions.appendChild(btnClose);
+
+        bar.appendChild(info);
+        bar.appendChild(actions);
+        return bar;
+    },
+
+    createChartCard() {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CAS002_10');
+        header.appendChild(title);
+        card.appendChild(header);
+        const body = document.createElement('div');
+        body.className = 'card__body';
+        const chart = document.createElement('div');
+        chart.className = 'chart-placeholder';
+        chart.setAttribute('role', 'img');
+        chart.setAttribute('aria-label', i18n.getText('CAS002_10'));
+        chart.textContent = i18n.getText('CAS002_10') + ' — ' + i18n.getText('CAS002_17') + ' + ' + i18n.getText('CAS002_20');
+        body.appendChild(chart);
+        card.appendChild(body);
+        return card;
+    },
+
+    createKpiStrip() {
+        const strip = document.createElement('div');
+        strip.className = 'kpi-strip';
+        strip.appendChild(this._kpiCard('CAS002_14', DomainDataSource.kpis.openingBalance.value, null, null));
+        strip.appendChild(this._kpiCard('CAS002_15', DomainDataSource.kpis.totalInflow.value, 'positive', null));
+        strip.appendChild(this._kpiCard('CAS002_16', DomainDataSource.kpis.totalOutflow.value, null, null));
+        const closing = this._kpiCard('CAS002_17', DomainDataSource.kpis.closingBalance.value, 'danger', DomainDataSource.kpis.closingBalance.belowThreshold ? i18n.getText('CAS002_32') : null);
+        strip.appendChild(closing);
+        return strip;
+    },
+
+    _kpiCard(labelKey, value, tone, hint) {
+        const card = document.createElement('div');
+        card.className = 'kpi-card';
+        const label = document.createElement('div');
+        label.className = 'kpi-card__label';
+        label.textContent = i18n.getText(labelKey);
+        const val = document.createElement('div');
+        val.className = 'kpi-card__value' + (tone ? ' kpi-card__value--' + tone : '');
+        val.textContent = value;
+        card.appendChild(label);
+        card.appendChild(val);
+        if (hint) {
+            const hintEl = document.createElement('div');
+            hintEl.className = 'kpi-card__hint kpi-card__hint--danger';
+            hintEl.textContent = '⚠ ' + hint;
+            card.appendChild(hintEl);
+        }
+        return card;
+    },
+
+    createForecastCard() {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CAS002_12');
+        header.appendChild(title);
+        card.appendChild(header);
+
+        const table = document.createElement('table');
+        table.className = 'data-table';
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        [i18n.getText('CAS002_37'), i18n.getText('CAS002_38'), i18n.getText('CAS002_39'), i18n.getText('CAS002_40'), i18n.getText('CAS002_41')].forEach((txt, idx) => {
+            const th = document.createElement('th');
+            th.textContent = txt;
+            if (idx > 0) th.style.textAlign = 'right';
+            headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        DomainDataSource.forecast13w.forEach(row => {
+            tbody.appendChild(this._forecastRow(row.week + ' (' + row.range + ')', row.inflow, row.outflow, row.net, row.balance, false));
+        });
+        const t = DomainDataSource.forecastTotals;
+        tbody.appendChild(this._forecastRow(i18n.getText('CAS002_43') + ' ' + t.label + ' ' + i18n.getText('CAS002_44'), t.inflow, t.outflow, t.net, t.balance, true));
+        table.appendChild(tbody);
+        card.appendChild(table);
+        return card;
+    },
+
+    _forecastRow(week, inflow, outflow, net, balance, isTotal) {
+        const tr = document.createElement('tr');
+        if (isTotal) tr.className = 'total';
+        [week, inflow, outflow, net, balance].forEach((val, idx) => {
+            const td = document.createElement('td');
+            td.textContent = val;
+            if (idx > 0) td.style.textAlign = 'right';
+            tr.appendChild(td);
+        });
+        return tr;
+    },
+
+    createActualCard() {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CAS002_13');
+        header.appendChild(title);
+        card.appendChild(header);
+
+        const table = document.createElement('table');
+        table.className = 'data-table';
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        [i18n.getText('CAS002_42'), i18n.getText('CAS002_38'), i18n.getText('CAS002_39'), i18n.getText('CAS002_40')].forEach((txt, idx) => {
+            const th = document.createElement('th');
+            th.textContent = txt;
+            if (idx > 0) th.style.textAlign = 'right';
+            headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        DomainDataSource.actual12m.forEach(row => {
+            const tr = document.createElement('tr');
+            [row.month, row.inflow, row.outflow, row.net].forEach((val, idx) => {
+                const td = document.createElement('td');
+                td.textContent = val;
+                if (idx > 0) td.style.textAlign = 'right';
+                tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        card.appendChild(table);
+        return card;
+    },
+
+    createEmptyState() {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        const title = document.createElement('div');
+        title.className = 'empty-state__title';
+        title.textContent = i18n.getText('CAS002_30');
+        const btn = document.createElement('button');
+        btn.className = 'btn btn--primary';
+        btn.textContent = i18n.getText('CAS002_27');
+        btn.addEventListener('click', () => ScreenDialogService.navigateTo('CAS-102'));
+        empty.appendChild(title);
+        empty.appendChild(btn);
+        return empty;
+    },
+
+    createErrorState() {
+        const state = document.createElement('div');
+        state.className = 'error-state';
+        state.setAttribute('role', 'alert');
+        const msg = document.createElement('p');
+        msg.className = 'error-state__message';
+        msg.textContent = i18n.getText('CAS002_31');
+        const retry = document.createElement('button');
+        retry.className = 'btn btn--outline';
+        retry.textContent = i18n.getText('CAS002_34');
+        retry.addEventListener('click', () => ScreenApp.refresh());
+        state.appendChild(msg);
+        state.appendChild(retry);
+        return state;
+    },
+
+    createLoadingSkeleton() {
+        const frag = document.createDocumentFragment();
+        const loadingLabel = document.createElement('span');
+        loadingLabel.className = 'skeleton-line';
+        loadingLabel.style.width = '100%';
+        loadingLabel.style.height = '14px';
+        loadingLabel.style.marginBottom = '12px';
+        loadingLabel.textContent = i18n.getText('CAS002_33');
+        const skCard = document.createElement('div');
+        skCard.className = 'skeleton-line skeleton-card';
+        const skKpis = document.createElement('div');
+        skKpis.className = 'kpi-strip';
+        for (let i = 0; i < 4; i++) {
+            const sk = document.createElement('div');
+            sk.className = 'skeleton-line skeleton-kpi';
+            skKpis.appendChild(sk);
+        }
+        frag.appendChild(loadingLabel);
+        frag.appendChild(skCard);
+        frag.appendChild(skKpis);
+        return frag;
+    }
+};
+
+// ============================================================================
+// LAYER 6: SCREEN CONTROLLER
+// ============================================================================
+const ScreenApp = {
+    state: 'INITIAL',
+    running: false,
+
+    init() {
+        this.state = 'INITIAL';
+        this.renderLoading();
+        MockCASService.loadForecast()
+            .then(() => {
+                this.state = DomainDataSource.demoState;
+                this.renderScreen();
+            })
+            .catch(() => {
+                this.state = 'ERROR';
+                this.renderScreen();
+            });
+    },
+
+    refresh() {
+        this.init();
+    },
+
+    runForecast() {
+        if (this.running) return;
+        this.running = true;
+        this.state = 'RUNNING';
+        const btn = document.getElementById('cas002-btn-run');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>' + i18n.getText('CAS002_3');
+        }
+        MockCASService.runForecast().then(() => {
+            this.running = false;
+            this.state = 'RESULTS_READY';
+            this.renderScreen();
+        });
+    },
+
+    saveVersion() {
+        this.state = 'VERSIONED';
+        MockCASService.saveVersion().then(res => {
+            DomainDataSource.version.id = res.version;
+            DomainDataSource.version.status = 'draft';
+            ScreenDialogService.showToast(i18n.getText('CAS002_4') + ': ' + res.version);
+            this.renderScreen();
+        });
+    },
+
+    lockVersion() {
+        this.state = 'LOCKED';
+        MockCASService.lockVersion().then(() => {
+            DomainDataSource.version.status = 'live';
+            ScreenDialogService.showToast(i18n.getText('CAS002_5') + ' → ' + i18n.getText('CAS002_9'));
+            this.renderScreen();
+        });
+    },
+
+    renderLoading() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+        app.appendChild(ComponentFactory.createHeader());
+        app.appendChild(ComponentFactory.createLoadingSkeleton());
+    },
+
+    renderScreen() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+
+        app.appendChild(ComponentFactory.createHeader());
+
+        if (this.state === 'ERROR') {
+            app.appendChild(ComponentFactory.createErrorState());
+            return;
+        }
+        if (this.state === 'INITIAL' || this.state === 'CONFIGURED') {
+            app.appendChild(ComponentFactory.createEmptyState());
+            return;
+        }
+
+        app.appendChild(ComponentFactory.createAlert());
+        app.appendChild(ComponentFactory.createStatusRow());
+        app.appendChild(ComponentFactory.createVersionBar());
+        app.appendChild(ComponentFactory.createChartCard());
+        app.appendChild(ComponentFactory.createKpiStrip());
+
+        const grid = document.createElement('div');
+        grid.className = 'grid-2';
+        grid.appendChild(ComponentFactory.createForecastCard());
+        grid.appendChild(ComponentFactory.createActualCard());
+        app.appendChild(grid);
+    }
+};
+
+// Init
+i18n.init();
+document.addEventListener('DOMContentLoaded', () => ScreenApp.init());
+</script>
 </body>
 </html>

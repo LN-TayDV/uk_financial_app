@@ -389,6 +389,7 @@ Body: { companyId, paymentSchedule[] }
 | 10 | Data Lineage — consumes APA-001, Inventory, APA-101; feeds CF-02, HOM-001 | PASS |
 | 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.8 | PASS |
 | 12 | Algorithm Index — §10 with ALGO-APA-004 through ALGO-APA-007 | PASS |
+| 13 | I18N — 60 keys `APA002_N`, vi/en parity, matches i18n/*.json | PASS |
 
 ## §6.2 Domain Traceability Summary
 
@@ -400,19 +401,21 @@ Body: { companyId, paymentSchedule[] }
 
 ## §6.3 I18N Key Coverage
 
-| Prefix | Keys | Count |
-|---|---|---|
-| `apa_002_` | header, title, asOf, DPO range | 4 |
-| `apa_002_kpi_` | totalPayables, dpo, dpoYoy, earlyPaymentSavings, dueIn7Days | 5 |
-| `apa_002_schedule_` | supplier, contract, dueDate, amount, discountPct, savingAmount | 6 |
-| `apa_002_bucket_` | current, pd1_30, pd31_60, pd61_90, pd90p, all | 6 |
-| `apa_002_column_` | supplier, invoice, dueDate, amount, bucket, pastDue | 6 |
-| `apa_002_dpo_` | period, dpoDays, delta, yoy, cert | 5 |
-| `apa_002_btn_` | export, feedCf, refresh | 3 |
-| `apa_002_error_` | empty, error, retry, stale | 4 |
-| `apa.bucket._` | current, pd1_30, pd31_60, pd61_90, pd90p (shared) | 5 |
-| `apa.freshness._` | fresh, warning, stale, failed, noData (shared) | 5 |
-| **Total** | | **49 keys** |
+> **Convention (verified against `i18n/vi.json` + `i18n/en.json`):** flat registry, prefix `APA002_`, numeric suffix `_{N}` — NOT `apa_002_` snake_case.
+
+| Range | Keys | Content | Count |
+|---|---|---|---|
+| `APA002_1`–`APA002_5` | title, asOf, time range, 24m/12m options | 5 |
+| `APA002_6`–`APA002_10` | KPI labels (total AP, DPO, early savings, due in 7 days) + day unit | 5 |
+| `APA002_11`–`APA002_16` | aging bucket filter chips (all/current/1–30/31–60/61–90/90+) | 6 |
+| `APA002_17`–`APA002_22` | payment schedule table columns (supplier, contract, due date, amount, discount %, savings) | 6 |
+| `APA002_23`–`APA002_28` | schedule title + DPO table columns (period, DPO days, change, YoY, verified) | 6 |
+| `APA002_29`–`APA002_34` | DPO table title, chart title, export/feed buttons, DPO explain link, source data link | 6 |
+| `APA002_35`–`APA002_40` | loading, error, retry, empty states + empty-state link | 6 |
+| `APA002_41`–`APA002_46` | KPI YoY detail + data freshness labels (fresh/1-day/stale/failed/no-data) | 6 |
+| `APA002_47`–`APA002_50` | invoice, past-due-days column, DPO explanation, refresh | 4 |
+| `APA002_51`–`APA002_60` | toolbar/filter aria-labels, KPI details, stale note, CERT badge + title, filter prefix, billion/million units | 10 |
+| **Total** | | **60 keys** |
 
 ---
 

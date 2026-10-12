@@ -276,6 +276,15 @@
         }
         .state-error__icon { font-size: 48px; margin-bottom: 12px; color: var(--uk-app-danger); opacity: 0.6; }
         .state-error__message { font-size: 14px; margin-bottom: 16px; }
+
+        /* Table status (loading indicator) */
+        .table-status {
+            padding: 8px 14px;
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            display: none;
+        }
+        .table-status.visible { display: block; }
     </style>
 </head>
 <body>
@@ -292,21 +301,22 @@
     <div class="toolbar">
         <select id="filter-type" class="filter-select">
             <option value="" data-i18n="PFL002D_4">Loại</option>
-            <option value="BUY" data-i18n="PFL002D_18">Mua</option>
-            <option value="SELL" data-i18n="PFL002D_19">Bán</option>
-            <option value="DIVIDEND" data-i18n="PFL002D_20">Cổ tức</option>
-            <option value="FEE" data-i18n="PFL002D_21">Phí</option>
-            <option value="DEPOSIT" data-i18n="PFL002D_22">Nạp tiền</option>
-            <option value="WITHDRAW" data-i18n="PFL002D_23">Rút tiền</option>
+            <option value="BUY" data-i18n="PFL002D_17">Mua</option>
+            <option value="SELL" data-i18n="PFL002D_18">Bán</option>
+            <option value="DIVIDEND" data-i18n="PFL002D_19">Cổ tức</option>
+            <option value="FEE" data-i18n="PFL002D_20">Phí</option>
+            <option value="DEPOSIT" data-i18n="PFL002D_21">Nạp tiền</option>
+            <option value="WITHDRAW" data-i18n="PFL002D_22">Rút tiền</option>
         </select>
-        <input type="date" id="filter-date-from" class="date-input">
-        <input type="date" id="filter-date-to" class="date-input">
+        <input type="date" id="filter-date-from" class="date-input" data-i18n-aria="PFL002D_5" aria-label="Từ ngày">
+        <input type="date" id="filter-date-to" class="date-input" data-i18n-aria="PFL002D_6" aria-label="Đến ngày">
         <input type="text" id="filter-search" class="filter-input" data-i18n-placeholder="PFL002D_7" placeholder="Tìm kiếm...">
         <button class="btn btn--outline" id="btn-clear" type="button" data-i18n="PFL002D_3">Xóa bộ lọc</button>
     </div>
 
     <!-- Z-WORK: Table -->
     <div class="table-section">
+        <div class="table-status" id="table-status"></div>
         <div class="data-table-wrap">
             <table class="data-table" id="transactions-table" aria-labelledby="page-title">
                 <thead>
@@ -319,7 +329,7 @@
                         <th data-i18n="PFL002D_13">Tổng</th>
                         <th data-i18n="PFL002D_14">Phí</th>
                         <th data-i18n="PFL002D_15">Lãi đã thực hiện</th>
-                        <th data-i18n="PFL002D_17">Trạng thái</th>
+                        <th data-i18n="PFL002D_16">Trạng thái</th>
                     </tr>
                 </thead>
                 <tbody id="table-body">
@@ -362,22 +372,23 @@ var i18nData = {
         "PFL002D_13": "Tổng",
         "PFL002D_14": "Phí",
         "PFL002D_15": "Lãi đã thực hiện",
-        "PFL002D_16": "Cổ tức",
-        "PFL002D_17": "Trạng thái",
-        "PFL002D_18": "Mua",
-        "PFL002D_19": "Bán",
-        "PFL002D_20": "Cổ tức",
-        "PFL002D_21": "Phí",
-        "PFL002D_22": "Nạp tiền",
-        "PFL002D_23": "Rút tiền",
-        "PFL002D_24": "Chờ khớp",
-        "PFL002D_25": "Đã khớp",
-        "PFL002D_26": "Thất bại",
-        "PFL002D_27": "Đã hủy",
-        "PFL002D_28": "Chưa có giao dịch nào",
-        "PFL002D_29": "Đã xảy ra lỗi khi tải. Thử lại?",
-        "PFL002D_30": "Xuất file thất bại. Thử lại?",
-        "PFL002D_31": "Đang tải..."
+        "PFL002D_16": "Trạng thái",
+        "PFL002D_17": "Mua",
+        "PFL002D_18": "Bán",
+        "PFL002D_19": "Cổ tức",
+        "PFL002D_20": "Phí",
+        "PFL002D_21": "Nạp tiền",
+        "PFL002D_22": "Rút tiền",
+        "PFL002D_23": "Chờ khớp",
+        "PFL002D_24": "Đã khớp",
+        "PFL002D_25": "Thất bại",
+        "PFL002D_26": "Đã hủy",
+        "PFL002D_27": "Chưa có giao dịch nào",
+        "PFL002D_28": "Đã xảy ra lỗi khi tải. Thử lại?",
+        "PFL002D_29": "Xuất file thất bại. Thử lại?",
+        "PFL002D_30": "Đang tải...",
+        "PFL002D_31": "đ",
+        "PFL002D_32": "Thử lại"
     },
     en: {
         "PFL002D_1": "Transactions",
@@ -395,22 +406,23 @@ var i18nData = {
         "PFL002D_13": "Amount",
         "PFL002D_14": "Fee",
         "PFL002D_15": "Realized Gain",
-        "PFL002D_16": "Dividend",
-        "PFL002D_17": "Status",
-        "PFL002D_18": "Buy",
-        "PFL002D_19": "Sell",
-        "PFL002D_20": "Dividend",
-        "PFL002D_21": "Fee",
-        "PFL002D_22": "Deposit",
-        "PFL002D_23": "Withdraw",
-        "PFL002D_24": "Pending",
-        "PFL002D_25": "Completed",
-        "PFL002D_26": "Failed",
-        "PFL002D_27": "Cancelled",
-        "PFL002D_28": "No transactions yet",
-        "PFL002D_29": "Failed to load. Retry?",
-        "PFL002D_30": "Export failed. Retry?",
-        "PFL002D_31": "Loading..."
+        "PFL002D_16": "Status",
+        "PFL002D_17": "Buy",
+        "PFL002D_18": "Sell",
+        "PFL002D_19": "Dividend",
+        "PFL002D_20": "Fee",
+        "PFL002D_21": "Deposit",
+        "PFL002D_22": "Withdraw",
+        "PFL002D_23": "Pending",
+        "PFL002D_24": "Completed",
+        "PFL002D_25": "Failed",
+        "PFL002D_26": "Cancelled",
+        "PFL002D_27": "No transactions yet",
+        "PFL002D_28": "Failed to load. Retry?",
+        "PFL002D_29": "Export failed. Retry?",
+        "PFL002D_30": "Loading...",
+        "PFL002D_31": "VND",
+        "PFL002D_32": "Retry"
     }
 };
 
@@ -428,6 +440,10 @@ function i18nApplyAll() {
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
         var key = el.getAttribute('data-i18n-placeholder');
         el.setAttribute('placeholder', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
     });
 }
 
@@ -467,8 +483,8 @@ var DomainDataSource = {
             {
                 id: 'TXN-003',
                 type: 'DIVIDEND',
-                symbol: null,
-                securityId: null,
+                symbol: 'VNM',
+                securityId: 'SEC-VNM',
                 quantity: null,
                 executedPrice: null,
                 executedValue: 1200000,
@@ -577,7 +593,7 @@ var DomainDataSource = {
 // ============================================================
 var DialogService = {
     showExportDialog: function() {
-        alert('Export transactions (XLSX/CSV)');
+        alert(i18nGetText('PFL002D_29'));
     }
 };
 
@@ -603,6 +619,9 @@ var ComponentFactory = {
     showLoading: function() {
         var tbody = document.getElementById('table-body');
         tbody.innerHTML = '';
+        var status = document.getElementById('table-status');
+        status.textContent = i18nGetText('PFL002D_30');
+        status.classList.add('visible');
         for (var i = 0; i < 5; i++) {
             var tr = document.createElement('tr');
             tr.className = 'skeleton-row';
@@ -621,16 +640,22 @@ var ComponentFactory = {
 
     showError: function() {
         var tbody = document.getElementById('table-body');
-        tbody.innerHTML = '<tr><td colspan="9"><div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + i18nGetText('PFL002D_29') + '</div><button class="btn btn--outline" onclick="ScreenController._loadData()">Thử lại</button></div></td></tr>';
+        var status = document.getElementById('table-status');
+        status.classList.remove('visible');
+        tbody.innerHTML = '<tr><td colspan="9"><div class="state-error"><div class="state-error__icon">&#x26A0;</div><div class="state-error__message">' + i18nGetText('PFL002D_28') + '</div><button class="btn btn--outline" onclick="ScreenController._loadData()">' + i18nGetText('PFL002D_32') + '</button></div></td></tr>';
     },
 
     showEmpty: function() {
         var tbody = document.getElementById('table-body');
-        tbody.innerHTML = '<tr><td colspan="9"><div class="state-empty"><div class="state-empty__icon">&#x1F4CB;</div><div class="state-empty__message">' + i18nGetText('PFL002D_28') + '</div></div></td></tr>';
+        var status = document.getElementById('table-status');
+        status.classList.remove('visible');
+        tbody.innerHTML = '<tr><td colspan="9"><div class="state-empty"><div class="state-empty__icon">&#x1F4CB;</div><div class="state-empty__message">' + i18nGetText('PFL002D_27') + '</div></div></td></tr>';
     },
 
     renderTable: function(transactions) {
         var tbody = document.getElementById('table-body');
+        var status = document.getElementById('table-status');
+        status.classList.remove('visible');
         tbody.innerHTML = '';
 
         if (!transactions || transactions.length === 0) {
@@ -707,7 +732,7 @@ var ComponentFactory = {
     },
 
     _formatMoney: function(amount) {
-        return amount.toLocaleString('vi-VN') + ' đ';
+        return amount.toLocaleString('vi-VN') + ' ' + i18nGetText('PFL002D_31');
     },
 
     _formatDate: function(dateStr) {
@@ -716,25 +741,45 @@ var ComponentFactory = {
     },
 
     _getTypeBadge: function(type) {
-        var badges = {
-            'BUY': '<span class="badge badge--buy">Mua</span>',
-            'SELL': '<span class="badge badge--sell">Bán</span>',
-            'DIVIDEND': '<span class="badge badge--dividend">Cổ tức</span>',
-            'FEE': '<span class="badge badge--fee">Phí</span>',
-            'DEPOSIT': '<span class="badge badge--deposit">Nạp tiền</span>',
-            'WITHDRAW': '<span class="badge badge--withdraw">Rút tiền</span>'
+        var badgeClass = {
+            'BUY': 'badge--buy',
+            'SELL': 'badge--sell',
+            'DIVIDEND': 'badge--dividend',
+            'FEE': 'badge--fee',
+            'DEPOSIT': 'badge--deposit',
+            'WITHDRAW': 'badge--withdraw'
         };
-        return badges[type] || '<span class="badge">' + type + '</span>';
+        var labelKey = {
+            'BUY': 'PFL002D_17',
+            'SELL': 'PFL002D_18',
+            'DIVIDEND': 'PFL002D_19',
+            'FEE': 'PFL002D_20',
+            'DEPOSIT': 'PFL002D_21',
+            'WITHDRAW': 'PFL002D_22'
+        };
+        var cls = badgeClass[type] || '';
+        var label = labelKey[type] ? i18nGetText(labelKey[type]) : type;
+        return '<span class="badge ' + cls + '">' + label + '</span>';
     },
 
     _getStatusBadge: function(status) {
-        var badges = {
-            'COMPLETED': '<span class="badge status--completed">Đã khớp</span>',
-            'PENDING': '<span class="badge status--pending">Chờ khớp</span>',
-            'FAILED': '<span class="badge status--failed">Thất bại</span>',
-            'CANCELLED': '<span class="badge" style="background:#f1f5f9;color:#64748b">Đã hủy</span>'
+        var badgeClass = {
+            'COMPLETED': 'status--completed',
+            'PENDING': 'status--pending',
+            'FAILED': 'status--failed',
+            'CANCELLED': ''
         };
-        return badges[status] || '<span class="badge">' + status + '</span>';
+        var labelKey = {
+            'COMPLETED': 'PFL002D_24',
+            'PENDING': 'PFL002D_23',
+            'FAILED': 'PFL002D_25',
+            'CANCELLED': 'PFL002D_26'
+        };
+        var cls = badgeClass[status];
+        var label = labelKey[status] ? i18nGetText(labelKey[status]) : status;
+        if (cls === undefined) { cls = ''; }
+        var style = status === 'CANCELLED' ? ' style="background:#f1f5f9;color:#64748b"' : '';
+        return '<span class="badge ' + cls + '"' + style + '>' + label + '</span>';
     }
 };
 

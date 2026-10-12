@@ -319,7 +319,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 8 | §4 Binding Sheet | PASS | §4 |
 | 9 | TypeScript DTO interfaces present | PASS | §7 |
 | 10 | State Machine present (≥3 states) | PASS | §9: 11 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `CFN003_N` |
+| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 40 keys `CFN003_N` |
 | 12 | §14 Liên kết (back links) | PASS | §14 |
 | 13 | §36B checklist itself present | PASS | This section |
 
@@ -335,32 +335,52 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §13. I18N keys
 
-| Key | Label |
+| Key | Label (vi) |
 |---|---|
-| CFN003_1 | Tính toán |
-| CFN003_2 | Lưu dự án |
-| CFN003_3 | So sánh dự án |
-|CFN003_4|Giải thích|
-| CFN003_5 | Giá trị |
-| CFN003_6 | Không áp dụng |
-|CFN003_7|Độ mịn · Dải kỳ|
-| CFN003_8 | Bảng |
-|CFN003_9|Biểu đồ|
-|CFN003_10|Phương pháp|
-|CFN003_11|Danh sách|
-|CFN003_12|Không tính được Tỷ suất hoàn vốn nội bộ — kiểm tra dòng tiền.|
-| CFN003_13 | Tải |
-| CFN003_14 | Thử lại |
-| CFN003_15 | Đóng |
-| CFN003_16 | Đang tải... |
-| CFN003_17 | Không có dữ liệu |
-| CFN003_18 | Đã xảy ra lỗi |
+| CFN003_1 | Đánh giá Dự án Đầu tư (NPV / IRR) |
+| CFN003_2 | Tên dự án |
+| CFN003_3 | Mô tả |
+| CFN003_4 | Chi phí đầu tư ban đầu |
+| CFN003_5 | Lãi suất chiết khấu |
+| CFN003_6 | Dòng tiền từng năm |
+| CFN003_7 | Năm |
+| CFN003_8 | Dòng tiền |
+| CFN003_9 | Thêm năm |
+| CFN003_10 | Xóa năm |
+| CFN003_11 | Tính toán |
+| CFN003_12 | Lưu dự án |
+| CFN003_13 | So sánh dự án |
+| CFN003_14 | Giải thích |
+| CFN003_15 | Xuất PDF |
+| CFN003_16 | NPV |
+| CFN003_17 | IRR |
+| CFN003_18 | Thời gian hoàn vốn |
+| CFN003_19 | Khuyến nghị |
+| CFN003_20 | Nên đầu tư |
+| CFN003_21 | Không nên đầu tư |
+| CFN003_22 | năm |
+| CFN003_23 | WACC |
+| CFN003_24 | Chưa cấu hình WACC. |
+| CFN003_25 | Tham số WACC |
+| CFN003_26 | Không tính được IRR — kiểm tra dòng tiền. |
+| CFN003_27 | Đang tính toán... |
+| CFN003_28 | Đã lưu dự án |
+| CFN003_29 | Đang lưu... |
+| CFN003_30 | Đang tải... |
+| CFN003_31 | Không có dữ liệu |
+| CFN003_32 | Đã xảy ra lỗi |
+| CFN003_33 | Thử lại |
+| CFN003_34 | Đóng |
+| CFN003_35 | Chi phí đầu tư phải lớn hơn 0 |
+| CFN003_36 | Lãi suất chiết khấu phải từ 0% đến 100% |
+| CFN003_37 | Cần ít nhất 1 năm dòng tiền |
+| CFN003_38 | Tên dự án không được để trống |
+| CFN003_39 | Dòng tiền theo năm |
+| CFN003_40 | Kết quả đánh giá |
 
-**§13 total: 18 keys. Format: `{BC}_{N}`. Status: PASS.**
+**§13 total: 40 keys. Format: `{BC}_{N}`. Status: PASS.**
 
 ---
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CFN-003A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CFN003_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## §14. Liên kết
 

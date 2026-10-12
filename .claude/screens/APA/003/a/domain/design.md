@@ -431,6 +431,7 @@ GET  /api/apar/ar/summary/aging  → Map<AgingBucket, number>
 | 10 | Data Lineage — consumes APA-001 (AR Aging), APA-101 (Partner); publishes to APA-001, ACC-001 | PASS |
 | 11 | Screen Traceability — §6.1 with subsections §6.1.1 through §6.1.4 | PASS |
 | 12 | Algorithm Index — §10 with ALGO-APA-008 through ALGO-APA-011 | PASS |
+| 13 | I18N — 86 keys `APA003_N`, vi/en parity, aligned to wireframe registry | PASS |
 
 ## §6.2 Domain Traceability Summary
 
@@ -444,20 +445,25 @@ GET  /api/apar/ar/summary/aging  → Map<AgingBucket, number>
 
 ## §6.3 I18N Key Coverage
 
-| Prefix | Keys | Count |
-|---|---|---|
-| `apa_003_` | title, asOf | 2 |
-| `apa_003_kpi_` | totalReceived, totalApplied, totalUnapplied, customerDebtCount | 4 |
-| `apa_003_tab_` | receipts, cashApplication, customerList | 3 |
-| `apa_003_column_` | receiptNumber, customerName, receiptDate, amount, status | 5 |
-| `apa_003_status_` | open, fullyApplied, partial, closed | 4 |
-| `apa_003_btn_` | createReceipt, autoMatch, apply, undo, writeOff, cancel, postGl | 7 |
-| `apa_003_field_` | customerSearch, openAmount, appliedAmount, unappliedAmount, paymentMethod | 5 |
-| `apa_003_error_` | empty, error, retry | 3 |
-| `apa_003_toast_` | success, error | 2 |
-| `apa.payment_method._` | cash, bankTransfer, cheque, card (shared) | 4 |
-| `apa.write_off_reason._` | dispute, badDebt, courtesy | 3 |
-| **Total** | | **42 keys** |
+> **Convention (verified against `i18n/vi.json` + `i18n/en.json` and wireframe `apa-003.html`):** flat registry, prefix `APA003_`, numeric suffix `_{N}` — NOT `apa_003_` snake_case. Values aligned to the wireframe embedded registry in the 2026-10-12 rework (previously misaligned).
+
+| Range | Keys | Content | Count |
+|---|---|---|---|
+| `APA003_1`–`APA003_6` | screen title, Record Receipt tab, New Receipt button, Receipt/Reconciliation/Debtor List tabs | 6 |
+| `APA003_7`–`APA003_10` | KPI labels (monthly receipts, applied, unapplied, customers with debt) | 4 |
+| `APA003_11`–`APA003_17` | receipts table columns (receipt no, customer, date, amount, early discount, status, actions) | 7 |
+| `APA003_18`–`APA003_24` | details button, search placeholder, receipt form labels (date, method, reference, notes) | 7 |
+| `APA003_25`–`APA003_29` | receipt form totals (total, applied, remaining, open invoices) + Auto Match button | 5 |
+| `APA003_30`–`APA003_36` | debtor list (apply selected, select customer, customer/total debt/credit limit/% used/status) | 7 |
+| `APA003_37`–`APA003_41` | receipt actions (record, edit, delete, save, cancel) | 5 |
+| `APA003_42`–`APA003_47` | receipt modal titles, selected invoices, auto match subtitle, matched amount | 6 |
+| `APA003_48`–`APA003_55` | validation messages (amount>0, customer required, no future date) + success toasts + cancel confirm | 8 |
+| `APA003_56`–`APA003_64` | cancel receipt, status enum (applied/unapplied/closed), all/all-customers filters, empty states | 9 |
+| `APA003_65`–`APA003_67` | error, retry, loading | 3 |
+| `APA003_68`–`APA003_73` | open invoice columns (due date, invoice no, open amount, invoice date, days past due, early discount available) | 6 |
+| `APA003_74`–`APA003_76` | credit limit status (within/near/over) | 3 |
+| `APA003_77`–`APA003_86` | selected, record, payment methods (cash/bank/cheque/card), processing, match types (exact/partial/applied) | 10 |
+| **Total** | | **86 keys** |
 
 ---
 

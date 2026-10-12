@@ -48,5 +48,15 @@
   "APA002_47": "Invoice",
   "APA002_48": "Past Due (Days)",
   "APA002_49": "DPO Explanation",
-  "APA002_50": "Refresh"
+  "APA002_50": "Refresh",
+  "APA002_51": "Actions",
+  "APA002_52": "Filter by Aging Bucket",
+  "APA002_53": "Early discount if paid before due date",
+  "APA002_54": "Payables due in the next 7 days",
+  "APA002_55": "Snapshot may be outdated",
+  "APA002_56": "CERT: TBD",
+  "APA002_57": "CERT is not a standard AP metric — awaiting formal definition",
+  "APA002_58": "Filter: ",
+  "APA002_59": "Billion",
+  "APA002_60": "Million"
 }

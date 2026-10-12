@@ -437,6 +437,56 @@
         }
 
         /* ============================================================
+         * LOADING SKELETON + ERROR BANNER + EMPTY STATE
+         * ============================================================ */
+        .kpi-strip,
+        .workflow-content { position: relative; }
+
+        .skeleton-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, var(--uk-app-surface-sunken) 25%, var(--uk-app-border) 50%, var(--uk-app-surface-sunken) 75%);
+            background-size: 200% 100%;
+            animation: ukShimmer 1.2s infinite;
+            border-radius: var(--uk-app-radius-lg);
+            z-index: 5;
+        }
+
+        .is-loading .skeleton-overlay { display: block; }
+
+        @keyframes ukShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .error-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--uk-app-danger-bg);
+            border: 1px solid var(--uk-app-danger);
+            border-radius: var(--uk-app-radius-sm);
+            color: var(--uk-app-danger);
+            font-size: 13px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .empty-state__icon { font-size: 48px; margin-bottom: 12px; }
+        .empty-state__title { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--uk-app-text); }
+        .empty-state__text { font-size: 13px; }
+
+        /* ============================================================
          * RESPONSIVE
          * ============================================================ */
         @media (max-width: 1200px) {
@@ -476,6 +526,7 @@
 
     <!-- Z-WORK: KPI STRIP (5 KPIs) -->
     <section class="kpi-strip" id="anl002-kpi-strip">
+        <div class="skeleton-overlay" aria-hidden="true"></div>
         <div class="kpi-card">
             <div class="kpi-card__label" data-i18n="ANL002_5">Nợ/Vốn hiện tại</div>
             <div class="kpi-card__value" id="anl002-kpi-current-de">35%</div>
@@ -498,6 +549,12 @@
         </div>
     </section>
 
+    <!-- ERROR BANNER (SPEC §8 ERROR state) -->
+    <div class="error-banner" id="anl002-error-banner" role="alert" style="display: none;">
+        <span id="anl002-error-text">Đã xảy ra lỗi khi tải dữ liệu rebalance.</span>
+        <button class="btn btn--outline btn--icon" id="anl002-btn-retry" data-i18n="ANL002_36">Thử lại</button>
+    </div>
+
     <!-- WORKFLOW STEPPER -->
     <div class="stepper" id="anl002-stepper">
         <button class="step step--active" data-step="1">
@@ -517,7 +574,14 @@
     </div>
 
     <!-- WORKFLOW CONTENT -->
-    <div class="workflow-content">
+    <div class="workflow-content" id="anl002-workflow">
+        <div class="skeleton-overlay" aria-hidden="true"></div>
+        <!-- EMPTY STATE (SPEC §8: no trades needed) -->
+        <div class="empty-state" id="anl002-empty-state" style="display: none;">
+            <div class="empty-state__icon">✅</div>
+            <div class="empty-state__title" data-i18n="ANL002_32">Danh mục đã cân bằng</div>
+            <div class="empty-state__text" data-i18n="ANL002_33">Không có giao dịch nào cần thực hiện.</div>
+        </div>
         <!-- STEP 1: ALLOCATION COMPARISON -->
         <div class="workflow-panel active" id="panel-1">
             <div class="card">
@@ -612,6 +676,7 @@
                             <th style="text-align: right;" data-i18n="ANL002_24">Giá</th>
                             <th style="text-align: right;" data-i18n="ANL002_25">Giá trị</th>
                             <th style="text-align: right;" data-i18n="ANL002_26">Phí ước tính</th>
+                            <th data-i18n="ANL002_27">Lý do</th>
                         </tr>
                         </thead>
                         <tbody id="anl002-trades-tbody">
@@ -624,6 +689,7 @@
                             <td style="text-align: right;">85.000 đ</td>
                             <td style="text-align: right;">4.25M đ</td>
                             <td style="text-align: right;">12.750 đ</td>
+                            <td>Overweight: +5%</td>
                         </tr>
                         <tr>
                             <td><span class="badge badge--buy" data-i18n="ANL002_20">Mua</span></td>
@@ -634,6 +700,7 @@
                             <td style="text-align: right;">62.500 đ</td>
                             <td style="text-align: right;">2.50M đ</td>
                             <td style="text-align: right;">7.500 đ</td>
+                            <td>Underweight: -5%</td>
                         </tr>
                         </tbody>
                     </table>
@@ -707,7 +774,9 @@ var i18n = (function() {
             'ANL002_44': 'Xem Drift',
             'ANL002_45': 'Xem Trades',
             'ANL002_46': 'Xác nhận',
-            'ANL002_47': 'Xong'
+            'ANL002_47': 'Xong',
+            'ANL002_48': 'Đang phát triển',
+            'ANL002_49': 'Đã xảy ra lỗi khi tải dữ liệu rebalance.'
         },
         en: {
             'ANL002_1': 'Portfolio Rebalance',
@@ -756,7 +825,9 @@ var i18n = (function() {
             'ANL002_44': 'View Drift',
             'ANL002_45': 'View Trades',
             'ANL002_46': 'Confirm',
-            'ANL002_47': 'Done'
+            'ANL002_47': 'Done',
+            'ANL002_48': 'In development',
+            'ANL002_49': 'An error occurred while loading rebalance data.'
         }
     };
     var _lang = 'vi';
@@ -905,11 +976,12 @@ var ScreenApp = {
 
         // Buttons
         document.getElementById('anl002-btn-cancel').addEventListener('click', function() {
-            DialogService.showSuccess(i18n.getText('ANL002_29'));
+            // SPEC §6: Huỷ → navigate back to ANL-001
+            DialogService.showSuccess(i18n.getText('ANL002_29') + ' → ANL-001');
         });
 
         document.getElementById('anl002-btn-update-target').addEventListener('click', function() {
-            DialogService.showSuccess(i18n.getText('ANL002_30') + ' — Coming soon');
+            DialogService.showSuccess(i18n.getText('ANL002_30') + ' — ' + i18n.getText('ANL002_48'));
         });
 
         document.getElementById('anl002-btn-execute').addEventListener('click', function() {
@@ -921,9 +993,19 @@ var ScreenApp = {
         });
 
         document.getElementById('anl002-btn-confirm-execute').addEventListener('click', function() {
+            self.state = 'SUBMITTING';
             MockService.executeRebalance().then(function(result) {
-                DialogService.showSuccess(i18n.getText('ANL002_34') + ': ' + result.trades + ' trades');
+                self.state = 'TRADED';
+                DialogService.showSuccess(i18n.getText('ANL002_35').replace('{n}', result.trades));
+            }).catch(function() {
+                self.state = 'ERROR';
+                self._showError();
             });
+        });
+
+        // Retry button (error banner)
+        document.getElementById('anl002-btn-retry').addEventListener('click', function() {
+            self.loadData();
         });
 
         // Portfolio selector
@@ -960,6 +1042,9 @@ var ScreenApp = {
     loadData: function() {
         var self = this;
         this.state = 'LOADING';
+        var container = document.querySelector('.container');
+        if (container) container.classList.add('is-loading');
+        this._hideError();
 
         Promise.all([
             MockService.getKPI(),
@@ -967,12 +1052,27 @@ var ScreenApp = {
             MockService.getTrades()
         ]).then(function(results) {
             self.state = 'LOADED';
+            if (container) container.classList.remove('is-loading');
             self._renderKPI(results[0]);
             self._renderAllocations(results[1]);
             self._renderTrades(results[2]);
         }).catch(function() {
             self.state = 'ERROR';
+            if (container) container.classList.remove('is-loading');
+            self._showError();
         });
+    },
+
+    _showError: function() {
+        var banner = document.getElementById('anl002-error-banner');
+        var text = document.getElementById('anl002-error-text');
+        if (text) text.textContent = i18n.getText('ANL002_49');
+        if (banner) banner.style.display = 'flex';
+    },
+
+    _hideError: function() {
+        var banner = document.getElementById('anl002-error-banner');
+        if (banner) banner.style.display = 'none';
     },
 
     _renderKPI: function(data) {
@@ -985,6 +1085,17 @@ var ScreenApp = {
 
         document.getElementById('anl002-kpi-trades').textContent = data.tradesNeeded;
         document.getElementById('anl002-kpi-fee').textContent = fmtMoney(data.totalFee);
+
+        // SPEC §4.4 enable rule: executeBtn enabled only when trades.length > 0
+        var executeBtn = document.getElementById('anl002-btn-execute');
+        if (executeBtn) executeBtn.disabled = !(data.tradesNeeded > 0);
+
+        // SPEC §4.4: stepper steps 2/3 gated on trades existing
+        var hasTrades = data.tradesNeeded > 0;
+        document.querySelectorAll('.step').forEach(function(s) {
+            var stepNum = parseInt(s.getAttribute('data-step'));
+            if (stepNum > 1) s.disabled = !hasTrades;
+        });
 
         // Update confirmation text
         var confirmText = i18n.getText('ANL002_35').replace('{n}', data.tradesNeeded);
@@ -1023,7 +1134,20 @@ var ScreenApp = {
 
     _renderTrades: function(trades) {
         var tbody = document.getElementById('anl002-trades-tbody');
+        var emptyState = document.getElementById('anl002-empty-state');
         tbody.innerHTML = '';
+
+        // SPEC §8 EMPTY state: no trades needed — keep Step 1 (allocation) visible, hide L2/L3
+        if (!trades || trades.length === 0) {
+            if (emptyState) emptyState.style.display = 'block';
+            document.querySelectorAll('.workflow-panel').forEach(function(panel) {
+                panel.classList.remove('active');
+            });
+            var panel1 = document.getElementById('panel-1');
+            if (panel1) panel1.classList.add('active');
+            return;
+        }
+        if (emptyState) emptyState.style.display = 'none';
 
         var self = this;
         trades.forEach(function(t) {
@@ -1039,7 +1163,8 @@ var ScreenApp = {
                 '<td style="text-align: right;">' + t.qty + '</td>' +
                 '<td style="text-align: right;">' + t.price.toLocaleString('vi-VN') + ' đ</td>' +
                 '<td style="text-align: right;">' + fmtMoney(t.amount) + '</td>' +
-                '<td style="text-align: right;">' + t.fee.toLocaleString('vi-VN') + ' đ</td>';
+                '<td style="text-align: right;">' + t.fee.toLocaleString('vi-VN') + ' đ</td>' +
+                '<td>' + (t.reason || '') + '</td>';
             tbody.appendChild(tr);
         });
     }

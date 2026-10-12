@@ -1,7 +1,7 @@
-# ALGO-002 — getAllocation
+# ALGO-ANL-002 — getAllocation
 
 **Service:** AnalyticsService
-**File:** domain/service/ALGO-002_get-allocation.md
+**File:** domain/service/ALGO-ANL-002_get-allocation.md
 **Screen:** ANL-001
 
 ---

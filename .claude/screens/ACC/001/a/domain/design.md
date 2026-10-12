@@ -162,6 +162,7 @@ LOCKED_V2: CashFlow[] (locked, read-only) → no edit category
 | **External Dependency** | HOM-001 (drill-down source), LOCKED_V2 scenario | :white_check_mark: PASS |
 | **Value Object** | CashTrendVO, MovementType, FlowCategory | :white_check_mark: PASS |
 | **Domain Event** | CashMovementCreated, FlowCategoryChanged | :white_check_mark: PASS |
+| **I18N** | §6.3 registry 102 keys (68 numeric + 8 caption + 26 ARIA), vi/en parity, registry == HTML bundle | :white_check_mark: PASS |
 
 ## §6.2 Domain Traceability Summary
 
@@ -173,13 +174,18 @@ LOCKED_V2: CashFlow[] (locked, read-only) → no edit category
 
 ## §6.3 I18N Key Coverage
 
-| i18n Key Prefix | Screen Item | Count |
+**Convention (verified):** wrapped registry `{screenId, screenName, keys, enum}` in `i18n/vi.json` + `i18n/en.json` — numeric `ACC001_N` singleton prefix for wireframe labels; supplementary namespaces `ACC001_CAT_*`/`ACC001_TREND_*`/`ACC001_LIST_CAPTION`/`ACC001_PERIOD_Q1..Q3` (chart titles/captions/period options, consumed via `i18nGetText`) and `ACC001_ARIA_*` (accessibility labels, consumed via `data-i18n-aria`). HTML wireframe embeds identical vi+en bundle (`var i18nData`); registry == HTML bundle (parity verified, 102 keys).
+
+| Namespace | Keys | Count |
 |---|---|---|
-| ACC001_1..50 | Header, KPI, Table, Tabs, Filters | 50 keys |
-| ACC001_51..80 | Column headers, badges, categories | 30 keys |
-| ACC001_81..95 | Additional labels, units, pagination | 15 keys |
-| ACC001_ENUM | Enum labels (status, type, category) | 16 keys |
-| **Total** | | **95+ keys** |
+| `ACC001_N` | ACC001_1..ACC001_99 (header, KPI strip, chart tabs, filters, table columns, badges, categories, states, units, pagination) | 68 keys |
+| `ACC001_CAT_*` / `ACC001_TREND_*` / `ACC001_LIST_CAPTION` / `ACC001_PERIOD_Q*` | Chart titles, captions, period options | 8 keys |
+| `ACC001_ARIA_*` | Accessibility labels (app, breadcrumb, toolbar, KPI, filters, table, pagination, legend) | 26 keys |
+| `enum` | TRANSACTION_TYPE / MOVEMENT_STATUS / FLOW_CATEGORY / TIME_FILTER | 4 enums |
+
+**102 keys** total — registry == HTML inline bundle (verified).
+
+**Traceability:** `ACC001_5/6/7/8` → CashPositionSnapshot KPI VOs; `ACC001_13/14/15/57/58/59` → FlowCategory VO; `ACC001_24/25` → MovementType VO; `ACC001_44/45/46/47/48/49/50` → MovementStatus VO; `ACC001_83` → CashPosition.breachDate invariant.
 
 
 ---

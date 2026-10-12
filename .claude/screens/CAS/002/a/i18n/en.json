@@ -33,5 +33,17 @@
   "CAS002_32": "Below Safety Threshold",
   "CAS002_33": "Loading Data...",
   "CAS002_34": "Retry",
-  "CAS002_35": "Close"
+  "CAS002_35": "Close",
+  "CAS002_36": "Cash Flow Forecast",
+  "CAS002_37": "Week",
+  "CAS002_38": "Inflow",
+  "CAS002_39": "Outflow",
+  "CAS002_40": "Net",
+  "CAS002_41": "Balance",
+  "CAS002_42": "Month",
+  "CAS002_43": "Total",
+  "CAS002_44": "weeks",
+  "CAS002_45": "Threshold breach",
+  "CAS002_46": "short",
+  "CAS002_47": "vs safety threshold"
 }

@@ -426,8 +426,20 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 | CAS002_33 | Đang tải dữ liệu... | Loading Data... |
 | CAS002_34 | Thử lại | Retry |
 | CAS002_35 | Đóng | Close |
+| CAS002_36 | Dự báo Dòng tiền | Cash Flow Forecast |
+| CAS002_37 | Tuần | Week |
+| CAS002_38 | Thu | Inflow |
+| CAS002_39 | Chi | Outflow |
+| CAS002_40 | Net | Net |
+| CAS002_41 | Số dư | Balance |
+| CAS002_42 | Tháng | Month |
+| CAS002_43 | Tổng | Total |
+| CAS002_44 | tuần | weeks |
+| CAS002_45 | Chạm ngưỡng | Threshold breach |
+| CAS002_46 | thiếu | short |
+| CAS002_47 | so với ngưỡng an toàn | vs safety threshold |
 
-**§13 total: 35 keys. Format: `CAS002_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 47 keys. Format: `CAS002_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

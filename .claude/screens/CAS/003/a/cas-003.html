@@ -3,15 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>CAS-003 — Báo cáo Lưu chuyển Tiền tệ</title>
+    <title data-i18n="CAS003_11">CAS-003 — Báo cáo LCTT (B03)</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * CAS-003 — Báo cáo Lưu chuyển Tiền tệ B03 (VAS 24)
+         * Screen Type: SDL Report — VAS 24 cash flow statement, 5-year range / 2-column filing views
+         *
+         * Domain trace:
+         *   B03Report (AR) — KyBaoCao, ViewMode (RANGE_5Y / FILING_2COL)
+         *   B03Row (Entity) — VAS 24 line items, groups I/II/III
+         *   PhuongPhap (VO) — direct / indirect method
+         *   CheDoKeToan (VO) — accounting regime (VAS / IFRS)
+         *   TienDauKy / TienCuoiKy (VO) — B01 cross-check
+         * State machine: INITIAL / LOADING / LOADED / EMPTY / EXPORTING / VALIDATING / ERROR
+         *
+         * ALL TEXT rendered via i18n.getText('CAS003_N').
+         */
         :root {
             --primary: #2563eb;
+            --primary-dark: #1d4ed8;
             --success: #16a34a;
-            --success-bg: #dcfce7;
             --danger: #dc2626;
             --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
             --bg: #f8fafc;
             --card-bg: #ffffff;
             --border: #e2e8f0;
@@ -19,11 +35,7 @@
             --text-light: #64748b;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -32,386 +44,753 @@
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 24px;
-        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+        .header__title { font-size: 24px; font-weight: 700; }
+        .header__controls { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+        .header__actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-        .header__title {
-            font-size: 24px;
-            font-weight: 700;
-        }
+        .control-group { display: flex; flex-direction: column; gap: 4px; }
+        .control-group label { font-size: 12px; color: var(--text-light); font-weight: 500; }
 
-        .header__controls {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+        .select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; background: white; color: var(--text); }
 
-        .header__actions {
-            display: flex;
-            gap: 8px;
-        }
+        .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 14px; }
+        .btn--primary { background: var(--primary); color: white; }
+        .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 6px; vertical-align: middle; }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        .input, .select {
-            padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
-        }
+        .method-tabs { display: flex; gap: 8px; }
+        .method-tab { padding: 8px 16px; border-radius: 6px; font-size: 14px; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text-light); }
+        .method-tab.active { background: var(--card-bg); color: var(--text); border-color: var(--primary); border-bottom: 2px solid var(--primary); }
 
-        .btn {
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            font-size: 14px;
-        }
+        .view-tabs { display: flex; gap: 16px; margin-bottom: 20px; }
+        .view-tab { padding: 8px 16px; border-radius: 6px; font-size: 14px; cursor: pointer; border: none; background: transparent; color: var(--text-light); border-bottom: 2px solid transparent; }
+        .view-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
 
-        .btn--primary {
-            background: var(--primary);
-            color: white;
-        }
+        .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; border: 1px solid; }
+        .alert--warning { background: var(--warning-bg); border-color: var(--warning); color: #92400e; }
+        .alert__icon { font-size: 20px; }
+        .alert__text { flex: 1; font-size: 14px; }
 
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
+        .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); overflow: hidden; margin-bottom: 20px; }
+        .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .card__title { font-size: 15px; font-weight: 600; }
+        .card__unit { font-size: 12px; color: var(--text-light); }
 
-        .view-tabs {
-            display: flex;
-            gap: 4px;
-            margin-bottom: 20px;
-            background: var(--card-bg);
-            padding: 4px;
-            border-radius: 8px;
-            width: fit-content;
-        }
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+        .data-table th { font-size: 12px; color: var(--text-light); font-weight: 500; background: #f8fafc; text-transform: uppercase; }
+        .data-table td { font-size: 14px; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table .section-row { background: #f0f9ff; font-weight: 600; }
+        .data-table .total-row { background: #e0f2fe; font-weight: 700; }
+        .data-table .indent { padding-left: 32px; }
+        .data-table .cell-right { text-align: right; }
 
-        .view-tab {
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 14px;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            color: var(--text-light);
-        }
+        .chart-placeholder { height: 200px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); display: flex; align-items: center; justify-content: center; color: var(--text-light); margin: 16px; border-radius: 8px; font-size: 14px; }
 
-        .view-tab.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-
-        .card__header {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .card__title {
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .card__body {
-            padding: 0;
-        }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .data-table th, .data-table td {
-            text-align: left;
-            padding: 10px 16px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .data-table th {
-            font-size: 12px;
-            color: var(--text-light);
-            font-weight: 500;
-            background: #f8fafc;
-            text-transform: uppercase;
-        }
-
-        .data-table td {
-            font-size: 14px;
-        }
-
-        .data-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .data-table .section-row {
-            background: #f0f9ff;
-            font-weight: 600;
-        }
-
-        .data-table .total-row {
-            background: #e0f2fe;
-            font-weight: 700;
-        }
-
-        .data-table .indent {
-            padding-left: 32px;
-        }
-
-        .chart-placeholder {
-            height: 200px;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-light);
-            margin: 16px;
-            border-radius: 8px;
-        }
-
-        .method-tabs {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-
-        .method-tab {
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 14px;
-            cursor: pointer;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text-light);
-        }
-
-        .method-tab.active {
-            background: var(--card-bg);
-            color: var(--text);
-            border-color: var(--primary);
-            border-bottom: 2px solid var(--primary);
-        }
+        .empty-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+        .empty-state__title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+        .empty-state__desc { font-size: 13px; margin-bottom: 16px; }
+        .error-state { text-align: center; padding: 40px 20px; color: var(--danger); }
+        .error-state__message { font-size: 14px; margin-bottom: 16px; }
+        .skeleton-line { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; border-radius: 4px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-table { height: 400px; border-radius: 10px; margin-bottom: 20px; }
+        .skeleton-chart { height: 240px; border-radius: 10px; margin-bottom: 20px; }
 
         @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .data-table {
-                font-size: 12px;
-            }
-
-            .data-table th, .data-table td {
-                padding: 8px;
-            }
+            .header { flex-direction: column; align-items: flex-start; }
+            .data-table { font-size: 12px; }
+            .data-table th, .data-table td { padding: 8px; }
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1 class="header__title">Báo cáo Lưu chuyển Tiền tệ (B03)</h1>
-        <div class="header__controls">
-            <select class="select">
-                <option>2026</option>
-                <option>2025</option>
-                <option>2024</option>
-                <option>2023</option>
-                <option>2022</option>
-            </select>
-            <select class="select">
-                <option>Năm</option>
-                <option>Quý</option>
-            </select>
-            <div class="method-tabs">
-                <button class="method-tab active">Trực tiếp</button>
-                <button class="method-tab">Gián tiếp</button>
-            </div>
-        </div>
-        <div class="header__actions">
-            <button class="btn btn--outline">Tạo báo cáo</button>
-            <button class="btn btn--outline">Đối chiếu CF-01</button>
-            <button class="btn btn--primary">Xuất PDF</button>
-        </div>
-    </div>
+<div class="container" id="app" aria-live="polite"></div>
 
-    <div class="view-tabs">
-        <button class="view-tab active">RANGE 5 năm</button>
-        <button class="view-tab">2 cột (Filing)</button>
-    </div>
+<script>
+/*
+ * CAS-003 — 5-Layer JavaScript Architecture
+ * LAYER 1: i18n service
+ * LAYER 2: Domain data source (B03Report AR, B03Row entities — VAS 24)
+ * LAYER 3: Screen dialog service
+ * LAYER 4: Mock service (getFiling, getRange, generateIndirect, validateReconciliation)
+ * LAYER 5: Component factory
+ * LAYER 6: Screen controller (INITIAL/LOADING/LOADED/EMPTY/EXPORTING/VALIDATING/ERROR)
+ */
 
-    <div class="card">
-        <div class="card__header">
-            <h2 class="card__title">Báo cáo Lưu chuyển Tiền tệ — 2022-2026</h2>
-            <span style="font-size: 12px; color: var(--text-light);">Đơn vị: VND</span>
-        </div>
-        <table class="data-table">
-            <thead>
-            <tr>
-                <th>Chỉ tiêu</th>
-                <th style="text-align: right;">2026</th>
-                <th style="text-align: right;">2025</th>
-                <th style="text-align: right;">2024</th>
-                <th style="text-align: right;">2023</th>
-                <th style="text-align: right;">2022</th>
-            </tr>
-            </thead>
-            <tbody>
-            <!-- I. Lưu chuyển tiền tệ từ hoạt động kinh doanh -->
-            <tr class="section-row">
-                <td colspan="6">I. Lưu chuyển tiền tệ từ hoạt động kinh doanh</td>
-            </tr>
-            <tr>
-                <td class="indent">1. Tiền thu từ bán hàng</td>
-                <td style="text-align: right;">500 tỷ</td>
-                <td style="text-align: right;">480 tỷ</td>
-                <td style="text-align: right;">450 tỷ</td>
-                <td style="text-align: right;">420 tỷ</td>
-                <td style="text-align: right;">400 tỷ</td>
-            </tr>
-            <tr>
-                <td class="indent">2. Tiền thu từ cổ tức, lãi tiền vay</td>
-                <td style="text-align: right;">25 tỷ</td>
-                <td style="text-align: right;">22 tỷ</td>
-                <td style="text-align: right;">20 tỷ</td>
-                <td style="text-align: right;">18 tỷ</td>
-                <td style="text-align: right;">15 tỷ</td>
-            </tr>
-            <tr>
-                <td class="indent">3. Tiền chi trả cho người bán</td>
-                <td style="text-align: right;">-350 tỷ</td>
-                <td style="text-align: right;">-330 tỷ</td>
-                <td style="text-align: right;">-310 tỷ</td>
-                <td style="text-align: right;">-290 tỷ</td>
-                <td style="text-align: right;">-270 tỷ</td>
-            </tr>
-            <tr>
-                <td class="indent">4. Tiền chi trả lãi vay</td>
-                <td style="text-align: right;">-30 tỷ</td>
-                <td style="text-align: right;">-28 tỷ</td>
-                <td style="text-align: right;">-25 tỷ</td>
-                <td style="text-align: right;">-22 tỷ</td>
-                <td style="text-align: right;">-20 tỷ</td>
-            </tr>
-            <tr>
-                <td class="indent">5. Tiền chi trả cho NLĐ</td>
-                <td style="text-align: right;">-80 tỷ</td>
-                <td style="text-align: right;">-75 tỷ</td>
-                <td style="text-align: right;">-70 tỷ</td>
-                <td style="text-align: right;">-65 tỷ</td>
-                <td style="text-align: right;">-60 tỷ</td>
-            </tr>
-            <tr class="section-row">
-                <td><strong>Lưu chuyển tiền tệ ròng từ HĐKD (I)</strong></td>
-                <td style="text-align: right;"><strong>65 tỷ</strong></td>
-                <td style="text-align: right;"><strong>69 tỷ</strong></td>
-                <td style="text-align: right;"><strong>65 tỷ</strong></td>
-                <td style="text-align: right;"><strong>61 tỷ</strong></td>
-                <td style="text-align: right;"><strong>65 tỷ</strong></td>
-            </tr>
+// ============================================================================
+// LAYER 1: I18N SERVICE
+// ============================================================================
+const i18n = {
+    _messages: {},
+    _currentLang: 'vi',
 
-            <!-- II. Lưu chuyển tiền tệ từ hoạt động đầu tư -->
-            <tr class="section-row">
-                <td colspan="6">II. Lưu chuyển tiền tệ từ hoạt động đầu tư</td>
-            </tr>
-            <tr>
-                <td class="indent">1. Tiền mua TSCĐ</td>
-                <td style="text-align: right;">-50 tỷ</td>
-                <td style="text-align: right;">-45 tỷ</td>
-                <td style="text-align: right;">-40 tỷ</td>
-                <td style="text-align: right;">-35 tỷ</td>
-                <td style="text-align: right;">-30 tỷ</td>
-            </tr>
-            <tr class="section-row">
-                <td><strong>Lưu chuyển tiền tệ ròng từ HĐĐT (II)</strong></td>
-                <td style="text-align: right;"><strong>-50 tỷ</strong></td>
-                <td style="text-align: right;"><strong>-45 tỷ</strong></td>
-                <td style="text-align: right;"><strong>-40 tỷ</strong></td>
-                <td style="text-align: right;"><strong>-35 tỷ</strong></td>
-                <td style="text-align: right;"><strong>-30 tỷ</strong></td>
-            </tr>
+    init() {
+        this._messages['vi'] = {
+            'CAS003_1': 'Kỳ neo / kỳ nộp',
+            'CAS003_2': 'Phương pháp',
+            'CAS003_3': 'Chế độ KT',
+            'CAS003_4': 'Dải 5 năm',
+            'CAS003_5': '2 cột kỳ neo',
+            'CAS003_6': 'Năm nay',
+            'CAS003_7': 'Năm trước',
+            'CAS003_8': 'Xuất PDF',
+            'CAS003_9': 'Tạo báo cáo',
+            'CAS003_10': 'Đối chiếu Dòng tiền-01',
+            'CAS003_11': 'Báo cáo LCTT',
+            'CAS003_12': 'Bảng dòng B03',
+            'CAS003_13': 'Nhóm I',
+            'CAS003_14': 'Nhóm II',
+            'CAS003_15': 'Nhóm III',
+            'CAS003_16': 'Tiền đầu kỳ',
+            'CAS003_17': 'Tiền cuối kỳ',
+            'CAS003_18': 'Phương pháp trực tiếp',
+            'CAS003_19': 'Phương pháp gián tiếp',
+            'CAS003_20': 'Line tiền cuối kỳ 5 năm',
+            'CAS003_21': 'Waterfall kỳ neo',
+            'CAS003_22': 'Chưa có B03',
+            'CAS003_23': 'Thiếu năm',
+            'CAS003_24': 'Lệch Dòng tiền-01',
+            'CAS003_25': 'Chỉ tiêu',
+            'CAS003_26': 'Đơn vị',
+            'CAS003_27': 'Đang tải',
+            'CAS003_28': 'Thử lại',
+            'CAS003_29': 'Đóng'
+        };
+        this._messages['en'] = {
+            'CAS003_1': 'Anchor Period / Filing Period',
+            'CAS003_2': 'Method',
+            'CAS003_3': 'Accounting Regime',
+            'CAS003_4': '5-Year Range',
+            'CAS003_5': '2-Column Anchor',
+            'CAS003_6': 'Current Year',
+            'CAS003_7': 'Prior Year',
+            'CAS003_8': 'Export PDF',
+            'CAS003_9': 'Create Report',
+            'CAS003_10': 'Reconcile CashFlow-01',
+            'CAS003_11': 'Cash Flow Statement',
+            'CAS003_12': 'B03 Statement Table',
+            'CAS003_13': 'Group I',
+            'CAS003_14': 'Group II',
+            'CAS003_15': 'Group III',
+            'CAS003_16': 'Opening Cash',
+            'CAS003_17': 'Closing Cash',
+            'CAS003_18': 'Direct Method',
+            'CAS003_19': 'Indirect Method',
+            'CAS003_20': '5-Year Closing Cash Line',
+            'CAS003_21': 'Anchor Waterfall',
+            'CAS003_22': 'No B03 Available',
+            'CAS003_23': 'Missing Year',
+            'CAS003_24': 'CashFlow-01 Variance',
+            'CAS003_25': 'Item',
+            'CAS003_26': 'Unit',
+            'CAS003_27': 'Loading',
+            'CAS003_28': 'Retry',
+            'CAS003_29': 'Close'
+        };
+    },
 
-            <!-- III. Lưu chuyển tiền tệ từ hoạt động tài chính -->
-            <tr class="section-row">
-                <td colspan="6">III. Lưu chuyển tiền tệ từ hoạt động tài chính</td>
-            </tr>
-            <tr>
-                <td class="indent">1. Tiền vay ngắn hạn</td>
-                <td style="text-align: right;">+100 tỷ</td>
-                <td style="text-align: right;">+80 tỷ</td>
-                <td style="text-align: right;">+70 tỷ</td>
-                <td style="text-align: right;">+60 tỷ</td>
-                <td style="text-align: right;">+50 tỷ</td>
-            </tr>
-            <tr class="section-row">
-                <td><strong>Lưu chuyển tiền tệ ròng từ HĐTC (III)</strong></td>
-                <td style="text-align: right;"><strong>+100 tỷ</strong></td>
-                <td style="text-align: right;"><strong>+80 tỷ</strong></td>
-                <td style="text-align: right;"><strong>+70 tỷ</strong></td>
-                <td style="text-align: right;"><strong>+60 tỷ</strong></td>
-                <td style="text-align: right;"><strong>+50 tỷ</strong></td>
-            </tr>
+    getText(key) {
+        return this._messages[this._currentLang]?.[key] || key;
+    },
 
-            <!-- Total -->
-            <tr class="total-row">
-                <td><strong>Lưu chuyển tiền thuần trong năm (I+II+III)</strong></td>
-                <td style="text-align: right;"><strong>115 tỷ</strong></td>
-                <td style="text-align: right;"><strong>104 tỷ</strong></td>
-                <td style="text-align: right;"><strong>95 tỷ</strong></td>
-                <td style="text-align: right;"><strong>86 tỷ</strong></td>
-                <td style="text-align: right;"><strong>85 tỷ</strong></td>
-            </tr>
-            <tr>
-                <td>Tiền đầu năm</td>
-                <td style="text-align: right;">39 tỷ</td>
-                <td style="text-align: right;">35 tỷ</td>
-                <td style="text-align: right;">30 tỷ</td>
-                <td style="text-align: right;">25 tỷ</td>
-                <td style="text-align: right;">20 tỷ</td>
-            </tr>
-            <tr class="total-row">
-                <td><strong>Tiền cuối năm</strong></td>
-                <td style="text-align: right;"><strong>154 tỷ</strong></td>
-                <td style="text-align: right;"><strong>139 tỷ</strong></td>
-                <td style="text-align: right;"><strong>125 tỷ</strong></td>
-                <td style="text-align: right;"><strong>111 tỷ</strong></td>
-                <td style="text-align: right;"><strong>105 tỷ</strong></td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
+    setLanguage(lang) {
+        this._currentLang = lang;
+        ScreenApp.refresh();
+    }
+};
 
-    <div class="card">
-        <div class="card__header">
-            <h2 class="card__title">Tiền cuối kỳ — 5 năm</h2>
-        </div>
-        <div class="chart-placeholder">[Chart: Line Tiền cuối kỳ 5 năm]</div>
-    </div>
-</div>
+// ============================================================================
+// LAYER 2: DOMAIN DATA SOURCE (MOCK — declared data, not real)
+// VAS 24 B03 line items are B03Row entities (domain data, not UI copy)
+// ============================================================================
+const DomainDataSource = {
+    company: { name: 'ABC', fullName: 'Công ty TNHH Đầu tư và Thương mại ABC' },
+    years: ['2026', '2025', '2024', '2023', '2022'],
+    granularity: ['Năm', 'Quý'],
+    regimes: ['VAS', 'IFRS'],
+    method: 'direct',
+    viewMode: 'RANGE_5Y',
+    unit: 'VND',
+    // VAS 24 B03 structure: groups I/II/III + net total + opening/closing
+    b03: {
+        groups: [
+            {
+                groupKey: 'CAS003_13',
+                groupTitle: 'Lưu chuyển tiền tệ từ hoạt động kinh doanh',
+                items: [
+                    { label: '1. Tiền thu từ bán hàng', values: ['500 tỷ', '480 tỷ', '450 tỷ', '420 tỷ', '400 tỷ'] },
+                    { label: '2. Tiền thu từ cổ tức, lãi tiền vay', values: ['25 tỷ', '22 tỷ', '20 tỷ', '18 tỷ', '15 tỷ'] },
+                    { label: '3. Tiền chi trả cho người bán', values: ['-350 tỷ', '-330 tỷ', '-310 tỷ', '-290 tỷ', '-270 tỷ'] },
+                    { label: '4. Tiền chi trả lãi vay', values: ['-30 tỷ', '-28 tỷ', '-25 tỷ', '-22 tỷ', '-20 tỷ'] },
+                    { label: '5. Tiền chi trả cho NLĐ', values: ['-80 tỷ', '-75 tỷ', '-70 tỷ', '-65 tỷ', '-60 tỷ'] }
+                ],
+                subtotal: { label: 'Lưu chuyển tiền tệ ròng từ HĐKD (I)', values: ['65 tỷ', '69 tỷ', '65 tỷ', '61 tỷ', '65 tỷ'] }
+            },
+            {
+                groupKey: 'CAS003_14',
+                groupTitle: 'Lưu chuyển tiền tệ từ hoạt động đầu tư',
+                items: [
+                    { label: '1. Tiền mua TSCĐ', values: ['-50 tỷ', '-45 tỷ', '-40 tỷ', '-35 tỷ', '-30 tỷ'] }
+                ],
+                subtotal: { label: 'Lưu chuyển tiền tệ ròng từ HĐĐT (II)', values: ['-50 tỷ', '-45 tỷ', '-40 tỷ', '-35 tỷ', '-30 tỷ'] }
+            },
+            {
+                groupKey: 'CAS003_15',
+                groupTitle: 'Lưu chuyển tiền tệ từ hoạt động tài chính',
+                items: [
+                    { label: '1. Tiền vay ngắn hạn', values: ['+100 tỷ', '+80 tỷ', '+70 tỷ', '+60 tỷ', '+50 tỷ'] }
+                ],
+                subtotal: { label: 'Lưu chuyển tiền tệ ròng từ HĐTC (III)', values: ['+100 tỷ', '+80 tỷ', '+70 tỷ', '+60 tỷ', '+50 tỷ'] }
+            }
+        ],
+        netTotal: { label: 'Lưu chuyển tiền thuần trong năm (I+II+III)', values: ['115 tỷ', '104 tỷ', '95 tỷ', '86 tỷ', '85 tỷ'] },
+        opening: { values: ['39 tỷ', '35 tỷ', '30 tỷ', '25 tỷ', '20 tỷ'] },
+        closing: { values: ['154 tỷ', '139 tỷ', '125 tỷ', '111 tỷ', '105 tỷ'] }
+    },
+    variance: { detected: true, detail: '0,5 tỷ' },
+    demoState: 'LOADED'
+};
+
+// ============================================================================
+// LAYER 3: SCREEN DIALOG SERVICE
+// ============================================================================
+const ScreenDialogService = {
+    navigateTo(screenId) { console.log('[Wireframe] Navigate to:', screenId); },
+    showToast(message) { console.log('[Wireframe] Toast:', message); },
+    close() { console.log('[Wireframe] Close'); }
+};
+
+// ============================================================================
+// LAYER 4: MOCK SERVICE
+// ============================================================================
+const MockCASService = {
+    getRange() {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                if (DomainDataSource.demoState === 'EMPTY') resolve(null);
+                else if (DomainDataSource.demoState === 'ERROR') reject(new Error('MISSING_YEAR'));
+                else resolve(DomainDataSource.b03);
+            }, 400 + Math.random() * 300);
+        });
+    },
+    generateIndirect() {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ method: 'indirect' }), 600);
+        });
+    },
+    validateReconciliation() {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ variance: DomainDataSource.variance }), 500);
+        });
+    },
+    exportPdf() {
+        return new Promise((resolve) => {
+            setTimeout(() => resolve({ file: 'B03_' + DomainDataSource.years[0] + '.pdf' }), 700);
+        });
+    }
+};
+
+// ============================================================================
+// LAYER 5: COMPONENT FACTORY
+// ============================================================================
+const ComponentFactory = {
+
+    createHeader() {
+        const header = document.createElement('div');
+        header.className = 'header';
+        const title = document.createElement('h1');
+        title.className = 'header__title';
+        title.textContent = i18n.getText('CAS003_11') + ' (B03)';
+
+        const controls = document.createElement('div');
+        controls.className = 'header__controls';
+
+        const periodGroup = document.createElement('div');
+        periodGroup.className = 'control-group';
+        const periodLabel = document.createElement('label');
+        periodLabel.setAttribute('for', 'periodSelect');
+        periodLabel.textContent = i18n.getText('CAS003_1');
+        const periodSelect = document.createElement('select');
+        periodSelect.id = 'periodSelect';
+        periodSelect.className = 'select';
+        DomainDataSource.years.forEach((y, idx) => {
+            const o = document.createElement('option');
+            o.textContent = y;
+            if (idx === 0) o.selected = true;
+            periodSelect.appendChild(o);
+        });
+        periodGroup.appendChild(periodLabel);
+        periodGroup.appendChild(periodSelect);
+
+        const granGroup = document.createElement('div');
+        granGroup.className = 'control-group';
+        const granLabel = document.createElement('label');
+        granLabel.setAttribute('for', 'granSelect');
+        granLabel.textContent = i18n.getText('CAS003_4').split(' ')[0];
+        const granSelect = document.createElement('select');
+        granSelect.id = 'granSelect';
+        granSelect.className = 'select';
+        DomainDataSource.granularity.forEach((g, idx) => {
+            const o = document.createElement('option');
+            o.textContent = g;
+            if (idx === 0) o.selected = true;
+            granSelect.appendChild(o);
+        });
+        granGroup.appendChild(granLabel);
+        granGroup.appendChild(granSelect);
+
+        const regimeGroup = document.createElement('div');
+        regimeGroup.className = 'control-group';
+        const regimeLabel = document.createElement('label');
+        regimeLabel.setAttribute('for', 'regimeSelect');
+        regimeLabel.textContent = i18n.getText('CAS003_3');
+        const regimeSelect = document.createElement('select');
+        regimeSelect.id = 'regimeSelect';
+        regimeSelect.className = 'select';
+        DomainDataSource.regimes.forEach((r, idx) => {
+            const o = document.createElement('option');
+            o.textContent = r;
+            if (idx === 0) o.selected = true;
+            regimeSelect.appendChild(o);
+        });
+        regimeGroup.appendChild(regimeLabel);
+        regimeGroup.appendChild(regimeSelect);
+
+        const methodTabs = document.createElement('div');
+        methodTabs.className = 'method-tabs';
+        methodTabs.setAttribute('role', 'tablist');
+        const directTab = document.createElement('button');
+        directTab.className = 'method-tab' + (DomainDataSource.method === 'direct' ? ' active' : '');
+        directTab.textContent = i18n.getText('CAS003_18');
+        directTab.setAttribute('role', 'tab');
+        directTab.addEventListener('click', () => ScreenApp.setMethod('direct', directTab));
+        const indirectTab = document.createElement('button');
+        indirectTab.className = 'method-tab' + (DomainDataSource.method === 'indirect' ? ' active' : '');
+        indirectTab.textContent = i18n.getText('CAS003_19');
+        indirectTab.setAttribute('role', 'tab');
+        indirectTab.addEventListener('click', () => ScreenApp.setMethod('indirect', indirectTab));
+        methodTabs.appendChild(directTab);
+        methodTabs.appendChild(indirectTab);
+
+        controls.appendChild(periodGroup);
+        controls.appendChild(granGroup);
+        controls.appendChild(regimeGroup);
+        controls.appendChild(methodTabs);
+
+        const actions = document.createElement('div');
+        actions.className = 'header__actions';
+        const btnCreate = document.createElement('button');
+        btnCreate.className = 'btn btn--outline';
+        btnCreate.textContent = i18n.getText('CAS003_9');
+        btnCreate.addEventListener('click', () => ScreenDialogService.showToast(i18n.getText('CAS003_9')));
+        const btnReconcile = document.createElement('button');
+        btnReconcile.className = 'btn btn--outline';
+        btnReconcile.id = 'cas003-btn-reconcile';
+        btnReconcile.textContent = i18n.getText('CAS003_10');
+        btnReconcile.addEventListener('click', () => ScreenApp.validateReconciliation());
+        const btnExport = document.createElement('button');
+        btnExport.className = 'btn btn--primary';
+        btnExport.id = 'cas003-btn-export';
+        btnExport.textContent = i18n.getText('CAS003_8');
+        btnExport.addEventListener('click', () => ScreenApp.exportPdf());
+        const btnClose = document.createElement('button');
+        btnClose.className = 'btn btn--outline';
+        btnClose.textContent = i18n.getText('CAS003_29');
+        btnClose.addEventListener('click', () => ScreenDialogService.close());
+        actions.appendChild(btnCreate);
+        actions.appendChild(btnReconcile);
+        actions.appendChild(btnExport);
+        actions.appendChild(btnClose);
+
+        const right = document.createElement('div');
+        right.style.display = 'flex';
+        right.style.flexDirection = 'column';
+        right.style.gap = '8px';
+        right.appendChild(controls);
+        right.appendChild(actions);
+
+        header.appendChild(title);
+        header.appendChild(right);
+        return header;
+    },
+
+    createViewTabs() {
+        const tabs = document.createElement('div');
+        tabs.className = 'view-tabs';
+        const rangeTab = document.createElement('button');
+        rangeTab.className = 'view-tab' + (DomainDataSource.viewMode === 'RANGE_5Y' ? ' active' : '');
+        rangeTab.textContent = i18n.getText('CAS003_4');
+        rangeTab.addEventListener('click', () => ScreenApp.setViewMode('RANGE_5Y'));
+        const filingTab = document.createElement('button');
+        filingTab.className = 'view-tab' + (DomainDataSource.viewMode === 'FILING_2COL' ? ' active' : '');
+        filingTab.textContent = i18n.getText('CAS003_5');
+        filingTab.addEventListener('click', () => ScreenApp.setViewMode('FILING_2COL'));
+        tabs.appendChild(rangeTab);
+        tabs.appendChild(filingTab);
+        return tabs;
+    },
+
+    createVarianceAlert() {
+        if (!DomainDataSource.variance.detected) return null;
+        const alert = document.createElement('div');
+        alert.className = 'alert alert--warning';
+        alert.setAttribute('role', 'alert');
+        const icon = document.createElement('span');
+        icon.className = 'alert__icon';
+        icon.textContent = '⚠';
+        const text = document.createElement('span');
+        text.className = 'alert__text';
+        text.textContent = i18n.getText('CAS003_24') + ': ' + DomainDataSource.variance.detail;
+        alert.appendChild(icon);
+        alert.appendChild(text);
+        return alert;
+    },
+
+    createB03Card(b03) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CAS003_12') + ' — ' + DomainDataSource.years[DomainDataSource.years.length - 1] + '-' + DomainDataSource.years[0];
+        const unit = document.createElement('span');
+        unit.className = 'card__unit';
+        unit.textContent = i18n.getText('CAS003_26') + ': ' + DomainDataSource.unit;
+        header.appendChild(title);
+        header.appendChild(unit);
+        card.appendChild(header);
+
+        const table = document.createElement('table');
+        table.className = 'data-table';
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        const itemTh = document.createElement('th');
+        itemTh.textContent = i18n.getText('CAS003_25');
+        headRow.appendChild(itemTh);
+
+        const yearCols = DomainDataSource.viewMode === 'FILING_2COL'
+            ? [i18n.getText('CAS003_6'), i18n.getText('CAS003_7')]
+            : DomainDataSource.years;
+        yearCols.forEach(y => {
+            const th = document.createElement('th');
+            th.className = 'cell-right';
+            th.textContent = y;
+            headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        const colCount = yearCols.length;
+        b03.groups.forEach(group => {
+            // Group section header
+            const sectionRow = document.createElement('tr');
+            sectionRow.className = 'section-row';
+            const sectionCell = document.createElement('td');
+            sectionCell.colSpan = colCount + 1;
+            sectionCell.textContent = i18n.getText(group.groupKey) + ' — ' + group.groupTitle;
+            sectionRow.appendChild(sectionCell);
+            tbody.appendChild(sectionRow);
+
+            // Group items (VAS 24 B03Row data)
+            group.items.forEach(item => {
+                const tr = document.createElement('tr');
+                const labelTd = document.createElement('td');
+                labelTd.className = 'indent';
+                labelTd.textContent = item.label;
+                tr.appendChild(labelTd);
+                const vals = DomainDataSource.viewMode === 'FILING_2COL' ? item.values.slice(0, 2) : item.values;
+                vals.forEach(v => {
+                    const td = document.createElement('td');
+                    td.className = 'cell-right';
+                    td.textContent = v;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+
+            // Group subtotal
+            const subRow = document.createElement('tr');
+            subRow.className = 'section-row';
+            const subLabel = document.createElement('td');
+            subLabel.innerHTML = '<strong>' + group.subtotal.label + '</strong>';
+            subRow.appendChild(subLabel);
+            const subVals = DomainDataSource.viewMode === 'FILING_2COL' ? group.subtotal.values.slice(0, 2) : group.subtotal.values;
+            subVals.forEach(v => {
+                const td = document.createElement('td');
+                td.className = 'cell-right';
+                td.innerHTML = '<strong>' + v + '</strong>';
+                subRow.appendChild(td);
+            });
+            tbody.appendChild(subRow);
+        });
+
+        // Net total (I+II+III)
+        const netRow = document.createElement('tr');
+        netRow.className = 'total-row';
+        const netLabel = document.createElement('td');
+        netLabel.innerHTML = '<strong>' + b03.netTotal.label + '</strong>';
+        netRow.appendChild(netLabel);
+        const netVals = DomainDataSource.viewMode === 'FILING_2COL' ? b03.netTotal.values.slice(0, 2) : b03.netTotal.values;
+        netVals.forEach(v => {
+            const td = document.createElement('td');
+            td.className = 'cell-right';
+            td.innerHTML = '<strong>' + v + '</strong>';
+            netRow.appendChild(td);
+        });
+        tbody.appendChild(netRow);
+
+        // Opening cash
+        const openRow = document.createElement('tr');
+        const openLabel = document.createElement('td');
+        openLabel.textContent = i18n.getText('CAS003_16');
+        openRow.appendChild(openLabel);
+        const openVals = DomainDataSource.viewMode === 'FILING_2COL' ? b03.opening.values.slice(0, 2) : b03.opening.values;
+        openVals.forEach(v => {
+            const td = document.createElement('td');
+            td.className = 'cell-right';
+            td.textContent = v;
+            openRow.appendChild(td);
+        });
+        tbody.appendChild(openRow);
+
+        // Closing cash
+        const closeRow = document.createElement('tr');
+        closeRow.className = 'total-row';
+        const closeLabel = document.createElement('td');
+        closeLabel.innerHTML = '<strong>' + i18n.getText('CAS003_17') + '</strong>';
+        closeRow.appendChild(closeLabel);
+        const closeVals = DomainDataSource.viewMode === 'FILING_2COL' ? b03.closing.values.slice(0, 2) : b03.closing.values;
+        closeVals.forEach(v => {
+            const td = document.createElement('td');
+            td.className = 'cell-right';
+            td.innerHTML = '<strong>' + v + '</strong>';
+            closeRow.appendChild(td);
+        });
+        tbody.appendChild(closeRow);
+
+        table.appendChild(tbody);
+        card.appendChild(table);
+        return card;
+    },
+
+    createChartCard() {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CAS003_20');
+        header.appendChild(title);
+        card.appendChild(header);
+        const chart = document.createElement('div');
+        chart.className = 'chart-placeholder';
+        chart.setAttribute('role', 'img');
+        chart.setAttribute('aria-label', i18n.getText('CAS003_20'));
+        chart.textContent = i18n.getText('CAS003_20') + ' — ' + i18n.getText('CAS003_17') + ': ' + DomainDataSource.b03.closing.values.join(' · ');
+        card.appendChild(chart);
+        return card;
+    },
+
+    createWaterfallCard() {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const header = document.createElement('div');
+        header.className = 'card__header';
+        const title = document.createElement('h2');
+        title.className = 'card__title';
+        title.textContent = i18n.getText('CAS003_21');
+        header.appendChild(title);
+        card.appendChild(header);
+        const chart = document.createElement('div');
+        chart.className = 'chart-placeholder';
+        chart.setAttribute('role', 'img');
+        chart.setAttribute('aria-label', i18n.getText('CAS003_21'));
+        chart.textContent = i18n.getText('CAS003_21') + ' — ' + i18n.getText('CAS003_16') + ' → ' + i18n.getText('CAS003_17');
+        card.appendChild(chart);
+        return card;
+    },
+
+    createEmptyState() {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        const title = document.createElement('div');
+        title.className = 'empty-state__title';
+        title.textContent = i18n.getText('CAS003_22');
+        const desc = document.createElement('div');
+        desc.className = 'empty-state__desc';
+        desc.textContent = i18n.getText('CAS003_9') + ' → ' + i18n.getText('CAS003_12');
+        const btn = document.createElement('button');
+        btn.className = 'btn btn--primary';
+        btn.textContent = i18n.getText('CAS003_9');
+        btn.addEventListener('click', () => ScreenDialogService.showToast(i18n.getText('CAS003_9')));
+        empty.appendChild(title);
+        empty.appendChild(desc);
+        empty.appendChild(btn);
+        return empty;
+    },
+
+    createErrorState() {
+        const state = document.createElement('div');
+        state.className = 'error-state';
+        state.setAttribute('role', 'alert');
+        const msg = document.createElement('p');
+        msg.className = 'error-state__message';
+        msg.textContent = i18n.getText('CAS003_23');
+        const retry = document.createElement('button');
+        retry.className = 'btn btn--outline';
+        retry.textContent = i18n.getText('CAS003_28');
+        retry.addEventListener('click', () => ScreenApp.refresh());
+        state.appendChild(msg);
+        state.appendChild(retry);
+        return state;
+    },
+
+    createLoadingSkeleton() {
+        const frag = document.createDocumentFragment();
+        const loadingLabel = document.createElement('span');
+        loadingLabel.className = 'skeleton-line';
+        loadingLabel.style.width = '100%';
+        loadingLabel.style.height = '14px';
+        loadingLabel.style.marginBottom = '12px';
+        loadingLabel.textContent = i18n.getText('CAS003_27');
+        const skTable = document.createElement('div');
+        skTable.className = 'skeleton-line skeleton-table';
+        const skChart = document.createElement('div');
+        skChart.className = 'skeleton-line skeleton-chart';
+        frag.appendChild(loadingLabel);
+        frag.appendChild(skTable);
+        frag.appendChild(skChart);
+        return frag;
+    }
+};
+
+// ============================================================================
+// LAYER 6: SCREEN CONTROLLER
+// ============================================================================
+const ScreenApp = {
+    state: 'INITIAL',
+    exporting: false,
+    validating: false,
+
+    init() {
+        this.state = 'LOADING';
+        this.renderLoading();
+        MockCASService.getRange()
+            .then(b03 => {
+                if (b03 === null) this.state = 'EMPTY';
+                else this.state = 'LOADED';
+                this.renderScreen();
+            })
+            .catch(() => {
+                this.state = 'ERROR';
+                this.renderScreen();
+            });
+    },
+
+    refresh() {
+        this.init();
+    },
+
+    setMethod(method, tabEl) {
+        DomainDataSource.method = method;
+        document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+        if (tabEl) tabEl.classList.add('active');
+        if (method === 'indirect') {
+            this.state = 'VALIDATING';
+            MockCASService.generateIndirect().then(() => {
+                this.state = 'LOADED';
+                ScreenDialogService.showToast(i18n.getText('CAS003_19'));
+                this.renderScreen();
+            });
+        }
+    },
+
+    setViewMode(mode) {
+        DomainDataSource.viewMode = mode;
+        this.renderScreen();
+    },
+
+    validateReconciliation() {
+        if (this.validating) return;
+        this.validating = true;
+        this.state = 'VALIDATING';
+        MockCASService.validateReconciliation().then(res => {
+            this.validating = false;
+            DomainDataSource.variance = res.variance;
+            this.state = 'LOADED';
+            this.renderScreen();
+        });
+    },
+
+    exportPdf() {
+        if (this.exporting) return;
+        this.exporting = true;
+        this.state = 'EXPORTING';
+        const btn = document.getElementById('cas003-btn-export');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>' + i18n.getText('CAS003_8');
+        }
+        MockCASService.exportPdf().then(res => {
+            this.exporting = false;
+            this.state = 'LOADED';
+            ScreenDialogService.showToast(i18n.getText('CAS003_8') + ': ' + res.file);
+            this.renderScreen();
+        });
+    },
+
+    renderLoading() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+        app.appendChild(ComponentFactory.createHeader());
+        app.appendChild(ComponentFactory.createLoadingSkeleton());
+    },
+
+    renderScreen() {
+        const app = document.getElementById('app');
+        app.innerHTML = '';
+
+        app.appendChild(ComponentFactory.createHeader());
+
+        if (this.state === 'ERROR') {
+            app.appendChild(ComponentFactory.createErrorState());
+            return;
+        }
+        if (this.state === 'EMPTY') {
+            app.appendChild(ComponentFactory.createEmptyState());
+            return;
+        }
+
+        app.appendChild(ComponentFactory.createViewTabs());
+
+        const varianceAlert = ComponentFactory.createVarianceAlert();
+        if (varianceAlert) app.appendChild(varianceAlert);
+
+        MockCASService.getRange().then(b03 => {
+            if (!b03) return;
+            app.appendChild(ComponentFactory.createB03Card(b03));
+            if (DomainDataSource.viewMode === 'RANGE_5Y') {
+                app.appendChild(ComponentFactory.createChartCard());
+            } else {
+                app.appendChild(ComponentFactory.createWaterfallCard());
+            }
+        });
+    }
+};
+
+// Init
+i18n.init();
+document.addEventListener('DOMContentLoaded', () => ScreenApp.init());
+</script>
 </body>
 </html>
