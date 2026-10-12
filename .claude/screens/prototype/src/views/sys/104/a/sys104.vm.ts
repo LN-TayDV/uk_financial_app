@@ -1,117 +1,88 @@
 /**
- * SYS104 — Phân quyền màn hình (Screen Permissions)
- * ViewModel — Logic & State
- * Data Source: .claude/screens/SYS/104/a/sys-104.html
- *
- * Simple static form mock (no i18nData / DomainDataSource script in source).
- * Keys below are derived from visible text; values mirror the HTML defaults.
+ * SYS104 ViewModel — Phân quyền màn hình
  */
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
-// ============================================================
-// LAYER 1: I18N (derived from visible text — source has no i18nData)
-// ============================================================
-export const i18n = {
-    vi: {
-        'SYS104_1': 'Phân quyền màn hình',
-        'SYS104_2': 'Ma trận quyền: Vai trò × Màn hình',
-        'SYS104_3': 'Khôi phục mặc định',
-        'SYS104_4': 'Màn hình',
-        'SYS104_5': 'Chú thích:',
-        'SYS104_6': '● = Cấu hình',
-        'SYS104_7': '○ = Xem',
-        'SYS104_8': '✗ = Không có quyền',
-        'SYS104_9': 'Hủy',
-        'SYS104_10': 'Lưu thay đổi'
-    },
-    en: {
-        'SYS104_1': 'Screen Permissions',
-        'SYS104_2': 'Permission Matrix: Role × Screen',
-        'SYS104_3': 'Restore Defaults',
-        'SYS104_4': 'Screen',
-        'SYS104_5': 'Legend:',
-        'SYS104_6': '● = Configure',
-        'SYS104_7': '○ = View',
-        'SYS104_8': '✗ = No Access',
-        'SYS104_9': 'Cancel',
-        'SYS104_10': 'Save Changes'
-    }
-}
-
-const currentLang = ref<'vi' | 'en'>('vi')
-
-export function t(key: string): string {
-    const langData = i18n[currentLang.value]
-    return langData?.[key as keyof typeof langData] || key
-}
-
-// ============================================================
-// LAYER 2: DOMAIN DATA SOURCE (MOCK)
-// ============================================================
+// ============ Types ============
+export type Role = 'KTT' | 'CFO' | 'GD' | 'QTV'
 export type PermLevel = 'edit' | 'view' | 'none'
 
-export interface PermRow {
+export const ROLES: Role[] = ['KTT', 'CFO', 'GD', 'QTV']
+
+export interface PermCell {
+    role: Role
+    level: PermLevel
+}
+
+export interface ScreenRow {
     screen: string
-    perms: Record<string, PermLevel>
+    perms: Record<Role, PermLevel>
 }
 
-const DomainDataSource = {
-    getRoles(): string[] {
-        return ['KTT', 'CFO', 'GD', 'QTV']
+// ============ i18n ============
+export const i18n = {
+    vi: {
+        SYS104_1: 'Phân quyền màn hình',
+        SYS104_2: 'Ma trận quyền: Vai trò × Màn hình',
+        SYS104_3: 'Khôi phục mặc định',
+        SYS104_4: '● = Cấu hình | ○ = Xem | ✗ = Không có quyền',
+        SYS104_5: 'Lưu thay đổi',
+        SYS104_6: 'Hủy',
     },
+    en: {
+        SYS104_1: 'Screen Permissions',
+        SYS104_2: 'Permission Matrix: Role × Screen',
+        SYS104_3: 'Restore defaults',
+        SYS104_4: '● = Configure | ○ = View | ✗ = No access',
+        SYS104_5: 'Save Changes',
+        SYS104_6: 'Cancel',
+    },
+} as const
 
-    getPermissionMatrix(): PermRow[] {
-        return [
-            { screen: 'HOME',   perms: { KTT: 'edit', CFO: 'edit', GD: 'view', QTV: 'edit' } },
-            { screen: 'CFO-*',  perms: { KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-            { screen: 'FORM',   perms: { KTT: 'edit', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-            { screen: 'CF-*',   perms: { KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-            { screen: 'APAR-*', perms: { KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-            { screen: 'DATA-*', perms: { KTT: 'edit', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-            { screen: 'SET-*',  perms: { KTT: 'none', CFO: 'view', GD: 'none', QTV: 'edit' } }
-        ]
-    }
+export type I18nKey = keyof typeof i18n.vi
+
+export function t(key: I18nKey): string {
+    return i18n.vi[key] || key
 }
 
-export const roles = computed<string[]>(() => DomainDataSource.getRoles())
+// ============ State ============
+const defaultPerms: ScreenRow[] = [
+    { screen: 'HOME', perms: { KTT: 'edit', CFO: 'edit', GD: 'view', QTV: 'edit' } },
+    { screen: 'CFO-*', perms: { KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit' } },
+    { screen: 'FORM', perms: { KTT: 'edit', CFO: 'edit', GD: 'none', QTV: 'edit' } },
+    { screen: 'CF-*', perms: { KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit' } },
+    { screen: 'APAR-*', perms: { KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit' } },
+    { screen: 'DATA-*', perms: { KTT: 'edit', CFO: 'edit', GD: 'none', QTV: 'edit' } },
+    { screen: 'SET-*', perms: { KTT: 'none', CFO: 'view', GD: 'none', QTV: 'edit' } },
+]
 
-// ============================================================
-// LAYER 3: STATE & ACTIONS
-// ============================================================
-let original: PermRow[] = DomainDataSource.getPermissionMatrix()
+export const permRows = ref<ScreenRow[]>(JSON.parse(JSON.stringify(defaultPerms)))
+export const originalPerms = JSON.parse(JSON.stringify(defaultPerms))
+export const hasChanges = ref(false)
 
-export const matrix = ref<PermRow[]>(DomainDataSource.getPermissionMatrix())
+// ============ Actions ============
+export function cyclePermission(row: ScreenRow, role: Role) {
+    const current = row.perms[role]
+    const cycle: PermLevel[] = ['edit', 'view', 'none']
+    const idx = cycle.indexOf(current)
+    row.perms[role] = cycle[(idx + 1) % 3]
+    hasChanges.value = true
+}
 
-export function permIcon(level: PermLevel): string {
+export function getPermIcon(level: PermLevel): string {
     switch (level) {
         case 'edit': return '●'
         case 'view': return '○'
-        default: return '✗'
+        case 'none': return '✗'
     }
 }
 
-export function permClass(level: PermLevel): string {
-    return `perm-icon--${level}`
+export function onSave(): boolean {
+    hasChanges.value = false
+    return true
 }
 
-export function togglePerm(row: PermRow, role: string) {
-    // Cycle: none -> view -> edit -> none
-    const order: PermLevel[] = ['none', 'view', 'edit']
-    const current = row.perms[role]
-    const next = order[(order.indexOf(current) + 1) % order.length]
-    row.perms[role] = next
-}
-
-export function resetDefaults() {
-    matrix.value = DomainDataSource.getPermissionMatrix()
-    console.log('[Mock] SYS104 permissions restored to defaults')
-}
-
-export function save() {
-    console.log('[Mock] SYS104 permission matrix saved:', matrix.value)
-    original = matrix.value.map(r => ({ screen: r.screen, perms: { ...r.perms } }))
-}
-
-export function cancel() {
-    matrix.value = original.map(r => ({ screen: r.screen, perms: { ...r.perms } }))
+export function restoreOriginal() {
+    Object.assign(permRows.value, JSON.parse(JSON.stringify(defaultPerms)))
+    hasChanges.value = false
 }

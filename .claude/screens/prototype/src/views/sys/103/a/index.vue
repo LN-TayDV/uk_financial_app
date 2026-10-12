@@ -1,54 +1,77 @@
 <template>
     <screen-template screen-id="SYS103" :title="t('SYS103_1')">
         <div class="sys103">
-            <!-- Liquidity source accounts -->
-            <div class="card">
-                <h2 class="card__title">{{ t('SYS103_2') }}</h2>
-                <div class="account-list">
-                    <div v-for="acc in accounts" :key="acc.accountNumber" class="account-item">
-                        <div class="account-item__info">
-                            <div class="account-item__bank">{{ acc.bank }}</div>
-                            <div class="account-item__number">{{ acc.accountNumber }}</div>
+            <div class="sys103-card">
+                <h2 class="sys103-card__title">{{ t('SYS103_2') }}</h2>
+                <div class="sys103-account-list">
+                    <div v-for="acc in bankAccounts" :key="acc.accountNumber" class="sys103-account-item">
+                        <div>
+                            <div class="sys103-account-item__bank">{{ acc.bank }}</div>
+                            <div class="sys103-account-item__number">{{ acc.accountNumber }}</div>
                         </div>
-                        <span v-if="acc.isDefault" class="account-item__default">{{ t('SYS103_3') }}</span>
+                        <span v-if="acc.isDefault" class="sys103-account-item__default">{{ t('SYS103_3') }}</span>
                     </div>
                 </div>
-                <button class="btn btn--outline btn--block" type="button" @click="openDetailConfig">
+                <button class="sys103-btn sys103-btn--outline" type="button">
                     {{ t('SYS103_4') }}
                 </button>
             </div>
 
-            <!-- Default account -->
-            <div class="card">
-                <h2 class="card__title">{{ t('SYS103_5') }}</h2>
-                <div class="form-group">
-                    <label class="form-label" for="default-account">{{ t('SYS103_6') }}</label>
-                    <select id="default-account" v-model="defaultAccount" class="form-select">
-                        <option v-for="acc in accounts" :key="acc.accountNumber" :value="acc.accountNumber">
+            <div class="sys103-card">
+                <h2 class="sys103-card__title">{{ t('SYS103_5') }}</h2>
+                <div class="sys103-form-group">
+                    <label class="sys103-form-label">{{ t('SYS103_6') }}</label>
+                    <select class="sys103-form-select" v-model="defaultAccount" @change="onFieldChange">
+                        <option v-for="acc in bankAccounts" :key="acc.accountNumber" :value="`${acc.bank} — ${acc.accountNumber}`">
                             {{ acc.bank }} — {{ acc.accountNumber }}
                         </option>
                     </select>
                 </div>
             </div>
 
-            <div class="action-bar">
-                <button class="btn btn--outline" type="button" @click="cancel">{{ t('SYS103_7') }}</button>
-                <button class="btn btn--primary" type="button" @click="save">{{ t('SYS103_8') }}</button>
+            <div class="sys103-action-bar">
+                <button class="sys103-btn sys103-btn--outline" type="button" @click="handleCancel" style="width: auto;">
+                    {{ t('SYS103_8') }}
+                </button>
+                <button class="sys103-btn sys103-btn--primary" type="button" @click="handleSave" style="width: auto;">
+                    {{ t('SYS103_7') }}
+                </button>
             </div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
+import { useRouter } from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     t,
-    accounts,
+    bankAccounts,
     defaultAccount,
-    openDetailConfig,
-    save,
-    cancel
+    hasChanges,
+    onFieldChange,
+    onSave,
+    restoreOriginal,
 } from './sys103.vm'
+
+const router = useRouter()
+
+function handleSave() {
+    if (onSave()) {
+        router.back()
+    }
+}
+
+function handleCancel() {
+    if (hasChanges.value) {
+        if (confirm('Bạn có thay đổi chưa lưu. Hủy bỏ?')) {
+            restoreOriginal()
+            router.back()
+        }
+    } else {
+        router.back()
+    }
+}
 </script>
 
 <style scoped src="./sys103.style.css"></style>

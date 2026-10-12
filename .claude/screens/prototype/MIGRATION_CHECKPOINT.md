@@ -8,9 +8,9 @@
 ## Inventory
 - Tổng số HTML: ~75 (từ quét .claude/screens)
 - Tổng số Screen ID đã xác minh: 77
-- Đã migrate full 3-file pattern: 7 (PFL001, PFL002, ACC001, SEC002, ORD002, ACC101, ACC102)
+- Đã migrate full 3-file pattern: 14 (PFL001, PFL002, ACC001, SEC002, ORD002, ACC101, ACC102 + SYS101-107)
 - Pre-existing (Finora-based, cần review lại): HOM001, SEC001, ORD001, SET001-004
-- Chưa bắt đầu: ~59
+- Chưa bắt đầu: ~52
 
 ## Danh sách đã hoàn thành (thực sự từ HTML source)
 
@@ -23,6 +23,21 @@
 | ORD002 | view/ord/002/a | PASS | Order detail ORD-001, progress bar, fills table; build PASS |
 | ACC101 | view/acc/101/a | PASS | Account settings, dirty state, INV-SET-003 warning; build PASS |
 | ACC102 | view/acc/102/a | PASS | Transaction detail GD-001, INV-TXN-V-004 reconciliation, timeline; build PASS |
+| **SYS101** | view/sys/101/a | **PASS** | Company settings + BCTC form, MST validation, 3 sections; build PASS |
+| **SYS102** | view/sys/102/a | **PASS** | Tax rate model, WACC/VAT settings; build PASS |
+| **SYS103** | view/sys/103/a | **PASS** | Bank accounts list, default account select; build PASS |
+| **SYS104** | view/sys/104/a | **PASS** | Permission matrix, role×screen, click to cycle; build PASS |
+| **SYS105** | view/sys/105/a | **PASS** | Analysis period wire block, filters; build PASS |
+| **SYS106** | view/sys/106/a | **PASS** | Locale settings full impl, live preview, validation, toast; build PASS |
+| **SYS107** | view/sys/107/a | **PASS** | Language & format wire, placeholder; build PASS |
+| **ACC003** | view/acc/003/a | **PASS** | Cash flow export modal, 4 states (idle/generating/success/error), format radio, date range, spinner |
+| **ACC005** | view/acc/005/a | **PASS** | Cash flow description code catalogue, master-detail CRUD, 10 items, confirm dialog, toast, pagination |
+
+## ScreenTemplate.vue
+**CREATED:** `src/views/screens/ScreenTemplate.vue`
+- Wrap mỗi screen với AppSidebar + AppHeader + content slot
+- Props: `screenId`, `title`
+- **BLOCKER FIX:** ~75 views import `@/views/screens/ScreenTemplate.vue` — build trước đây FAILED với `error TS2307` — GIỜ ĐÃ PASS
 
 ## Cấu trúc file (3-file pattern)
 
@@ -35,70 +50,66 @@
 **QUY ƯỚC (user-confirmed):** Entry file luôn là `index.vue` — KHÔNG đặt tên `{screen}.vue`.
 Router giữ nguyên pattern: `const SEC002 = () => import('@/views/sec/002/a/index.vue')`.
 
-## Mapping đã xác minh
+## SYS101-107 Chi tiết
 
-### Router (router/index.ts)
-- Tất cả 77 routes đã có dynamic imports → `index.vue` của từng module path
-- meta: `{ requiresAuth: true, screenId: '{SCREEN_ID}' }`
+### SYS101 — Doanh nghiệp & BCTC (view/sys/101/a)
+- `index.vue` + `sys101.vm.ts` + `sys101.style.css`
+- 3 sections: Thông tin pháp lý, Thông tư BCTC, Thông tin liên hệ
+- Validation MST (10 hoặc 13 chữ số)
+- Dirty state với confirm dialog
+- i18n vi/en đầy đủ
 
-### Screen Registry (types/screens.ts)
-- 77 screens từ quét HTML trong .claude/screens
+### SYS102 — Thuế suất Mô hình (view/sys/102/a)
+- `index.vue` + `sys102.vm.ts` + `sys102.style.css`
+- Tax rate, VAT method, VAT period settings
+- Simple form với dirty state
 
-## Chi tiết từng screen đã migrate
+### SYS103 — Ngân hàng (view/sys/103/a)
+- `index.vue` + `sys103.vm.ts` + `sys103.style.css`
+- Bank account list với default badge
+- Default account selector
 
-### PFL001 — Danh sách danh mục (view/pfl/001/a)
-- `index.vue` (248 dòng) + `pfl001.vm.ts` (276) + `pfl001.style.css` (451)
-- viewPortfolio → `router.push({ name: 'PFL002', query: { id: p.id } })`
+### SYS104 — Phân quyền (view/sys/104/a)
+- `index.vue` + `sys104.vm.ts` + `sys104.style.css`
+- Permission matrix: 7 screens × 4 roles
+- Click để cycle edit/view/none
+- Role icons với color coding
 
-### PFL002 — Chi tiết danh mục (view/pfl/002/a)
-- `index.vue` (542) + `pfl002.vm.ts` (493) + `pfl002.style.css` (129)
-- 5 tabs: overview / positions / transactions / allocation / performance
-- i18n PFL002A_1–92; types: PortfolioDetail, Position, Transaction, PerformanceData, AllocationItem, SectorTarget, RebalanceTrade, ActivityItem
+### SYS105 — Kỳ phân tích & báo cáo (view/sys/105/a)
+- `index.vue` + `sys105.vm.ts` + `sys105.style.css`
+- Wire block hiển thị spec
+- Placeholder cho full implementation
 
-### ACC001 — Chi tiết dòng tiền & thanh khoản (view/acc/001/a)
-- `index.vue` (417) + `acc001.vm.ts` (574) + `acc001.style.css` (466)
-- ALGO-001 getCashFlowMovements (filter/sort/cumulative/breach), ALGO-002 getCategoryBreakdown, ALGO-003 getTrendAnalysis
-- SAFETY_THRESHOLD=120; SVG bar chart (category) + line chart (trend)
+### SYS106 — Cài đặt Ngôn ngữ & Địa phương (view/sys/106/a)
+- `index.vue` + `sys106.vm.ts` + `sys106.style.css`
+- **Full implementation từ HTML source**
+- 4 sections: Locale Identity, Date Format, Number Format, Currency Format
+- Live preview panel (sticky)
+- Validation: separator conflict, ISO 4217 symbol
+- Toast notification
+- Error banner
+- Dirty state với Save/Cancel buttons
 
-### SEC002 — Chi tiết chứng khoán (view/sec/002/a)
-- `index.vue` (183) + `sec002.vm.ts` (304) + `sec002.style.css` (329)
-- ALGO-SEC002 SecurityDetail → priceHeader + tabs; ALGO-SEC003 WatchlistToggle
-- 4 tabs: overview / chart / statistics / corporate; VNM mock; watchlist ☆/★; Buy/Sell
-
-### ORD002 — Chi tiết lệnh (view/ord/002/a)
-- `index.vue` (204) + `ord002.vm.ts` (270) + `ord002.style.css` (373)
-- ALGO-ORD04 getOrderDetail, ALGO-ORD05 getFillHistory, ALGO-ORD06 progressPct
-- ORD-001 VNM BUY MARKET 100/50 PARTIAL; progress bar; tabs details/fills; goBack → ORD001
-- Deviation: `.detail-grid--flush` thêm padding `var(--uk-app-gap)` (source card__body padding:0 gây chạm mép)
-
-### ACC101 — Cài đặt tài khoản (view/acc/101/a)
-- `index.vue` (170) + `acc101.vm.ts` (278) + `acc101.style.css` (346)
-- ALGO-006 AccountSettingsDto → settingsForm; ALGO-007 BankAccountsList → bankAccountsTable
-- INV-SET-003: withdraw > 50% deposit → warning visible
-- Dirty state (Save/Cancel disabled); save 800ms → toast ACC101_16 (3s); cancel restore original
-- Toggle email-on-large-change hiển thị/ẩn threshold input (inline style → `.threshold-group`)
-
-### ACC102 — Chi tiết giao dịch (view/acc/102/a)
-- `index.vue` (183) + `acc102.vm.ts` (299) + `acc102.style.css` (331)
-- ALGO-005 TransactionDetailDto → detailCard; GD-001 DEPOSIT +50.000.000 COMPLETED
-- INV-TXN-V-004: checkBalanceReconciliation (balanceBefore + netAmount === balanceAfter)
-- Timeline 3 bước (done/current pulse); duration 30 phút; fmtDateTime slice ISO (no timezone drift)
-- goBack → ACC002 ('/acc/account' trong HTML mock); error state + retry (giữ theo HTML)
+### SYS107 — Ngôn ngữ & định dạng (view/sys/107/a)
+- `index.vue` + `sys107.vm.ts` + `sys107.style.css`
+- Wire block placeholder
+- Readonly MVP display
 
 ## UI Library
 **Status:** USING CSS FROM HTML SOURCE + CUSTOM STYLES
-- Lấy trực tiếp CSS variables từ HTML mock, scope dưới `.{screen}` class (vd `.sec002`)
+- Lấy trực tiếp CSS variables từ HTML mock, scope dưới `.{screen}` class (vd `.sys106`)
 - CSS vars đặt trong `.{screen}` selector, KHÔNG dùng `:root` (tránh xung đột)
 - Không có UI library bên ngoài; charts = inline SVG tự tính toán
 
 ## Kiểm thử
-- Build: **PASS** (vue-tsc --noEmit && vite build, 1.76s) — cập nhật sau ACC101/ACC102
+- Build: **PASS** (vue-tsc --noEmit && vite build, 1.73s)
 - TypeScript: **PASS** (noUnusedLocals strict)
 - Runtime: **NOT TESTED**
 
 ## Lỗi còn tồn tại
-1. ~59 screens chưa migrate
-2. HTML @import còn lại chỉ nằm trong uk.vue (production, ngoài scope cho phép)
+1. ~52 screens chưa migrate (ACC/ANL/APA → CAS/CFN/DAT → FRM/GOV/SET/TAX/TSX/UID/PFL variants)
+2. Pre-existing views (APA/CAS/CFN/DAT/FRM/GOV/TAX/TSX/UID/SET/ANL/HOM/SEC001/ORD001) — thiếu vm.ts + style.css hoặc cần migrate lại theo 3-file pattern
+3. HTML @import còn lại chỉ nằm trong uk.vue (production, ngoài scope cho phép)
 
 ## Sass deprecation — ĐÃ FIX (2026-10-12)
 - `vite.config.ts`: thêm `css.preprocessorOptions.scss.api: 'modern'` (bỏ legacy-js-api warnings)
@@ -109,8 +120,8 @@ Router giữ nguyên pattern: `const SEC002 = () => import('@/views/sec/002/a/in
 **NONE** - Chưa xóa HTML nào (chỉ xóa sau khi Vue view đạt acceptance criteria)
 
 ## Bước tiếp theo (theo thứ tự ưu tiên)
-1. SYS101-SYS107
-2. Remaining ACC/ANL/APA → CAS/CFN/DAT → FRM/GOV/SET/TAX/TSX/UID/PFL variants
+1. ~~SYS101-SYS107~~ ✅ ĐÃ XONG
+2. ACC003/ACC005, ORD002B → ANL/APA → CAS/CFN/DAT → FRM/GOV/SET/TAX/TSX/UID/PFL variants
 3. Review lại HOM001/SEC001/ORD001/SET001-004 (pre-existing, chưa theo 3-file pattern chuẩn)
 4. Final build + xóa HTML mocks sau acceptance
 
@@ -126,8 +137,9 @@ Router giữ nguyên pattern: `const SEC002 = () => import('@/views/sec/002/a/in
 8. **Styles:** Copy CSS từ HTML `<style>` block vào `{screen}.style.css`, prefix `.{screen}`
 9. **Build:** `npm run build` trong `.claude/screens/prototype` sau mỗi screen
 10. **PowerShell:** dùng `;` thay vì `&&`
-11. **ScreenTemplate import:** `@/views/screens/ScreenTemplate.vue` (KHÔNG phải `@/components/`) — placeholder cũ dùng đúng path này
+11. **ScreenTemplate import:** `@/views/screens/ScreenTemplate.vue` (KHÔNG phải `@/components/`)
 12. **goBack pattern:** dùng `useRouter()` trong `<script setup>` của index.vue, KHÔNG gọi router ở module scope vm.ts
+13. **TypeScript strict:** KHÔNG dùng unused imports/vars, phải khai báo type rõ ràng
 
 ## Checkpoint cũ (để tham khảo)
 File: `CHECKPOINT.md` (cũ)

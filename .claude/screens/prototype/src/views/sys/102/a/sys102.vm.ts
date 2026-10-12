@@ -1,112 +1,75 @@
 /**
- * SYS102 — Thuế suất mô hình (Model Tax Rates)
- * ViewModel — Logic & State
- * Data Source: .claude/screens/SYS/102/a/sys-102.html
- *
- * Simple static form mock (no i18nData / DomainDataSource script in source).
- * Keys below are derived from visible text; values mirror the HTML defaults.
+ * SYS102 ViewModel — Thuế suất Mô hình
  */
-import { ref, computed } from 'vue';
+import { ref, reactive } from 'vue'
 
-// ============================================================
-// LAYER 1: I18N (derived from visible text — source has no i18nData)
-// ============================================================
+// ============ i18n ============
 export const i18n = {
     vi: {
-        'SYS102_1': 'Thuế suất mô hình',
-        'SYS102_2': 'Thuế suất cho phân tích',
-        'SYS102_3': 'Thuế TNDN (%)',
-        'SYS102_4': 'Dùng cho WACC: Rd×(1−T) và NPV',
-        'SYS102_5': 'Phương pháp VAT',
-        'SYS102_6': 'Tham chiếu cho phân tích',
-        'SYS102_7': 'Kỳ kê khai VAT',
-        'SYS102_8': 'Truy thu khấu trừ',
-        'SYS102_9': 'Trực tiếp',
-        'SYS102_10': 'Hàng tháng',
-        'SYS102_11': 'Hàng quý',
-        'SYS102_12': 'Hủy',
-        'SYS102_13': 'Lưu thay đổi'
+        SYS102_1: 'Thuế suất mô hình',
+        SYS102_2: 'Thuế suất cho phân tích',
+        SYS102_3: 'Thuế TNDN (%)',
+        SYS102_4: 'Dùng cho WACC: Rd×(1−T) và NPV',
+        SYS102_5: 'Phương pháp VAT',
+        SYS102_6: 'Tham chiếu cho phân tích',
+        SYS102_7: 'Truy thu khấu trừ',
+        SYS102_8: 'Trực tiếp',
+        SYS102_9: 'Kỳ kê khai VAT',
+        SYS102_10: 'Hàng tháng',
+        SYS102_11: 'Hàng quý',
+        SYS102_12: 'Lưu thay đổi',
+        SYS102_13: 'Hủy',
     },
     en: {
-        'SYS102_1': 'Model Tax Rates',
-        'SYS102_2': 'Tax Rates for Analysis',
-        'SYS102_3': 'Corporate Income Tax (%)',
-        'SYS102_4': 'Used for WACC: Rd×(1−T) and NPV',
-        'SYS102_5': 'VAT Method',
-        'SYS102_6': 'Reference for analysis',
-        'SYS102_7': 'VAT Filing Period',
-        'SYS102_8': 'Deduction Method',
-        'SYS102_9': 'Direct Method',
-        'SYS102_10': 'Monthly',
-        'SYS102_11': 'Quarterly',
-        'SYS102_12': 'Cancel',
-        'SYS102_13': 'Save Changes'
-    }
+        SYS102_1: 'Tax Rate Model',
+        SYS102_2: 'Tax Rate for Analysis',
+        SYS102_3: 'Corporate Tax (%)',
+        SYS102_4: 'Used for WACC: Rd×(1−T) and NPV',
+        SYS102_5: 'VAT Method',
+        SYS102_6: 'Reference for analysis',
+        SYS102_7: 'Deduction',
+        SYS102_8: 'Direct',
+        SYS102_9: 'VAT Filing Period',
+        SYS102_10: 'Monthly',
+        SYS102_11: 'Quarterly',
+        SYS102_12: 'Save Changes',
+        SYS102_13: 'Cancel',
+    },
+} as const
+
+export type I18nKey = keyof typeof i18n.vi
+
+export function t(key: I18nKey): string {
+    return i18n.vi[key] || key
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
+// ============ State ============
+export const taxRate = ref(20)
+export const vatMethod = ref('deduction')
+export const vatPeriod = ref('monthly')
+export const hasChanges = ref(false)
+export const originalData = reactive({
+    taxRate: 20,
+    vatMethod: 'deduction',
+    vatPeriod: 'monthly',
+})
 
-export function t(key: string): string {
-    const langData = i18n[currentLang.value]
-    return langData?.[key as keyof typeof langData] || key
+// ============ Actions ============
+export function onFieldChange() {
+    hasChanges.value = true
 }
 
-// ============================================================
-// LAYER 2: DOMAIN DATA SOURCE (MOCK)
-// ============================================================
-export type VatMethod = 'DEDUCTION' | 'DIRECT'
-export type VatPeriod = 'MONTHLY' | 'QUARTERLY'
-
-export interface TaxRateSettings {
-    corporateIncomeTax: number
-    vatMethod: VatMethod
-    vatPeriod: VatPeriod
+export function onSave(): boolean {
+    originalData.taxRate = taxRate.value
+    originalData.vatMethod = vatMethod.value
+    originalData.vatPeriod = vatPeriod.value
+    hasChanges.value = false
+    return true
 }
 
-const DomainDataSource = {
-    getTaxRates(): TaxRateSettings {
-        return {
-            corporateIncomeTax: 20,
-            vatMethod: 'DEDUCTION',
-            vatPeriod: 'MONTHLY'
-        }
-    }
-}
-
-let original: TaxRateSettings = DomainDataSource.getTaxRates()
-
-// ============================================================
-// LAYER 3: FORM STATE & ACTIONS
-// ============================================================
-export const corporateIncomeTax = ref<number>(original.corporateIncomeTax)
-export const vatMethod = ref<VatMethod>(original.vatMethod)
-export const vatPeriod = ref<VatPeriod>(original.vatPeriod)
-
-export const vatMethodOptions = computed(() => [
-    { value: 'DEDUCTION' as VatMethod, labelKey: 'SYS102_8' },
-    { value: 'DIRECT' as VatMethod, labelKey: 'SYS102_9' }
-])
-
-export const vatPeriodOptions = computed(() => [
-    { value: 'MONTHLY' as VatPeriod, labelKey: 'SYS102_10' },
-    { value: 'QUARTERLY' as VatPeriod, labelKey: 'SYS102_11' }
-])
-
-export function save() {
-    console.log('[Mock] SYS102 tax rates saved:', {
-        corporateIncomeTax: corporateIncomeTax.value,
-        vatMethod: vatMethod.value,
-        vatPeriod: vatPeriod.value
-    })
-    original = {
-        corporateIncomeTax: corporateIncomeTax.value,
-        vatMethod: vatMethod.value,
-        vatPeriod: vatPeriod.value
-    }
-}
-
-export function cancel() {
-    corporateIncomeTax.value = original.corporateIncomeTax
-    vatMethod.value = original.vatMethod
-    vatPeriod.value = original.vatPeriod
+export function restoreOriginal() {
+    taxRate.value = originalData.taxRate
+    vatMethod.value = originalData.vatMethod
+    vatPeriod.value = originalData.vatPeriod
+    hasChanges.value = false
 }

@@ -1,49 +1,50 @@
 <template>
-    <screen-template screen-id="SYS107" :title="t('SYS107_1')" :subtitle="t('SYS107_2')">
+    <screen-template screen-id="SYS107" :title="t('SYS107_2')">
         <div class="sys107">
-            <!-- Header: Draft status + actions -->
-            <div class="header">
+            <div class="sys107-header">
                 <div>
-                    <div class="header__title">{{ t('SYS107_1') }}</div>
-                    <div class="header__meta">{{ t('SYS107_2') }}</div>
+                    <div class="sys107-header__title">{{ t('SYS107_1') }}</div>
+                    <div class="sys107-header__meta">{{ t('SYS107_2') }}</div>
                 </div>
-                <div class="header__actions">
-                    <span class="status status--draft">{{ t('SYS107_3') }}</span>
-                    <button class="btn btn--outline" type="button" @click="exportExcel">{{ t('SYS107_4') }}</button>
-                    <button class="btn btn--primary" type="button" @click="refresh">{{ t('SYS107_5') }}</button>
-                </div>
-            </div>
-
-            <!-- Wire — SPEC §4 -->
-            <div class="wire-block">
-                <div class="wire-block__label">{{ t('SYS107_6') }}</div>
-                <div class="wire-block__content"><template v-for="(line, i) in wireLines" :key="i"><template v-for="(seg, j) in line" :key="j"><mark v-if="seg.mark">{{ seg.text }}</mark><template v-else>{{ seg.text }}</template></template><br v-if="i < wireLines.length - 1"></template></div>
-            </div>
-
-            <!-- Placeholder -->
-            <div class="placeholder">
-                <div class="placeholder__icon" aria-hidden="true">🎨</div>
-                <div class="placeholder__title">{{ t('SYS107_7') }}</div>
-                <div class="placeholder__desc">{{ t('SYS107_8') }}</div>
-            </div>
-
-            <!-- KPI strip -->
-            <div class="kpi-strip">
-                <div v-for="kpi in kpis" :key="kpi.label" class="kpi-card">
-                    <div class="kpi-card__label">{{ kpi.label }}</div>
-                    <div class="kpi-card__value">{{ kpi.value }}</div>
+                <div class="sys107-header-actions">
+                    <span class="sys107-status" :class="`sys107-status--${status}`">{{ t('SYS107_5') }}</span>
+                    <button class="sys107-btn sys107-btn--outline">{{ t('SYS107_3') }}</button>
+                    <button class="sys107-btn sys107-btn--primary">{{ t('SYS107_4') }}</button>
                 </div>
             </div>
 
-            <!-- Filters -->
-            <div class="filters">
-                <div class="filter-control">
-                    <label for="sys107-date-from">{{ t('SYS107_9') }}</label>
-                    <input id="sys107-date-from" v-model="dateFrom" type="date">
+            <div class="sys107-wire-block">
+                <div class="sys107-wire-block__label">Wire — SPEC §4</div>
+                <div class="sys107-wire-block__content">-- Ngôn ngữ & định dạng
+-------------------------------------------------------------
+- Ngôn ngữ: Tiếng Việt (readonly MVP) -
+- Định dạng ngày: dd/MM/yyyy (readonly) -
+- Định dạng tiền: #.### ₫ (readonly) -
+- Đơn vị tiền mặc định:
+<mark>VND ▼</mark>
+-
+-
+<mark>Lưu</mark>
+<mark>Hủy</mark>
+-
+--------------------------------------------------------------------------------------
                 </div>
-                <div class="filter-control">
-                    <label for="sys107-date-to">{{ t('SYS107_10') }}</label>
-                    <input id="sys107-date-to" v-model="dateTo" type="date">
+            </div>
+
+            <div class="sys107-placeholder">
+                <div class="sys107-placeholder__icon">🎨</div>
+                <div class="sys107-placeholder__title">HTML mẫu — thiết kế chi tiết</div>
+                <div class="sys107-placeholder__desc">Cần triển khai đầy đủ theo wire + entity/domain/i18n</div>
+            </div>
+
+            <div class="sys107-filters">
+                <div class="sys107-filter-control">
+                    <label>Từ ngày</label>
+                    <input type="date" />
+                </div>
+                <div class="sys107-filter-control">
+                    <label>Đến ngày</label>
+                    <input type="date" />
                 </div>
             </div>
         </div>
@@ -52,15 +53,7 @@
 
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {
-    t,
-    wireLines,
-    kpis,
-    dateFrom,
-    dateTo,
-    exportExcel,
-    refresh
-} from './sys107.vm'
+import { t, status } from './sys107.vm'
 </script>
 
 <style scoped src="./sys107.style.css"></style>

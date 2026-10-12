@@ -1,8 +1,6 @@
-/*
- * SYS-103 — Ngân hàng
- * Styles copied from .claude/screens/SYS/103/a/sys-103.html
+/**
+ * SYS103 Styles — Ngân hàng
  */
-
 .sys103 {
     --primary: #2563eb;
     --success: #16a34a;
@@ -12,14 +10,9 @@
     --border: #e2e8f0;
     --text: #1e293b;
     --text-light: #64748b;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 24px;
-    font-size: 14px;
-    line-height: 1.5;
 }
 
-.sys103 .card {
+.sys103-card {
     background: var(--card-bg);
     border-radius: 10px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -27,18 +20,17 @@
     margin-bottom: 20px;
 }
 
-.sys103 .card__title {
+.sys103-card__title {
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 20px;
-    color: var(--text);
 }
 
-.sys103 .account-list {
+.sys103-account-list {
     margin-bottom: 20px;
 }
 
-.sys103 .account-item {
+.sys103-account-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -48,17 +40,16 @@
     margin-bottom: 8px;
 }
 
-.sys103 .account-item__bank {
+.sys103-account-item__bank {
     font-weight: 500;
-    color: var(--text);
 }
 
-.sys103 .account-item__number {
+.sys103-account-item__number {
     font-size: 13px;
     color: var(--text-light);
 }
 
-.sys103 .account-item__default {
+.sys103-account-item__default {
     font-size: 12px;
     color: var(--success);
     background: var(--success-bg);
@@ -66,36 +57,27 @@
     border-radius: 4px;
 }
 
-.sys103 .form-group {
+.sys103-form-group {
     margin-bottom: 20px;
 }
-.sys103 .form-group:last-child { margin-bottom: 0; }
 
-.sys103 .form-label {
+.sys103-form-label {
     display: block;
     font-size: 14px;
     font-weight: 500;
     margin-bottom: 6px;
-    color: var(--text);
 }
 
-.sys103 .form-select {
+.sys103-form-select {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 14px;
     font-family: inherit;
-    color: var(--text);
-    background: var(--card-bg);
-}
-.sys103 .form-select:focus {
-    outline: 2px solid var(--primary);
-    outline-offset: 1px;
-    border-color: var(--primary);
 }
 
-.sys103 .action-bar {
+.sys103-action-bar {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
@@ -103,7 +85,7 @@
     border-top: 1px solid var(--border);
 }
 
-.sys103 .btn {
+.sys103-btn {
     padding: 10px 20px;
     border-radius: 6px;
     font-weight: 500;
@@ -111,23 +93,16 @@
     border: none;
     font-size: 14px;
     font-family: inherit;
-    transition: all 0.2s;
+    width: 100%;
 }
 
-.sys103 .btn--primary {
-    background: var(--primary);
-    color: white;
-}
-.sys103 .btn--primary:hover { background: #1d4ed8; }
-
-.sys103 .btn--outline {
+.sys103-btn--outline {
     background: transparent;
     border: 1px solid var(--border);
     color: var(--text);
 }
-.sys103 .btn--outline:hover { background: var(--bg); }
 
-/* Full-width button (converted from inline style width: 100%) */
-.sys103 .btn--block {
-    width: 100%;
+.sys103-btn--primary {
+    background: var(--primary);
+    color: white;
 }

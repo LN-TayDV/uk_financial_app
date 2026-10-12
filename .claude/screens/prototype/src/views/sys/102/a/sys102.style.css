@@ -1,8 +1,6 @@
-/*
- * SYS-102 — Thuế suất mô hình
- * Styles copied from .claude/screens/SYS/102/a/sys-102.html
+/**
+ * SYS102 Styles — Thuế suất Mô hình
  */
-
 .sys102 {
     --primary: #2563eb;
     --bg: #f8fafc;
@@ -10,14 +8,9 @@
     --border: #e2e8f0;
     --text: #1e293b;
     --text-light: #64748b;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 24px;
-    font-size: 14px;
-    line-height: 1.5;
 }
 
-.sys102 .card {
+.sys102-card {
     background: var(--card-bg);
     border-radius: 10px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -25,55 +18,44 @@
     margin-bottom: 20px;
 }
 
-.sys102 .card__title {
+.sys102-card__title {
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 20px;
-    color: var(--text);
 }
 
-.sys102 .form-group {
+.sys102-form-group {
     margin-bottom: 20px;
 }
-.sys102 .form-group:last-child { margin-bottom: 0; }
 
-.sys102 .form-label {
+.sys102-form-label {
     display: block;
     font-size: 14px;
     font-weight: 500;
     margin-bottom: 6px;
-    color: var(--text);
 }
 
-.sys102 .form-label .required {
+.sys102-required {
     color: #dc2626;
 }
 
-.sys102 .form-input,
-.sys102 .form-select {
+.sys102-form-input,
+.sys102-form-select {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 14px;
     font-family: inherit;
-    color: var(--text);
-    background: var(--card-bg);
-}
-.sys102 .form-input:focus,
-.sys102 .form-select:focus {
-    outline: 2px solid var(--primary);
-    outline-offset: 1px;
-    border-color: var(--primary);
 }
 
-.sys102 .form-hint {
+.sys102-form-hint {
     font-size: 12px;
     color: var(--text-light);
     margin-top: 4px;
 }
 
-.sys102 .action-bar {
+.sys102-action-bar {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
@@ -81,7 +63,7 @@
     border-top: 1px solid var(--border);
 }
 
-.sys102 .btn {
+.sys102-btn {
     padding: 10px 20px;
     border-radius: 6px;
     font-weight: 500;
@@ -89,18 +71,15 @@
     border: none;
     font-size: 14px;
     font-family: inherit;
-    transition: all 0.2s;
 }
 
-.sys102 .btn--primary {
+.sys102-btn--primary {
     background: var(--primary);
     color: white;
 }
-.sys102 .btn--primary:hover { background: #1d4ed8; }
 
-.sys102 .btn--outline {
+.sys102-btn--outline {
     background: transparent;
     border: 1px solid var(--border);
     color: var(--text);
 }
-.sys102 .btn--outline:hover { background: var(--bg); }

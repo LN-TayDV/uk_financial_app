@@ -1,0 +1,218 @@
+/**
+ * SYS101 Styles — Doanh nghiệp & BCTC
+ * Scoped under .sys101 to avoid conflicts
+ */
+
+.sys101 {
+  --uk-app-bg: #f8fafc;
+  --uk-app-surface: #ffffff;
+  --uk-app-border: #e2e8f0;
+  --uk-app-text: #1e293b;
+  --uk-app-text-secondary: #64748b;
+  --uk-app-primary: #2563eb;
+  --uk-app-primary-hover: #1d4ed8;
+  --uk-app-warning-bg: #fef3c7;
+  --uk-app-warning-border: #d97706;
+  --uk-app-warning-text: #92400e;
+  --uk-app-radius-lg: 10px;
+  --uk-app-radius-md: 6px;
+  --uk-app-gap: 15px;
+  --uk-app-gap-sm: 12px;
+  --uk-app-action-height: 36px;
+  --uk-app-section-gap: 15px;
+}
+
+/* Alert */
+.sys101-alert {
+  padding: 12px 16px;
+  border-radius: var(--uk-app-radius-md);
+  background: var(--uk-app-warning-bg);
+  border: 1px solid var(--uk-app-warning-border);
+  font-size: 13px;
+  color: var(--uk-app-warning-text);
+  margin-bottom: var(--uk-app-section-gap);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sys101-alert__icon {
+  font-size: 14px;
+}
+
+/* Section */
+.sys101-section {
+  background: var(--uk-app-surface);
+  border-radius: var(--uk-app-radius-lg);
+  padding: 20px;
+  margin-bottom: var(--uk-app-section-gap);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.sys101-section__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--uk-app-text);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--uk-app-border);
+}
+
+/* Form Grid */
+.sys101-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.sys101-form-grid--2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* Form Group */
+.sys101-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.sys101-form-group--span2 {
+  grid-column: span 2;
+}
+
+.sys101-form-group--span3 {
+  grid-column: span 3;
+}
+
+/* Form Label */
+.sys101-form-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--uk-app-text);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sys101-required {
+  color: #dc2626;
+  margin-left: 2px;
+}
+
+/* Badge */
+.sys101-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  font-weight: normal;
+}
+
+.sys101-badge--info {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* Form Hint */
+.sys101-form-hint {
+  font-size: 12px;
+  color: var(--uk-app-text-secondary);
+  margin-top: 4px;
+}
+
+/* Form Input */
+.sys101-form-input,
+.sys101-form-select {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--uk-app-border);
+  border-radius: var(--uk-app-radius-md);
+  font-size: 14px;
+  background: var(--uk-app-surface);
+  color: var(--uk-app-text);
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sys101-form-input:focus,
+.sys101-form-select:focus {
+  outline: none;
+  border-color: var(--uk-app-primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.sys101-form-input--error {
+  border-color: #dc2626;
+}
+
+/* Form Error */
+.sys101-form-error {
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 4px;
+}
+
+/* Action Bar */
+.sys101-action-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--uk-app-gap-sm);
+  padding-top: 16px;
+  border-top: 1px solid var(--uk-app-border);
+}
+
+/* Buttons */
+.sys101-btn {
+  height: var(--uk-app-action-height);
+  padding: 0 20px;
+  border-radius: var(--uk-app-radius-md);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  transition: background-color 0.15s;
+}
+
+.sys101-btn--primary {
+  background: var(--uk-app-primary);
+  color: #fff;
+}
+
+.sys101-btn--primary:hover {
+  background: var(--uk-app-primary-hover);
+}
+
+.sys101-btn--outline {
+  background: transparent;
+  border: 1px solid var(--uk-app-border);
+  color: var(--uk-app-text);
+}
+
+.sys101-btn--outline:hover {
+  background: var(--uk-app-bg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sys101-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sys101-form-grid--2col {
+    grid-template-columns: 1fr;
+  }
+
+  .sys101-form-group--span2,
+  .sys101-form-group--span3 {
+    grid-column: span 1;
+  }
+}
