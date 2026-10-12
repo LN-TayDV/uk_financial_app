@@ -1,0 +1,63 @@
+import {defineStore} from 'pinia'
+
+export interface User {
+    id: string
+    name: string
+    email: string
+    role: 'admin' | 'manager' | 'analyst' | 'viewer'
+    avatar?: string
+}
+
+export const useAuthStore = defineStore('auth', {
+    state: () => ({
+        user: null as User | null,
+        isAuthenticated: false,
+        token: null as string | null
+    }),
+    getters: {
+        userName: (state) => state.user?.name || '',
+        userRole: (state) => state.user?.role || 'viewer',
+        userInitials: (state) => {
+            if (!state.user?.name) return 'U'
+            const parts = state.user.name.split(' ')
+            if (parts.length >= 2) {
+                return parts[0][0] + parts[parts.length - 1][0]
+            }
+            return state.user.name[0]
+        }
+    },
+    actions: {
+        login(_credentials: { email: string; password: string }) {
+            // Mock login - in real app this would call an API
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    // Mock user data
+                    const mockUser: User = {
+                        id: '1',
+                        name: 'Nguyễn Văn A',
+                        email: 'nguyenvana@example.com',
+                        role: 'admin',
+                        avatar: 'https://i.pravatar.cc/150?img=1'
+                    }
+
+                    this.user = mockUser
+                    this.isAuthenticated = true
+                    this.token = 'mock-token-' + Date.now()
+
+                    resolve(mockUser)
+                }, 800)
+            })
+        },
+        logout() {
+            this.user = null
+            this.isAuthenticated = false
+            this.token = null
+            // In real app, we'd clear cookies, local storage, etc.
+        },
+        updateUser(userData: Partial<User>) {
+            if (this.user) {
+                this.user = {...this.user, ...userData}
+            }
+        }
+    }
+})
