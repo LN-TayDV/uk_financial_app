@@ -1,41 +1,46 @@
 {
-    "screenId": "TAX-001",
-    "screenName": "Quản lý thuế",
-    "fields": {
-        "taxLiabilities": "Thuế phải nộp",
-        "realizedGains": "Đã thực hiện",
-        "unrealizedGains": "Chưa thực hiện",
-        "symbol": "Mã",
-        "quantity": "Số lượng",
-        "costBasis": "Giá mua",
-        "marketValue": "Giá trị thị trường",
-        "gainLoss": "Lãi/Lỗ",
-        "holdingTerm": "Kỳ hạn",
-        "washStatus": "Wash Status"
-    },
-    "messages": {
-        "createReport": "Tạo báo cáo",
-        "harvest": "Harvest",
-        "export": "Xuất Excel",
-        "noData": "Không có dữ liệu",
-        "loading": "Đang tải...",
-        "error": "Đã xảy ra lỗi"
-    },
-    "sections": {
-        "summary": "Tổng quan",
-        "taxLots": "Tax Lots",
-        "washSales": "Wash Sales",
-        "harvesting": "Harvesting",
-        "reports": "Báo cáo"
-    },
-    "ENUM": {
-        "HOLDING_TERM": {
-            "SHORT_TERM": "Ngắn hạn",
-            "LONG_TERM": "Dài hạn"
-        },
-        "WASH_STATUS": {
-            "WASHED": "Đã wash",
-            "NOT_WASHED": "Chưa wash"
-        }
-    }
+  "TAX001_1": "TAX-001 — Quản lý thuế",
+  "TAX001_2": "Quản lý thuế",
+  "TAX001_3": "Xuất Excel",
+  "TAX001_4": "Tạo báo cáo",
+  "TAX001_5": "Thuế phải nộp",
+  "TAX001_6": "Đã thực hiện",
+  "TAX001_7": "Chưa thực hiện",
+  "TAX001_8": "Tax Lots",
+  "TAX001_9": "Wash Sales",
+  "TAX001_10": "Harvesting",
+  "TAX001_11": "Báo cáo",
+  "TAX001_12": "Tax Lots",
+  "TAX001_13": "5 lots",
+  "TAX001_14": "Mã",
+  "TAX001_15": "Số lượng",
+  "TAX001_16": "Giá mua",
+  "TAX001_17": "Thị trường",
+  "TAX001_18": "Lãi/Lỗ",
+  "TAX001_19": "Kỳ hạn",
+  "TAX001_20": "Wash",
+  "TAX001_21": "Dài hạn",
+  "TAX001_22": "Ngắn hạn",
+  "TAX001_23": "Chưa",
+  "TAX001_24": "Đang tải...",
+  "TAX001_25": "Đã xảy ra lỗi",
+  "TAX001_26": "Không có dữ liệu",
+  "TAX001_27": "Lưu",
+  "TAX001_28": "Hủy",
+  "TAX001_29": "Xóa",
+  "TAX001_30": "Sửa",
+  "TAX001_31": "Thêm",
+  "TAX001_32": "Làm mới",
+  "TAX001_33": "Tìm kiếm",
+  "TAX001_34": "Lọc",
+  "TAX001_35": "Xác nhận",
+  "TAX001_36": "Thành công",
+  "TAX001_37": "Bắt buộc",
+  "TAX001_38": "Không hợp lệ",
+  "TAX001_39": "Tạo báo cáo",
+  "TAX001_40": "Harvest",
+  "TAX001_ARIA_APP": "Màn hình TAX-001 — Quản lý thuế",
+  "TAX001_ARIA_KPI": "Tổng quan KPI",
+  "TAX001_ARIA_TABS": "Các tab",
+  "TAX001_ARIA_TABLE": "Bảng Tax Lots"
 }

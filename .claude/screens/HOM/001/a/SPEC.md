@@ -170,7 +170,7 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 
 
 
-### Domain Alignment Notes (�4.3 --> domain/design.md):
+### Domain Alignment Notes (�4.3 --> domain/design.md):
 | Wireframe Element | Domain VO/Entity | Domain Meaning |
 |---|---|---|
 | Company + Period selector | Company / ReportingPeriodVM | Global context; changes reload all data |
@@ -192,8 +192,8 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | Uncertified overlay | dataHash | If period not certified: overlay + link to GOV-001 |
 | Scenario indicator | ScenarioVM | Shows locked/unlocked version indicator |
 
-### �4.3 --> �5 field mapping:
-| �4.3 Zone | �5 Field | Domain Source |
+### �4.3 --> �5 field mapping:
+| �4.3 Zone | �5 Field | Domain Source |
 |---|---|---|
 | Company | company | HomeDecisionCenterVM.company |
 | Period selector | currentPeriod | HomeDecisionCenterVM.currentPeriod |
@@ -465,49 +465,109 @@ interface HomeDecisionCenterRequest {
 
 ## 13. I18N Keys
 
-### vi.json
+**I18N status:** Canonical `HOM001_{N}` numeric registry (./i18n/vi.json + en.json, 95 keys). Status: PASS (2026-01-14 audit: rebuilt i18n files to match HTML layer).
 
-| Key | Vietnamese | Notes |
-|-----|------------|-------|
-| `HOM001_1` | Trung tâm Ra quyết định Tài chính | Header |
-| `HOM001_2` | Tiền mặt | KPI card |
-| `HOM001_3` | Khách chưa trả tiền | KPI card |
-| `HOM001_4` | Công nợ 7 ngày tới | KPI card |
-| `HOM001_5` | Khả năng trả nợ | KPI card |
-| `HOM001_6` | Vòng quay tiền | KPI card |
-| `HOM001_7` | Dòng bảo đảm vay | KPI card |
-| `HOM001_8` | Chạm ngưỡng | Alert |
-| `HOM001_9` | Xử lý thiếu hụt tiền | Primary CTA |
-| `HOM001_10` | Không có cảnh báo nào cần hành động | Empty state |
-| `HOM001_11` | Kiểm tra kỳ khác | Empty state |
-| `HOM001_12` | Dữ liệu chưa chứng thực | Invalid overlay |
-| `HOM001_13` | Đã chốt | Cert badge |
-| `HOM001_14` | Chưa chốt | Cert badge |
-| `HOM001_15` | Đang tải | Loading |
-| `HOM001_16` | Đã xảy ra lỗi | Error |
+**Format:** `HOM001_{N}` numeric keys in `keys` object.
 
-### en.json
+| Key | Vietnamese | English | Usage |
+|---|---|---|---|
+| HOM001_1 | Trung tâm Ra quyết định Tài chính | Financial Decision Center | Page title |
+| HOM001_2 | ABC | ABC | Company logo |
+| HOM001_3 | Công ty TNHH Đầu tư và Thương mại ABC | ABC Investment and Trading Co., Ltd. | Company full name |
+| HOM001_4 | Kỳ | Period | Header label |
+| HOM001_5 | Chọn kỳ báo cáo | Select reporting period | Selector label |
+| HOM001_6 | Nguyễn Văn A | Nguyen Van A | User name |
+| HOM001_7 | mở menu | open menu | User button |
+| HOM001_8 | ✓ Đã chốt (22/09) | ✓ Certified (22/09) | Cert badge |
+| HOM001_9 | Chứng thực | Certification | ARIA label |
+| HOM001_10 | Hành động cần thiết | Action Required | CTA banner |
+| HOM001_11 | Ngày | Date | CTA text |
+| HOM001_12 | có thiếu | has shortfall | CTA text |
+| HOM001_13 | tỷ | billion | Unit |
+| HOM001_14 | vì các khoản dòng tiền đã bị khóa | due to locked cash flows | CTA text |
+| HOM001_15 | Xử lý thiếu hụt tiền | Handle Cash Shortfall | Button |
+| HOM001_16 | → | → | Arrow |
+| HOM001_17 | Xem chi tiết | View details | Link |
+| HOM001_18 | Chỉ số tài chính | Financial Metrics | KPI strip label |
+| HOM001_19 | Tiền mặt | Cash | KPI label |
+| HOM001_20 | Đủ tiền cho các nợ cần trả | Sufficient for current payables | KPI detail |
+| HOM001_21 | Chưa đủ để trả hết nợ hiện tại | Insufficient for current payables | KPI detail |
+| HOM001_22 | Tiền mặt khả dụng hôm nay. Cần giữ ít nhất 120 tỷ để an toàn. | Available cash today. Keep at least 120B for safety. | KPI tooltip |
+| HOM001_23 | Khách chưa trả tiền | Unpaid Customers | KPI label |
+| HOM001_24 | ngày | days | Unit |
+| HOM001_25 | mục tiêu | target | Label |
+| HOM001_26 | Khách chưa trả tiền. Trung bình | Unpaid customers. Average | KPI detail |
+| HOM001_27 | ngày để thu được một khoản, cao hơn mục tiêu 20 ngày. | days to collect, 20 days above target. | KPI detail |
+| HOM001_28 | Công nợ cần trả trong 7 ngày | Payables Due in 7 Days | KPI label |
+| HOM001_29 | ngân sách | budget | Label |
+| HOM001_30 | Phải trả trong 7 ngày tới. Chiếm 89% ngân sách, vẫn trong phạm vi an toàn. | Due in next 7 days. 89% of budget, within safe range. | KPI detail |
+| HOM001_31 | Khả năng trả nợ | Debt Service Ability | KPI label |
+| HOM001_32 | Đo lường khả năng trả các nợ ngắn hạn. Tài sản lưu động / Nợ phải trả = | Measures ability to pay short-term debt. Current Assets / Current Liabilities = | KPI tooltip |
+| HOM001_33 | Vòng quay tiền | Cash Conversion Cycle | KPI label |
+| HOM001_34 | Vòng quay tiền hoạt động: Thời gian thu tiền - thời gian trả tiền = | Cash cycle: Collection period - Payment period = | KPI tooltip |
+| HOM001_35 | ngày. Mục tiêu ≤ 60 ngày. | days. Target ≤ 60 days. | KPI detail |
+| HOM001_36 | Dòng bảo đảm vay | Debt Service Coverage | KPI label |
+| HOM001_37 | 10–25% (Cần theo dõi) | 10–25% (Monitor) | Headroom detail |
+| HOM001_38 | ≥ 25% (Tốt) | ≥ 25% (Good) | Headroom detail |
+| HOM001_39 | < 10% (Nguy cơ vi phạm) | < 10% (Violation Risk) | Headroom detail |
+| HOM001_40 | Khoảng trống còn lại trước khi vi phạm điều khoản vay. Cảnh báo khi dưới 25%. | Remaining headroom before covenant breach. Warning below 25%. | KPI tooltip |
+| HOM001_41 | trạng thái tốt | good status | Status label |
+| HOM001_42 | cảnh báo | warning | Status label |
+| HOM001_43 | nghiêm trọng | critical | Status label |
+| HOM001_44 | trạng thái bình thường | normal status | Status label |
+| HOM001_45 | Bảng số liệu 12 tháng | 12-Month Data Table | Table title |
+| HOM001_46 | Mỗi hàng là một kỳ | Each row is a period | Table hint |
+| HOM001_47 | Kỳ | Period | Table column |
+| HOM001_48 | Lợi nhuận ròng (%) | Net Profit (%) | Table column |
+| HOM001_49 | Thời gian thu tiền trung bình (ngày) | Average Collection Period (days) | Table column |
+| HOM001_50 | Vòng quay (ngày) | Cash Cycle (days) | Table column |
+| HOM001_51 | Tiền (tỷ) | Cash (B) | Table column |
+| HOM001_52 | (dự báo) | (forecast) | Row label |
+| HOM001_53 | Bảng số liệu tài chính 12 tháng theo từng kỳ | 12-Month Financial Data Table by Period | Table caption |
+| HOM001_54 | Xu hướng tiền mặt 12 tháng | 12-Month Cash Trend | Chart title |
+| HOM001_55 | ━━ Số tiền thực tế có | ━━ Actual Cash Balance | Chart legend |
+| HOM001_56 | — — So với mục tiêu chuẩn | — — vs Standard Target | Chart legend |
+| HOM001_57 | Câu hỏi: Số tiền thực có đang tăng so với mục tiêu không? | Question: Is actual cash growing vs target? | Chart caption |
+| HOM001_58 | Đường đứt màu đỏ = ngày 25/08 đã vi phạm ngưỡng | Red dashed line = 25/08 breach date | Chart caption |
+| HOM001_59 | Biểu đồ số tiền mặt thực tế so với mục tiêu | Chart of actual vs target cash | Chart ARIA |
+| HOM001_60 | Biểu đồ xu hướng tiền mặt 4 kỳ | 4-Period Cash Trend Chart | Chart ARIA |
+| HOM001_61 | Cảnh báo cần hành động | Alerts Requiring Action | Panel title |
+| HOM001_62 | ⚠ Thiếu tiền mặt | ⚠ Cash Shortfall | Alert title |
+| HOM001_63 | Ngày 25/08 đã vi phạm ngưỡng — công ty cần thêm 2,3 tỷ để trả hết nợ. | 25/08 threshold breached — company needs additional 2.3B to cover payables. | Alert detail |
+| HOM001_64 | Từ hệ thống cảnh báo nợ phải thu | From AR/AP alert system | Alert badge |
+| HOM001_65 | ⚠ Dòng bảo đảm vay còn thấp | ⚠ Low Debt Service Coverage | Alert title |
+| HOM001_66 | Khoản bảo đảm vay còn 22% (cảnh báo ở 25%). Hãy hành động trước khi vi phạm cam kết vay. | Debt coverage at 22% (warning at 25%). Act before covenant breach. | Alert detail |
+| HOM001_67 | ✓ Không có cảnh báo | ✓ No Alerts | Alert title |
+| HOM001_68 | Tất cả dữ liệu đã cập nhật mới (≤ 3 ngày). Báo cáo đã được chứng thực. | All data up to date (≤ 3 days). Report has been certified. | Alert detail |
+| HOM001_69 | Xem chi tiết | View details | Alert CTA |
+| HOM001_70 | Xem chi tiết | View details | Alert CTA |
+| HOM001_71 | Truy cập nhanh: | Quick Access: | Shortcuts label |
+| HOM001_72 | 🔍 Lợi nhuận / Chi phí | 🔍 Profit / Expense | Shortcut |
+| HOM001_73 | 📊 Theo dõi nhiều kỳ | 📊 Multi-Period Tracking | Shortcut |
+| HOM001_74 | ƒ Công thức tài chính | ƒ Financial Formulas | Shortcut |
+| HOM001_75 | 💰 Quản lý tiền mặt | 💰 Cash Management | Shortcut |
+| HOM001_76 | 📈 Quản lý nợ phải thu | 📈 AR Management | Shortcut |
+| HOM001_77 | 📁 Nguồn số liệu | 📁 Data Sources | Shortcut |
+| HOM001_78 | ⚙ Chứng thực số | ⚙ Digital Certification | Shortcut |
+| HOM001_79 | Đang tải dữ liệu… | Loading data… | Loading state |
+| HOM001_80 | Không có cảnh báo nào cần hành động. | No alerts requiring action. | Empty state |
+| HOM001_81 | Chọn kỳ khác để kiểm tra. | Check another period. | Empty state link |
+| HOM001_82 | Không thể tải dữ liệu. Vui lòng thử lại. | Unable to load data. Please retry. | Error state |
+| HOM001_83 | 🔄 Thử lại | 🔄 Retry | Retry button |
+| HOM001_84 | · | · | Separator |
+| HOM001_85 | Đã chốt | Certified | ARIA label |
+| HOM001_86 | 25/08 — Đã vi phạm | 25/08 — Breached | Chart markLine |
+| HOM001_87 | Đã khóa v1 | Locked v1 | Scenario label |
+| HOM001_88 | Đã khóa v2 | Locked v2 | Scenario label |
+| HOM001_89 | Tối ưu | Optimized | Scenario label |
+| HOM001_90 | · | · | Separator |
+| HOM001_91 | tỷ | B | Chart unit |
+| HOM001_92 | Đã chọn | Selected | ARIA |
+| HOM001_93 | . Biểu đồ sẽ cập nhật theo. | . Chart will update. | ARIA |
+| HOM001_94 | tỷ | B | Unit |
+| HOM001_95 | HOM001: Ra quyết định + Trung tâm | HOM001: Decision + Hub | Pattern tag |
 
-| Key | English | Notes |
-|-----|---------|-------|
-| `HOM001_1` | Financial Decision Center | Header |
-| `HOM001_2` | Cash | KPI card |
-| `HOM001_3` | Unpaid Customers | KPI card |
-| `HOM001_4` | Payables Due in 7 Days | KPI card |
-| `HOM001_5` | Debt Service Ability | KPI card |
-| `HOM001_6` | Cash Conversion Cycle | KPI card |
-| `HOM001_7` | Debt Service Coverage | KPI card |
-| `HOM001_8` | Threshold Breached | Alert |
-| `HOM001_9` | Handle Cash Shortfall | Primary CTA |
-| `HOM001_10` | No alerts requiring action | Empty state |
-| `HOM001_11` | Check another period | Empty state |
-| `HOM001_12` | Data not certified | Invalid overlay |
-| `HOM001_13` | Certified | Cert badge |
-| `HOM001_14` | Not certified | Cert badge |
-| `HOM001_15` | Loading | Loading |
-| `HOM001_16` | An error occurred | Error |
-
-**Total: 16 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+**§13 total: 95 keys. Format: `HOM001_{N}`. vi/en parity: PASS. Status: PASS (2026-01-14 audit fix).**
 
 ## 14. Liên kết
 
