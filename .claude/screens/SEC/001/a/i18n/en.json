@@ -1,38 +1,50 @@
 {
-    "screenId": "SEC-001",
-    "screenName": "Security Search",
-    "fields": {
-        "symbol": "Symbol",
-        "name": "Name",
-        "exchange": "Exchange",
-        "currentPrice": "Price",
-        "dayChange": "Change",
-        "volume": "Volume",
-        "searchQuery": "Search"
-    },
-    "messages": {
-        "search": "Search",
-        "noResults": "No securities found",
-        "loading": "Searching...",
-        "error": "An error occurred while loading data",
-        "addToWatchlist": "Add to watchlist",
-        "removeFromWatchlist": "Remove from watchlist"
-    },
-    "sections": {
-        "searchBox": "Search",
-        "filters": "Filters",
-        "results": "Results"
-    },
-    "ENUM": {
-        "ASSET_CLASS": {
-            "STOCK": "Stock",
-            "ETF": "ETF",
-            "BOND": "Bond"
-        },
-        "EXCHANGE": {
-            "HOSE": "HOSE",
-            "HNX": "HNX",
-            "UPCOM": "UPCOM"
-        }
-    }
+  "SEC001_1": "SEC-001 — Securities Search",
+  "SEC001_2": "Securities Search",
+  "SEC001_3": "Enter symbol or name...",
+  "SEC001_4": "Search",
+  "SEC001_5": "All exchanges",
+  "SEC001_6": "HOSE",
+  "SEC001_7": "HNX",
+  "SEC001_8": "UPCOM",
+  "SEC001_9": "All industries",
+  "SEC001_10": "Technology",
+  "SEC001_11": "Finance",
+  "SEC001_12": "Real Estate",
+  "SEC001_13": "All types",
+  "SEC001_14": "Stock",
+  "SEC001_15": "ETF",
+  "SEC001_16": "Bond",
+  "SEC001_17": "Results",
+  "SEC001_18": "securities",
+  "SEC001_19": "Symbol",
+  "SEC001_20": "Name",
+  "SEC001_21": "Exchange",
+  "SEC001_22": "Price",
+  "SEC001_23": "Change",
+  "SEC001_24": "Volume",
+  "SEC001_25": "Actions",
+  "SEC001_26": "Loading...",
+  "SEC001_27": "No results",
+  "SEC001_28": "An error occurred",
+  "SEC001_29": "Add to watchlist",
+  "SEC001_30": "Remove from watchlist",
+  "SEC001_31": "Save",
+  "SEC001_32": "Cancel",
+  "SEC001_33": "Delete",
+  "SEC001_34": "Edit",
+  "SEC001_35": "Add",
+  "SEC001_36": "Export Excel",
+  "SEC001_37": "Refresh",
+  "SEC001_38": "Filter",
+  "SEC001_39": "Confirm",
+  "SEC001_40": "Success",
+  "SEC001_41": "Required",
+  "SEC001_42": "Invalid",
+  "SEC001_ARIA_APP": "SEC-001 screen — Securities Search",
+  "SEC001_ARIA_SEARCH": "Search securities",
+  "SEC001_ARIA_RESULTS": "Results table",
+  "SEC001_ARIA_EXCHANGE": "Filter by exchange",
+  "SEC001_ARIA_INDUSTRY": "Filter by industry",
+  "SEC001_ARIA_TYPE": "Filter by type"
 }
