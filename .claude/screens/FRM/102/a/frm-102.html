@@ -3,52 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>FRM-102 — Kiểm thử Công thức</title>
+    <title data-i18n="FRM102_1">FRM-102 — Kiểm thử Công thức</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * FRM-102 — Kiem thu Cong thuc
+         * Screen Type: S3 — Form (Formula Test)
+         * Pattern: R-fin-F-03 (Input + Result Display)
+         * Density: D2 (Operational Dense)
+         * Anchor: resultGrid (primary)
+         *
+         * Domain trace:
+         *   FRM-ALGO-004: FormulaTestVM -> test result display
+         *
+         * §36B Canonical Standard: Tier 1 upgrade
+         */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
             min-height: 100vh;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
-            margin-bottom: 20px;
+            margin-bottom: var(--uk-app-gap);
         }
 
         .card__header {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+            padding: 12px var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -60,11 +81,11 @@
         }
 
         .card__body {
-            padding: 16px;
+            padding: var(--uk-app-card-pad);
         }
 
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: var(--uk-app-gap);
         }
 
         .form-label {
@@ -75,26 +96,26 @@
         }
 
         .form-label .required {
-            color: #dc2626;
+            color: var(--uk-app-danger);
         }
 
         .form-input, .form-select {
             width: 100%;
             padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
         }
 
         .result-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 16px;
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap);
         }
 
         .result-box {
-            padding: 16px;
+            padding: var(--uk-app-card-pad);
             border-radius: 8px;
             text-align: center;
         }
@@ -108,18 +129,18 @@
         }
 
         .result-box--pass {
-            background: var(--success-bg);
-            border: 2px solid var(--success);
+            background: var(--uk-app-success-bg);
+            border: 2px solid var(--uk-app-success);
         }
 
         .result-box--fail {
-            background: var(--danger-bg);
-            border: 2px solid var(--danger);
+            background: var(--uk-app-danger-bg);
+            border: 2px solid var(--uk-app-danger);
         }
 
         .result-label {
             font-size: 12px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
             margin-bottom: 4px;
         }
 
@@ -131,7 +152,7 @@
         .log-list {
             background: #1e293b;
             color: #e2e8f0;
-            padding: 16px;
+            padding: var(--uk-app-card-pad);
             border-radius: 8px;
             font-family: 'Courier New', monospace;
             font-size: 13px;
@@ -152,12 +173,12 @@
         .action-bar {
             display: flex;
             justify-content: flex-end;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);
         }
 
         .btn {
             padding: 10px 20px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-weight: 500;
             cursor: pointer;
             border: none;
@@ -165,14 +186,14 @@
         }
 
         .btn--primary {
-            background: var(--primary);
+            background: var(--uk-app-primary);
             color: white;
         }
 
         .btn--outline {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
         }
 
         @media (max-width: 768px) {
@@ -183,17 +204,17 @@
     </style>
 </head>
 <body>
-<div class="container">
-    <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 24px;">Kiểm thử Công thức</h1>
+<div class="container" id="app" role="main" data-i18n-aria="FRM102_ARIA_APP">
+    <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 24px;" data-i18n="FRM102_2">Kiểm thử Công thức</h1>
 
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title">Công thức</h2>
+            <h2 class="card__title" data-i18n="FRM102_3">Công thức</h2>
         </div>
         <div class="card__body">
             <div class="form-group">
-                <label class="form-label">Chọn công thức <span class="required">*</span></label>
-                <select class="form-select">
+                <label class="form-label" data-i18n="FRM102_4">Chọn công thức <span class="required">*</span></label>
+                <select class="form-select" id="formula-select">
                     <option>#30 ROE</option>
                     <option>#17 DSO</option>
                     <option>#25 Gross Margin</option>
@@ -204,48 +225,46 @@
 
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title">Giá trị biến đầu vào</h2>
+            <h2 class="card__title" data-i18n="FRM102_5">Giá trị biến đầu vào</h2>
         </div>
         <div class="card__body">
             <div class="form-group">
-                <label class="form-label">LNST</label>
-                <input class="form-input" type="number" value="25000000000">
+                <label class="form-label" data-i18n="FRM102_15">LNST</label>
+                <input class="form-input" id="input-lnst" type="number" value="25000000000">
             </div>
             <div class="form-group">
-                <label class="form-label">VCSH</label>
-                <input class="form-input" type="number" value="200000000000">
+                <label class="form-label" data-i18n="FRM102_16">VCSH</label>
+                <input class="form-input" id="input-vcsh" type="number" value="200000000000">
             </div>
         </div>
     </div>
 
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title">Kết quả</h2>
+            <h2 class="card__title" data-i18n="FRM102_6">Kết quả</h2>
         </div>
         <div class="card__body">
             <div class="result-grid">
                 <div class="result-box result-box--actual">
-                    <div class="result-label">Thực tế</div>
-                    <div class="result-value">12.5%</div>
+                    <div class="result-label" data-i18n="FRM102_7">Thực tế</div>
+                    <div class="result-value" id="result-actual">12.5%</div>
                 </div>
                 <div class="result-box result-box--expected">
-                    <div class="result-label">Kỳ vọng</div>
-                    <div class="result-value">12.5%</div>
+                    <div class="result-label" data-i18n="FRM102_8">Kỳ vọng</div>
+                    <div class="result-value" id="result-expected">12.5%</div>
                 </div>
-                <div class="result-box result-box--pass">
-                    <div class="result-label">Trạng thái</div>
-                    <div class="result-value" style="color: var(--success);">PASS</div>
+                <div class="result-box result-box--pass" id="result-status-box">
+                    <div class="result-label" data-i18n="FRM102_9">Trạng thái</div>
+                    <div class="result-value" id="result-status" style="color: var(--uk-app-success);">PASS</div>
                 </div>
             </div>
 
-            <h3 style="font-size: 14px; margin-bottom: 12px;">Log tính toán</h3>
-            <div class="log-list">
+            <h3 style="font-size: 14px; margin-bottom: 12px;" data-i18n="FRM102_10">Log tính toán</h3>
+            <div class="log-list" id="calc-log">
                 <div class="log-entry"><span class="log-step">[STEP 1]</span> Get LNST = 25,000,000,000</div>
                 <div class="log-entry"><span class="log-step">[STEP 2]</span> Get VCSH = 200,000,000,000</div>
                 <div class="log-entry"><span class="log-step">[STEP 3]</span> Calculate ROE = LNST / VCSH</div>
-                <div class="log-entry"><span class="log-step">[STEP 4]</span> Calculate ROE = 25,000,000,000 /
-                    200,000,000,000
-                </div>
+                <div class="log-entry"><span class="log-step">[STEP 4]</span> Calculate ROE = 25,000,000,000 / 200,000,000,000</div>
                 <div class="log-entry"><span class="log-step">[STEP 5]</span> Multiply by 100 for percentage</div>
                 <div class="log-entry"><span class="log-result">[RESULT] ROE = 12.5%</span></div>
             </div>
@@ -253,9 +272,228 @@
     </div>
 
     <div class="action-bar">
-        <button class="btn btn--outline">Lưu test case</button>
-        <button class="btn btn--primary">Chạy thử</button>
+        <button class="btn btn--outline" id="btn-save-test" data-i18n="FRM102_11">Lưu test case</button>
+        <button class="btn btn--primary" id="btn-run-test" data-i18n="FRM102_12">Chạy thử</button>
     </div>
 </div>
+
+<script>
+/* ====================================================================
+ *  FRM-102 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource (MockService)
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N — Inline bundle (I18N-LOCAL-001)
+// ============================================================
+var i18nData = {
+    vi: {
+        "FRM102_1": "FRM-102 — Kiểm thử Công thức",
+        "FRM102_2": "Kiểm thử Công thức",
+        "FRM102_3": "Công thức",
+        "FRM102_4": "Chọn công thức *",
+        "FRM102_5": "Giá trị biến đầu vào",
+        "FRM102_6": "Kết quả",
+        "FRM102_7": "Thực tế",
+        "FRM102_8": "Kỳ vọng",
+        "FRM102_9": "Trạng thái",
+        "FRM102_10": "Log tính toán",
+        "FRM102_11": "Lưu test case",
+        "FRM102_12": "Chạy thử",
+        "FRM102_13": "PASS",
+        "FRM102_14": "FAIL",
+        "FRM102_15": "LNST",
+        "FRM102_16": "VCSH",
+        "FRM102_ARIA_APP": "Màn hình FRM-102 — Kiểm thử Công thức"
+    },
+    en: {
+        "FRM102_1": "FRM-102 — Formula Testing",
+        "FRM102_2": "Formula Testing",
+        "FRM102_3": "Formula",
+        "FRM102_4": "Select formula *",
+        "FRM102_5": "Input Variable Values",
+        "FRM102_6": "Results",
+        "FRM102_7": "Actual",
+        "FRM102_8": "Expected",
+        "FRM102_9": "Status",
+        "FRM102_10": "Calculation Log",
+        "FRM102_11": "Save test case",
+        "FRM102_12": "Run Test",
+        "FRM102_13": "PASS",
+        "FRM102_14": "FAIL",
+        "FRM102_15": "Net Profit",
+        "FRM102_16": "Equity",
+        "FRM102_ARIA_APP": "FRM-102 screen — Formula Testing"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    formulas: {
+        '#30': { name: 'ROE', expression: 'LNST / VCSH * 100', variables: ['LNST', 'VCSH'] },
+        '#17': { name: 'DSO', expression: '(AR / Revenue) * 365', variables: ['AR', 'Revenue'] },
+        '#25': { name: 'Gross Margin', expression: '(Revenue - COGS) / Revenue * 100', variables: ['Revenue', 'COGS'] }
+    },
+
+    runFormula: function(formulaId, variables) {
+        var formula = this.formulas[formulaId];
+        if (!formula) return null;
+
+        var lnst = variables.LNST || 0;
+        var vcsh = variables.VCSH || 1;
+        var result = (lnst / vcsh) * 100;
+
+        return {
+            actual: result.toFixed(2) + '%',
+            expected: '12.50%',
+            passed: Math.abs(result - 12.5) < 0.01,
+            logs: [
+                '[STEP 1] Get LNST = ' + lnst.toLocaleString(),
+                '[STEP 2] Get VCSH = ' + vcsh.toLocaleString(),
+                '[STEP 3] Calculate ' + formula.name + ' = ' + formula.expression,
+                '[STEP 4] Calculate ' + formula.name + ' = ' + lnst.toLocaleString() + ' / ' + vcsh.toLocaleString(),
+                '[STEP 5] Multiply by 100 for percentage',
+                '[RESULT] ' + formula.name + ' = ' + result.toFixed(2) + '%'
+            ]
+        };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showTestResult: function(result) {
+        alert((result.passed ? 'PASS' : 'FAIL') + ': Expected ' + result.expected + ', Got ' + result.actual);
+    },
+    showSaveConfirm: function() {
+        return confirm('Lưu test case này?');
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    runTest: function(formulaId, variables, callback) {
+        var result = DomainDataSource.runFormula(formulaId, variables);
+        callback(result);
+    },
+    saveTestCase: function(testCase, callback) {
+        console.log('Saving test case:', testCase);
+        callback({ success: true });
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    updateResultDisplay: function(result) {
+        var actualEl = document.getElementById('result-actual');
+        var expectedEl = document.getElementById('result-expected');
+        var statusEl = document.getElementById('result-status');
+        var statusBox = document.getElementById('result-status-box');
+        var logEl = document.getElementById('calc-log');
+
+        if (actualEl) actualEl.textContent = result.actual;
+        if (expectedEl) expectedEl.textContent = result.expected;
+
+        if (statusEl) {
+            statusEl.textContent = result.passed ? i18nGetText('FRM102_13') : i18nGetText('FRM102_14');
+            statusEl.style.color = result.passed ? 'var(--uk-app-success)' : 'var(--uk-app-danger)';
+        }
+        if (statusBox) {
+            statusBox.className = 'result-box ' + (result.passed ? 'result-box--pass' : 'result-box--fail');
+        }
+
+        if (logEl) {
+            logEl.innerHTML = result.logs.map(function(log) {
+                var cls = log.startsWith('[RESULT]') ? 'log-result' : 'log-step';
+                return '<div class="log-entry"><span class="' + cls + '">' + log + '</span></div>';
+            }).join('');
+        }
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentResult: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Run test
+        document.getElementById('btn-run-test').addEventListener('click', function() {
+            var formulaId = document.getElementById('formula-select').value;
+            var variables = {
+                LNST: parseFloat(document.getElementById('input-lnst').value) || 0,
+                VCSH: parseFloat(document.getElementById('input-vcsh').value) || 1
+            };
+
+            MockService.runTest(formulaId, variables, function(result) {
+                self.currentResult = result;
+                ComponentFactory.updateResultDisplay(result);
+                DialogService.showTestResult(result);
+            });
+        });
+
+        // Save test case
+        document.getElementById('btn-save-test').addEventListener('click', function() {
+            if (self.currentResult && DialogService.showSaveConfirm()) {
+                var testCase = {
+                    formulaId: document.getElementById('formula-select').value,
+                    variables: {
+                        LNST: document.getElementById('input-lnst').value,
+                        VCSH: document.getElementById('input-vcsh').value
+                    },
+                    result: self.currentResult
+                };
+                MockService.saveTestCase(testCase, function(resp) {
+                    if (resp.success) alert('Lưu test case thành công!');
+                });
+            }
+        });
+    }
+};
+
+// BOOT
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
 </body>
 </html>

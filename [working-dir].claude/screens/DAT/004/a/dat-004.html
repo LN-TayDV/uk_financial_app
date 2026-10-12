@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="DAT004_1">DAT-004 — Công nợ mở</title>
+    <style>
+        /*
+         * DAT-004 — Công nợ mở (Phải thu / Phải trả)
+         * Screen Type: S2 — AR/AP Management
+         * Pattern: SDL-B / T2 — Open items data
+         * Density: D2
+         * Anchor: openItemsGrid (primary)
+         *
+         * Domain trace:
+         *   ALGO-DAT004-001: getOpenItems -> openItemsGrid
+         *   ALGO-DAT004-004: importARAP -> importBtn
+         *   ALGO-DAT004-005: publishDraft -> publishBtn
+         *   ALGO-DAT004-006: getSummaryByBucket -> kpiStrip
+         *   ALGO-DAT004-007: computeAgingBucket -> bucketBadge
+         *   ALGO-DAT004-008: computeEarTag -> earTag (color)
+         *
+         * Bucket logic:
+         *   SoNgayQuaHan <= 0  -> CURRENT (green)
+         *   1-30              -> 1-30 (green)
+         *   31-60             -> 31-60 (yellow)
+         *   61-90             -> 61-90 (orange)
+         *   >90                -> >90 (red)
+         */
+        :root {
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--uk-app-gap-lg);
+        }
+
+        /* === Z-CMD: Header + Controls === */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--uk-app-gap-sm);
+            flex-wrap: wrap;
+            gap: var(--uk-app-gap-sm);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-sm);
+            flex-wrap: wrap;
+        }
+
+        .date-group {
+            display: flex;
+            align-items: center;
+            gap: var(--uk-app-gap-xs);
+        }
+
+        .date-label {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+            font-weight: 500;
+        }
+
+        /* Tab strip */
+        .tab-strip {
+            display: flex;
+            gap: 4px;
+            margin-bottom: var(--uk-app-gap);
+            background: var(--uk-app-surface-sunken);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 4px;
+            width: fit-content;
+        }
+
+        .tab {
+            height: 32px;
+            padding: 0 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--uk-app-text-muted);
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+        }
+
+        .tab:hover { background: var(--uk-app-surface); color: var(--uk-app-text); }
+
+        .tab.active {
+            background: var(--uk-app-surface);
+            color: var(--uk-app-primary);
+            font-weight: 600;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .tab-badge {
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: var(--uk-app-border);
+            color: var(--uk-app-text-muted);
+            margin-left: 6px;
+        }
+
+        .tab.active .tab-badge {
+            background: var(--uk-app-primary);
+            color: white;
+        }
+
+        /* === Buttons === */
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--primary:disabled { background: var(--uk-app-border); color: var(--uk-app-text-muted); cursor: not-allowed; }
+
+        .btn--outline { background: var(--uk-app-surface); color: var(--uk-app-text); border-color: var(--uk-app-border); }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+
+        .btn--danger { background: var(--uk-app-danger); color: white; }
+        .btn--danger:hover { background: #b91c1c; }
+
+        .btn--icon { padding: 0 10px; min-width: 36px; justify-content: center; }
+
+        .input, .select {
+            height: var(--uk-app-action-height);
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--uk-app-surface);
+        }
+        .input:focus, .select:focus { outline: none; border-color: var(--uk-app-primary); }
+
+        /* === Z-SUB: KPI Strip === */
+        .kpi-strip {
+            display: flex;
+            gap: var(--uk-app-gap);
+            margin-bottom: var(--uk-app-gap);
+        }
+
+        .kpi-card {
+            flex: 1;
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad) 20px;
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: 4px;
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--uk-app-text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kpi-value--danger { color: var(--uk-app-danger); }
+        .kpi-value--warning { color: var(--uk-app-warning); }
+        .kpi-value--success { color: var(--uk-app-success); }
+
+        .stale-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--uk-app-warning-bg);
+            color: var(--uk-app-warning);
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        /* === Z-WORK: Data Table === */
+        .card {
+            background: var(--uk-app-surface);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--uk-app-shadow-sm);
+        }
+
+        .card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+        }
+
+        .card__title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+        }
+
+        .card__actions {
+            display: flex;
+            gap: var(--uk-app-gap-xs);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--uk-app-text-muted);
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .data-table th:hover { color: var(--uk-app-text); }
+        .data-table th.sorted { color: var(--uk-app-primary); }
+        .data-table th.sorted::after { content: ' ↑'; }
+        .data-table th.sorted.desc::after { content: ' ↓'; }
+
+        .data-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--uk-app-border);
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: var(--uk-app-surface-sunken); }
+        .data-table tr.row--error td { background: #fff5f5; }
+        .data-table tr.row--error:hover td { background: #fee2e2; }
+
+        .cell--money { text-align: right; font-variant-numeric: tabular-nums; }
+
+        /* Bucket badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .badge--current  { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--1-30     { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+        .badge--31-60    { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+        .badge--61-90    { background: #fff7ed; color: #c2410c; }
+        .badge--90p      { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+
+        .row-error-icon { color: var(--uk-app-danger); font-size: 14px; margin-right: 4px; }
+
+        /* === States === */
+        .state-empty, .state-error {
+            text-align: center;
+            padding: 64px 24px;
+            color: var(--uk-app-text-muted);
+        }
+
+        .state-empty__icon, .state-error__icon { font-size: 48px; opacity: 0.2; margin-bottom: 12px; }
+        .state-empty__message { font-size: 14px; margin-bottom: 16px; }
+        .state-error__message { font-size: 14px; margin-bottom: 16px; color: var(--uk-app-danger); }
+
+        .skeleton-row td { padding: 10px 16px; }
+        .skeleton {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            border-radius: 4px;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-cell { height: 14px; }
+
+        /* Bucket legend */
+        .bucket-legend {
+            display: flex;
+            gap: var(--uk-app-gap);
+            padding: var(--uk-app-gap-sm) var(--uk-app-card-pad);
+            border-top: 1px solid var(--uk-app-border);
+            font-size: 12px;
+            color: var(--uk-app-text-muted);
+            flex-wrap: wrap;
+        }
+
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .data-table th:nth-child(3),
+            .data-table td:nth-child(3),
+            .data-table th:nth-child(4),
+            .data-table td:nth-child(4) { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: var(--uk-app-gap-sm); }
+            .section-header { flex-direction: column; align-items: flex-start; }
+            .kpi-strip { flex-direction: column; }
+            .data-table th:nth-child(5),
+            .data-table td:nth-child(5) { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app" role="main">
+
+    <!-- Z-CMD: Header + Controls -->
+    <div class="section-header">
+        <h1 class="section-title" data-i18n="DAT004_1">Công nợ mở</h1>
+        <div class="controls-row">
+            <div class="date-group">
+                <span class="date-label" data-i18n="DAT004_2">asOf:</span>
+                <input class="input" id="asOf-input" type="date" value="2026-06-30">
+            </div>
+            <button class="btn btn--outline" id="btn-import" type="button" data-i18n="DAT004_3">Import</button>
+            <button class="btn btn--outline" id="btn-preview" type="button" data-i18n="DAT004_4">Xem trước</button>
+            <button class="btn btn--primary" id="btn-publish" type="button" data-i18n="DAT004_5">Publish nháp</button>
+            <button class="btn btn--outline" id="btn-export-errors" type="button" data-i18n="DAT004_6">Xuất lỗi dòng</button>
+            <button class="btn btn--outline btn--icon" id="btn-open-apar" type="button" title="Mở APAR insight" data-i18n-title="DAT004_7">→</button>
+        </div>
+    </div>
+
+    <!-- Z-CMD: Tab strip — AR vs AP -->
+    <div class="tab-strip" role="tablist" aria-label="Loại công nợ">
+        <button class="tab active" id="tab-ar" role="tab" aria-selected="true" data-type="AR" type="button">
+            <span data-i18n="DAT004_8">Phải thu</span>
+            <span class="tab-badge" id="ar-count">0</span>
+        </button>
+        <button class="tab" id="tab-ap" role="tab" aria-selected="false" data-type="AP" type="button">
+            <span data-i18n="DAT004_9">Phải trả</span>
+            <span class="tab-badge" id="ap-count">0</span>
+        </button>
+    </div>
+
+    <!-- Z-SUB: KPI Strip -->
+    <div class="kpi-strip" id="kpi-strip" role="region" aria-label="Tổng quan KPI">
+        <div class="kpi-card" role="group">
+            <div class="kpi-label" data-i18n="DAT004_10">Tổng mở</div>
+            <div class="kpi-value" id="kpi-total">—</div>
+        </div>
+        <div class="kpi-card" role="group">
+            <div class="kpi-label" data-i18n="DAT004_11">Số dòng</div>
+            <div class="kpi-value" id="kpi-count">—</div>
+        </div>
+        <div class="kpi-card" role="group">
+            <div class="kpi-label" data-i18n="DAT004_12">Lỗi validate</div>
+            <div class="kpi-value" id="kpi-errors">—</div>
+        </div>
+    </div>
+
+    <!-- Z-WORK: Open Items Grid -->
+    <div class="card">
+        <div class="card__header">
+            <span class="card__title" id="grid-title" data-i18n="DAT004_13">Danh sách công nợ mở</span>
+            <span class="stale-badge" id="stale-badge" style="display:none">
+                ⚠️ <span data-i18n="DAT004_14">Dữ liệu cũ</span>
+            </span>
+        </div>
+        <div class="table-wrap" style="overflow-x:auto">
+            <table class="data-table" id="open-items-grid" aria-label="Danh sách công nợ mở">
+                <thead>
+                    <tr>
+                        <th scope="col" id="col-check"><input type="checkbox" id="select-all" aria-label="Chọn tất cả"></th>
+                        <th scope="col" data-sort="openItemId" class="sortable" data-i18n="DAT004_15">Mã HĐ</th>
+                        <th scope="col" data-sort="tenDoiTuong" class="sortable" data-i18n="DAT004_16">Đối tác</th>
+                        <th scope="col" data-sort="ngayPh" class="sortable" data-i18n="DAT004_17">Ngày PH</th>
+                        <th scope="col" data-sort="hanTra" class="sortable" data-i18n="DAT004_18">Hạn TT</th>
+                        <th scope="col" data-sort="soTienGoc" class="sortable" style="text-align:right" data-i18n="DAT004_19">Gốc</th>
+                        <th scope="col" data-sort="soTienConNo" class="sortable" style="text-align:right" data-i18n="DAT004_20">Còn nợ</th>
+                        <th scope="col" data-sort="soNgayQuaHan" class="sortable" style="text-align:right" data-i18n="DAT004_21">Quá hạn</th>
+                        <th scope="col" data-i18n="DAT004_22">Bucket</th>
+                    </tr>
+                </thead>
+                <tbody id="grid-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bucket legend -->
+        <div class="bucket-legend">
+            <span class="legend-item"><span class="badge badge--current">CURRENT</span> <span data-i18n="DAT004_23">Trong hạn</span></span>
+            <span class="legend-item"><span class="badge badge--1-30">1-30</span> <span>1–30d</span></span>
+            <span class="legend-item"><span class="badge badge--31-60">31-60</span> <span>31–60d</span></span>
+            <span class="legend-item"><span class="badge badge--61-90">61-90</span> <span>61–90d</span></span>
+            <span class="legend-item"><span class="badge badge--90p">&gt;90</span> <span>&gt;90d</span></span>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ====================================================================
+ *  DAT-004 — Công nợ mở (AR/AP Open Items)
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "DAT004_1": "Công nợ mở",
+        "DAT004_2": "asOf:",
+        "DAT004_3": "Import",
+        "DAT004_4": "Xem trước",
+        "DAT004_5": "Publish nháp",
+        "DAT004_6": "Xuất lỗi dòng",
+        "DAT004_7": "Mở APAR insight",
+        "DAT004_8": "Phải thu",
+        "DAT004_9": "Phải trả",
+        "DAT004_10": "Tổng mở",
+        "DAT004_11": "Số dòng",
+        "DAT004_12": "Lỗi validate",
+        "DAT004_13": "Danh sách công nợ mở",
+        "DAT004_14": "Dữ liệu cũ",
+        "DAT004_15": "Mã HĐ",
+        "DAT004_16": "Đối tác",
+        "DAT004_17": "Ngày PH",
+        "DAT004_18": "Hạn TT",
+        "DAT004_19": "Gốc",
+        "DAT004_20": "Còn nợ",
+        "DAT004_21": "Quá hạn (ngày)",
+        "DAT004_22": "Bucket",
+        "DAT004_23": "Trong hạn",
+        "DAT004_24": "Chưa có dữ liệu",
+        "DAT004_25": "Import để nạp dữ liệu",
+        "DAT004_26": "Đang tải...",
+        "DAT004_27": "Tải lại thất bại",
+        "DAT004_28": "Lỗi ngày"
+    },
+    en: {
+        "DAT004_1": "Open Balance",
+        "DAT004_2": "asOf:",
+        "DAT004_3": "Import",
+        "DAT004_4": "Preview",
+        "DAT004_5": "Publish Draft",
+        "DAT004_6": "Export Errors",
+        "DAT004_7": "Open APAR insight",
+        "DAT004_8": "Receivable",
+        "DAT004_9": "Payable",
+        "DAT004_10": "Total Open",
+        "DAT004_11": "Line Count",
+        "DAT004_12": "Validation Errors",
+        "DAT004_13": "Open Items List",
+        "DAT004_14": "Stale Data",
+        "DAT004_15": "Invoice #",
+        "DAT004_16": "Partner",
+        "DAT004_17": "Issue Date",
+        "DAT004_18": "Due Date",
+        "DAT004_19": "Principal",
+        "DAT004_20": "Balance",
+        "DAT004_21": "Overdue (days)",
+        "DAT004_22": "Bucket",
+        "DAT004_23": "Current",
+        "DAT004_24": "No data",
+        "DAT004_25": "Import to load data",
+        "DAT004_26": "Loading...",
+        "DAT004_27": "Failed to load",
+        "DAT004_28": "Date error"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// Based on OpenItemDTO from domain/design.md §4
+// ============================================================
+var DomainDataSource = {
+
+    // ALGO-DAT004-007: computeAgingBucket
+    // IF SoNgayQuaHan <= 0  -> CURRENT
+    //    SoNgayQuaHan <= 30  -> 1-30
+    //    SoNgayQuaHan <= 60  -> 31-60
+    //    SoNgayQuaHan <= 90  -> 61-90
+    //    ELSE                -> 90P
+    computeAgingBucket: function(soNgayQuaHan) {
+        if (soNgayQuaHan <= 0) return 'CURRENT';
+        if (soNgayQuaHan <= 30) return '1-30';
+        if (soNgayQuaHan <= 60) return '31-60';
+        if (soNgayQuaHan <= 90) return '61-90';
+        return '90P';
+    },
+
+    // ALGO-DAT004-008: computeEarTag
+    // IF SoNgayQuaHan <= 0  -> ON_TIME (green)
+    //    SoNgayQuaHan <= 30  -> WARNING (yellow)
+    //    ELSE                -> OVERDUE (red)
+    computeEarTag: function(soNgayQuaHan) {
+        if (soNgayQuaHan <= 0) return 'ON_TIME';
+        if (soNgayQuaHan <= 30) return 'WARNING';
+        return 'OVERDUE';
+    },
+
+    // Mock data — AR (Phải thu) records
+    _arItems: [
+        { openItemId: 'INV-AR-001', loaiCongNo: 'AR', maKhachHang: 'KH-001', tenDoiTuong: 'Công ty ABC', ngayPh: '2026-03-15', hanTra: '2026-04-15', soTienGoc: 500000000, soTienConNo: 500000000, soNgayQuaHan: 76, hasError: false },
+        { openItemId: 'INV-AR-002', loaiCongNo: 'AR', maKhachHang: 'KH-002', tenDoiTuong: 'Công ty XYZ', ngayPh: '2026-05-01', hanTra: '2026-06-01', soTienGoc: 300000000, soTienConNo: 300000000, soNgayQuaHan: 29, hasError: false },
+        { openItemId: 'INV-AR-003', loaiCongNo: 'AR', maKhachHang: 'KH-003', tenDoiTuong: 'Công ty DEF', ngayPh: '2026-06-10', hanTra: '2026-07-10', soTienGoc: 800000000, soTienConNo: 800000000, soNgayQuaHan: -20, hasError: false },
+        { openItemId: 'INV-AR-004', loaiCongNo: 'AR', maKhachHang: 'KH-004', tenDoiTuong: 'Công ty GHI', ngayPh: '2026-01-01', hanTra: '2026-02-01', soTienGoc: 200000000, soTienConNo: 200000000, soNgayQuaHan: 149, hasError: true },
+        { openItemId: 'INV-AR-005', loaiCongNo: 'AR', maKhachHang: 'KH-005', tenDoiTuong: 'Công ty JKL', ngayPh: '2026-06-20', hanTra: '2026-07-20', soTienGoc: 150000000, soTienConNo: 150000000, soNgayQuaHan: -10, hasError: false }
+    ],
+
+    // Mock data — AP (Phải trả) records
+    _apItems: [
+        { openItemId: 'INV-AP-001', loaiCongNo: 'AP', maKhachHang: 'NCC-001', tenDoiTuong: 'Nhà cung cấp A', ngayPh: '2026-02-01', hanTra: '2026-03-01', soTienGoc: 400000000, soTienConNo: 400000000, soNgayQuaHan: 121, hasError: false },
+        { openItemId: 'INV-AP-002', loaiCongNo: 'AP', maKhachHang: 'NCC-002', tenDoiTuong: 'Nhà cung cấp B', ngayPh: '2026-05-15', hanTra: '2026-06-15', soTienGoc: 250000000, soTienConNo: 250000000, soNgayQuaHan: 15, hasError: false },
+        { openItemId: 'INV-AP-003', loaiCongNo: 'AP', maKhachHang: 'NCC-003', tenDoiTuong: 'Nhà cung cấp C', ngayPh: '2026-04-01', hanTra: '2026-05-01', soTienGoc: 600000000, soTienConNo: 600000000, soNgayQuaHan: 60, hasError: false },
+        { openItemId: 'INV-AP-004', loaiCongNo: 'AP', maKhachHang: 'NCC-004', tenDoiTuong: 'Nhà cung cấp D', ngayPh: '2026-06-25', hanTra: '2026-07-25', soTienGoc: 180000000, soTienConNo: 180000000, soNgayQuaHan: -5, hasError: false },
+        { openItemId: 'INV-AP-005', loaiCongNo: 'AP', maKhachHang: 'NCC-005', tenDoiTuong: 'Nhà cung cấp E', ngayPh: '2026-01-15', hanTra: '2026-02-15', soTienGoc: 350000000, soTienConNo: 350000000, soNgayQuaHan: 135, hasError: true }
+    ],
+
+    getOpenItems: function(loaiCongNo) {
+        if (loaiCongNo === 'AR') return this._arItems;
+        return this._apItems;
+    },
+
+    getSummary: function(loaiCongNo) {
+        var items = this.getOpenItems(loaiCongNo);
+        var totalOutstanding = 0;
+        var errorCount = 0;
+        items.forEach(function(item) {
+            totalOutstanding += item.soTienConNo;
+            if (item.hasError) errorCount++;
+        });
+        return {
+            loaiCongNo: loaiCongNo,
+            itemCount: items.length,
+            totalOutstanding: totalOutstanding,
+            errorCount: errorCount
+        };
+    },
+
+    getARCount: function() { return this._arItems.length; },
+    getAPCount: function() { return this._apItems.length; }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showToast: function(message, type) {
+        console.log('Toast:', type, message);
+    },
+    navigateTo: function(screen, params) {
+        console.log('Navigate to:', screen, params);
+    },
+    showImport: function() {
+        alert(i18nGetText('DAT004_3') + ' — UC-DATA-04');
+    },
+    showPreview: function() {
+        alert(i18nGetText('DAT004_4') + ' — bucket preview');
+    },
+    showPublish: function() {
+        alert(i18nGetText('DAT004_5') + ' — UC-DATA-04');
+    },
+    showExportErrors: function() {
+        alert(i18nGetText('DAT004_6'));
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadOpenItems: function(loaiCongNo, asOf, callback) {
+        var self = this;
+        setTimeout(function() {
+            var data = {
+                loaiCongNo: loaiCongNo,
+                asOf: asOf,
+                items: DomainDataSource.getOpenItems(loaiCongNo),
+                summary: DomainDataSource.getSummary(loaiCongNo),
+                isStale: false
+            };
+            callback(data);
+        }, 600);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+
+    showLoading: function() {
+        var tbody = document.getElementById('grid-body');
+        tbody.innerHTML = '';
+        for (var i = 0; i < 5; i++) {
+            var tr = document.createElement('tr');
+            tr.className = 'skeleton-row';
+            tr.innerHTML = '<td><div class="skeleton skeleton-cell" style="width:16px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:100px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:140px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:80px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:90px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:90px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:60px"></div></td>' +
+                '<td><div class="skeleton skeleton-cell" style="width:70px"></div></td>';
+            tbody.appendChild(tr);
+        }
+    },
+
+    showEmpty: function() {
+        var tbody = document.getElementById('grid-body');
+        tbody.innerHTML = '<tr><td colspan="9">' +
+            '<div class="state-empty">' +
+            '<div class="state-empty__icon">📋</div>' +
+            '<div class="state-empty__message">' + i18nGetText('DAT004_24') + '</div>' +
+            '<div><button class="btn btn--primary" id="btn-import-empty">' + i18nGetText('DAT004_25') + '</button></div>' +
+            '</div></td></tr>';
+        document.getElementById('btn-import-empty').addEventListener('click', function() {
+            DialogService.showImport();
+        });
+    },
+
+    showError: function() {
+        var tbody = document.getElementById('grid-body');
+        tbody.innerHTML = '<tr><td colspan="9">' +
+            '<div class="state-error">' +
+            '<div class="state-error__icon">⚠️</div>' +
+            '<div class="state-error__message">' + i18nGetText('DAT004_27') + '</div>' +
+            '<div><button class="btn btn--outline" onclick="ScreenController._loadData()">Retry</button></div>' +
+            '</div></td></tr>';
+    },
+
+    renderKPIs: function(summary) {
+        // Tổng mở
+        var totalEl = document.getElementById('kpi-total');
+        var totalT = summary.totalOutstanding / 1e9;
+        totalEl.textContent = totalT.toFixed(1) + ' tỷ đ';
+
+        // Số dòng
+        document.getElementById('kpi-count').textContent = summary.itemCount;
+
+        // Lỗi
+        var errorsEl = document.getElementById('kpi-errors');
+        errorsEl.textContent = summary.errorCount;
+        errorsEl.className = 'kpi-value' + (summary.errorCount > 0 ? ' kpi-value--danger' : ' kpi-value--success');
+    },
+
+    renderTabCounts: function() {
+        document.getElementById('ar-count').textContent = DomainDataSource.getARCount();
+        document.getElementById('ap-count').textContent = DomainDataSource.getAPCount();
+    },
+
+    renderTable: function(items, loaiCongNo) {
+        var tbody = document.getElementById('grid-body');
+        tbody.innerHTML = '';
+
+        if (!items || items.length === 0) {
+            this.showEmpty();
+            return;
+        }
+
+        var self = this;
+        items.forEach(function(item) {
+            var tr = document.createElement('tr');
+            if (item.hasError) tr.classList.add('row--error');
+
+            // Bucket computation
+            var bucket = DomainDataSource.computeAgingBucket(item.soNgayQuaHan);
+            var earTag = DomainDataSource.computeEarTag(item.soNgayQuaHan);
+
+            // Format helpers
+            var fmtMoney = function(v) {
+                return v.toLocaleString('vi-VN');
+            };
+
+            var fmtDate = function(iso) {
+                if (!iso) return '—';
+                var d = new Date(iso);
+                return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth()+1)).slice(-2) + '/' + d.getFullYear();
+            };
+
+            var bucketBadgeClass = 'badge badge--' + bucket.toLowerCase().replace('p', 'p');
+            var overdueText = item.soNgayQuaHan > 0 ? item.soNgayQuaHan + 'd' : '—';
+            var overdueClass = item.soNgayQuaHan > 30 ? 'kpi-value--danger' : (item.soNgayQuaHan > 0 ? 'kpi-value--warning' : '');
+
+            var errorIcon = item.hasError ? '<span class="row-error-icon">🔴</span>' : '';
+
+            tr.innerHTML =
+                '<td><input type="checkbox" data-id="' + item.openItemId + '"></td>' +
+                '<td><strong>' + errorIcon + item.openItemId + '</strong></td>' +
+                '<td>' + item.tenDoiTuong + '</td>' +
+                '<td>' + fmtDate(item.ngayPh) + '</td>' +
+                '<td>' + fmtDate(item.hanTra) + '</td>' +
+                '<td class="cell--money">' + fmtMoney(item.soTienGoc) + '</td>' +
+                '<td class="cell--money"><strong>' + fmtMoney(item.soTienConNo) + '</strong></td>' +
+                '<td class="cell--money"><span class="' + overdueClass + '">' + overdueText + '</span></td>' +
+                '<td><span class="' + bucketBadgeClass + '">' + bucket + '</span></td>';
+
+            tbody.appendChild(tr);
+        });
+
+        // Update grid title
+        var title = loaiCongNo === 'AR' ? i18nGetText('DAT004_8') : i18nGetText('DAT004_9');
+        document.getElementById('grid-title').textContent = i18nGetText('DAT004_13') + ' — ' + title;
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// State machine from SPEC §9:
+// INITIAL → LOADING → LOADED → IMPORTING → IMPORT_RESULT → PUBLISHING → LOADED
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentLoai: 'AR',      // 'AR' or 'AP' — KEY: this changes on tab switch
+    currentAsOf: '2026-06-30',
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        ComponentFactory.renderTabCounts();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        ComponentFactory.showLoading();
+
+        MockService.loadOpenItems(this.currentLoai, this.currentAsOf, function(data) {
+            self.state = 'LOADED';
+            ComponentFactory.renderKPIs(data.summary);
+            ComponentFactory.renderTable(data.items, self.currentLoai);
+
+            // Show stale badge if needed
+            var staleBadge = document.getElementById('stale-badge');
+            if (staleBadge) staleBadge.style.display = data.isStale ? 'inline-flex' : 'none';
+        });
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Tab switching — CRITICAL: must reload data with new loaiCongNo
+        document.querySelectorAll('.tab[data-type]').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                var type = this.getAttribute('data-type');
+                if (type === self.currentLoai) return; // Same tab, no change
+
+                // Update active tab UI
+                document.querySelectorAll('.tab[data-type]').forEach(function(t) {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                this.classList.add('active');
+                this.setAttribute('aria-selected', 'true');
+
+                // KEY FIX: update currentLoai and reload
+                self.currentLoai = type;
+                self._loadData();
+            });
+        });
+
+        // asOf change
+        document.getElementById('asOf-input').addEventListener('change', function() {
+            self.currentAsOf = this.value;
+            self._loadData();
+        });
+
+        // Buttons
+        document.getElementById('btn-import').addEventListener('click', function() {
+            DialogService.showImport();
+        });
+
+        document.getElementById('btn-preview').addEventListener('click', function() {
+            DialogService.showPreview();
+        });
+
+        document.getElementById('btn-publish').addEventListener('click', function() {
+            DialogService.showPublish();
+        });
+
+        document.getElementById('btn-export-errors').addEventListener('click', function() {
+            DialogService.showExportErrors();
+        });
+
+        document.getElementById('btn-open-apar').addEventListener('click', function() {
+            var target = self.currentLoai === 'AR' ? 'APA-001' : 'APA-002';
+            DialogService.navigateTo(target, {});
+        });
+    }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
+</body>
+</html>

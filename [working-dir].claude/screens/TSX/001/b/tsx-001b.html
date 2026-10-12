@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSX-001b — Đa Tiền tệ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-success:#16a34a;--uk-app-danger:#dc2626;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-surface-sunken:#f8fafc;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-text-muted:#64748b;--uk-app-gap:15px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:900px;margin:0 auto;padding:var(--uk-app-gap)}
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:10px;overflow:hidden;margin-bottom:var(--uk-app-gap)}
+        .card__header{padding:12px 16px;border-bottom:1px solid var(--uk-app-border);font-size:14px;font-weight:600}
+        .data-table{width:100%;border-collapse:collapse}
+        .data-table th,.data-table td{padding:12px 16px;border-bottom:1px solid var(--uk-app-border);font-size:13px}
+        .data-table th{background:var(--uk-app-surface-sunken);font-size:11px;text-transform:uppercase;color:var(--uk-app-text-muted);text-align:left}
+        .data-table tr:last-child td{border-bottom:none}
+        .cell--money{text-align:right}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 style="font-size:20px;font-weight:700;margin-bottom:var(--uk-app-gap)">Đa Tiền tệ</h1>
+    <div class="card">
+        <div class="card__header">Số dư theo loại tiền</div>
+        <table class="data-table">
+            <thead><tr><th>Loại tiền</th><th>Số dư gốc</th><th style="text-align:right">Quy đổi (VNĐ)</th><th>Tỷ giá</th></tr></thead>
+            <tbody>
+                <tr><td><strong>VND</strong></td><td>154.23 tỷ</td><td class="cell--money">154,230,000,000 đ</td><td>1.00</td></tr>
+                <tr><td><strong>USD</strong></td><td>1,250,000</td><td class="cell--money">31,250,000,000 đ</td><td>25,000</td></tr>
+                <tr><td><strong>EUR</strong></td><td>85,000</td><td class="cell--money">2,380,000,000 đ</td><td>28,000</td></tr>
+                <tr><td><strong>JPY</strong></td><td>15,000,000</td><td class="cell--money">1,050,000,000 đ</td><td>70</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

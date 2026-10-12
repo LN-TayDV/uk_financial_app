@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="SEC002_1">SEC-002 — Chi tiết Chứng khoán</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-success:#16a34a;--uk-app-danger:#dc2626;--uk-app-warning:#d97706;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-surface-sunken:#f8fafc;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-text-muted:#64748b;--uk-app-radius-lg:10px;--uk-app-shadow-sm:0 1px 3px rgba(0,0,0,0.1);--uk-app-gap-sm:12px;--uk-app-gap:15px;--uk-app-action-height:36px;--uk-app-card-pad:16px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:1400px;margin:0 auto;padding:var(--uk-app-gap-lg)}
+        .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--uk-app-gap-sm);flex-wrap:wrap;gap:var(--uk-app-gap-sm)}
+        .section-title{font-size:20px;font-weight:700}
+        .btn{height:var(--uk-app-action-height);padding:0 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+        .btn--primary{background:var(--uk-app-primary);color:white}.btn--success{background:var(--uk-app-success);color:white}.btn--outline{background:var(--uk-app-surface);color:var(--uk-app-text);border-color:var(--uk-app-border)}
+
+        .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--uk-app-gap);margin-bottom:var(--uk-app-gap)}
+        .kpi-card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);padding:var(--uk-app-card-pad);box-shadow:var(--uk-app-shadow-sm);text-align:center}
+        .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--uk-app-text-muted);margin-bottom:6px}
+        .kpi-value{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+        .kpi-value--success{color:var(--uk-app-success)}.kpi-value--danger{color:var(--uk-app-danger)}
+
+        .tab-strip{display:flex;gap:4px;margin-bottom:var(--uk-app-gap);border-bottom:2px solid var(--uk-app-border)}
+        .tab-btn{padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--uk-app-text-muted);border-bottom:2px solid transparent;margin-bottom:-2px}
+        .tab-btn:hover{color:var(--uk-app-text)}.tab-btn.active{color:var(--uk-app-primary);border-bottom-color:var(--uk-app-primary)}
+        .tab-content{display:none}.tab-content.active{display:block}
+
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);overflow:hidden;box-shadow:var(--uk-app-shadow-sm);margin-bottom:var(--uk-app-gap)}
+        .card__header{padding:12px var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);font-size:14px;font-weight:600}
+
+        .chart-area{height:250px;display:flex;align-items:flex-end;justify-content:space-around;padding:var(--uk-app-gap);gap:4px}
+        .chart-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;max-width:40px}
+        .chart-bar{width:100%;border-radius:4px 4px 0 0;min-height:4px;transition:height 0.3s;background:var(--uk-app-primary)}
+
+        .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--uk-app-gap)}
+        .stat-item{text-align:center;padding:12px;background:var(--uk-app-surface-sunken);border-radius:6px}
+        .stat-value{font-size:18px;font-weight:700}.stat-label{font-size:11px;color:var(--uk-app-text-muted);margin-top:4px}
+
+        .event-list{display:flex;flex-direction:column}
+        .event-item{padding:12px 16px;border-bottom:1px solid var(--uk-app-border);display:flex;justify-content:space-between;align-items:center}
+        .event-item:last-child{border-bottom:none}
+        .event-date{font-size:12px;color:var(--uk-app-text-muted)}.event-desc{font-weight:500}
+        @media(max-width:1024px){.kpi-strip{grid-template-columns:repeat(2,1fr)}.stat-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.container{padding:var(--uk-app-gap-sm)}}
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="section-header">
+        <div>
+            <h1 class="section-title"><span id="sec-code">VNM</span> — <span id="sec-name">Vinamilk</span></h1>
+            <div style="font-size:12px;color:var(--uk-app-text-muted)">HOSE · Ngành: Thực phẩm</div>
+        </div>
+        <div style="display:flex;gap:var(--uk-app-gap-sm)">
+            <button class="btn btn--success" id="btn-watchlist">★ Thêm Watchlist</button>
+            <button class="btn btn--outline" id="btn-export">Xuất</button>
+        </div>
+    </div>
+
+    <div class="kpi-strip">
+        <div class="kpi-card"><div class="kpi-label" data-i18n="SEC002_2">Giá</div><div class="kpi-value" id="kpi-price">85,000</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="SEC002_3">Thay đổi</div><div class="kpi-value kpi-value--success" id="kpi-change">+0.59%</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="SEC002_4">Khối lượng</div><div class="kpi-value">2.5M</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="SEC002_5">Vốn hóa</div><div class="kpi-value">189.5K tỷ</div></div>
+    </div>
+
+    <div class="tab-strip">
+        <button class="tab-btn active" data-tab="overview" data-i18n="SEC002_6">Tổng quan</button>
+        <button class="tab-btn" data-tab="chart" data-i18n="SEC002_7">Biểu đồ</button>
+        <button class="tab-btn" data-tab="stats" data-i18n="SEC002_8">Thống kê</button>
+        <button class="tab-btn" data-tab="events" data-i18n="SEC002_9">Sự kiện DN</button>
+    </div>
+
+    <div class="tab-content active" id="tab-overview">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--uk-app-gap)">
+            <div class="card">
+                <div class="card__header">Chỉ số cơ bản</div>
+                <div style="padding:var(--uk-app-card-pad)">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div class="stat-item"><div class="stat-value">12.3</div><div class="stat-label">P/E</div></div>
+                        <div class="stat-item"><div class="stat-value">4.2</div><div class="stat-label">P/B</div></div>
+                        <div class="stat-item"><div class="stat-value">18.5%</div><div class="stat-label">ROE</div></div>
+                        <div class="stat-item"><div class="stat-value">3.2%</div><div class="stat-label">Div Yield</div></div>
+                        <div class="stat-item"><div class="stat-value">1.12</div><div class="stat-label">Beta</div></div>
+                        <div class="stat-item"><div class="stat-value">82,500</div><div class="stat-label">52W Low</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card__header">Khối lượng giao dịch</div>
+                <div style="padding:var(--uk-app-card-pad)">
+                    <div class="chart-area" id="volume-chart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-chart">
+        <div class="card">
+            <div class="card__header">Giá 6 tháng</div>
+            <div class="chart-area" id="price-chart"></div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-stats">
+        <div class="card">
+            <div class="card__header">Thống kê đầy đủ</div>
+            <div style="padding:var(--uk-app-card-pad)">
+                <div class="stat-grid">
+                    <div class="stat-item"><div class="stat-value">85,000</div><div class="stat-label">Giá hiện tại</div></div>
+                    <div class="stat-item"><div class="stat-value">92,000</div><div class="stat-label">52W High</div></div>
+                    <div class="stat-item"><div class="stat-value">82,500</div><div class="stat-label">52W Low</div></div>
+                    <div class="stat-item"><div class="stat-value">1.12</div><div class="stat-label">Beta</div></div>
+                    <div class="stat-item"><div class="stat-value">189.5K</div><div class="stat-label">Mkt Cap (tỷ)</div></div>
+                    <div class="stat-item"><div class="stat-value">2.5M</div><div class="stat-label">Avg Vol</div></div>
+                    <div class="stat-item"><div class="stat-value">2.23B</div><div class="stat-label">Shares Out</div></div>
+                    <div class="stat-item"><div class="stat-value">22.8%</div><div class="stat-label">Foreign Own</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-events">
+        <div class="card">
+            <div class="card__header">Sự kiện Doanh nghiệp</div>
+            <div class="event-list" id="event-list"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+var DialogService={showToast:function(m){console.log('Toast:',m);}};
+
+var ComponentFactory={
+    renderVolumeChart:function(){
+        var c=document.getElementById('volume-chart');c.innerHTML='';
+        [2.5,3.2,1.8,2.1,2.8,3.5,2.2,2.9,3.1,2.4].forEach(function(v){
+            var col=document.createElement('div');col.className='chart-col';
+            col.innerHTML='<div class="chart-bar" style="height:'+(v/3.5*200)+'px"></div><div style="font-size:10px;color:var(--uk-app-text-muted)">'+v+'M</div>';
+            c.appendChild(col);
+        });
+    },
+    renderPriceChart:function(){
+        var c=document.getElementById('price-chart');c.innerHTML='';
+        [78,82,80,85,88,92,88,85,82,84,83,85].forEach(function(p,i){
+            var col=document.createElement('div');col.className='chart-col';
+            col.innerHTML='<div class="chart-bar" style="height:'+(p/92*200)+'px"></div><div style="font-size:10px;color:var(--uk-app-text-muted)">T'+(i+1)+'</div>';
+            c.appendChild(col);
+        });
+    },
+    renderEvents:function(){
+        var l=document.getElementById('event-list');l.innerHTML='';
+        [{d:'2026-08-15',e:'Ngày giao dịch không hưởng quyền cổ tức'},{d:'2026-07-20',e:'Công bố BCTC Q2/2026'},{d:'2026-06-10',e:'ĐHĐCĐ thường niên 2026'}].forEach(function(x){
+            var item=document.createElement('div');item.className='event-item';
+            item.innerHTML='<div><div class="event-desc">'+x.e+'</div></div><div class="event-date">'+x.d+'</div>';
+            l.appendChild(item);
+        });
+    }
+};
+
+var ScreenController={currentTab:'overview',init:function(){this._bindEvents();this._renderAll();},_renderAll:function(){
+    if(this.currentTab==='overview')ComponentFactory.renderVolumeChart();
+    else if(this.currentTab==='chart')ComponentFactory.renderPriceChart();
+    else if(this.currentTab==='events')ComponentFactory.renderEvents();
+},_bindEvents:function(){
+    var self=this;
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){
+        var tab=this.getAttribute('data-tab');
+        if(tab===self.currentTab)return;
+        document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});this.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active');});
+        document.getElementById('tab-'+tab).classList.add('active');
+        self.currentTab=tab;self._renderAll();
+    });});
+    document.getElementById('btn-watchlist').addEventListener('click',function(){DialogService.showToast('Thêm vào Watchlist...');});
+    document.getElementById('btn-export').addEventListener('click',function(){DialogService.showToast('Xuất báo cáo...');});
+}};
+document.addEventListener('DOMContentLoaded',function(){ScreenController.init();});
+</script>
+</body>
+</html>

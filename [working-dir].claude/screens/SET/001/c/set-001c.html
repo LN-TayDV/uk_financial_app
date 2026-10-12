@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SET-001c — Thông báo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-gap:15px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:700px;margin:0 auto;padding:var(--uk-app-gap)}
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:10px;padding:20px;margin-bottom:var(--uk-app-gap)}
+        .toggle-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--uk-app-border)}
+        .toggle-item:last-child{border-bottom:none}
+        .toggle-label{font-size:14px;font-weight:500}.toggle-desc{font-size:12px;color:#64748b;margin-top:4px}
+        .toggle-switch{width:44px;height:24px;background:#e2e8f0;border-radius:12px;position:relative;cursor:pointer}
+        .toggle-switch.active{background:#2563eb}.toggle-switch::after{content:'';position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:2px;left:2px;transition:0.2s}
+        .toggle-switch.active::after{left:22px}
+        .btn{height:40px;padding:0 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit}
+        .btn--primary{background:var(--uk-app-primary);color:white}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 style="font-size:20px;font-weight:700;margin-bottom:var(--uk-app-gap)">Cài đặt thông báo</h1>
+    <div class="card">
+        <div class="toggle-item"><div><div class="toggle-label">Thông báo email</div><div class="toggle-desc">Nhận thông báo qua email</div></div><div class="toggle-switch active" onclick="this.classList.toggle('active')"></div></div>
+        <div class="toggle-item"><div><div class="toggle-label">SMS</div><div class="toggle-desc">Gửi SMS cho sự kiện quan trọng</div></div><div class="toggle-switch active" onclick="this.classList.toggle('active')"></div></div>
+        <div class="toggle-item"><div><div class="toggle-label">Thông báo ứng dụng</div><div class="toggle-desc">Hiển thị thông báo trong ứng dụng</div></div><div class="toggle-switch active" onclick="this.classList.toggle('active')"></div></div>
+        <div class="toggle-item"><div><div class="toggle-label">Báo cáo tuần</div><div class="toggle-desc">Gửi báo cáo tóm tắt hàng tuần</div></div><div class="toggle-switch" onclick="this.classList.toggle('active')"></div></div>
+    </div>
+    <button class="btn btn--primary" onclick="save()">Lưu thay đổi</button>
+</div>
+<script>function save(){console.log('Lưu thông báo...');}</script>
+</body>
+</html>

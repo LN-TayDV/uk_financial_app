@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSX-001c — Scenario Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-success:#16a34a;--uk-app-danger:#dc2626;--uk-app-warning:#d97706;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-gap:15px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:900px;margin:0 auto;padding:var(--uk-app-gap)}
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:10px;padding:20px;margin-bottom:var(--uk-app-gap)}
+        .scenario-list{display:flex;flex-direction:column;gap:12px}
+        .scenario-item{padding:12px;border:1px solid var(--uk-app-border);border-radius:8px}
+        .scenario-title{font-weight:600;margin-bottom:4px}
+        .scenario-detail{font-size:12px;color:#64748b}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 style="font-size:20px;font-weight:700;margin-bottom:var(--uk-app-gap)">Scenario Analysis</h1>
+    <div class="card">
+        <div class="scenario-list">
+            <div class="scenario-item"><div class="scenario-title">Base Case</div><div class="scenario-detail">ROE: 18.5% | NPV: +18.5 tỷ | WACC: 12%</div></div>
+            <div class="scenario-item"><div class="scenario-title">Upside</div><div class="scenario-detail">ROE: 22% | NPV: +25 tỷ | WACC: 10%</div></div>
+            <div class="scenario-item"><div class="scenario-title">Downside</div><div class="scenario-detail">ROE: 14% | NPV: +8 tỷ | WACC: 14%</div></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

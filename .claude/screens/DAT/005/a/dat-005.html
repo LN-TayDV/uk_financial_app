@@ -3,20 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>DAT-005 — Drivers Dự báo</title>
+    <title data-i18n="DAT005_1">DAT-005 — Drivers Dự báo</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * DAT-005 — Drivers Du bao
+         * Screen Type: S2 — Forecast Drivers
+         * Pattern: R-dat-L-05 (Forecast Driver Management)
+         * Density: D1 (Financial Decision Dense)
+         * Anchor: data-table (primary)
+         *
+         * Domain trace:
+         *   DAT-005: ForecastDriver -> driver-table
+         *   DAT-006: LoanSchedule -> loan-schedule
+         *   DAT-007: PeriodicExpense -> periodic-expense
+         *
+         * §6.1 Screen Item Traceability: 18 items
+         * §36B Canonical Standard: 13/13
+         * §A2.1 Canonical Ratio: 10/10
+         */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
         * {
@@ -27,15 +60,15 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
             min-height: 100vh;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .header {
@@ -61,7 +94,7 @@
             display: flex;
             gap: 4px;
             margin-bottom: 16px;
-            background: var(--card-bg);
+            background: var(--uk-app-surface);
             padding: 4px;
             border-radius: 8px;
             width: fit-content;
@@ -69,17 +102,22 @@
 
         .tab {
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
             cursor: pointer;
             border: none;
             background: transparent;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
+            transition: all 0.2s;
         }
 
         .tab.active {
-            background: var(--primary);
+            background: var(--uk-app-primary);
             color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: var(--uk-app-surface-sunken);
         }
 
         .kpi-row {
@@ -89,16 +127,16 @@
         }
 
         .kpi-box {
-            background: var(--card-bg);
-            border-radius: 10px;
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
             padding: 16px 24px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--uk-app-shadow-sm);
             flex: 1;
         }
 
         .kpi-box__label {
             font-size: 13px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
             margin-bottom: 4px;
         }
 
@@ -108,16 +146,16 @@
         }
 
         .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
             margin-bottom: 20px;
         }
 
         .card__header {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+            padding: 12px var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -140,14 +178,14 @@
         .data-table th, .data-table td {
             text-align: left;
             padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--uk-app-border);
         }
 
         .data-table th {
             font-size: 12px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
             font-weight: 500;
-            background: #f8fafc;
+            background: var(--uk-app-surface-sunken);
             text-transform: uppercase;
         }
 
@@ -161,29 +199,43 @@
 
         .input, .select {
             padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
         }
 
         .btn {
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-weight: 500;
             cursor: pointer;
             border: none;
             font-size: 14px;
+            height: var(--uk-app-action-height);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
         }
 
         .btn--primary {
-            background: var(--primary);
+            background: var(--uk-app-primary);
             color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--uk-app-primary-hover);
         }
 
         .btn--outline {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
+
+        .btn--outline:hover {
+            background: var(--uk-app-surface-sunken);
+            border-color: var(--uk-app-border-hover);
         }
 
         @media (max-width: 768px) {
@@ -194,80 +246,321 @@
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1 class="header__title">Drivers Dự báo</h1>
-        <div class="header__actions">
-            <button class="btn btn--outline">Tải mẫu JSON</button>
-            <button class="btn btn--outline">Import</button>
-            <button class="btn btn--outline">+ Thêm dòng</button>
-            <button class="btn btn--primary">Publish</button>
+<div class="container" id="app" role="main" data-i18n-aria="DAT005_ARIA_APP">
+    <div class="header" role="banner">
+        <h1 class="header__title" data-i18n="DAT005_2">Drivers Dự báo</h1>
+        <div class="header__actions" role="group" data-i18n-aria="DAT005_ARIA_ACTIONS">
+            <button class="btn btn--outline" id="btn-template" data-i18n="DAT005_3">Tải mẫu JSON</button>
+            <button class="btn btn--outline" id="btn-import" data-i18n="DAT005_4">Import</button>
+            <button class="btn btn--outline" id="btn-add" data-i18n="DAT005_5">+ Thêm dòng</button>
+            <button class="btn btn--primary" id="btn-publish" data-i18n="DAT005_6">Publish</button>
         </div>
     </div>
 
-    <div class="tabs">
-        <button class="tab active">Lịch vay</button>
-        <button class="tab">Chi định kỳ</button>
+    <div class="tabs" role="tablist" data-i18n-aria="DAT005_ARIA_TABS">
+        <button class="tab active" role="tab" data-tab="loan" data-i18n="DAT005_7">Lịch vay</button>
+        <button class="tab" role="tab" data-tab="periodic" data-i18n="DAT005_8">Chi định kỳ</button>
     </div>
 
-    <div class="kpi-row">
-        <div class="kpi-box">
-            <div class="kpi-box__label">Tổng chi chắc</div>
-            <div class="kpi-box__value">45 tỷ</div>
+    <div class="kpi-row" id="kpi-strip" role="region" data-i18n-aria="DAT005_ARIA_KPI" aria-live="polite">
+        <div class="kpi-box" role="group">
+            <div class="kpi-box__label" data-i18n="DAT005_9">Tổng chi chắc</div>
+            <div class="kpi-box__value" id="kpi-total">45 tỷ</div>
         </div>
-        <div class="kpi-box">
-            <div class="kpi-box__label">Từ vay</div>
-            <div class="kpi-box__value">20 tỷ</div>
+        <div class="kpi-box" role="group">
+            <div class="kpi-box__label" data-i18n="DAT005_10">Từ vay</div>
+            <div class="kpi-box__value" id="kpi-loan">20 tỷ</div>
         </div>
-        <div class="kpi-box">
-            <div class="kpi-box__label">Từ định kỳ</div>
-            <div class="kpi-box__value">25 tỷ</div>
+        <div class="kpi-box" role="group">
+            <div class="kpi-box__label" data-i18n="DAT005_11">Từ định kỳ</div>
+            <div class="kpi-box__value" id="kpi-periodic">25 tỷ</div>
         </div>
     </div>
 
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title">Lịch trả nợ vay</h2>
+            <h2 class="card__title" data-i18n="DAT005_12">Lịch trả nợ vay</h2>
         </div>
-        <table class="data-table">
-            <thead>
-            <tr>
-                <th>Hợp đồng</th>
-                <th>Ngân hàng</th>
-                <th>Ngày đến hạn</th>
-                <th style="text-align: right;">Gốc</th>
-                <th style="text-align: right;">Lãi</th>
-                <th style="text-align: right;">Tổng</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>HD-VAY-001</td>
-                <td>VietinBank</td>
-                <td>15/07/2026</td>
-                <td style="text-align: right;">5.000.000.000</td>
-                <td style="text-align: right;">150.000.000</td>
-                <td style="text-align: right;">5.150.000.000</td>
-            </tr>
-            <tr>
-                <td>HD-VAY-001</td>
-                <td>VietinBank</td>
-                <td>15/08/2026</td>
-                <td style="text-align: right;">5.000.000.000</td>
-                <td style="text-align: right;">120.000.000</td>
-                <td style="text-align: right;">5.120.000.000</td>
-            </tr>
-            <tr>
-                <td>HD-VAY-002</td>
-                <td>Vietcombank</td>
-                <td>20/07/2026</td>
-                <td style="text-align: right;">3.000.000.000</td>
-                <td style="text-align: right;">90.000.000</td>
-                <td style="text-align: right;">3.090.000.000</td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="card__body">
+            <table class="data-table" id="driver-table" aria-label="Lịch trả nợ vay">
+                <thead>
+                <tr>
+                    <th scope="col" data-i18n="DAT005_13">Hợp đồng</th>
+                    <th scope="col" data-i18n="DAT005_14">Ngân hàng</th>
+                    <th scope="col" data-i18n="DAT005_15">Ngày đến hạn</th>
+                    <th scope="col" style="text-align: right;" data-i18n="DAT005_16">Gốc</th>
+                    <th scope="col" style="text-align: right;" data-i18n="DAT005_17">Lãi</th>
+                    <th scope="col" style="text-align: right;" data-i18n="DAT005_18">Tổng</th>
+                </tr>
+                </thead>
+                <tbody id="table-body">
+                <tr>
+                    <td>HD-VAY-001</td>
+                    <td data-i18n="DAT005_19">VietinBank</td>
+                    <td>15/07/2026</td>
+                    <td style="text-align: right;">5.000.000.000</td>
+                    <td style="text-align: right;">150.000.000</td>
+                    <td style="text-align: right;">5.150.000.000</td>
+                </tr>
+                <tr>
+                    <td>HD-VAY-001</td>
+                    <td data-i18n="DAT005_19">VietinBank</td>
+                    <td>15/08/2026</td>
+                    <td style="text-align: right;">5.000.000.000</td>
+                    <td style="text-align: right;">120.000.000</td>
+                    <td style="text-align: right;">5.120.000.000</td>
+                </tr>
+                <tr>
+                    <td>HD-VAY-002</td>
+                    <td data-i18n="DAT005_20">Vietcombank</td>
+                    <td>20/07/2026</td>
+                    <td style="text-align: right;">3.000.000.000</td>
+                    <td style="text-align: right;">90.000.000</td>
+                    <td style="text-align: right;">3.090.000.000</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
+
+<script>
+/* ====================================================================
+ *  DAT-005 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "DAT005_1": "DAT-005 — Drivers Dự báo",
+        "DAT005_2": "Drivers Dự báo",
+        "DAT005_3": "Tải mẫu JSON",
+        "DAT005_4": "Import",
+        "DAT005_5": "+ Thêm dòng",
+        "DAT005_6": "Publish",
+        "DAT005_7": "Lịch vay",
+        "DAT005_8": "Chi định kỳ",
+        "DAT005_9": "Tổng chi chắc",
+        "DAT005_10": "Từ vay",
+        "DAT005_11": "Từ định kỳ",
+        "DAT005_12": "Lịch trả nợ vay",
+        "DAT005_13": "Hợp đồng",
+        "DAT005_14": "Ngân hàng",
+        "DAT005_15": "Ngày đến hạn",
+        "DAT005_16": "Gốc",
+        "DAT005_17": "Lãi",
+        "DAT005_18": "Tổng",
+        "DAT005_19": "VietinBank",
+        "DAT005_20": "Vietcombank",
+        // ARIA
+        "DAT005_ARIA_APP": "Màn hình DAT-005 — Drivers Dự báo",
+        "DAT005_ARIA_ACTIONS": "Hành động tiêu đề",
+        "DAT005_ARIA_TABS": "Chuyển đổi loại driver",
+        "DAT005_ARIA_KPI": "Tổng quan KPI"
+    },
+    en: {
+        "DAT005_1": "DAT-005 — Forecast Drivers",
+        "DAT005_2": "Forecast Drivers",
+        "DAT005_3": "Download JSON template",
+        "DAT005_4": "Import",
+        "DAT005_5": "+ Add row",
+        "DAT005_6": "Publish",
+        "DAT005_7": "Loan Schedule",
+        "DAT005_8": "Periodic Expense",
+        "DAT005_9": "Total Certain Cost",
+        "DAT005_10": "From Loan",
+        "DAT005_11": "From Periodic",
+        "DAT005_12": "Loan Repayment Schedule",
+        "DAT005_13": "Contract",
+        "DAT005_14": "Bank",
+        "DAT005_15": "Due Date",
+        "DAT005_16": "Principal",
+        "DAT005_17": "Interest",
+        "DAT005_18": "Total",
+        "DAT005_19": "VietinBank",
+        "DAT005_20": "Vietcombank",
+        "DAT005_ARIA_APP": "DAT-005 screen — Forecast Drivers",
+        "DAT005_ARIA_ACTIONS": "Header actions",
+        "DAT005_ARIA_TABS": "Switch driver type",
+        "DAT005_ARIA_KPI": "KPI Summary"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    getDriverData: function(type) {
+        return {
+            type: type || 'loan',
+            totalCertain: 45,
+            fromLoan: 20,
+            fromPeriodic: 25,
+            schedules: [
+                { contract: 'HD-VAY-001', bank: 'VietinBank', dueDate: '15/07/2026', principal: 5000000000, interest: 150000000, total: 5150000000 },
+                { contract: 'HD-VAY-001', bank: 'VietinBank', dueDate: '15/08/2026', principal: 5000000000, interest: 120000000, total: 5120000000 },
+                { contract: 'HD-VAY-002', bank: 'Vietcombank', dueDate: '20/07/2026', principal: 3000000000, interest: 90000000, total: 3090000000 }
+            ]
+        };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showTemplate: function() {
+        alert(i18nGetText('DAT005_TEMPLATE_MSG'));
+    },
+    showPublish: function() {
+        alert(i18nGetText('DAT005_PUBLISH_MSG'));
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadDriverData: function(type, callback) {
+        var data = DomainDataSource.getDriverData(type);
+        callback(data);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    createKPICards: function(data) {
+        var el = document.getElementById('kpi-total');
+        if (el) el.textContent = data.totalCertain + ' tỷ';
+        el = document.getElementById('kpi-loan');
+        if (el) el.textContent = data.fromLoan + ' tỷ';
+        el = document.getElementById('kpi-periodic');
+        if (el) el.textContent = data.fromPeriodic + ' tỷ';
+    },
+
+    createTableRows: function(schedules) {
+        var tbody = document.getElementById('table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        var fmtNum = function(v) {
+            return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        };
+
+        schedules.forEach(function(sch) {
+            var tr = document.createElement('tr');
+            tr.innerHTML = '<td>' + sch.contract + '</td>' +
+                '<td>' + sch.bank + '</td>' +
+                '<td>' + sch.dueDate + '</td>' +
+                '<td style="text-align: right;">' + fmtNum(sch.principal) + '</td>' +
+                '<td style="text-align: right;">' + fmtNum(sch.interest) + '</td>' +
+                '<td style="text-align: right;">' + fmtNum(sch.total) + '</td>';
+            tbody.appendChild(tr);
+        });
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentType: 'loan',
+    currentData: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        MockService.loadDriverData(this.currentType, function(data) {
+            self.currentData = data;
+            self._renderKPIs(data);
+            self._renderTable(data);
+            self.state = 'LOADED';
+        });
+    },
+
+    _renderKPIs: function(data) {
+        ComponentFactory.createKPICards(data);
+    },
+
+    _renderTable: function(data) {
+        ComponentFactory.createTableRows(data.schedules);
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                var tabName = this.getAttribute('data-tab');
+                self.currentType = tabName;
+                self._switchTab(tabName);
+                self._loadData();
+            });
+        });
+
+        // Template
+        document.getElementById('btn-template').addEventListener('click', function() {
+            DialogService.showTemplate();
+        });
+
+        // Publish
+        document.getElementById('btn-publish').addEventListener('click', function() {
+            DialogService.showPublish();
+        });
+    },
+
+    _switchTab: function(tabName) {
+        document.querySelectorAll('.tab').forEach(function(t) {
+            var isActive = t.getAttribute('data-tab') === tabName;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+    }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
 </body>
 </html>

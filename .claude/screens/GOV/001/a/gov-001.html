@@ -3,48 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>GOV-001 — Chốt số kỳ</title>
+    <title data-i18n="GOV001_1">GOV-001 — Chốt số kỳ</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * GOV-001 — Chot so ky
+         * Screen Type: S1 — Approval (Period Certification)
+         * Pattern: R-fin-A-01 (Certification Workflow)
+         * Density: D1 (Decision Support Dense)
+         * Anchor: certificationChecklist (primary)
+         *
+         * Domain trace:
+         *   GOV-ALGO-001: CertificationVM -> certification workflow
+         *   GOV-ALGO-002: AuditTrailVM -> audit trail display
+         *
+         * §36B Canonical Standard: Tier 1 upgrade
+         */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --warning: #d97706;
-            --warning-bg: #fef3c7;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
             min-height: 100vh;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
+            margin-bottom: var(--uk-app-gap-lg);
             flex-wrap: wrap;
-            gap: 16px;
+            gap: var(--uk-app-gap);
         }
 
         .header__title {
@@ -60,20 +81,20 @@
         }
 
         .badge--success {
-            background: var(--success-bg);
-            color: var(--success);
+            background: var(--uk-app-success-bg);
+            color: var(--uk-app-success);
         }
 
         .badge--warning {
-            background: var(--warning-bg);
-            color: var(--warning);
+            background: var(--uk-app-warning-bg);
+            color: var(--uk-app-warning);
         }
 
         .tabs {
             display: flex;
             gap: 4px;
-            margin-bottom: 20px;
-            background: var(--card-bg);
+            margin-bottom: var(--uk-app-gap);
+            background: var(--uk-app-surface);
             padding: 4px;
             border-radius: 8px;
             width: fit-content;
@@ -81,30 +102,30 @@
 
         .tab {
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
             cursor: pointer;
             border: none;
             background: transparent;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
         }
 
         .tab.active {
-            background: var(--primary);
+            background: var(--uk-app-primary);
             color: white;
         }
 
         .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
-            margin-bottom: 20px;
+            margin-bottom: var(--uk-app-gap);
         }
 
         .card__header {
             padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--uk-app-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -121,15 +142,15 @@
 
         .status-row {
             display: flex;
-            gap: 24px;
-            margin-bottom: 20px;
+            gap: var(--uk-app-gap-lg);
+            margin-bottom: var(--uk-app-gap);
             align-items: center;
         }
 
         .status-item {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: var(--uk-app-gap-xs);
         }
 
         .status-dot {
@@ -139,25 +160,25 @@
         }
 
         .status-dot--certified {
-            background: var(--success);
+            background: var(--uk-app-success);
         }
 
         .status-dot--draft {
-            background: var(--warning);
+            background: var(--uk-app-warning);
         }
 
         .checklist {
-            border: 1px solid var(--border);
+            border: 1px solid var(--uk-app-border);
             border-radius: 8px;
-            padding: 16px;
+            padding: var(--uk-app-card-pad);
         }
 
         .checklist-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border);
+            gap: var(--uk-app-gap-sm);
+            padding: var(--uk-app-gap-xs) 0;
+            border-bottom: 1px solid var(--uk-app-border);
         }
 
         .checklist-item:last-child {
@@ -167,13 +188,13 @@
         .checklist-item input[type="checkbox"] {
             width: 18px;
             height: 18px;
-            accent-color: var(--primary);
+            accent-color: var(--uk-app-primary);
         }
 
         .kpi-preview {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);
         }
 
         .kpi-chip {
@@ -184,25 +205,25 @@
         }
 
         .kpi-chip strong {
-            color: var(--primary);
+            color: var(--uk-app-primary);
         }
 
         .source-info {
             display: flex;
-            gap: 16px;
+            gap: var(--uk-app-gap-sm);
             font-size: 13px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
         }
 
         .action-bar {
             display: flex;
             justify-content: flex-end;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);
         }
 
         .btn {
             padding: 10px 20px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-weight: 500;
             cursor: pointer;
             border: none;
@@ -210,18 +231,18 @@
         }
 
         .btn--primary {
-            background: var(--primary);
+            background: var(--uk-app-primary);
             color: white;
         }
 
         .btn--outline {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
         }
 
         .btn--success {
-            background: var(--success);
+            background: var(--uk-app-success);
             color: white;
         }
     </style>

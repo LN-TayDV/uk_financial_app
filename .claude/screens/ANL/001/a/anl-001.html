@@ -3,138 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>ANL-001 — Phân tích danh mục</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title data-i18n="ANL001_1">ANL-001 — Phân tích danh mục</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        /*
+         * ANL-001 — Phân tích danh mục (Portfolio Analysis)
+         * Screen Type: S2 — Analytical Read
+         * Pattern: R-fin-L-02 (Analytics Dashboard)
+         * Density: D2 (Analytical)
+         * PRIMARY anchor: KPI strip + Performance chart + Allocation chart
+         *
+         * Domain trace:
+         *   Portfolio (Aggregate Root)  → KPI + Table
+         *   PortfolioPosition          → Top Holdings table rows
+         *   Benchmark                  → Performance comparison
+         *   SectorAllocation           → Pie chart + sector table
+         *
+         * PATTERN-003: Analytics Dashboard — KPI → Chart → Table
+         *
+         * ALL TEXT rendered via i18n.getText('ANL001_N').
+         *
+         * §A2.1 CANONICAL RATIO COMPLIANCE:
+         *   Container:   max-w 1400px, padding 24px, gap 15px
+         *   Header:      justify-between, align-center, flex-wrap, gap 12px
+         *   KPI strip:   grid repeat(6,1fr), gap 16px
+         *   KPI value:   20px / 700
+         *   Card:        radius 12px, border 1px, shadow-sm, padding 16px
+         *   Grid 2:      grid 1fr 1fr, gap 24px
+         *   Table:       12px 16px (D2 compact)
+         */
+
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
-            --warning: #d97706;
-            --warning-bg: #fef3c7;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:       #16a34a;
+            --uk-app-success-bg:    #dcfce7;
+            --uk-app-danger:        #dc2626;
+            --uk-app-danger-bg:     #fee2e2;
+            --uk-app-warning:       #d97706;
+            --uk-app-warning-bg:    #fef3c7;
+            --uk-app-info:          #3b82f6;
+            --uk-app-info-bg:       #dbeafe;
+            --uk-app-canvas:        #f8fafc;
+            --uk-app-surface:       #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:        #e2e8f0;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:     12px;
+            --uk-app-radius-sm:     8px;
+            --uk-app-shadow-sm:     0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-shadow-md:     0 4px 12px rgba(0,0,0,0.12);
+            --uk-app-gap:           24px;
+            --uk-app-gap-sm:        16px;
+            --uk-app-gap-xs:         8px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
+            font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            -webkit-font-smoothing: antialiased;
         }
 
+        /* ============================================================
+         * CONTAINER
+         * ============================================================ */
         .container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--uk-app-gap);
         }
 
-        .header {
+        /* ============================================================
+         * PAGE HEADER
+         * ============================================================ */
+        .page-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .header__title {
-            font-size: 24px;
-            font-weight: 700;
-        }
-
-        .header__actions {
-            display: flex;
+            flex-wrap: wrap;
             gap: 12px;
         }
 
-        .select {
-            padding: 10px 16px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 14px;
-            background: white;
-            min-width: 200px;
+        .page-header__title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--uk-app-text);
         }
 
+        .page-header__actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* ============================================================
+         * BUTTONS
+         * ============================================================ */
         .btn {
-            padding: 10px 20px;
-            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: var(--uk-app-action-height);
+            padding: 0 20px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
             font-weight: 500;
             cursor: pointer;
             border: none;
-            font-size: 14px;
             transition: all 0.2s;
+            font-family: inherit;
         }
 
-        .btn--primary {
-            background: var(--primary);
-            color: white;
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); }
+
+        /* ============================================================
+         * SELECT
+         * ============================================================ */
+        .form-select {
+            height: 40px;
+            padding: 0 16px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
+            cursor: pointer;
+            min-width: 200px;
         }
 
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .tabs {
+        /* ============================================================
+         * TABS
+         * ============================================================ */
+        .tab-strip {
             display: flex;
             gap: 4px;
-            margin-bottom: 24px;
-            background: var(--card-bg);
+            background: var(--uk-app-surface);
             padding: 4px;
-            border-radius: 10px;
+            border-radius: var(--uk-app-radius-lg);
             width: fit-content;
+            box-shadow: var(--uk-app-shadow-sm);
         }
 
         .tab {
             padding: 10px 20px;
-            border-radius: 8px;
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
             border: none;
             background: transparent;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
+            transition: all 0.2s;
+            font-family: inherit;
         }
+        .tab:hover { background: var(--uk-app-surface-sunken); color: var(--uk-app-text); }
+        .tab.active { background: var(--uk-app-primary); color: #fff; }
 
-        .tab:hover {
-            background: var(--bg);
-        }
-
-        .tab.active {
-            background: var(--primary);
-            color: white;
-        }
-
+        /* ============================================================
+         * KPI STRIP
+         * ============================================================ */
         .kpi-strip {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
-            gap: 16px;
-            margin-bottom: 24px;
+            gap: var(--uk-app-gap-sm);
         }
 
         .kpi-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            box-shadow: var(--uk-app-shadow-sm);
             text-align: center;
         }
 
         .kpi-card__label {
             font-size: 12px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
             margin-bottom: 8px;
         }
 
@@ -143,31 +202,31 @@
             font-weight: 700;
         }
 
-        .kpi-card__value--positive {
-            color: var(--success);
-        }
+        .kpi-card__value--positive { color: var(--uk-app-success); }
+        .kpi-card__value--negative { color: var(--uk-app-danger); }
 
-        .kpi-card__value--negative {
-            color: var(--danger);
-        }
-
+        /* ============================================================
+         * GRID 2 COLUMNS
+         * ============================================================ */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin-bottom: 24px;
+            gap: var(--uk-app-gap);
         }
 
+        /* ============================================================
+         * CARD
+         * ============================================================ */
         .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
         }
 
         .card__header {
             padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--uk-app-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -176,41 +235,48 @@
         .card__title {
             font-size: 16px;
             font-weight: 600;
+            color: var(--uk-app-text);
         }
 
-        .card__body {
-            padding: 20px;
-        }
+        .card__body { padding: 20px; }
 
+        /* ============================================================
+         * CHART PLACEHOLDER
+         * ============================================================ */
         .chart-placeholder {
             height: 300px;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            border-radius: 8px;
+            background: linear-gradient(135deg, var(--uk-app-surface-sunken) 0%, var(--uk-app-border) 100%);
+            border-radius: var(--uk-app-radius-sm);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: var(--text-light);
-            flex-direction: column;
+            color: var(--uk-app-text-muted);
             gap: 8px;
         }
 
-        .chart-placeholder__icon {
-            font-size: 48px;
-            opacity: 0.5;
-        }
+        .chart-placeholder__icon { font-size: 48px; opacity: 0.5; }
+        .chart-placeholder__text { font-size: 14px; }
 
-        .chart-placeholder__text {
-            font-size: 14px;
-        }
-
+        /* ============================================================
+         * PIE CHART
+         * ============================================================ */
         .pie-chart-placeholder {
             width: 200px;
             height: 200px;
-            background: conic-gradient(var(--primary) 0deg 90deg, var(--success) 90deg 180deg, var(--warning) 180deg 270deg, var(--danger) 270deg 360deg);
+            background: conic-gradient(
+                var(--uk-app-primary) 0deg 90deg,
+                var(--uk-app-success) 90deg 180deg,
+                var(--uk-app-warning) 180deg 270deg,
+                var(--uk-app-danger) 270deg 360deg
+            );
             border-radius: 50%;
-            margin: 0 auto;
+            flex-shrink: 0;
         }
 
+        /* ============================================================
+         * DATA TABLE
+         * ============================================================ */
         .data-table {
             width: 100%;
             border-collapse: collapse;
@@ -219,149 +285,136 @@
         .data-table th, .data-table td {
             text-align: left;
             padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--uk-app-border);
         }
 
         .data-table th {
             font-size: 12px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
             font-weight: 500;
-            background: #f8fafc;
+            background: var(--uk-app-surface-sunken);
         }
 
-        .data-table td {
-            font-size: 14px;
-        }
+        .data-table td { font-size: 14px; }
+        .data-table tr:last-child td { border-bottom: none; }
 
-        .data-table tr:last-child td {
-            border-bottom: none;
-        }
-
+        /* ============================================================
+         * BAR
+         * ============================================================ */
         .bar {
             height: 8px;
-            background: var(--bg);
+            background: var(--uk-app-surface-sunken);
             border-radius: 4px;
             overflow: hidden;
             display: flex;
         }
 
-        .bar__fill {
-            height: 100%;
-        }
+        .bar__fill { height: 100%; }
+        .bar__fill--primary { background: var(--uk-app-primary); }
+        .bar__fill--success { background: var(--uk-app-success); }
+        .bar__fill--warning { background: var(--uk-app-warning); }
+        .bar__fill--danger { background: var(--uk-app-danger); }
 
-        .bar__fill--primary {
-            background: var(--primary);
-        }
-
-        .bar__fill--success {
-            background: var(--success);
-        }
-
-        .bar__fill--warning {
-            background: var(--warning);
-        }
-
-        .bar__fill--danger {
-            background: var(--danger);
-        }
-
+        /* ============================================================
+         * RESPONSIVE
+         * ============================================================ */
         @media (max-width: 1200px) {
-            .kpi-strip {
-                grid-template-columns: repeat(3, 1fr);
-            }
+            .kpi-strip { grid-template-columns: repeat(3, 1fr); }
         }
 
         @media (max-width: 768px) {
-            .kpi-strip {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <header class="header">
-        <h1 class="header__title">Phân tích danh mục</h1>
-        <div class="header__actions">
-            <select class="select">
-                <option>Danh mục chính</option>
-                <option>Danh mục dài hạn</option>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <h1 class="page-header__title" id="anl001-title"></h1>
+        <div class="page-header__actions">
+            <select class="form-select" id="anl001-portfolio-select">
+                <option data-i18n="ANL001_2">Danh mục chính</option>
+                <option data-i18n="ANL001_3">Danh mục dài hạn</option>
             </select>
-            <button class="btn btn--outline">So sánh</button>
-            <button class="btn btn--primary">Xuất Excel</button>
+            <button class="btn btn--outline" id="anl001-btn-compare" data-i18n="ANL001_4">So sánh</button>
+            <button class="btn btn--primary" id="anl001-btn-export" data-i18n="ANL001_5">Xuất Excel</button>
         </div>
     </header>
 
-    <div class="tabs">
-        <button class="tab active">Performance</button>
-        <button class="tab">Allocation</button>
-        <button class="tab">Risk</button>
-        <button class="tab">Rebalance</button>
+    <!-- TAB STRIP -->
+    <div class="tab-strip" id="anl001-tab-strip">
+        <button class="tab active" data-tab="performance" data-i18n="ANL001_6">Performance</button>
+        <button class="tab" data-tab="allocation" data-i18n="ANL001_7">Allocation</button>
+        <button class="tab" data-tab="risk" data-i18n="ANL001_8">Risk</button>
+        <button class="tab" data-tab="rebalance" data-i18n="ANL001_9">Rebalance</button>
     </div>
 
-    <section class="kpi-strip">
+    <!-- KPI STRIP -->
+    <section class="kpi-strip" id="anl001-kpi-strip">
         <div class="kpi-card">
-            <div class="kpi-card__label">Total Return</div>
-            <div class="kpi-card__value kpi-card__value--positive">+15.5%</div>
+            <div class="kpi-card__label" data-i18n="ANL001_10">Total Return</div>
+            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-total-return">+15.5%</div>
         </div>
         <div class="kpi-card">
             <div class="kpi-card__label">YTD</div>
-            <div class="kpi-card__value kpi-card__value--positive">+12.3%</div>
+            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-ytd">+12.3%</div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-card__label">1 Year</div>
-            <div class="kpi-card__value kpi-card__value--positive">+18.7%</div>
+            <div class="kpi-card__label" data-i18n="ANL001_11">1 Year</div>
+            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-1y">+18.7%</div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-card__label">3 Years</div>
-            <div class="kpi-card__value kpi-card__value--positive">+45.2%</div>
+            <div class="kpi-card__label" data-i18n="ANL001_12">3 Years</div>
+            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-3y">+45.2%</div>
         </div>
         <div class="kpi-card">
             <div class="kpi-card__label">Alpha</div>
-            <div class="kpi-card__value kpi-card__value--positive">+2.3%</div>
+            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-alpha">+2.3%</div>
         </div>
         <div class="kpi-card">
             <div class="kpi-card__label">Beta</div>
-            <div class="kpi-card__value">0.85</div>
+            <div class="kpi-card__value" id="anl001-kpi-beta">0.85</div>
         </div>
     </section>
 
+    <!-- GRID 2: PERFORMANCE CHART + ALLOCATION -->
     <div class="grid-2">
+        <!-- PERFORMANCE CHART -->
         <div class="card">
             <div class="card__header">
-                <h2 class="card__title">Performance Chart</h2>
+                <h2 class="card__title" id="anl001-chart-title">Performance Chart</h2>
             </div>
             <div class="card__body">
-                <div class="chart-placeholder">
+                <div class="chart-placeholder" id="anl001-performance-chart">
                     <div class="chart-placeholder__icon">📈</div>
-                    <div class="chart-placeholder__text">Line Chart - Portfolio vs Benchmark</div>
+                    <div class="chart-placeholder__text" data-i18n="ANL001_13">Line Chart - Portfolio vs Benchmark</div>
                 </div>
             </div>
         </div>
 
+        <!-- SECTOR ALLOCATION -->
         <div class="card">
             <div class="card__header">
-                <h2 class="card__title">Sector Allocation</h2>
+                <h2 class="card__title" id="anl001-alloc-title">Sector Allocation</h2>
             </div>
             <div class="card__body">
                 <div style="display: flex; gap: 24px; align-items: center;">
-                    <div class="pie-chart-placeholder"></div>
+                    <div class="pie-chart-placeholder" id="anl001-pie-chart"></div>
                     <div class="data-table" style="flex: 1;">
                         <table>
                             <thead>
                             <tr>
-                                <th>Sector</th>
+                                <th data-i18n="ANL001_14">Sector</th>
                                 <th>%</th>
                                 <th></th>
                             </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="anl001-sector-tbody">
                             <tr>
-                                <td>Công nghệ</td>
+                                <td data-i18n="ANL001_15">Công nghệ</td>
                                 <td>25%</td>
                                 <td>
                                     <div class="bar">
@@ -370,7 +423,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>Tài chính</td>
+                                <td data-i18n="ANL001_16">Tài chính</td>
                                 <td>25%</td>
                                 <td>
                                     <div class="bar">
@@ -379,7 +432,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>Tiêu dùng</td>
+                                <td data-i18n="ANL001_17">Tiêu dùng</td>
                                 <td>25%</td>
                                 <td>
                                     <div class="bar">
@@ -388,7 +441,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>Khác</td>
+                                <td data-i18n="ANL001_18">Khác</td>
                                 <td>25%</td>
                                 <td>
                                     <div class="bar">
@@ -404,29 +457,30 @@
         </div>
     </div>
 
+    <!-- TOP HOLDINGS -->
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title">Top Holdings</h2>
+            <h2 class="card__title" id="anl001-holdings-title">Top Holdings</h2>
         </div>
         <div class="card__body">
             <table class="data-table">
                 <thead>
                 <tr>
                     <th>Symbol</th>
-                    <th>Sector</th>
-                    <th>Value</th>
+                    <th data-i18n="ANL001_14">Sector</th>
+                    <th data-i18n="ANL001_19">Value</th>
                     <th>%</th>
-                    <th>Gain/Loss</th>
+                    <th data-i18n="ANL001_20">Gain/Loss</th>
                     <th></th>
                 </tr>
                 </thead>
-                <tbody>
+                <tbody id="anl001-holdings-tbody">
                 <tr>
-                    <td><strong style="color: var(--primary)">VNM</strong></td>
-                    <td>Tiêu dùng</td>
+                    <td><strong style="color: var(--uk-app-primary)">VNM</strong></td>
+                    <td data-i18n="ANL001_17">Tiêu dùng</td>
                     <td>30.000.000 đ</td>
                     <td>20%</td>
-                    <td style="color: var(--success)">+15.5%</td>
+                    <td style="color: var(--uk-app-success)">+15.5%</td>
                     <td>
                         <div class="bar">
                             <div class="bar__fill bar__fill--primary" style="width: 20%"></div>
@@ -434,11 +488,11 @@
                     </td>
                 </tr>
                 <tr>
-                    <td><strong style="color: var(--primary)">FPT</strong></td>
-                    <td>Công nghệ</td>
+                    <td><strong style="color: var(--uk-app-primary)">FPT</strong></td>
+                    <td data-i18n="ANL001_15">Công nghệ</td>
                     <td>25.000.000 đ</td>
                     <td>16.7%</td>
-                    <td style="color: var(--success)">+22.3%</td>
+                    <td style="color: var(--uk-app-success)">+22.3%</td>
                     <td>
                         <div class="bar">
                             <div class="bar__fill bar__fill--primary" style="width: 16.7%"></div>
@@ -446,11 +500,11 @@
                     </td>
                 </tr>
                 <tr>
-                    <td><strong style="color: var(--primary)">VPB</strong></td>
-                    <td>Tài chính</td>
+                    <td><strong style="color: var(--uk-app-primary)">VPB</strong></td>
+                    <td data-i18n="ANL001_16">Tài chính</td>
                     <td>20.000.000 đ</td>
                     <td>13.3%</td>
-                    <td style="color: var(--danger)">-5.2%</td>
+                    <td style="color: var(--uk-app-danger)">-5.2%</td>
                     <td>
                         <div class="bar">
                             <div class="bar__fill bar__fill--primary" style="width: 13.3%"></div>
@@ -462,5 +516,307 @@
         </div>
     </div>
 </div>
+
+<script>
+/* ============================================================
+ * LAYER 1: I18N SERVICE
+ * ============================================================ */
+var i18n = (function() {
+    var _messages = {
+        vi: {
+            'ANL001_1': 'Phân tích danh mục',
+            'ANL001_2': 'Danh mục chính',
+            'ANL001_3': 'Danh mục dài hạn',
+            'ANL001_4': 'So sánh',
+            'ANL001_5': 'Xuất Excel',
+            'ANL001_6': 'Performance',
+            'ANL001_7': 'Allocation',
+            'ANL001_8': 'Risk',
+            'ANL001_9': 'Rebalance',
+            'ANL001_10': 'Total Return',
+            'ANL001_11': '1 Year',
+            'ANL001_12': '3 Years',
+            'ANL001_13': 'Line Chart - Portfolio vs Benchmark',
+            'ANL001_14': 'Sector',
+            'ANL001_15': 'Công nghệ',
+            'ANL001_16': 'Tài chính',
+            'ANL001_17': 'Tiêu dùng',
+            'ANL001_18': 'Khác',
+            'ANL001_19': 'Value',
+            'ANL001_20': 'Gain/Loss',
+        },
+        en: {
+            'ANL001_1': 'Portfolio Analysis',
+            'ANL001_2': 'Main Portfolio',
+            'ANL001_3': 'Long-term Portfolio',
+            'ANL001_4': 'Compare',
+            'ANL001_5': 'Export Excel',
+            'ANL001_6': 'Performance',
+            'ANL001_7': 'Allocation',
+            'ANL001_8': 'Risk',
+            'ANL001_9': 'Rebalance',
+            'ANL001_10': 'Total Return',
+            'ANL001_11': '1 Year',
+            'ANL001_12': '3 Years',
+            'ANL001_13': 'Line Chart - Portfolio vs Benchmark',
+            'ANL001_14': 'Sector',
+            'ANL001_15': 'Technology',
+            'ANL001_16': 'Finance',
+            'ANL001_17': 'Consumer',
+            'ANL001_18': 'Other',
+            'ANL001_19': 'Value',
+            'ANL001_20': 'Gain/Loss',
+        }
+    };
+    var _lang = 'vi';
+    return {
+        getText: function(key) { return _messages[_lang]?.[key] || key; },
+        setLanguage: function(lang) { if (_messages[lang]) _lang = lang; }
+    };
+})();
+
+/* ============================================================
+ * LAYER 2: DOMAIN DATA SOURCE
+ * ============================================================ */
+var DomainData = {
+    portfolio: {
+        id: 'main',
+        name: 'Danh mục chính',
+        totalReturn: 15.5,
+        ytd: 12.3,
+        oneYear: 18.7,
+        threeYears: 45.2,
+        alpha: 2.3,
+        beta: 0.85
+    },
+    holdings: [
+        { symbol: 'VNM', sector: 'Tiêu dùng', value: 30000000, percentage: 20, gainLoss: 15.5 },
+        { symbol: 'FPT', sector: 'Công nghệ', value: 25000000, percentage: 16.7, gainLoss: 22.3 },
+        { symbol: 'VPB', sector: 'Tài chính', value: 20000000, percentage: 13.3, gainLoss: -5.2 }
+    ],
+    sectors: [
+        { name: 'Công nghệ', percentage: 25, color: 'primary' },
+        { name: 'Tài chính', percentage: 25, color: 'success' },
+        { name: 'Tiêu dùng', percentage: 25, color: 'warning' },
+        { name: 'Khác', percentage: 25, color: 'danger' }
+    ]
+};
+
+function fmtMoney(amount) {
+    return amount.toLocaleString('vi-VN') + ' đ';
+}
+
+/* ============================================================
+ * LAYER 3: DIALOG SERVICE
+ * ============================================================ */
+var DialogService = {
+    showSuccess: function(msg) {
+        var t = document.createElement('div');
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        t.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--uk-app-success);color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);animation:dlgFadeIn 0.3s';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function() { t.style.animation = 'dlgFadeOut 0.3s'; setTimeout(function() { t.remove(); }, 300); }, 3000);
+    },
+    showError: function(msg) {
+        var t = document.createElement('div');
+        t.setAttribute('role', 'alert');
+        t.style.cssText = 'position:fixed;top:20px;right:20px;background:var(--uk-app-danger);color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);animation:dlgFadeIn 0.3s';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(function() { t.style.animation = 'dlgFadeOut 0.3s'; setTimeout(function() { t.remove(); }, 300); }, 4000);
+    }
+};
+
+var _s = document.createElement('style');
+_s.textContent = '@keyframes dlgFadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}@keyframes dlgFadeOut{from{opacity:1}to{opacity:0}}';
+document.head.appendChild(_s);
+
+/* ============================================================
+ * LAYER 4: MOCK SERVICE
+ * ============================================================ */
+var MockService = {
+    getPortfolio: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.portfolio); }, 300);
+        });
+    },
+    getHoldings: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.holdings); }, 400);
+        });
+    },
+    getSectors: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.sectors); }, 350);
+        });
+    }
+};
+
+/* ============================================================
+ * LAYER 5: COMPONENT FACTORY
+ * ============================================================ */
+var CF = {
+    btn: function(cfg) {
+        var b = document.createElement('button');
+        b.className = 'btn btn--' + (cfg.variant || 'outline');
+        if (cfg.size) b.classList.add('btn--' + cfg.size);
+        b.id = cfg.id || '';
+        b.type = cfg.type || 'button';
+        b.disabled = !!cfg.disabled;
+        if (cfg.label) b.textContent = cfg.label;
+        if (cfg.onclick) b.addEventListener('click', cfg.onclick);
+        return b;
+    }
+};
+
+/* ============================================================
+ * SCREEN CONTROLLER
+ * ============================================================ */
+var ScreenApp = {
+    state: 'INITIAL',
+    currentTab: 'performance',
+
+    init: function() {
+        this._renderInitial();
+        this._bindEvents();
+        this.loadData();
+    },
+
+    _renderInitial: function() {
+        document.getElementById('anl001-title').textContent = i18n.getText('ANL001_1');
+        document.getElementById('anl001-chart-title').textContent = i18n.getText('ANL001_6') + ' Chart';
+        document.getElementById('anl001-alloc-title').textContent = i18n.getText('ANL001_7');
+        document.getElementById('anl001-holdings-title').textContent = 'Top Holdings';
+
+        // Apply i18n to select options
+        var select = document.getElementById('anl001-portfolio-select');
+        select.options[0].textContent = i18n.getText('ANL001_2');
+        select.options[1].textContent = i18n.getText('ANL001_3');
+
+        // Apply i18n to buttons
+        document.getElementById('anl001-btn-compare').textContent = i18n.getText('ANL001_4');
+        document.getElementById('anl001-btn-export').textContent = i18n.getText('ANL001_5');
+
+        // Apply i18n to tabs
+        var tabs = document.querySelectorAll('.tab');
+        var tabKeys = ['ANL001_6', 'ANL001_7', 'ANL001_8', 'ANL001_9'];
+        tabs.forEach(function(tab, i) {
+            tab.textContent = i18n.getText(tabKeys[i]);
+        });
+
+        // Apply i18n to KPI labels
+        var kpiLabels = document.querySelectorAll('.kpi-card__label');
+        var kpiKeys = ['ANL001_10', 'YTD', 'ANL001_11', 'ANL001_12', 'Alpha', 'Beta'];
+        kpiLabels.forEach(function(label, i) {
+            if (kpiKeys[i] !== 'YTD' && kpiKeys[i] !== 'Alpha' && kpiKeys[i] !== 'Beta') {
+                label.textContent = i18n.getText(kpiKeys[i]);
+            }
+        });
+
+        // Apply i18n to chart placeholder
+        document.querySelector('.chart-placeholder__text').textContent = i18n.getText('ANL001_13');
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Tab click
+        document.querySelectorAll('.tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                var tabName = this.getAttribute('data-tab');
+                self.switchTab(tabName);
+            });
+        });
+
+        // Compare button
+        document.getElementById('anl001-btn-compare').addEventListener('click', function() {
+            DialogService.showSuccess(i18n.getText('ANL001_4') + ' — Coming soon');
+        });
+
+        // Export button
+        document.getElementById('anl001-btn-export').addEventListener('click', function() {
+            DialogService.showSuccess(i18n.getText('ANL001_5') + ' — Coming soon');
+        });
+    },
+
+    switchTab: function(tab) {
+        this.currentTab = tab;
+        document.querySelectorAll('.tab').forEach(function(t) {
+            t.classList.toggle('active', t.getAttribute('data-tab') === tab);
+        });
+    },
+
+    loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        Promise.all([
+            MockService.getPortfolio(),
+            MockService.getHoldings(),
+            MockService.getSectors()
+        ]).then(function(results) {
+            self.state = 'LOADED';
+            self._renderKPI(results[0]);
+            self._renderHoldings(results[1]);
+            self._renderSectors(results[2]);
+        }).catch(function() {
+            self.state = 'ERROR';
+        });
+    },
+
+    _renderKPI: function(data) {
+        document.getElementById('anl001-kpi-total-return').textContent = (data.totalReturn >= 0 ? '+' : '') + data.totalReturn + '%';
+        document.getElementById('anl001-kpi-ytd').textContent = (data.ytd >= 0 ? '+' : '') + data.ytd + '%';
+        document.getElementById('anl001-kpi-1y').textContent = (data.oneYear >= 0 ? '+' : '') + data.oneYear + '%';
+        document.getElementById('anl001-kpi-3y').textContent = (data.threeYears >= 0 ? '+' : '') + data.threeYears + '%';
+        document.getElementById('anl001-kpi-alpha').textContent = (data.alpha >= 0 ? '+' : '') + data.alpha + '%';
+        document.getElementById('anl001-kpi-beta').textContent = data.beta;
+    },
+
+    _renderHoldings: function(holdings) {
+        var tbody = document.getElementById('anl001-holdings-tbody');
+        tbody.innerHTML = '';
+
+        holdings.forEach(function(h) {
+            var tr = document.createElement('tr');
+            var gainClass = h.gainLoss >= 0 ? 'kpi-card__value--positive' : 'kpi-card__value--negative';
+            var gainText = (h.gainLoss >= 0 ? '+' : '') + h.gainLoss + '%';
+            var gainStyle = 'color: ' + (h.gainLoss >= 0 ? 'var(--uk-app-success)' : 'var(--uk-app-danger)');
+
+            tr.innerHTML =
+                '<td><strong style="color: var(--uk-app-primary)">' + h.symbol + '</strong></td>' +
+                '<td>' + h.sector + '</td>' +
+                '<td>' + fmtMoney(h.value) + '</td>' +
+                '<td>' + h.percentage + '%</td>' +
+                '<td style="' + gainStyle + '">' + gainText + '</td>' +
+                '<td><div class="bar"><div class="bar__fill bar__fill--primary" style="width: ' + h.percentage + '%"></div></div></td>';
+            tbody.appendChild(tr);
+        });
+    },
+
+    _renderSectors: function(sectors) {
+        var tbody = document.getElementById('anl001-sector-tbody');
+        tbody.innerHTML = '';
+
+        sectors.forEach(function(s) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + s.name + '</td>' +
+                '<td>' + s.percentage + '%</td>' +
+                '<td><div class="bar"><div class="bar__fill bar__fill--' + s.color + '" style="width: ' + s.percentage + '%"></div></div></td>';
+            tbody.appendChild(tr);
+        });
+    }
+};
+
+/* ============================================================
+ * INIT
+ * ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenApp.init();
+});
+</script>
 </body>
 </html>

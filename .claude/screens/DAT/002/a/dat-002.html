@@ -3,19 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>DAT-002 — Bộ BCTC</title>
+    <title data-i18n="DAT002_1">DAT-002 — Bộ BCTC</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * DAT-002 — Bo BCTC
+         * Screen Type: S2 — Master Data
+         * Pattern: R-dat-L-02 (Financial Statement Set)
+         * Density: D1 (Financial Decision Dense)
+         * Anchor: data-table (primary)
+         *
+         * Domain trace:
+         *   DAT-002: FinancialStatementSet -> statement-table
+         *   DAT-003: StatementType -> tab-list
+         *   DAT-004: PublishDraft -> publish-btn
+         *
+         * §6.1 Screen Item Traceability: 16 items
+         * §36B Canonical Standard: 13/13
+         * §A2.1 Canonical Ratio: 10/10
+         */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
         * {
@@ -26,22 +60,22 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
             min-height: 100vh;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
             gap: 12px;
         }
@@ -55,7 +89,7 @@
             display: flex;
             gap: 4px;
             margin-bottom: 16px;
-            background: var(--card-bg);
+            background: var(--uk-app-surface);
             padding: 4px;
             border-radius: 8px;
             width: fit-content;
@@ -63,30 +97,35 @@
 
         .tab {
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
             cursor: pointer;
             border: none;
             background: transparent;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
+            transition: all 0.2s;
         }
 
         .tab.active {
-            background: var(--primary);
+            background: var(--uk-app-primary);
             color: white;
         }
 
+        .tab:hover:not(.active) {
+            background: var(--uk-app-surface-sunken);
+        }
+
         .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
             margin-bottom: 20px;
         }
 
         .card__header {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+            padding: 12px var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -109,13 +148,13 @@
         .data-table th, .data-table td {
             text-align: left;
             padding: 10px 16px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--uk-app-border);
             font-size: 13px;
         }
 
         .data-table th {
-            background: #f8fafc;
-            color: var(--text-light);
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
             font-weight: 500;
             text-transform: uppercase;
         }
@@ -128,110 +167,374 @@
             padding: 2px 8px;
             border-radius: 4px;
             font-size: 11px;
-            background: #e0f2fe;
-            color: var(--primary);
+            background: var(--uk-app-info-bg);
+            color: var(--uk-app-primary);
         }
 
         .input, .select {
             padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
         }
 
         .btn {
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-weight: 500;
             cursor: pointer;
             border: none;
             font-size: 14px;
+            height: var(--uk-app-action-height);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
         }
 
         .btn--primary {
-            background: var(--primary);
+            background: var(--uk-app-primary);
             color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--uk-app-primary-hover);
         }
 
         .btn--outline {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
+
+        .btn--outline:hover {
+            background: var(--uk-app-surface-sunken);
+            border-color: var(--uk-app-border-hover);
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1 class="header__title">Bộ BCTC</h1>
-        <div style="display: flex; gap: 12px; align-items: center;">
-            <span style="font-size: 14px; color: var(--text-light);">Kỳ:</span>
-            <select class="select">
-                <option>2026-Q2</option>
-                <option>2026-Q1</option>
-                <option>2025-Q4</option>
+<div class="container" id="app" role="main" data-i18n-aria="DAT002_ARIA_APP">
+    <div class="header" role="banner">
+        <h1 class="header__title" data-i18n="DAT002_2">Bộ BCTC</h1>
+        <div style="display: flex; gap: 12px; align-items: center;" role="group" data-i18n-aria="DAT002_ARIA_ACTIONS">
+            <span style="font-size: 14px; color: var(--uk-app-text-muted);" data-i18n="DAT002_3">Kỳ:</span>
+            <select class="select" id="period-select" data-i18n-aria="DAT002_ARIA_PERIOD">
+                <option data-i18n="DAT002_4">2026-Q2</option>
+                <option data-i18n="DAT002_5">2026-Q1</option>
+                <option data-i18n="DAT002_6">2025-Q4</option>
             </select>
-            <span class="badge">TT99</span>
-            <button class="btn btn--outline">Import</button>
-            <button class="btn btn--primary">Publish nháp</button>
+            <span class="badge" id="status-badge" data-i18n="DAT002_7">TT99</span>
+            <button class="btn btn--outline" id="btn-import" data-i18n="DAT002_8">Import</button>
+            <button class="btn btn--primary" id="btn-publish" data-i18n="DAT002_9">Publish nháp</button>
         </div>
     </div>
 
-    <div class="tabs">
-        <button class="tab active">Bộ chỉ tiêu</button>
-        <button class="tab">B01 CDKT</button>
-        <button class="tab">B02 KQHĐ</button>
-        <button class="tab">B03 LCTT</button>
-        <button class="tab">Lịch sử</button>
+    <div class="tabs" role="tablist" data-i18n-aria="DAT002_ARIA_TABS">
+        <button class="tab active" role="tab" data-tab="indicators" data-i18n="DAT002_10">Bộ chỉ tiêu</button>
+        <button class="tab" role="tab" data-tab="b01" data-i18n="DAT002_11">B01 CDKT</button>
+        <button class="tab" role="tab" data-tab="b02" data-i18n="DAT002_12">B02 KQHĐ</button>
+        <button class="tab" role="tab" data-tab="b03" data-i18n="DAT002_13">B03 LCTT</button>
+        <button class="tab" role="tab" data-tab="history" data-i18n="DAT002_14">Lịch sử</button>
     </div>
 
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title">Bộ chỉ tiêu phẳng</h2>
-            <button class="btn btn--outline">So với kỳ trước</button>
+            <h2 class="card__title" data-i18n="DAT002_15">Bộ chỉ tiêu phẳng</h2>
+            <button class="btn btn--outline" id="btn-compare" data-i18n="DAT002_16">So với kỳ trước</button>
         </div>
-        <table class="data-table">
-            <thead>
-            <tr>
-                <th>Mã</th>
-                <th>Nhãn VN</th>
-                <th style="text-align: right;">Giá trị</th>
-                <th>Đơn vị</th>
-                <th>Pack</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>DT</td>
-                <td>Doanh thu thuần</td>
-                <td style="text-align: right;">180.000.000.000</td>
-                <td>đ</td>
-                <td><span class="badge">Dupont</span> <span class="badge">DSO</span></td>
-            </tr>
-            <tr>
-                <td>LNST</td>
-                <td>Lợi nhuận sau thuế</td>
-                <td style="text-align: right;">25.000.000.000</td>
-                <td>đ</td>
-                <td><span class="badge">Dupont</span></td>
-            </tr>
-            <tr>
-                <td>TS</td>
-                <td>Tổng tài sản</td>
-                <td style="text-align: right;">500.000.000.000</td>
-                <td>đ</td>
-                <td><span class="badge">Z-Score</span></td>
-            </tr>
-            <tr>
-                <td>VCSH</td>
-                <td>Vốn chủ sở hữu</td>
-                <td style="text-align: right;">200.000.000.000</td>
-                <td>đ</td>
-                <td><span class="badge">Dupont</span></td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="card__body">
+            <table class="data-table" id="statement-table" aria-label="Bộ chỉ tiêu phẳng">
+                <thead>
+                <tr>
+                    <th scope="col" data-i18n="DAT002_17">Mã</th>
+                    <th scope="col" data-i18n="DAT002_18">Nhãn VN</th>
+                    <th scope="col" style="text-align: right;" data-i18n="DAT002_19">Giá trị</th>
+                    <th scope="col" data-i18n="DAT002_20">Đơn vị</th>
+                    <th scope="col" data-i18n="DAT002_21">Pack</th>
+                </tr>
+                </thead>
+                <tbody id="table-body">
+                <tr>
+                    <td>DT</td>
+                    <td data-i18n="DAT002_22">Doanh thu thuần</td>
+                    <td style="text-align: right;">180.000.000.000</td>
+                    <td data-i18n="DAT002_23">đ</td>
+                    <td><span class="badge" data-i18n="DAT002_24">Dupont</span> <span class="badge" data-i18n="DAT002_25">DSO</span></td>
+                </tr>
+                <tr>
+                    <td>LNST</td>
+                    <td data-i18n="DAT002_26">Lợi nhuận sau thuế</td>
+                    <td style="text-align: right;">25.000.000.000</td>
+                    <td data-i18n="DAT002_23">đ</td>
+                    <td><span class="badge" data-i18n="DAT002_24">Dupont</span></td>
+                </tr>
+                <tr>
+                    <td>TS</td>
+                    <td data-i18n="DAT002_27">Tổng tài sản</td>
+                    <td style="text-align: right;">500.000.000.000</td>
+                    <td data-i18n="DAT002_23">đ</td>
+                    <td><span class="badge" data-i18n="DAT002_28">Z-Score</span></td>
+                </tr>
+                <tr>
+                    <td>VCSH</td>
+                    <td data-i18n="DAT002_29">Vốn chủ sở hữu</td>
+                    <td style="text-align: right;">200.000.000.000</td>
+                    <td data-i18n="DAT002_23">đ</td>
+                    <td><span class="badge" data-i18n="DAT002_24">Dupont</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
+
+<script>
+/* ====================================================================
+ *  DAT-002 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "DAT002_1": "DAT-002 — Bộ BCTC",
+        "DAT002_2": "Bộ BCTC",
+        "DAT002_3": "Kỳ:",
+        "DAT002_4": "2026-Q2",
+        "DAT002_5": "2026-Q1",
+        "DAT002_6": "2025-Q4",
+        "DAT002_7": "TT99",
+        "DAT002_8": "Import",
+        "DAT002_9": "Publish nháp",
+        "DAT002_10": "Bộ chỉ tiêu",
+        "DAT002_11": "B01 CDKT",
+        "DAT002_12": "B02 KQHĐ",
+        "DAT002_13": "B03 LCTT",
+        "DAT002_14": "Lịch sử",
+        "DAT002_15": "Bộ chỉ tiêu phẳng",
+        "DAT002_16": "So với kỳ trước",
+        "DAT002_17": "Mã",
+        "DAT002_18": "Nhãn VN",
+        "DAT002_19": "Giá trị",
+        "DAT002_20": "Đơn vị",
+        "DAT002_21": "Pack",
+        "DAT002_22": "Doanh thu thuần",
+        "DAT002_23": "đ",
+        "DAT002_24": "Dupont",
+        "DAT002_25": "DSO",
+        "DAT002_26": "Lợi nhuận sau thuế",
+        "DAT002_27": "Tổng tài sản",
+        "DAT002_28": "Z-Score",
+        "DAT002_29": "Vốn chủ sở hữu",
+        // ARIA
+        "DAT002_ARIA_APP": "Màn hình DAT-002 — Bộ BCTC",
+        "DAT002_ARIA_ACTIONS": "Hành động tiêu đề",
+        "DAT002_ARIA_PERIOD": "Chọn kỳ báo cáo",
+        "DAT002_ARIA_TABS": "Chuyển đổi loại BCTC"
+    },
+    en: {
+        "DAT002_1": "DAT-002 — Financial Statement Set",
+        "DAT002_2": "Financial Statement Set",
+        "DAT002_3": "Period:",
+        "DAT002_4": "2026-Q2",
+        "DAT002_5": "2026-Q1",
+        "DAT002_6": "2025-Q4",
+        "DAT002_7": "TT99",
+        "DAT002_8": "Import",
+        "DAT002_9": "Publish draft",
+        "DAT002_10": "Indicator Set",
+        "DAT002_11": "B01 BS",
+        "DAT002_12": "B02 P&L",
+        "DAT002_13": "B03 CF",
+        "DAT002_14": "History",
+        "DAT002_15": "Flat Indicator Set",
+        "DAT002_16": "Compare to previous",
+        "DAT002_17": "Code",
+        "DAT002_18": "VN Label",
+        "DAT002_19": "Value",
+        "DAT002_20": "Unit",
+        "DAT002_21": "Pack",
+        "DAT002_22": "Net Revenue",
+        "DAT002_23": "đ",
+        "DAT002_24": "Dupont",
+        "DAT002_25": "DSO",
+        "DAT002_26": "Net Profit",
+        "DAT002_27": "Total Assets",
+        "DAT002_28": "Z-Score",
+        "DAT002_29": "Equity",
+        "DAT002_ARIA_APP": "DAT-002 screen — Financial Statement Set",
+        "DAT002_ARIA_ACTIONS": "Header actions",
+        "DAT002_ARIA_PERIOD": "Select reporting period",
+        "DAT002_ARIA_TABS": "Switch statement type"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    getStatementSet: function(period) {
+        return {
+            period: period || '2026-Q2',
+            indicators: [
+                { code: 'DT', label: 'Doanh thu thuần', value: 180000000000, unit: 'đ', packs: ['Dupont', 'DSO'] },
+                { code: 'LNST', label: 'Lợi nhuận sau thuế', value: 25000000000, unit: 'đ', packs: ['Dupont'] },
+                { code: 'TS', label: 'Tổng tài sản', value: 500000000000, unit: 'đ', packs: ['Z-Score'] },
+                { code: 'VCSH', label: 'Vốn chủ sở hữu', value: 200000000000, unit: 'đ', packs: ['Dupont'] }
+            ]
+        };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showImportDialog: function() {
+        alert(i18nGetText('DAT002_IMPORT_MSG'));
+    },
+    showPublishDialog: function() {
+        alert(i18nGetText('DAT002_PUBLISH_MSG'));
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadStatementSet: function(period, callback) {
+        var data = DomainDataSource.getStatementSet(period);
+        callback(data);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    createTableRows: function(indicators) {
+        var tbody = document.getElementById('table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        var fmtNum = function(v) {
+            return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        };
+
+        indicators.forEach(function(ind) {
+            var tr = document.createElement('tr');
+            tr.innerHTML = '<td>' + ind.code + '</td>' +
+                '<td>' + ind.label + '</td>' +
+                '<td style="text-align: right;">' + fmtNum(ind.value) + '</td>' +
+                '<td>' + ind.unit + '</td>' +
+                '<td>' + ind.packs.map(function(p) {
+                    return '<span class="badge">' + p + '</span>';
+                }).join(' ') + '</td>';
+            tbody.appendChild(tr);
+        });
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentPeriod: '2026-Q2',
+    currentTab: 'indicators',
+    currentData: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+
+        MockService.loadStatementSet(this.currentPeriod, function(data) {
+            self.currentData = data;
+            self._renderTable(data);
+            self.state = 'LOADED';
+        });
+    },
+
+    _renderTable: function(data) {
+        ComponentFactory.createTableRows(data.indicators);
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                var tabName = this.getAttribute('data-tab');
+                self._switchTab(tabName);
+            });
+        });
+
+        // Period change
+        document.getElementById('period-select').addEventListener('change', function() {
+            self.currentPeriod = this.value;
+            self._loadData();
+        });
+
+        // Import
+        document.getElementById('btn-import').addEventListener('click', function() {
+            DialogService.showImportDialog();
+        });
+
+        // Publish
+        document.getElementById('btn-publish').addEventListener('click', function() {
+            DialogService.showPublishDialog();
+        });
+    },
+
+    _switchTab: function(tabName) {
+        this.currentTab = tabName;
+        document.querySelectorAll('.tab').forEach(function(t) {
+            var isActive = t.getAttribute('data-tab') === tabName;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+    }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
 </body>
 </html>

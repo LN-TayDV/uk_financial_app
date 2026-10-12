@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="DAT001_1">DAT-001 — Trung tâm Sẵn sàng Dữ liệu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-success:#16a34a;--uk-app-danger:#dc2626;--uk-app-warning:#d97706;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-surface-sunken:#f8fafc;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-text-muted:#64748b;--uk-app-radius-lg:10px;--uk-app-shadow-sm:0 1px 3px rgba(0,0,0,0.1);--uk-app-gap-sm:12px;--uk-app-gap:15px;--uk-app-action-height:36px;--uk-app-card-pad:16px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:1400px;margin:0 auto;padding:var(--uk-app-gap-lg)}
+        .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--uk-app-gap-sm);flex-wrap:wrap;gap:var(--uk-app-gap-sm)}
+        .section-title{font-size:20px;font-weight:700}
+        .btn{height:var(--uk-app-action-height);padding:0 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+        .btn--primary{background:var(--uk-app-primary);color:white}.btn--outline{background:var(--uk-app-surface);color:var(--uk-app-text);border-color:var(--uk-app-border)}
+        .btn--success{background:var(--uk-app-success);color:white}.btn--warning{background:var(--uk-app-warning);color:white}
+        .select,.input{height:var(--uk-app-action-height);padding:0 12px;border:1px solid var(--uk-app-border);border-radius:6px;font-size:13px;font-family:inherit;background:var(--uk-app-surface)}
+        .badge{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+        .badge--success{background:#dcfce7;color:#16a34a}.badge--warning{background:#fef3c7;color:#d97706}.badge--danger{background:#fee2e2;color:#dc2626}.badge--info{background:#dbeafe;color:#2563eb}
+
+        .kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--uk-app-gap);margin-bottom:var(--uk-app-gap)}
+        .kpi-card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);padding:var(--uk-app-card-pad);box-shadow:var(--uk-app-shadow-sm);text-align:center}
+        .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--uk-app-text-muted);margin-bottom:6px}
+        .kpi-value{font-size:22px;font-weight:700}
+        .kpi-value--success{color:var(--uk-app-success)}.kpi-value--danger{color:var(--uk-app-danger)}.kpi-value--warning{color:var(--uk-app-warning)}
+
+        .tab-strip{display:flex;gap:4px;margin-bottom:var(--uk-app-gap);border-bottom:2px solid var(--uk-app-border)}
+        .tab-btn{padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--uk-app-text-muted);border-bottom:2px solid transparent;margin-bottom:-2px}
+        .tab-btn:hover{color:var(--uk-app-text)}.tab-btn.active{color:var(--uk-app-primary);border-bottom-color:var(--uk-app-primary)}
+        .tab-content{display:none}.tab-content.active{display:block}
+
+        .work-grid{display:grid;grid-template-columns:2fr 1fr;gap:var(--uk-app-gap)}
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);overflow:hidden;box-shadow:var(--uk-app-shadow-sm)}
+        .card__header{padding:12px var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);font-size:14px;font-weight:600}
+
+        .matrix-table{width:100%;border-collapse:collapse}
+        .matrix-table th,.matrix-table td{padding:10px 12px;border-bottom:1px solid var(--uk-app-border);font-size:12px;text-align:center}
+        .matrix-table th:first-child,.matrix-table td:first-child{text-align:left;font-weight:600;position:sticky;left:0;background:var(--uk-app-surface)}
+        .matrix-table th{background:var(--uk-app-surface-sunken);font-size:11px;text-transform:uppercase;letter-spacing:0.3px;color:var(--uk-app-text-muted)}
+        .matrix-cell{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;font-size:14px}
+        .matrix-cell--ok{background:#dcfce7;color:#16a34a}.matrix-cell--warn{background:#fef3c7;color:#d97706}.matrix-cell--fail{background:#fee2e2;color:#dc2626}.matrix-cell--none{background:var(--uk-app-surface-sunken);color:#ccc}
+
+        .todo-item{display:flex;justify-content:space-between;align-items:flex-start;padding:12px;border-bottom:1px solid var(--uk-app-border);gap:12px}
+        .todo-item:last-child{border-bottom:none}
+        .todo-item__text{font-size:13px}.todo-item__detail{font-size:11px;color:var(--uk-app-text-muted);margin-top:4px}
+        .todo-item__action{white-space:nowrap;font-size:12px;font-weight:600;color:var(--uk-app-primary);cursor:pointer}
+
+        .action-bar{display:flex;gap:var(--uk-app-gap-sm);padding:12px var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);flex-wrap:wrap}
+        @media(max-width:1024px){.work-grid{grid-template-columns:1fr}.kpi-strip{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.container{padding:var(--uk-app-gap-sm)}}
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="section-header">
+        <h1 class="section-title" data-i18n="DAT001_1">Trung tâm Sẵn sàng Dữ liệu</h1>
+        <div>
+            <select class="select" id="period-select">
+                <option value="2026-Q2">2026-Q2</option>
+                <option value="2026-Q1">2026-Q1</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="kpi-strip">
+        <div class="kpi-card">
+            <div class="kpi-label" data-i18n="DAT001_2">Sẵn sàng</div>
+            <div class="kpi-value kpi-value--success">6/8 pack</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label" data-i18n="DAT001_3">Lịch sử BCTC</div>
+            <div class="kpi-value">18/20 quý</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label" data-i18n="DAT001_4">Lỗ kỳ</div>
+            <div class="kpi-value kpi-value--danger">2</div>
+        </div>
+    </div>
+
+    <div class="tab-strip">
+        <button class="tab-btn active" data-tab="current" data-i18n="DAT001_5">Kỳ hiện tại</button>
+        <button class="tab-btn" data-tab="history" data-i18n="DAT001_6">Lịch sử đa kỳ</button>
+    </div>
+
+    <div class="tab-content active" id="tab-current">
+        <div class="action-bar">
+            <button class="btn btn--primary" id="btn-bctc" data-i18n="DAT001_7">BCTC</button>
+            <button class="btn btn--outline" id="btn-nh" data-i18n="DAT001_8">NH</button>
+            <button class="btn btn--outline" id="btn-arap" data-i18n="DAT001_9">AR/AP</button>
+            <button class="btn btn--outline" id="btn-drivers" data-i18n="DAT001_10">Drivers</button>
+            <button class="btn btn--outline" id="btn-history" data-i18n="DAT001_11">Nạp lịch sử</button>
+            <button class="btn btn--success" id="btn-publish" data-i18n="DAT001_12">Chốt số kỳ</button>
+        </div>
+
+        <div class="work-grid" style="margin-top:var(--uk-app-gap)">
+            <div class="card">
+                <div class="card__header" data-i18n="DAT001_13">Ma trận Pack × Nguồn</div>
+                <div style="overflow-x:auto">
+                    <table class="matrix-table">
+                        <thead>
+                            <tr><th>Pack</th><th>BCTC</th><th>Kỳ trước</th><th>NH</th><th>AR</th><th>AP</th><th>Vay</th><th>CF</th></tr>
+                        </thead>
+                        <tbody id="matrix-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__header" data-i18n="DAT001_14">Việc cần làm</div>
+                <div id="todo-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-history">
+        <div class="card" style="margin-top:var(--uk-app-gap)">
+            <div class="card__header" data-i18n="DAT001_15">Lịch sử sẵn sàng</div>
+            <div style="overflow-x:auto;padding:var(--uk-app-gap)">
+                <table class="data-table" style="width:100%;border-collapse:collapse">
+                    <thead><tr><th>Kỳ</th><th>Sẵn sàng</th><th>Pack đủ</th><th>Pack thiếu</th></tr></thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var i18nData={vi:{"DAT001_1":"Trung tâm Sẵn sàng Dữ liệu","DAT001_2":"Sẵn sàng","DAT001_3":"Lịch sử BCTC","DAT001_4":"Lỗ kỳ","DAT001_5":"Kỳ hiện tại","DAT001_6":"Lịch sử đa kỳ","DAT001_7":"BCTC","DAT001_8":"NH","DAT001_9":"AR/AP","DAT001_10":"Drivers","DAT001_11":"Nạp lịch sử","DAT001_12":"Chốt số kỳ","DAT001_13":"Ma trận Pack × Nguồn","DAT001_14":"Việc cần làm","DAT001_15":"Lịch sử sẵn sàng"},en:{"DAT001_1":"Data Readiness Center","DAT001_2":"Ready","DAT001_3":"BCTC History","DAT001_4":"Missing periods","DAT001_5":"Current Period","DAT001_6":"Multi-period History","DAT001_7":"BCTC","DAT001_8":"NH","DAT001_9":"AR/AP","DAT001_10":"Drivers","DAT001_11":"Load History","DAT001_12":"Publish Period","DAT001_13":"Pack × Source Matrix","DAT001_14":"To-do","DAT001_15":"Readiness History"}};
+var currentLang='vi';
+function i18nGetText(k){return(i18nData[currentLang]&&i18nData[currentLang][k])?i18nData[currentLang][k]:k;}
+function i18nApplyAll(){document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=i18nGetText(e.getAttribute('data-i18n'));});}
+
+var DomainDataSource={
+    _matrix:[
+        {pack:'Dupont',bctc:'ok',prev:'warn',nh:'none',ar:'none',ap:'none',loan:'none',cf:'none'},
+        {pack:'TS RANGE',bctc:'none',prev:'fail',nh:'none',ar:'none',ap:'none',loan:'none',cf:'none'},
+        {pack:'CF-02',bctc:'ok',prev:'ok',nh:'ok',ar:'ok',ap:'ok',loan:'fail',cf:'ok'},
+        {pack:'APAR',bctc:'ok',prev:'ok',nh:'ok',ar:'ok',ap:'ok',loan:'none',cf:'none'},
+        {pack:'Covenant',bctc:'ok',prev:'ok',nh:'warn',ar:'none',ap:'none',loan:'ok',cf:'none'},
+        {pack:'Budget',bctc:'none',prev:'ok',nh:'none',ar:'none',ap:'none',loan:'none',cf:'none'}
+    ],
+    _todos:[
+        {text:'Nạp BCTC kỳ trước',detail:'Thiếu Q4-2024',action:'Nạp',screen:'DAT-003'},
+        {text:'Nạp lịch vay ngân hàng',detail:'Thiếu 2024-Q3',action:'DAT-05',screen:'DAT-005'},
+        {text:'Đồng bộ AR/AP từ ERP',detail:'Cần cập nhật thủ công',action:'Sync',screen:'DAT-004'}
+    ],
+    _history:[
+        {period:'2026-Q1',ready:8,packs:8,missing:0},{period:'2025-Q4',ready:8,packs:8,missing:0},{period:'2025-Q3',ready:7,packs:8,missing:'Dupont'},{period:'2025-Q2',ready:8,packs:8,missing:0},{period:'2025-Q1',ready:6,packs:8,missing:'CF-02,TS RANGE'}
+    ]
+};
+
+var DialogService={showToast:function(m){console.log('Toast:',m);},navigateTo:function(s){console.log('Navigate:',s);}};
+
+var ComponentFactory={
+    renderMatrix:function(d){var b=document.getElementById('matrix-body');b.innerHTML='';var icons={ok:'✓',warn:'⚠',fail:'✗',none:'—'};var cls={ok:'matrix-cell--ok',warn:'matrix-cell--warn',fail:'matrix-cell--fail',none:'matrix-cell--none'};d.forEach(function(row){var tr=document.createElement('tr');tr.innerHTML='<td>'+row.pack+'</td><td><span class="matrix-cell '+cls[row.bctc]+'">'+icons[row.bctc]+'</span></td><td><span class="matrix-cell '+cls[row.prev]+'">'+icons[row.prev]+'</span></td><td><span class="matrix-cell '+cls[row.nh]+'">'+icons[row.nh]+'</span></td><td><span class="matrix-cell '+cls[row.ar]+'">'+icons[row.ar]+'</span></td><td><span class="matrix-cell '+cls[row.ap]+'">'+icons[row.ap]+'</span></td><td><span class="matrix-cell '+cls[row.loan]+'">'+icons[row.loan]+'</span></td><td><span class="matrix-cell '+cls[row.cf]+'">'+icons[row.cf]+'</span></td>';b.appendChild(tr);});},
+    renderTodos:function(d){var l=document.getElementById('todo-list');l.innerHTML='';d.forEach(function(t){var item=document.createElement('div');item.className='todo-item';item.innerHTML='<div class="todo-item__text">'+t.text+'<div class="todo-item__detail">'+t.detail+'</div></div><div class="todo-item__action">'+t.action+'</div>';l.appendChild(item);});},
+    renderHistory:function(d){var b=document.getElementById('history-body');b.innerHTML='';d.forEach(function(x){var tr=document.createElement('tr');tr.innerHTML='<td>'+x.period+'</td><td><span class="badge '+(x.missing===0?'badge--success':'badge--warning')+'">'+(x.missing===0?'✓':'⚠')+'</span></td><td>'+x.packs+'/8</td><td>'+(x.missing===0?'—':x.missing)+'</td>';b.appendChild(tr);});}
+};
+
+var ScreenController={state:'INITIAL',currentTab:'current',init:function(){i18nApplyAll();this._bindEvents();this._renderAll();},_renderAll:function(){if(this.currentTab==='current'){ComponentFactory.renderMatrix(DomainDataSource._matrix);ComponentFactory.renderTodos(DomainDataSource._todos);}else{ComponentFactory.renderHistory(DomainDataSource._history);}},_bindEvents:function(){var self=this;document.querySelectorAll('.tab-btn[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){var tab=this.getAttribute('data-tab');if(tab===self.currentTab)return;document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});this.classList.add('active');document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active');});document.getElementById('tab-'+tab).classList.add('active');self.currentTab=tab;self._renderAll();});});document.getElementById('btn-bctc').addEventListener('click',function(){DialogService.showToast('Nạp BCTC...');});document.getElementById('btn-nh').addEventListener('click',function(){DialogService.showToast('Nạp ngân hàng...');});document.getElementById('btn-publish').addEventListener('click',function(){DialogService.showToast('Chốt số kỳ...');});}};
+document.addEventListener('DOMContentLoaded',function(){ScreenController.init();});
+</script>
+</body>
+</html>

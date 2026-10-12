@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="CFN002_1">CFN-002 — Z-Score Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-success:#16a34a;--uk-app-danger:#dc2626;--uk-app-warning:#d97706;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-surface-sunken:#f8fafc;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-text-muted:#64748b;--uk-app-radius-lg:10px;--uk-app-shadow-sm:0 1px 3px rgba(0,0,0,0.1);--uk-app-gap-sm:12px;--uk-app-gap:15px;--uk-app-action-height:36px;--uk-app-card-pad:16px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:1400px;margin:0 auto;padding:var(--uk-app-gap-lg)}
+        .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--uk-app-gap-sm);flex-wrap:wrap;gap:var(--uk-app-gap-sm)}
+        .section-title{font-size:20px;font-weight:700}
+        .btn{height:var(--uk-app-action-height);padding:0 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+        .btn--primary{background:var(--uk-app-primary);color:white}.btn--outline{background:var(--uk-app-surface);color:var(--uk-app-text);border-color:var(--uk-app-border)}
+        .select{height:var(--uk-app-action-height);padding:0 12px;border:1px solid var(--uk-app-border);border-radius:6px;font-size:13px;font-family:inherit;background:var(--uk-app-surface)}
+
+        .tab-strip{display:flex;gap:4px;margin-bottom:var(--uk-app-gap);border-bottom:2px solid var(--uk-app-border)}
+        .tab-btn{padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--uk-app-text-muted);border-bottom:2px solid transparent;margin-bottom:-2px}
+        .tab-btn:hover{color:var(--uk-app-text)}.tab-btn.active{color:var(--uk-app-primary);border-bottom-color:var(--uk-app-primary)}
+        .tab-content{display:none}.tab-content.active{display:block}
+
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);overflow:hidden;box-shadow:var(--uk-app-shadow-sm)}
+        .card__header{padding:12px var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);font-size:14px;font-weight:600}
+
+        .gauge-section{text-align:center;padding:var(--uk-app-gap)}
+        .gauge-value{font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:8px}
+        .gauge-label{font-size:14px;color:var(--uk-app-text-muted);margin-bottom:16px}
+        .gauge-bar{position:relative;height:24px;background:linear-gradient(to right,#dc2626 0%,#dc2626 33%,#d97706 33%,#d97706 55%,#16a34a 55%,#16a34a 100%);border-radius:12px;overflow:hidden}
+        .gauge-bar__marker{position:absolute;top:-4px;width:4px;height:32px;background:#1e293b;border-radius:2px;transition:left 0.3s}
+        .gauge-labels{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--uk-app-text-muted)}
+        .gauge-labels span{text-align:center;flex:1}
+
+        .data-table{width:100%;border-collapse:collapse}
+        .data-table th{text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--uk-app-text-muted);padding:10px 12px;border-bottom:1px solid var(--uk-app-border);background:var(--uk-app-surface-sunken);white-space:nowrap}
+        .data-table th:first-child{text-align:left}
+        .data-table td{padding:10px 12px;border-bottom:1px solid var(--uk-app-border);text-align:center;font-size:13px}
+        .data-table td:first-child{text-align:left;font-weight:600}
+        .data-table tr:hover td{background:var(--uk-app-surface-sunken);cursor:pointer}
+        .data-table tr:last-child td{border-bottom:none}
+
+        .x-card{background:var(--uk-app-surface-sunken);border-radius:var(--uk-app-radius-lg);padding:12px;text-align:center}
+        .x-card__label{font-size:11px;text-transform:uppercase;letter-spacing:0.3px;color:var(--uk-app-text-muted);margin-bottom:4px}
+        .x-card__value{font-size:18px;font-weight:700}
+        .x-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--uk-app-gap-sm);margin-bottom:var(--uk-app-gap)}
+
+        .covenant-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--uk-app-gap)}
+        .covenant-card{background:var(--uk-app-surface-sunken);border-radius:var(--uk-app-radius-lg);padding:var(--uk-app-card-pad)}
+        .covenant-label{font-size:12px;color:var(--uk-app-text-muted);margin-bottom:8px}
+        .covenant-value{font-size:24px;font-weight:700}
+        .covenant-value--success{color:var(--uk-app-success)}.covenant-value--warning{color:var(--uk-app-warning)}.covenant-value--danger{color:var(--uk-app-danger)}
+        .covenant-sub{font-size:12px;color:var(--uk-app-text-muted);margin-top:4px}
+        .covenant-bar{height:6px;background:var(--uk-app-surface);border-radius:3px;margin-top:8px;overflow:hidden}
+        .covenant-bar__fill{height:100%;border-radius:3px;transition:width 0.3s}
+        @media(max-width:1024px){.x-grid{grid-template-columns:repeat(3,1fr)}.covenant-grid{grid-template-columns:1fr}}@media(max-width:640px){.container{padding:var(--uk-app-gap-sm)}}
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="section-header">
+        <h1 class="section-title" data-i18n="CFN002_1">Đánh giá Sức khỏe Tài chính</h1>
+        <div style="display:flex;gap:var(--uk-app-gap-sm);align-items:center">
+            <select class="select" id="grain-select"><option value="Q">Quý</option><option value="M">Tháng</option></select>
+            <select class="select" id="range-select"><option value="8">8 kỳ</option><option value="12">12 kỳ</option><option value="24">24 kỳ</option></select>
+            <button class="btn btn--outline" id="btn-export">Xuất Excel</button>
+            <button class="btn btn--outline" id="btn-explain">? Explain</button>
+        </div>
+    </div>
+
+    <div class="tab-strip">
+        <button class="tab-btn active" data-tab="zscore" data-i18n="CFN002_2">Z-Score</button>
+        <button class="tab-btn" data-tab="covenant" data-i18n="CFN002_3">Covenant Headroom</button>
+    </div>
+
+    <div class="tab-content active" id="tab-zscore">
+        <div class="card" style="margin-bottom:var(--uk-app-gap)">
+            <div class="card__header" data-i18n="CFN002_4">Altman Z-Score Gauge</div>
+            <div class="gauge-section">
+                <div class="gauge-value" id="z-value" style="color:var(--uk-app-warning)">2.34</div>
+                <div class="gauge-label" id="zone-label">Vùng: Cảnh báo (Grey Zone)</div>
+                <div class="gauge-bar"><div class="gauge-bar__marker" id="z-marker" style="left:calc(55% - 2px)"></div></div>
+                <div class="gauge-labels"><span>Distress<br>&lt;1.81</span><span>Grey<br>1.81–2.99</span><span>Safe<br>&gt;2.99</span></div>
+            </div>
+        </div>
+
+        <div class="x-grid" style="margin-bottom:var(--uk-app-gap)">
+            <div class="x-card"><div class="x-card__label">X1: WC/TA</div><div class="x-card__value" style="color:var(--uk-app-success)">0.35</div></div>
+            <div class="x-card"><div class="x-card__label">X2: RE/TA</div><div class="x-card__value">0.12</div></div>
+            <div class="x-card"><div class="x-card__label">X3: EBIT/TA</div><div class="x-card__value">0.18</div></div>
+            <div class="x-card"><div class="x-card__label">X4: BV/DEBT</div><div class="x-card__value">0.85</div></div>
+            <div class="x-card"><div class="x-card__label">X5: S/TA</div><div class="x-card__value">1.50</div></div>
+        </div>
+
+        <div class="card">
+            <div class="card__header" data-i18n="CFN002_5">Z-Score qua các kỳ</div>
+            <div style="overflow-x:auto">
+                <table class="data-table">
+                    <thead><tr><th>Kỳ</th><th>X1</th><th>X2</th><th>X3</th><th>X4</th><th>X5</th><th>Z-Score</th><th>Vùng</th></tr></thead>
+                    <tbody id="zscore-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-covenant">
+        <div class="card" style="margin-bottom:var(--uk-app-gap)">
+            <div class="card__header" data-i18n="CFN002_6">Covenant Metrics</div>
+            <div class="card__body">
+                <div class="covenant-grid" id="covenant-grid"></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card__header" data-i18n="CFN002_7">Chi tiết Headroom</div>
+            <div style="overflow-x:auto;padding:var(--uk-app-card-pad)">
+                <table class="data-table">
+                    <thead><tr><th>Metric</th><th>Actual</th><th>Threshold</th><th>Headroom</th><th>Status</th></tr></thead>
+                    <tbody id="headroom-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var i18nData={vi:{"CFN002_1":"Đánh giá Sức khỏe Tài chính","CFN002_2":"Z-Score","CFN002_3":"Covenant Headroom","CFN002_4":"Altman Z-Score Gauge","CFN002_5":"Z-Score qua các kỳ","CFN002_6":"Covenant Metrics","CFN002_7":"Chi tiết Headroom"},en:{"CFN002_1":"Financial Health Assessment","CFN002_2":"Z-Score","CFN002_3":"Covenant Headroom","CFN002_4":"Altman Z-Score Gauge","CFN002_5":"Z-Score over periods","CFN002_6":"Covenant Metrics","CFN002_7":"Headroom Details"}};
+var currentLang='vi';
+function i18nGetText(k){return(i18nData[currentLang]&&i18nData[currentLang][k])?i18nData[currentLang][k]:k;}
+function i18nApplyAll(){document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=i18nGetText(e.getAttribute('data-i18n'));});}
+
+var DomainDataSource={
+    _zData:[
+        {period:'Q3/24',x1:0.30,x2:0.10,x3:0.15,x4:0.72,x5:1.35,z:1.95,zone:'Grey'},
+        {period:'Q4/24',x1:0.32,x2:0.11,x3:0.16,x4:0.78,x5:1.40,z:2.08,zone:'Grey'},
+        {period:'Q1/25',x1:0.33,x2:0.11,x3:0.17,x4:0.80,x5:1.43,z:2.15,zone:'Grey'},
+        {period:'Q2/25',x1:0.34,x2:0.11,x3:0.18,x4:0.82,x5:1.45,z:2.22,zone:'Grey'},
+        {period:'Q3/25',x1:0.35,x2:0.12,x3:0.18,x4:0.83,x5:1.47,z:2.28,zone:'Grey'},
+        {period:'Q4/25',x1:0.35,x2:0.12,x3:0.18,x4:0.84,x5:1.49,z:2.32,zone:'Grey'},
+        {period:'Q1/26',x1:0.35,x2:0.12,x3:0.18,x4:0.84,x5:1.49,z:2.33,zone:'Grey'},
+        {period:'Q2/26',x1:0.35,x2:0.12,x3:0.18,x4:0.85,x5:1.50,z:2.34,zone:'Grey'}
+    ],
+    _covenant:[
+        {name:'ICR',actual:2.1,threshold:1.5,unit:'x',pct:65},
+        {name:'Debt/EBITDA',actual:3.2,threshold:4.0,unit:'x',pct:80},
+        {name:'DSCR',actual:1.25,threshold:1.0,unit:'x',pct:75}
+    ]
+};
+
+var DialogService={showToast:function(m){console.log('Toast:',m);}};
+
+var ComponentFactory={
+    renderZTable:function(d){
+        var b=document.getElementById('zscore-body');b.innerHTML='';
+        d.forEach(function(x){
+            var tr=document.createElement('tr');
+            var zColor=x.z<1.81?'color:var(--uk-app-danger)':(x.z<2.99?'color:var(--uk-app-warning)':'color:var(--uk-app-success)');
+            tr.innerHTML='<td>'+x.period+'</td><td>'+x.x1.toFixed(2)+'</td><td>'+x.x2.toFixed(2)+'</td><td>'+x.x3.toFixed(2)+'</td><td>'+x.x4.toFixed(2)+'</td><td>'+x.x5.toFixed(2)+'</td><td style="font-weight:700;'+zColor+'">'+x.z.toFixed(2)+'</td><td>'+x.zone+'</td>';
+            b.appendChild(tr);
+        });
+    },
+    renderCovenant:function(d){
+        var g=document.getElementById('covenant-grid');g.innerHTML='';
+        d.forEach(function(x){
+            var cls=x.pct<50?'covenant-value--danger':(x.pct<75?'covenant-value--warning':'covenant-value--success');
+            var color=x.pct<50?'var(--uk-app-danger)':(x.pct<75?'var(--uk-app-warning)':'var(--uk-app-success)');
+            var card=document.createElement('div');card.className='covenant-card';
+            card.innerHTML='<div class="covenant-label">'+x.name+'</div><div class="covenant-value '+cls+'">'+x.actual+' '+x.unit+'</div><div class="covenant-sub">Threshold: '+x.threshold+' | Headroom: '+(x.actual-x.threshold).toFixed(1)+'</div><div class="covenant-bar"><div class="covenant-bar__fill" style="width:'+x.pct+'%;background:'+color+'"></div></div>';
+            g.appendChild(card);
+        });
+    },
+    renderHeadroom:function(d){
+        var b=document.getElementById('headroom-body');b.innerHTML='';
+        d.forEach(function(x){
+            var headroom=x.actual-x.threshold;
+            var status=headroom>0.5?'OK':(headroom>0?'Warning':'Breach');
+            var tr=document.createElement('tr');
+            tr.innerHTML='<td><strong>'+x.name+'</strong></td><td>'+x.actual+'</td><td>'+x.threshold+'</td><td>'+(headroom>=0?'+':'')+headroom.toFixed(1)+'</td><td><span class="badge" style="background:'+(status==='OK'?'#dcfce7':(status==='Warning'?'#fef3c7':'#fee2e2'))+';color:'+(status==='OK'?'#16a34a':(status==='Warning'?'#d97706':'#dc2626'))+'">'+status+'</span></td>';
+            b.appendChild(tr);
+        });
+    }
+};
+
+var ScreenController={state:'INITIAL',currentTab:'zscore',init:function(){i18nApplyAll();this._bindEvents();this._renderAll();},_renderAll:function(){if(this.currentTab==='zscore'){ComponentFactory.renderZTable(DomainDataSource._zData);}else{ComponentFactory.renderCovenant(DomainDataSource._covenant);ComponentFactory.renderHeadroom(DomainDataSource._covenant);}},_bindEvents:function(){var self=this;document.querySelectorAll('.tab-btn[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){var tab=this.getAttribute('data-tab');if(tab===self.currentTab)return;document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});this.classList.add('active');document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active');});document.getElementById('tab-'+tab).classList.add('active');self.currentTab=tab;self._renderAll();});});document.getElementById('btn-export').addEventListener('click',function(){DialogService.showToast('Xuất Excel Z-Score...');});document.getElementById('btn-explain').addEventListener('click',function(){DialogService.showToast('Giải thích Z-Score...');});}};
+document.addEventListener('DOMContentLoaded',function(){ScreenController.init();});
+</script>
+</body>
+</html>

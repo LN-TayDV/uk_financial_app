@@ -2,128 +2,94 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>TSX-102 — TSX-102 — Period spine & horizon hệ thống</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX102_1">TSX-102 — Period spine & horizon he thong</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * TSX-102 — Period spine & horizon he thong
+         * Screen Type: S2 — System Period Settings
+         * Pattern: R-tsx-S-01 (System Settings)
+         * Density: D2
+         * Anchor: form (primary)
+         */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --danger: #dc2626;
-            --warning: #d97706;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.08);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            line-height: 1.5;
             min-height: 100vh;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border);
+            margin-bottom: var(--uk-app-gap-lg);
+            padding-bottom: var(--uk-app-gap);
+            border-bottom: 1px solid var(--uk-app-border);
         }
 
-        .header__title {
-            font-size: 22px;
-            font-weight: 700;
-        }
-
-        .header__meta {
-            font-size: 13px;
-            color: var(--text-light);
-            margin-top: 4px;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            font-size: 14px;
-            transition: all 0.2s;
-        }
-
-        .btn--primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn--primary:hover {
-            opacity: 0.9;
-        }
-
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
+        .header__title { font-size: 22px; font-weight: 700; }
+        .header__meta { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 4px; }
+        .header__actions { display: flex; gap: var(--uk-app-gap-sm); align-items: center; }
 
         .kpi-strip {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap-lg);
         }
 
         .kpi-card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 16px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            box-shadow: var(--uk-app-shadow-sm);
         }
 
-        .kpi-card__label {
-            font-size: 13px;
-            color: var(--text-light);
-            margin-bottom: 4px;
-        }
-
-        .kpi-card__value {
-            font-size: 22px;
-            font-weight: 700;
-        }
-
-        .kpi-card__change {
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        .kpi-card__change--up {
-            color: var(--success);
-        }
-
-        .kpi-card__change--down {
-            color: var(--danger);
-        }
+        .kpi-card__label { font-size: 13px; color: var(--uk-app-text-muted); margin-bottom: 4px; }
+        .kpi-card__value { font-size: 22px; font-weight: 700; }
 
         .filters {
             display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap);
             flex-wrap: wrap;
         }
 
@@ -133,31 +99,27 @@
             gap: 4px;
         }
 
-        .filter-control label {
-            font-size: 12px;
-            color: var(--text-light);
-            font-weight: 500;
-        }
+        .filter-control label { font-size: 12px; color: var(--uk-app-text-muted); font-weight: 500; }
 
         .filter-control input, .filter-control select {
             padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
             font-size: 13px;
             min-width: 140px;
         }
 
         .wire-block {
-            background: var(--card-bg);
-            border-radius: 10px;
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
             padding: 20px;
-            margin-bottom: 24px;
-            border: 1px solid var(--border);
+            margin-bottom: var(--uk-app-gap-lg);
+            border: 1px solid var(--uk-app-border);
         }
 
         .wire-block__label {
             font-size: 11px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-bottom: 12px;
@@ -168,11 +130,11 @@
             font-size: 13px;
             line-height: 1.6;
             white-space: pre-wrap;
-            color: var(--text);
-            background: #f8fafc;
+            color: var(--uk-app-text);
+            background: var(--uk-app-surface-sunken);
             padding: 16px;
-            border-radius: 6px;
-            border: 1px dashed var(--border);
+            border-radius: var(--uk-app-radius-sm);
+            border: 1px dashed var(--uk-app-border);
             overflow-x: auto;
         }
 
@@ -182,30 +144,61 @@
             border-radius: 3px;
         }
 
-        .placeholder {
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 48px;
-            text-align: center;
-            color: var(--text-light);
-            border: 2px dashed var(--border);
-            margin-bottom: 24px;
+        .form-section {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 20px;
+            margin-bottom: var(--uk-app-gap);
+            border: 1px solid var(--uk-app-border);
         }
 
-        .placeholder__icon {
-            font-size: 32px;
-            margin-bottom: 8px;
+        .form-section__title { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
         }
 
-        .placeholder__title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 4px;
-            color: var(--text);
+        .form-group { display: flex; flex-direction: column; }
+        .form-group--span2 { grid-column: span 2; }
+
+        .form-label { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+        .form-label .required { color: #dc2626; margin-left: 2px; }
+
+        .form-input, .form-select {
+            width: 100%;
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
         }
 
-        .placeholder__desc {
-            font-size: 13px;
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+            box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+        }
+
+        .form-input:disabled {
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
+        }
+
+        .form-hint { font-size: 12px; color: var(--uk-app-text-muted); margin-top: 4px; }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-switch input[type="checkbox"] {
+            width: 44px;
+            height: 24px;
         }
 
         .status {
@@ -218,77 +211,231 @@
             border-radius: 20px;
         }
 
-        .status--draft {
-            background: #fef3c7;
-            color: #92400e;
+        .status--draft { background: #fef3c7; color: #92400e; }
+        .status--ready { background: var(--uk-app-success-bg); color: #166534; }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 20px;
+            border-radius: var(--uk-app-radius-sm);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: all 0.2s;
         }
 
-        .status--ready {
-            background: #dcfce7;
-            color: #166534;
+        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); }
+
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--uk-app-gap-sm);
+            padding-top: var(--uk-app-gap);
+            border-top: 1px solid var(--uk-app-border);
+            margin-top: var(--uk-app-gap);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group--span2 { grid-column: span 1; }
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
+<div class="container" id="app" role="main" data-i18n-aria="TSX102_ARIA_APP">
+    <div class="header" role="banner">
         <div>
-            <div class="header__title">TSX-102</div>
-            <div class="header__meta">TSX-102 — Period spine & horizon hệ thống</div>
+            <div class="header__title" data-i18n="TSX102_2">TSX-102</div>
+            <div class="header__meta" data-i18n="TSX102_3">Period spine & horizon he thong</div>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-            <span class="status status--draft">Draft</span>
-            <button class="btn btn--outline">Xuất Excel</button>
-            <button class="btn btn--primary">Làm mới</button>
+        <div class="header__actions">
+            <span class="status status--draft" data-i18n="TSX102_4">Draft</span>
+            <button class="btn btn--outline" id="btn-export" type="button" data-i18n="TSX102_5">Xuat Excel</button>
+            <button class="btn btn--primary" id="btn-refresh" type="button" data-i18n="TSX102_6">Lam moi</button>
         </div>
     </div>
 
     <div class="wire-block">
-        <div class="wire-block__label">Wire — SPEC §4</div>
-        <div class="wire-block__content">-- Period spine hệ thống
+        <div class="wire-block__label" data-i18n="TSX102_7">Wire — SPEC 4</div>
+        <div class="wire-block__content" data-i18n="TSX102_8">-- Period spine he thong
             -----------------------------------------------------------
-            - Max tháng | Max năm | Tháng NT bắt đầu (SYS) | Cho future actual | Hiện nháp CFO -
-            -
-            <mark>Lưu</mark>
-            <mark>Hủy</mark>
-            -
-            ------------------------------------------------------------------------------------
+            - Max thang | Max nam | Thang NT bat dau (SYS) | Cho future actual | Hien nhap CFO -
+            <mark>Luu</mark> <mark>Huy</mark>
+            ------------------------------------------------------------------------------------</div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section__title" data-i18n="TSX102_9">Period Spine</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label" for="max-months" data-i18n="TSX102_10">Max thang lui</label>
+                <select class="form-select" id="max-months">
+                    <option value="60">60 thang</option>
+                    <option value="120">120 thang</option>
+                    <option value="240">240 thang</option>
+                </select>
+                <span class="form-hint" data-i18n="TSX102_11">So thang toi da hien thi</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="max-years" data-i18n="TSX102_12">Max nam lui</label>
+                <select class="form-select" id="max-years">
+                    <option value="5">5 nam</option>
+                    <option value="10">10 nam</option>
+                    <option value="20">20 nam</option>
+                </select>
+                <span class="form-hint" data-i18n="TSX102_13">So nam toi da hien thi</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="start-month" data-i18n="TSX102_14">Thang bat dau nam TC</label>
+                <select class="form-select" id="start-month">
+                    <option value="1">Thang 1</option>
+                    <option value="4">Thang 4</option>
+                    <option value="7">Thang 7</option>
+                    <option value="10">Thang 10</option>
+                </select>
+                <span class="form-hint" data-i18n="TSX102_15">Thang bat dau nam tai chinh</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="future-actual" data-i18n="TSX102_16">Cho phep future actual</label>
+                <select class="form-select" id="future-actual">
+                    <option value="yes" data-i18n="TSX102_17">Co</option>
+                    <option value="no">Khong</option>
+                </select>
+                <span class="form-hint" data-i18n="TSX102_18">Cho phep nhap so lieu truoc ky</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="show-draft" data-i18n="TSX102_19">Hien nhap CFO</label>
+                <select class="form-select" id="show-draft">
+                    <option value="yes" data-i18n="TSX102_17">Co</option>
+                    <option value="no">Khong</option>
+                </select>
+                <span class="form-hint" data-i18n="TSX102_20">Hien thi so lieu chua duyet</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="current-period" data-i18n="TSX102_21">Ky hien tai</label>
+                <input class="form-input" id="current-period" type="text" value="2026-Q2" disabled>
+                <span class="form-hint" data-i18n="TSX102_22">Ky gan nhat co BCTC</span>
+            </div>
         </div>
     </div>
 
-    <div class="placeholder">
-        <div class="placeholder__icon">🎨</div>
-        <div class="placeholder__title">HTML mẫu — thiết kế chi tiết</div>
-        <div class="placeholder__desc">Cần triển khai đầy đủ theo wire + entity/domain/i18n định nghĩa trong thư mục
-            này
-        </div>
-    </div>
-
-    <div class="kpi-strip">
-        <div class="kpi-card">
-            <div class="kpi-card__label">KPI 1</div>
-            <div class="kpi-card__value">—</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">KPI 2</div>
-            <div class="kpi-card__value">—</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">KPI 3</div>
-            <div class="kpi-card__value">—</div>
-        </div>
-    </div>
-
-    <div class="filters">
-        <div class="filter-control">
-            <label>Từ ngày</label>
-            <input type="date"/>
-        </div>
-        <div class="filter-control">
-            <label>Đến ngày</label>
-            <input type="date"/>
-        </div>
+    <div class="action-bar">
+        <button class="btn btn--outline" id="btn-cancel" type="button" data-i18n="TSX102_23">Huy</button>
+        <button class="btn btn--primary" id="btn-save" type="button" data-i18n="TSX102_24">Luu</button>
     </div>
 </div>
+
+<script>
+// ====================================================================
+// TSX-102 — Screen Controller
+// 5-Layer Architecture
+// ====================================================================
+
+var i18nData = {
+    vi: {
+        "TSX102_1": "TSX-102 — Period spine & horizon he thong",
+        "TSX102_2": "TSX-102",
+        "TSX102_3": "Period spine & horizon he thong",
+        "TSX102_4": "Draft",
+        "TSX102_5": "Xuat Excel",
+        "TSX102_6": "Lam moi",
+        "TSX102_7": "Wire — SPEC 4",
+        "TSX102_8": "-- Period spine he thong\n-- Max thang | Max nam | Thang NT bat dau | Cho future actual | Hien nhap CFO --\nLuu Huy",
+        "TSX102_9": "Period Spine",
+        "TSX102_10": "Max thang lui",
+        "TSX102_11": "So thang toi da hien thi",
+        "TSX102_12": "Max nam lui",
+        "TSX102_13": "So nam toi da hien thi",
+        "TSX102_14": "Thang bat dau nam TC",
+        "TSX102_15": "Thang bat dau nam tai chinh",
+        "TSX102_16": "Cho phep future actual",
+        "TSX102_17": "Co",
+        "TSX102_18": "Cho phep nhap so lieu truoc ky",
+        "TSX102_19": "Hien nhap CFO",
+        "TSX102_20": "Hien thi so lieu chua duyet",
+        "TSX102_21": "Ky hien tai",
+        "TSX102_22": "Ky gan nhat co BCTC",
+        "TSX102_23": "Huy",
+        "TSX102_24": "Luu",
+        "TSX102_ARIA_APP": "Man hinh TSX-102 — Cau hinh period spine"
+    },
+    en: {
+        "TSX102_1": "TSX-102 — Period spine & system horizon",
+        "TSX102_2": "TSX-102",
+        "TSX102_3": "Period spine & system horizon",
+        "TSX102_4": "Draft",
+        "TSX102_5": "Export Excel",
+        "TSX102_6": "Refresh",
+        "TSX102_7": "Wire — SPEC 4",
+        "TSX102_8": "-- System period spine\n-- Max months | Max years | FY start month | Future actual | Show CFO draft --\nSave Cancel",
+        "TSX102_9": "Period Spine",
+        "TSX102_10": "Max back months",
+        "TSX102_11": "Maximum months to display",
+        "TSX102_12": "Max back years",
+        "TSX102_13": "Maximum years to display",
+        "TSX102_14": "FY start month",
+        "TSX102_15": "Fiscal year start month",
+        "TSX102_16": "Allow future actual",
+        "TSX102_17": "Yes",
+        "TSX102_18": "Allow entering data before period",
+        "TSX102_19": "Show CFO draft",
+        "TSX102_20": "Show unreviewed data",
+        "TSX102_21": "Current period",
+        "TSX102_22": "Most recent period with FS",
+        "TSX102_23": "Cancel",
+        "TSX102_24": "Save",
+        "TSX102_ARIA_APP": "TSX-102 screen — Period spine settings"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+var DialogService = {
+    showToast: function(message) { alert(message); }
+};
+
+var ScreenController = {
+    state: 'INITIAL',
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+    },
+    _bindEvents: function() {
+        var self = this;
+        document.getElementById('btn-save').addEventListener('click', function() {
+            DialogService.showToast('Luu cau hinh...');
+        });
+        document.getElementById('btn-cancel').addEventListener('click', function() {
+            DialogService.showToast('Huy thay doi...');
+        });
+        document.getElementById('btn-export').addEventListener('click', function() {
+            DialogService.showToast('Dang xuat Excel...');
+        });
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
 </body>
 </html>

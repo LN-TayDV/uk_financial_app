@@ -2,90 +2,97 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>TSX-002 — Ma trận Chỉ tiêu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX002_1">TSX-002 — Ma tran Chi tieu</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * TSX-002 — Ma tran Chi tieu
+         * Screen Type: S1 — Metric Matrix
+         * Pattern: R-tsx-M-01 (Metrics Matrix)
+         * Density: D2
+         * Anchor: matrixTable (primary)
+         */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
-            --warning: #d97706;
-            --warning-bg: #fef3c7;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            line-height: 1.5;
             min-height: 100vh;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: var(--uk-app-gap);
             flex-wrap: wrap;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);
         }
 
-        .header__title {
-            font-size: 24px;
-            font-weight: 700;
-        }
+        .header__title { font-size: 24px; font-weight: 700; }
 
         .header__controls {
             display: flex;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);
             align-items: center;
             flex-wrap: wrap;
         }
 
         .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
-            margin-bottom: 20px;
+            margin-bottom: var(--uk-app-gap);
         }
 
         .card__header {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+            padding: var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .card__title {
-            font-size: 15px;
-            font-weight: 600;
-        }
+        .card__title { font-size: 15px; font-weight: 600; }
 
-        .card__body {
-            padding: 0;
-            overflow-x: auto;
-        }
+        .card__body { padding: 0; overflow-x: auto; }
 
         .matrix {
             border-collapse: collapse;
@@ -94,15 +101,15 @@
 
         .matrix th, .matrix td {
             padding: 10px 12px;
-            border: 1px solid var(--border);
+            border: 1px solid var(--uk-app-border);
             text-align: right;
             font-size: 13px;
             white-space: nowrap;
         }
 
         .matrix th {
-            background: #f8fafc;
-            color: var(--text-light);
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
             font-weight: 500;
             text-align: center;
             position: sticky;
@@ -122,165 +129,226 @@
             font-weight: 500;
             position: sticky;
             left: 0;
-            background: white;
+            background: var(--uk-app-surface);
             z-index: 1;
         }
 
-        .matrix .trend-up {
-            color: var(--success);
-        }
+        .matrix .trend-up { color: var(--uk-app-success); }
+        .matrix .trend-down { color: var(--uk-app-danger); }
 
-        .matrix .trend-down {
-            color: var(--danger);
-        }
-
-        .matrix .heat-hot {
-            background: #fee2e2;
-        }
-
-        .matrix .heat-warm {
-            background: #fef3c7;
-        }
-
-        .matrix .heat-cool {
-            background: #dcfce7;
-        }
+        .matrix .heat-hot { background: #fee2e2; }
+        .matrix .heat-warm { background: #fef3c7; }
+        .matrix .heat-cool { background: #dcfce7; }
 
         .input, .select {
             padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
         }
 
         .btn {
-            padding: 8px 16px;
-            border-radius: 6px;
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
             font-weight: 500;
             cursor: pointer;
             border: none;
             font-size: 14px;
         }
 
-        .btn--primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
+        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1 class="header__title">Ma trận Chỉ tiêu × Kỳ</h1>
+<div class="container" id="app" role="main" data-i18n-aria="TSX002_ARIA_APP">
+    <div class="header" role="banner">
+        <h1 class="header__title" data-i18n="TSX002_2">Ma tran Chi tieu × Ky</h1>
         <div class="header__controls">
-            <select class="select">
-                <option>Pack Sinh lời</option>
-                <option>Pack Thanh khoản</option>
-                <option>Pack Đòn bẩy</option>
+            <select class="select" id="select-pack" data-i18n-aria="TSX002_ARIA_PACK">
+                <option value="profit" data-i18n="TSX002_3">Pack Sinh loi</option>
+                <option value="liquidity" data-i18n="TSX002_4">Pack Thanh khoan</option>
+                <option value="leverage" data-i18n="TSX002_5">Pack Don bay</option>
             </select>
             <input class="input" style="width: 180px;" type="text" value="2021-Q1 → 2026-Q2">
             <label style="display: flex; align-items: center; gap: 6px; font-size: 14px;">
-                <input checked type="checkbox"> Heatmap Δ%
+                <input checked type="checkbox"> <span data-i18n="TSX002_6">Heatmap D%</span>
             </label>
-            <button class="btn btn--primary">Xuất Excel</button>
+            <button class="btn btn--primary" id="btn-export" type="button" data-i18n="TSX002_7">Xuat Excel</button>
         </div>
     </div>
 
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title">Financial Metrics Matrix</h2>
-            <button class="btn btn--outline" style="padding: 6px 12px; font-size: 13px;">Lưu preset</button>
+            <h2 class="card__title" data-i18n="TSX002_8">Financial Metrics Matrix</h2>
+            <button class="btn btn--outline" style="padding: 6px 12px; font-size: 13px;" id="btn-save-preset" type="button" data-i18n="TSX002_9">Luu preset</button>
         </div>
         <div class="card__body">
-            <table class="matrix">
+            <table class="matrix" id="matrix-table" role="grid">
                 <thead>
-                <tr>
-                    <th>Metric</th>
-                    <th>21Q1</th>
-                    <th>21Q2</th>
-                    <th>22Q1</th>
-                    <th>22Q2</th>
-                    <th>23Q1</th>
-                    <th>23Q2</th>
-                    <th>24Q1</th>
-                    <th>24Q2</th>
-                    <th>25Q1</th>
-                    <th>25Q2</th>
-                    <th>26Q1</th>
-                    <th>26Q2</th>
+                <tr role="row">
+                    <th scope="col" role="columnheader" data-i18n="TSX002_10">Metric</th>
+                    <th scope="col" role="columnheader">21Q1</th>
+                    <th scope="col" role="columnheader">21Q2</th>
+                    <th scope="col" role="columnheader">22Q1</th>
+                    <th scope="col" role="columnheader">22Q2</th>
+                    <th scope="col" role="columnheader">23Q1</th>
+                    <th scope="col" role="columnheader">23Q2</th>
+                    <th scope="col" role="columnheader">24Q1</th>
+                    <th scope="col" role="columnheader">24Q2</th>
+                    <th scope="col" role="columnheader">25Q1</th>
+                    <th scope="col" role="columnheader">25Q2</th>
+                    <th scope="col" role="columnheader">26Q1</th>
+                    <th scope="col" role="columnheader">26Q2</th>
                 </tr>
                 </thead>
-                <tbody>
-                <tr>
-                    <td>ROE (%)</td>
-                    <td>12.0</td>
-                    <td>12.5</td>
-                    <td>13.0</td>
-                    <td class="heat-warm">14.5</td>
-                    <td>15.0</td>
-                    <td>15.5</td>
-                    <td>16.0</td>
-                    <td>16.5</td>
-                    <td>17.0</td>
-                    <td>17.5</td>
-                    <td class="trend-up">↑18.0</td>
-                    <td class="trend-up">↑18.5</td>
-                </tr>
-                <tr>
-                    <td>DSO (ngày)</td>
-                    <td>42</td>
-                    <td>41</td>
-                    <td>40</td>
-                    <td>39</td>
-                    <td>38</td>
-                    <td class="heat-cool">37</td>
-                    <td>36</td>
-                    <td>35</td>
-                    <td>34</td>
-                    <td>33</td>
-                    <td class="trend-down">↓32</td>
-                    <td class="trend-down">↓31</td>
-                </tr>
-                <tr>
-                    <td>Current Ratio</td>
-                    <td>1.20</td>
-                    <td>1.22</td>
-                    <td>1.25</td>
-                    <td>1.28</td>
-                    <td>1.30</td>
-                    <td class="heat-cool">1.35</td>
-                    <td>1.38</td>
-                    <td>1.40</td>
-                    <td>1.42</td>
-                    <td>1.45</td>
-                    <td class="trend-up">↑1.48</td>
-                    <td class="trend-up">↑1.50</td>
-                </tr>
-                <tr>
-                    <td>Gross Margin (%)</td>
-                    <td>25.0</td>
-                    <td>25.5</td>
-                    <td>26.0</td>
-                    <td class="heat-warm">27.5</td>
-                    <td>28.0</td>
-                    <td>28.5</td>
-                    <td>29.0</td>
-                    <td>29.5</td>
-                    <td>30.0</td>
-                    <td>30.5</td>
-                    <td class="trend-up">↑31.0</td>
-                    <td class="trend-up">↑31.5</td>
-                </tr>
+                <tbody id="table-body">
+                    <!-- Populated by JS -->
                 </tbody>
             </table>
         </div>
     </div>
 </div>
+
+<script>
+// ====================================================================
+// TSX-002 — Screen Controller
+// 5-Layer Architecture
+// ====================================================================
+
+// LAYER 1: I18N
+var i18nData = {
+    vi: {
+        "TSX002_1": "TSX-002 — Ma tran Chi tieu",
+        "TSX002_2": "Ma tran Chi tieu × Ky",
+        "TSX002_3": "Pack Sinh loi",
+        "TSX002_4": "Pack Thanh khoan",
+        "TSX002_5": "Pack Don bay",
+        "TSX002_6": "Heatmap D%",
+        "TSX002_7": "Xuat Excel",
+        "TSX002_8": "Financial Metrics Matrix",
+        "TSX002_9": "Luu preset",
+        "TSX002_10": "Metric",
+        "TSX002_ARIA_APP": "Man hinh TSX-002 — Ma tran Chi tieu",
+        "TSX002_ARIA_PACK": "Chon pack"
+    },
+    en: {
+        "TSX002_1": "TSX-002 — Metrics Matrix",
+        "TSX002_2": "Metrics Matrix × Period",
+        "TSX002_3": "Profit Pack",
+        "TSX002_4": "Liquidity Pack",
+        "TSX002_5": "Leverage Pack",
+        "TSX002_6": "Heatmap D%",
+        "TSX002_7": "Export Excel",
+        "TSX002_8": "Financial Metrics Matrix",
+        "TSX002_9": "Save preset",
+        "TSX002_10": "Metric",
+        "TSX002_ARIA_APP": "TSX-002 screen — Metrics Matrix",
+        "TSX002_ARIA_PACK": "Select pack"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+// LAYER 2: Domain Data Source
+var DomainDataSource = {
+    metrics: [
+        { name: 'ROE (%)', values: [12.0,12.5,13.0,14.5,15.0,15.5,16.0,16.5,17.0,17.5,18.0,18.5], unit: '%' },
+        { name: 'DSO (ngay)', values: [42,41,40,39,38,37,36,35,34,33,32,31], unit: 'ngay' },
+        { name: 'Current Ratio', values: [1.20,1.22,1.25,1.28,1.30,1.35,1.38,1.40,1.42,1.45,1.48,1.50], unit: '' },
+        { name: 'Gross Margin (%)', values: [25.0,25.5,26.0,27.5,28.0,28.5,29.0,29.5,30.0,30.5,31.0,31.5], unit: '%' }
+    ]
+};
+
+// LAYER 3: Dialog Service
+var DialogService = {
+    showToast: function(message) { alert(message); }
+};
+
+// LAYER 4: Mock Service
+var MockService = {
+    loadMatrix: function(packId, callback) {
+        setTimeout(function() { callback(DomainDataSource.metrics); }, 300);
+    }
+};
+
+// LAYER 5: Component Factory
+var ComponentFactory = {
+    renderMatrix: function(metrics) {
+        var tbody = document.getElementById('table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        metrics.forEach(function(metric) {
+            var tr = document.createElement('tr');
+            var cells = metric.values.map(function(val, i) {
+                var cls = '';
+                var text = val;
+                if (i === metric.values.length - 1 || i === metric.values.length - 2) {
+                    var delta = val - metric.values[i - 1];
+                    if (delta > 0) { cls = 'trend-up'; text = '↑' + val; }
+                    else if (delta < 0) { cls = 'trend-down'; text = '↓' + val; }
+                }
+                if (i === 5 && metric.name.indexOf('DSO') >= 0) cls = 'heat-cool';
+                if (i === 3 && metric.name.indexOf('Gross') >= 0) cls = 'heat-warm';
+                if (i === 3 && metric.name.indexOf('ROE') >= 0) cls = 'heat-warm';
+                return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + text + '</td>';
+            });
+            tr.innerHTML = '<td>' + metric.name + '</td>' + cells.join('');
+            tbody.appendChild(tr);
+        });
+    }
+};
+
+// SCREEN CONTROLLER
+var ScreenController = {
+    state: 'INITIAL',
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+    _loadData: function() {
+        var self = this;
+        var packId = document.getElementById('select-pack') ? document.getElementById('select-pack').value : 'profit';
+        MockService.loadMatrix(packId, function(data) {
+            ComponentFactory.renderMatrix(data);
+        });
+    },
+    _bindEvents: function() {
+        var self = this;
+        document.getElementById('btn-export').addEventListener('click', function() {
+            DialogService.showToast('Dang xuat Excel...');
+        });
+        document.getElementById('btn-save-preset').addEventListener('click', function() {
+            DialogService.showToast('Luu preset...');
+        });
+        document.getElementById('select-pack').addEventListener('change', function() {
+            self._loadData();
+        });
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
 </body>
 </html>

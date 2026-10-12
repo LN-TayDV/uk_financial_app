@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="APA002_1">APA-002 — Phân tích Phải trả & Lịch đến hạn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-success:#16a34a;--uk-app-danger:#dc2626;--uk-app-warning:#d97706;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-surface-sunken:#f8fafc;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-text-muted:#64748b;--uk-app-radius-lg:10px;--uk-app-shadow-sm:0 1px 3px rgba(0,0,0,0.1);--uk-app-gap-sm:12px;--uk-app-gap:15px;--uk-app-action-height:36px;--uk-app-card-pad:16px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:1400px;margin:0 auto;padding:var(--uk-app-gap-lg)}
+        .section-title{font-size:20px;font-weight:700;margin-bottom:var(--uk-app-gap)}
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);overflow:hidden;box-shadow:var(--uk-app-shadow-sm);margin-bottom:var(--uk-app-gap)}
+        .card__header{padding:12px var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);font-size:14px;font-weight:600}
+        .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--uk-app-gap);margin-bottom:var(--uk-app-gap)}
+        .kpi-card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);padding:var(--uk-app-card-pad);text-align:center}
+        .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--uk-app-text-muted);margin-bottom:6px}
+        .kpi-value{font-size:24px;font-weight:700}
+        .kpi-value--danger{color:var(--uk-app-danger)}.kpi-value--warning{color:var(--uk-app-warning)}
+        .data-table{width:100%;border-collapse:collapse}
+        .data-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--uk-app-text-muted);padding:10px 16px;border-bottom:1px solid var(--uk-app-border);background:var(--uk-app-surface-sunken);white-space:nowrap}
+        .data-table td{padding:12px 16px;border-bottom:1px solid var(--uk-app-border);font-size:13px}
+        .data-table tr:last-child td{border-bottom:none}
+        .cell--money{text-align:right;font-variant-numeric:tabular-nums}
+        .badge{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:500}
+        .badge--danger{background:#fee2e2;color:#dc2626}.badge--warning{background:#fef3c7;color:#d97706}.badge--success{background:#dcfce7;color:#16a34a}
+        .select{height:var(--uk-app-action-height);padding:0 12px;border:1px solid var(--uk-app-border);border-radius:6px;font-size:13px;font-family:inherit;background:var(--uk-app-surface}
+        .btn{height:var(--uk-app-action-height);padding:0 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+        .btn--outline{background:var(--uk-app-surface);color:var(--uk-app-text);border-color:var(--uk-app-border)}
+        @media(max-width:1024px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.container{padding:var(--uk-app-gap-sm)}}
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <h1 class="section-title" data-i18n="APA002_1">Phân tích Phải trả & Lịch đến hạn</h1>
+
+    <div class="kpi-strip">
+        <div class="kpi-card"><div class="kpi-label">Tổng AP</div><div class="kpi-value">125.3 tỷ</div></div>
+        <div class="kpi-card"><div class="kpi-label">Đến hạn 7 ngày</div><div class="kpi-value kpi-value--danger">32.5 tỷ</div></div>
+        <div class="kpi-card"><div class="kpi-label">DPO</div><div class="kpi-value">52 ngày</div></div>
+        <div class="kpi-card"><div class="kpi-label">Nhà cung cấp</div><div class="kpi-value">45</div></div>
+    </div>
+
+    <div class="card">
+        <div class="card__header">Lịch đến hạn thanh toán</div>
+        <div style="overflow-x:auto">
+            <table class="data-table">
+                <thead><tr><th>Nhà cung cấp</th><th>Ngày đến hạn</th><th style="text-align:right">Số tiền</th><th>Hóa đơn</th><th>Trạng thái</th></tr></thead>
+                <tbody id="schedule-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script>
+var DialogService={showToast:function(m){console.log('Toast:',m);}};
+(function(){
+    var data=[
+        {name:'Công ty ABC',date:'2026-09-05',amount:8500000000,invoice:'INV-2026-0123',status:'upcoming'},
+        {name:'Nhà cung cấp XYZ',date:'2026-09-08',amount:12500000000,invoice:'INV-2026-0118',status:'urgent'},
+        {name:'Doanh nghiệp DEF',date:'2026-09-12',amount:6200000000,invoice:'INV-2026-0125',status:'upcoming'},
+        {name:'Công ty GHI',date:'2026-09-15',amount:9300000000,invoice:'INV-2026-0130',status:'upcoming'},
+        {name:'Nhà cung cấp JKL',date:'2026-09-01',amount:4800000000,invoice:'INV-2026-0105',status:'paid'}
+    ];
+    var b=document.getElementById('schedule-body');b.innerHTML='';
+    data.forEach(function(x){
+        var statusMap={upcoming:{cls:'badge--warning',txt:'Sắp đến hạn'},urgent:{cls:'badge--danger',txt:'Gấp'},paid:{cls:'badge--success',txt:'Đã thanh toán'}};
+        var st=statusMap[x.status]||statusMap.upcoming;
+        var tr=document.createElement('tr');
+        tr.innerHTML='<td><strong>'+x.name+'</strong></td><td>'+x.date+'</td><td class="cell--money">'+(x.amount/1e9).toFixed(1)+' tỷ</td><td>'+x.invoice+'</td><td><span class="badge '+st.cls+'">'+st.txt+'</span></td>';
+        b.appendChild(tr);
+    });
+})();
+</script>
+</body>
+</html>

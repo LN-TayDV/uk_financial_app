@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PFL-002c — Holdings Tab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-gap:15px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:900px;margin:0 auto;padding:var(--uk-app-gap)}
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:10px;overflow:hidden}
+        .data-table{width:100%;border-collapse:collapse}
+        .data-table th,.data-table td{padding:12px 16px;border-bottom:1px solid var(--uk-app-border);font-size:13px}
+        .data-table th{background:var(--uk-app-surface-sunken);font-size:11px;text-transform:uppercase;color:var(--uk-app-text-muted);text-align:left}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 style="font-size:20px;font-weight:700;margin-bottom:var(--uk-app-gap)">Holdings</h1>
+    <div class="card">
+        <table class="data-table">
+            <thead><tr><th>Mã</th><th>Khối lượng</th><th>Giá mua</th><th>Giá hiện tại</th><th>Lãi/lỗ</th></tr></thead>
+            <tbody>
+                <tr><td><strong>VNM</strong></td><td>1,000</td><td>82,000</td><td>85,000</td><td style="color:#16a34a">+3.66%</td></tr>
+                <tr><td><strong>FPT</strong></td><td>500</td><td>125,000</td><td>120,000</td><td style="color:#dc2626">-4.00%</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

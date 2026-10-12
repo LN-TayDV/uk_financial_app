@@ -2,132 +2,131 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>TSX-003 — So sánh Kỳ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX003_1">TSX-003 — So sanh Ky</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * TSX-003 — So sanh Ky
+         * Screen Type: S1 — Period Comparison
+         * Pattern: R-tsx-C-01 (Period Comparison)
+         * Density: D2
+         * Anchor: compareTable (primary)
+         */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            line-height: 1.5;
             min-height: 100vh;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: var(--uk-app-gap);
             flex-wrap: wrap;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);
         }
 
-        .header__title {
-            font-size: 24px;
-            font-weight: 700;
-        }
+        .header__title { font-size: 24px; font-weight: 700; }
 
         .mode-tabs {
             display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
+            gap: var(--uk-app-gap-xs);
+            margin-bottom: var(--uk-app-gap);
         }
 
         .mode-tab {
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
             cursor: pointer;
-            border: 1px solid var(--border);
-            background: white;
-            color: var(--text-light);
+            border: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text-muted);
         }
 
-        .mode-tab.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
+        .mode-tab:hover { background: var(--uk-app-surface-sunken); }
+        .mode-tab.active { background: var(--uk-app-primary); color: white; border-color: var(--uk-app-primary); }
 
         .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
-            margin-bottom: 20px;
+            margin-bottom: var(--uk-app-gap);
         }
 
         .card__header {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+            padding: var(--uk-app-card-pad);
+            border-bottom: 1px solid var(--uk-app-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .card__title {
-            font-size: 15px;
-            font-weight: 600;
-        }
+        .card__title { font-size: 15px; font-weight: 600; }
 
-        .card__body {
-            padding: 16px;
-        }
+        .card__body { padding: var(--uk-app-card-pad); }
 
         .compare-grid {
             display: flex;
-            gap: 24px;
+            gap: var(--uk-app-gap);
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: var(--uk-app-gap);
         }
 
         .compare-select {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: var(--uk-app-gap-xs);
         }
 
-        .compare-select label {
-            font-size: 14px;
-            color: var(--text-light);
-        }
+        .compare-select label { font-size: 14px; color: var(--uk-app-text-muted); }
 
-        .compare-select select {
+        .compare-select select, .select {
             padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
         }
 
-        .compare-arrow {
-            font-size: 24px;
-            color: var(--text-light);
-        }
+        .compare-arrow { font-size: 24px; color: var(--uk-app-text-muted); }
 
         .data-table {
             width: 100%;
@@ -137,115 +136,90 @@
         .data-table th, .data-table td {
             text-align: right;
             padding: 12px 16px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--uk-app-border);
             font-size: 14px;
         }
 
         .data-table th {
             text-align: center;
-            background: #f8fafc;
-            color: var(--text-light);
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
             font-weight: 500;
         }
 
-        .data-table th:first-child {
-            text-align: left;
-        }
+        .data-table th:first-child { text-align: left; }
+        .data-table td:first-child { text-align: left; font-weight: 500; }
+        .data-table tr:last-child td { border-bottom: none; }
 
-        .data-table td:first-child {
-            text-align: left;
-            font-weight: 500;
-        }
-
-        .data-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .data-table .delta-up {
-            color: var(--success);
-            font-weight: 600;
-        }
-
-        .data-table .delta-down {
-            color: var(--danger);
-            font-weight: 600;
-        }
+        .data-table .delta-up { color: var(--uk-app-success); font-weight: 600; }
+        .data-table .delta-down { color: var(--uk-app-danger); font-weight: 600; }
 
         .chart-placeholder {
             height: 200px;
             background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            border-radius: 8px;
+            border-radius: var(--uk-app-radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-light);
-        }
-
-        .input, .select {
-            padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 14px;
+            color: var(--uk-app-text-muted);
         }
 
         .btn {
-            padding: 8px 16px;
-            border-radius: 6px;
+            height: var(--uk-app-action-height);
+            padding: 0 16px;
+            border-radius: var(--uk-app-radius-sm);
             font-weight: 500;
             cursor: pointer;
             border: none;
             font-size: 14px;
         }
 
-        .btn--primary {
-            background: var(--primary);
-            color: white;
-        }
+        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
 
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+        @media (max-width: 768px) {
+            .compare-grid { flex-wrap: wrap; }
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1 class="header__title">So sánh Kỳ</h1>
-        <button class="btn btn--outline">→ TS-01</button>
+<div class="container" id="app" role="main" data-i18n-aria="TSX003_ARIA_APP">
+    <div class="header" role="banner">
+        <h1 class="header__title" data-i18n="TSX003_2">So sanh Ky</h1>
+        <button class="btn btn--outline" id="btn-link" type="button" data-i18n="TSX003_3">→ TS-01</button>
     </div>
 
-    <div class="mode-tabs">
-        <button class="mode-tab active">So 2 kỳ</button>
-        <button class="mode-tab">YoY</button>
-        <button class="mode-tab">TTM</button>
-        <button class="mode-tab">CAGR</button>
+    <div class="mode-tabs" role="tablist" data-i18n-aria="TSX003_ARIA_TABS">
+        <button class="mode-tab active" role="tab" data-mode="2ky" type="button" data-i18n="TSX003_4">So 2 ky</button>
+        <button class="mode-tab" role="tab" data-mode="yoy" type="button" data-i18n="TSX003_5">YoY</button>
+        <button class="mode-tab" role="tab" data-mode="ttm" type="button" data-i18n="TSX003_6">TTM</button>
+        <button class="mode-tab" role="tab" data-mode="cagr" type="button" data-i18n="TSX003_7">CAGR</button>
     </div>
 
     <div class="card">
         <div class="card__body">
             <div class="compare-grid">
                 <div class="compare-select">
-                    <label>Kỳ A:</label>
-                    <select>
-                        <option>2026-Q2</option>
-                        <option>2026-Q1</option>
+                    <label data-i18n="TSX003_8">Ky A:</label>
+                    <select class="select" id="select-period-a">
+                        <option value="2026-Q2" data-i18n="TSX003_9">2026-Q2</option>
+                        <option value="2026-Q1">2026-Q1</option>
                     </select>
                 </div>
-                <span class="compare-arrow">↔</span>
+                <span class="compare-arrow">&#x21c4;</span>
                 <div class="compare-select">
-                    <label>Kỳ B:</label>
-                    <select>
-                        <option>2025-Q2</option>
-                        <option>2025-Q1</option>
+                    <label data-i18n="TSX003_10">Ky B:</label>
+                    <select class="select" id="select-period-b">
+                        <option value="2025-Q2" data-i18n="TSX003_11">2025-Q2</option>
+                        <option value="2025-Q1">2025-Q1</option>
                     </select>
                 </div>
                 <div style="margin-left: auto;">
-                    <select class="select">
-                        <option>Tất cả metrics</option>
-                        <option>Khả năng sinh lời</option>
-                        <option>Thanh khoản</option>
+                    <select class="select" id="select-metric">
+                        <option value="all" data-i18n="TSX003_12">Tat ca metrics</option>
+                        <option value="profitability" data-i18n="TSX003_13">Kha nang sinh loi</option>
+                        <option value="liquidity" data-i18n="TSX003_14">Thanh khoan</option>
                     </select>
                 </div>
             </div>
@@ -254,67 +228,174 @@
 
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title">Kết quả so sánh</h2>
-            <button class="btn btn--primary" style="padding: 6px 12px; font-size: 13px;">Xuất Excel</button>
+            <h2 class="card__title" data-i18n="TSX003_15">Ket qua so sanh</h2>
+            <button class="btn btn--primary" style="padding: 6px 12px; font-size: 13px;" id="btn-export" type="button" data-i18n="TSX003_16">Xuat Excel</button>
         </div>
-        <table class="data-table">
+        <table class="data-table" id="compare-table" role="grid">
             <thead>
-            <tr>
-                <th>Chỉ tiêu</th>
-                <th>Kỳ A (2026-Q2)</th>
-                <th>Kỳ B (2025-Q2)</th>
-                <th>Δ</th>
-                <th>Δ%</th>
-            </tr>
+                <tr>
+                    <th scope="col" role="columnheader" data-i18n="TSX003_17">Chi tieu</th>
+                    <th scope="col" role="columnheader" id="col-period-a">Ky A (2026-Q2)</th>
+                    <th scope="col" role="columnheader" id="col-period-b">Ky B (2025-Q2)</th>
+                    <th scope="col" role="columnheader" data-i18n="TSX003_18">D</th>
+                    <th scope="col" role="columnheader" data-i18n="TSX003_19">D%</th>
+                </tr>
             </thead>
-            <tbody>
-            <tr>
-                <td>ROE (%)</td>
-                <td>18.5</td>
-                <td>15.5</td>
-                <td class="delta-up">+3.0</td>
-                <td class="delta-up">+19.4%</td>
-            </tr>
-            <tr>
-                <td>Gross Margin (%)</td>
-                <td>31.5</td>
-                <td>28.5</td>
-                <td class="delta-up">+3.0</td>
-                <td class="delta-up">+10.5%</td>
-            </tr>
-            <tr>
-                <td>DSO (ngày)</td>
-                <td>31</td>
-                <td>37</td>
-                <td class="delta-up">-6</td>
-                <td class="delta-up">-16.2%</td>
-            </tr>
-            <tr>
-                <td>Current Ratio</td>
-                <td>1.50</td>
-                <td>1.35</td>
-                <td class="delta-up">+0.15</td>
-                <td class="delta-up">+11.1%</td>
-            </tr>
-            <tr>
-                <td>Net Margin (%)</td>
-                <td>8.2</td>
-                <td>7.5</td>
-                <td class="delta-up">+0.7</td>
-                <td class="delta-up">+9.3%</td>
-            </tr>
+            <tbody id="table-body">
+                <!-- Populated by JS -->
             </tbody>
         </table>
     </div>
 
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title">Biểu đồ So sánh</h2>
+            <h2 class="card__title" data-i18n="TSX003_20">Bieu do So sanh</h2>
         </div>
         <div class="card__body">
-            <div class="chart-placeholder">[Slope Chart: Kỳ A ↔ Kỳ B]</div>
+            <div class="chart-placeholder" role="img" aria-label="Slope chart comparing periods" data-i18n-aria="TSX003_ARIA_CHART">
+                [Slope Chart: Ky A ⇄ Ky B]
+            </div>
         </div>
     </div>
 </div>
+
+<script>
+// ====================================================================
+// TSX-003 — Screen Controller
+// 5-Layer Architecture
+// ====================================================================
+
+var i18nData = {
+    vi: {
+        "TSX003_1": "TSX-003 — So sanh Ky",
+        "TSX003_2": "So sanh Ky",
+        "TSX003_3": "→ TS-01",
+        "TSX003_4": "So 2 ky",
+        "TSX003_5": "YoY",
+        "TSX003_6": "TTM",
+        "TSX003_7": "CAGR",
+        "TSX003_8": "Ky A:",
+        "TSX003_9": "2026-Q2",
+        "TSX003_10": "Ky B:",
+        "TSX003_11": "2025-Q2",
+        "TSX003_12": "Tat ca metrics",
+        "TSX003_13": "Kha nang sinh loi",
+        "TSX003_14": "Thanh khoan",
+        "TSX003_15": "Ket qua so sanh",
+        "TSX003_16": "Xuat Excel",
+        "TSX003_17": "Chi tieu",
+        "TSX003_18": "D",
+        "TSX003_19": "D%",
+        "TSX003_20": "Bieu do So sanh",
+        "TSX003_ARIA_APP": "Man hinh TSX-003 — So sanh Ky",
+        "TSX003_ARIA_TABS": "Che do so sanh",
+        "TSX003_ARIA_CHART": "Bieu do"
+    },
+    en: {
+        "TSX003_1": "TSX-003 — Period Comparison",
+        "TSX003_2": "Period Comparison",
+        "TSX003_3": "→ TS-01",
+        "TSX003_4": "Compare 2 periods",
+        "TSX003_5": "YoY",
+        "TSX003_6": "TTM",
+        "TSX003_7": "CAGR",
+        "TSX003_8": "Period A:",
+        "TSX003_9": "2026-Q2",
+        "TSX003_10": "Period B:",
+        "TSX003_11": "2025-Q2",
+        "TSX003_12": "All metrics",
+        "TSX003_13": "Profitability",
+        "TSX003_14": "Liquidity",
+        "TSX003_15": "Comparison Results",
+        "TSX003_16": "Export Excel",
+        "TSX003_17": "Metric",
+        "TSX003_18": "D",
+        "TSX003_19": "D%",
+        "TSX003_20": "Comparison Chart",
+        "TSX003_ARIA_APP": "TSX-003 screen — Period Comparison",
+        "TSX003_ARIA_TABS": "Comparison mode",
+        "TSX003_ARIA_CHART": "Chart"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+var DomainDataSource = {
+    comparisons: [
+        { metric: 'ROE (%)', periodA: 18.5, periodB: 15.5, delta: 3.0, deltaPct: 19.4 },
+        { metric: 'Gross Margin (%)', periodA: 31.5, periodB: 28.5, delta: 3.0, deltaPct: 10.5 },
+        { metric: 'DSO (ngay)', periodA: 31, periodB: 37, delta: -6, deltaPct: -16.2 },
+        { metric: 'Current Ratio', periodA: 1.50, periodB: 1.35, delta: 0.15, deltaPct: 11.1 },
+        { metric: 'Net Margin (%)', periodA: 8.2, periodB: 7.5, delta: 0.7, deltaPct: 9.3 }
+    ]
+};
+
+var DialogService = {
+    showToast: function(message) { alert(message); }
+};
+
+var ComponentFactory = {
+    renderTable: function(data) {
+        var tbody = document.getElementById('table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        data.forEach(function(row) {
+            var tr = document.createElement('tr');
+            var deltaClass = row.delta >= 0 ? 'delta-up' : 'delta-down';
+            var sign = row.delta >= 0 ? '+' : '';
+            tr.innerHTML =
+                '<td>' + row.metric + '</td>' +
+                '<td>' + row.periodA + '</td>' +
+                '<td>' + row.periodB + '</td>' +
+                '<td class="' + deltaClass + '">' + sign + row.delta + '</td>' +
+                '<td class="' + deltaClass + '">' + sign + row.deltaPct.toFixed(1) + '%</td>';
+            tbody.appendChild(tr);
+        });
+    }
+};
+
+var ScreenController = {
+    state: 'INITIAL',
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._renderData();
+    },
+    _renderData: function() {
+        ComponentFactory.renderTable(DomainDataSource.comparisons);
+    },
+    _bindEvents: function() {
+        var self = this;
+        document.querySelectorAll('.mode-tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.mode-tab').forEach(function(t) { t.classList.remove('active'); });
+                this.classList.add('active');
+            });
+        });
+        document.getElementById('btn-export').addEventListener('click', function() {
+            DialogService.showToast('Dang xuat Excel...');
+        });
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
 </body>
 </html>

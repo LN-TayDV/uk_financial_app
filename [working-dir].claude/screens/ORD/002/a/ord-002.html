@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="ORD002_1">ORD-002 — Chi tiết Lệnh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-success:#16a34a;--uk-app-danger:#dc2626;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-surface-sunken:#f8fafc;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-text-muted:#64748b;--uk-app-radius-lg:10px;--uk-app-shadow-sm:0 1px 3px rgba(0,0,0,0.1);--uk-app-gap-sm:12px;--uk-app-gap:15px;--uk-app-action-height:36px;--uk-app-card-pad:16px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:1000px;margin:0 auto;padding:var(--uk-app-gap-lg)}
+        .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--uk-app-gap);flex-wrap:wrap;gap:var(--uk-app-gap-sm)}
+        .section-title{font-size:20px;font-weight:700}
+        .btn{height:var(--uk-app-action-height);padding:0 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+        .btn--outline{background:var(--uk-app-surface);color:var(--uk-app-text);border-color:var(--uk-app-border)}.btn--danger{background:var(--uk-app-danger);color:white}
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);overflow:hidden;box-shadow:var(--uk-app-shadow-sm);margin-bottom:var(--uk-app-gap)}
+        .card__header{padding:12px var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);font-size:14px;font-weight:600}
+        .card__body{padding:var(--uk-app-card-pad)}
+        .detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--uk-app-gap)}
+        .detail-item{font-size:13px}
+        .detail-label{font-size:12px;color:var(--uk-app-text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px}
+        .detail-value{font-size:16px;font-weight:600}
+        .type-badge{display:inline-flex;padding:4px 12px;border-radius:4px;font-size:14px;font-weight:700}
+        .type-badge--buy{background:#dcfce7;color:#16a34a}.type-badge--sell{background:#fee2e2;color:#dc2626}
+        .badge{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:500}
+        .badge--filled{background:#dbeafe;color:#2563eb}.badge--pending{background:#fef3c7;color:#d97706}.badge--cancelled{background:#f1f5f9;color:#64748b}
+        .data-table{width:100%;border-collapse:collapse}
+        .data-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--uk-app-text-muted);padding:10px 16px;border-bottom:1px solid var(--uk-app-border);background:var(--uk-app-surface-sunken)}
+        .data-table td{padding:10px 16px;border-bottom:1px solid var(--uk-app-border);font-size:13px}
+        .cell--money{text-align:right;font-variant-numeric:tabular-nums}
+        @media(max-width:640px){.container{padding:var(--uk-app-gap-sm)}.detail-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="section-header">
+        <h1 class="section-title">ORD-2026-001</h1>
+        <div>
+            <button class="btn btn--danger" id="btn-cancel">Hủy lệnh</button>
+            <button class="btn btn--outline" id="btn-back">← Quay lại</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card__body">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--uk-app-gap)">
+                <span class="type-badge type-badge--buy">BUY</span>
+                <span class="badge badge--filled">Đã khớp toàn phần</span>
+            </div>
+            <div class="detail-grid">
+                <div class="detail-item"><div class="detail-label">Mã chứng khoán</div><div class="detail-value">VNM</div></div>
+                <div class="detail-item"><div class="detail-label">Ngày đặt</div><div class="detail-value">2026-06-30</div></div>
+                <div class="detail-item"><div class="detail-label">Khối lượng</div><div class="detail-value">1,000</div></div>
+                <div class="detail-item"><div class="detail-label">Giá đặt</div><div class="detail-value">85,000 VNĐ</div></div>
+                <div class="detail-item"><div class="detail-label">Giá trị</div><div class="detail-value">85,000,000 VNĐ</div></div>
+                <div class="detail-item"><div class="detail-label">Đã khớp</div><div class="detail-value">1,000 (100%)</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card__header">Lịch sử Fill</div>
+        <div style="overflow-x:auto">
+            <table class="data-table">
+                <thead><tr><th>Thời gian</th><th>Khối lượng</th><th style="text-align:right">Giá</th><th style="text-align:right">Giá trị</th></tr></thead>
+                <tbody>
+                    <tr><td>2026-06-30 10:25:15</td><td>500</td><td class="cell--money">85,000</td><td class="cell--money">42,500,000</td></tr>
+                    <tr><td>2026-06-30 10:30:42</td><td>300</td><td class="cell--money">85,000</td><td class="cell--money">25,500,000</td></tr>
+                    <tr><td>2026-06-30 10:35:08</td><td>200</td><td class="cell--money">85,000</td><td class="cell--money">17,000,000</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script>
+var DialogService={showToast:function(m){console.log('Toast:',m);}};
+document.getElementById('btn-cancel').addEventListener('click',function(){DialogService.showToast('Hủy lệnh...');});
+document.getElementById('btn-back').addEventListener('click',function(){DialogService.showToast('Quay lại danh sách...');});
+</script>
+</body>
+</html>

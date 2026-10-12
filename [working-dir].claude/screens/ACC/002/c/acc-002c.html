@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACC-002c — Chuyển tiền</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-gap:15px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:500px;margin:0 auto;padding:var(--uk-app-gap)}
+        .form-group{margin-bottom:16px}
+        .form-group label{display:block;font-size:13px;font-weight:500;margin-bottom:8px}
+        .form-group input,.form-group select{width:100%;height:40px;padding:0 12px;border:1px solid var(--uk-app-border);border-radius:6px;font-size:13px;font-family:inherit;background:var(--uk-app-surface)}
+        .btn{height:40px;flex:1;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit}
+        .btn--primary{background:var(--uk-app-primary);color:white}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 style="font-size:18px;font-weight:700;margin-bottom:var(--uk-app-gap)">Chuyển tiền nội bộ</h1>
+    <div class="form-group"><label>Tài khoản nguồn</label><select><option>VCB - 50,000,000,000 đ</option></select></div>
+    <div class="form-group"><label>Tài khoản đích</label><select><option>TCB - 30,000,000,000 đ</option></select></div>
+    <div class="form-group"><label>Số tiền (VNĐ)</label><input type="number" placeholder="0"></div>
+    <div style="display:flex;gap:12px;margin-top:20px">
+        <button class="btn btn--primary" onclick="submit()">Xác nhận chuyển</button>
+        <button class="btn" style="flex:0;background:#f1f5f9;border:1px solid var(--uk-app-border)" onclick="cancel()">Hủy</button>
+    </div>
+</div>
+<script>
+function submit(){console.log('Chuyển tiền...');}
+function cancel(){console.log('Hủy...');}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="UID002_1">UID-002 — Dashboard Tín hiệu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-success:#16a34a;--uk-app-danger:#dc2626;--uk-app-warning:#d97706;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-surface-sunken:#f8fafc;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-text-muted:#64748b;--uk-app-radius-lg:10px;--uk-app-shadow-sm:0 1px 3px rgba(0,0,0,0.1);--uk-app-gap-sm:12px;--uk-app-gap:15px;--uk-app-action-height:36px;--uk-app-card-pad:16px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:1400px;margin:0 auto;padding:var(--uk-app-gap-lg)}
+        .section-title{font-size:20px;font-weight:700;margin-bottom:var(--uk-app-gap)}
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);overflow:hidden;box-shadow:var(--uk-app-shadow-sm);margin-bottom:var(--uk-app-gap)}
+        .card__header{padding:12px var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);font-size:14px;font-weight:600}
+        .signal-list{display:flex;flex-direction:column}
+        .signal-item{display:flex;gap:var(--uk-app-gap-sm);padding:var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);align-items:flex-start}
+        .signal-item:last-child{border-bottom:none}
+        .signal-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+        .signal-icon--critical{background:#fee2e2}.signal-icon--warning{background:#fef3c7}.signal-icon--info{background:#dbeafe}
+        .signal-content{flex:1}
+        .signal-title{font-weight:600;margin-bottom:4px}
+        .signal-desc{font-size:12px;color:var(--uk-app-text-muted);margin-bottom:6px}
+        .signal-meta{display:flex;gap:var(--uk-app-gap-sm);font-size:11px;color:var(--uk-app-text-muted)}
+        .signal-cta{font-size:12px;font-weight:600;color:var(--uk-app-primary);cursor:pointer;white-space:nowrap}
+        .badge{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+        .badge--critical{background:#dc2626;color:white}.badge--warning{background:#d97706;color:white}.badge--info{background:#2563eb;color:white}
+        .category-chips{display:flex;gap:var(--uk-app-gap-xs);margin-bottom:var(--uk-app-gap);flex-wrap:wrap}
+        .chip{padding:4px 12px;border-radius:16px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--uk-app-border);background:var(--uk-app-surface);color:var(--uk-app-text-muted)}
+        .chip--active{background:var(--uk-app-primary);color:white;border-color:var(--uk-app-primary)}
+        @media(max-width:640px){.container{padding:var(--uk-app-gap-sm)}}
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <h1 class="section-title" data-i18n="UID002_1">Dashboard Tín hiệu Phân tích</h1>
+
+    <div class="category-chips">
+        <button class="chip chip--active" data-cat="all">Tất cả</button>
+        <button class="chip" data-cat="liquidity">Thanh khoản</button>
+        <button class="chip" data-cat="profitability">Lợi nhuận</button>
+        <button class="chip" data-cat="leverage">Đòn bẩy</button>
+        <button class="chip" data-cat="efficiency">Hiệu quả</button>
+    </div>
+
+    <div class="card">
+        <div class="card__header" data-i18n="UID002_2">Tín hiệu gần đây</div>
+        <div class="signal-list" id="signal-list"></div>
+    </div>
+</div>
+
+<script>
+var DomainDataSource={
+    _signals:[
+        {icon:'critical',title:'Thiếu hụt thanh khoản ngày 25/08',desc:'Số dư dự báo 108.4 tỷ, thấp hơn ngưỡng an toàn 120 tỷ. Cần xử lý ngay.',cat:'liquidity',kpi:'Cash Position',date:'2026-08-25',screen:'CF-02'},
+        {icon:'warning',title:'ICR Headroom giảm',desc:'Interest Coverage Ratio headroom giảm từ 20% xuống 15%. Cảnh báo sớm covenant.',cat:'leverage',kpi:'ICR',date:'2026-08-20',screen:'CFO-02'},
+        {icon:'warning',title:'DSO tăng',desc:'Days Sales Outstanding tăng từ 42 ngày lên 45 ngày. Cần theo dõi chất lượng thu.',cat:'efficiency',kpi:'DSO',date:'2026-08-15',screen:'APAR-01'},
+        {icon:'info',title:'ROE cải thiện',desc:'ROE tăng từ 12.5% lên 18.5% trong 2 quý. Xu hướng tích cực.',cat:'profitability',kpi:'ROE',date:'2026-08-10',screen:'CFO-01'},
+        {icon:'critical',title:'3 KH quá hạn >30 ngày',desc:'Tổng dư nợ 12.5 tỷ đồng cần thu hồi. Nguy cơ nợ xấu.',cat:'liquidity',kpi:'AR Aging',date:'2026-08-05',screen:'APAR-001'}
+    ]
+};
+var DialogService={showToast:function(m){console.log('Toast:',m);},navigateTo:function(s){console.log('Navigate:',s);}};
+
+function renderSignals(filter){
+    var l=document.getElementById('signal-list');l.innerHTML='';
+    var data=filter==='all'?DomainDataSource._signals:DomainDataSource._signals.filter(function(s){return s.cat===filter;});
+    data.forEach(function(s){
+        var item=document.createElement('div');item.className='signal-item';
+        var iconMap={critical:'🔴',warning:'🟡',info:'🔵'};
+        var badgeMap={critical:'CRITICAL',warning:'WARN',info:'INFO'};
+        item.innerHTML='<div class="signal-icon signal-icon--'+s.icon+'">'+iconMap[s.icon]+'</div>'+
+            '<div class="signal-content"><div class="signal-title">'+s.title+' <span class="badge badge--'+s.icon+'">'+badgeMap[s.icon]+'</span></div>'+
+            '<div class="signal-desc">'+s.desc+'</div>'+
+            '<div class="signal-meta"><span>'+s.kpi+'</span>·<span>'+s.date+'</span></div></div>'+
+            '<div class="signal-cta" data-screen="'+s.screen+'">Xem →</div>';
+        l.appendChild(item);
+    });
+    document.querySelectorAll('.signal-cta[data-screen]').forEach(function(btn){
+        btn.addEventListener('click',function(){DialogService.navigateTo(this.getAttribute('data-screen'));});
+    });
+}
+
+document.querySelectorAll('.chip[data-cat]').forEach(function(chip){
+    chip.addEventListener('click',function(){
+        document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('chip--active');});
+        this.classList.add('chip--active');
+        renderSignals(this.getAttribute('data-cat'));
+    });
+});
+
+renderSignals('all');
+</script>
+</body>
+</html>

@@ -2,128 +2,105 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>TSX-101 — TSX-101 — Bộ metric yêu thích & dải kỳ mặc định</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="TSX101_1">TSX-101 — Bo metric yeu thich & dai ky mac dinh</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * TSX-101 — Bo metric yeu thich & dai ky mac dinh
+         * Screen Type: S2 — Workspace Settings
+         * Pattern: R-tsx-WS-S-01 (Workspace Settings)
+         * Density: D2
+         * Anchor: form (primary)
+         */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --danger: #dc2626;
-            --warning: #d97706;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.08);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
+            font-size: 14px;
+            line-height: 1.5;
             min-height: 100vh;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border);
+            margin-bottom: var(--uk-app-gap-lg);
+            padding-bottom: var(--uk-app-gap);
+            border-bottom: 1px solid var(--uk-app-border);
         }
 
-        .header__title {
-            font-size: 22px;
-            font-weight: 700;
-        }
+        .header__title { font-size: 22px; font-weight: 700; }
 
-        .header__meta {
-            font-size: 13px;
-            color: var(--text-light);
-            margin-top: 4px;
-        }
+        .header__meta { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 4px; }
 
-        .btn {
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            font-size: 14px;
-            transition: all 0.2s;
-        }
-
-        .btn--primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn--primary:hover {
-            opacity: 0.9;
-        }
-
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+        .header__actions {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            align-items: center;
         }
 
         .kpi-strip {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap-lg);
         }
 
         .kpi-card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 16px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            box-shadow: var(--uk-app-shadow-sm);
         }
 
-        .kpi-card__label {
-            font-size: 13px;
-            color: var(--text-light);
-            margin-bottom: 4px;
-        }
+        .kpi-card__label { font-size: 13px; color: var(--uk-app-text-muted); margin-bottom: 4px; }
 
-        .kpi-card__value {
-            font-size: 22px;
-            font-weight: 700;
-        }
+        .kpi-card__value { font-size: 22px; font-weight: 700; }
 
-        .kpi-card__change {
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        .kpi-card__change--up {
-            color: var(--success);
-        }
-
-        .kpi-card__change--down {
-            color: var(--danger);
-        }
+        .kpi-card__change { font-size: 12px; margin-top: 4px; }
+        .kpi-card__change--up { color: var(--uk-app-success); }
+        .kpi-card__change--down { color: var(--uk-app-danger); }
 
         .filters {
             display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: var(--uk-app-gap);
             flex-wrap: wrap;
         }
 
@@ -133,31 +110,27 @@
             gap: 4px;
         }
 
-        .filter-control label {
-            font-size: 12px;
-            color: var(--text-light);
-            font-weight: 500;
-        }
+        .filter-control label { font-size: 12px; color: var(--uk-app-text-muted); font-weight: 500; }
 
         .filter-control input, .filter-control select {
             padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
             font-size: 13px;
             min-width: 140px;
         }
 
         .wire-block {
-            background: var(--card-bg);
-            border-radius: 10px;
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
             padding: 20px;
-            margin-bottom: 24px;
-            border: 1px solid var(--border);
+            margin-bottom: var(--uk-app-gap-lg);
+            border: 1px solid var(--uk-app-border);
         }
 
         .wire-block__label {
             font-size: 11px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-bottom: 12px;
@@ -168,11 +141,11 @@
             font-size: 13px;
             line-height: 1.6;
             white-space: pre-wrap;
-            color: var(--text);
-            background: #f8fafc;
+            color: var(--uk-app-text);
+            background: var(--uk-app-surface-sunken);
             padding: 16px;
-            border-radius: 6px;
-            border: 1px dashed var(--border);
+            border-radius: var(--uk-app-radius-sm);
+            border: 1px dashed var(--uk-app-border);
             overflow-x: auto;
         }
 
@@ -182,31 +155,68 @@
             border-radius: 3px;
         }
 
-        .placeholder {
-            background: var(--card-bg);
-            border-radius: 10px;
-            padding: 48px;
-            text-align: center;
-            color: var(--text-light);
-            border: 2px dashed var(--border);
-            margin-bottom: 24px;
+        .form-section {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 20px;
+            margin-bottom: var(--uk-app-gap);
+            border: 1px solid var(--uk-app-border);
         }
 
-        .placeholder__icon {
-            font-size: 32px;
-            margin-bottom: 8px;
+        .form-section__title { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
         }
 
-        .placeholder__title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 4px;
-            color: var(--text);
+        .form-group { display: flex; flex-direction: column; }
+        .form-group--span2 { grid-column: span 2; }
+
+        .form-label { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+        .form-label .required { color: #dc2626; margin-left: 2px; }
+
+        .form-input, .form-select {
+            width: 100%;
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 14px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
         }
 
-        .placeholder__desc {
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--uk-app-primary);
+            box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+        }
+
+        .form-hint { font-size: 12px; color: var(--uk-app-text-muted); margin-top: 4px; }
+
+        .preset-packs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .preset-pack {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: 20px;
+            background: var(--uk-app-surface);
+            cursor: pointer;
             font-size: 13px;
         }
+
+        .preset-pack:hover { border-color: var(--uk-app-primary); }
+        .preset-pack.active { background: var(--uk-app-primary); color: white; border-color: var(--uk-app-primary); }
 
         .status {
             display: inline-flex;
@@ -218,79 +228,245 @@
             border-radius: 20px;
         }
 
-        .status--draft {
-            background: #fef3c7;
-            color: #92400e;
+        .status--draft { background: #fef3c7; color: #92400e; }
+        .status--ready { background: var(--uk-app-success-bg); color: #166534; }
+
+        .btn {
+            height: var(--uk-app-action-height);
+            padding: 0 20px;
+            border-radius: var(--uk-app-radius-sm);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: all 0.2s;
         }
 
-        .status--ready {
-            background: #dcfce7;
-            color: #166534;
+        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-surface-sunken); }
+
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--uk-app-gap-sm);
+            padding-top: var(--uk-app-gap);
+            border-top: 1px solid var(--uk-app-border);
+            margin-top: var(--uk-app-gap);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group--span2 { grid-column: span 1; }
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
+<div class="container" id="app" role="main" data-i18n-aria="TSX101_ARIA_APP">
+    <div class="header" role="banner">
         <div>
-            <div class="header__title">TSX-101</div>
-            <div class="header__meta">TSX-101 — Bộ metric yêu thích & dải kỳ mặc định</div>
+            <div class="header__title" data-i18n="TSX101_2">TSX-101</div>
+            <div class="header__meta" data-i18n="TSX101_3">Bo metric yeu thich & dai ky mac dinh</div>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-            <span class="status status--draft">Draft</span>
-            <button class="btn btn--outline">Xuất Excel</button>
-            <button class="btn btn--primary">Làm mới</button>
+        <div class="header__actions">
+            <span class="status status--draft" id="status-badge" data-i18n="TSX101_4">Draft</span>
+            <button class="btn btn--outline" id="btn-export" type="button" data-i18n="TSX101_5">Xuat Excel</button>
+            <button class="btn btn--primary" id="btn-refresh" type="button" data-i18n="TSX101_6">Lam moi</button>
         </div>
     </div>
 
     <div class="wire-block">
-        <div class="wire-block__label">Wire — SPEC §4</div>
-        <div class="wire-block__content">-- Mặc định workspace
+        <div class="wire-block__label" data-i18n="TSX101_7">Wire — SPEC 4</div>
+        <div class="wire-block__content" data-i18n="TSX101_8">-- Mac dinh workspace
             --------------------------------------------------------------
-            - Grain mặc định | Horizon lùi | Mode mở | Metric yêu thích (multi) -
-            -- Preset packs (JSON editor hoặc grid) -------------------------------------------┤
+            - Grain mac dinh | Horizon lui | Mode mo | Metric yeu thich (multi) -
+            -- Preset packs (JSON editor hoac grid) -------------------------------------------|
             -
-            <mark>Lưu</mark>
-            <mark>Hủy</mark>
-            <mark>Khôi phục mặc định</mark>
+            <mark>Luu</mark> <mark>Huy</mark> <mark>Khoi phuc mac dinh</mark>
             -
-            ------------------------------------------------------------------------------------
+            ------------------------------------------------------------------------------------</div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section__title" data-i18n="TSX101_9">Cau hinh mac dinh</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label" for="select-grain" data-i18n="TSX101_10">Grain mac dinh</label>
+                <select class="form-select" id="select-grain">
+                    <option value="Q" data-i18n="TSX101_11">Quy</option>
+                    <option value="M">Thang</option>
+                    <option value="Y">Nam</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="select-horizon" data-i18n="TSX101_12">Horizon</label>
+                <select class="form-select" id="select-horizon">
+                    <option value="backward" data-i18n="TSX101_13">Lui</option>
+                    <option value="forward">Tien</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label for="select-mode" data-i18n="TSX101_14">Mode</label>
+                <select class="form-select" id="select-mode">
+                    <option value="RANGE" data-i18n="TSX101_15">RANGE</option>
+                    <option value="TTM">TTM</option>
+                    <option value="FWD">FWD</option>
+                </select>
+            </div>
+            <div class="form-group form-group--span2">
+                <label class="form-label" data-i18n="TSX101_16">Metric yeu thich</label>
+                <div class="preset-packs">
+                    <span class="preset-pack active">#30 ROE</span>
+                    <span class="preset-pack active">#17 DSO</span>
+                    <span class="preset-pack active">#25 Gross Margin</span>
+                    <span class="preset-pack">#18 Net Margin</span>
+                    <span class="preset-pack">#45 Current Ratio</span>
+                    <span class="preset-pack">#50 Quick Ratio</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="select-preset" data-i18n="TSX101_17">Preset mac dinh</label>
+                <select class="form-select" id="select-preset">
+                    <option value="5Y" data-i18n="TSX101_18">5Y</option>
+                    <option value="8Q">8Q</option>
+                    <option value="24M">24M</option>
+                </select>
+            </div>
         </div>
     </div>
 
-    <div class="placeholder">
-        <div class="placeholder__icon">🎨</div>
-        <div class="placeholder__title">HTML mẫu — thiết kế chi tiết</div>
-        <div class="placeholder__desc">Cần triển khai đầy đủ theo wire + entity/domain/i18n định nghĩa trong thư mục
-            này
+    <div class="form-section">
+        <h2 class="form-section__title" data-i18n="TSX101_19">Preset Packs</h2>
+        <div class="form-hint" data-i18n="TSX101_20">Chon cac preset goi metric cho nhanh</div>
+        <div class="preset-packs" style="margin-top: 16px;">
+            <span class="preset-pack" data-pack="profit">Pack Sinh loi</span>
+            <span class="preset-pack" data-pack="liquidity">Pack Thanh khoan</span>
+            <span class="preset-pack" data-pack="leverage">Pack Don bay</span>
+            <span class="preset-pack" data-pack="growth">Pack Tang truong</span>
         </div>
     </div>
 
-    <div class="kpi-strip">
-        <div class="kpi-card">
-            <div class="kpi-card__label">KPI 1</div>
-            <div class="kpi-card__value">—</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">KPI 2</div>
-            <div class="kpi-card__value">—</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">KPI 3</div>
-            <div class="kpi-card__value">—</div>
-        </div>
-    </div>
-
-    <div class="filters">
-        <div class="filter-control">
-            <label>Từ ngày</label>
-            <input type="date"/>
-        </div>
-        <div class="filter-control">
-            <label>Đến ngày</label>
-            <input type="date"/>
-        </div>
+    <div class="action-bar">
+        <button class="btn btn--outline" id="btn-reset" type="button" data-i18n="TSX101_21">Khoi phuc mac dinh</button>
+        <button class="btn btn--outline" id="btn-cancel" type="button" data-i18n="TSX101_22">Huy</button>
+        <button class="btn btn--primary" id="btn-save" type="button" data-i18n="TSX101_23">Luu</button>
     </div>
 </div>
+
+<script>
+// ====================================================================
+// TSX-101 — Screen Controller
+// 5-Layer Architecture
+// ====================================================================
+
+var i18nData = {
+    vi: {
+        "TSX101_1": "TSX-101 — Bo metric yeu thich & dai ky mac dinh",
+        "TSX101_2": "TSX-101",
+        "TSX101_3": "Bo metric yeu thich & dai ky mac dinh",
+        "TSX101_4": "Draft",
+        "TSX101_5": "Xuat Excel",
+        "TSX101_6": "Lam moi",
+        "TSX101_7": "Wire — SPEC 4",
+        "TSX101_8": "-- Mac dinh workspace\n--------------------------------------------------------------\n- Grain mac dinh | Horizon lui | Mode mo | Metric yeu thich (multi) -\n-- Preset packs (JSON editor hoac grid) -------------------------------------------\n-\nLuu Huy Khoi phuc mac dinh\n-\n------------------------------------------------------------------------------------",
+        "TSX101_9": "Cau hinh mac dinh",
+        "TSX101_10": "Grain mac dinh",
+        "TSX101_11": "Quy",
+        "TSX101_12": "Horizon",
+        "TSX101_13": "Lui",
+        "TSX101_14": "Mode",
+        "TSX101_15": "RANGE",
+        "TSX101_16": "Metric yeu thich",
+        "TSX101_17": "Preset mac dinh",
+        "TSX101_18": "5Y",
+        "TSX101_19": "Preset Packs",
+        "TSX101_20": "Chon cac preset goi metric cho nhanh",
+        "TSX101_21": "Khoi phuc mac dinh",
+        "TSX101_22": "Huy",
+        "TSX101_23": "Luu",
+        "TSX101_ARIA_APP": "Man hinh TSX-101 — Cau hinh workspace"
+    },
+    en: {
+        "TSX101_1": "TSX-101 — Favorite metrics & default period range",
+        "TSX101_2": "TSX-101",
+        "TSX101_3": "Favorite metrics & default period range",
+        "TSX101_4": "Draft",
+        "TSX101_5": "Export Excel",
+        "TSX101_6": "Refresh",
+        "TSX101_7": "Wire — SPEC 4",
+        "TSX101_8": "-- Default workspace\n-- Grain | Horizon back | Mode open | Favorite metrics (multi) -\n-- Preset packs ---\nSave Cancel Restore defaults",
+        "TSX101_9": "Default Configuration",
+        "TSX101_10": "Default Grain",
+        "TSX101_11": "Quarter",
+        "TSX101_12": "Horizon",
+        "TSX101_13": "Backward",
+        "TSX101_14": "Mode",
+        "TSX101_15": "RANGE",
+        "TSX101_16": "Favorite Metrics",
+        "TSX101_17": "Default Preset",
+        "TSX101_18": "5Y",
+        "TSX101_19": "Preset Packs",
+        "TSX101_20": "Select metric packs for quick access",
+        "TSX101_21": "Restore defaults",
+        "TSX101_22": "Cancel",
+        "TSX101_23": "Save",
+        "TSX101_ARIA_APP": "TSX-101 screen — Workspace settings"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+var DialogService = {
+    showToast: function(message) { alert(message); }
+};
+
+var ScreenController = {
+    state: 'INITIAL',
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+    },
+    _bindEvents: function() {
+        var self = this;
+        document.getElementById('btn-save').addEventListener('click', function() {
+            DialogService.showToast('Luu cau hinh...');
+        });
+        document.getElementById('btn-cancel').addEventListener('click', function() {
+            DialogService.showToast('Huy thay doi...');
+        });
+        document.getElementById('btn-reset').addEventListener('click', function() {
+            DialogService.showToast('Khoi phuc mac dinh...');
+        });
+        document.getElementById('btn-export').addEventListener('click', function() {
+            DialogService.showToast('Dang xuat Excel...');
+        });
+        document.querySelectorAll('.preset-pack').forEach(function(pack) {
+            pack.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
 </body>
 </html>

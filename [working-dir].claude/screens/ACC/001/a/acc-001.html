@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="ACC001_1">ACC-001 — Chi tiết Dòng tiền & Thanh khoản</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--uk-app-primary:#2563eb;--uk-app-success:#16a34a;--uk-app-danger:#dc2626;--uk-app-warning:#d97706;--uk-app-canvas:#f8fafc;--uk-app-surface:#ffffff;--uk-app-surface-sunken:#f8fafc;--uk-app-border:#e2e8f0;--uk-app-text:#1e293b;--uk-app-text-muted:#64748b;--uk-app-radius-lg:10px;--uk-app-shadow-sm:0 1px 3px rgba(0,0,0,0.1);--uk-app-gap-sm:12px;--uk-app-gap:15px;--uk-app-action-height:36px;--uk-app-card-pad:16px}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Noto Sans',sans-serif;background:var(--uk-app-canvas);color:var(--uk-app-text);font-size:13px}
+        .container{max-width:1400px;margin:0 auto;padding:var(--uk-app-gap-lg)}
+        .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--uk-app-gap-sm);flex-wrap:wrap;gap:var(--uk-app-gap-sm)}
+        .section-title{font-size:20px;font-weight:700}
+        .btn{height:var(--uk-app-action-height);padding:0 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+        .btn--primary{background:var(--uk-app-primary);color:white}.btn--outline{background:var(--uk-app-surface);color:var(--uk-app-text);border-color:var(--uk-app-border)}
+        .select,.input{height:var(--uk-app-action-height);padding:0 12px;border:1px solid var(--uk-app-border);border-radius:6px;font-size:13px;font-family:inherit;background:var(--uk-app-surface)}
+
+        .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--uk-app-gap);margin-bottom:var(--uk-app-gap)}
+        .kpi-card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);padding:var(--uk-app-card-pad);box-shadow:var(--uk-app-shadow-sm);text-align:center;border-left:4px solid var(--uk-app-border)}
+        .kpi-card--success{border-left-color:var(--uk-app-success)}.kpi-card--danger{border-left-color:var(--uk-app-danger)}.kpi-card--warning{border-left-color:var(--uk-app-warning)}
+        .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--uk-app-text-muted);margin-bottom:6px}
+        .kpi-value{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+        .kpi-value--success{color:var(--uk-app-success)}.kpi-value--danger{color:var(--uk-app-danger)}
+
+        .filter-bar{display:flex;gap:var(--uk-app-gap-sm);padding:12px var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);flex-wrap:wrap;align-items:center;background:var(--uk-app-surface-sunken)}
+        .filter-group{display:flex;align-items:center;gap:6px}
+        .filter-label{font-size:12px;color:var(--uk-app-text-muted)}
+        .period-nav{display:flex;gap:4px}
+        .period-btn{height:32px;min-width:32px;padding:0 8px;border:1px solid var(--uk-app-border);border-radius:6px;background:var(--uk-app-surface);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px}
+        .period-btn:hover{background:var(--uk-app-surface-sunken)}
+
+        .card{background:var(--uk-app-surface);border:1px solid var(--uk-app-border);border-radius:var(--uk-app-radius-lg);overflow:hidden;box-shadow:var(--uk-app-shadow-sm);margin-bottom:var(--uk-app-gap)}
+        .card__header{padding:12px var(--uk-app-card-pad);border-bottom:1px solid var(--uk-app-border);font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+
+        .tab-strip{display:flex;gap:4px;margin-bottom:var(--uk-app-gap);border-bottom:2px solid var(--uk-app-border)}
+        .tab-btn{padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--uk-app-text-muted);border-bottom:2px solid transparent;margin-bottom:-2px}
+        .tab-btn:hover{color:var(--uk-app-text)}.tab-btn.active{color:var(--uk-app-primary);border-bottom-color:var(--uk-app-primary)}
+        .tab-content{display:none}.tab-content.active{display:block}
+
+        .data-table{width:100%;border-collapse:collapse}
+        .data-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--uk-app-text-muted);padding:10px 16px;border-bottom:1px solid var(--uk-app-border);background:var(--uk-app-surface-sunken);white-space:nowrap}
+        .data-table td{padding:12px 16px;border-bottom:1px solid var(--uk-app-border);font-size:13px}
+        .data-table tr:last-child td{border-bottom:none}.data-table tr:hover td{background:var(--uk-app-surface-sunken);cursor:pointer}
+        .data-table tr.row--breach td{background:#fee2e2;font-weight:600}
+        .cell--money{text-align:right;font-variant-numeric:tabular-nums}
+        .cell--positive{color:var(--uk-app-success);font-weight:600}.cell--negative{color:var(--uk-app-danger);font-weight:600}
+        .badge{display:inline-flex;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:500}
+        .badge--inflow{background:#dcfce7;color:#16a34a}.badge--outflow{background:#fee2e2;color:#dc2626}
+
+        .chart-area{display:flex;align-items:flex-end;justify-content:space-around;height:180px;padding:var(--uk-app-gap);gap:4px}
+        .chart-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;max-width:40px}
+        .chart-bar{width:100%;border-radius:4px 4px 0 0;min-height:4px;transition:height 0.3s}
+        .chart-bar--positive{background:var(--uk-app-success)}.chart-bar--negative{background:var(--uk-app-danger)}.chart-bar--neutral{background:var(--uk-app-primary)}
+        .chart-label{font-size:10px;color:var(--uk-app-text-muted)}.chart-value{font-size:10px;font-weight:600}
+        @media(max-width:1024px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.container{padding:var(--uk-app-gap-sm)}}
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="section-header">
+        <h1 class="section-title" data-i18n="ACC001_1">Dòng tiền & Thanh khoản</h1>
+        <div>
+            <button class="btn btn--outline" id="btn-export">Xuất Excel</button>
+            <button class="btn btn--outline" id="btn-refresh">Làm mới</button>
+        </div>
+    </div>
+
+    <div class="kpi-strip">
+        <div class="kpi-card kpi-card--success">
+            <div class="kpi-label" data-i18n="ACC001_2">Tiền vào</div>
+            <div class="kpi-value kpi-value--success">127.5 tỷ</div>
+        </div>
+        <div class="kpi-card kpi-card--danger">
+            <div class="kpi-label" data-i18n="ACC001_3">Tiền ra</div>
+            <div class="kpi-value kpi-value--danger">89.0 tỷ</div>
+        </div>
+        <div class="kpi-card kpi-card--success">
+            <div class="kpi-label" data-i18n="ACC001_4">Cân đối</div>
+            <div class="kpi-value kpi-value--success">38.5 tỷ</div>
+        </div>
+        <div class="kpi-card kpi-card--warning">
+            <div class="kpi-label" data-i18n="ACC001_5">Ngưỡng an toàn</div>
+            <div class="kpi-value">120 tỷ</div>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <div class="filter-group">
+            <span class="filter-label" data-i18n="ACC001_6">Kỳ:</span>
+            <select class="select" id="period-select" style="height:32px">
+                <option value="Q3-2026">Q3-2026</option>
+                <option value="Q2-2026">Q2-2026</option>
+                <option value="Q1-2026">Q1-2026</option>
+            </select>
+            <div class="period-nav">
+                <button class="period-btn" id="btn-prev">←</button>
+                <button class="period-btn" id="btn-next">→</button>
+            </div>
+        </div>
+        <div class="filter-group">
+            <span class="filter-label" data-i18n="ACC001_7">Danh mục:</span>
+            <select class="select" id="category-filter" style="height:32px">
+                <option value="all">Tất cả</option>
+                <option value="operating">Operating</option>
+                <option value="investing">Investing</option>
+                <option value="financing">Financing</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <span class="filter-label" data-i18n="ACC001_8">Trạng thái:</span>
+            <select class="select" id="status-filter" style="height:32px">
+                <option value="all">Tất cả</option>
+                <option value="actual">Thực tế</option>
+                <option value="forecast">Dự báo</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="tab-strip">
+            <button class="tab-btn active" data-tab="list" data-i18n="ACC001_9">Danh sách</button>
+            <button class="tab-btn" data-tab="allocation" data-i18n="ACC001_10">Phân bổ</button>
+            <button class="tab-btn" data-tab="trend" data-i18n="ACC001_11">Xu hướng</button>
+        </div>
+
+        <div class="tab-content active" id="tab-list">
+            <div style="overflow-x:auto">
+                <table class="data-table">
+                    <thead><tr><th>Ngày</th><th>Mô tả</th><th>Danh mục</th><th style="text-align:right">Tiền vào</th><th style="text-align:right">Tiền ra</th><th style="text-align:right">Số dư</th></tr></thead>
+                    <tbody id="list-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-allocation">
+            <div style="overflow-x:auto;padding:var(--uk-app-card-pad)">
+                <table class="data-table">
+                    <thead><tr><th>Danh mục</th><th style="text-align:right">Tiền vào</th><th style="text-align:right">Tiền ra</th><th style="text-align:right">Tỷ trọng</th></tr></thead>
+                    <tbody id="alloc-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-trend">
+            <div class="chart-area" id="trend-chart"></div>
+            <div style="display:flex;justify-content:center;gap:16px;padding:8px;font-size:11px;color:var(--uk-app-text-muted)">
+                <span><span style="display:inline-block;width:12px;height:8px;background:var(--uk-app-success);margin-right:4px"></span>Tiền vào</span>
+                <span><span style="display:inline-block;width:12px;height:8px;background:var(--uk-app-danger);margin-right:4px"></span>Tiền ra</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var i18nData={vi:{"ACC001_1":"Dòng tiền & Thanh khoản","ACC001_2":"Tiền vào","ACC001_3":"Tiền ra","ACC001_4":"Cân đối","ACC001_5":"Ngưỡng an toàn","ACC001_6":"Kỳ:","ACC001_7":"Danh mục:","ACC001_8":"Trạng thái:","ACC001_9":"Danh sách","ACC001_10":"Phân bổ","ACC001_11":"Xu hướng"},en:{"ACC001_1":"Cash Flow & Liquidity","ACC001_2":"Inflow","ACC001_3":"Outflow","ACC001_4":"Balance","ACC001_5":"Safe Threshold","ACC001_6":"Period:","ACC001_7":"Category:","ACC001_8":"Status:","ACC001_9":"List","ACC001_10":"Allocation","ACC001_11":"Trend"}};
+var currentLang='vi';
+function i18nGetText(k){return(i18nData[currentLang]&&i18nData[currentLang][k])?i18nData[currentLang][k]:k;}
+function i18nApplyAll(){document.querySelectorAll('[data-i18n]').forEach(function(e){e.textContent=i18nGetText(e.getAttribute('data-i18n'));});}
+
+var DomainDataSource={
+    _transactions:[
+        {date:'2026-08-01',desc:'Thu tiền bán hàng',cat:'operating',inflow:25000000000,outflow:0,balance:25000000000,breach:false},
+        {date:'2026-08-05',desc:'Thanh toán nhà cung cấp',cat:'operating',inflow:0,outflow:12000000000,balance:13000000000,breach:false},
+        {date:'2026-08-10',desc:'Thu tiền khách hàng',cat:'operating',inflow:45000000000,outflow:0,balance:58000000000,breach:false},
+        {date:'2026-08-15',desc:'Trả lương nhân viên',cat:'operating',inflow:0,outflow:18000000000,balance:40000000000,breach:false},
+        {date:'2026-08-20',desc:'Thanh toán thuế',cat:'financing',inflow:0,outflow:8500000000,balance:31500000000,breach:false},
+        {date:'2026-08-25',desc:'Vay ngân hàng đến hạn',cat:'financing',inflow:0,outflow:32000000000,balance:-500000000,breach:true}
+    ],
+    _allocation:[
+        {cat:'Operating',inflow:127500000000,outflow:78500000000,pct:62},
+        {cat:'Investing',inflow:12000000000,outflow:8500000000,pct:8},
+        {cat:'Financing',inflow:8000000000,outflow:82000000000,pct:30}
+    ],
+    _trend:[
+        {month:'T1',inflow:95,outflow:78},{month:'T2',inflow:102,outflow:82},{month:'T3',inflow:88,outflow:75},{month:'T4',inflow:110,outflow:85},{month:'T5',inflow:98,outflow:80},{month:'T6',inflow:127,outflow:89}
+    ]
+};
+
+var DialogService={showToast:function(m){console.log('Toast:',m);}};
+
+var ComponentFactory={
+    renderList:function(d){var b=document.getElementById('list-body');b.innerHTML='';var running=0;d.forEach(function(x){running+=x.inflow-x.outflow;var tr=document.createElement('tr');if(x.breach)tr.classList.add('row--breach');tr.innerHTML='<td>'+x.date+'</td><td><strong>'+x.desc+'</strong></td><td><span class="badge '+(x.inflow>0?'badge--inflow':'badge--outflow')+'">'+x.cat+'</span></td><td class="cell--money cell--positive">'+(x.inflow>0?x.inflow.toLocaleString('vi-VN'):'')+'</td><td class="cell--money cell--negative">'+(x.outflow>0?x.outflow.toLocaleString('vi-VN'):'')+'</td><td class="cell--money '+(running>=0?'cell--positive':'cell--negative')+'">'+running.toLocaleString('vi-VN')+'</td>';b.appendChild(tr);});},
+    renderAlloc:function(d){var b=document.getElementById('alloc-body');b.innerHTML='';d.forEach(function(x){var tr=document.createElement('tr');tr.innerHTML='<td><strong>'+x.cat+'</strong></td><td class="cell--money cell--positive">'+x.inflow.toLocaleString('vi-VN')+'</td><td class="cell--money cell--negative">'+x.outflow.toLocaleString('vi-VN')+'</td><td class="cell--money">'+x.pct+'%</td>';b.appendChild(tr);});},
+    renderTrend:function(d){var c=document.getElementById('trend-chart');c.innerHTML='';var max=Math.max.apply(null,d.map(function(x){return Math.max(x.inflow,x.outflow);}));d.forEach(function(x){var col=document.createElement('div');col.className='chart-col';var ih=(x.inflow/max)*150,oh=(x.outflow/max)*150;col.innerHTML='<div class="chart-value">'+x.inflow+'</div><div class="chart-bar chart-bar--positive" style="height:'+ih+'px"></div><div class="chart-bar chart-bar--negative" style="height:'+oh+'px"></div><div class="chart-label">'+x.month+'</div>';c.appendChild(col);});}
+};
+
+var ScreenController={state:'INITIAL',currentTab:'list',init:function(){i18nApplyAll();this._bindEvents();this._renderAll();},_renderAll:function(){if(this.currentTab==='list')ComponentFactory.renderList(DomainDataSource._transactions);else if(this.currentTab==='allocation')ComponentFactory.renderAlloc(DomainDataSource._allocation);else if(this.currentTab==='trend')ComponentFactory.renderTrend(DomainDataSource._trend);},_bindEvents:function(){var self=this;document.querySelectorAll('.tab-btn[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){var tab=this.getAttribute('data-tab');if(tab===self.currentTab)return;document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});this.classList.add('active');document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active');});document.getElementById('tab-'+tab).classList.add('active');self.currentTab=tab;self._renderAll();});});document.getElementById('btn-export').addEventListener('click',function(){DialogService.showToast('Xuất Excel...');});document.getElementById('btn-refresh').addEventListener('click',function(){DialogService.showToast('Làm mới...');});}};
+document.addEventListener('DOMContentLoaded',function(){ScreenController.init();});
+</script>
+</body>
+</html>

@@ -3,23 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>ORD-001 — Danh sách lệnh</title>
+    <title data-i18n="ORD001_1">ORD-001 — Danh sach lệnh</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * ORD-001 — Danh sach lệnh
+         * Screen Type: S1 — List
+         * Pattern: R-fin-L-01 (Data Table)
+         * Density: D2 (Transaction Dense)
+         * Anchor: ordersTable (primary)
+         *
+         * Domain trace:
+         *   ALGO-ORD01: OrderListVM -> orders table
+         *   ALGO-ORD02: OrderCreateVM -> buy/sell/new buttons
+         *   ALGO-ORD03: OrderFilterVM -> filter controls
+         *
+         * §6.1 Screen Item Traceability: 12 items
+         * §36B Canonical Standard: Tier 1
+         */
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
-            --warning: #d97706;
-            --warning-bg: #fef3c7;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:      #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-text:           #1e293b;
+            --uk-app-text-muted:     #64748b;
+            --uk-app-radius-lg:      12px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           16px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  40px;
+            --uk-app-card-pad:       16px;
         }
 
         * {
@@ -29,79 +54,85 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
             min-height: 100vh;
+            font-size: 13px;
+            line-height: 1.5;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
+            margin-bottom: var(--uk-app-gap-lg);
         }
 
         .header__title {
             font-size: 24px;
             font-weight: 700;
+            color: var(--uk-app-text);
         }
 
         .header__actions {
             display: flex;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);
         }
 
         .btn {
             padding: 10px 20px;
-            border-radius: 8px;
+            border-radius: var(--uk-app-radius-sm);
             font-weight: 500;
             cursor: pointer;
             border: none;
             font-size: 14px;
             transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .btn--primary {
-            background: var(--primary);
+            background: var(--uk-app-primary);
             color: white;
         }
 
         .btn--primary:hover {
-            background: var(--primary-dark);
+            background: var(--uk-app-primary-hover);
         }
 
         .btn--success {
-            background: var(--success);
+            background: var(--uk-app-success);
             color: white;
         }
 
         .btn--danger {
-            background: var(--danger);
+            background: var(--uk-app-danger);
             color: white;
         }
 
         .btn--outline {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
         }
 
         .filters {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 24px;
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            padding: var(--uk-app-card-pad);
+            margin-bottom: var(--uk-app-gap-lg);
             display: flex;
-            gap: 12px;
+            gap: var(--uk-app-gap-sm);
             flex-wrap: wrap;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--uk-app-shadow-sm);
         }
 
         .filter-control {
@@ -112,16 +143,18 @@
 
         .filter-control label {
             font-size: 12px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
             font-weight: 500;
         }
 
         .filter-control input, .filter-control select {
             padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
             font-size: 13px;
             min-width: 140px;
+            background: var(--uk-app-surface);
+            color: var(--uk-app-text);
         }
 
         .filter-search {
@@ -130,15 +163,15 @@
         }
 
         .table-container {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
         }
 
         .table-header {
             padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--uk-app-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -147,6 +180,7 @@
         .table-title {
             font-size: 16px;
             font-weight: 600;
+            color: var(--uk-app-text);
         }
 
         .data-table {
@@ -157,22 +191,23 @@
         .data-table th, .data-table td {
             text-align: left;
             padding: 14px 20px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--uk-app-border);
         }
 
         .data-table th {
             font-size: 13px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
             font-weight: 500;
-            background: #f8fafc;
+            background: var(--uk-app-surface-sunken);
         }
 
         .data-table td {
             font-size: 14px;
+            color: var(--uk-app-text);
         }
 
         .data-table tr:hover {
-            background: #f8fafc;
+            background: var(--uk-app-surface-sunken);
             cursor: pointer;
         }
 
@@ -189,52 +224,52 @@
         }
 
         .badge--filled {
-            background: var(--success-bg);
-            color: var(--success);
+            background: var(--uk-app-success-bg);
+            color: var(--uk-app-success);
         }
 
         .badge--pending {
-            background: var(--warning-bg);
-            color: var(--warning);
+            background: var(--uk-app-warning-bg);
+            color: var(--uk-app-warning);
         }
 
         .badge--cancelled {
-            background: #f1f5f9;
-            color: var(--text-light);
+            background: var(--uk-app-surface-sunken);
+            color: var(--uk-app-text-muted);
         }
 
         .badge--rejected {
-            background: var(--danger-bg);
-            color: var(--danger);
+            background: var(--uk-app-danger-bg);
+            color: var(--uk-app-danger);
         }
 
         .type-buy {
-            color: var(--success);
+            color: var(--uk-app-success);
             font-weight: 600;
         }
 
         .type-sell {
-            color: var(--danger);
+            color: var(--uk-app-danger);
             font-weight: 600;
         }
 
         .action-btn {
             padding: 6px 12px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-size: 13px;
             cursor: pointer;
-            border: 1px solid var(--border);
-            background: white;
+            border: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface);
             margin-right: 8px;
         }
 
         .action-btn:hover {
-            background: #f8fafc;
+            background: var(--uk-app-surface-sunken);
         }
 
         .action-btn--danger {
-            color: var(--danger);
-            border-color: var(--danger);
+            color: var(--uk-app-danger);
+            border-color: var(--uk-app-danger);
         }
 
         @media (max-width: 768px) {
@@ -251,111 +286,403 @@
     </style>
 </head>
 <body>
-<div class="container">
+<div class="container" id="app" role="main" data-i18n-aria="ORD001_ARIA_APP">
+
     <header class="header">
-        <h1 class="header__title">Lệnh</h1>
+        <h1 class="header__title" data-i18n="ORD001_2">Lệnh</h1>
         <div class="header__actions">
-            <button class="btn btn--success">Mua</button>
-            <button class="btn btn--danger">Bán</button>
-            <button class="btn btn--primary">+ Lệnh mới</button>
+            <button class="btn btn--success" data-i18n="ORD001_3">Mua</button>
+            <button class="btn btn--danger" data-i18n="ORD001_4">Bán</button>
+            <button class="btn btn--primary" data-i18n="ORD001_5">+ Lệnh mới</button>
         </div>
     </header>
 
     <div class="filters">
         <div class="filter-control">
-            <label>Trạng thái</label>
-            <select>
-                <option>Tất cả</option>
-                <option>Chờ khớp</option>
-                <option>Đã khớp</option>
-                <option>Đã hủy</option>
+            <label data-i18n="ORD001_6">Trạng thái</label>
+            <select id="filter-status">
+                <option value="" data-i18n="ORD001_6a">Tất cả</option>
+                <option value="PENDING" data-i18n="ORD001_6b">Chờ khớp</option>
+                <option value="FILLED" data-i18n="ORD001_6c">Đã khớp</option>
+                <option value="CANCELLED" data-i18n="ORD001_6d">Đã hủy</option>
             </select>
         </div>
         <div class="filter-control">
-            <label>Từ ngày</label>
-            <input type="date">
+            <label data-i18n="ORD001_7">Từ ngày</label>
+            <input type="date" id="filter-date-from">
         </div>
         <div class="filter-control">
-            <label>Đến ngày</label>
-            <input type="date">
+            <label data-i18n="ORD001_8">Đến ngày</label>
+            <input type="date" id="filter-date-to">
         </div>
         <div class="filter-control filter-search">
-            <label>Tìm kiếm</label>
-            <input placeholder="Mã CK, ID lệnh..." type="text">
+            <label data-i18n="ORD001_9">Tìm kiếm</label>
+            <input id="filter-search" placeholder="Mã CK, ID lệnh..." type="text" data-i18n-placeholder="ORD001_9a">
         </div>
     </div>
 
     <section class="table-container">
         <div class="table-header">
-            <h2 class="table-title">Danh sách lệnh</h2>
-            <span style="color: var(--text-light); font-size: 14px;">25 lệnh</span>
+            <h2 class="table-title" data-i18n="ORD001_10">Danh sách lệnh</h2>
+            <span class="order-count" data-i18n="ORD001_11">25 lệnh</span>
         </div>
-        <table class="data-table">
+        <table class="data-table" id="orders-table">
             <thead>
             <tr>
-                <th>Ngày</th>
-                <th>Mã</th>
-                <th>Loại</th>
-                <th>SL</th>
-                <th>Giá</th>
-                <th>Tổng</th>
-                <th>Trạng thái</th>
-                <th>Hành động</th>
+                <th data-i18n="ORD001_12">Ngày</th>
+                <th data-i18n="ORD001_13">Mã</th>
+                <th data-i18n="ORD001_14">Loại</th>
+                <th data-i18n="ORD001_15">SL</th>
+                <th data-i18n="ORD001_16">Giá</th>
+                <th data-i18n="ORD001_17">Tổng</th>
+                <th data-i18n="ORD001_18">Trạng thái</th>
+                <th data-i18n="ORD001_19">Hành động</th>
             </tr>
             </thead>
-            <tbody>
-            <tr onclick="location.href='/orders/ord-001'">
-                <td>19/09/2026 10:30</td>
-                <td><strong style="color: var(--primary)">VNM</strong></td>
-                <td class="type-buy">Mua</td>
-                <td>100</td>
-                <td>85.000</td>
-                <td>8.500.000</td>
-                <td><span class="badge badge--filled">Đã khớp</span></td>
-                <td>
-                    <button class="action-btn" onclick="event.stopPropagation()">Chi tiết</button>
-                </td>
-            </tr>
-            <tr onclick="location.href='/orders/ord-002'">
-                <td>19/09/2026 09:15</td>
-                <td><strong style="color: var(--primary)">FPT</strong></td>
-                <td class="type-buy">Mua</td>
-                <td>50</td>
-                <td>125.000</td>
-                <td>6.250.000</td>
-                <td><span class="badge badge--pending">Chờ khớp</span></td>
-                <td>
-                    <button class="action-btn" onclick="event.stopPropagation()">Chi tiết</button>
-                    <button class="action-btn action-btn--danger" onclick="event.stopPropagation()">Hủy</button>
-                </td>
-            </tr>
-            <tr onclick="location.href='/orders/ord-003'">
-                <td>18/09/2026 14:20</td>
-                <td><strong style="color: var(--primary)">VPB</strong></td>
-                <td class="type-sell">Bán</td>
-                <td>200</td>
-                <td>45.000</td>
-                <td>9.000.000</td>
-                <td><span class="badge badge--filled">Đã khớp</span></td>
-                <td>
-                    <button class="action-btn" onclick="event.stopPropagation()">Chi tiết</button>
-                </td>
-            </tr>
-            <tr onclick="location.href='/orders/ord-004'">
-                <td>17/09/2026 11:00</td>
-                <td><strong style="color: var(--primary)">SSI</strong></td>
-                <td class="type-buy">Mua</td>
-                <td>150</td>
-                <td>38.500</td>
-                <td>5.775.000</td>
-                <td><span class="badge badge--cancelled">Đã hủy</span></td>
-                <td>
-                    <button class="action-btn" onclick="event.stopPropagation()">Chi tiết</button>
-                </td>
-            </tr>
+            <tbody id="orders-tbody">
             </tbody>
         </table>
     </section>
 </div>
+
+<script>
+/* ====================================================================
+ *  ORD-001 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N — Inline bundle (I18N-LOCAL-001)
+// ============================================================
+var i18nData = {
+    vi: {
+        "ORD001_1": "ORD-001 — Danh sach lệnh",
+        "ORD001_2": "Lệnh",
+        "ORD001_3": "Mua",
+        "ORD001_4": "Bán",
+        "ORD001_5": "+ Lệnh mới",
+        "ORD001_6": "Trạng thái",
+        "ORD001_6a": "Tất cả",
+        "ORD001_6b": "Chờ khớp",
+        "ORD001_6c": "Đã khớp",
+        "ORD001_6d": "Đã hủy",
+        "ORD001_7": "Từ ngày",
+        "ORD001_8": "Đến ngày",
+        "ORD001_9": "Tìm kiếm",
+        "ORD001_9a": "Mã CK, ID lệnh...",
+        "ORD001_10": "Danh sách lệnh",
+        "ORD001_11": "25 lệnh",
+        "ORD001_12": "Ngày",
+        "ORD001_13": "Mã",
+        "ORD001_14": "Loại",
+        "ORD001_15": "SL",
+        "ORD001_16": "Giá",
+        "ORD001_17": "Tổng",
+        "ORD001_18": "Trạng thái",
+        "ORD001_19": "Hành động",
+        "ORD001_20": "Chi tiết",
+        "ORD001_21": "Hủy",
+        "ORD001_22": "Mua",
+        "ORD001_23": "Bán",
+        "ORD001_24": "Đã khớp",
+        "ORD001_25": "Chờ khớp",
+        "ORD001_26": "Đã hủy",
+        "ORD001_27": "Từ ngày",
+        "ORD001_28": "Đến ngày",
+        "ORD001_29": "Tìm kiếm",
+        "ORD001_ARIA_APP": "Màn hình ORD-001 — Danh sách lệnh",
+        "ORD001_ARIA_TOOLBAR": "Chức năng",
+        "ORD001_ARIA_FILTERS": "Bộ lọc"
+    },
+    en: {
+        "ORD001_1": "ORD-001 — Order List",
+        "ORD001_2": "Orders",
+        "ORD001_3": "Buy",
+        "ORD001_4": "Sell",
+        "ORD001_5": "+ New Order",
+        "ORD001_6": "Status",
+        "ORD001_6a": "All",
+        "ORD001_6b": "Pending",
+        "ORD001_6c": "Filled",
+        "ORD001_6d": "Cancelled",
+        "ORD001_7": "From date",
+        "ORD001_8": "To date",
+        "ORD001_9": "Search",
+        "ORD001_9a": "Symbol, Order ID...",
+        "ORD001_10": "Order List",
+        "ORD001_11": "25 orders",
+        "ORD001_12": "Date",
+        "ORD001_13": "Symbol",
+        "ORD001_14": "Type",
+        "ORD001_15": "Qty",
+        "ORD001_16": "Price",
+        "ORD001_17": "Total",
+        "ORD001_18": "Status",
+        "ORD001_19": "Actions",
+        "ORD001_20": "Details",
+        "ORD001_21": "Cancel",
+        "ORD001_22": "Buy",
+        "ORD001_23": "Sell",
+        "ORD001_24": "Filled",
+        "ORD001_25": "Pending",
+        "ORD001_26": "Cancelled",
+        "ORD001_27": "From date",
+        "ORD001_28": "To date",
+        "ORD001_29": "Search",
+        "ORD001_ARIA_APP": "ORD-001 screen — Order List",
+        "ORD001_ARIA_TOOLBAR": "Actions",
+        "ORD001_ARIA_FILTERS": "Filters"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    // ALGO-ORD01: getOrders
+    getOrders: function(query) {
+        var orders = this._getMockData();
+        // Apply filters
+        if (query.filters) {
+            if (query.filters.status && query.filters.status !== '') {
+                orders = orders.filter(function(o) { return o.status === query.filters.status; });
+            }
+            if (query.filters.search && query.filters.search !== '') {
+                var search = query.filters.search.toLowerCase();
+                orders = orders.filter(function(o) {
+                    return o.symbol.toLowerCase().indexOf(search) >= 0 ||
+                           o.orderId.toLowerCase().indexOf(search) >= 0;
+                });
+            }
+            if (query.filters.dateFrom) {
+                orders = orders.filter(function(o) { return o.date >= query.filters.dateFrom; });
+            }
+            if (query.filters.dateTo) {
+                orders = orders.filter(function(o) { return o.date <= query.filters.dateTo; });
+            }
+        }
+        return {
+            orders: orders,
+            total: orders.length
+        };
+    },
+
+    _getMockData: function() {
+        return [
+            { orderId: 'ORD-001', date: '2026-09-19 10:30', symbol: 'VNM', side: 'BUY', quantity: 100, price: 85000, total: 8500000, status: 'FILLED' },
+            { orderId: 'ORD-002', date: '2026-09-19 09:15', symbol: 'FPT', side: 'BUY', quantity: 50, price: 125000, total: 6250000, status: 'PENDING' },
+            { orderId: 'ORD-003', date: '2026-09-18 14:20', symbol: 'VPB', side: 'SELL', quantity: 200, price: 45000, total: 9000000, status: 'FILLED' },
+            { orderId: 'ORD-004', date: '2026-09-17 11:00', symbol: 'SSI', side: 'BUY', quantity: 150, price: 38500, total: 5775000, status: 'CANCELLED' }
+        ];
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showOrderDetail: function(orderId) {
+        alert('Order detail: ' + orderId);
+    },
+    showCancelConfirm: function(orderId) {
+        if (confirm(i18nGetText('ORD001_21') + ' ' + orderId + '?')) {
+            alert('Order cancelled: ' + orderId);
+        }
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadOrders: function(query, callback) {
+        var resp = DomainDataSource.getOrders(query);
+        callback(resp);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    createTableRows: function(orders) {
+        var tbody = document.getElementById('orders-tbody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        if (!orders || orders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8"><div style="padding:40px;text-align:center;color:var(--uk-app-text-muted)">Chưa có lệnh nào</div></td></tr>';
+            return;
+        }
+
+        orders.forEach(function(o) {
+            var tr = document.createElement('tr');
+            tr.setAttribute('tabindex', '0');
+
+            // Date
+            var td = document.createElement('td');
+            td.textContent = o.date;
+            tr.appendChild(td);
+
+            // Symbol
+            td = document.createElement('td');
+            td.innerHTML = '<strong style="color:var(--uk-app-primary)">' + o.symbol + '</strong>';
+            tr.appendChild(td);
+
+            // Type (side)
+            td = document.createElement('td');
+            var typeClass = o.side === 'BUY' ? 'type-buy' : 'type-sell';
+            var typeText = o.side === 'BUY' ? i18nGetText('ORD001_22') : i18nGetText('ORD001_23');
+            td.innerHTML = '<span class="' + typeClass + '">' + typeText + '</span>';
+            tr.appendChild(td);
+
+            // Quantity
+            td = document.createElement('td');
+            td.textContent = o.quantity;
+            tr.appendChild(td);
+
+            // Price
+            td = document.createElement('td');
+            td.textContent = o.price.toLocaleString();
+            tr.appendChild(td);
+
+            // Total
+            td = document.createElement('td');
+            td.textContent = o.total.toLocaleString();
+            tr.appendChild(td);
+
+            // Status badge
+            td = document.createElement('td');
+            var badgeClass = 'badge--' + o.status.toLowerCase();
+            var statusText = i18nGetText('ORD001_' + o.status);
+            td.innerHTML = '<span class="badge ' + badgeClass + '">' + statusText + '</span>';
+            tr.appendChild(td);
+
+            // Actions
+            td = document.createElement('td');
+            td.innerHTML = '<button class="action-btn" onclick="event.stopPropagation(); DialogService.showOrderDetail(\'' + o.orderId + '\')">' + i18nGetText('ORD001_20') + '</button>';
+            if (o.status === 'PENDING') {
+                td.innerHTML += '<button class="action-btn action-btn--danger" onclick="event.stopPropagation(); DialogService.showCancelConfirm(\'' + o.orderId + '\')">' + i18nGetText('ORD001_21') + '</button>';
+            }
+            tr.appendChild(td);
+
+            tbody.appendChild(tr);
+        });
+
+        // Update count
+        var countEl = document.querySelector('.order-count');
+        if (countEl) {
+            countEl.textContent = orders.length + ' ' + i18nGetText('ORD001_11').split(' ')[1];
+        }
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentQuery: {
+        filters: {},
+        page: 1,
+        pageSize: 50
+    },
+    currentData: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+        this._loadData();
+    },
+
+    _loadData: function() {
+        var self = this;
+        this.state = 'LOADING';
+        MockService.loadOrders(this.currentQuery, function(data) {
+            self.currentData = data;
+            self._renderTable(data);
+            self.state = 'LOADED';
+        });
+    },
+
+    _renderTable: function(data) {
+        ComponentFactory.createTableRows(data.orders);
+    },
+
+    _bindEvents: function() {
+        // Status filter
+        var statusSelect = document.getElementById('filter-status');
+        if (statusSelect) {
+            statusSelect.addEventListener('change', function() {
+                ScreenController.currentQuery.filters.status = this.value;
+                ScreenController._loadData();
+            });
+        }
+
+        // Search filter
+        var searchInput = document.getElementById('filter-search');
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                ScreenController.currentQuery.filters.search = this.value;
+                ScreenController._loadData();
+            });
+        }
+
+        // Date filters
+        var dateFrom = document.getElementById('filter-date-from');
+        var dateTo = document.getElementById('filter-date-to');
+        if (dateFrom) {
+            dateFrom.addEventListener('change', function() {
+                ScreenController.currentQuery.filters.dateFrom = this.value;
+                ScreenController._loadData();
+            });
+        }
+        if (dateTo) {
+            dateTo.addEventListener('change', function() {
+                ScreenController.currentQuery.filters.dateTo = this.value;
+                ScreenController._loadData();
+            });
+        }
+    }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
 </body>
 </html>

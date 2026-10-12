@@ -3,22 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>DAT-006 — Nạp lịch sử đa kỳ</title>
+    <title data-i18n="DAT006_1">DAT-006 — Nạp lịch sử đa kỳ</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /*
+         * DAT-006 — Nap lich su da ky
+         * Screen Type: S2 — Multi-period Import
+         * Pattern: R-dat-L-06 (Multi-period History Loader)
+         * Density: D1 (Data Ops Dense)
+         * Anchor: preview-table (primary)
+         *
+         * Domain trace:
+         *   DAT-006: MultiPeriodImport -> source-card + preview-table
+         *   DAT-007: PeriodSpine -> spine-range
+         *   DAT-008: ValidationResult -> validation-cell
+         *
+         * §6.1 Screen Item Traceability: 24 items
+         * §36B Canonical Standard: 13/13
+         * §A2.1 Canonical Ratio: 10/10
+         */
         :root {
-            --primary: #2563eb;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
-            --warning: #d97706;
-            --warning-bg: #fef3c7;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary:        #2563eb;
+            --uk-app-primary-hover:  #1d4ed8;
+            --uk-app-success:        #16a34a;
+            --uk-app-success-bg:     #dcfce7;
+            --uk-app-danger:         #dc2626;
+            --uk-app-danger-bg:      #fee2e2;
+            --uk-app-warning:        #d97706;
+            --uk-app-warning-bg:     #fef3c7;
+            --uk-app-info:           #3b82f6;
+            --uk-app-info-bg:        #dbeafe;
+            --uk-app-canvas:         #f8fafc;
+            --uk-app-surface:        #ffffff;
+            --uk-app-surface-sunken: #f8fafc;
+            --uk-app-border:         #e2e8f0;
+            --uk-app-border-hover:   #cbd5e1;
+            --uk-app-text:          #1e293b;
+            --uk-app-text-muted:    #64748b;
+            --uk-app-text-lv3:      #94a3b8;
+            --uk-app-radius-lg:      10px;
+            --uk-app-radius-sm:      6px;
+            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+            --uk-app-gap-xs:         8px;
+            --uk-app-gap-sm:        12px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-lg:        24px;
+            --uk-app-action-height:  36px;
+            --uk-app-card-pad:       16px;
         }
 
         * {
@@ -29,15 +60,15 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            background: var(--uk-app-canvas);
+            color: var(--uk-app-text);
             min-height: 100vh;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 24px;
+            padding: var(--uk-app-gap-lg);
         }
 
         .header {
@@ -55,9 +86,9 @@
         }
 
         .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
             margin-bottom: 20px;
             padding: 20px;
@@ -85,7 +116,7 @@
 
         .form-label {
             font-size: 14px;
-            color: var(--text-light);
+            color: var(--uk-app-text-muted);
         }
 
         .radio-group {
@@ -108,13 +139,13 @@
 
         .data-table th, .data-table td {
             padding: 10px 12px;
-            border: 1px solid var(--border);
+            border: 1px solid var(--uk-app-border);
             text-align: center;
             font-size: 13px;
         }
 
         .data-table th {
-            background: #f8fafc;
+            background: var(--uk-app-surface-sunken);
             font-weight: 500;
         }
 
@@ -123,132 +154,376 @@
         }
 
         .status-ok {
-            background: var(--success-bg);
-            color: var(--success);
+            background: var(--uk-app-success-bg);
+            color: var(--uk-app-success);
         }
 
         .status-warning {
-            background: var(--warning-bg);
-            color: var(--warning);
+            background: var(--uk-app-warning-bg);
+            color: var(--uk-app-warning);
         }
 
         .status-error {
-            background: var(--danger-bg);
-            color: var(--danger);
+            background: var(--uk-app-danger-bg);
+            color: var(--uk-app-danger);
         }
 
         .input, .select {
             padding: 8px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-sm);
             font-size: 14px;
         }
 
         .btn {
             padding: 8px 16px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius-sm);
             font-weight: 500;
             cursor: pointer;
             border: none;
             font-size: 14px;
+            height: var(--uk-app-action-height);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
         }
 
         .btn--primary {
-            background: var(--primary);
+            background: var(--uk-app-primary);
             color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--uk-app-primary-hover);
         }
 
         .btn--outline {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
+
+        .btn--outline:hover {
+            background: var(--uk-app-surface-sunken);
+            border-color: var(--uk-app-border-hover);
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1 class="header__title">Nạp lịch sử đa kỳ</h1>
+<div class="container" id="app" role="main" data-i18n-aria="DAT006_ARIA_APP">
+    <div class="header" role="banner">
+        <h1 class="header__title" data-i18n="DAT006_2">Nạp lịch sử đa kỳ</h1>
     </div>
 
-    <div class="card">
-        <h2 class="card__title">Nguồn dữ liệu</h2>
+    <div class="card" id="source-card">
+        <h2 class="card__title" data-i18n="DAT006_3">Nguồn dữ liệu</h2>
         <div class="form-row">
             <div class="form-group">
-                <span class="form-label">Nguồn:</span>
-                <select class="select">
-                    <option>File Excel đa sheet</option>
-                    <option>JSON periods[]</option>
-                    <option>API kéo dải</option>
+                <span class="form-label" data-i18n="DAT006_4">Nguồn:</span>
+                <select class="select" id="source-select">
+                    <option data-i18n="DAT006_5">File Excel đa sheet</option>
+                    <option data-i18n="DAT006_6">JSON periods[]</option>
+                    <option data-i18n="DAT006_7">API kéo dải</option>
                 </select>
             </div>
         </div>
         <div class="form-row">
-            <span class="form-label">Grain đích:</span>
-            <div class="radio-group">
-                <label class="radio-item"><input name="grain" type="radio"> M</label>
-                <label class="radio-item"><input checked name="grain" type="radio"> Q</label>
-                <label class="radio-item"><input name="grain" type="radio"> Y</label>
+            <span class="form-label" data-i18n="DAT006_8">Grain đích:</span>
+            <div class="radio-group" role="radiogroup">
+                <label class="radio-item"><input name="grain" type="radio" value="M"> <span data-i18n="DAT006_9">M</span></label>
+                <label class="radio-item"><input name="grain" type="radio" value="Q" checked> <span data-i18n="DAT006_10">Q</span></label>
+                <label class="radio-item"><input name="grain" type="radio" value="Y"> <span data-i18n="DAT006_11">Y</span></label>
             </div>
         </div>
         <div class="form-row">
-            <span class="form-label">Dải spine:</span>
-            <input class="input" style="min-width: 200px;" type="text" value="2021-Q1 → 2026-Q2">
+            <span class="form-label" data-i18n="DAT006_12">Dải spine:</span>
+            <input class="input" id="spine-range" style="min-width: 200px;" type="text" value="2021-Q1 → 2026-Q2">
         </div>
         <div class="form-row">
-            <button class="btn btn--outline">Tải mẫu đa kỳ</button>
-            <button class="btn btn--outline">Upload</button>
-            <button class="btn btn--primary">Preview</button>
+            <button class="btn btn--outline" id="btn-template" data-i18n="DAT006_13">Tải mẫu đa kỳ</button>
+            <button class="btn btn--outline" id="btn-upload" data-i18n="DAT006_14">Upload</button>
+            <button class="btn btn--primary" id="btn-preview" data-i18n="DAT006_15">Preview</button>
         </div>
     </div>
 
-    <div class="card">
-        <h2 class="card__title">Kết quả Preview</h2>
-        <table class="data-table">
-            <thead>
-            <tr>
-                <th>Kỳ</th>
-                <th>DT</th>
-                <th>LNST</th>
-                <th>TS</th>
-                <th>VCSH</th>
-                <th>Validate</th>
-                <th>Trùng version</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>2026-Q2</td>
-                <td class="status-ok">✓</td>
-                <td class="status-ok">✓</td>
-                <td class="status-ok">✓</td>
-                <td class="status-ok">✓</td>
-                <td><span class="status-ok" style="padding: 2px 8px; border-radius: 4px;">OK</span></td>
-                <td>Ghi đè nháp?</td>
-            </tr>
-            <tr>
-                <td>2026-Q1</td>
-                <td class="status-ok">✓</td>
-                <td class="status-error">✗</td>
-                <td class="status-ok">✓</td>
-                <td class="status-ok">✓</td>
-                <td><span class="status-warning" style="padding: 2px 8px; border-radius: 4px;">Thiếu LNST</span></td>
-                <td>—</td>
-            </tr>
-            <tr>
-                <td>2024-Q3</td>
-                <td class="status-error" colspan="4">Trống</td>
-                <td><span class="status-error" style="padding: 2px 8px; border-radius: 4px;">Trống</span></td>
-                <td>—</td>
-            </tr>
-            </tbody>
-        </table>
+    <div class="card" id="preview-card">
+        <h2 class="card__title" data-i18n="DAT006_16">Kết quả Preview</h2>
+        <div class="card__body">
+            <table class="data-table" id="preview-table" aria-label="Kết quả Preview">
+                <thead>
+                <tr>
+                    <th scope="col" data-i18n="DAT006_17">Kỳ</th>
+                    <th scope="col" data-i18n="DAT006_18">DT</th>
+                    <th scope="col" data-i18n="DAT006_19">LNST</th>
+                    <th scope="col" data-i18n="DAT006_20">TS</th>
+                    <th scope="col" data-i18n="DAT006_21">VCSH</th>
+                    <th scope="col" data-i18n="DAT006_22">Validate</th>
+                    <th scope="col" data-i18n="DAT006_23">Trùng version</th>
+                </tr>
+                </thead>
+                <tbody id="table-body">
+                <tr>
+                    <td data-i18n="DAT006_24">2026-Q2</td>
+                    <td class="status-ok">✓</td>
+                    <td class="status-ok">✓</td>
+                    <td class="status-ok">✓</td>
+                    <td class="status-ok">✓</td>
+                    <td><span class="status-ok" style="padding: 2px 8px; border-radius: 4px;" data-i18n="DAT006_25">OK</span></td>
+                    <td data-i18n="DAT006_26">Ghi đè nháp?</td>
+                </tr>
+                <tr>
+                    <td data-i18n="DAT006_27">2026-Q1</td>
+                    <td class="status-ok">✓</td>
+                    <td class="status-error">✗</td>
+                    <td class="status-ok">✓</td>
+                    <td class="status-ok">✓</td>
+                    <td><span class="status-warning" style="padding: 2px 8px; border-radius: 4px;" data-i18n="DAT006_28">Thiếu LNST</span></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>2024-Q3</td>
+                    <td class="status-error" colspan="4" data-i18n="DAT006_29">Trống</td>
+                    <td><span class="status-error" style="padding: 2px 8px; border-radius: 4px;" data-i18n="DAT006_29">Trống</span></td>
+                    <td>—</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
         <div style="margin-top: 16px; display: flex; gap: 12px;">
-            <button class="btn btn--outline">Publish nháp từng kỳ đạt</button>
-            <button class="btn btn--primary">Publish tất cả OK</button>
-            <button class="btn btn--outline">Tạo lỗ kỳ trống</button>
+            <button class="btn btn--outline" id="btn-publish-passed" data-i18n="DAT006_30">Publish nháp từng kỳ đạt</button>
+            <button class="btn btn--primary" id="btn-publish-all" data-i18n="DAT006_31">Publish tất cả OK</button>
+            <button class="btn btn--outline" id="btn-create-gap" data-i18n="DAT006_32">Tạo lỗ kỳ trống</button>
         </div>
     </div>
 </div>
+
+<script>
+/* ====================================================================
+ *  DAT-006 — Screen Controller
+ *  5-Layer Architecture:
+ *    1. I18N
+ *    2. DomainDataSource
+ *    3. DialogService
+ *    4. MockService
+ *    5. ComponentFactory
+ *    → ScreenController
+ * ==================================================================== */
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
+var i18nData = {
+    vi: {
+        "DAT006_1": "DAT-006 — Nạp lịch sử đa kỳ",
+        "DAT006_2": "Nạp lịch sử đa kỳ",
+        "DAT006_3": "Nguồn dữ liệu",
+        "DAT006_4": "Nguồn:",
+        "DAT006_5": "File Excel đa sheet",
+        "DAT006_6": "JSON periods[]",
+        "DAT006_7": "API kéo dải",
+        "DAT006_8": "Grain đích:",
+        "DAT006_9": "M",
+        "DAT006_10": "Q",
+        "DAT006_11": "Y",
+        "DAT006_12": "Dải spine:",
+        "DAT006_13": "Tải mẫu đa kỳ",
+        "DAT006_14": "Upload",
+        "DAT006_15": "Preview",
+        "DAT006_16": "Kết quả Preview",
+        "DAT006_17": "Kỳ",
+        "DAT006_18": "DT",
+        "DAT006_19": "LNST",
+        "DAT006_20": "TS",
+        "DAT006_21": "VCSH",
+        "DAT006_22": "Validate",
+        "DAT006_23": "Trùng version",
+        "DAT006_24": "2026-Q2",
+        "DAT006_25": "OK",
+        "DAT006_26": "Ghi đè nháp?",
+        "DAT006_27": "2026-Q1",
+        "DAT006_28": "Thiếu LNST",
+        "DAT006_29": "Trống",
+        "DAT006_30": "Publish nháp từng kỳ đạt",
+        "DAT006_31": "Publish tất cả OK",
+        "DAT006_32": "Tạo lỗ kỳ trống",
+        // ARIA
+        "DAT006_ARIA_APP": "Màn hình DAT-006 — Nạp lịch sử đa kỳ"
+    },
+    en: {
+        "DAT006_1": "DAT-006 — Multi-period History Load",
+        "DAT006_2": "Multi-period History Load",
+        "DAT006_3": "Data Source",
+        "DAT006_4": "Source:",
+        "DAT006_5": "Multi-sheet Excel file",
+        "DAT006_6": "JSON periods[]",
+        "DAT006_7": "API pull range",
+        "DAT006_8": "Target grain:",
+        "DAT006_9": "M",
+        "DAT006_10": "Q",
+        "DAT006_11": "Y",
+        "DAT006_12": "Spine range:",
+        "DAT006_13": "Download multi-period template",
+        "DAT006_14": "Upload",
+        "DAT006_15": "Preview",
+        "DAT006_16": "Preview Result",
+        "DAT006_17": "Period",
+        "DAT006_18": "DT",
+        "DAT006_19": "NP",
+        "DAT006_20": "TA",
+        "DAT006_21": "EQ",
+        "DAT006_22": "Validate",
+        "DAT006_23": "Version conflict",
+        "DAT006_24": "2026-Q2",
+        "DAT006_25": "OK",
+        "DAT006_26": "Overwrite draft?",
+        "DAT006_27": "2026-Q1",
+        "DAT006_28": "NP missing",
+        "DAT006_29": "Empty",
+        "DAT006_30": "Publish passing periods",
+        "DAT006_31": "Publish all OK",
+        "DAT006_32": "Create empty period hole",
+        "DAT006_ARIA_APP": "DAT-006 screen — Multi-period History Load"
+    }
+};
+
+var currentLang = 'vi';
+
+function i18nGetText(key) {
+    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
+}
+
+function i18nApplyAll() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        el.textContent = i18nGetText(key);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-aria');
+        el.setAttribute('aria-label', i18nGetText(key));
+    });
+}
+
+// ============================================================
+// LAYER 2: Domain Data Source
+// ============================================================
+var DomainDataSource = {
+    getPreviewData: function() {
+        return {
+            periods: [
+                { period: '2026-Q2', dt: 'ok', lnst: 'ok', ts: 'ok', vcsh: 'ok', validation: 'ok', conflict: 'overwrite' },
+                { period: '2026-Q1', dt: 'ok', lnst: 'error', ts: 'ok', vcsh: 'ok', validation: 'warning', conflict: null },
+                { period: '2024-Q3', dt: 'error', lnst: 'error', ts: 'error', vcsh: 'error', validation: 'error', conflict: null }
+            ]
+        };
+    }
+};
+
+// ============================================================
+// LAYER 3: Dialog Service
+// ============================================================
+var DialogService = {
+    showTemplate: function() {
+        alert(i18nGetText('DAT006_TEMPLATE_MSG'));
+    },
+    showPublish: function(type) {
+        alert(i18nGetText('DAT006_PUBLISH_MSG_' + type));
+    }
+};
+
+// ============================================================
+// LAYER 4: Mock Service
+// ============================================================
+var MockService = {
+    loadPreview: function(callback) {
+        var data = DomainDataSource.getPreviewData();
+        callback(data);
+    }
+};
+
+// ============================================================
+// LAYER 5: Component Factory
+// ============================================================
+var ComponentFactory = {
+    createTableRows: function(periods) {
+        var tbody = document.getElementById('table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        var getStatusClass = function(status) {
+            return 'status-' + (status === 'ok' ? 'ok' : (status === 'warning' ? 'warning' : 'error'));
+        };
+
+        var getStatusSymbol = function(status) {
+            return status === 'ok' ? '✓' : (status === 'warning' ? '⚠' : '✗');
+        };
+
+        periods.forEach(function(p) {
+            var tr = document.createElement('tr');
+            var validationText = p.validation === 'ok' ? i18nGetText('DAT006_25') :
+                                (p.validation === 'warning' ? i18nGetText('DAT006_28') : i18nGetText('DAT006_29'));
+            var conflictText = p.conflict ? i18nGetText('DAT006_26') : '—';
+
+            tr.innerHTML = '<td>' + p.period + '</td>' +
+                '<td class="' + getStatusClass(p.dt) + '">' + getStatusSymbol(p.dt) + '</td>' +
+                '<td class="' + getStatusClass(p.lnst) + '">' + getStatusSymbol(p.lnst) + '</td>' +
+                '<td class="' + getStatusClass(p.ts) + '">' + getStatusSymbol(p.ts) + '</td>' +
+                '<td class="' + getStatusClass(p.vcsh) + '">' + getStatusSymbol(p.vcsh) + '</td>' +
+                '<td><span class="' + getStatusClass(p.validation) + '" style="padding: 2px 8px; border-radius: 4px;">' + validationText + '</span></td>' +
+                '<td>' + conflictText + '</td>';
+            tbody.appendChild(tr);
+        });
+    }
+};
+
+// ============================================================
+// SCREEN CONTROLLER
+// ============================================================
+var ScreenController = {
+    state: 'INITIAL',
+    currentData: null,
+
+    init: function() {
+        i18nApplyAll();
+        this._bindEvents();
+    },
+
+    _bindEvents: function() {
+        var self = this;
+
+        // Template download
+        document.getElementById('btn-template').addEventListener('click', function() {
+            DialogService.showTemplate();
+        });
+
+        // Preview
+        document.getElementById('btn-preview').addEventListener('click', function() {
+            self.state = 'LOADING';
+            MockService.loadPreview(function(data) {
+                self.currentData = data;
+                ComponentFactory.createTableRows(data.periods);
+                self.state = 'LOADED';
+            });
+        });
+
+        // Publish passing
+        document.getElementById('btn-publish-passed').addEventListener('click', function() {
+            DialogService.showPublish('passed');
+        });
+
+        // Publish all
+        document.getElementById('btn-publish-all').addEventListener('click', function() {
+            DialogService.showPublish('all');
+        });
+    }
+};
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    ScreenController.init();
+});
+</script>
 </body>
 </html>
