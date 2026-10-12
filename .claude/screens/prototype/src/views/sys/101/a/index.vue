@@ -1,0 +1,12 @@
+<template>
+    <screen-template screen-id="Sys101" title="Sys101View - MOCK">
+        <div class="card p-6 text-center">
+            <p class="text-muted">Màn hình Sys101View đang được phát triển</p>
+            <p class="text-sm text-muted mt-2">MOCK DATA</p>
+        </div>
+    </screen-template>
+</template>
+
+<script lang="ts" setup>
+import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+</script>

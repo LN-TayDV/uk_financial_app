@@ -58,9 +58,9 @@ export const useAuthStore = defineStore('auth', {
             })
         },
         logout() {
-            this.user = null
+            this.user = {} as User
             this.isAuthenticated = false
-            this.token = null
+            this.token = ''
             // In real app, we'd clear cookies, local storage, etc.
         },
         updateUser(userData: Partial<User>) {
