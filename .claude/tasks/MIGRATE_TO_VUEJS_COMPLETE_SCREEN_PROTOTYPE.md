@@ -1,441 +1,449 @@
-# MASTER TASK — CHUYỂN ĐỔI HTML MOCK SANG VUE.JS APPLICATION
+# MASTER EXECUTION PROMPT — FULL HTML MOCK → FINORA VUE.JS APPLICATION MIGRATION
 
-## MỤC TIÊU NHIỆM VỤ
+**Dự án:** `C:\Users\PC\Documents\AI_project\uk_financial_app`
 
-Nghiên cứu toàn bộ HTML mock và artifact thiết kế trong `.claude\screens`; tái thiết kế theo Finora; chuyển đổi và hợp nhất **tất cả màn hình** vào một Vue.js application duy nhất trong `prototype`; dùng thư viện Vue có sẵn để hạn chế CSS tự viết; kiểm thử; sau khi có bản thay thế đạt yêu cầu mới xóa HTML mock cũ.
+**Phạm vi được phép thay đổi duy nhất:**
 
-**Không phải** nhiệm vụ chỉ thống kê màn hình, lập kế hoạch, tạo báo cáo hoặc chuyển vài trang demo. Đây là migration thực sự.
+`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens\`
+
+**Ứng dụng đích:**
+
+`.claude/screens/prototype/`
+
+**Ngày cập nhật:** 2026-10-12
+
+**Chế độ thực thi:** Autonomous execution — thực hiện migration thực tế, kiểm thử, sửa lỗi, xác minh kết quả và bàn giao có bằng chứng.
 
 ---
 
-## 1. PHẠM VI VÀ RÀNG BUỘC
+# I. MỆNH LỆNH THỰC THI
 
-### 1.1. Thư mục duy nhất được phép thay đổi
+Bạn là kỹ sư phần mềm chịu trách nhiệm chuyển đổi toàn bộ HTML mock và artifact thiết kế hiện có trong `.claude/screens/` thành một Vue.js application thống nhất, sử dụng phong cách thiết kế Finora.
 
-```
-C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens
-```
+Đây là nhiệm vụ triển khai phần mềm thực tế, không phải nhiệm vụ tư vấn hoặc lập kế hoạch.
 
-### 1.2. Các đường dẫn quan trọng
+Bạn phải trực tiếp đọc mã nguồn, phân tích cấu trúc, tạo và sửa file, triển khai component, đăng ký route, chuyển đổi logic, chạy build, thực hiện kiểm thử, sửa lỗi và xác minh kết quả.
+
+## 1.1. Kết quả cuối cùng bắt buộc
+
+Hoàn thành một ứng dụng Vue.js tại:
+
+`.claude/screens/prototype/`
+
+Ứng dụng phải đáp ứng các yêu cầu sau:
+
+1. Tất cả màn hình HTML mock hợp lệ trong phạm vi được kiểm kê đều được xem xét và phân loại.
+2. Mọi màn hình thuộc phạm vi migration đều có bản triển khai Vue.js tương ứng hoặc trạng thái blocker được xác minh rõ ràng.
+3. Các màn hình đã migration được tích hợp vào cùng một ứng dụng, dùng chung router, layout, cơ chế ngôn ngữ và các thành phần phù hợp.
+4. Các màn hình phải giữ được nghiệp vụ, dữ liệu mock, công thức có sẵn, trạng thái và hành vi của HTML nguồn.
+5. Giao diện được tái thiết kế theo Finora, có tính nhất quán nhưng không làm mất thông tin hoặc chức năng của màn hình gốc.
+6. Các liên kết điều hướng, tab, modal, form, bộ lọc, bảng dữ liệu và thao tác tương tác phải hoạt động theo đúng thiết kế nguồn.
+7. Ứng dụng phải build thành công; các route và hành vi đã triển khai phải được kiểm thử trong phạm vi môi trường cho phép.
+8. Có checkpoint đủ chính xác để một phiên Kilo mới có thể tiếp tục mà không phải làm lại từ đầu.
+9. HTML nguồn chỉ được xóa sau khi bản thay thế tương ứng đáp ứng các điều kiện nghiệm thu và có bằng chứng xác minh.
+10. Không báo cáo hoàn thành toàn bộ nếu vẫn còn màn hình chưa triển khai, chưa kiểm thử hoặc có blocker chưa giải quyết.
+
+**Không được kết thúc nhiệm vụ sau khi chỉ tạo inventory, báo cáo, kế hoạch, scaffold, router rỗng hoặc vài màn hình minh họa.**
+
+Khi có thể tiếp tục làm việc, hãy tiếp tục thực hiện cho đến khi hoàn thành toàn bộ phạm vi. Nếu bị giới hạn thời gian, token hoặc phiên làm việc, phải ghi checkpoint chính xác và bàn giao trạng thái thực tế.
+
+---
+
+# II. GIỚI HẠN PHẠM VI VÀ AN TOÀN FILE
+
+## 2.1. Chỉ được sửa bên trong `.claude/screens/`
+
+Mọi thao tác tạo, sửa, đổi tên, di chuyển hoặc xóa file phải nằm trong:
+
+`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens\`
+
+Các đường dẫn quan trọng:
 
 | Mục đích | Đường dẫn |
-|-----------|------------|
-| Ứng dụng Vue.js đích | `.claude\screens\prototype` |
-| Vue views (migrate vào đây) | `.claude\screens\prototype\src\views` |
-| Template Finora chuẩn | `.claude\screens\template\finora_portfolio_all_tabs_prototype_v3.html` |
-| HTML mock nguồn | `.claude\screens\{CONTEXT}\{NUMBER}\{VARIANT}\{file}.html` |
-| Checkpoint | `.claude\screens\prototype\MIGRATION_CHECKPOINT.md` |
+|---|---|
+| Ứng dụng Vue.js | `.claude/screens/prototype/` |
+| Vue views | `.claude/screens/prototype/src/views/` |
+| Router | `.claude/screens/prototype/src/router/` nếu cấu trúc hiện có sử dụng đường dẫn này |
+| Template Finora | `.claude/screens/template/finora_portfolio_all_tabs_prototype_v3.html` |
+| HTML mock | `.claude/screens/{CONTEXT}/{NUMBER}/{VARIANT}/` |
+| Checkpoint | `.claude/screens/prototype/MIGRATION_CHECKPOINT.md` |
 
-### 1.3. Context directories có HTML
+Các đường dẫn trong bảng là vị trí định hướng. Trước khi sử dụng, phải xác minh đường dẫn thực tế và cấu trúc dự án hiện hữu.
 
-```
-ACC, APA, ANL, CAS, CFN, DAT, FRM, GOV, HOM, ORD, PFL, SEC, SET, SYS, TAX, TSX, UID
-```
+Nếu ứng dụng sử dụng vị trí router hoặc entry point khác, hãy giữ cấu trúc hiện hữu thay vì tạo cấu trúc song song chỉ để khớp ví dụ.
 
-### 1.4. Những việc BỊ CẤM
+## 2.2. Các hành vi bị cấm
 
-1. **Không đọc hoặc khảo sát code production.**
-2. **Không truy tìm** `uk.fn`, backend, API thật, database hoặc cấu hình ứng dụng chính.
-3. **Không chỉnh sửa** bất kỳ file nào ngoài `.claude\screens`.
-4. **Không tạo** ứng dụng thứ hai ở thư mục gốc repository hoặc nơi khác.
-5. **Không tự ý cập nhật** dependency hoặc ghi ra ngoài phạm vi.
-6. **Không tự bịa** nghiệp vụ, công thức tài chính, Screen ID hoặc mapping.
-7. **Không tuyên bố** đã tích hợp vào production khi chỉ mới có mock application.
+Tuyệt đối không:
 
----
+1. Đọc, khảo sát hoặc sửa code production.
+2. Truy tìm hoặc sử dụng `uk.fn`, backend, API thật, database hoặc cấu hình của ứng dụng chính.
+3. Thay đổi bất kỳ file nào ngoài `.claude/screens/`.
+4. Tạo thêm ứng dụng Vue.js ở thư mục gốc repository hoặc bất kỳ vị trí nào khác.
+5. Tự ý cập nhật, nâng cấp hoặc cài thêm dependency mà không có căn cứ cần thiết.
+6. Ghi dữ liệu ra ngoài phạm vi, kể cả báo cáo tạm, script, log hoặc file cấu hình.
+7. Xóa file nguồn, artifact thiết kế hoặc dữ liệu kiểm toán trước khi đáp ứng điều kiện an toàn tương ứng.
+8. Giả lập rằng một công cụ, thư viện, trình duyệt hoặc bộ kiểm thử đã chạy khi thực tế chưa chạy.
+9. Đánh dấu màn hình `PASS` chỉ vì file Vue đã được tạo.
+10. Tuyên bố đã tích hợp vào production. Đây là prototype application độc lập.
 
-## 2. CẤU TRÚC FILE MỖI MÀN HÌNH (3-FILE PATTERN)
+Nếu một công cụ cần tạo cache hoặc output ngoài phạm vi, phải ưu tiên cấu hình nó ghi bên trong `prototype/`. Nếu không thể bảo đảm giới hạn ghi file, không chạy thao tác đó; ghi rõ blocker.
 
-### 2.1. Pattern bắt buộc
-
-Mỗi màn hình phải có 3 files trong cùng thư mục:
-
-```
-view/pfl/001/a/
-├── pfl001.vue         ← Template (Vue component)
-├── pfl001.vm.ts      ← ViewModel (logic, i18n, types, mock data)
-└── pfl001.style.css  ← Styles (từ HTML source)
-```
-
-### 2.2. File pattern chi tiết
-
-| File | Mục đích | Nội dung |
-|------|-----------|----------|
-| `{screen}.vue` | Template | Vue template syntax, imports từ .vm.ts |
-| `{screen}.vm.ts` | ViewModel | TypeScript types, i18n, mock data, functions, state |
-| `{screen}.style.css` | Styles | CSS thuần từ HTML source |
-
-### 2.3. Ví dụ tên file
-
-| Screen ID | Tên file Vue | Tên file VM | Tên file CSS |
-|-----------|--------------|-------------|---------------|
-| PFL001 | `pfl001.vue` | `pfl001.vm.ts` | `pfl001.style.css` |
-| SEC001 | `sec001.vue` | `sec001.vm.ts` | `sec001.style.css` |
-| ACC001A | `acc001a.vue` | `acc001a.vm.ts` | `acc001a.style.css` |
+**Quy tắc ưu tiên:** bảo vệ phạm vi file quan trọng hơn việc cố hoàn thành bằng một thao tác có nguy cơ sửa file ngoài phạm vi.
 
 ---
 
-## 3. CÁCH ĐỌC HTML SOURCE
+# III. GIAI ĐOẠN 0 — KIỂM TRA MÔI TRƯỜNG VÀ NGUỒN SỰ THẬT
 
-### 3.1. Tìm HTML source
+Không bắt đầu bằng việc tạo hàng loạt file.
 
-```bash
-# Ví dụ: tìm PFL001
-ls .claude/screens/PFL/001/a/*.html
-# → pfl-001.html
+Trước hết, thực hiện khảo sát có giới hạn trong `.claude/screens/`.
 
-# Ví dụ: tìm SYS105
-ls .claude/screens/SYS/105/a/*.html
-# → sys-105.html
+## 3.1. Kiểm tra môi trường
+
+Xác minh:
+
+- Thư mục `prototype/` có tồn tại hay không.
+- Cấu trúc Vue.js hiện tại.
+- `package.json`, lockfile và cấu hình TypeScript, Vite, Vue Router nếu có.
+- Các dependency đã khai báo và thư viện giao diện đã có sẵn.
+- Entry point và cách đăng ký plugin.
+- Cấu hình alias, CSS, asset và routing.
+- Scripts build, test, lint và type-check hiện có.
+- Các component layout, component dùng chung và tiện ích hiện có trong `prototype/`.
+
+Chỉ đọc các file cần thiết bên trong phạm vi được phép.
+
+Không đọc source code production để tìm component hoặc dependency thay thế.
+
+### Nguyên tắc xử lý môi trường
+
+- Nếu ứng dụng hiện hữu hoạt động được, ưu tiên bảo toàn và mở rộng.
+- Nếu ứng dụng đã có cấu trúc nhưng chưa hoàn chỉnh, sửa trên cấu trúc đó.
+- Nếu `prototype/` chưa tồn tại, chỉ tạo ứng dụng mới bên trong thư mục này.
+- Không tạo project thứ hai để né lỗi của project hiện có.
+- Không thay lockfile hoặc dependency chỉ để tiện triển khai.
+- Nếu thiếu package hoặc công cụ thiết yếu, đánh giá các giải pháp sử dụng thư viện hiện có trước. Chỉ báo blocker khi không có giải pháp an toàn trong phạm vi.
+
+## 3.2. Kiểm kê HTML và artifact thiết kế
+
+Khảo sát các context đã biết:
+
+`ACC, APA, ANL, CAS, CFN, DAT, FRM, GOV, HOM, ORD, PFL, SEC, SET, SYS, TAX, TSX, UID`
+
+Đây là danh sách cần kiểm tra, không phải giả định rằng mọi context đều có màn hình hoặc chỉ những context này mới có màn hình.
+
+Phải kiểm tra toàn bộ cây `.claude/screens/`, đồng thời phân loại:
+
+- HTML mock màn hình.
+- Template Finora.
+- HTML prototype dùng để tham khảo.
+- HTML demo hoặc thử nghiệm.
+- HTML tài liệu, báo cáo hoặc artifact không phải màn hình.
+- HTML đã được chuyển đổi.
+- HTML trùng lặp hoặc nhiều variant.
+- HTML có dấu hiệu lỗi hoặc thiếu nội dung.
+
+Không đếm toàn bộ file `.html` rồi mặc định chúng đều là màn hình cần chuyển đổi.
+
+Không bỏ qua HTML chỉ vì nó nằm ngoài danh sách context ban đầu.
+
+## 3.3. Lập inventory thực tế
+
+Tạo inventory kiểm soát migration bên trong `.claude/screens/prototype/`, có thể dùng:
+
+`MIGRATION_INVENTORY.md`
+
+Inventory phải ghi ít nhất:
+
+| Trường | Nội dung |
+|---|---|
+| Source path | Đường dẫn HTML chính xác |
+| Source hash | SHA-256 trước khi chỉnh sửa hoặc xóa |
+| Context | Context được xác minh từ nguồn |
+| Screen ID | ID xác minh được |
+| Variant | Variant nguồn |
+| Module path | Đường dẫn module dự kiến |
+| Route | Route dự kiến |
+| Destination Vue | File `.vue` tương ứng |
+| ViewModel | File `.vm.ts` tương ứng |
+| Styles | File `.style.css` tương ứng |
+| Classification | Phân loại artifact |
+| Status | Trạng thái thực tế |
+| Evidence | Kiểm thử và bằng chứng liên quan |
+
+Nếu cần lưu inventory dạng máy đọc được, có thể bổ sung JSON hoặc CSV bên trong `prototype/`. Không tạo nhiều tài liệu trùng lặp nếu một inventory có cấu trúc đã đủ.
+
+## 3.4. Xử lý xung đột về Screen ID
+
+Không áp đặt quy tắc ID khi chưa kiểm chứng.
+
+Ví dụ trong tài liệu có các cách thể hiện:
+
+- `PFL001` và variant `a`.
+- `ACC002B` và variant `b`.
+- `SYS101` và variant `a`.
+
+Điều này có nghĩa là không thể tự suy ra rằng mọi variant phải được ghép vào Screen ID theo một công thức duy nhất.
+
+Với từng màn hình:
+
+1. Đọc ID trong HTML, metadata và artifact thiết kế liên quan.
+2. Kiểm tra cách đặt tên thư mục, file và route hiện có.
+3. Xác định ID chuẩn từ bằng chứng.
+4. Ghi riêng Screen ID và Variant nếu hai khái niệm khác nhau.
+5. Giữ nguyên ID đã xác minh; không tự tạo ID nghiệp vụ mới.
+6. Nếu có nhiều nguồn mâu thuẫn, ghi nhận xung đột và tìm bằng chứng bổ sung trong `.claude/screens/`.
+7. Nếu vẫn không xác định được, dùng trạng thái `BLOCKED` hoặc `UNVERIFIED`; không tự phán đoán.
+
+Không tự động chuẩn hóa hàng loạt tên file hoặc route trước khi hoàn thành bước xác minh.
+
+---
+
+# IV. GIAI ĐOẠN 1 — PHÂN TÍCH TEMPLATE FINORA
+
+Đọc toàn bộ template:
+
+`.claude/screens/template/finora_portfolio_all_tabs_prototype_v3.html`
+
+Template là nguồn tham khảo thiết kế quan trọng, không phải căn cứ để tự thay đổi nghiệp vụ của tất cả màn hình.
+
+## 4.1. Phân tích các lớp giao diện
+
+Xác định và ghi nhận:
+
+- Bố cục ứng dụng.
+- Sidebar và điều hướng.
+- Header và toolbar.
+- Breadcrumb.
+- Typography.
+- Màu sắc, trạng thái và độ tương phản.
+- Khoảng cách, lưới và kích thước thành phần.
+- Card, KPI, bảng và biểu đồ.
+- Form, bộ lọc, dropdown và thao tác.
+- Tab, modal, drawer và trạng thái rỗng.
+- Responsive behavior.
+- Icon và quy tắc trình bày dữ liệu tài chính.
+- Các CSS variables.
+- Các thành phần có thể tái sử dụng.
+
+Phân biệt rõ thành phần chung của ứng dụng và thành phần thuộc riêng một màn hình.
+
+## 4.2. Tái sử dụng thư viện hiện có
+
+Ưu tiên:
+
+1. Component và thư viện đã tồn tại trong `prototype/`.
+2. Dependency UI đã được khai báo và cài đặt.
+3. Component Vue dùng chung có thể xây dựng từ thư viện hiện có.
+4. CSS tùy chỉnh chỉ cho phần giao diện không được thư viện đáp ứng.
+
+Không tự thêm một UI framework khác khi đã có thư viện phù hợp.
+
+Không xây lại những component cơ bản mà thư viện hiện có đã đáp ứng tốt.
+
+Không sử dụng thư viện chưa cài đặt hoặc tự giả định API của thư viện.
+
+## 4.3. Xây dựng nền tảng giao diện dùng chung
+
+Chỉ xây những thành phần thực sự cần thiết, chẳng hạn:
+
+- Application shell.
+- Navigation/sidebar.
+- Header.
+- ScreenTemplate.
+- Breadcrumb.
+- Page title.
+- KPI card.
+- Data table.
+- Filter toolbar.
+- Tabs.
+- Modal/dialog.
+- Empty state.
+- Loading/error state.
+- Language selector.
+- Các tiện ích định dạng tiền tệ, tỷ lệ phần trăm và ngày tháng.
+
+Không bắt buộc phải tạo tất cả component kể trên nếu cấu trúc hiện có đã đáp ứng.
+
+Mỗi component dùng chung phải có mục đích rõ ràng và không làm thay đổi ngữ nghĩa nghiệp vụ của màn hình.
+
+---
+
+# V. GIAI ĐOẠN 2 — KIẾN TRÚC ỨNG DỤNG VÀ QUY TẮC FILE
+
+## 5.1. Pattern bắt buộc cho từng màn hình
+
+Mỗi màn hình được migrate phải có ba file trong cùng thư mục module:
+
+```text
+src/views/
+└── pfl/
+    └── 001/
+        └── a/
+            ├── index.vue
+            ├── pfl001.a.vm.ts
+            └── pfl001.a.style.css
 ```
 
-### 3.2. Cấu trúc HTML source
+Tên file và thư mục phải được xác minh từ ID, variant và quy ước thực tế.
 
-Mỗi HTML file chứa:
+Ví dụ:
 
-```html
-<head>
-<style>
-    /* CSS Variables */
-    :root { --uk-app-primary: #2563eb; ... }
-    /* CSS Classes - copy to .style.css */
-</style>
-</head>
-<body>
-    <!-- HTML Structure -->
-</body>
-<script>
-    // LAYER 1: I18N
-    var i18nData = { vi: {...}, en: {...} }
-    
-    // LAYER 2: Domain Data Source (Mock)
-    var DomainDataSource = { getPortfolioList() {...}, ... }
-    
-    // LAYER 3: Dialog Service
-    var DialogService = { showCreateModal() {...}, ... }
-    
-    // LAYER 4: Screen Controller
-    function viewPortfolio(id) {...}
-</script>
-```
+| Screen ID đã xác minh | Variant | Vue | ViewModel        | CSS                  |
+|---|---|---|------------------|----------------------|
+| PFL001 | a | `index.vue` | `pfl001.a.vm.ts` | `pfl001.a.style.css` |
+| SEC001 | a | `index.vue` | `sec001.a.vm.ts` | `sec001.a.style.css` |
+| ACC002B | b | `index.vue` | `acc002.b.vm.ts` | `acc002.b.style.css` |
 
-### 3.3. Trích xuất i18n
+Các ví dụ trên minh họa quy ước đặt tên, không phải danh sách nguồn chuẩn thay cho inventory.
 
-Copy `i18nData` object vào `.vm.ts`:
+Nếu đã tồn tại file đúng chức năng nhưng tên khác, đánh giá sự tương thích trước khi di chuyển hoặc đổi tên. Không để hai bản triển khai cạnh tranh nhau.
+
+## 5.2. Trách nhiệm của từng file
+
+### `{screen}.vue`
+
+Chứa:
+
+- Vue template.
+- Import component dùng chung.
+- Import logic và dữ liệu cần thiết từ ViewModel.
+- Kết nối trạng thái và sự kiện.
+- Render các khu vực giao diện.
+- Các lifecycle hook thực sự cần thiết.
+
+Không nhồi toàn bộ mock data, i18n và nghiệp vụ vào template.
+
+### `{screen}.vm.ts`
+
+Chứa:
+
+- TypeScript interfaces và types.
+- i18n.
+- Mock data có nguồn gốc.
+- Logic hiển thị và tính toán.
+- Trạng thái màn hình phù hợp.
+- Các hàm xử lý sự kiện.
+- Hàm định dạng hoặc chuyển đổi dành riêng cho màn hình.
+- Các kiểu dữ liệu cho props, events và kết quả hàm nếu cần.
+
+Không tạo một lớp kiến trúc phức tạp chỉ để tuân thủ hình thức.
+
+### `{screen}.style.css`
+
+Chứa:
+
+- CSS được trích xuất từ nguồn.
+- CSS được điều chỉnh có kiểm soát để tương thích với Finora.
+- Các điều chỉnh layout riêng của màn hình.
+- Quy tắc responsive và trạng thái giao diện.
+
+CSS dùng chung phải được đặt ở vị trí chung phù hợp thay vì sao chép nguyên khối vào mọi màn hình.
+
+## 5.3. Quy tắc TypeScript bắt buộc
+
+- Khai báo kiểu rõ ràng cho biến, tham số, kiểu trả về, props, state, dữ liệu mock, event và cấu trúc dữ liệu.
+- Ưu tiên kiểu cụ thể, interface hoặc type phù hợp với dữ liệu thực tế.
+- Nếu chưa xác định được kiểu chính xác, sử dụng `any` tường minh tại phạm vi cần thiết thay vì để kiểu không được khai báo hoặc dựa vào suy luận không rõ ràng.
+- Không dùng `@ts-ignore` để che lỗi.
+- Không dùng ép kiểu thiếu căn cứ chỉ để build thành công.
+- Không biến dữ liệu chưa xác minh thành dữ liệu nghiệp vụ chắc chắn.
+- Không sử dụng `any` tràn lan khi có thể xác định kiểu từ HTML nguồn.
+
+Không được sửa hàng loạt cấu hình TypeScript để vô hiệu hóa kiểm tra nhằm đạt build.
+
+## 5.4. Quy tắc i18n
+
+Mỗi màn hình phải giữ đầy đủ ngôn ngữ được hỗ trợ trong HTML nguồn.
+
+Nếu nguồn có cả tiếng Việt và tiếng Anh, phải bảo toàn cả hai.
+
+Ví dụ cấu trúc:
 
 ```typescript
+export type SupportedLanguage = 'vi' | 'en';
+
 export const i18n = {
-    vi: {
-        'KEY_1': 'Giá trị Tiếng Việt',
-        'KEY_2': 'Giá trị 2',
-    },
-    en: {
-        'KEY_1': 'English Value',
-        'KEY_2': 'Value 2',
-    }
-}
-
-export function t(key: string): string {
-    const langData = i18n[currentLang.value]
-    return langData?.[key as keyof typeof langData] || key
-}
+  vi: {
+    TITLE: 'Danh mục đầu tư',
+  },
+  en: {
+    TITLE: 'Investment Portfolio',
+  },
+} as const;
 ```
 
-### 3.4. Trích xuất Mock Data
+Đây chỉ là ví dụ cấu trúc. Nội dung thực tế phải lấy từ HTML nguồn hoặc artifact được xác minh.
 
-```typescript
-export interface Portfolio {
-    id: string
-    name: string
-    value: number
-    pl: number
-    plPercent: number
-    positions: number
-    status: 'ACTIVE' | 'INACTIVE'
-}
+Các yêu cầu:
 
-export function getPortfolioList(): Portfolio[] {
-    return [
-        { id: 'pfl-001', name: 'Danh mục chính', value: 150000000, pl: 15000000, ... },
-        ...
-    ]
-}
-```
+1. Không tự dịch thiếu nội dung.
+2. Không thay các bản dịch tiếng Việt hiện hữu bằng nhãn tiếng Anh không cần thiết.
+3. Không dùng key kỹ thuật làm nội dung hiển thị cho người dùng khi đã có bản dịch.
+4. Không xóa key chỉ vì chưa thấy key được sử dụng trong template mới.
+5. Giữ nguyên ngữ nghĩa của các key và các giá trị đã xác minh.
+6. Có fallback an toàn khi thiếu key nhưng phải ghi nhận key còn thiếu.
+7. Không đánh dấu i18n hoàn thành nếu còn nhãn giao diện cần dịch chưa được xử lý.
 
-### 3.5. Trích xuất Styles
-
-Copy CSS từ `<style>` block trong HTML vào `.style.css`:
-
-```css
-/* Copy nguyên CSS từ HTML source */
-.kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--uk-app-gap);
-}
-
-/* Giữ nguyên CSS variables */
-:root {
-    --uk-app-primary: #2563eb;
-    --uk-app-success: #16a34a;
-    ...
-}
-```
+Nếu mỗi màn hình đang có cơ chế ngôn ngữ riêng, chuyển đổi có kiểm soát sang cơ chế dùng chung khi tương thích. Không làm hỏng các màn hình đã migrate.
 
 ---
 
-## 4. QUY TẮC SCREEN ID, MODULE PATH VÀ URL ROUTE
+# VI. GIAI ĐOẠN 3 — CHUYỂN ĐỔI HTML SANG VUE
 
-### 4.1. Screen ID
+## 6.1. Quy trình bắt buộc cho từng màn hình
 
-**Định dạng bắt buộc:** `{CONTEXT}{NUMBER}{SECTION}` (không dấu gạch ngang, có section)
+Với mỗi HTML nguồn:
 
-### 4.2. Module Path
+### Bước 1: Đọc đầy đủ HTML
 
-**Quy ước:** `view/{context}/{number}/{variant}`
+Phân tích:
 
-| Screen ID | Module Path | URL Route |
-|-----------|-------------|-----------|
-| `PFL001` | `view/pfl/001/a` | `/view/pfl/001/a` |
-| `SYS101` | `view/sys/101/a` | `/view/sys/101/a` |
-| `ACC002B` | `view/acc/002/b` | `/view/acc/002/b` |
+- Head và metadata.
+- CSS variables.
+- Toàn bộ CSS.
+- Cấu trúc DOM.
+- Nội dung hiển thị.
+- i18n.
+- Mock data.
+- Hàm xử lý.
+- Modal và popup.
+- Sự kiện.
+- Điều kiện hiển thị.
+- Công thức tính toán.
+- Các tab và trạng thái.
+- Script khởi tạo.
+- Các liên kết và điều hướng.
 
-### 4.3. Tên file Vue
+Không chỉ đọc phần đầu file hoặc chỉ trích xuất HTML tĩnh.
 
-**Pattern:** `{screen}.vue` (lowercase)
+### Bước 2: Lập bản đồ chức năng
 
-| Screen ID | Tên file |
-|-----------|----------|
-| `PFL001` | `pfl001.vue` |
-| `SEC001` | `sec001.vue` |
-| `ACC002B` | `acc002b.vue` |
+Trước khi viết component, xác định các vùng và chức năng thực sự hiện diện trong nguồn.
 
-### 4.4. Cập nhật Router
+Ví dụ:
 
-Khi tạo view mới, thêm vào `router/index.ts`:
+| Khu vực | Cần xác minh |
+|---|---|
+| Header | Tiêu đề, breadcrumb, action |
+| KPI | Giá trị, công thức, định dạng |
+| Filter | Input, select, điều kiện lọc |
+| Table | Cột, sort, trạng thái, thao tác |
+| Tabs | Nội dung và chuyển tab |
+| Modal | Mở, đóng, xác thực, submit |
+| Actions | Điều hướng và xử lý sự kiện |
+| i18n | Đầy đủ ngôn ngữ |
+| Responsive | Bố cục theo kích thước màn hình |
 
-```typescript
-// Dynamic import
-const PFL001 = () => import('@/views/pfl/001/a/pfl001.vue')
+Không thêm khu vực hoặc chức năng chỉ vì nó thường xuất hiện ở những ứng dụng tài chính khác.
 
-// Route
-{ 
-    path: '/view/pfl/001/a', 
-    name: 'PFL001', 
-    component: PFL001, 
-    meta: { requiresAuth: true, screenId: 'PFL001' } 
-}
-```
+### Bước 3: Trích xuất ViewModel
 
----
+Chuyển đổi i18n, types, mock data và logic thành TypeScript.
 
-## 5. CÁC THÀNH PHẦN CẦN SỬ DỤNG
+Giữ nguyên dữ liệu và công thức có thể xác minh.
 
-### 5.1. ScreenTemplate
+Nếu HTML nguồn có dữ liệu mẫu, hãy giữ dữ liệu đó hoặc chuyển đổi có kiểm soát để phù hợp với cấu trúc mới.
 
-Component base cho mọi screen:
-
-```vue
-<template>
-    <screen-template screen-id="PFL001" :title="t('TITLE_KEY')">
-        <!-- Content here -->
-    </screen-template>
-</template>
-
-<script lang="ts" setup>
-import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-</script>
-```
-
-### 5.2. CSS Variables từ HTML
-
-Luôn sử dụng CSS variables định nghĩa trong HTML:
-
-```css
---uk-app-primary
---uk-app-success
---uk-app-danger
---uk-app-warning
---uk-app-canvas
---uk-app-surface
---uk-app-border
---uk-app-text
---uk-app-text-muted
---uk-app-radius-lg
---uk-app-radius-sm
-```
-
----
-
-## 6. QUY TRÌNH MIGRATE TỪNG MÀN HÌNH
-
-### Bước 1: Đọc HTML source
-```bash
-cat .claude/screens/{CONTEXT}/{NUMBER}/{VARIANT}/{file}.html
-```
-
-### Bước 2: Tạo 3 files
-```bash
-# Tạo thư mục nếu chưa có
-mkdir -p view/{context}/{number}/{variant}
-
-# Tạo 3 files
-touch {screen}.vue {screen}.vm.ts {screen}.style.css
-```
-
-### Bước 3: Viết content
-
-1. **.vm.ts**: Copy i18n, types, mock data, functions
-2. **.style.css**: Copy CSS từ HTML
-3. **.vue**: Viết template sử dụng i18n và mock data
-
-### Bước 4: Cập nhật router
-Thêm dynamic import và route mới vào `router/index.ts`
-
-### Bước 5: Kiểm tra build
-```bash
-cd .claude/screens/prototype
-npm run build
-```
-
----
-
-## 7. CHECKPOINT VÀ HANDOFF
-
-### 7.1. Checkpoint file
-
-`.claude\screens\prototype\MIGRATION_CHECKPOINT.md`
-
-### 7.2. Cập nhật checkpoint khi
-
-- Bắt đầu phiên mới
-- Kết thúc phiên làm việc
-- Hoàn thành 1+ screens
-- Gặp blocker
-
-### 7.3. Nội dung checkpoint
-
-```markdown
-## Trạng thái tổng thể
-**STATUS: IN_PROGRESS / COMPLETE / BLOCKED**
-
-## Inventory
-- Tổng số HTML: ~
-- Tổng số Screen ID đã xác minh: ~
-- Đã triển khai: ~
-- Chưa bắt đầu: ~
-
-## Danh sách đã hoàn thành
-| Screen ID | Module Path | Status |
-|-----------|-------------|--------|
-| PFL001 | view/pfl/001/a | PASS |
-
-## Bước tiếp theo
-1. Đọc PFL/002/a/pfl-002.html
-2. Tạo pfl002.vue, pfl002.vm.ts, pfl002.style.css
-3. Cập nhật router
-4. Build và test
-```
-
----
-
-## 8. TIÊU CHÍ NGHIỆM THU
-
-### 8.1. Mỗi screen phải có
-
-- [ ] 3 files đúng pattern
-- [ ] i18n vi/en đầy đủ
-- [ ] TypeScript types đúng
-- [ ] Mock data từ HTML source
-- [ ] CSS từ HTML source
-- [ ] Router updated
-- [ ] Build thành công
-- [ ] Template hoạt động
-
-### 8.2. Trạng thái kiểm thử
-
-| Status | Ý nghĩa |
-|--------|---------|
-| `PASS` | Có bằng chứng đạt tiêu chí |
-| `FAIL` | Đã kiểm tra và phát hiện lỗi |
-| `BLOCKED` | Có blocker xác định được |
-| `NOT TESTED` | Chưa thực hiện kiểm tra |
-
----
-
-## 9. DANH SÁCH SCREENS CẦN MIGRATE
-
-### Đã hoàn thành
-
-| Screen ID | HTML Source | Status |
-|-----------|-------------|--------|
-| PFL001 | PFL/001/a/pfl-001.html | ✅ PASS |
-| SEC001 | SEC/001/a/sec-001.html | ✅ PASS |
-| ORD001 | ORD/001/a/ord-001.html | ✅ PASS |
-
-### Cần migrate (ưu tiên theo thứ tự)
-
-1. PFL002 - Chi tiết danh mục
-2. HOM001 - Trang chủ
-3. ACC001 - Chi tiết dòng tiền
-4. SEC002 - Chi tiết chứng khoán
-5. ORD002 - Chi tiết lệnh
-6. ACC101 - Số dư tài khoản
-7. ACC102 - Chi tiết tài khoản
-8. SYS101 - System config
-9. ... (còn ~65 screens nữa)
-
-### Kiểm tra screens còn lại
-
-```bash
-# Đếm tổng HTML
-find .claude/screens -name "*.html" | wc -l
-
-# Liệt kê theo context
-ls .claude/screens/PFL/*/a/*.html
-ls .claude/screens/SEC/*/a/*.html
-```
-
----
-
-## 10. HƯỚNG DẪN KHI TIẾP TỤC
-
-### Khi bắt đầu lại
-
-1. Đọc file này (`MIGRATE_TO_VUEJS_COMPLETE_SCREEN_PROTOTYPE.md`)
-2. Đọc checkpoint (`MIGRATION_CHECKPOINT.md`)
-3. Kiểm tra HTML source tiếp theo
-4. Tạo 3 files theo pattern
-5. Cập nhật router
-6. Build và test
-7. Cập nhật checkpoint
-
-### Khi gặp lỗi
-
-1. Đọc lỗi từ `npm run build`
-2. Fix TypeScript errors (unused variables, type mismatches)
-3. Build lại
-4. Nếu không fix được, ghi vào checkpoint và tiếp tục screen khác
-
----
-
-## 11. LỆNH THỰC THI
-
-```bash
-# Di chuyển vào thư mục prototype
-cd .claude/screens/prototype
-
-# Chạy build
-npm run build
-
-# Chạy dev server
-npm run dev
-
-# Đếm HTML files
-find ../ -name "*.html" -type f | wc -l
-```
-
----
-
-**Cập nhật lần cuối:** 2026-10-12
-**Checkpoint:** `.claude\screens\prototype\MIGRATION_CHECKPOINT.md`
+Không tự thay đổi

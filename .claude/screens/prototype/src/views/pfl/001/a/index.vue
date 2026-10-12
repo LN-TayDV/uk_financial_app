@@ -156,16 +156,20 @@
 
 <script lang="ts" setup>
 import { ref, computed, reactive } from 'vue'
+import { useRouter } from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import './pfl001.style.css'
 import {
     t,
     getPortfolioList, getPortfolioSummary,
     showCreateModal, showDeleteModal, deleteTarget,
     openCreateModal, closeCreateModal, confirmDelete, closeDeleteModal, deletePortfolio,
-    filterPortfolios, exportExcel, viewPortfolio, editPortfolio,
+    editPortfolio,
     formatCurrency, formatPercent, formatAUM,
     type Portfolio, type PortfolioSummary
 } from './pfl001.vm'
+
+const router = useRouter()
 
 // State
 const searchQuery = ref('')
@@ -189,6 +193,19 @@ const filteredPortfolios = computed<Portfolio[]>(() => {
 })
 
 // Actions
+function filterPortfolios() {
+    // Filter is reactive, no action needed
+}
+
+function viewPortfolio(p: Portfolio) {
+    router.push({ name: 'PFL002', query: { id: p.id } })
+}
+
+function exportExcel() {
+    console.log('Export Excel')
+    alert('Xuất Excel - MOCK')
+}
+
 function createPortfolio() {
     console.log('Create portfolio:', newPortfolio)
     closeCreateModal()

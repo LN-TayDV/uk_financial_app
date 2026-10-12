@@ -44,7 +44,7 @@ export interface MetricItem {
     unit?: 'ty' | 'tr' | 'dong'
 }
 
-const props = withDefaults(defineProps<{
+withDefaults(defineProps<{
     metrics: MetricItem[]
     columns?: 2 | 3 | 4
 }>(), {

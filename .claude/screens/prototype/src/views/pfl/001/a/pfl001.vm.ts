@@ -4,7 +4,6 @@
  * Data Source: .claude/screens/PFL/001/a/pfl-001.html
  */
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
 
 // ============================================================
 // LAYER 1: I18N
@@ -233,7 +232,6 @@ export function deletePortfolio() {
 // ============================================================
 // LAYER 4: Screen State & Actions
 // ============================================================
-const router = useRouter()
 export const loading = ref(false)
 export const searchQuery = ref('')
 export const statusFilter = ref('')
@@ -244,7 +242,8 @@ export function exportExcel() {
 }
 
 export function viewPortfolio(portfolio: Portfolio) {
-    router.push({ name: 'PFL002', params: { id: portfolio.id } })
+    // Navigation handled by component (needs setup-context router)
+    console.log('[Mock] View portfolio:', portfolio.id)
 }
 
 export function editPortfolio(portfolio: Portfolio) {

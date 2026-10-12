@@ -9,7 +9,7 @@
 </script>
 
 <style lang="scss">
-@import '@/assets/styles/global.scss';
+@use '@/assets/styles/global.scss';
 
 .finora-app {
     min-height: 100vh;

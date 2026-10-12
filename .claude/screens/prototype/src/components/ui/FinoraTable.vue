@@ -306,7 +306,7 @@ function getAssetMeta(row: any, key: string): string {
     return getNestedValue(row, col?.metaKey || 'meta') || ''
 }
 
-function getTickerStyle(row: any, key: string): Record<string, string> {
+function getTickerStyle(_row: any, key: string): Record<string, string> {
     const col = props.columns.find(c => c.key === key)
     if (col?.tickerColor) return { background: col.tickerColor }
     return {}

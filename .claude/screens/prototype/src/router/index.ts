@@ -237,7 +237,7 @@ const routes = [
     { path: '/view/uid/002/a', name: 'UID002', component: UID002, meta: { requiresAuth: false, screenId: 'UID002' } },
 
     // Login
-    { path: '/login', name: 'Login', component: () => import('@/views/auth/login.vue') },
+    { path: '/login', name: 'Login', component: () => import('@/views/auth/index.vue') },
 
     // 404
     { path: '/:pathMatch(.*)*', redirect: '/view/hom/001/a' }

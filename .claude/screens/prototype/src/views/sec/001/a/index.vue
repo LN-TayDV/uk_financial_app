@@ -76,7 +76,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import FinoraTable from '@/components/ui/FinoraTable.vue'

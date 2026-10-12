@@ -58,7 +58,7 @@ const credentials = reactive({
 async function handleLogin() {
     isLoading.value = true
     try {
-        await authStore.login(credentials.email, credentials.password)
+        await authStore.login(credentials)
         router.push({ name: 'HOM001' })
     } catch (error) {
         console.error('Login failed:', error)

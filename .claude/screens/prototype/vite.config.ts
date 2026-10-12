@@ -20,5 +20,11 @@ export default defineConfig({
         outDir: 'dist',
         sourcemap: true
     },
-    css: {}
+    css: {
+        preprocessorOptions: {
+            scss: {
+                api: 'modern'
+            }
+        }
+    }
 })

@@ -1,0 +1,331 @@
+/*
+ * ACC-102 — Chi tiết giao dịch
+ * Styles copied from .claude/screens/ACC/102/a/acc-102.html
+ * Screen Type: S3 Detail (SDL-A / T1 Read-only, Density D2)
+ */
+
+.acc102 {
+    --uk-app-primary:        #2563eb;
+    --uk-app-primary-hover:  #1d4ed8;
+    --uk-app-success:        #16a34a;
+    --uk-app-success-bg:     #dcfce7;
+    --uk-app-danger:         #dc2626;
+    --uk-app-danger-bg:      #fee2e2;
+    --uk-app-warning:        #d97706;
+    --uk-app-warning-bg:     #fef3c7;
+    --uk-app-info:           #3b82f6;
+    --uk-app-info-bg:        #dbeafe;
+    --uk-app-canvas:         #f8fafc;
+    --uk-app-surface:        #ffffff;
+    --uk-app-surface-sunken: #f8fafc;
+    --uk-app-border:         #e2e8f0;
+    --uk-app-border-hover:   #cbd5e1;
+    --uk-app-text:          #1e293b;
+    --uk-app-text-muted:    #64748b;
+    --uk-app-text-lv3:      #94a3b8;
+    --uk-app-radius-lg:      10px;
+    --uk-app-radius-sm:      6px;
+    --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
+    --uk-app-gap-xs:         8px;
+    --uk-app-gap-sm:        12px;
+    --uk-app-gap:           15px;
+    --uk-app-gap-lg:        24px;
+    --uk-app-action-height:  36px;
+    --uk-app-card-pad:       16px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* === Section header === */
+.acc102 .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--uk-app-gap-lg);
+}
+
+.acc102 .section-header__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--uk-app-text);
+}
+
+.acc102 .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--uk-app-text-muted);
+    margin-top: 4px;
+}
+.acc102 .breadcrumb a { color: var(--uk-app-text-muted); text-decoration: none; }
+.acc102 .breadcrumb a:hover { text-decoration: underline; }
+
+/* === Z-CMD === */
+.acc102 .cmd-bar {
+    display: flex;
+    gap: var(--uk-app-gap-xs);
+    margin-bottom: var(--uk-app-gap);
+}
+
+.acc102 .btn {
+    height: var(--uk-app-action-height);
+    padding: 0 16px;
+    border-radius: var(--uk-app-radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: inherit;
+    color: var(--uk-app-text);
+}
+.acc102 .btn--outline {
+    background: var(--uk-app-surface);
+    color: var(--uk-app-text);
+    border-color: var(--uk-app-border);
+}
+.acc102 .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
+.acc102 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* === Detail card (ALGO-005) === */
+.acc102 .detail-card {
+    background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: var(--uk-app-shadow-sm);
+}
+
+.acc102 .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--uk-app-card-pad);
+    border-bottom: 1px solid var(--uk-app-border);
+}
+
+.acc102 .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--uk-app-text);
+}
+
+.acc102 .badges {
+    display: flex;
+    gap: var(--uk-app-gap-xs);
+}
+
+.acc102 .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.acc102 .badge--deposit   { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+.acc102 .badge--withdraw  { background: var(--uk-app-danger-bg);  color: var(--uk-app-danger); }
+.acc102 .badge--completed { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
+.acc102 .badge--pending   { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
+.acc102 .badge--failed    { background: var(--uk-app-danger-bg);  color: var(--uk-app-danger); }
+
+.acc102 .card-body {
+    padding: var(--uk-app-card-pad);
+}
+
+.acc102 .detail-section {
+    margin-bottom: var(--uk-app-gap-lg);
+}
+.acc102 .detail-section:last-child { margin-bottom: 0; }
+
+.acc102 .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--uk-app-text);
+    margin-bottom: var(--uk-app-gap-sm);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--uk-app-border);
+}
+
+.acc102 .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--uk-app-border);
+}
+.acc102 .detail-row:last-child { border-bottom: none; }
+
+.acc102 .detail-label {
+    font-size: 12px;
+    color: var(--uk-app-text-muted);
+}
+
+.acc102 .detail-value {
+    font-size: 13px;
+    color: var(--uk-app-text);
+    font-weight: 500;
+}
+.acc102 .detail-value--mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 12px;
+}
+.acc102 .detail-value--positive { color: var(--uk-app-success); }
+.acc102 .detail-value--negative { color: var(--uk-app-danger); }
+
+/* === Amount card === */
+.acc102 .amount-card {
+    background: var(--uk-app-surface-sunken);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-lg);
+    padding: var(--uk-app-gap);
+    text-align: center;
+    margin-bottom: var(--uk-app-gap-sm);
+}
+
+.acc102 .amount-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--uk-app-success);
+}
+.acc102 .amount-value--negative { color: var(--uk-app-danger); }
+
+.acc102 .amount-label {
+    font-size: 12px;
+    color: var(--uk-app-text-muted);
+    margin-top: 4px;
+}
+
+/* === Balance check (INV-TXN-V-004) === */
+.acc102 .balance-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--uk-app-gap-sm);
+    padding: var(--uk-app-gap-xs) var(--uk-app-gap-sm);
+    background: var(--uk-app-success-bg);
+    border-radius: var(--uk-app-radius-sm);
+}
+.acc102 .balance-check--error {
+    background: var(--uk-app-danger-bg);
+}
+.acc102 .balance-check__icon { font-size: 14px; }
+.acc102 .balance-check__text {
+    font-size: 12px;
+    color: var(--uk-app-success);
+    font-weight: 500;
+}
+.acc102 .balance-check--error .balance-check__text { color: var(--uk-app-danger); }
+
+/* === Timeline === */
+.acc102 .timeline {
+    position: relative;
+    margin: var(--uk-app-gap-sm) 0;
+    padding-left: 24px;
+}
+.acc102 .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--uk-app-border);
+}
+
+.acc102 .timeline-item {
+    position: relative;
+    padding: 8px 0;
+}
+.acc102 .timeline-item:last-child { padding-bottom: 0; }
+
+.acc102 .timeline-dot {
+    position: absolute;
+    left: -22px;
+    top: 12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--uk-app-surface);
+    border: 2px solid var(--uk-app-primary);
+}
+.acc102 .timeline-dot--done {
+    background: var(--uk-app-primary);
+}
+.acc102 .timeline-dot--current {
+    background: var(--uk-app-primary);
+    animation: acc102-pulse 2s infinite;
+}
+@keyframes acc102-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+    70% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.acc102 .timeline-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--uk-app-text);
+}
+.acc102 .timeline-time {
+    font-size: 12px;
+    color: var(--uk-app-text-muted);
+    margin-top: 2px;
+}
+
+/* Duration row (converted from inline style margin-top: 12px) */
+.acc102 .duration-row { margin-top: 12px; }
+
+/* Description (converted from inline style text-align: left) */
+.acc102 .description-value { text-align: left; }
+
+/* === Skeleton loading === */
+.acc102 .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: acc102-skeleton-shimmer 1.5s infinite;
+    border-radius: 4px;
+}
+@keyframes acc102-skeleton-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.acc102 .skeleton-row { height: 14px; width: 100%; margin: 12px 0; }
+.acc102 .skeleton-amount { height: 32px; width: 200px; margin: 0 auto 12px; }
+
+/* === Error state === */
+.acc102 .error-state {
+    text-align: center;
+    padding: var(--uk-app-gap-lg);
+}
+.acc102 .error-state__icon {
+    font-size: 48px;
+    margin-bottom: var(--uk-app-gap-sm);
+}
+.acc102 .error-state__message {
+    color: var(--uk-app-text-muted);
+    margin-bottom: var(--uk-app-gap-lg);
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .acc102 .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--uk-app-gap-xs);
+    }
+    .acc102 .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+    .acc102 .amount-value {
+        font-size: 24px;
+    }
+}
