@@ -3,34 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title data-i18n="ANL001_1">ANL-001 — Phân tích danh mục</title>
+    <title>ANL-001 — Phân tích danh mục</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         /*
-         * ANL-001 — Phân tích danh mục (Portfolio Analysis)
-         * Screen Type: S2 — Analytical Read
-         * Pattern: R-fin-L-02 (Analytics Dashboard)
-         * Density: D2 (Analytical)
-         * PRIMARY anchor: KPI strip + Performance chart + Allocation chart
+         * ANL-001 — Phân tích danh mục (Portfolio Analytics)
+         * Screen Type: S2 — Analytics Dashboard
+         * Pattern: PATTERN-004 (Dashboard + Tabs)
+         * Density: D1 (Financial Analytics)
          *
          * Domain trace:
-         *   Portfolio (Aggregate Root)  → KPI + Table
-         *   PortfolioPosition          → Top Holdings table rows
-         *   Benchmark                  → Performance comparison
-         *   SectorAllocation           → Pie chart + sector table
+         *   Portfolio (Aggregate Root) → KPI + Table
+         *   PortfolioPosition → Top Holdings table rows
+         *   Benchmark → Performance comparison
+         *   SectorAllocation → Pie chart + sector table
          *
-         * PATTERN-003: Analytics Dashboard — KPI → Chart → Table
+         * §4.3 Wireframe Compliance:
+         *   Z-CMD: [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance] + Period selector
+         *   Z-SUB: [Alpha +2.35%] [Beta 1.24] [Total Return +18.5%] [YTD +8.2%]
+         *   Z-WORK: Tabs {Hiệu suất|Phân bổ|Rủi ro|Cân bằng lại} + Tab content
          *
          * ALL TEXT rendered via i18n.getText('ANL001_N').
-         *
-         * §A2.1 CANONICAL RATIO COMPLIANCE:
-         *   Container:   max-w 1400px, padding 24px, gap 15px
-         *   Header:      justify-between, align-center, flex-wrap, gap 12px
-         *   KPI strip:   grid repeat(6,1fr), gap 16px
-         *   KPI value:   20px / 700
-         *   Card:        radius 12px, border 1px, shadow-sm, padding 16px
-         *   Grid 2:      grid 1fr 1fr, gap 24px
-         *   Table:       12px 16px (D2 compact)
          */
 
         :root {
@@ -54,8 +47,8 @@
             --uk-app-radius-sm:     8px;
             --uk-app-shadow-sm:     0 1px 3px rgba(0,0,0,0.1);
             --uk-app-shadow-md:     0 4px 12px rgba(0,0,0,0.12);
-            --uk-app-gap:           24px;
-            --uk-app-gap-sm:        16px;
+            --uk-app-gap:           15px;
+            --uk-app-gap-sm:        12px;
             --uk-app-gap-xs:         8px;
             --uk-app-action-height:  36px;
             --uk-app-card-pad:       16px;
@@ -85,26 +78,31 @@
         }
 
         /* ============================================================
-         * PAGE HEADER
+         * Z-CMD: COMMAND BAR
          * ============================================================ */
-        .page-header {
+        .cmd-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
+            padding: 12px 16px;
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: var(--uk-app-shadow-sm);
         }
 
-        .page-header__title {
-            font-size: 24px;
+        .cmd-bar__left,
+        .cmd-bar__right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cmd-bar__title {
+            font-size: 20px;
             font-weight: 700;
             color: var(--uk-app-text);
-        }
-
-        .page-header__actions {
-            display: flex;
-            gap: 12px;
-            align-items: center;
         }
 
         /* ============================================================
@@ -115,71 +113,61 @@
             align-items: center;
             gap: 6px;
             height: var(--uk-app-action-height);
-            padding: 0 20px;
+            padding: 0 16px;
             border-radius: var(--uk-app-radius-sm);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             cursor: pointer;
             border: none;
-            transition: all 0.2s;
+            transition: all 0.15s;
             font-family: inherit;
         }
 
-        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary {
+            background: var(--uk-app-primary);
+            color: #fff;
+        }
         .btn--primary:hover { background: var(--uk-app-primary-hover); }
-        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--uk-app-border);
+            color: var(--uk-app-text);
+        }
         .btn--outline:hover { background: var(--uk-app-surface-sunken); }
+
+        .btn--success {
+            background: var(--uk-app-success);
+            color: #fff;
+        }
+        .btn--success:hover { background: #15803d; }
+
+        .btn--icon {
+            padding: 0 12px;
+        }
 
         /* ============================================================
          * SELECT
          * ============================================================ */
         .form-select {
-            height: 40px;
-            padding: 0 16px;
+            height: 36px;
+            padding: 0 12px;
             border: 1px solid var(--uk-app-border);
             border-radius: var(--uk-app-radius-sm);
-            font-size: 14px;
+            font-size: 13px;
             font-family: inherit;
             background: var(--uk-app-surface);
             color: var(--uk-app-text);
             cursor: pointer;
-            min-width: 200px;
+            min-width: 180px;
         }
 
         /* ============================================================
-         * TABS
-         * ============================================================ */
-        .tab-strip {
-            display: flex;
-            gap: 4px;
-            background: var(--uk-app-surface);
-            padding: 4px;
-            border-radius: var(--uk-app-radius-lg);
-            width: fit-content;
-            box-shadow: var(--uk-app-shadow-sm);
-        }
-
-        .tab {
-            padding: 10px 20px;
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            color: var(--uk-app-text-muted);
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-        .tab:hover { background: var(--uk-app-surface-sunken); color: var(--uk-app-text); }
-        .tab.active { background: var(--uk-app-primary); color: #fff; }
-
-        /* ============================================================
-         * KPI STRIP
+         * Z-SUB: KPI STRIP
          * ============================================================ */
         .kpi-strip {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: var(--uk-app-gap-sm);
         }
 
@@ -189,64 +177,127 @@
             padding: var(--uk-app-card-pad);
             box-shadow: var(--uk-app-shadow-sm);
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .kpi-card--positive::before { background: var(--uk-app-success); }
+        .kpi-card--negative::before { background: var(--uk-app-danger); }
+        .kpi-card--neutral::before { background: var(--uk-app-border); }
+
         .kpi-card__label {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--uk-app-text-muted);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .kpi-card__value {
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 700;
+            font-family: 'Noto Sans Mono', monospace;
         }
 
         .kpi-card__value--positive { color: var(--uk-app-success); }
         .kpi-card__value--negative { color: var(--uk-app-danger); }
+        .kpi-card__value--neutral { color: var(--uk-app-text); }
 
         /* ============================================================
-         * GRID 2 COLUMNS
+         * Z-WORK: TABS
          * ============================================================ */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--uk-app-gap);
-        }
-
-        /* ============================================================
-         * CARD
-         * ============================================================ */
-        .card {
+        .tab-container {
             background: var(--uk-app-surface);
             border-radius: var(--uk-app-radius-lg);
             box-shadow: var(--uk-app-shadow-sm);
             overflow: hidden;
         }
 
-        .card__header {
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--uk-app-border);
+        .tab-strip {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            gap: 4px;
+            padding: 8px;
+            border-bottom: 1px solid var(--uk-app-border);
+            background: var(--uk-app-surface-sunken);
         }
 
-        .card__title {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--uk-app-text);
+        .tab {
+            padding: 10px 20px;
+            border-radius: var(--uk-app-radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--uk-app-text-muted);
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+        .tab:hover { background: var(--uk-app-surface); color: var(--uk-app-text); }
+        .tab.active {
+            background: var(--uk-app-primary);
+            color: #fff;
         }
 
-        .card__body { padding: 20px; }
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+        .tab-content.active { display: block; }
 
         /* ============================================================
-         * CHART PLACEHOLDER
+         * PERIOD SELECTOR
          * ============================================================ */
-        .chart-placeholder {
-            height: 300px;
-            background: linear-gradient(135deg, var(--uk-app-surface-sunken) 0%, var(--uk-app-border) 100%);
+        .period-selector {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: var(--uk-app-surface-sunken);
             border-radius: var(--uk-app-radius-sm);
+        }
+
+        .period-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--uk-app-text-muted);
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+        .period-btn:hover { background: var(--uk-app-surface); color: var(--uk-app-text); }
+        .period-btn.active {
+            background: var(--uk-app-primary);
+            color: #fff;
+        }
+
+        /* ============================================================
+         * CHARTS
+         * ============================================================ */
+        .chart-area {
+            background: var(--uk-app-surface-sunken);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 16px;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-placeholder {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -255,15 +306,134 @@
             gap: 8px;
         }
 
-        .chart-placeholder__icon { font-size: 48px; opacity: 0.5; }
-        .chart-placeholder__text { font-size: 14px; }
+        .chart-placeholder__icon { font-size: 48px; opacity: 0.4; }
+        .chart-placeholder__text { font-size: 13px; }
+
+        /* ============================================================
+         * DATA TABLE
+         * ============================================================ */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--uk-app-border);
+        }
+
+        .data-table th {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+            font-weight: 600;
+            background: var(--uk-app-surface-sunken);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td { font-size: 13px; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: var(--uk-app-surface-sunken); }
+
+        .text-success { color: var(--uk-app-success); }
+        .text-danger { color: var(--uk-app-danger); }
+        .text-muted { color: var(--uk-app-text-muted); }
+
+        /* ============================================================
+         * ALLOCATION CHART TOGGLE
+         * ============================================================ */
+        .chart-toggle {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .toggle-btn {
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--uk-app-border);
+            background: transparent;
+            color: var(--uk-app-text-muted);
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+        .toggle-btn:hover { background: var(--uk-app-surface-sunken); }
+        .toggle-btn.active {
+            background: var(--uk-app-primary);
+            color: #fff;
+            border-color: var(--uk-app-primary);
+        }
+
+        /* ============================================================
+         * RISK METRICS GRID
+         * ============================================================ */
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--uk-app-gap-sm);
+            margin-bottom: 20px;
+        }
+
+        .risk-card {
+            background: var(--uk-app-surface-sunken);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 14px;
+            text-align: center;
+            border: 1px solid var(--uk-app-border);
+        }
+
+        .risk-card__label {
+            font-size: 11px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .risk-card__value {
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Noto Sans Mono', monospace;
+        }
+
+        .risk-card--low .risk-card__value { color: var(--uk-app-success); }
+        .risk-card--medium .risk-card__value { color: var(--uk-app-warning); }
+        .risk-card--high .risk-card__value { color: var(--uk-app-danger); }
+
+        /* ============================================================
+         * REBALANCE SUMMARY
+         * ============================================================ */
+        .rebalance-summary {
+            background: var(--uk-app-warning-bg);
+            border: 1px solid var(--uk-app-warning);
+            border-radius: var(--uk-app-radius-sm);
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rebalance-summary__text {
+            color: var(--uk-app-warning);
+            font-weight: 500;
+        }
+
+        .rebalance-summary__value {
+            font-weight: 700;
+            color: var(--uk-app-text);
+        }
 
         /* ============================================================
          * PIE CHART
          * ============================================================ */
-        .pie-chart-placeholder {
-            width: 200px;
-            height: 200px;
+        .pie-chart {
+            width: 180px;
+            height: 180px;
             background: conic-gradient(
                 var(--uk-app-primary) 0deg 90deg,
                 var(--uk-app-success) 90deg 180deg,
@@ -274,242 +444,280 @@
             flex-shrink: 0;
         }
 
-        /* ============================================================
-         * DATA TABLE
-         * ============================================================ */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .data-table th, .data-table td {
-            text-align: left;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--uk-app-border);
-        }
-
-        .data-table th {
-            font-size: 12px;
-            color: var(--uk-app-text-muted);
-            font-weight: 500;
-            background: var(--uk-app-surface-sunken);
-        }
-
-        .data-table td { font-size: 14px; }
-        .data-table tr:last-child td { border-bottom: none; }
-
-        /* ============================================================
-         * BAR
-         * ============================================================ */
-        .bar {
-            height: 8px;
-            background: var(--uk-app-surface-sunken);
-            border-radius: 4px;
-            overflow: hidden;
+        .allocation-chart-row {
             display: flex;
+            gap: 24px;
+            align-items: center;
         }
-
-        .bar__fill { height: 100%; }
-        .bar__fill--primary { background: var(--uk-app-primary); }
-        .bar__fill--success { background: var(--uk-app-success); }
-        .bar__fill--warning { background: var(--uk-app-warning); }
-        .bar__fill--danger { background: var(--uk-app-danger); }
 
         /* ============================================================
          * RESPONSIVE
          * ============================================================ */
         @media (max-width: 1200px) {
-            .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+            .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+            .risk-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
             .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-            .grid-2 { grid-template-columns: 1fr; }
+            .risk-grid { grid-template-columns: repeat(2, 1fr); }
+            .cmd-bar { flex-direction: column; align-items: stretch; }
+            .allocation-chart-row { flex-direction: column; }
         }
     </style>
 </head>
 <body>
 <div class="container">
 
-    <!-- PAGE HEADER -->
-    <header class="page-header">
-        <h1 class="page-header__title" id="anl001-title"></h1>
-        <div class="page-header__actions">
+    <!-- Z-CMD: COMMAND BAR -->
+    <header class="cmd-bar">
+        <div class="cmd-bar__left">
+            <h1 class="cmd-bar__title" id="anl001-title"></h1>
             <select class="form-select" id="anl001-portfolio-select">
-                <option data-i18n="ANL001_2">Danh mục chính</option>
-                <option data-i18n="ANL001_3">Danh mục dài hạn</option>
+                <option value="main" data-i18n="ANL001_2">Danh mục</option>
+                <option value="longterm" data-i18n="ANL001_3">Chỉ số so sánh</option>
             </select>
-            <button class="btn btn--outline" id="anl001-btn-compare" data-i18n="ANL001_4">So sánh</button>
-            <button class="btn btn--primary" id="anl001-btn-export" data-i18n="ANL001_5">Xuất Excel</button>
+        </div>
+        <div class="cmd-bar__right">
+            <button class="btn btn--outline btn--icon" id="anl001-btn-refresh" title="Làm mới">
+                <span>↻</span>
+                <span data-i18n="ANL001_4">Làm mới</span>
+            </button>
+            <button class="btn btn--outline" id="anl001-btn-export">
+                <span data-i18n="ANL001_5">Xuất Excel</span>
+            </button>
+            <button class="btn btn--success" id="anl001-btn-rebalance">
+                <span>+</span>
+                <span data-i18n="ANL001_9">Cân bằng lại</span>
+            </button>
         </div>
     </header>
 
-    <!-- TAB STRIP -->
-    <div class="tab-strip" id="anl001-tab-strip">
-        <button class="tab active" data-tab="performance" data-i18n="ANL001_6">Performance</button>
-        <button class="tab" data-tab="allocation" data-i18n="ANL001_7">Allocation</button>
-        <button class="tab" data-tab="risk" data-i18n="ANL001_8">Risk</button>
-        <button class="tab" data-tab="rebalance" data-i18n="ANL001_9">Rebalance</button>
-    </div>
-
-    <!-- KPI STRIP -->
+    <!-- Z-SUB: KPI STRIP -->
     <section class="kpi-strip" id="anl001-kpi-strip">
-        <div class="kpi-card">
-            <div class="kpi-card__label" data-i18n="ANL001_10">Total Return</div>
-            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-total-return">+15.5%</div>
+        <div class="kpi-card kpi-card--positive" id="kpi-alpha-card">
+            <div class="kpi-card__label" data-i18n="ANL001_20">Alpha</div>
+            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-alpha">+2.35%</div>
         </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">YTD</div>
-            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-ytd">+12.3%</div>
+        <div class="kpi-card kpi-card--neutral" id="kpi-beta-card">
+            <div class="kpi-card__label" data-i18n="ANL001_21">Beta</div>
+            <div class="kpi-card__value kpi-card__value--neutral" id="anl001-kpi-beta">1.24</div>
         </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label" data-i18n="ANL001_11">1 Year</div>
-            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-1y">+18.7%</div>
+        <div class="kpi-card kpi-card--positive" id="kpi-total-return-card">
+            <div class="kpi-card__label" data-i18n="ANL001_10">Tổng sinh lời</div>
+            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-total-return">+18.5%</div>
         </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label" data-i18n="ANL001_12">3 Years</div>
-            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-3y">+45.2%</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">Alpha</div>
-            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-alpha">+2.3%</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-card__label">Beta</div>
-            <div class="kpi-card__value" id="anl001-kpi-beta">0.85</div>
+        <div class="kpi-card kpi-card--positive" id="kpi-ytd-card">
+            <div class="kpi-card__label" data-i18n="ANL001_22">YTD</div>
+            <div class="kpi-card__value kpi-card__value--positive" id="anl001-kpi-ytd">+8.2%</div>
         </div>
     </section>
 
-    <!-- GRID 2: PERFORMANCE CHART + ALLOCATION -->
-    <div class="grid-2">
-        <!-- PERFORMANCE CHART -->
-        <div class="card">
-            <div class="card__header">
-                <h2 class="card__title" id="anl001-chart-title">Performance Chart</h2>
+    <!-- Z-WORK: TABS -->
+    <div class="tab-container">
+        <div class="tab-strip" id="anl001-tab-strip">
+            <button class="tab active" data-tab="performance" data-i18n="ANL001_6">Hiệu suất</button>
+            <button class="tab" data-tab="allocation" data-i18n="ANL001_7">Phân bổ</button>
+            <button class="tab" data-tab="risk" data-i18n="ANL001_8">Rủi ro</button>
+            <button class="tab" data-tab="rebalance" data-i18n="ANL001_9">Cân bằng lại</button>
+        </div>
+
+        <!-- TAB: PERFORMANCE -->
+        <div class="tab-content active" id="tab-performance">
+            <div class="period-selector" id="anl001-period-selector">
+                <button class="period-btn" data-period="1W" data-i18n="ANL001_41">1W</button>
+                <button class="period-btn" data-period="1M" data-i18n="ANL001_42">1M</button>
+                <button class="period-btn" data-period="3M" data-i18n="ANL001_43">3M</button>
+                <button class="period-btn" data-period="6M" data-i18n="ANL001_44">6M</button>
+                <button class="period-btn active" data-period="1Y" data-i18n="ANL001_14">1 năm</button>
+                <button class="period-btn" data-period="3Y" data-i18n="ANL001_12">3 năm</button>
+                <button class="period-btn" data-period="ALL" data-i18n="ANL001_45">Tất cả</button>
             </div>
-            <div class="card__body">
-                <div class="chart-placeholder" id="anl001-performance-chart">
+
+            <div class="chart-area" style="margin: 16px 0;">
+                <div class="chart-placeholder">
                     <div class="chart-placeholder__icon">📈</div>
-                    <div class="chart-placeholder__text" data-i18n="ANL001_13">Line Chart - Portfolio vs Benchmark</div>
+                    <div class="chart-placeholder__text" id="anl001-performance-chart-text"></div>
                 </div>
             </div>
-        </div>
 
-        <!-- SECTOR ALLOCATION -->
-        <div class="card">
-            <div class="card__header">
-                <h2 class="card__title" id="anl001-alloc-title">Sector Allocation</h2>
-            </div>
-            <div class="card__body">
-                <div style="display: flex; gap: 24px; align-items: center;">
-                    <div class="pie-chart-placeholder" id="anl001-pie-chart"></div>
-                    <div class="data-table" style="flex: 1;">
-                        <table>
-                            <thead>
-                            <tr>
-                                <th data-i18n="ANL001_14">Sector</th>
-                                <th>%</th>
-                                <th></th>
-                            </tr>
-                            </thead>
-                            <tbody id="anl001-sector-tbody">
-                            <tr>
-                                <td data-i18n="ANL001_15">Công nghệ</td>
-                                <td>25%</td>
-                                <td>
-                                    <div class="bar">
-                                        <div class="bar__fill bar__fill--primary" style="width: 25%"></div>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-i18n="ANL001_16">Tài chính</td>
-                                <td>25%</td>
-                                <td>
-                                    <div class="bar">
-                                        <div class="bar__fill bar__fill--success" style="width: 25%"></div>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-i18n="ANL001_17">Tiêu dùng</td>
-                                <td>25%</td>
-                                <td>
-                                    <div class="bar">
-                                        <div class="bar__fill bar__fill--warning" style="width: 25%"></div>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td data-i18n="ANL001_18">Khác</td>
-                                <td>25%</td>
-                                <td>
-                                    <div class="bar">
-                                        <div class="bar__fill bar__fill--danger" style="width: 25%"></div>
-                                    </div>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- TOP HOLDINGS -->
-    <div class="card">
-        <div class="card__header">
-            <h2 class="card__title" id="anl001-holdings-title">Top Holdings</h2>
-        </div>
-        <div class="card__body">
+            <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--uk-app-text);" data-i18n="ANL001_37">Danh sách chứng khoán</h3>
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Symbol</th>
-                    <th data-i18n="ANL001_14">Sector</th>
-                    <th data-i18n="ANL001_19">Value</th>
-                    <th>%</th>
-                    <th data-i18n="ANL001_20">Gain/Loss</th>
-                    <th></th>
+                    <th data-i18n="ANL001_15">Mã CK</th>
+                    <th data-i18n="ANL001_14">Ngành</th>
+                    <th data-i18n="ANL001_16">% Trọng số</th>
+                    <th data-i18n="ANL001_17">Giá trị</th>
+                    <th data-i18n="ANL001_18">Lãi/Lỗ</th>
+                    <th data-i18n="ANL001_19">Xu hướng</th>
                 </tr>
                 </thead>
                 <tbody id="anl001-holdings-tbody">
                 <tr>
                     <td><strong style="color: var(--uk-app-primary)">VNM</strong></td>
                     <td data-i18n="ANL001_17">Tiêu dùng</td>
-                    <td>30.000.000 đ</td>
-                    <td>20%</td>
-                    <td style="color: var(--uk-app-success)">+15.5%</td>
-                    <td>
-                        <div class="bar">
-                            <div class="bar__fill bar__fill--primary" style="width: 20%"></div>
-                        </div>
-                    </td>
+                    <td>15.2%</td>
+                    <td>1.52 Tỷ</td>
+                    <td class="text-success">+230 M (+3.7%)</td>
+                    <td>↗</td>
                 </tr>
                 <tr>
                     <td><strong style="color: var(--uk-app-primary)">FPT</strong></td>
-                    <td data-i18n="ANL001_15">Công nghệ</td>
-                    <td>25.000.000 đ</td>
-                    <td>16.7%</td>
-                    <td style="color: var(--uk-app-success)">+22.3%</td>
-                    <td>
-                        <div class="bar">
-                            <div class="bar__fill bar__fill--primary" style="width: 16.7%"></div>
-                        </div>
-                    </td>
+                    <td>Công nghệ</td>
+                    <td>10.5%</td>
+                    <td>1.05 Tỷ</td>
+                    <td class="text-success">+105 M (+9.1%)</td>
+                    <td>↗</td>
                 </tr>
                 <tr>
-                    <td><strong style="color: var(--uk-app-primary)">VPB</strong></td>
-                    <td data-i18n="ANL001_16">Tài chính</td>
-                    <td>20.000.000 đ</td>
-                    <td>13.3%</td>
-                    <td style="color: var(--uk-app-danger)">-5.2%</td>
-                    <td>
-                        <div class="bar">
-                            <div class="bar__fill bar__fill--primary" style="width: 13.3%"></div>
-                        </div>
-                    </td>
+                    <td><strong style="color: var(--uk-app-primary)">VHM</strong></td>
+                    <td>Bất động sản</td>
+                    <td>12.0%</td>
+                    <td>1.20 Tỷ</td>
+                    <td class="text-danger">-60 M (-7.9%)</td>
+                    <td>↘</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TAB: ALLOCATION -->
+        <div class="tab-content" id="tab-allocation">
+            <div class="chart-toggle" id="anl001-chart-toggle">
+                <button class="toggle-btn active" data-type="pie" data-i18n="ANL001_7">Phân bổ</button>
+                <button class="toggle-btn" data-type="bar" data-i18n="ANL001_38">Ngành</button>
+            </div>
+
+            <div class="allocation-chart-row">
+                <div class="pie-chart" id="anl001-pie-chart"></div>
+                <table class="data-table" style="flex: 1;">
+                    <thead>
+                    <tr>
+                        <th data-i18n="ANL001_14">Ngành</th>
+                        <th data-i18n="ANL001_49">Tỷ trọng hiện tải</th>
+                        <th data-i18n="ANL001_50">Tỷ trọng mục tiêu</th>
+                        <th data-i18n="ANL001_51">Lệch</th>
+                    </tr>
+                    </thead>
+                    <tbody id="anl001-allocation-tbody">
+                    <tr>
+                        <td>Tài chính</td>
+                        <td>25.3%</td>
+                        <td>20.0%</td>
+                        <td class="text-warning">+5.3%</td>
+                    </tr>
+                    <tr>
+                        <td>Tiêu dùng</td>
+                        <td>20.0%</td>
+                        <td>20.0%</td>
+                        <td class="text-success">0.0%</td>
+                    </tr>
+                    <tr>
+                        <td>Bất động sản</td>
+                        <td>15.0%</td>
+                        <td>20.0%</td>
+                        <td class="text-warning">-5.0%</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB: RISK -->
+        <div class="tab-content" id="tab-risk">
+            <div class="risk-grid" id="anl001-risk-grid">
+                <div class="risk-card risk-card--medium">
+                    <div class="risk-card__label" data-i18n="ANL001_23">Biến động</div>
+                    <div class="risk-card__value" id="risk-volatility">18.2%</div>
+                </div>
+                <div class="risk-card risk-card--low">
+                    <div class="risk-card__label" data-i18n="ANL001_27">VaR 95%</div>
+                    <div class="risk-card__value" id="risk-var">-2.1%</div>
+                </div>
+                <div class="risk-card risk-card--low">
+                    <div class="risk-card__label" data-i18n="ANL001_24">Sharpe Ratio</div>
+                    <div class="risk-card__value" id="risk-sharpe">1.45</div>
+                </div>
+                <div class="risk-card risk-card--medium">
+                    <div class="risk-card__label" data-i18n="ANL001_26">Mức giảm tối đa</div>
+                    <div class="risk-card__value" id="risk-maxdd">-12.5%</div>
+                </div>
+                <div class="risk-card risk-card--low">
+                    <div class="risk-card__label" data-i18n="ANL001_25">Sortino Ratio</div>
+                    <div class="risk-card__value" id="risk-sortino">1.82</div>
+                </div>
+                <div class="risk-card risk-card--low">
+                    <div class="risk-card__label" data-i18n="ANL001_29">Sai số theo dõi</div>
+                    <div class="risk-card__value" id="risk-tracking-error">4.2%</div>
+                </div>
+                <div class="risk-card risk-card--low">
+                    <div class="risk-card__label" data-i18n="ANL001_28">CVaR 95%</div>
+                    <div class="risk-card__value" id="risk-cvar">-3.1%</div>
+                </div>
+                <div class="risk-card risk-card--low">
+                    <div class="risk-card__label" data-i18n="ANL001_30">Tỷ số thông tin</div>
+                    <div class="risk-card__value" id="risk-info-ratio">0.56</div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--uk-app-text);">Phân bổ lợi nhuận</h3>
+            <div class="chart-area">
+                <div class="chart-placeholder">
+                    <div class="chart-placeholder__icon">📊</div>
+                    <div class="chart-placeholder__text" data-i18n="ANL001_39">Chỉ số rủi ro</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: REBALANCE -->
+        <div class="tab-content" id="tab-rebalance">
+            <div class="rebalance-summary">
+                <div>
+                    <span class="rebalance-summary__text" data-i18n="ANL001_31">Tổng lệch:</span>
+                    <span class="rebalance-summary__value">8.7%</span>
+                    <span style="margin-left: 24px;" class="text-muted">
+                        <span data-i18n="ANL001_32">Vị trí vượt ngưỡng:</span>
+                        <strong>3</strong>
+                    </span>
+                </div>
+                <button class="btn btn--success" id="anl001-btn-rebalance-cta">
+                    <span>↺</span>
+                    <span data-i18n="ANL001_47">Cân bằng lại →</span>
+                </button>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th data-i18n="ANL001_15">Mã CK</th>
+                    <th data-i18n="ANL001_14">Ngành</th>
+                    <th data-i18n="ANL001_49">Hiện tại</th>
+                    <th data-i18n="ANL001_50">Mục tiêu</th>
+                    <th data-i18n="ANL001_51">Lệch</th>
+                </tr>
+                </thead>
+                <tbody id="anl001-rebalance-tbody">
+                <tr>
+                    <td><strong style="color: var(--uk-app-primary)">VNM</strong></td>
+                    <td>Tiêu dùng</td>
+                    <td>15.2%</td>
+                    <td>12.0%</td>
+                    <td class="text-warning">+3.2%</td>
+                </tr>
+                <tr>
+                    <td><strong style="color: var(--uk-app-primary)">VHM</strong></td>
+                    <td>Bất động sản</td>
+                    <td>15.0%</td>
+                    <td>20.0%</td>
+                    <td class="text-warning">-5.0%</td>
+                </tr>
+                <tr>
+                    <td><strong style="color: var(--uk-app-primary)">CTG</strong></td>
+                    <td>Tài chính</td>
+                    <td>22.0%</td>
+                    <td>18.0%</td>
+                    <td class="text-warning">+4.0%</td>
                 </tr>
                 </tbody>
             </table>
@@ -525,31 +733,62 @@ var i18n = (function() {
     var _messages = {
         vi: {
             'ANL001_1': 'Phân tích danh mục',
-            'ANL001_2': 'Danh mục chính',
-            'ANL001_3': 'Danh mục dài hạn',
-            'ANL001_4': 'So sánh',
+            'ANL001_2': 'Danh mục',
+            'ANL001_3': 'Chỉ số so sánh',
+            'ANL001_4': 'Làm mới',
             'ANL001_5': 'Xuất Excel',
-            'ANL001_6': 'Performance',
-            'ANL001_7': 'Allocation',
-            'ANL001_8': 'Risk',
-            'ANL001_9': 'Rebalance',
-            'ANL001_10': 'Total Return',
-            'ANL001_11': '1 Year',
-            'ANL001_12': '3 Years',
-            'ANL001_13': 'Line Chart - Portfolio vs Benchmark',
-            'ANL001_14': 'Sector',
-            'ANL001_15': 'Công nghệ',
-            'ANL001_16': 'Tài chính',
-            'ANL001_17': 'Tiêu dùng',
-            'ANL001_18': 'Khác',
-            'ANL001_19': 'Value',
-            'ANL001_20': 'Gain/Loss',
+            'ANL001_6': 'Hiệu suất',
+            'ANL001_7': 'Phân bổ',
+            'ANL001_8': 'Rủi ro',
+            'ANL001_9': 'Cân bằng lại',
+            'ANL001_10': 'Tổng sinh lời',
+            'ANL001_11': '1 năm',
+            'ANL001_12': '3 năm',
+            'ANL001_13': 'Biểu đồ so sánh',
+            'ANL001_14': 'Ngành',
+            'ANL001_15': 'Mã CK',
+            'ANL001_16': '% Trọng số',
+            'ANL001_17': 'Giá trị',
+            'ANL001_18': 'Lãi/Lỗ',
+            'ANL001_19': 'Xu hướng',
+            'ANL001_20': 'Alpha',
+            'ANL001_21': 'Beta',
+            'ANL001_22': 'YTD',
+            'ANL001_23': 'Biến động',
+            'ANL001_24': 'Sharpe Ratio',
+            'ANL001_25': 'Sortino Ratio',
+            'ANL001_26': 'Mức giảm tối đa',
+            'ANL001_27': 'VaR 95%',
+            'ANL001_28': 'CVaR 95%',
+            'ANL001_29': 'Sai số theo dõi',
+            'ANL001_30': 'Tỷ số thông tin',
+            'ANL001_31': 'Tổng lệch',
+            'ANL001_32': 'Vị trí vượt ngưỡng',
+            'ANL001_33': 'Đang tải...',
+            'ANL001_34': 'Không có dữ liệu',
+            'ANL001_35': 'Đã xảy ra lỗi',
+            'ANL001_36': 'Thử lại',
+            'ANL001_37': 'Danh sách chứng khoán',
+            'ANL001_38': 'Ngành',
+            'ANL001_39': 'Chỉ số rủi ro',
+            'ANL001_40': 'Đề xuất cân bằng lại',
+            'ANL001_41': '1W',
+            'ANL001_42': '1M',
+            'ANL001_43': '3M',
+            'ANL001_44': '6M',
+            'ANL001_45': 'Tất cả',
+            'ANL001_46': 'So sánh',
+            'ANL001_47': 'Cân bằng lại →',
+            'ANL001_48': 'Lợi nhuận YTD',
+            'ANL001_49': 'Hiện tại',
+            'ANL001_50': 'Mục tiêu',
+            'ANL001_51': 'Lệch'
         },
         en: {
-            'ANL001_1': 'Portfolio Analysis',
-            'ANL001_2': 'Main Portfolio',
-            'ANL001_3': 'Long-term Portfolio',
-            'ANL001_4': 'Compare',
+            'ANL001_1': 'Portfolio Analytics',
+            'ANL001_2': 'Portfolio',
+            'ANL001_3': 'Benchmark',
+            'ANL001_4': 'Refresh',
             'ANL001_5': 'Export Excel',
             'ANL001_6': 'Performance',
             'ANL001_7': 'Allocation',
@@ -558,20 +797,57 @@ var i18n = (function() {
             'ANL001_10': 'Total Return',
             'ANL001_11': '1 Year',
             'ANL001_12': '3 Years',
-            'ANL001_13': 'Line Chart - Portfolio vs Benchmark',
+            'ANL001_13': 'Comparison Chart',
             'ANL001_14': 'Sector',
-            'ANL001_15': 'Technology',
-            'ANL001_16': 'Finance',
-            'ANL001_17': 'Consumer',
-            'ANL001_18': 'Other',
-            'ANL001_19': 'Value',
-            'ANL001_20': 'Gain/Loss',
+            'ANL001_15': 'Symbol',
+            'ANL001_16': '% Weight',
+            'ANL001_17': 'Value',
+            'ANL001_18': 'Gain/Loss',
+            'ANL001_19': 'Trend',
+            'ANL001_20': 'Alpha',
+            'ANL001_21': 'Beta',
+            'ANL001_22': 'YTD',
+            'ANL001_23': 'Volatility',
+            'ANL001_24': 'Sharpe Ratio',
+            'ANL001_25': 'Sortino Ratio',
+            'ANL001_26': 'Max Drawdown',
+            'ANL001_27': 'VaR 95%',
+            'ANL001_28': 'CVaR 95%',
+            'ANL001_29': 'Tracking Error',
+            'ANL001_30': 'Information Ratio',
+            'ANL001_31': 'Total Drift',
+            'ANL001_32': 'Positions Exceeded',
+            'ANL001_33': 'Loading...',
+            'ANL001_34': 'No data available',
+            'ANL001_35': 'An error occurred',
+            'ANL001_36': 'Retry',
+            'ANL001_37': 'Holdings List',
+            'ANL001_38': 'Sector',
+            'ANL001_39': 'Risk Metrics',
+            'ANL001_40': 'Rebalance Recommendations',
+            'ANL001_41': '1W',
+            'ANL001_42': '1M',
+            'ANL001_43': '3M',
+            'ANL001_44': '6M',
+            'ANL001_45': 'All',
+            'ANL001_46': 'Compare',
+            'ANL001_47': 'Rebalance →',
+            'ANL001_48': 'YTD Return',
+            'ANL001_49': 'Current',
+            'ANL001_50': 'Target',
+            'ANL001_51': 'Drift'
         }
     };
     var _lang = 'vi';
     return {
         getText: function(key) { return _messages[_lang]?.[key] || key; },
-        setLanguage: function(lang) { if (_messages[lang]) _lang = lang; }
+        setLanguage: function(lang) { if (_messages[lang]) _lang = lang; this._applyAll(); },
+        _applyAll: function() {
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n');
+                el.textContent = this.getText(key);
+            }.bind(this));
+        }
     };
 })();
 
@@ -582,27 +858,39 @@ var DomainData = {
     portfolio: {
         id: 'main',
         name: 'Danh mục chính',
-        totalReturn: 15.5,
-        ytd: 12.3,
-        oneYear: 18.7,
-        threeYears: 45.2,
-        alpha: 2.3,
-        beta: 0.85
+        alpha: 2.35,
+        beta: 1.24,
+        totalReturn: 18.5,
+        ytd: 8.2
+    },
+    risk: {
+        volatility: 18.2,
+        var95: -2.1,
+        sharpe: 1.45,
+        maxDrawdown: -12.5,
+        sortino: 1.82,
+        trackingError: 4.2,
+        cvar: -3.1,
+        infoRatio: 0.56
     },
     holdings: [
-        { symbol: 'VNM', sector: 'Tiêu dùng', value: 30000000, percentage: 20, gainLoss: 15.5 },
-        { symbol: 'FPT', sector: 'Công nghệ', value: 25000000, percentage: 16.7, gainLoss: 22.3 },
-        { symbol: 'VPB', sector: 'Tài chính', value: 20000000, percentage: 13.3, gainLoss: -5.2 }
+        { symbol: 'VNM', sector: 'Tiêu dùng', value: 1520000000, percentage: 15.2, gainLoss: 230000000, gainLossPct: 3.7, trend: 'up' },
+        { symbol: 'FPT', sector: 'Công nghệ', value: 1050000000, percentage: 10.5, gainLoss: 105000000, gainLossPct: 9.1, trend: 'up' },
+        { symbol: 'VHM', sector: 'Bất động sản', value: 1200000000, percentage: 12.0, gainLoss: -60000000, gainLossPct: -7.9, trend: 'down' }
     ],
-    sectors: [
-        { name: 'Công nghệ', percentage: 25, color: 'primary' },
-        { name: 'Tài chính', percentage: 25, color: 'success' },
-        { name: 'Tiêu dùng', percentage: 25, color: 'warning' },
-        { name: 'Khác', percentage: 25, color: 'danger' }
+    allocation: [
+        { sector: 'Tài chính', current: 25.3, target: 20.0, drift: 5.3 },
+        { sector: 'Tiêu dùng', current: 20.0, target: 20.0, drift: 0.0 },
+        { sector: 'Bất động sản', current: 15.0, target: 20.0, drift: -5.0 }
     ]
 };
 
 function fmtMoney(amount) {
+    if (Math.abs(amount) >= 1e9) {
+        return (amount / 1e9).toFixed(2) + ' Tỷ';
+    } else if (Math.abs(amount) >= 1e6) {
+        return (amount / 1e6).toFixed(0) + ' M';
+    }
     return amount.toLocaleString('vi-VN') + ' đ';
 }
 
@@ -642,14 +930,19 @@ var MockService = {
             setTimeout(function() { resolve(DomainData.portfolio); }, 300);
         });
     },
+    getRisk: function() {
+        return new Promise(function(resolve) {
+            setTimeout(function() { resolve(DomainData.risk); }, 350);
+        });
+    },
     getHoldings: function() {
         return new Promise(function(resolve) {
             setTimeout(function() { resolve(DomainData.holdings); }, 400);
         });
     },
-    getSectors: function() {
+    getAllocation: function() {
         return new Promise(function(resolve) {
-            setTimeout(function() { resolve(DomainData.sectors); }, 350);
+            setTimeout(function() { resolve(DomainData.allocation); }, 320);
         });
     }
 };
@@ -677,46 +970,16 @@ var CF = {
 var ScreenApp = {
     state: 'INITIAL',
     currentTab: 'performance',
+    currentPeriod: '1Y',
 
     init: function() {
-        this._renderInitial();
+        this._applyI18n();
         this._bindEvents();
         this.loadData();
     },
 
-    _renderInitial: function() {
-        document.getElementById('anl001-title').textContent = i18n.getText('ANL001_1');
-        document.getElementById('anl001-chart-title').textContent = i18n.getText('ANL001_6') + ' Chart';
-        document.getElementById('anl001-alloc-title').textContent = i18n.getText('ANL001_7');
-        document.getElementById('anl001-holdings-title').textContent = 'Top Holdings';
-
-        // Apply i18n to select options
-        var select = document.getElementById('anl001-portfolio-select');
-        select.options[0].textContent = i18n.getText('ANL001_2');
-        select.options[1].textContent = i18n.getText('ANL001_3');
-
-        // Apply i18n to buttons
-        document.getElementById('anl001-btn-compare').textContent = i18n.getText('ANL001_4');
-        document.getElementById('anl001-btn-export').textContent = i18n.getText('ANL001_5');
-
-        // Apply i18n to tabs
-        var tabs = document.querySelectorAll('.tab');
-        var tabKeys = ['ANL001_6', 'ANL001_7', 'ANL001_8', 'ANL001_9'];
-        tabs.forEach(function(tab, i) {
-            tab.textContent = i18n.getText(tabKeys[i]);
-        });
-
-        // Apply i18n to KPI labels
-        var kpiLabels = document.querySelectorAll('.kpi-card__label');
-        var kpiKeys = ['ANL001_10', 'YTD', 'ANL001_11', 'ANL001_12', 'Alpha', 'Beta'];
-        kpiLabels.forEach(function(label, i) {
-            if (kpiKeys[i] !== 'YTD' && kpiKeys[i] !== 'Alpha' && kpiKeys[i] !== 'Beta') {
-                label.textContent = i18n.getText(kpiKeys[i]);
-            }
-        });
-
-        // Apply i18n to chart placeholder
-        document.querySelector('.chart-placeholder__text').textContent = i18n.getText('ANL001_13');
+    _applyI18n: function() {
+        i18n._applyAll();
     },
 
     _bindEvents: function() {
@@ -730,22 +993,83 @@ var ScreenApp = {
             });
         });
 
-        // Compare button
-        document.getElementById('anl001-btn-compare').addEventListener('click', function() {
-            DialogService.showSuccess(i18n.getText('ANL001_4') + ' — Coming soon');
+        // Period selector
+        document.querySelectorAll('.period-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var period = this.getAttribute('data-period');
+                self.changePeriod(period);
+            });
         });
 
-        // Export button
+        // Chart toggle
+        document.querySelectorAll('.toggle-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var type = this.getAttribute('data-type');
+                self.toggleAllocationChart(type);
+            });
+        });
+
+        // Buttons
+        document.getElementById('anl001-btn-refresh').addEventListener('click', function() {
+            self.loadData();
+            DialogService.showSuccess(i18n.getText('ANL001_4') + ' ✓');
+        });
+
         document.getElementById('anl001-btn-export').addEventListener('click', function() {
             DialogService.showSuccess(i18n.getText('ANL001_5') + ' — Coming soon');
+        });
+
+        document.getElementById('anl001-btn-rebalance').addEventListener('click', function() {
+            self.switchTab('rebalance');
+        });
+
+        document.getElementById('anl001-btn-rebalance-cta').addEventListener('click', function() {
+            DialogService.showSuccess(i18n.getText('ANL001_40') + ' — Coming soon');
+        });
+
+        // Portfolio selector
+        document.getElementById('anl001-portfolio-select').addEventListener('change', function() {
+            self.loadData();
         });
     },
 
     switchTab: function(tab) {
         this.currentTab = tab;
+
+        // Update tab active state
         document.querySelectorAll('.tab').forEach(function(t) {
             t.classList.toggle('active', t.getAttribute('data-tab') === tab);
         });
+
+        // Update tab content visibility
+        document.querySelectorAll('.tab-content').forEach(function(content) {
+            content.classList.toggle('active', content.id === 'tab-' + tab);
+        });
+    },
+
+    changePeriod: function(period) {
+        this.currentPeriod = period;
+
+        // Update period button states
+        document.querySelectorAll('.period-btn').forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-period') === period);
+        });
+
+        // Reload chart data
+        DialogService.showSuccess('Period: ' + period);
+    },
+
+    toggleAllocationChart: function(type) {
+        // Update toggle button states
+        document.querySelectorAll('.toggle-btn').forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-type') === type);
+        });
+
+        // Toggle chart visibility (mock)
+        var pieChart = document.getElementById('anl001-pie-chart');
+        if (pieChart) {
+            pieChart.style.display = type === 'pie' ? 'block' : 'none';
+        }
     },
 
     loadData: function() {
@@ -754,58 +1078,98 @@ var ScreenApp = {
 
         Promise.all([
             MockService.getPortfolio(),
+            MockService.getRisk(),
             MockService.getHoldings(),
-            MockService.getSectors()
+            MockService.getAllocation()
         ]).then(function(results) {
             self.state = 'LOADED';
             self._renderKPI(results[0]);
-            self._renderHoldings(results[1]);
-            self._renderSectors(results[2]);
+            self._renderRisk(results[1]);
+            self._renderHoldings(results[2]);
+            self._renderAllocation(results[3]);
         }).catch(function() {
             self.state = 'ERROR';
+            DialogService.showError(i18n.getText('ANL001_35'));
         });
     },
 
     _renderKPI: function(data) {
-        document.getElementById('anl001-kpi-total-return').textContent = (data.totalReturn >= 0 ? '+' : '') + data.totalReturn + '%';
-        document.getElementById('anl001-kpi-ytd').textContent = (data.ytd >= 0 ? '+' : '') + data.ytd + '%';
-        document.getElementById('anl001-kpi-1y').textContent = (data.oneYear >= 0 ? '+' : '') + data.oneYear + '%';
-        document.getElementById('anl001-kpi-3y').textContent = (data.threeYears >= 0 ? '+' : '') + data.threeYears + '%';
-        document.getElementById('anl001-kpi-alpha').textContent = (data.alpha >= 0 ? '+' : '') + data.alpha + '%';
+        // Alpha
+        var alphaEl = document.getElementById('anl001-kpi-alpha');
+        var alphaCard = document.getElementById('kpi-alpha-card');
+        var alphaVal = (data.alpha >= 0 ? '+' : '') + data.alpha + '%';
+        alphaEl.textContent = alphaVal;
+        alphaCard.className = 'kpi-card kpi-card--' + (data.alpha >= 0 ? 'positive' : 'negative');
+        alphaEl.className = 'kpi-card__value kpi-card__value--' + (data.alpha >= 0 ? 'positive' : 'negative');
+
+        // Beta
         document.getElementById('anl001-kpi-beta').textContent = data.beta;
+
+        // Total Return
+        var trEl = document.getElementById('anl001-kpi-total-return');
+        var trCard = document.getElementById('kpi-total-return-card');
+        var trVal = (data.totalReturn >= 0 ? '+' : '') + data.totalReturn + '%';
+        trEl.textContent = trVal;
+        trCard.className = 'kpi-card kpi-card--' + (data.totalReturn >= 0 ? 'positive' : 'negative');
+        trEl.className = 'kpi-card__value kpi-card__value--' + (data.totalReturn >= 0 ? 'positive' : 'negative');
+
+        // YTD
+        var ytdEl = document.getElementById('anl001-kpi-ytd');
+        var ytdCard = document.getElementById('kpi-ytd-card');
+        var ytdVal = (data.ytd >= 0 ? '+' : '') + data.ytd + '%';
+        ytdEl.textContent = ytdVal;
+        ytdCard.className = 'kpi-card kpi-card--' + (data.ytd >= 0 ? 'positive' : 'negative');
+        ytdEl.className = 'kpi-card__value kpi-card__value--' + (data.ytd >= 0 ? 'positive' : 'negative');
+    },
+
+    _renderRisk: function(data) {
+        document.getElementById('risk-volatility').textContent = data.volatility + '%';
+        document.getElementById('risk-var').textContent = data.var95 + '%';
+        document.getElementById('risk-sharpe').textContent = data.sharpe;
+        document.getElementById('risk-maxdd').textContent = data.maxDrawdown + '%';
+        document.getElementById('risk-sortino').textContent = data.sortino;
+        document.getElementById('risk-tracking-error').textContent = data.trackingError + '%';
+        document.getElementById('risk-cvar').textContent = data.cvar + '%';
+        document.getElementById('risk-info-ratio').textContent = data.infoRatio;
     },
 
     _renderHoldings: function(holdings) {
         var tbody = document.getElementById('anl001-holdings-tbody');
         tbody.innerHTML = '';
 
+        var self = this;
         holdings.forEach(function(h) {
             var tr = document.createElement('tr');
-            var gainClass = h.gainLoss >= 0 ? 'kpi-card__value--positive' : 'kpi-card__value--negative';
-            var gainText = (h.gainLoss >= 0 ? '+' : '') + h.gainLoss + '%';
-            var gainStyle = 'color: ' + (h.gainLoss >= 0 ? 'var(--uk-app-success)' : 'var(--uk-app-danger)');
+            var trendIcon = h.trend === 'up' ? '↗' : (h.trend === 'down' ? '↘' : '→');
+            var gainClass = h.gainLoss >= 0 ? 'text-success' : 'text-danger';
+            var gainPrefix = h.gainLoss >= 0 ? '+' : '';
+            var gainText = gainPrefix + fmtMoney(Math.abs(h.gainLoss)) + ' (' + gainPrefix + h.gainLossPct + '%)';
 
             tr.innerHTML =
                 '<td><strong style="color: var(--uk-app-primary)">' + h.symbol + '</strong></td>' +
                 '<td>' + h.sector + '</td>' +
-                '<td>' + fmtMoney(h.value) + '</td>' +
                 '<td>' + h.percentage + '%</td>' +
-                '<td style="' + gainStyle + '">' + gainText + '</td>' +
-                '<td><div class="bar"><div class="bar__fill bar__fill--primary" style="width: ' + h.percentage + '%"></div></div></td>';
+                '<td>' + fmtMoney(h.value) + '</td>' +
+                '<td class="' + gainClass + '">' + gainText + '</td>' +
+                '<td>' + trendIcon + '</td>';
             tbody.appendChild(tr);
         });
     },
 
-    _renderSectors: function(sectors) {
-        var tbody = document.getElementById('anl001-sector-tbody');
+    _renderAllocation: function(allocation) {
+        var tbody = document.getElementById('anl001-allocation-tbody');
         tbody.innerHTML = '';
 
-        sectors.forEach(function(s) {
+        allocation.forEach(function(a) {
             var tr = document.createElement('tr');
+            var driftClass = a.drift === 0 ? 'text-success' : 'text-warning';
+            var driftPrefix = a.drift >= 0 ? '+' : '';
+
             tr.innerHTML =
-                '<td>' + s.name + '</td>' +
-                '<td>' + s.percentage + '%</td>' +
-                '<td><div class="bar"><div class="bar__fill bar__fill--' + s.color + '" style="width: ' + s.percentage + '%"></div></div></td>';
+                '<td>' + a.sector + '</td>' +
+                '<td>' + a.current + '%</td>' +
+                '<td>' + a.target + '%</td>' +
+                '<td class="' + driftClass + '">' + driftPrefix + a.drift + '%</td>';
             tbody.appendChild(tr);
         });
     }

@@ -543,56 +543,63 @@ Drift = `w_actual - w_target` for each sector/asset class. When |drift| > thresh
 **Proposed Trades:**
 Each proposed trade follows from: overweight sector → sell to reduce exposure; underweight sector → buy to increase exposure. This is a systematic implementation of the allocation model — analogous to dividend reinvestment policy (BC-14) in that it determines how portfolio cash flows are deployed.
 
-## §13 I18N keys
+## §13 I18N Keys
 
-```json
-{
-  "ANL002_1": "Cân bằng lại danh mục",
-  "ANL002_2": "Danh mục",
-  "ANL002_3": "Nợ/Vốn hiện tại",
-  "ANL002_4": "Nợ/Vốn mục tiêu",
-  "ANL002_5": "Độ lệch",
-  "ANL002_6": "Ngành",
-  "ANL002_7": "Hiện tại",
-  "ANL002_8": "Mục tiêu",
-  "ANL002_9": "Chênh lệch",
-  "ANL002_10": "Trạng thái",
-  "ANL002_11": "Vượt mục tiêu",
-  "ANL002_12": "Dưới mục tiêu",
-  "ANL002_13": "Cân bằng",
-  "ANL002_14": "Hành động",
-  "ANL002_15": "Bán",
-  "ANL002_16": "Mua",
-  "ANL002_17": "Giữ",
-  "ANL002_18": "Mã",
-  "ANL002_19": "Số lượng",
-  "ANL002_20": "Giá",
-  "ANL002_21": "Giá trị",
-  "ANL002_22": "Phí ước tính",
-  "ANL002_23": "Huỷ",
-  "ANL002_24": "Cập nhật Target",
-  "ANL002_25": "Thực hiện",
-  "ANL002_26": "Danh mục đã cân bằng",
-  "ANL002_27": "Không có giao dịch nào cần thực hiện.",
-  "ANL002_28": "Thực hiện thành công",
-  "ANL002_29": "Đã thực hiện {n} giao dịch.",
-  "ANL002_30": "Thử lại",
-  "ANL002_31": "Trades cần thực hiện",
-  "ANL002_32": "Tổng phí",
-  "ANL002_33": "Mã CK",
-  "ANL002_34": "Qty",
-  "ANL002_35": "Phí ước tính",
-  "ANL002_36": "Giá trị chênh lệch",
-  "ANL002_37": "Lý do",
-  "ANL002_38": "Tên chứng khoán",
-  "ANL002_39": "Trades đề xuất",
-  "ANL002_40": "So sánh phân bổ",
-  "ANL002_41": "Khối lượng giao dịch",
-  "ANL002_42": "Phí ước tính"
-}
-```
+**I18N status:** Canonical `ANL002_{N}` numeric registry (./i18n/vi.json + en.json, 47 keys). Updated 2026-01-14 to fix i18n/screen mismatch.
 
-**§13 total: 42 keys. Format: `ANL002_{N}`. vi/en parity: OK. Status: PASS.**
+**Format:** `ANL002_{N}` numeric keys in `keys` object.
+
+| Key | Vietnamese | English | Usage |
+|---|---|---|---|
+| ANL002_1 | Cân bằng lại danh mục | Portfolio Rebalance | Page title |
+| ANL002_2 | Danh mục: | Portfolio: | Portfolio selector label |
+| ANL002_3 | Danh mục chính | Main Portfolio | Portfolio option |
+| ANL002_4 | Danh mục dài hạn | Long-term Portfolio | Portfolio option |
+| ANL002_5 | Nợ/Vốn hiện tại | Current D/E | KPI label |
+| ANL002_6 | Nợ/Vốn mục tiêu | Target D/E | KPI label |
+| ANL002_7 | Độ lệch | Drift | KPI label |
+| ANL002_8 | Trades cần thực hiện | Trades Needed | KPI label |
+| ANL002_9 | Tổng phí ước tính | Total Est. Fee | KPI label |
+| ANL002_10 | Ngành | Sector | Table column |
+| ANL002_11 | Hiện tại | Current | Table column |
+| ANL002_12 | Mục tiêu | Target | Table column |
+| ANL002_13 | Chênh lệch | Diff | Table column |
+| ANL002_14 | Trạng thái | Status | Table column |
+| ANL002_15 | Vượt mục tiêu | Over | Status badge |
+| ANL002_16 | Dưới mục tiêu | Under | Status badge |
+| ANL002_17 | Cân bằng | OK | Status badge |
+| ANL002_18 | Hành động | Action | Table column |
+| ANL002_19 | Bán | Sell | Action badge |
+| ANL002_20 | Mua | Buy | Action badge |
+| ANL002_21 | Giữ | Hold | Action badge |
+| ANL002_22 | Mã CK | Symbol | Table column |
+| ANL002_23 | Khối lượng | Qty | Table column |
+| ANL002_24 | Giá | Price | Table column |
+| ANL002_25 | Giá trị | Amount | Table column |
+| ANL002_26 | Phí ước tính | Est. Fee | Table column |
+| ANL002_27 | Lý do | Reason | Table column |
+| ANL002_28 | Tên chứng khoán | Security Name | Table column |
+| ANL002_29 | Huỷ | Cancel | Button |
+| ANL002_30 | Cập nhật Target | Update Target | Button |
+| ANL002_31 | Thực hiện | Execute | Button |
+| ANL002_32 | Danh mục đã cân bằng | Portfolio Balanced | Empty state |
+| ANL002_33 | Không có giao dịch nào cần thực hiện. | No trades needed. | Empty state |
+| ANL002_34 | Thực hiện thành công | Execution successful | Success message |
+| ANL002_35 | Đã thực hiện {n} giao dịch. | Executed {n} trades. | Confirmation message |
+| ANL002_36 | Thử lại | Retry | Error retry button |
+| ANL002_37 | So sánh phân bổ | Allocation Comparison | Section title |
+| ANL002_38 | Trades đề xuất | Proposed Trades | Section title |
+| ANL002_39 | Giá trị chênh lệch | Diff Value | Table column |
+| ANL002_40 | Xác nhận thực hiện | Confirm Execution | Button |
+| ANL002_41 | Bước 1 | Step 1 | Stepper |
+| ANL002_42 | Bước 2 | Step 2 | Stepper |
+| ANL002_43 | Bước 3 | Step 3 | Stepper |
+| ANL002_44 | Xem Drift | View Drift | Stepper label |
+| ANL002_45 | Xem Trades | View Trades | Stepper label |
+| ANL002_46 | Xác nhận | Confirm | Stepper label |
+| ANL002_47 | Xong | Done | Success button |
+
+**§13 total: 47 keys. Format: `ANL002_{N}`. vi/en parity: PASS. Status: PASS (2026-01-14 fix).**
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của ANL-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `ANL002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 

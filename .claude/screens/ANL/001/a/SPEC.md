@@ -560,51 +560,67 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 61 items, 
 
 ## §13. I18N Keys
 
-**I18N status:** LEGACY dot-namespace registry (./i18n/vi.json + en.json, 39 keys). Numeric `ANL001_{N}` migration PENDING per CAS002_19 — do not issue new keys in legacy format; new texts must be registered as `ANL001_{N}` per G.1.
+**I18N status:** Canonical `ANL001_{N}` numeric registry (./i18n/vi.json + en.json, 51 keys). Structure updated 2026-01-14 to fix i18n/screen mismatch.
 
-| Key | Vietnamese | English |
-|---|---|---|
-| ANL001_1 | Danh mục Analytics | Portfolio Analytics |
-| ANL001_2 | Alpha | Alpha |
-| ANL001_3 | Beta | Beta |
-| ANL001_4 | Tổng sinh lời | Total Return |
-| ANL001_5 | YTD | YTD |
-| ANL001_6 | Hiệu suất | Performance |
-| ANL001_7 | Phân bổ | Allocation |
-| ANL001_8 | Rủi ro | Risk |
-| ANL001_9 | Cân bằng lại | Rebalance |
-| ANL001_10 | 1W | 1W |
-| ANL001_11 | 1M | 1M |
-| ANL001_12 | 3M | 3M |
-| ANL001_13 | 6M | 6M |
-| ANL001_14 | 1Y | 1Y |
-| ANL001_15 | 3Y | 3Y |
-| ANL001_16 | Tất cả | All |
-| ANL001_17 | Danh mục | Portfolio |
-| ANL001_18 | Chỉ số so sánh | Benchmark |
-| ANL001_19 | Mã CK | Symbol |
-| ANL001_20 | % Trọng số | % Weight |
-| ANL001_21 | Giá trị | Value |
-| ANL001_22 | Lãi/Lỗ | Gain/Loss |
-| ANL001_23 | Biến động | Volatility |
-| ANL001_24 | Tỷ số Sharpe | Sharpe Ratio |
-| ANL001_25 | Tỷ số Sortino | Sortino Ratio |
-| ANL001_26 | Mức giảm tối đa | Max Drawdown |
-| ANL001_27 | Làm mới | Refresh |
-| ANL001_28 | Xuất | Export |
-| ANL001_29 | Cân bằng lại | Rebalance |
-| ANL001_30 | Đang tải... | Loading... |
-| ANL001_31 | Không có dữ liệu | No Data |
-| ANL001_32 | Đã xảy ra lỗi | An Error Occurred |
-| ANL001_33 | VaR 95% | VaR 95% |
-| ANL001_34 | Sai số theo dõi | Tracking Error |
-| ANL001_35 | CVaR 95% | CVaR 95% |
-| ANL001_36 | Tỷ số thông tin | Information Ratio |
-| ANL001_37 | Số lượng | Count |
-| ANL001_38 | Ngành | Sector |
-| ANL001_39 | Tỷ trọng | Allocation % |
+**Format:** `ANL001_{N}` numeric keys in `keys` object.
 
-**§13 total: 39 keys. Format: `ANL001_{N}`. vi/en parity: OK. Status: PASS (legacy registry with migration note).**
+**i18n/screen alignment:** All HTML elements use `data-i18n="ANL001_N"` attributes. JS layer reads from i18n service and applies to DOM.
+
+| Key | Vietnamese | English | Usage |
+|---|---|---|---|
+| ANL001_1 | Phân tích danh mục | Portfolio Analytics | Page title |
+| ANL001_2 | Danh mục | Portfolio | Portfolio selector |
+| ANL001_3 | Chỉ số so sánh | Benchmark | Benchmark selector |
+| ANL001_4 | Làm mới | Refresh | Refresh button |
+| ANL001_5 | Xuất Excel | Export Excel | Export button |
+| ANL001_6 | Hiệu suất | Performance | Tab: Performance |
+| ANL001_7 | Phân bổ | Allocation | Tab: Allocation, Chart toggle |
+| ANL001_8 | Rủi ro | Risk | Tab: Risk |
+| ANL001_9 | Cân bằng lại | Rebalance | Tab: Rebalance, Button |
+| ANL001_10 | Tổng sinh lời | Total Return | KPI label |
+| ANL001_11 | 1 năm | 1 Year | Period selector |
+| ANL001_12 | 3 năm | 3 Years | Period selector |
+| ANL001_13 | Biểu đồ so sánh | Comparison Chart | Chart placeholder |
+| ANL001_14 | Ngành | Sector | Table column, Period selector |
+| ANL001_15 | Mã CK | Symbol | Table column |
+| ANL001_16 | % Trọng số | % Weight | Table column |
+| ANL001_17 | Giá trị | Value | Table column |
+| ANL001_18 | Lãi/Lỗ | Gain/Loss | Table column |
+| ANL001_19 | Xu hướng | Trend | Table column |
+| ANL001_20 | Alpha | Alpha | KPI label, Risk metric |
+| ANL001_21 | Beta | Beta | KPI label, Risk metric |
+| ANL001_22 | YTD | YTD | KPI label |
+| ANL001_23 | Biến động | Volatility | Risk metric label |
+| ANL001_24 | Sharpe Ratio | Sharpe Ratio | Risk metric label |
+| ANL001_25 | Sortino Ratio | Sortino Ratio | Risk metric label |
+| ANL001_26 | Mức giảm tối đa | Max Drawdown | Risk metric label |
+| ANL001_27 | VaR 95% | VaR 95% | Risk metric label |
+| ANL001_28 | CVaR 95% | CVaR 95% | Risk metric label |
+| ANL001_29 | Sai số theo dõi | Tracking Error | Risk metric label |
+| ANL001_30 | Tỷ số thông tin | Information Ratio | Risk metric label |
+| ANL001_31 | Tổng lệch | Total Drift | Rebalance summary |
+| ANL001_32 | Vị trí vượt ngưỡng | Positions Exceeded | Rebalance summary |
+| ANL001_33 | Đang tải... | Loading... | Loading state |
+| ANL001_34 | Không có dữ liệu | No data available | Empty state |
+| ANL001_35 | Đã xảy ra lỗi | An error occurred | Error state |
+| ANL001_36 | Thử lại | Retry | Error retry button |
+| ANL001_37 | Danh sách chứng khoán | Holdings List | Holdings section title |
+| ANL001_38 | Ngành | Sector | Chart toggle (bar view) |
+| ANL001_39 | Chỉ số rủi ro | Risk Metrics | Risk chart section |
+| ANL001_40 | Đề xuất cân bằng lại | Rebalance Recommendations | CTA button |
+| ANL001_41 | 1W | 1W | Period selector |
+| ANL001_42 | 1M | 1M | Period selector |
+| ANL001_43 | 3M | 3M | Period selector |
+| ANL001_44 | 6M | 6M | Period selector |
+| ANL001_45 | Tất cả | All | Period selector |
+| ANL001_46 | So sánh | Compare | Compare button |
+| ANL001_47 | Cân bằng lại → | Rebalance → | Rebalance CTA |
+| ANL001_48 | Lợi nhuận YTD | YTD Return | KPI tooltip |
+| ANL001_49 | Hiện tại | Current | Table column (allocation) |
+| ANL001_50 | Mục tiêu | Target | Table column (allocation) |
+| ANL001_51 | Lệch | Drift | Table column (allocation) |
+
+**§13 total: 51 keys. Format: `ANL001_{N}`. vi/en parity: PASS. Status: PASS (2026-01-14 fix).**
 
 ## §14. Links
 

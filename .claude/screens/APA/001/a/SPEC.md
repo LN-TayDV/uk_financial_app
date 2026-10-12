@@ -396,57 +396,68 @@ STALE ──[user reload]─→ LOADING
 
 > **Note**: APA-001 maps AR aging to Damodaran Working Capital (BC-2: Cash Conversion Cycle, DSO, Aging). Credit limit utilization maps to Credit Risk (BC-2).
 
-## §13 I18N keys
+## §13 I18N Keys
 
-```json
-{
-  "APA001_1": "Phải thu & Tuổi nợ",
-  "APA001_2": "Tổng phải thu",
-  "APA001_3": "Tỷ lệ quá hạn",
-  "APA001_4": "Kỳ thu tiền BQ",
-  "APA001_5": "Chu kỳ tiền mặt",
-  "APA001_6": "Trong hạn",
-  "APA001_7": "1–30 ngày",
-  "APA001_8": "31–60 ngày",
-  "APA001_9": "61–90 ngày",
-  "APA001_10": ">90 ngày",
-  "APA001_11": "Tất cả",
-  "APA001_12": "Khách hàng",
-  "APA001_13": "Hóa đơn",
-  "APA001_14": "Ngày phát hành",
-  "APA001_15": "Hạn thanh toán",
-  "APA001_16": "Còn nợ",
-  "APA001_17": "Quá hạn",
-  "APA001_18": "Nhóm tuổi nợ",
-  "APA001_19": "% Quá hạn",
-  "APA001_20": "Kỳ",
-  "APA001_21": "Số ngày phải thu bình quân",
-  "APA001_22": "Biến động",
-  "APA001_23": "Kỳ vọng",
-  "APA001_24": "Chứng thực",
-  "APA001_25": "Xuất Excel",
-  "APA001_26": "Lọc quá hạn",
-  "APA001_27": "? Số ngày phải thu bình quân",
-  "APA001_28": "Mở Dữ liệu",
-  "APA001_29": "Dòng tiền thu",
-  "APA001_30": "Trong hạn mức",
-  "APA001_31": "Gần đạt hạn mức",
-  "APA001_32": "Vượt hạn mức",
-  "APA001_33": "Chưa có dữ liệu phải thu",
-  "APA001_34": "Không thể tải dữ liệu",
-  "APA001_35": "Thử lại",
-  "APA001_36": "Ngày snapshot",
-  "APA001_37": "Dải kỳ",
-  "APA001_38": "Số tiền gốc",
-  "APA001_39": "Hạn mức",
-  "APA001_40": "% Số dư",
-  "APA001_41": "Đã chứng thực",
-  "APA001_42": "Thay đổi",
-  "APA001_43": "Cùng kỳ năm ngoái"
-}
-```
+**I18N status:** Canonical `APA001_{N}` numeric registry (./i18n/vi.json + en.json, 52 keys). Status: PASS (2026-01-14 audit: fixed malformed `APAR001_51` key, added missing keys 45-52).
 
-**§13 total: 43 keys. Format: `APA001_{N}`. vi/en parity: OK. Status: PASS.**
+**Format:** `APA001_{N}` numeric keys in `keys` object.
+
+| Key | Vietnamese | English | Usage |
+|---|---|---|---|
+| APA001_1 | Phải thu & Tuổi nợ | AR Aging Analysis | Page title |
+| APA001_2 | Ngày snapshot | Snapshot Date | Date input |
+| APA001_3 | Dải | Range | Select label |
+| APA001_4 | Dải DSO | DSO Range | Select label |
+| APA001_5 | Tổng phải thu | Total Receivables | KPI label |
+| APA001_6 | Tỷ lệ quá hạn | Overdue Rate | KPI label |
+| APA001_7 | Kỳ thu tiền BQ | Days Sales Outstanding | KPI label |
+| APA001_8 | Chu kỳ tiền mặt | Cash Conversion Cycle | KPI label |
+| APA001_9 | tỷ VND | billion VND | Unit |
+| APA001_10 | % | % | Unit |
+| APA001_11 | ngày | days | Unit |
+| APA001_12 | Tất cả | All | Chip filter |
+| APA001_13 | Trong hạn | Current | Chip filter, bucket badge |
+| APA001_14 | 1–30 ngày | 1–30 days | Chip filter, bucket badge |
+| APA001_15 | 31–60 ngày | 31–60 days | Chip filter, bucket badge |
+| APA001_16 | 61–90 ngày | 61–90 days | Chip filter, bucket badge |
+| APA001_17 | >90 ngày | >90 days | Chip filter, bucket badge |
+| APA001_18 | Khách hàng | Customer | Table column |
+| APA001_19 | Hóa đơn | Invoice | Table column |
+| APA001_20 | Ngày phát hành | Issue Date | Table column |
+| APA001_21 | Hạn thanh toán | Due Date | Table column |
+| APA001_22 | Còn nợ | Outstanding | Table column |
+| APA001_23 | Quá hạn | Days Overdue | Table column |
+| APA001_24 | Nhóm tuổi nợ | Bucket | Table column |
+| APA001_25 | % HM | % Limit | Table column |
+| APA001_26 | Kỳ | Period | Table column |
+| APA001_27 | DSO | DSO | Table column |
+| APA001_28 | Δ | Δ | Table column |
+| APA001_29 | YoY | YoY | Table column |
+| APA001_30 | Đã chứng thực | Certified | Table column |
+| APA001_31 | Xuất Excel | Export Excel | Button |
+| APA001_32 | Lọc quá hạn | Filter Overdue | Button |
+| APA001_33 | Mở nguồn dữ liệu | Open Data Source | Link |
+| APA001_34 | Đưa vào kế hoạch dòng tiền | Feed to Cash Flow | Link |
+| APA001_35 | Đang tải dữ liệu phải thu... | Loading AR data... | Loading state |
+| APA001_36 | Không thể tải dữ liệu. Thử lại. | Unable to load data. Retry. | Error state |
+| APA001_37 | Chưa nạp phải thu mở. | No open AR loaded. | Empty state |
+| APA001_38 | Trong hạn | Current | Chart legend, bucket badge |
+| APA001_39 | 1–30 ngày | 1–30 days | Chart legend, bucket badge |
+| APA001_40 | 31–60 ngày | 31–60 days | Chart legend, bucket badge |
+| APA001_41 | 61–90 ngày | 61–90 days | Chart legend, bucket badge |
+| APA001_42 | >90 ngày | >90 days | Chart legend, bucket badge |
+| APA001_43 | Cơ cấu tuổi nợ 5 bucket + DSO 24 tháng | 5-Bucket Aging + DSO 24 Months | Chart title |
+| APA001_44 | DSO thực tế | Actual DSO | Chart legend |
+| APA001_45 | Số ngày phải thu bình quân (DSO) là gì? | What is Days Sales Outstanding (DSO)? | Help link |
+| APA001_46 | Cập nhật ngày | Update Date | Button |
+| APA001_47 | Lọc | Filter | Stale badge |
+| APA001_48 | Đưa vào CF-02 thu | Feed to CF-02 | Link |
+| APA001_49 | Dữ liệu mới | Fresh Data | Stale badge |
+| APA001_50 | Cùng kỳ năm ngoái | Year-over-Year | KPI detail |
+| APA001_51 | DSO (ngày) | DSO (days) | Table header |
+| APA001_52 | Số ngày phải thu bình quân | Days Sales Outstanding | KPI label (alternate) |
+
+**§13 total: 52 keys. Format: `APA001_{N}`. vi/en parity: PASS. Status: PASS (2026-01-14 audit fix).**
 
 ## §14 Liên kết
 
