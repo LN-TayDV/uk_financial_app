@@ -238,16 +238,17 @@
 </template>
 
 <script lang="ts" setup>
-import {ref, computed} from 'vue'
+import {ref, computed, defineComponent, h} from 'vue'
 import {useRouter} from 'vue-router'
-import {useI18n} from '@/composables/useI18n'
+import {useI18n, i18nNav} from '@/composables/useI18n'
 
 const {t} = useI18n()
 const router = useRouter()
 const isCollapsed = ref(false)
 
 // Feature tree structure - matches FEATURE_TREE.md sidebar mapping
-const featureTree: Record<string, Array<{id: string; path: string; icon: string; titleKey: string}>> = {
+type NavKey = keyof typeof i18nNav.vi
+const featureTree: Record<string, Array<{id: string; path: string; icon: string; titleKey: NavKey}>> = {
     home: [
         {id: 'HOM001A', path: '/view/hom/001/a', icon: '🏠', titleKey: 'NAV_HOME'},
     ],
@@ -338,31 +339,29 @@ function getMainScreens(feature: string) {
 }
 
 // Sub-component for nav items
-const NavItem = {
+const NavItem = defineComponent({
+    name: 'NavItem',
     props: {
         to: {type: String, required: true},
         icon: {type: String, required: true},
         label: {type: String, required: true},
     },
-    setup(props: any) {
+    setup(props) {
         const isActive = computed(() => {
             const currentRoute = router.currentRoute.value
             return currentRoute.path === props.to || currentRoute.path.startsWith(props.to + '/')
         })
-        return {isActive}
-    },
-    template: `
-        <router-link
-            :to="to"
-            :class="['nav-item', { active: isActive }]"
-            exact-active-class="active"
-            :title="label"
-        >
-            <span aria-hidden="true" class="nav-icon">{{ icon }}</span>
-            <span v-if="!$parent.isCollapsed" class="nav-label">{{ label }}</span>
-        </router-link>
-    `
-}
+        return () => h('router-link', {
+            to: props.to,
+            class: ['nav-item', { active: isActive.value }],
+            'exact-active-class': 'active',
+            title: props.label
+        }, [
+            h('span', {class: 'nav-icon', 'aria-hidden': 'true'}, props.icon),
+            !isCollapsed.value ? h('span', {class: 'nav-label'}, props.label) : null
+        ])
+    }
+})
 
 defineExpose({
     isCollapsed,

@@ -1,6 +1,12 @@
 <template>
-    <screen-template :title="t('SEC001_1')" screen-id="SEC001A">
+    <screen-template>
         <div class="sec001">
+            <!-- Header -->
+            <header class="screen-header">
+                <h1 class="screen-title">{{ t('SEC001_1') }}</h1>
+                <p class="screen-subtitle">{{ t('SEC001_2') }}</p>
+            </header>
+
             <!-- Search Form -->
             <div class="search-card">
                 <div class="search-form">

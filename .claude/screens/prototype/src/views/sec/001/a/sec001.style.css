@@ -3,6 +3,27 @@
  * Styles using global design system variables
  */
 
+/* Screen Header */
+.screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.screen-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.screen-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--text-muted);
+}
+
 /* Search Card */
 .sec001 .search-card {
     margin-bottom: var(--space-lg);

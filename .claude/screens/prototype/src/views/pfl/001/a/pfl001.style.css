@@ -2,6 +2,27 @@
 /* Styles from HTML source: pfl-001.html */
 /* Uses global design system variables from global.scss */
 
+/* Screen Header */
+.screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.screen-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.screen-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--text-muted);
+}
+
 /* KPI Strip */
 .kpi-strip {
     display: grid;

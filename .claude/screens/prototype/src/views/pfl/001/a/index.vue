@@ -1,7 +1,14 @@
 <template>
-    <screen-template :title="t('PFL001_1')" screen-id="PFL001">
-        <!-- KPI Strip -->
-        <section aria-live="polite" class="kpi-strip" role="region">
+    <screen-template>
+        <div class="pfl001">
+            <!-- Header -->
+            <header class="screen-header">
+                <h1 class="screen-title">{{ t('PFL001_1') }}</h1>
+                <p class="screen-subtitle">{{ t('PFL001_13') }}</p>
+            </header>
+
+            <!-- KPI Strip -->
+            <section aria-live="polite" class="kpi-strip" role="region">
             <div class="kpi-card">
                 <div class="kpi-card__label">{{ t('PFL001_10') }}</div>
                 <div class="kpi-card__value">{{ formatAUM(summary.totalAUM) }}</div>
@@ -156,6 +163,7 @@
                 </div>
             </div>
         </div>
+    </div>
     </screen-template>
 </template>
 
