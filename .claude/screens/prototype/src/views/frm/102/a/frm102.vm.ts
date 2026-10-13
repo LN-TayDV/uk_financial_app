@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * FRM102 — Formula Test Environment
  * ViewModel — Logic & State
@@ -55,7 +57,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -150,3 +151,5 @@ export async function runTest(tc: TestCase) {
 export function addTestCase() {
     console.log('[Mock] Add test case')
 }
+
+

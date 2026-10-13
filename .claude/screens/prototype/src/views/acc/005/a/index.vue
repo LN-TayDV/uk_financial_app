@@ -1,12 +1,12 @@
 <template>
-    <screen-template :title="t('ACC005_2')" screen-id="ACC005">
+    <screen-template>
         <div class="acc005">
             <div class="acc005-container">
-                <!-- L0 PAGE HEADER -->
-                <header class="acc005-page-header">
-                    <div>
-                        <h1 class="acc005-page-header__title">{{ t('ACC005_2') }}</h1>
-                        <p class="acc005-page-header__purpose">{{ t('ACC005_3') }}</p>
+                <!-- Header -->
+                <header class="screen-header">
+                    <div class="screen-header__left">
+                        <h1 class="screen-title">{{ t('ACC005_2') }}</h1>
+                        <p class="screen-subtitle">{{ t('ACC005_3') }}</p>
                     </div>
                     <nav aria-label="breadcrumb" class="acc005-breadcrumb">
                         <span>{{ t('ACC005_4') }}</span>

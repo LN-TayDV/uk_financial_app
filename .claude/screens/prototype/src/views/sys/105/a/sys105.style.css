@@ -1,6 +1,37 @@
 /**
  * SYS105 Styles — Kỳ phân tích & báo cáo
  */
+
+/* Screen Header */
+.sys105 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sys105 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.sys105 .screen-subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.sys105 .screen-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
 .sys105 {
     --primary: #2563eb;
     --success: #16a34a;

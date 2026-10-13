@@ -1,21 +1,23 @@
 <template>
     <div class="finora-app">
-        <AppSidebar/>
+        <AppSidebar ref="sidebarRef"/>
         <div class="app-main">
             <AppHeader/>
             <main class="app-content">
                 <router-view/>
             </main>
-            <footer class="app-footer">
-                <span>© 2026 UK Financial App — Finora Prototype</span>
-            </footer>
+            <AppFooter/>
         </div>
     </div>
 </template>
 
 <script lang="ts" setup>
+import {ref} from 'vue'
 import AppSidebar from '@/layouts/AppSidebar.vue'
 import AppHeader from '@/layouts/AppHeader.vue'
+import AppFooter from '@/layouts/AppFooter.vue'
+
+const sidebarRef = ref<InstanceType<typeof AppSidebar> | null>(null)
 </script>
 
 <style lang="scss">
@@ -49,20 +51,8 @@ import AppHeader from '@/layouts/AppHeader.vue'
 .app-content {
     flex: 1;
     overflow: auto;
-    padding: var(--space-xl);
+    padding: var(--space-lg);
     max-width: 100%;
-}
-
-.app-footer {
-    height: var(--footer-height);
-    background: var(--card-bg);
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--font-size-xs);
-    color: var(--text-muted);
-    flex-shrink: 0;
 }
 
 /* Mobile */

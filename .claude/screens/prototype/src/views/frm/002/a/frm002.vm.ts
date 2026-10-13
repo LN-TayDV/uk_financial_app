@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * FRM002 — Formula Editor
  * ViewModel — Logic & State
@@ -87,7 +89,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -150,3 +151,5 @@ export function saveAndActivate() {
 export function testRun() {
     console.log('[Mock] Test run:', formData.value.expression)
 }
+
+

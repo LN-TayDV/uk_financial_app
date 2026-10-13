@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * TAX002 — Tax Report
  * ViewModel — Logic & State
@@ -78,7 +80,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -178,3 +179,5 @@ export const totalGrossIncome = ref(23500000)
 export const totalTaxPayable = ref(2025000)
 export const totalTaxPaid = ref(1950000)
 export const remainingTax = ref(75000)
+
+

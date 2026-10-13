@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * DAT003 — Cash & Bank Statement
  * ViewModel — Logic & State
@@ -97,7 +99,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -202,3 +203,5 @@ export function fmtMoney(v: number): string {
 
 export const totalAvailable = ref(69400000000)
 export const bctcVariance = ref(125000000)
+
+

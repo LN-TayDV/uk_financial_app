@@ -1,13 +1,14 @@
 <template>
-    <div aria-labelledby="acc003-title" aria-modal="true" class="acc003-overlay" role="dialog" @keydown.esc="handleEsc">
-        <div class="acc003-modal">
-            <!-- Z-DLG-HEADER -->
-            <div class="acc003-modal__header">
-                <h2 id="acc003-title" class="acc003-modal__title">{{ t('ACC003_1') }}</h2>
-                <button aria-label="Close" class="acc003-modal__close" type="button" @click="handleClose">
-                    <span aria-hidden="true">&#x2715;</span>
-                </button>
-            </div>
+    <screen-template>
+        <div aria-labelledby="acc003-title" aria-modal="true" class="acc003-overlay" role="dialog" @keydown.esc="handleEsc">
+            <div class="acc003-modal">
+                <!-- Z-DLG-HEADER (now screen-header) -->
+                <header class="screen-header acc003-modal__header">
+                    <h1 class="screen-title" id="acc003-title">{{ t('ACC003_1') }}</h1>
+                    <button aria-label="Close" class="acc003-modal__close" type="button" @click="handleClose">
+                        <span aria-hidden="true">&#x2715;</span>
+                    </button>
+                </header>
 
             <!-- Z-DLG-BODY -->
             <div class="acc003-modal__body">
@@ -113,6 +114,7 @@
             </div>
         </div>
     </div>
+</screen-template>
 </template>
 
 <script lang="ts" setup>

@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * ANL001 - Phân tích danh mục (Portfolio Analytics)
  * ViewModel - Logic & State
@@ -169,7 +171,7 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 // ============ Mock Data ============
@@ -383,3 +385,5 @@ export async function loadData(): Promise<void> {
         showToastMsg(t('ANL001_35'), 'error')
     }
 }
+
+

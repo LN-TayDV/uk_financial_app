@@ -4,8 +4,8 @@
         <div class="header-brand">
             <router-link class="brand-link" to="/view/hom/001/a">
                 <span aria-hidden="true" class="brand-icon">📊</span>
-                <span class="brand-text-primary">UK Financial</span>
-                <span class="brand-text-secondary">Prototype</span>
+                <span class="brand-text-primary">{{ t('NAV_APP_NAME') }}</span>
+                <span class="brand-text-secondary">{{ t('NAV_APP_TAGLINE') }}</span>
             </router-link>
         </div>
 
@@ -15,9 +15,9 @@
             <div class="search-box" role="search">
                 <input
                     class="search-input"
-                    placeholder="Tìm kiếm..."
+                    :placeholder="t('NAV_SEARCH')"
                     type="text"
-                    aria-label="Tìm kiếm"
+                    :aria-label="t('NAV_SEARCH_LABEL')"
                 />
                 <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M21 21l-4.35-4.35M10.5 10.5a6 6 0 1012 0-6 6 0 00-12 0z" stroke-linecap="round"
@@ -33,14 +33,14 @@
                     aria-haspopup="true"
                     aria-expanded="false"
                 >
-                    <span>{{ currentLanguage }}</span>
+        <span>{{ currentLanguage }}</span>
                     <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                     </svg>
                 </button>
                 <div v-if="showLangDropdown" class="dropdown-menu" role="menu">
-                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('vi')">Tiếng Việt</button>
-                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('en')">English</button>
+                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('vi')">{{ t('NAV_LANG_VI') }}</button>
+                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('en')">{{ t('NAV_LANG_EN') }}</button>
                 </div>
             </div>
 
@@ -62,14 +62,14 @@
                         <svg class="dropdown-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                         </svg>
-                        Hồ sơ
+                        {{ t('NAV_PROFILE') }}
                     </div>
                     <hr class="dropdown-divider"/>
                     <div class="dropdown-item dropdown-item--danger" role="menuitem" @click="logout">
                         <svg class="dropdown-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M9 7.5V4.5m0 0l3-3m-3 3l3 3M7.5 9l7.5-7.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                         </svg>
-                        Đăng xuất
+                        {{ t('NAV_LOGOUT') }}
                     </div>
                 </div>
             </div>
@@ -78,20 +78,23 @@
 </template>
 
 <script lang="ts" setup>
-import {ref, onMounted} from 'vue'
+import {ref, onMounted, computed} from 'vue'
 import {useAuthStore} from '@/store/auth'
 import {useRouter} from 'vue-router'
+import {useI18n} from '@/composables/useI18n'
+import {useLanguage} from '@/composables/useLanguage'
 
 const authStore = useAuthStore()
 const router = useRouter()
+const {t} = useI18n()
+const {currentLanguage} = useLanguage()
 
-const userName = ref(authStore.user?.name || 'Người dùng')
-const currentLanguage = ref('Tiếng Việt')
+const userName = computed(() => authStore.user?.name || t('NAV_PROFILE'))
 const showLangDropdown = ref(false)
 const showUserDropdown = ref(false)
 
-function changeLanguage(lang: string) {
-    currentLanguage.value = lang === 'vi' ? 'Tiếng Việt' : 'English'
+function changeLanguage(lang: 'vi' | 'en') {
+    useLanguage().setLanguage(lang)
     showLangDropdown.value = false
 }
 

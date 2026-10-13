@@ -4,6 +4,46 @@
  * Screen Type: S2 — Detail (Pattern R-sec-D-01, Density D2)
  */
 
+/* Screen Header */
+.sec002 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--uk-app-gap);
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap-sm);
+}
+
+.sec002 .screen-header__left {
+    display: flex;
+    align-items: center;
+    gap: var(--uk-app-gap-sm);
+    flex-wrap: wrap;
+}
+
+.sec002 .header__info {
+    display: flex;
+    flex-direction: column;
+}
+
+.sec002 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--uk-app-text);
+}
+
+.sec002 .screen-subtitle {
+    font-size: 14px;
+    color: var(--uk-app-text-muted);
+}
+
+.sec002 .screen-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
 .sec002 {
     --uk-app-primary: #2563eb;
     --uk-app-primary-hover: #1d4ed8;

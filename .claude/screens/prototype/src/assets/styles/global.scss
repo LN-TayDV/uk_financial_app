@@ -40,6 +40,18 @@
     --radius-sm: 8px;
     --radius-lg: 12px;
     --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    // Color variants (for hover states etc.)
+    --neutral-50: #f9fafb;
+    --neutral-100: #f3f4f6;
+    --neutral-200: #e5e7eb;
+    --neutral-300: #d1d5db;
+    --neutral-400: #9ca3af;
+    --neutral-500: #6b7280;
+
+    // Brand
+    --primary-dark: #2c4ed0;
 
     // Shadows
     --shadow-sm: 0 1px 3px rgba(20, 32, 55, 0.045);
@@ -54,6 +66,7 @@
     --font-size-lg: 16px;
     --font-size-xl: 20px;
     --font-size-2xl: 26px;
+    --font-weight-medium: 500;
 
     // Spacing
     --space-xs: 4px;
@@ -62,6 +75,7 @@
     --space-lg: 16px;
     --space-xl: 24px;
     --space-2xl: 32px;
+    --space-0-5: 2px;
 
     // Layout dimensions
     --header-height: 68px;
@@ -278,6 +292,60 @@ textarea:focus {
 .p-4 {
     padding: 16px;
 }
+
+// Additional spacing utilities (px-N, py-N, ml-N, etc.)
+.px-1 { padding-left: 4px; padding-right: 4px; }
+.px-2 { padding-left: 8px; padding-right: 8px; }
+.px-3 { padding-left: 12px; padding-right: 12px; }
+.px-4 { padding-left: 16px; padding-right: 16px; }
+.py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; }
+.ml-1 { margin-left: 4px; }
+.ml-2 { margin-left: 8px; }
+
+// Layout utilities
+.relative { position: relative; }
+.absolute { position: absolute; }
+.flex-1 { flex: 1 1 0%; }
+.overflow-x-auto { overflow-x: auto; }
+.whitespace-nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.right-0 { right: 0; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.w-4 { width: 1rem; }
+.h-4 { height: 1rem; }
+.w-48 { width: 12rem; }
+.space-x-1 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.25rem; }
+
+// Z-index utilities
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+
+// Border utilities
+.border-b { border-bottom-width: 1px; }
+.border { border-width: 1px; }
+.border-neutral-200 { border-color: var(--neutral-200); }
+.border-card { border-color: var(--card-bg); }
+
+// Background utilities
+.bg-card { background-color: var(--card-bg); }
+.bg-neutral-50 { background-color: var(--neutral-50); }
+.bg-neutral-100 { background-color: var(--neutral-100); }
+
+// Text color utilities
+.text-neutral-300 { color: var(--neutral-300); }
+.text-neutral-400 { color: var(--neutral-400); }
+.text-neutral-500 { color: var(--neutral-500); }
+.text-primary { color: var(--primary); }
+
+// Hover utilities
+.hover\:bg-neutral-50:hover { background-color: var(--neutral-50); }
+.hover\:bg-neutral-100:hover { background-color: var(--neutral-100); }
+.hover\:text-primary:hover { color: var(--primary); }
+
+// Border radius utilities
+.rounded-md { border-radius: var(--radius-sm); }
+.rounded-lg { border-radius: var(--radius-lg); }
 
 // ============ Components ============
 

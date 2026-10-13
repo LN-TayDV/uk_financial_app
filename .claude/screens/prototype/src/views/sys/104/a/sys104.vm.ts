@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * SYS104 ViewModel — Phân quyền màn hình
  */
@@ -42,7 +44,7 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 // ============ State ============
@@ -89,3 +91,5 @@ export function restoreOriginal() {
     Object.assign(permRows.value, JSON.parse(JSON.stringify(defaultPerms)))
     hasChanges.value = false
 }
+
+

@@ -1,6 +1,11 @@
 <template>
-    <screen-template :title="t('SYS101_1')" screen-id="SYS101">
+    <screen-template>
         <div class="sys101">
+            <!-- Header -->
+            <header class="screen-header">
+                <h1 class="screen-title">{{ t('SYS101_1') }}</h1>
+            </header>
+
             <!-- Alert banner -->
             <div class="sys101-alert" role="alert">
                 <span class="sys101-alert__icon">⚠️</span>

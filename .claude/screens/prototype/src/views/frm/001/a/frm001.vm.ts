@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * FRM001 — Formula Library
  * ViewModel — Logic & State
@@ -65,7 +67,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -198,3 +199,5 @@ export function editFormula(formula: Formula) {
 export function deleteFormula(formula: Formula) {
     console.log('[Mock] Delete formula:', formula.id)
 }
+
+

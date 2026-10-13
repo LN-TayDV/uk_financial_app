@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * TAX001 — Tax Management
  * ViewModel — Logic & State
@@ -91,7 +93,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -210,3 +211,5 @@ export function fmtMoney(v: number): string {
     if (abs >= 1e6) return sign + (abs / 1e6).toFixed(1) + ' tr'
     return sign + abs.toLocaleString('vi-VN')
 }
+
+

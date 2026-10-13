@@ -1,6 +1,28 @@
 /**
  * SYS104 Styles — Phân quyền màn hình
  */
+
+/* Screen Header */
+.sys104 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sys104 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.sys104 .screen-subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
 .sys104 {
     --primary: #2563eb;
     --success: #16a34a;

@@ -1,18 +1,21 @@
 <template>
-    <screen-template
-        :subtitle="t('PFL002A_23') + ': ' + portfolio.name + ' · ' + portfolio.currency"
-        :title="portfolio.name + ' — ' + t('PFL002A_1')"
-        screen-id="PFL002"
-    >
-        <template #actions>
-            <button class="btn btn--outline" @click="openEditPortfolio()">{{ t('PFL002A_6') }}</button>
-            <button class="btn btn--danger" @click="openDeletePortfolio()">{{ t('PFL002A_7') }}</button>
-            <button :disabled="exporting" class="btn btn--outline" @click="exportExcel()">
-                <span v-if="exporting" class="spinner"></span>{{ t('PFL002A_50') }}
-            </button>
-        </template>
-
+    <screen-template>
         <div class="pfl002">
+            <!-- Header -->
+            <header class="screen-header">
+                <div class="screen-header__left">
+                    <h1 class="screen-title">{{ portfolio.name }} — {{ t('PFL002A_1') }}</h1>
+                    <p class="screen-subtitle">{{ t('PFL002A_23') }}: {{ portfolio.name }} · {{ portfolio.currency }}</p>
+                </div>
+                <div class="screen-actions">
+                    <button class="btn btn--outline" @click="openEditPortfolio()">{{ t('PFL002A_6') }}</button>
+                    <button class="btn btn--danger" @click="openDeletePortfolio()">{{ t('PFL002A_7') }}</button>
+                    <button :disabled="exporting" class="btn btn--outline" @click="exportExcel()">
+                        <span v-if="exporting" class="spinner"></span>{{ t('PFL002A_50') }}
+                    </button>
+                </div>
+            </header>
+
             <!-- Breadcrumb & back -->
             <div class="header">
                 <div class="header__left">

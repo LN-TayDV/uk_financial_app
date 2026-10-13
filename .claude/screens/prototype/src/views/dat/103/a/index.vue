@@ -1,11 +1,15 @@
 <template>
-    <screen-template :title="t('DAT103_1')" screen-id="DAT103A">
-        <template #actions>
-            <button class="btn btn--outline" @click="loadData()">{{ t('DAT103_17') }}</button>
-            <button class="btn btn--primary" @click="saveThresholds()">{{ t('DAT103_11') }}</button>
-        </template>
-
+    <screen-template>
         <div class="dat103">
+            <!-- Header -->
+            <header class="screen-header">
+                <h1 class="screen-title">{{ t('DAT103_1') }}</h1>
+                <div class="screen-actions">
+                    <button class="btn btn--outline" @click="loadData()">{{ t('DAT103_17') }}</button>
+                    <button class="btn btn--primary" @click="saveThresholds()">{{ t('DAT103_11') }}</button>
+                </div>
+            </header>
+
             <!-- Threshold Config Card -->
             <div class="card">
                 <div class="card__header">

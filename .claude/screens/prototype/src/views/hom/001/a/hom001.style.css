@@ -271,6 +271,13 @@
     margin-bottom: var(--space-md);
 }
 
+.alert-source {
+    font-size: var(--font-size-xs);
+    color: var(--text-lv3);
+    margin-bottom: var(--space-sm);
+    font-style: italic;
+}
+
 .alert-actions {
     display: flex;
     gap: var(--space-sm);
@@ -335,6 +342,10 @@
 .action-icon svg {
     width: 20px;
     height: 20px;
+}
+
+.action-emoji {
+    font-size: 24px;
 }
 
 .action-icon--primary {

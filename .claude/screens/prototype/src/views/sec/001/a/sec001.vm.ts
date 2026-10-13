@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * SEC001 — Securities Search
  * ViewModel — Logic & State
@@ -71,7 +73,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -231,3 +232,5 @@ export function formatVolume(v: number): string {
     if (v >= 1e3) return `${(v / 1e3).toFixed(0)}K`
     return v.toLocaleString('vi-VN')
 }
+
+

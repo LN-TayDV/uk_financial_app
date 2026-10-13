@@ -1,5 +1,5 @@
 <template>
-    <screen-template :subtitle="t('ACC001_1')" :title="t('ACC001_2')" screen-id="ACC001">
+    <screen-template>
         <template #actions>
             <select v-model="period" :aria-label="t('ACC001_3')" class="filter-select" style="min-width:150px">
                 <option value="ACC001_PERIOD_Q3">{{ t('ACC001_PERIOD_Q3') }}</option>
@@ -13,6 +13,12 @@
         </template>
 
         <div class="acc001">
+            <!-- Header -->
+            <header class="screen-header">
+                <h1 class="screen-title">{{ t('ACC001_2') }}</h1>
+                <p class="screen-subtitle">{{ t('ACC001_1') }}</p>
+            </header>
+
             <!-- KPI Strip -->
             <div aria-live="polite" class="kpi-strip" role="region">
                 <div class="kpi-card kpi-card--positive">

@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * SEC002 — Chi tiết chứng khoán (Security Detail)
  * ViewModel — Logic & State
@@ -101,7 +103,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     // @ts-ignore
@@ -303,3 +304,5 @@ export const statsItems = computed<{ label: string; value: string }[]>(() => {
 export function fmtNum(v: number): string {
     return v.toLocaleString('vi-VN')
 }
+
+

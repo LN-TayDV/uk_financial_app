@@ -1,6 +1,28 @@
 /**
  * SYS102 Styles — Thuế suất Mô hình
  */
+
+/* Screen Header */
+.sys102 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sys102 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.sys102 .screen-subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
 .sys102 {
     --primary: #2563eb;
     --bg: #f8fafc;

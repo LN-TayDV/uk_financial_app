@@ -1,6 +1,28 @@
 /**
  * SYS103 Styles — Ngân hàng
  */
+
+/* Screen Header */
+.sys103 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sys103 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.sys103 .screen-subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
 .sys103 {
     --primary: #2563eb;
     --success: #16a34a;

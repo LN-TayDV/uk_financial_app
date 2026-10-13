@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * DAT101 — Source Connection & Schedule Config
  * ViewModel — Logic & State
@@ -61,7 +63,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -141,3 +142,5 @@ export function testConnection(conn: SourceConnection) {
 export function toggleConnection(conn: SourceConnection) {
     conn.status = conn.status === 'connected' ? 'disconnected' : 'connected'
 }
+
+

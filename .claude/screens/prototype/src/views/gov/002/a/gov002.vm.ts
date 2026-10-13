@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 import {ref} from 'vue'
 
 export const i18n = {
@@ -55,7 +57,7 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
@@ -146,3 +148,5 @@ export function onRefresh() {
 export function onExport() {
     showToastMsg('Export đang được chuẩn bị...', 'success')
 }
+
+

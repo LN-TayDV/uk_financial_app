@@ -1,3 +1,5 @@
+import {currentLang, setLanguage} from '@/composables/useLanguage'
+
 /**
  * PFL001 - Danh sách danh mục đầu tư
  * ViewModel - Logic & State
@@ -123,7 +125,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -131,7 +132,7 @@ export function t(key: string): string {
 }
 
 export function toggleLang() {
-    currentLang.value = currentLang.value === 'vi' ? 'en' : 'vi'
+    setLanguage(currentLang.value === 'vi' ? 'en' : 'vi')
 }
 
 // ============================================================
@@ -298,3 +299,6 @@ export function formatAUM(value: number): string {
     }
     return value.toLocaleString('vi-VN')
 }
+
+
+

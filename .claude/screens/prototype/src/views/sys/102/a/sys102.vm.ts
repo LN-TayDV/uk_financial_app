@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * SYS102 ViewModel — Thuế suất Mô hình
  */
@@ -40,7 +42,7 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 // ============ State ============
@@ -73,3 +75,5 @@ export function restoreOriginal() {
     vatPeriod.value = originalData.vatPeriod
     hasChanges.value = false
 }
+
+

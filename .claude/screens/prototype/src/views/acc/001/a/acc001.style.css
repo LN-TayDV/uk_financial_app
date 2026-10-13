@@ -4,6 +4,27 @@
  * Screen Type: S2 — Analysis (Pattern R-fin-L-02)
  */
 
+/* Screen Header */
+.acc001 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.acc001 .screen-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.acc001 .screen-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--text-muted);
+}
+
 /* === §FA-001: Function area under page header === */
 .acc001 .section-header {
     display: flex;

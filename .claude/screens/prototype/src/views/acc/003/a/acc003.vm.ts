@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * ACC003 ViewModel — Xuất báo cáo dòng tiền
  * ALGO-004: ExportPayload -> exportBtn
@@ -77,7 +79,7 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 function formatTemplate(str: string, vars: Record<string, string | number>): string {
@@ -265,3 +267,5 @@ export function close() {
     dateError.value = false
     errorMessage.value = ''
 }
+
+

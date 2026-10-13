@@ -1,4 +1,5 @@
-import {ref} from 'vue'
+import {ref, computed} from 'vue'
+import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
 // LAYER 1: I18N
@@ -99,7 +100,46 @@ export const i18n = {
         'HOM001_92': 'Đã chọn',
         'HOM001_93': '. Biểu đồ sẽ cập nhật theo.',
         'HOM001_94': 'tỷ',
-        'HOM001_95': 'HOM001: Ra quyết định + Trung tâm'
+        'HOM001_95': 'HOM001: Ra quyết định + Trung tâm',
+        'HOM001_96': 'Tổng tài sản',
+        'HOM001_97': '↑ 5.2% so với tháng trước',
+        'HOM001_98': 'Lợi nhuận tháng',
+        'HOM001_99': '↑ 3.1% so với mục tiêu',
+        'HOM001_100': 'Mức độ rủi ro',
+        'HOM001_101': 'Trung bình',
+        'HOM001_102': '↔ ổn định',
+        'HOM001_103': 'Dòng tiền netto',
+        'HOM001_104': '↑ 8.7% Q/Q',
+        'HOM001_105': 'Đặt mục tiêu mới',
+        'HOM001_106': 'Công nợ phải thu đã được thu hồi',
+        'HOM001_107': 'Đã thu hồi 85% công nợ quá hạn từ khách hàng ABC',
+        'HOM001_108': 'Hành động nhanh',
+        'HOM001_109': 'Phân tích danh mục',
+        'HOM001_110': 'Đánh giá hiệu suất và rủi ro danh mục đầu tư',
+        'HOM001_111': 'Bắt đầu phân tích',
+        'HOM001_112': 'Dự báo dòng tiền',
+        'HOM001_113': 'Dự báo 13 tuần với các kịch bản khác nhau',
+        'HOM001_114': 'Tạo dự báo',
+        'HOM001_115': 'Quản lý rủi ro',
+        'HOM001_116': 'Giám sát và kiểm soát rủi ro tài chính',
+        'HOM001_117': 'Hoạt động gần đây',
+        'HOM001_118': 'Xem tất cả',
+        'HOM001_119': 'Đã cập nhật danh mục đầu tư "CSSB-001"',
+        'HOM001_120': 'Thêm 500 triệu VND vào quỹ trái phiếu chính phủ',
+        'HOM001_121': 'Đã tạo dự báo dòng tiền mới',
+        'HOM001_122': 'Dự báo 13 tuần với kịch bản trung bình',
+        'HOM001_123': 'Đã nhận cảnh báo rủi ro tỷ giá',
+        'HOM001_124': 'Tỷ giá USD/VND biến động tăng hơn 0.5%',
+        'HOM001_125': 'Khách chưa trả tiền',
+        'HOM001_126': 'Trung bình 25 ngày để thu, cao hơn mục tiêu 20 ngày',
+        'HOM001_127': 'Công nợ cần trả trong 7 ngày',
+        'HOM001_128': 'Chiếm 89% ngân sách, trong phạm vi an toàn',
+        'HOM001_129': 'Khả năng trả nợ',
+        'HOM001_130': 'Tỷ lệ 2.1x',
+        'HOM001_131': 'Vòng quay tiền',
+        'HOM001_132': '45 ngày',
+        'HOM001_133': 'Dòng bảo đảm vay',
+        'HOM001_134': '1.8x'
     },
     en: {
         'HOM001_1': 'Financial Decision Center',
@@ -196,19 +236,63 @@ export const i18n = {
         'HOM001_92': 'Selected',
         'HOM001_93': '. Chart will update.',
         'HOM001_94': 'B',
-        'HOM001_95': 'HOM001: Decision + Hub'
+        'HOM001_95': 'HOM001: Decision + Hub',
+        'HOM001_96': 'Total Assets',
+        'HOM001_97': '↑ 5.2% vs last month',
+        'HOM001_98': 'Monthly Profit',
+        'HOM001_99': '↑ 3.1% vs target',
+        'HOM001_100': 'Risk Level',
+        'HOM001_101': 'Medium',
+        'HOM001_102': '↔ stable',
+        'HOM001_103': 'Net Cash Flow',
+        'HOM001_104': '↑ 8.7% Q/Q',
+        'HOM001_105': 'Set New Target',
+        'HOM001_106': 'Accounts Receivable Collected',
+        'HOM001_107': 'Recovered 85% of overdue receivables from ABC customer',
+        'HOM001_108': 'Quick Actions',
+        'HOM001_109': 'Portfolio Analysis',
+        'HOM001_110': 'Evaluate portfolio performance and risk',
+        'HOM001_111': 'Start Analysis',
+        'HOM001_112': 'Cash Flow Forecast',
+        'HOM001_113': '13-week forecast with various scenarios',
+        'HOM001_114': 'Create Forecast',
+        'HOM001_115': 'Risk Management',
+        'HOM001_116': 'Monitor and control financial risk',
+        'HOM001_117': 'Recent Activity',
+        'HOM001_118': 'View All',
+        'HOM001_119': 'Updated investment portfolio "CSSB-001"',
+        'HOM001_120': 'Added 500 million VND to government bond fund',
+        'HOM001_121': 'Created new cash flow forecast',
+        'HOM001_122': '13-week forecast with baseline scenario',
+        'HOM001_123': 'Received FX rate risk alert',
+        'HOM001_124': 'USD/VND rate fluctuated beyond 0.5%',
+        'HOM001_125': 'Unpaid Customers',
+        'HOM001_126': 'Average 25 days to collect, 5 days above target',
+        'HOM001_127': 'Payables Due in 7 Days',
+        'HOM001_128': '89% of budget, within safe range',
+        'HOM001_129': 'Debt Service Ability',
+        'HOM001_130': '2.1x',
+        'HOM001_131': 'Cash Conversion Cycle',
+        'HOM001_132': '45 days',
+        'HOM001_133': 'Debt Service Coverage',
+        'HOM001_134': '1.8x'
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
+// Use shared language store so that changes in AppHeader propagate to screens
+// currentLang is imported from useLanguage at the top of this file
+const langMap = computed(() => {
+    const lang = currentLang.value
+    const langData = i18n[lang]
+    return (key: string): string => langData?.[key as keyof typeof langData] || key
+})
 
 export function t(key: string): string {
-    const langData = i18n[currentLang.value]
-    return langData?.[key as keyof typeof langData] || key
+    return langMap.value(key)
 }
 
-export function setLang(lang: 'vi' | 'en') {
-    currentLang.value = lang
+export function setLang(_lang: 'vi' | 'en') {
+    // language is managed by shared store; no-op for backward compat
 }
 
 // ============================================================
@@ -231,82 +315,84 @@ export function showToastMsg(msg: string, type: 'success' | 'error' = 'success')
 // Mock data for the home screen
 export interface KpiMetric {
     id: string
-    label: string
+    labelKey: string
     value: string
     icon: string
-    footer?: string
-    footerClass?: string
+    footerKey?: string
     valueClass?: string
 }
 
 export const kpiMetrics = ref<KpiMetric[]>([
-    {id: '1', label: 'Tổng tài sản', value: '1,250,000,000 VND', icon: '◫', footer: '↑ 5.2% so với tháng trước'},
-    {id: '2', label: 'Lợi nhuận tháng', value: '+12.5%', icon: '◷', footer: '↑ 3.1% so với mục tiêu'},
-    {id: '3', label: 'Mức độ rủi ro', value: 'Trung bình', icon: '⚠', footer: '↔ ổn định'},
-    {id: '4', label: 'Dòng tiền netto', value: '85,000,000 VND', icon: '💰', footer: '↑ 8.7% Q/Q'}
+    {id: '1', labelKey: 'HOM001_96', value: '1,250,000,000 VND', icon: '◫', footerKey: 'HOM001_97', valueClass: 'kpi-value'},
+    {id: '2', labelKey: 'HOM001_98', value: '+12.5%', icon: '◷', footerKey: 'HOM001_99', valueClass: 'kpi-value--success'},
+    {id: '3', labelKey: 'HOM001_100', value: 'Trung bình', icon: '⚠', footerKey: 'HOM001_102', valueClass: 'kpi-value--warning'},
+    {id: '4', labelKey: 'HOM001_103', value: '85,000,000 VND', icon: '💰', footerKey: 'HOM001_104', valueClass: 'kpi-value'}
 ])
 
 export interface AlertItem {
     id: string
     type: 'warning' | 'success' | 'info'
-    title: string
-    message: string
-    source: string
-    actions: { label: string; variant: 'primary' | 'secondary' }[]
+    titleKey: string
+    messageKey: string
+    sourceKey?: string
+    actions: { labelKey: string; variant: 'primary' | 'secondary'; nav?: string }[]
 }
 
 export const alerts = ref<AlertItem[]>([
     {
         id: '1',
         type: 'warning',
-        title: '⚠ Thiếu tiền mặt',
-        message: 'Ngày 25/08 đã vi phạm ngưỡng — công ty cần thêm 2,3 tỷ để trả hết nợ.',
-        source: 'Từ hệ thống cảnh báo nợ phải thu',
-        actions: [{label: 'Xem chi tiết', variant: 'secondary'}, {label: 'Đặt mục tiêu mới', variant: 'primary'}]
+        titleKey: 'HOM001_62',
+        messageKey: 'HOM001_63',
+        sourceKey: 'HOM001_64',
+        actions: [{labelKey: 'HOM001_69', variant: 'secondary'}, {labelKey: 'HOM001_105', variant: 'primary', nav: '/view/cfn/002/a'}]
     },
     {
         id: '2',
         type: 'success',
-        title: '✓ Công nợ đã thu hồi',
-        message: 'Đã thu hồi 85% công nợ quá hạn từ khách hàng ABC',
-        source: 'Từ hệ thống quản lý công nợ',
-        actions: [{label: 'Xem báo cáo', variant: 'primary'}]
+        titleKey: 'HOM001_106',
+        messageKey: 'HOM001_107',
+        actions: [{labelKey: 'HOM001_70', variant: 'primary'}]
     }
 ])
 
 export interface QuickAction {
     id: string
     icon: string
-    title: string
-    description: string
-    buttonLabel: string
+    titleKey: string
+    descKey: string
+    buttonLabelKey: string
     buttonVariant: 'primary' | 'success' | 'warning'
+    navPath: string
 }
 
 export const quickActions = ref<QuickAction[]>([
     {
         id: '1',
         icon: '📊',
-        title: 'Phân tích danh mục',
-        description: 'Đánh giá hiệu suất và rủi ro danh mục đầu tư',
-        buttonLabel: 'Bắt đầu phân tích',
-        buttonVariant: 'primary'
+        titleKey: 'HOM001_109',
+        descKey: 'HOM001_110',
+        buttonLabelKey: 'HOM001_111',
+        buttonVariant: 'primary',
+        navPath: '/view/anl/001/a'
     },
     {
         id: '2',
         icon: '📈',
-        title: 'Dự báo dòng tiền',
-        description: 'Dự báo dòng tiền 13 tuần với các kịch bản khác nhau',
-        buttonLabel: 'Tạo dự báo',
-        buttonVariant: 'success'
+        titleKey: 'HOM001_112',
+        descKey: 'HOM001_113',
+        buttonLabelKey: 'HOM001_114',
+        buttonVariant: 'success',
+        navPath: '/view/cas/002/a'
     },
     {
         id: '3',
         icon: '⚠',
-        title: 'Quản lý rủi ro',
-        description: 'Giám sát và kiểm soát rủi ro tài chính',
-        buttonLabel: 'Quản lý rủi ro',
-        buttonVariant: 'warning'
+        titleKey: 'HOM001_115',
+        descKey: 'HOM001_116',
+        buttonLabelKey: 'HOM001_115',
+        buttonVariant: 'warning',
+        navPath: '/view/anl/002/a'
     }
 ])
 
@@ -316,8 +402,8 @@ export interface ActivityItem {
     icon: string
     iconBg: string
     iconColor: string
-    title: string
-    description: string
+    titleKey: string
+    descKey: string
 }
 
 export const recentActivities = ref<ActivityItem[]>([
@@ -327,8 +413,8 @@ export const recentActivities = ref<ActivityItem[]>([
         icon: '📊',
         iconBg: 'var(--primary-bg)',
         iconColor: 'var(--primary)',
-        title: 'Đã cập nhật danh mục đầu tư "CSSB-001"',
-        description: 'Thêm 500 triệu VND vào quỹ trái phiếu chính phủ'
+        titleKey: 'HOM001_119',
+        descKey: 'HOM001_120'
     },
     {
         id: '2',
@@ -336,8 +422,8 @@ export const recentActivities = ref<ActivityItem[]>([
         icon: '📈',
         iconBg: 'var(--success-bg)',
         iconColor: 'var(--success)',
-        title: 'Đã tạo dự báo dòng tiền mới',
-        description: 'Dự báo 13 tuần với kịch bản trung bình'
+        titleKey: 'HOM001_121',
+        descKey: 'HOM001_122'
     },
     {
         id: '3',
@@ -345,8 +431,8 @@ export const recentActivities = ref<ActivityItem[]>([
         icon: '⚠',
         iconBg: 'var(--warning-bg)',
         iconColor: 'var(--warning)',
-        title: 'Đã nhận cảnh báo rủi ro tỷ giá',
-        description: 'Tỷ giá USD/VND biến động超过 0.5%'
+        titleKey: 'HOM001_123',
+        descKey: 'HOM001_124'
     }
 ])
 
@@ -355,3 +441,4 @@ export async function loadData() {
     await new Promise(r => setTimeout(r, 300))
     screenState.value = 'LOADED'
 }
+

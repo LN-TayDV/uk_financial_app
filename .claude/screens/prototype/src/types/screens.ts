@@ -34,49 +34,49 @@ export const SCREENS: ScreenMeta[] = [
         id: 'ACC002',
         modulePath: 'view/acc/002/a',
         htmlSource: 'ACC/002/a/acc-002.html',
-        title: 'Quản lý Tài khoản',
+        title: 'Chi tiết tài khoản',
         requiresAuth: true
     },
     {
         id: 'ACC002B',
         modulePath: 'view/acc/002/b',
         htmlSource: 'ACC/002/b/acc-002b.html',
-        title: 'Quản lý Tài khoản B',
+        title: 'Nạp tiền (Modal)',
         requiresAuth: true
     },
     {
         id: 'ACC002C',
         modulePath: 'view/acc/002/c',
         htmlSource: 'ACC/002/c/acc-002c.html',
-        title: 'Quản lý Tài khoản C',
+        title: 'Rút tiền (Modal)',
         requiresAuth: true
     },
     {
         id: 'ACC003',
         modulePath: 'view/acc/003/a',
         htmlSource: 'ACC/003/a/acc-003.html',
-        title: 'Xuất báo cáo',
+        title: 'Xuất báo cáo dòng tiền',
         requiresAuth: true
     },
     {
         id: 'ACC005',
         modulePath: 'view/acc/005/a',
         htmlSource: 'ACC/005/a/acc-005.html',
-        title: 'Mã Diễn giải',
+        title: 'Danh mục mã mô tả dòng tiền',
         requiresAuth: true
     },
     {
         id: 'ACC101',
         modulePath: 'view/acc/101/a',
         htmlSource: 'ACC/101/a/acc-101.html',
-        title: 'Số dư Tài khoản',
+        title: 'Cài đặt tài khoản',
         requiresAuth: true
     },
     {
         id: 'ACC102',
         modulePath: 'view/acc/102/a',
         htmlSource: 'ACC/102/a/acc-102.html',
-        title: 'Chi tiết Tài khoản',
+        title: 'Chi tiết giao dịch',
         requiresAuth: true
     },
 
@@ -85,14 +85,14 @@ export const SCREENS: ScreenMeta[] = [
         id: 'ANL001',
         modulePath: 'view/anl/001/a',
         htmlSource: 'ANL/001/a/anl-001.html',
-        title: 'Phân tích Danh mục',
+        title: 'Portfolio Analytics Dashboard',
         requiresAuth: true
     },
     {
         id: 'ANL002',
         modulePath: 'view/anl/002/a',
         htmlSource: 'ANL/002/a/anl-002.html',
-        title: 'Cân bằng Danh mục',
+        title: 'Rebalance Portfolio',
         requiresAuth: true
     },
 
@@ -101,35 +101,35 @@ export const SCREENS: ScreenMeta[] = [
         id: 'APA001',
         modulePath: 'view/apa/001/a',
         htmlSource: 'APA/001/a/apa-001.html',
-        title: 'Phê duyệt',
+        title: 'Phân tích Phải thu & Tín dụng',
         requiresAuth: true
     },
     {
         id: 'APA002',
         modulePath: 'view/apa/002/a',
         htmlSource: 'APA/002/a/apa-002.html',
-        title: 'Chi tiết Phê duyệt',
+        title: 'Phân tích Phải trả & Thanh toán',
         requiresAuth: true
     },
     {
         id: 'APA003',
         modulePath: 'view/apa/003/a',
         htmlSource: 'APA/003/a/apa-003.html',
-        title: 'Lịch sử Phê duyệt',
+        title: 'Ghi nhận & Đối soát Thu',
         requiresAuth: true
     },
     {
         id: 'APA101',
         modulePath: 'view/apa/101/a',
         htmlSource: 'APA/101/a/apa-101.html',
-        title: 'Duyệt lệnh',
+        title: 'Hạn mức tín dụng & Kỳ hạn',
         requiresAuth: true
     },
     {
         id: 'APA102',
         modulePath: 'view/apa/102/a',
         htmlSource: 'APA/102/a/apa-102.html',
-        title: 'Duyệt Giao dịch',
+        title: 'Cấu hình APAR',
         requiresAuth: true
     },
 
@@ -138,35 +138,35 @@ export const SCREENS: ScreenMeta[] = [
         id: 'CAS001',
         modulePath: 'view/cas/001/a',
         htmlSource: 'CAS/001/a/cas-001.html',
-        title: 'Nạp tiền',
+        title: 'Bảng điều khiển Dòng tiền',
         requiresAuth: true
     },
     {
         id: 'CAS002',
         modulePath: 'view/cas/002/a',
         htmlSource: 'CAS/002/a/cas-002.html',
-        title: 'Rút tiền',
+        title: 'Dự báo Dòng tiền',
         requiresAuth: true
     },
     {
         id: 'CAS003',
         modulePath: 'view/cas/003/a',
         htmlSource: 'CAS/003/a/cas-003.html',
-        title: 'Chuyển tiền',
+        title: 'Báo cáo Lưu chuyển Tiền tệ (B03)',
         requiresAuth: true
     },
     {
         id: 'CAS101',
         modulePath: 'view/cas/101/a',
         htmlSource: 'CAS/101/a/cas-101.html',
-        title: 'Đối soát Ngân hàng',
+        title: 'Cấu hình Nguồn dữ liệu Dòng tiền',
         requiresAuth: true
     },
     {
         id: 'CAS102',
         modulePath: 'view/cas/102/a',
         htmlSource: 'CAS/102/a/cas-102.html',
-        title: 'Đối soát Môi giới',
+        title: 'Kịch bản Dự báo Dòng tiền',
         requiresAuth: true
     },
 
@@ -175,42 +175,42 @@ export const SCREENS: ScreenMeta[] = [
         id: 'CFN001',
         modulePath: 'view/cfn/001/a',
         htmlSource: 'CFN/001/a/cfn-001.html',
-        title: 'Báo cáo Dòng tiền',
+        title: 'Phân tích Dupont (ROE)',
         requiresAuth: true
     },
     {
         id: 'CFN002',
         modulePath: 'view/cfn/002/a',
         htmlSource: 'CFN/002/a/cfn-002.html',
-        title: 'Dự báo Dòng tiền',
+        title: 'Đánh giá Sức khỏe Tài chính (Z-Score)',
         requiresAuth: true
     },
     {
         id: 'CFN003',
         modulePath: 'view/cfn/003/a',
         htmlSource: 'CFN/003/a/cfn-003.html',
-        title: 'Ngân sách Dòng tiền',
+        title: 'Thẩm định Dự án Đầu tư',
         requiresAuth: true
     },
     {
         id: 'CFN004',
         modulePath: 'view/cfn/004/a',
         htmlSource: 'CFN/004/a/cfn-004.html',
-        title: 'Dòng tiền Tự do',
+        title: 'Bước Chỉ huy Chiến lược',
         requiresAuth: true
     },
     {
         id: 'CFN101',
         modulePath: 'view/cfn/101/a',
         htmlSource: 'CFN/101/a/cfn-101.html',
-        title: 'Chi tiết Dòng tiền',
+        title: 'Tham số WACC & CAPM',
         requiresAuth: true
     },
     {
         id: 'CFN102',
         modulePath: 'view/cfn/102/a',
         htmlSource: 'CFN/102/a/cfn-102.html',
-        title: 'Xuất Dòng tiền',
+        title: 'Cam kết Tín dụng (Covenant)',
         requiresAuth: true
     },
 
@@ -219,63 +219,63 @@ export const SCREENS: ScreenMeta[] = [
         id: 'DAT001',
         modulePath: 'view/dat/001/a',
         htmlSource: 'DAT/001/a/dat-001.html',
-        title: 'Nhập dữ liệu Excel',
+        title: 'Trung tâm & Ma trận sẵn sàng dữ liệu',
         requiresAuth: true
     },
     {
         id: 'DAT002',
         modulePath: 'view/dat/002/a',
         htmlSource: 'DAT/002/a/dat-002.html',
-        title: 'Xem dữ liệu',
+        title: 'Bộ BCTC (B01 / B02 / B03)',
         requiresAuth: true
     },
     {
         id: 'DAT003',
         modulePath: 'view/dat/003/a',
         htmlSource: 'DAT/003/a/dat-003.html',
-        title: 'Làm sạch dữ liệu',
+        title: 'Tiền mặt & Sao kê ngân hàng',
         requiresAuth: true
     },
     {
         id: 'DAT004',
         modulePath: 'view/dat/004/a',
         htmlSource: 'DAT/004/a/dat-004.html',
-        title: 'Đối soát dữ liệu',
+        title: 'Công nợ mở (Phải thu / Phải trả)',
         requiresAuth: true
     },
     {
         id: 'DAT005',
         modulePath: 'view/dat/005/a',
         htmlSource: 'DAT/005/a/dat-005.html',
-        title: 'Chất lượng dữ liệu',
+        title: 'Giả định vận hành phục vụ dự báo',
         requiresAuth: true
     },
     {
         id: 'DAT006',
         modulePath: 'view/dat/006/a',
         htmlSource: 'DAT/006/a/dat-006.html',
-        title: 'Nhật ký dữ liệu',
+        title: 'Nạp lịch sử đa kỳ (bulk)',
         requiresAuth: true
     },
     {
         id: 'DAT101',
         modulePath: 'view/dat/101/a',
         htmlSource: 'DAT/101/a/dat-101.html',
-        title: 'Nhập BCTC',
+        title: 'Kết nối nguồn & lịch nhập',
         requiresAuth: true
     },
     {
         id: 'DAT102',
         modulePath: 'view/dat/102/a',
         htmlSource: 'DAT/102/a/dat-102.html',
-        title: 'Nhập Giá thị trường',
+        title: 'Mapping chỉ tiêu & quy tắc validate',
         requiresAuth: true
     },
     {
         id: 'DAT103',
         modulePath: 'view/dat/103/a',
         htmlSource: 'DAT/103/a/dat-103.html',
-        title: 'Nhập Sự kiện DN',
+        title: 'Ngưỡng stale & cảnh báo thiếu field',
         requiresAuth: true
     },
 
@@ -284,28 +284,28 @@ export const SCREENS: ScreenMeta[] = [
         id: 'FRM001',
         modulePath: 'view/frm/001/a',
         htmlSource: 'FRM/001/a/frm-001.html',
-        title: 'Danh sách Biểu mẫu',
+        title: 'Thư viện Công thức',
         requiresAuth: true
     },
     {
         id: 'FRM002',
         modulePath: 'view/frm/002/a',
         htmlSource: 'FRM/002/a/frm-002.html',
-        title: 'Tạo Biểu mẫu',
+        title: 'Soạn thảo Công thức',
         requiresAuth: true
     },
     {
         id: 'FRM101',
         modulePath: 'view/frm/101/a',
         htmlSource: 'FRM/101/a/frm-101.html',
-        title: 'Nhập Biểu mẫu',
+        title: 'Quản lý Biến số Hệ thống',
         requiresAuth: true
     },
     {
         id: 'FRM102',
         modulePath: 'view/frm/102/a',
         htmlSource: 'FRM/102/a/frm-102.html',
-        title: 'Xem Biểu mẫu',
+        title: 'Môi trường Kiểm thử Công thức',
         requiresAuth: true
     },
 
@@ -314,7 +314,7 @@ export const SCREENS: ScreenMeta[] = [
         id: 'GOV001',
         modulePath: 'view/gov/001/a',
         htmlSource: 'GOV/001/a/gov-001.html',
-        title: 'Quản trị Hệ thống',
+        title: 'Chốt kỳ báo cáo',
         requiresAuth: true
     },
 
@@ -332,21 +332,21 @@ export const SCREENS: ScreenMeta[] = [
         id: 'ORD001',
         modulePath: 'view/ord/001/a',
         htmlSource: 'ORD/001/a/ord-001.html',
-        title: 'Danh sách Lệnh',
+        title: 'Danh sách lệnh',
         requiresAuth: true
     },
     {
         id: 'ORD002',
         modulePath: 'view/ord/002/a',
         htmlSource: 'ORD/002/a/ord-002.html',
-        title: 'Tạo Lệnh',
+        title: 'Chi tiết lệnh',
         requiresAuth: true
     },
     {
         id: 'ORD002B',
         modulePath: 'view/ord/002/b',
         htmlSource: 'ORD/002/b/ord-002b.html',
-        title: 'Chi tiết Lệnh B',
+        title: 'Create Order Modal',
         requiresAuth: true
     },
 
@@ -355,35 +355,35 @@ export const SCREENS: ScreenMeta[] = [
         id: 'PFL001',
         modulePath: 'view/pfl/001/a',
         htmlSource: 'PFL/001/a/pfl-001.html',
-        title: 'Danh sách Danh mục',
+        title: 'Danh sách danh mục đầu tư',
         requiresAuth: true
     },
     {
         id: 'PFL002',
         modulePath: 'view/pfl/002/a',
         htmlSource: 'PFL/002/a/pfl-002.html',
-        title: 'Chi tiết Danh mục',
+        title: 'Chi tiết danh mục đầu tư',
         requiresAuth: true
     },
     {
         id: 'PFL002B',
         modulePath: 'view/pfl/002/b',
         htmlSource: 'PFL/002/b/pfl-002b.html',
-        title: 'Danh mục B',
+        title: 'Tạo/Sửa danh mục (Modal)',
         requiresAuth: true
     },
     {
         id: 'PFL002C',
         modulePath: 'view/pfl/002/c',
         htmlSource: 'PFL/002/c/pfl-002c.html',
-        title: 'Danh mục C',
+        title: 'Positions Tab',
         requiresAuth: true
     },
     {
         id: 'PFL002D',
         modulePath: 'view/pfl/002/d',
         htmlSource: 'PFL/002/d/pfl-002d.html',
-        title: 'Danh mục D',
+        title: 'Transactions Tab',
         requiresAuth: true
     },
 
@@ -392,28 +392,28 @@ export const SCREENS: ScreenMeta[] = [
         id: 'SEC001',
         modulePath: 'view/sec/001/a',
         htmlSource: 'SEC/001/a/sec-001.html',
-        title: 'Tìm kiếm Chứng khoán',
+        title: 'Tìm kiếm chứng khoán',
         requiresAuth: true
     },
     {
         id: 'SEC002',
         modulePath: 'view/sec/002/a',
         htmlSource: 'SEC/002/a/sec-002.html',
-        title: 'Chi tiết Chứng khoán',
+        title: 'Chi tiết chứng khoán',
         requiresAuth: true
     },
     {
         id: 'SEC002B',
         modulePath: 'view/sec/002/b',
         htmlSource: 'SEC/002/b/sec-002b.html',
-        title: 'Chứng khoán B',
+        title: 'Biểu đồ Giá (Chart Tab)',
         requiresAuth: true
     },
     {
         id: 'SEC003',
         modulePath: 'view/sec/003/a',
         htmlSource: 'SEC/003/a/sec-003.html',
-        title: 'Theo dõi Chứng khoán',
+        title: 'Watchlist',
         requiresAuth: true
     },
 
@@ -429,21 +429,21 @@ export const SCREENS: ScreenMeta[] = [
         id: 'SET001B',
         modulePath: 'view/set/001/b',
         htmlSource: 'SET/001/b/set-001b.html',
-        title: 'Cài đặt B',
+        title: 'Profile Tab (Hồ sơ)',
         requiresAuth: true
     },
     {
         id: 'SET001C',
         modulePath: 'view/set/001/c',
         htmlSource: 'SET/001/c/set-001c.html',
-        title: 'Cài đặt C',
+        title: 'Notifications Tab (Thông báo)',
         requiresAuth: true
     },
     {
         id: 'SET001D',
         modulePath: 'view/set/001/d',
         htmlSource: 'SET/001/d/set-001d.html',
-        title: 'Cài đặt D',
+        title: 'Security Tab (Bảo mật)',
         requiresAuth: true
     },
 
@@ -452,49 +452,49 @@ export const SCREENS: ScreenMeta[] = [
         id: 'SYS101',
         modulePath: 'view/sys/101/a',
         htmlSource: 'SYS/101/a/sys-101.html',
-        title: 'Người dùng',
+        title: 'Doanh nghiệp & chuẩn BCTC',
         requiresAuth: true
     },
     {
         id: 'SYS102',
         modulePath: 'view/sys/102/a',
         htmlSource: 'SYS/102/a/sys-102.html',
-        title: 'Vai trò',
+        title: 'Thuế suất mô hình',
         requiresAuth: true
     },
     {
         id: 'SYS103',
         modulePath: 'view/sys/103/a',
         htmlSource: 'SYS/103/a/sys-103.html',
-        title: 'Phân quyền',
+        title: 'Tài khoản ngân hàng',
         requiresAuth: true
     },
     {
         id: 'SYS104',
         modulePath: 'view/sys/104/a',
         htmlSource: 'SYS/104/a/sys-104.html',
-        title: 'Nhật ký Hệ thống',
+        title: 'Phân quyền màn hình',
         requiresAuth: true
     },
     {
         id: 'SYS105',
         modulePath: 'view/sys/105/a',
         htmlSource: 'SYS/105/a/sys-105.html',
-        title: 'Cấu hình Hệ thống 105',
+        title: 'Kỳ phân tích & báo cáo',
         requiresAuth: true
     },
     {
         id: 'SYS106',
         modulePath: 'view/sys/106/a',
         htmlSource: 'SYS/106/a/sys-106.html',
-        title: 'Sao lưu',
+        title: 'Cài đặt ngôn ngữ',
         requiresAuth: true
     },
     {
         id: 'SYS107',
         modulePath: 'view/sys/107/a',
         htmlSource: 'SYS/107/a/sys-107.html',
-        title: 'Khôi phục',
+        title: 'Khôi phục dữ liệu',
         requiresAuth: true
     },
 
@@ -503,14 +503,14 @@ export const SCREENS: ScreenMeta[] = [
         id: 'TAX001',
         modulePath: 'view/tax/001/a',
         htmlSource: 'TAX/001/a/tax-001.html',
-        title: 'Thuế',
+        title: 'Quản lý thuế',
         requiresAuth: true
     },
     {
         id: 'TAX002',
         modulePath: 'view/tax/002/a',
         htmlSource: 'TAX/002/a/tax-002.html',
-        title: 'Chi tiết Thuế',
+        title: 'Báo cáo thuế',
         requiresAuth: true
     },
 
@@ -519,56 +519,56 @@ export const SCREENS: ScreenMeta[] = [
         id: 'TSX001',
         modulePath: 'view/tsx/001/a',
         htmlSource: 'TSX/001/a/tsx-001.html',
-        title: 'Giao dịch',
+        title: 'Workspace Đa kỳ (bảng × chart)',
         requiresAuth: true
     },
     {
         id: 'TSX001B',
         modulePath: 'view/tsx/001/b',
         htmlSource: 'TSX/001/b/tsx-001b.html',
-        title: 'Giao dịch B',
+        title: 'Workspace Multi-Currency Tab',
         requiresAuth: true
     },
     {
         id: 'TSX001C',
         modulePath: 'view/tsx/001/c',
         htmlSource: 'TSX/001/c/tsx-001c.html',
-        title: 'Giao dịch C',
+        title: 'Workspace Export Tab',
         requiresAuth: true
     },
     {
         id: 'TSX002',
         modulePath: 'view/tsx/002/a',
         htmlSource: 'TSX/002/a/tsx-002.html',
-        title: 'Chi tiết Giao dịch',
+        title: 'Ma trận chỉ tiêu × kỳ (heatmap)',
         requiresAuth: true
     },
     {
         id: 'TSX002B',
         modulePath: 'view/tsx/002/b',
         htmlSource: 'TSX/002/b/tsx-002b.html',
-        title: 'Giao dịch B',
+        title: 'Workspace Multi-Currency Tab',
         requiresAuth: true
     },
     {
         id: 'TSX003',
         modulePath: 'view/tsx/003/a',
         htmlSource: 'TSX/003/a/tsx-003.html',
-        title: 'Nhật ký Giao dịch',
+        title: 'So sánh kỳ & YoY / TTM / CAGR',
         requiresAuth: true
     },
     {
         id: 'TSX101',
         modulePath: 'view/tsx/101/a',
         htmlSource: 'TSX/101/a/tsx-101.html',
-        title: 'Cặp Giao dịch',
+        title: 'Cặp & bộ metric yêu thích',
         requiresAuth: true
     },
     {
         id: 'TSX102',
         modulePath: 'view/tsx/102/a',
         htmlSource: 'TSX/102/a/tsx-102.html',
-        title: 'Đối soát Giao dịch',
+        title: 'Đối soát Giao dịch & Chu kỳ',
         requiresAuth: true
     },
 
@@ -577,14 +577,14 @@ export const SCREENS: ScreenMeta[] = [
         id: 'UID001',
         modulePath: 'view/uid/001/a',
         htmlSource: 'UID/001/a/uid-001.html',
-        title: 'Prototype UI',
+        title: 'Panel giải thích KPI',
         requiresAuth: false
     },
     {
         id: 'UID002',
         modulePath: 'view/uid/002/a',
         htmlSource: 'UID/002/a/uid-002.html',
-        title: 'Component Library',
+        title: 'Bộ chọn thời kỳ',
         requiresAuth: false
     },
 ]

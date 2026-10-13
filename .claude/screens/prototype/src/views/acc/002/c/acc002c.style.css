@@ -1,1 +1,22 @@
 /* ACC002C - Empty screen, no additional styles needed */
+
+/* Screen Header */
+.acc002c .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.acc002c .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--uk-app-text, #1e293b);
+}
+
+.acc002c .screen-subtitle {
+    font-size: 14px;
+    color: var(--uk-app-text-muted, #64748b);
+}

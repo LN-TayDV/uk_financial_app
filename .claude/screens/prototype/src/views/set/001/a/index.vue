@@ -53,8 +53,8 @@
                             <div class="form-group">
                                 <label class="form-label">{{ t('SET001_LANGUAGE') }}</label>
                                 <select v-model="userProfile.language" class="form-select">
-                                    <option value="vi">Tiếng Việt</option>
-                                    <option value="en">English</option>
+                                                                    <option value="vi">{{ t('SET001_LANG_VI') }}</option>
+                                    <option value="en">{{ t('SET001_LANG_EN') }}</option>
                                 </select>
                             </div>
                         </div>

@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * DAT103 — Stale Thresholds & Missing Field Alerts
  * ViewModel — Logic & State
@@ -57,7 +59,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -100,3 +101,5 @@ export function deleteThreshold(threshold: StaleThreshold) {
 export function saveThresholds() {
     console.log('[Mock] Save thresholds')
 }
+
+

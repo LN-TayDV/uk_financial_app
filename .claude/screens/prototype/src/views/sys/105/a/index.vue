@@ -1,17 +1,18 @@
 <template>
-    <screen-template :title="t('SYS105_2')" screen-id="SYS105">
+    <screen-template>
         <div class="sys105">
-            <div class="sys105-header">
+            <!-- Header -->
+            <header class="screen-header">
                 <div>
-                    <div class="sys105-header__title">{{ t('SYS105_1') }}</div>
-                    <div class="sys105-header__meta">{{ t('SYS105_2') }}</div>
+                    <h1 class="screen-title">{{ t('SYS105_1') }}</h1>
+                    <p class="screen-subtitle">{{ t('SYS105_2') }}</p>
                 </div>
-                <div class="sys105-header-actions">
+                <div class="screen-actions">
                     <span :class="`sys105-status--${status}`" class="sys105-status">{{ t('SYS105_5') }}</span>
                     <button class="sys105-btn sys105-btn--outline">{{ t('SYS105_3') }}</button>
                     <button class="sys105-btn sys105-btn--primary">{{ t('SYS105_4') }}</button>
                 </div>
-            </div>
+            </header>
 
             <div class="sys105-wire-block">
                 <div class="sys105-wire-block__label">Wire — SPEC §4</div>

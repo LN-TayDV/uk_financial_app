@@ -4,6 +4,27 @@
  * Screen Type: S4 Detail-Settings (SDL-A rút gọn / T2, Density D1)
  */
 
+/* Screen Header */
+.acc101 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--uk-app-gap-lg);
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap-md);
+}
+
+.acc101 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--uk-app-text);
+}
+
+.acc101 .screen-subtitle {
+    font-size: 14px;
+    color: var(--uk-app-text-muted);
+}
+
 .acc101 {
     --uk-app-primary: #2563eb;
     --uk-app-primary-hover: #1d4ed8;

@@ -1,4 +1,5 @@
-import {ref, computed} from 'vue'
+import {computed} from 'vue'
+import {currentLang, setLanguage} from './useLanguage'
 
 // ============================================================
 // Global Navigation I18N
@@ -73,6 +74,20 @@ export const i18nNav = {
         NAV_UIDEV: 'UI Dev',
         NAV_COLLAPSE: 'Thu gọn',
         NAV_EXPAND: 'Mở rộng',
+        NAV_NEW_WORKSPACE: 'Workspace mới',
+        NAV_FILTERS: 'Bộ lọc',
+        NAV_RESET_FILTERS: 'Đặt lại bộ lọc',
+        NAV_SAVE_TEMPLATE: 'Lưu dưới dạng mẫu',
+        NAV_SEARCH: 'Tìm kiếm...',
+        NAV_SEARCH_LABEL: 'Tìm kiếm',
+        NAV_APP_NAME: 'Finora',
+        NAV_APP_TAGLINE: 'Prototype',
+        NAV_PROFILE: 'Hồ sơ',
+        NAV_LOGOUT: 'Đăng xuất',
+        NAV_LANG_VI: 'Tiếng Việt',
+        NAV_LANG_EN: 'English',
+        NAV_TERMS: 'Điều khoản sử dụng',
+        NAV_PRIVACY: 'Chính sách bảo mật',
     },
     en: {
         NAV_HOME: 'Home',
@@ -143,18 +158,34 @@ export const i18nNav = {
         NAV_UIDEV: 'UI Dev',
         NAV_COLLAPSE: 'Collapse',
         NAV_EXPAND: 'Expand',
+        NAV_NEW_WORKSPACE: 'New Workspace',
+        NAV_FILTERS: 'Filters',
+        NAV_RESET_FILTERS: 'Reset Filters',
+        NAV_SAVE_TEMPLATE: 'Save as Template',
+        NAV_SEARCH: 'Search...',
+        NAV_SEARCH_LABEL: 'Search',
+        NAV_APP_NAME: 'Finora',
+        NAV_APP_TAGLINE: 'Prototype',
+        NAV_PROFILE: 'Profile',
+        NAV_LOGOUT: 'Logout',
+        NAV_LANG_VI: 'Tiếng Việt',
+        NAV_LANG_EN: 'English',
+        NAV_TERMS: 'Terms of Service',
+        NAV_PRIVACY: 'Privacy Policy',
     },
 } as const
 
-const currentLang = ref<'vi' | 'en'>('vi')
+// Shared language state from useLanguage.ts
+// This ensures that language changes in AppHeader propagate to all components
+// including screen-specific viewmodels that also import currentLang.
 
 export function useI18n() {
-    function t(key: keyof typeof i18nNav.vi): string {
-        return i18nNav[currentLang.value]?.[key] || key
+    function t(key: string): string {
+        return i18nNav[currentLang.value]?.[key as keyof typeof i18nNav.vi] || key
     }
 
     function setLang(lang: 'vi' | 'en') {
-        currentLang.value = lang
+        setLanguage(lang)
     }
 
     const locale = computed(() => currentLang.value)
@@ -163,12 +194,12 @@ export function useI18n() {
 }
 
 // For components that need the global nav t function directly
-export function t(key: keyof typeof i18nNav.vi): string {
-    return i18nNav[currentLang.value]?.[key] || key
+export function t(key: string): string {
+    return i18nNav[currentLang.value]?.[key as keyof typeof i18nNav.vi] || key
 }
 
-export function setLang(lang: 'vi' | 'en') {
-    currentLang.value = lang
+export function setNavLang(lang: 'vi' | 'en') {
+    setLanguage(lang)
 }
 
 export function getLocale(): 'vi' | 'en' {

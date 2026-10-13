@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * ACC001 — Chi tiết Dòng tiền & Thanh khoản (Cash Flow & Liquidity Detail)
  * ViewModel — Logic & State
@@ -187,7 +189,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -674,3 +675,5 @@ export function fmtSigned(v: number): string {
     const sign = v >= 0 ? '+' : ''
     return sign + v.toFixed(1)
 }
+
+

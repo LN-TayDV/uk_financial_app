@@ -1,6 +1,11 @@
 <template>
-    <screen-template :title="t('SYS106_1')" screen-id="SYS106">
+    <screen-template>
         <div class="sys106">
+            <!-- Header -->
+            <header class="screen-header">
+                <h1 class="screen-title">{{ t('SYS106_1') }}</h1>
+            </header>
+
             <!-- Breadcrumb -->
             <nav class="sys106-breadcrumb">
                 <a href="#">{{ t('SYS106_2') }}</a>

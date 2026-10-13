@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * ACC005 ViewModel — Danh mục mã mô tả dòng tiền
  * ALGO-101..106: Master-detail CRUD
@@ -200,7 +202,7 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 export function formatTemplate(str: string, vars: Record<string, string | number>): string {
@@ -696,3 +698,5 @@ export function showToast(message: string, isError = false, _vars?: Record<strin
         toastList.value = toastList.value.filter(t => t.id !== id)
     }, 4000)
 }
+
+

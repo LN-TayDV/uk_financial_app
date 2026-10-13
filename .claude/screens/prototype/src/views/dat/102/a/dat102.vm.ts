@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * DAT102 — Indicator Mapping & Validation Rules
  * ViewModel — Logic & State
@@ -59,7 +61,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -119,3 +120,5 @@ export function editMapping(row: MappingRow) {
 export function deleteMapping(row: MappingRow) {
     console.log('[Mock] Delete mapping:', row.id)
 }
+
+

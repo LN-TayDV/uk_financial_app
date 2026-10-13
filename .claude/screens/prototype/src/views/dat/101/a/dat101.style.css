@@ -2,6 +2,35 @@
  * DAT101 — Source Connection & Schedule Config
  * Styles
  */
+
+/* Screen Header */
+.dat101 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dat101 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.dat101 .screen-subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.dat101 .screen-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
 .dat101 {
     --primary: #2563eb;
     --success: #16a34a;

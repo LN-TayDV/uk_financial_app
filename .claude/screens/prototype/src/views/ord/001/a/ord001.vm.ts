@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 import {computed, ref} from 'vue'
 
 // ============================================================
@@ -56,15 +58,14 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(lang: 'vi' | 'en') {
-    currentLang.value = lang
+export function setLang(_lang: 'vi' | 'en') {
+    // Language is managed by the shared store in useLanguage.ts
 }
 
 // ============================================================
@@ -190,3 +191,7 @@ export function viewDetail(router: any, row: OrderRecord) {
 export function openNewOrder() {
     console.log('New order')
 }
+
+
+
+

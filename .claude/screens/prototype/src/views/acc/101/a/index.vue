@@ -1,6 +1,11 @@
 <template>
-    <screen-template :title="t('ACC101_1')" screen-id="ACC101">
+    <screen-template>
         <div class="acc101">
+            <!-- Header -->
+            <header class="screen-header">
+                <h1 class="screen-title">{{ t('ACC101_1') }}</h1>
+            </header>
+
             <!-- Breadcrumb -->
             <nav :aria-label="t('ACC101_27')" class="breadcrumb">
                 <a href="#" @click.prevent>{{ t('ACC101_26') }}</a>

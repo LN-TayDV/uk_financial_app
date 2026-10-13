@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 import {ref} from 'vue'
 
 export const i18n = {
@@ -32,8 +34,10 @@ export const i18n = {
         'SET001_DEPARTMENT': 'Phòng ban',
         'SET001_ROLE': 'Vai trò',
         'SET001_LANGUAGE': 'Ngôn ngữ',
+        'SET001_LANG_VI': 'Tiếng Việt',
+        'SET001_LANG_EN': 'English',
         'SET001_THEME': 'Giao diện',
-        'SET001_TIMEZONE': 'Múi giờ'
+        'SET001_TIMEZONE': 'Múi giờ',
     },
     en: {
         'SET001_TITLE': 'User Settings',
@@ -66,6 +70,8 @@ export const i18n = {
         'SET001_DEPARTMENT': 'Department',
         'SET001_ROLE': 'Role',
         'SET001_LANGUAGE': 'Language',
+        'SET001_LANG_VI': 'Tiếng Việt',
+        'SET001_LANG_EN': 'English',
         'SET001_THEME': 'Theme',
         'SET001_TIMEZONE': 'Timezone'
     }
@@ -73,7 +79,7 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
@@ -129,3 +135,5 @@ export function onChangePassword() {
 export function onEnable2FA() {
     showToastMsg('Đã bật 2FA thành công', 'success')
 }
+
+

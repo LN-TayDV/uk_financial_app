@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * DAT001 — Data Status Matrix
  * ViewModel — Logic & State
@@ -51,7 +53,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -210,3 +211,5 @@ export function getStatusLabel(status: MatrixCell['status']): string {
             return status
     }
 }
+
+

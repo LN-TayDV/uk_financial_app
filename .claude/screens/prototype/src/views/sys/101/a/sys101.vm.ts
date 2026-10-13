@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * SYS101 ViewModel — Doanh nghiệp & BCTC
  * ALGO-SYS101: CompanySettings, TaxRegimeChange, BusinessTypeSelect
@@ -104,7 +106,7 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 // ============ Mock Data ============
@@ -226,3 +228,5 @@ export function restoreOriginal() {
     hasChanges.value = false
     errors.maSoThue = undefined
 }
+
+

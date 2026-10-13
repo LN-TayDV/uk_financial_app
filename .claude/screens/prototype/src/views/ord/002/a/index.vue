@@ -1,20 +1,14 @@
 <template>
-    <screen-template
-        :subtitle="t('ORD002_1')"
-        :title="order.orderId + ' — ' + headerSubtitle"
-        screen-id="ORD002"
-    >
+    <screen-template>
         <div :aria-label="t('ORD002_ARIA_APP')" class="ord002" role="main">
-            <!-- Header: back + order id/side + actions -->
-            <header class="header" role="banner">
-                <div class="header__left">
-                    <button class="back-btn" type="button" @click="goBack">{{ t('ORD002_2') }}</button>
-                    <div class="header__info">
-                        <span class="header__title">{{ order.orderId }}</span>
-                        <span :class="sideClass" class="header__subtitle">{{ headerSubtitle }}</span>
-                    </div>
+            <!-- Header -->
+            <header class="screen-header">
+                <div class="screen-header__left">
+                    <button class="btn btn--outline" type="button" @click="goBack">← {{ t('ORD002_2') }}</button>
+                    <h1 class="screen-title">{{ order.orderId }} — {{ headerSubtitle }}</h1>
+                    <p class="screen-subtitle">{{ t('ORD002_1') }}</p>
                 </div>
-                <div :aria-label="t('ORD002_ARIA_TOOLBAR')" class="header__actions">
+                <div class="screen-actions">
                     <button class="btn btn--primary" type="button" @click="newOrder()">{{ t('ORD002_5') }}</button>
                     <button class="btn btn--danger" type="button" @click="cancelOrder()">{{ t('ORD002_6') }}</button>
                 </div>
@@ -209,6 +203,6 @@ import './ord002.style.css'
 const router = useRouter()
 
 function goBack() {
-    router.push({name: 'ORD001'})
+    router.push({name: 'ORD001A'})
 }
 </script>

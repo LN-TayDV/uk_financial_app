@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * SEC003 — Watchlist / Securities Analytics
  * ViewModel — Logic & State
@@ -63,7 +65,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -145,3 +146,5 @@ export function removeSecurity(ticker: string) {
 export function fmtMoney(v: number): string {
     return v.toLocaleString('vi-VN')
 }
+
+

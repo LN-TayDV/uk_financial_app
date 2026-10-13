@@ -3,6 +3,40 @@
  * Styles copied from .claude/screens/PFL/002/a/pfl-002.html
  */
 
+/* Screen Header */
+.pfl002 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pfl002 .screen-header__left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pfl002 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.pfl002 .screen-subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.pfl002 .screen-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
 .pfl002 {
     --primary: #2563eb;
     --primary-dark: #1d4ed8;

@@ -1,6 +1,11 @@
 <template>
-    <screen-template :title="t('SYS103_1')" screen-id="SYS103">
+    <screen-template>
         <div class="sys103">
+            <!-- Header -->
+            <header class="screen-header">
+                <h1 class="screen-title">{{ t('SYS103_1') }}</h1>
+            </header>
+
             <div class="sys103-card">
                 <h2 class="sys103-card__title">{{ t('SYS103_2') }}</h2>
                 <div class="sys103-account-list">

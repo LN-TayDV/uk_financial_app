@@ -3,6 +3,27 @@
  * Scoped under .sys101 to avoid conflicts
  */
 
+/* Screen Header */
+.sys101 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--uk-app-gap);
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap-sm);
+}
+
+.sys101 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--uk-app-text);
+}
+
+.sys101 .screen-subtitle {
+    font-size: 14px;
+    color: var(--uk-app-text-secondary);
+}
+
 .sys101 {
     --uk-app-bg: #f8fafc;
     --uk-app-surface: #ffffff;

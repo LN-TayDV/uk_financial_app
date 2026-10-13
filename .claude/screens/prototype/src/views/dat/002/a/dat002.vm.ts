@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * DAT002 — Financial Statements Set
  * ViewModel — Logic & State
@@ -109,7 +111,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -343,3 +344,5 @@ export function getComparisonClass(v: number | null): string {
     if (v === null) return ''
     return v >= 0 ? 'positive' : 'negative'
 }
+
+

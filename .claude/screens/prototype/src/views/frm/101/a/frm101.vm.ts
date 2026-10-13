@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * FRM101 — System Variables Management
  * ViewModel — Logic & State
@@ -59,7 +61,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -152,3 +153,5 @@ export function editVariable(v: SystemVariable) {
 export function deleteVariable(v: SystemVariable) {
     console.log('[Mock] Delete variable:', v.id)
 }
+
+

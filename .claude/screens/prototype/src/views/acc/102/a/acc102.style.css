@@ -4,6 +4,27 @@
  * Screen Type: S3 Detail (SDL-A / T1 Read-only, Density D2)
  */
 
+/* Screen Header */
+.acc102 .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--uk-app-gap-lg);
+    flex-wrap: wrap;
+    gap: var(--uk-app-gap-md);
+}
+
+.acc102 .screen-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--uk-app-text);
+}
+
+.acc102 .screen-subtitle {
+    font-size: 14px;
+    color: var(--uk-app-text-muted);
+}
+
 .acc102 {
     --uk-app-primary: #2563eb;
     --uk-app-primary-hover: #1d4ed8;

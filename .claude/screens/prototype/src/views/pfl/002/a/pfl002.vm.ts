@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * PFL002 — Chi tiết danh mục đầu tư (Portfolio Detail)
  * ViewModel — Logic & State
@@ -207,7 +209,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -584,3 +585,5 @@ export const dayChangePct = computed<number>(() => {
     const mvSum = DomainDataSource.positions.reduce((s, p) => s + p.marketValue, 0)
     return DomainDataSource.positions.reduce((s, p) => s + p.marketValue * p.dayPct, 0) / mvSum
 })
+
+

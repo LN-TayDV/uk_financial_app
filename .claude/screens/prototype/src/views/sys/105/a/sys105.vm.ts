@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * SYS105 ViewModel — Kỳ phân tích & báo cáo
  */
@@ -34,10 +36,12 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 // ============ State ============
 export const currentPeriod = ref('2026-Q2')
 export const status = ref<'draft' | 'ready'>('draft')
 export const deadline = ref('')
+
+

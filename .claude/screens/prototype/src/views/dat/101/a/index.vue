@@ -1,11 +1,15 @@
 <template>
-    <screen-template :title="t('DAT101_1')" screen-id="DAT101A">
-        <template #actions>
-            <button class="btn btn--outline" @click="loadData()">{{ t('DAT101_15') }}</button>
-            <button class="btn btn--outline" @click="addConnection()">{{ t('DAT101_13') }}</button>
-        </template>
-
+    <screen-template>
         <div class="dat101">
+            <!-- Header -->
+            <header class="screen-header">
+                <h1 class="screen-title">{{ t('DAT101_1') }}</h1>
+                <div class="screen-actions">
+                    <button class="btn btn--outline" @click="loadData()">{{ t('DAT101_15') }}</button>
+                    <button class="btn btn--outline" @click="addConnection()">{{ t('DAT101_13') }}</button>
+                </div>
+            </header>
+
             <!-- Main Card -->
             <div class="card">
                 <div class="card__header">

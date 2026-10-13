@@ -1,20 +1,16 @@
 <template>
-    <screen-template
-        :subtitle="t('SEC002_1')"
-        :title="security.symbol + ' — ' + security.name"
-        screen-id="SEC002"
-    >
+    <screen-template>
         <div :aria-label="t('SEC002_ARIA_APP')" class="sec002" role="main">
-            <!-- Header: back + symbol + watchlist + Buy/Sell -->
-            <header class="header" role="banner">
-                <div class="header__left">
-                    <button class="back-btn" type="button" @click="goBack">{{ t('SEC002_2') }}</button>
+            <!-- Header -->
+            <header class="screen-header">
+                <div class="screen-header__left">
+                    <button class="btn btn--outline" type="button" @click="goBack">{{ t('SEC002_2') }}</button>
                     <div class="header__info">
                         <span class="header__symbol">{{ security.symbol }}</span>
                         <span class="header__name">{{ security.name }}</span>
                     </div>
                 </div>
-                <div class="header__actions">
+                <div class="screen-actions">
                     <button
                         :aria-label="t('SEC002_ARIA_WATCHLIST')"
                         :class="{ active: inWatchlist }"

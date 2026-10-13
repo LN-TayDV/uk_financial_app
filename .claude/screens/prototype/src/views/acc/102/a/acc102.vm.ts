@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * ACC102 — Chi tiết giao dịch (Transaction Detail)
  * ViewModel — Logic & State
@@ -122,7 +124,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -300,3 +301,5 @@ export function formatDuration(startIso: string | null, endIso: string | null): 
     const mins = minutes % 60
     return hours + ' giờ ' + mins + ' phút'
 }
+
+

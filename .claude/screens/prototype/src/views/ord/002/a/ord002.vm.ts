@@ -1,7 +1,9 @@
+import {currentLang} from '@/composables/useLanguage'
+import {ref, computed} from 'vue'
+
 /**
  * ORD002 — Chi tiết lệnh (Order Detail)
  * ViewModel — Logic & State
- * Data Source: .claude/screens/ORD/002/a/ord-002.html
  *
  * Screen Type: S2 — Detail
  * Pattern: R-fin-D-01 (Detail View), Density: D2 (Transaction Dense)
@@ -13,15 +15,14 @@
  *   ALGO-ORD06: ProgressVM -> progress bar
  * State machine: INITIAL / LOADING / LOADED / CANCELLING / NAVIGATING
  */
-import {computed, ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
 // ============================================================
 export const i18n = {
     vi: {
-        'ORD002_1': 'ORD-002 — Chi tiết lệnh',
-        'ORD002_2': '← Quay lại',
+        'ORD002_1': 'Chi tiết lệnh',
+        'ORD002_2': 'Quay lại',
         'ORD002_3': 'ORD-001',
         'ORD002_4': 'Mua VNM',
         'ORD002_5': '+ Lệnh mới',
@@ -64,13 +65,13 @@ export const i18n = {
         'ORD002_40': 'Đã hủy',
         'ORD002_41': 'Mua',
         'ORD002_42': 'Bán',
-        'ORD002_ARIA_APP': 'Màn hình ORD-002 — Chi tiết lệnh',
+        'ORD002_ARIA_APP': 'Chi tiết lệnh',
         'ORD002_ARIA_TOOLBAR': 'Chức năng',
         'ORD002_ARIA_TABS': 'Tab chi tiết lệnh'
     },
     en: {
-        'ORD002_1': 'ORD-002 — Order Detail',
-        'ORD002_2': '← Back',
+        'ORD002_1': 'Order Detail',
+        'ORD002_2': 'Back',
         'ORD002_3': 'ORD-001',
         'ORD002_4': 'Buy VNM',
         'ORD002_5': '+ New Order',
@@ -113,13 +114,12 @@ export const i18n = {
         'ORD002_40': 'Cancelled',
         'ORD002_41': 'Buy',
         'ORD002_42': 'Sell',
-        'ORD002_ARIA_APP': 'ORD-002 screen — Order Detail',
-        'ORD002_ARIA_TOOLBAR': 'Actions',
-        'ORD002_ARIA_TABS': 'Order detail tabs'
+        'ORD002_ARIA_APP': 'Chi tiết lệnh',
+        'ORD002_ARIA_TOOLBAR': 'Chức năng',
+        'ORD002_ARIA_TABS': 'Tab chi tiết lệnh'
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -268,3 +268,6 @@ export const remainingQty = computed<number>(() => order.value.quantity - order.
 export function fmtNum(v: number): string {
     return v.toLocaleString('vi-VN')
 }
+
+
+

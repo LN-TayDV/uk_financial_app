@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
  * ACC101 — Cài đặt tài khoản (Account Settings)
  * ViewModel — Logic & State
@@ -98,7 +100,6 @@ export const i18n = {
     }
 }
 
-const currentLang = ref<'vi' | 'en'>('vi')
 
 export function t(key: string): string {
     const langData = i18n[currentLang.value]
@@ -299,3 +300,5 @@ export function cancel() {
     smsOnWithdraw.value = original.notifications.smsOnWithdraw
     clearError()
 }
+
+

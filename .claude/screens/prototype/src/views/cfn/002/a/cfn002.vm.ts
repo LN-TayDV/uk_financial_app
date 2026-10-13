@@ -1,3 +1,5 @@
+import {currentLang} from '@/composables/useLanguage'
+
 import {computed, ref} from 'vue'
 
 export const i18n = {
@@ -100,7 +102,7 @@ export const i18n = {
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
-    return i18n.vi[key] || key
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
 export const screenState = ref('INITIAL')
@@ -179,3 +181,5 @@ export async function loadData() {
     await new Promise(r => setTimeout(r, 500))
     screenState.value = 'LOADED'
 }
+
+

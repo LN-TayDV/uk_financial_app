@@ -239,7 +239,7 @@
 
 <script lang="ts" setup>
 import {ref, computed, defineComponent, h} from 'vue'
-import {useRouter} from 'vue-router'
+import {useRouter, RouterLink} from 'vue-router'
 import {useI18n, i18nNav} from '@/composables/useI18n'
 
 const {t} = useI18n()
@@ -351,15 +351,17 @@ const NavItem = defineComponent({
             const currentRoute = router.currentRoute.value
             return currentRoute.path === props.to || currentRoute.path.startsWith(props.to + '/')
         })
-        return () => h('router-link', {
+        return () => h(RouterLink, {
             to: props.to,
             class: ['nav-item', { active: isActive.value }],
-            'exact-active-class': 'active',
+            exactActiveClass: 'active',
             title: props.label
-        }, [
-            h('span', {class: 'nav-icon', 'aria-hidden': 'true'}, props.icon),
-            !isCollapsed.value ? h('span', {class: 'nav-label'}, props.label) : null
-        ])
+        }, {
+            default: () => [
+                h('span', {class: 'nav-icon', 'aria-hidden': 'true'}, props.icon),
+                !isCollapsed.value ? h('span', {class: 'nav-label'}, props.label) : null
+            ]
+        })
     }
 })
 
