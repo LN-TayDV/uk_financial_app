@@ -1,11 +1,21 @@
 <template>
     <div class="finora-app">
-        <router-view/>
+        <AppSidebar/>
+        <div class="app-main">
+            <AppHeader/>
+            <main class="app-content">
+                <router-view/>
+            </main>
+            <footer class="app-footer">
+                <span>© 2026 UK Financial App — Finora Prototype</span>
+            </footer>
+        </div>
     </div>
 </template>
 
 <script lang="ts" setup>
-// App root component
+import AppSidebar from '@/layouts/AppSidebar.vue'
+import AppHeader from '@/layouts/AppHeader.vue'
 </script>
 
 <style lang="scss">
@@ -14,136 +24,66 @@
 .finora-app {
     min-height: 100vh;
     background: var(--bg);
+    display: flex;
 }
 
-// App Layout - Desktop with Sidebar
-.app-layout {
-    display: grid;
-    grid-template-columns: var(--sidebar-width) 1fr;
-    min-height: 100vh;
-}
-
+/* Sidebar is fixed, main takes remaining space */
 .app-main {
+    flex: 1;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    transition: margin-left 0.2s ease;
+}
 
-    .app-header {
-        height: var(--header-height);
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 30px;
-        position: sticky;
-        top: 0;
-        z-index: 10;
+.finora-app .app-sidebar.collapsed + .app-main {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+.app-header {
+    /* Header is sticky within app-main */
+    z-index: 10;
+}
+
+.app-content {
+    flex: 1;
+    overflow: auto;
+    padding: var(--space-xl);
+    max-width: 100%;
+}
+
+.app-footer {
+    height: var(--footer-height);
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+/* Mobile */
+@media (max-width: 1024px) {
+    .app-main {
+        margin-left: 0;
+    }
+
+    .finora-app .app-sidebar.collapsed + .app-main,
+    .finora-app .app-sidebar.open + .app-main {
+        margin-left: 0;
     }
 
     .app-content {
-        flex: 1;
-        overflow: auto;
-    }
-
-    .app-footer {
-        height: var(--footer-height);
-        background: var(--card-bg);
-        border-top: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: var(--font-size-xs);
-        color: var(--text-muted);
-    }
-}
-
-// Mobile menu toggle
-.mobile-menu-btn {
-    display: none;
-    height: 36px;
-    width: 36px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--card-bg);
-    cursor: pointer;
-
-    @media (max-width: 768px) {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-}
-
-// Topbar right actions
-.topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.search-box {
-    position: relative;
-
-    input {
-        width: 210px;
-        border: 1px solid var(--border);
-        border-radius: 9px;
-        background: #f9fafc;
-        padding: 9px 12px 9px 32px;
-        font-size: var(--font-size-sm);
-        outline: none;
-
-        &:focus {
-            border-color: var(--primary);
-        }
-    }
-
-    span {
-        position: absolute;
-        left: 11px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #8b95a8;
-    }
-}
-
-// Breadcrumb
-.breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: var(--font-size-sm);
-    color: var(--text-muted);
-
-    strong {
-        color: var(--text);
+        padding: var(--space-lg);
     }
 }
 
 @media (max-width: 768px) {
-    .app-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .app-sidebar {
-        position: fixed;
-        left: -270px;
-        top: 0;
-        width: var(--sidebar-width);
-        z-index: 20;
-        transition: left 0.2s;
-        height: 100vh;
-
-        &.open {
-            left: 0;
-            box-shadow: 15px 0 50px rgba(17, 27, 45, 0.3);
-        }
-    }
-
-    .mobile-menu-btn {
-        display: flex;
+    .app-content {
+        padding: var(--space-md);
     }
 }
 </style>

@@ -6,237 +6,210 @@
 
 `C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens\`
 
-**Ứng dụng đích:**
-
-`.claude/screens/prototype/`
+**Ứng dụng đích:** `.claude/screens/prototype/`
 
 **Ngôn ngữ làm việc và báo cáo:** Tiếng Việt.
 
-**Phương pháp thực hiện:** Research → Domain & SPEC Mapping → Navigation Redesign → Foundation Repair → Sequential Migration → Verification → Checkpoint.
+**Phương pháp:** Research → Source Mapping → Domain & SPEC Review → Screen Relationship Modeling → Navigation Redesign → Shared Foundation → Sequential Migration → Integration Testing → Verification → Checkpoint.
 
-**Nguyên tắc bất biến:**
+## I. MỤC TIÊU VÀ NGUYÊN TẮC BẤT BIẾN
 
-- DOMAIN-FIRST.
-- SPEC-LOCKED.
-- NAVIGATION-DRIVEN.
-- IMPLEMENTATION-DRIVEN.
-- SEQUENTIAL EXECUTION.
-- EVIDENCE-BASED VERIFICATION.
-- STRICT SCOPE CONTROL.
+Tiếp tục nghiên cứu, sửa chữa và hoàn thiện toàn bộ hệ thống màn hình HTML mock sang ứng dụng Vue.js Finora.
 
----
+Không coi đây là nhiệm vụ chuyển HTML sang Vue một cách cơ học, tạo component hàng loạt hoặc chỉ sửa lỗi để build thành công.
 
-# I. MỤC TIÊU TỔNG THỂ
+Mục tiêu là xây dựng một ứng dụng tích hợp có:
 
-Tiếp tục rà soát, sửa chữa và hoàn thiện quá trình chuyển đổi toàn bộ hệ thống màn hình HTML mock sang ứng dụng Vue.js Finora.
+1. Domain và thuật ngữ nghiệp vụ chính xác.
+2. Giao diện tuân thủ SPEC đã được phê duyệt.
+3. Cấu trúc Navigation phản ánh đúng hệ thống chức năng.
+4. Mạng lưới màn hình liên kết theo quan hệ nghiệp vụ, không phải tập hợp các trang độc lập.
+5. Cơ chế mở màn hình con, Modal, Drawer, Tab và trang chi tiết đúng ngữ cảnh.
+6. Shared components được thiết kế nhất quán và tái sử dụng đúng cách.
+7. Router, breadcrumb, tiêu đề và i18n đồng bộ.
+8. Chức năng tương tác thực sự hoạt động.
+9. Kiểm thử và checkpoint dựa trên bằng chứng thực tế.
 
-Không coi đây là nhiệm vụ chuyển HTML thành Vue một cách cơ học, tạo component hàng loạt hoặc chỉ sửa lỗi TypeScript để làm cho build thành công.
+### 1.1. Các nguyên tắc bắt buộc
 
-Mục tiêu là tạo ra một ứng dụng Vue.js có cấu trúc điều hướng hợp lý, đúng nghiệp vụ, đúng giao diện đã phê duyệt, có đầy đủ chức năng được đặc tả và có thể kiểm chứng bằng kết quả thực tế.
+- **DOMAIN-FIRST:** Hiểu nghiệp vụ trước khi triển khai.
+- **SPEC-LOCKED:** Không tự ý thay đổi thiết kế hoặc hành vi đã được phê duyệt.
+- **NAVIGATION-DRIVEN:** Mọi màn hình phải có vị trí và cách truy cập hợp lý trong hệ thống.
+- **RELATIONSHIP-DRIVEN:** Thiết kế quan hệ cha–con và liên kết ngang theo nghiệp vụ.
+- **MODAL-AWARE:** Phân loại đúng màn hình độc lập và màn hình con được mở trong Modal.
+- **IMPLEMENTATION-DRIVEN:** Trực tiếp sửa code, không chỉ lập kế hoạch hoặc báo cáo.
+- **SEQUENTIAL EXECUTION:** Làm tuần tự trong một luồng, không để nhiều agent sửa đồng thời.
+- **EVIDENCE-BASED:** Chỉ báo cáo những gì đã kiểm tra và có bằng chứng.
+- **STRICT SCOPE CONTROL:** Tuyệt đối không sửa file ngoài phạm vi được phép.
 
-Toàn bộ công việc gồm sáu nhóm:
-
-1. Nghiên cứu và xác định nguồn chuẩn về domain, màn hình và thiết kế.
-2. Review hiện trạng implementation, phát hiện khoảng cách giữa code và đặc tả.
-3. Nghiên cứu lại hệ thống Navigation dựa trên navigation mẫu và toàn bộ hệ thống màn hình hiện tại.
-4. Khắc phục các vấn đề nền tảng dùng chung.
-5. Migrate và hoàn thiện từng màn hình theo SPEC đã chốt.
-6. Kiểm tra tích hợp, xác minh chất lượng và cập nhật checkpoint.
-
-## 1.1. Tiêu chuẩn ưu tiên
-
-Mỗi màn hình phải đáp ứng các yêu cầu:
-
-- Đúng domain và ý nghĩa nghiệp vụ.
-- Tuân thủ SPEC đã được phê duyệt của chính màn hình đó.
-- Giữ đúng bố cục và thành phần giao diện đã chốt.
-- Có hành vi tương tác đúng với đặc tả.
-- Có dữ liệu, kiểu dữ liệu và trạng thái phù hợp.
-- Có i18n tiếng Anh và tiếng Việt đúng quy ước.
-- Có route và khả năng truy cập phù hợp với Navigation.
-- Không có lỗi kỹ thuật được phát hiện trong phạm vi kiểm tra.
-- Có bằng chứng xác minh tương ứng với trạng thái báo cáo.
-
-**Không đánh đổi tính đúng đắn của domain hoặc thiết kế đã chốt để tăng tốc độ migrate hay đạt build PASS.**
+Không đánh đổi domain, SPEC hoặc chất lượng tích hợp để tăng tốc độ migration.
 
 ---
 
-# II. QUY ĐỊNH PHẠM VI THAY ĐỔI
+## II. PHẠM VI THAY ĐỔI
 
 Chỉ được tạo, sửa, đổi tên hoặc xóa file nằm trong:
 
-`.claude/screens/`
+`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens\`
 
-Có thể đọc tài liệu nguồn ở ngoài phạm vi này khi cần thiết để hiểu domain, SPEC, design system hoặc cấu trúc dự án, nhưng không được chỉnh sửa chúng.
+Được phép đọc tài liệu và mã nguồn ngoài phạm vi để nghiên cứu dependency, router, design system, domain và cấu trúc dự án, nhưng không được chỉnh sửa chúng.
 
 Không được thay đổi:
 
-- Mã nguồn ứng dụng bên ngoài `.claude/screens/`.
 - Domain artifacts nguồn.
 - SPEC nguồn nằm ngoài phạm vi.
-- Package manifest hoặc lockfile nằm ngoài phạm vi.
-- Cấu hình build, TypeScript, router hoặc các file khác nằm ngoài phạm vi.
-- Những thư mục khác của dự án chỉ để làm cho build thành công.
+- Mã nguồn ứng dụng bên ngoài `.claude/screens/`.
+- Package manifest, lockfile hoặc cấu hình build bên ngoài phạm vi.
+- Router, TypeScript configuration hoặc các file khác bên ngoài phạm vi.
+- Thư mục khác chỉ để làm cho build thành công.
 
-Nếu phát hiện lỗi cần sửa bên ngoài phạm vi:
+Nếu một lỗi phụ thuộc file ngoài phạm vi:
 
-1. Ghi rõ file, vị trí và bằng chứng lỗi.
-2. Xác định ảnh hưởng.
-3. Kiểm tra xem có phương án hợp lệ trong phạm vi cho phép hay không.
-4. Nếu không thể khắc phục an toàn, đánh dấu `BLOCKED_OUT_OF_SCOPE`.
+1. Ghi nhận file và vị trí.
+2. Nêu bằng chứng và ảnh hưởng.
+3. Kiểm tra phương án xử lý an toàn trong phạm vi.
+4. Nếu không thể xử lý hợp lệ, ghi `BLOCKED_OUT_OF_SCOPE`.
 5. Tiếp tục các công việc độc lập có thể thực hiện.
 
-Không âm thầm mở rộng phạm vi và không tự sửa file ngoài phạm vi để hoàn thành nhiệm vụ.
+Không được âm thầm mở rộng phạm vi hoặc tuyên bố đã sửa lỗi bên ngoài phạm vi.
 
 ---
 
-# III. BƯỚC 0 — KHẢO SÁT TOÀN BỘ NGUỒN CHUẨN VÀ HIỆN TRẠNG
+## III. BƯỚC 0 — KHẢO SÁT NGUỒN CHUẨN VÀ HIỆN TRẠNG
 
 Đây là bước đầu tiên bắt buộc.
 
-**Không bắt đầu code, không mặc định ScreenTemplate đang thiếu và không lấy checkpoint cũ làm sự thật trước khi khảo sát filesystem.**
+**Không bắt đầu code trước khi khảo sát filesystem thực tế. Không mặc định file hoặc component thiếu chỉ vì prompt cũ nói như vậy.**
 
-## 3.1. Khảo sát cấu trúc thực tế
+### 3.1. Khảo sát filesystem
 
-Xác định các thư mục và file thực tế bên trong `.claude/screens/`, bao gồm khi tồn tại:
+Tìm và xác minh các nguồn thực tế trong `.claude/screens/`, bao gồm:
 
-- Domain artifacts.
 - MATRIX hoặc danh mục màn hình.
+- Domain artifacts và tài liệu domain.
 - Các file `SPEC.md`.
 - HTML mock.
-- Design system hoặc screen design language.
+- Design system và `SCREEN_DESIGN_LANGUAGE.md` nếu tồn tại.
 - DTO, ALGO và tài liệu nghiệp vụ.
-- Router, layouts và shared components của prototype.
-- Checkpoint, migration plan và báo cáo cũ.
+- Prototype Vue.js hiện tại.
+- Router, layouts và shared components nằm trong phạm vi.
+- Checkpoint, migration plan và báo cáo trước đó.
+- Navigation mẫu và những file liên quan.
 
-Không tự đoán đường dẫn từ tên file hoặc prompt cũ.
+Không đoán đường dẫn từ tên file. Không coi danh sách màn hình trong prompt hoặc checkpoint cũ là danh sách đầy đủ.
 
-Phải tìm ra nguồn thực tế và ghi nhận vị trí của chúng.
+### 3.2. Xác định thứ tự ưu tiên nguồn chuẩn
 
-## 3.2. Nghiên cứu domain
+Áp dụng theo chức năng của từng nguồn:
 
-Đọc những domain artifacts có liên quan tới hệ thống màn hình, bao gồm:
+1. **Domain artifacts được phê duyệt:** định nghĩa khái niệm, quan hệ và quy tắc nghiệp vụ.
+2. **SPEC đã phê duyệt của màn hình:** định nghĩa giao diện, bố cục, thành phần và hành vi của màn hình.
+3. **DTO, ALGO và use case được xác nhận:** định nghĩa dữ liệu, phép tính và luồng xử lý.
+4. **Design system và Screen Design Language:** định nghĩa ngôn ngữ trình bày và quy ước UI.
+5. **HTML mock và Vue implementation hiện tại:** nguồn đối chiếu về giao diện, cấu trúc và hành vi đang có.
+6. **Checkpoint và báo cáo cũ:** chỉ là thông tin tham khảo, phải xác minh lại.
+
+Nếu các nguồn mâu thuẫn, không tự ý chọn cách triển khai thuận tiện nhất. Ghi rõ mâu thuẫn, xác định nguồn có thẩm quyền đối với nội dung đó và đánh dấu `SOURCE_CONFLICT` khi chưa thể kết luận.
+
+### 3.3. Nghiên cứu domain
+
+Đọc những domain artifacts có liên quan:
 
 - Bounded context.
 - Entity, Value Object và Aggregate.
-- Quan hệ giữa các khái niệm nghiệp vụ.
+- Quan hệ giữa các đối tượng nghiệp vụ.
 - Business rules và trạng thái hợp lệ.
-- DTO và ALGO.
+- DTO, ALGO và use case.
 - Công thức tài chính đã được xác nhận.
-- Thuật ngữ tài chính và quy tắc tính toán.
-- Các nguồn tham chiếu nghiệp vụ được dự án công nhận.
+- Thuật ngữ tài chính.
+- Những khoảng trống hoặc khái niệm chưa được xác định.
 
-Mục đích là hiểu ý nghĩa thực sự của màn hình trước khi triển khai giao diện.
+Không suy ra nghiệp vụ chỉ từ HTML mock hoặc giao diện hiện tại. Không tự tạo công thức, API, DTO, quan hệ dữ liệu hoặc business rules.
 
-Không tự tạo nghiệp vụ, quy tắc, công thức, API hoặc quan hệ dữ liệu chỉ vì HTML mock đang thể hiện một cách xử lý nào đó.
+Khi thiếu căn cứ, sử dụng `UNKNOWN`, `DOMAIN_GAP` hoặc `SOURCE_CONFLICT` phù hợp. Không biến suy luận thành sự thật đã được phê duyệt.
 
-Nếu phát hiện domain gap, ghi rõ nội dung chưa được xác định. Không tự coi một suy luận là domain đã được phê duyệt.
+### 3.4. Đọc SPEC của từng màn hình
 
-## 3.3. Nghiên cứu SPEC của từng màn hình
+Với mỗi Screen ID và variant, xác định:
 
-Tìm và đọc SPEC tương ứng với từng screen ID và variant.
-
-SPEC đã được phê duyệt là nguồn chuẩn trực tiếp cho việc triển khai màn hình đó.
-
-Phải xác định:
-
-- Screen ID và variant.
 - Mục đích nghiệp vụ.
-- Domain và bounded context liên quan.
-- Các vùng giao diện và thứ tự hiển thị.
-- Layout, wireframe và thành phần đã chốt.
+- Bounded context và domain references.
+- Vai trò của màn hình.
+- Layout, wireframe và thứ tự các vùng.
+- KPI, bảng, cột, bộ lọc, form.
 - Tabs và nested tabs.
-- KPI, bảng, cột, bộ lọc và biểu mẫu.
-- Dialog, drawer, picker và menu.
+- Modal, Drawer, Dialog, Picker và menu.
 - Hành vi tương tác.
 - Trạng thái loading, empty, error, success và validation.
-- DTO, ALGO hoặc domain references.
-- i18n và thuật ngữ hiển thị.
-- Những phần còn thiếu hoặc chưa được xác định.
+- DTO, ALGO và dữ liệu đầu vào/đầu ra.
+- i18n và thuật ngữ.
+- Quan hệ với các màn hình khác nếu được đặc tả.
 
-Không chỉ kiểm tra file có tồn tại. Phải đọc nội dung và sử dụng nó trong quá trình triển khai.
+Phải đọc nội dung SPEC thực tế, không chỉ xác minh file tồn tại.
 
-Nếu SPEC có wireframe hoặc mô tả bố cục chi tiết, phải giữ đúng cấu trúc đó. Không thay bằng layout tự thiết kế.
+Nếu SPEC thiếu hoặc chưa đủ căn cứ, ghi `BLOCKED_SOURCE_GAP` cho phần liên quan và tiếp tục những màn hình khác đủ nguồn. Không tự thiết kế để lấp khoảng trống.
 
-Nếu thiếu SPEC, ghi nhận `BLOCKED_SOURCE_GAP` cho màn hình đó và tiếp tục các màn hình khác đã có đủ nguồn chuẩn.
+### 3.5. Lập bản đồ nguồn
 
-## 3.4. Nghiên cứu design system
-
-Xác định tài liệu chuẩn về:
-
-- Layout và phân vùng giao diện.
-- Sidebar, header, breadcrumb và page title.
-- Grid, spacing, typography và màu sắc.
-- Tables, KPI, forms và controls.
-- Tabs, dialogs, drawers và trạng thái tương tác.
-- Responsive behavior.
-- Quy ước component dùng chung.
-- i18n.
-
-Không tạo một design system mới nếu dự án đã có nguồn chuẩn.
-
-## 3.5. Tạo bản đồ nguồn chuẩn
-
-Tạo tài liệu khảo sát bên trong phạm vi được phép, hoặc cập nhật tài liệu khảo sát hiện có.
-
-Ghi lại:
+Tạo hoặc cập nhật tài liệu khảo sát trong phạm vi được phép, ghi:
 
 | Hạng mục | Nội dung |
 |---|---|
-| Screen ID | Mã màn hình và variant |
-| SPEC | Đường dẫn SPEC thực tế |
-| Domain source | Nguồn domain liên quan |
-| HTML source | File HTML mock |
-| Current Vue | File Vue hiện tại |
-| ViewModel | File TypeScript hiện tại |
-| Styles | File CSS hiện tại |
-| Route | Route hiện tại |
+| Screen ID/variant | Mã và biến thể thực tế |
+| SPEC | Đường dẫn đã xác minh |
+| Domain | Nguồn domain liên quan |
+| HTML | File mock |
+| Vue | Component hiện tại |
+| ViewModel | File TypeScript |
+| CSS | File style |
+| Route | Route thực tế |
 | Navigation | Nhóm menu hiện tại |
-| Dependencies | Layout và shared components |
-| Gaps | Các lỗi hoặc khoảng trống đã xác minh |
-| Status | Trạng thái triển khai thực tế |
+| Relationships | Màn hình cha, con và liên kết ngang |
+| UI presentation | Trang, Modal, Drawer, Tab hoặc hình thức khác |
+| Gaps | Lỗi và khoảng trống đã xác minh |
+| Status | Trạng thái thực tế |
 
-Không điền thông tin chưa được xác minh.
+Không điền dữ liệu phỏng đoán.
 
 ---
 
-# IV. BƯỚC 1 — REVIEW TOÀN BỘ HIỆN TRẠNG
+## IV. BƯỚC 1 — REVIEW TOÀN BỘ IMPLEMENTATION
 
-Không tin máy móc vào các trạng thái `PASS`, `DONE`, `COMPLETED` hoặc `IN PROGRESS` trong checkpoint cũ.
+Không tin máy móc vào các trạng thái `PASS`, `DONE`, `COMPLETED` hoặc `IN_PROGRESS` trong checkpoint cũ.
 
-Phải kiểm tra lại bằng code và kết quả thực tế.
+### 4.1. Review từng màn hình
 
-## 4.1. Review từng màn hình
+Đối chiếu:
 
-Với mỗi màn hình:
+1. SPEC.
+2. Domain references.
+3. HTML mock.
+4. Vue template.
+5. ViewModel TypeScript.
+6. CSS.
+7. Shared components.
+8. Route và Navigation.
+9. i18n.
+10. Hành vi tương tác và trạng thái dữ liệu.
 
-1. Đọc SPEC.
-2. Đọc domain references.
-3. Đọc HTML mock.
-4. Đọc code Vue, TypeScript và CSS hiện tại.
-5. Kiểm tra route và Navigation.
-6. So sánh implementation với thiết kế đã chốt.
-7. Kiểm tra các chức năng được mô tả.
-8. Ghi nhận lỗi và khoảng cách thực tế.
+Phân biệt rõ các điều kiện:
 
-Phân biệt rõ:
+- File tồn tại.
+- Giao diện đã triển khai.
+- Chức năng đã triển khai.
+- Route hoạt động.
+- Quan hệ màn hình đã được xác định.
+- Domain và SPEC đã được đối chiếu.
+- i18n đã được kiểm tra.
+- Build đã chạy thành công.
+- Giao diện render thực tế đã được kiểm tra.
+- Tương tác đã được kiểm tra.
 
-- Có file.
-- Có giao diện.
-- Có chức năng.
-- Có route.
-- Đã đối chiếu domain.
-- Đã đối chiếu SPEC.
-- Đã kiểm tra i18n.
-- Đã build.
-- Đã kiểm tra giao diện thực tế.
-- Đã kiểm tra tương tác.
+Không dùng một điều kiện thay cho tất cả điều kiện còn lại.
 
-Các điều kiện này không đồng nghĩa với nhau.
+### 4.2. Phân loại lỗi
 
-## 4.2. Phân loại lỗi
-
-Sử dụng các nhóm lỗi:
+Sử dụng các nhóm:
 
 - `DOMAIN_MISMATCH`
 - `SPEC_MISMATCH`
@@ -247,369 +220,410 @@ Sử dụng các nhóm lỗi:
 - `IMPORT_ERROR`
 - `ROUTE_ERROR`
 - `NAVIGATION_ERROR`
+- `SCREEN_RELATIONSHIP_ERROR`
+- `MODAL_INTEGRATION_ERROR`
 - `SHARED_COMPONENT_ERROR`
 - `BUILD_ERROR`
 - `SOURCE_GAP`
+- `SOURCE_CONFLICT`
 - `OUT_OF_SCOPE_BLOCKER`
 
-Mỗi lỗi phải có bằng chứng cụ thể: file, component, route, thành phần giao diện, hành vi sai hoặc kết quả kiểm tra.
+Mỗi lỗi phải có bằng chứng: file, vị trí, route, component, thành phần giao diện, hành vi sai hoặc kết quả kiểm tra.
 
 Không ghi nhận xét chung chung như “cần cải thiện giao diện” mà không chỉ ra sai lệch so với SPEC.
 
-## 4.3. Trạng thái thực tế
+### 4.3. Trạng thái
 
 - `NOT_STARTED`: Chưa triển khai.
 - `IN_PROGRESS`: Đang triển khai.
-- `BLOCKED`: Có blocker chưa giải quyết.
 - `IMPLEMENTED`: Đã code nhưng chưa hoàn tất xác minh.
-- `VERIFIED`: Đã hoàn thành các điều kiện nghiệm thu áp dụng và có bằng chứng.
+- `BLOCKED`: Có blocker chưa giải quyết.
+- `VERIFIED`: Đã đáp ứng các điều kiện nghiệm thu áp dụng và có bằng chứng.
 
-Không dùng `VERIFIED` cho một màn hình chỉ vì build thành công.
+Không sử dụng `VERIFIED` chỉ vì component tồn tại hoặc build thành công.
 
 ---
 
-# V. BƯỚC 2 — NGHIÊN CỨU VÀ TÁI THIẾT KẾ NAVIGATION
+## V. BƯỚC 2 — THIẾT KẾ MẠNG LƯỚI MÀN HÌNH THEO NGHIỆP VỤ
 
-Đây là một hạng mục bắt buộc và độc lập trong migration.
+Đây là yêu cầu kiến trúc cốt lõi.
 
-Ứng dụng hiện có một Navigation mẫu của Finora. Navigation mẫu là điểm xuất phát về giao diện và component, không mặc nhiên là cấu trúc điều hướng nghiệp vụ cuối cùng.
+**Không xem toàn bộ màn hình là những trang độc lập. Không đưa tất cả Screen ID lên Navigation. Phải xác định người dùng đang ở đâu, đang thao tác với đối tượng nào và bước nghiệp vụ tiếp theo hợp lý là gì.**
 
-**Yêu cầu không chỉ đổi tên menu hoặc icon. Phải nghiên cứu lại toàn bộ hệ thống màn hình và tái cấu trúc Navigation cho phù hợp với ứng dụng hiện tại.**
+### 5.1. Xây dựng hai mô hình liên kết
 
-## 5.1. Nguồn chuẩn để thiết kế Navigation
+Phải xây dựng đồng thời:
 
-Sử dụng:
+**A. Cây phân cấp màn hình**
 
-1. Domain artifacts để hiểu các lĩnh vực nghiệp vụ và bounded context.
-2. MATRIX hoặc danh mục màn hình chuẩn để xác định đầy đủ các screen ID và variant.
-3. SPEC từng màn hình để hiểu mục đích và chức năng thực tế.
-4. DTO, ALGO và các tài liệu liên quan khi cần xác định ranh giới chức năng.
-5. Navigation mẫu để tái sử dụng các thành phần giao diện phù hợp.
-6. Router và code hiện tại để hiểu cấu trúc đường dẫn thực tế.
+Thể hiện phân hệ, điểm vào, màn hình cha và các cấp màn hình con.
 
-Không sử dụng Navigation mẫu làm căn cứ duy nhất để quyết định các nhóm nghiệp vụ.
+**B. Đồ thị liên kết nghiệp vụ**
 
-Không suy ra cấu trúc domain từ cây thư mục Vue.
+Thể hiện các liên kết ngang giữa những màn hình có quan hệ dữ liệu hoặc workflow, kể cả khi chúng thuộc các phân hệ khác nhau.
 
-## 5.2. Khảo sát Navigation hiện tại
+Không ép toàn bộ hệ thống vào một cây duy nhất nếu một màn hình có nhiều điểm truy cập hợp lệ.
 
-Xác minh:
+Không tạo bản sao màn hình chỉ vì nó được mở từ nhiều nơi.
 
-- Nơi khai báo menu.
-- Cấu trúc menu cấp một, cấp hai và cấp ba.
-- Label, icon và route.
-- Active state.
-- Expand/collapse.
-- Responsive behavior.
-- Breadcrumb và page title.
-- Các route đang được đăng ký.
-- Những màn hình có code nhưng chưa thể truy cập.
-- Những mục menu trùng lặp hoặc trỏ sai route.
-- Các variant và cách điều hướng giữa chúng.
+### 5.2. Phân loại vai trò từng màn hình
 
-Không mặc định code hiện tại đúng chỉ vì menu đang render.
+Mỗi màn hình phải được phân loại theo bằng chứng thực tế:
 
-## 5.3. Lập bản đồ màn hình và Navigation
+- Điểm vào cấp cao.
+- Trang tổng quan.
+- Trang danh sách hoặc tìm kiếm.
+- Trang chi tiết đối tượng.
+- Trang tạo hoặc chỉnh sửa.
+- Trang phân tích.
+- Màn hình tác vụ con.
+- Nội dung Modal.
+- Nội dung Drawer hoặc Dialog.
+- Tab hoặc vùng nội dung thuộc màn hình khác.
+- Màn hình hỗ trợ hoặc cấu hình.
 
-Tạo bảng ánh xạ toàn bộ màn hình đã xác định:
+Một màn hình có thể có nhiều vai trò trình bày nếu có yêu cầu thực tế, nhưng không được tự ý tạo nhiều bản triển khai trùng logic.
 
-| Screen ID | Domain/context | Chức năng theo SPEC | Nhóm navigation | Route hiện tại | Route dự kiến |
+### 5.3. Lập quan hệ cho từng màn hình
+
+Ghi rõ:
+
+- Screen ID và tên màn hình.
+- Bounded context.
+- Vai trò nghiệp vụ.
+- Màn hình cha hoặc các điểm truy cập.
+- Màn hình con.
+- Liên kết ngang.
+- Hành động kích hoạt điều hướng.
+- Hình thức trình bày đích.
+- Dữ liệu hoặc định danh cần truyền.
+- Kết quả cần trả về màn hình cha nếu có.
+- Điều kiện mở và quyền truy cập nếu được xác định.
+- Căn cứ từ SPEC, domain hoặc code.
+- Trạng thái triển khai và xác minh.
+
+Không xác định quan hệ chỉ dựa trên ID, tên file, hậu tố variant hoặc vị trí thư mục.
+
+### 5.4. Ví dụ về luồng nghiệp vụ
+
+Các ví dụ dưới đây chỉ minh họa phương pháp tư duy, không phải sự thật đã được xác nhận của dự án:
+
+- Danh mục đầu tư → Danh sách vị thế → Chi tiết vị thế → Giao dịch liên quan.
+- Danh mục đầu tư → Phân bổ tài sản → Nhóm tài sản → Thành phần thuộc nhóm.
+- Giao dịch → Danh sách giao dịch → Chi tiết giao dịch → Đối tượng tài chính liên quan.
+
+Agent phải nghiên cứu domain và SPEC để xác định các luồng thực tế, không được tạo màn hình hoặc quan hệ mới chỉ vì ví dụ minh họa.
+
+### 5.5. Mọi liên kết phải có hành vi thực
+
+Khi người dùng click một mục, hàng dữ liệu, nút hoặc tab:
+
+- Mở đúng nội dung đích.
+- Truyền đúng ngữ cảnh cần thiết.
+- Cập nhật giao diện đúng.
+- Giữ trạng thái màn hình cha khi hợp lý.
+- Xử lý loading, lỗi hoặc dữ liệu không tồn tại theo yêu cầu.
+- Không chỉ thay đổi URL mà nội dung vẫn giữ nguyên.
+- Không để các nút hoặc mục điều hướng chỉ có hình thức.
+
+---
+
+## VI. BƯỚC 3 — TÁI THIẾT KẾ NAVIGATION
+
+Navigation mẫu Finora là nguồn tham khảo để tái sử dụng UI và hành vi phù hợp, không phải cấu trúc nghiệp vụ cuối cùng.
+
+### 6.1. Nguyên tắc
+
+- Navigation chính chứa các phân hệ hoặc điểm vào nghiệp vụ cấp cao.
+- Mục menu được nhóm theo chức năng nghiệp vụ đã xác minh.
+- Màn hình con được mở từ màn hình cha, bảng dữ liệu, thao tác nghiệp vụ, tab hoặc liên kết phù hợp.
+- Chỉ đưa màn hình con lên Navigation trực tiếp khi có lý do sử dụng thực tế và phù hợp với thiết kế.
+- Không đưa tất cả Screen ID vào một menu phẳng.
+- Không tạo quá nhiều cấp menu.
+- Không tạo nhóm nghiệp vụ chỉ dựa trên tên thư mục.
+- Không bỏ chức năng chỉ vì Navigation mẫu chưa có mục tương ứng.
+
+### 6.2. Khảo sát và lập bản đồ
+
+Xác minh cấu trúc menu, route, label, icon, active state, expand/collapse, breadcrumb và page title hiện tại.
+
+Lập bảng:
+
+| Screen ID | Domain/context | Vai trò | Điểm truy cập | Nhóm Navigation | Route hoặc cơ chế mở |
 |---|---|---|---|---|---|
 
-Phân nhóm dựa trên chức năng nghiệp vụ chính và cách người dùng sử dụng hệ thống.
+Phân biệt màn hình cần truy cập trực tiếp với màn hình được mở trong workflow hoặc Modal.
 
-Các màn hình thuộc những context khác nhau có thể nằm gần nhau trong một quy trình công việc, nhưng không được vì vậy mà gộp các bounded context thành một domain duy nhất.
+### 6.3. Triển khai
 
-Mỗi màn hình phải có cách truy cập hợp lý. Tuy nhiên, không bắt buộc tất cả màn hình đều là mục menu trực tiếp.
+- Tái sử dụng component Navigation hiện có nếu phù hợp.
+- Đồng bộ menu và route.
+- Bảo đảm các mục menu được phê duyệt mở đúng màn hình.
+- Kiểm tra active state, expand/collapse, breadcrumb và page title.
+- Hỗ trợ locale `en` và `vi`.
+- Không làm hỏng responsive layout.
+- Không sửa router ngoài phạm vi cho phép.
 
-Đối với màn hình được mở từ một workflow, dialog hoặc thao tác cụ thể, hãy giữ đúng mô hình truy cập phù hợp với SPEC.
+Nếu router nằm ngoài phạm vi và không thể tích hợp hợp lệ, ghi blocker thay vì tự sửa.
 
-Nếu chưa xác định được mục đích của một màn hình, không tự ý phân nhóm.
+### 6.4. Tiêu đề và breadcrumb
 
-## 5.4. Thiết kế cấu trúc Navigation mới
-
-Xác định:
-
-- Nhóm navigation cấp cao.
-- Các mục con.
-- Thứ tự hiển thị.
-- Label tiếng Anh và tiếng Việt.
-- Icon theo quy ước hiện có.
-- Route thực tế.
-- Quan hệ giữa menu, breadcrumb và page title.
-- Cách thể hiện variant.
-- Các màn hình cần truy cập trực tiếp.
-- Các màn hình chỉ cần truy cập qua workflow.
-
-Không tạo menu phẳng chứa toàn bộ screen ID.
-
-Không tạo quá nhiều cấp điều hướng.
-
-Không thêm nhóm nghiệp vụ không có căn cứ.
-
-Không loại bỏ chức năng chỉ vì nó không phù hợp với menu mẫu.
-
-## 5.5. Triển khai Navigation
-
-Sau khi hoàn thành nghiên cứu và bản đồ ánh xạ:
-
-- Tái sử dụng Navigation mẫu khi phù hợp.
-- Cập nhật cấu trúc nhóm và menu.
-- Đồng bộ menu với router.
-- Đảm bảo mọi mục menu được phê duyệt trỏ tới route hợp lệ.
-- Kiểm tra active state và expand/collapse.
-- Đồng bộ breadcrumb và page title.
-- Đảm bảo i18n tiếng Anh và tiếng Việt.
-- Giữ responsive behavior hiện có nếu phù hợp.
-- Không làm hỏng các màn hình đã hoạt động.
-- Không sửa file ngoài phạm vi cho phép.
-
-Nếu router phụ thuộc vào file bên ngoài phạm vi, ghi nhận blocker thay vì tự ý sửa.
-
-## 5.6. Kiểm tra Navigation
-
-Phải kiểm tra:
-
-- Nhóm menu phù hợp với hệ thống chức năng.
-- Không bỏ sót màn hình cần có lối truy cập.
-- Không có route menu bị sai hoặc không tồn tại.
-- Click menu thực sự mở đúng màn hình.
-- Active state đúng khi chuyển route.
-- Breadcrumb và page title đúng.
-- Variant không bị ánh xạ nhầm.
-- Locale `en` và `vi` chính xác.
-- Navigation không phá vỡ layout theo SPEC.
-
-Đối chiếu danh sách màn hình chuẩn với danh sách route và menu. Phân biệt màn hình cần xuất hiện trực tiếp trong Navigation với màn hình được mở qua một workflow.
-
-**Không chấp nhận kết quả chỉ đổi label, icon hoặc màu sắc của Navigation mẫu.**
+- Tiêu đề trình duyệt phải phản ánh tên màn hình hiện tại và locale.
+- Khi chuyển màn hình, tiêu đề phải cập nhật theo nội dung thực sự đang mở.
+- Breadcrumb phải phản ánh đường đi hợp lý trong hệ thống, không chỉ ghép `Home` với Screen ID.
+- Không hiển thị lặp lại page title, Screen ID hoặc breadcrumb kỹ thuật trong phần nội dung nếu chúng đã được xử lý ở vùng điều hướng chung và không được SPEC yêu cầu.
+- Không xóa metadata hoặc định danh cần thiết ở những nơi khác.
 
 ---
 
-# VI. BƯỚC 3 — SỬA NỀN TẢNG DÙNG CHUNG
+## VII. BƯỚC 4 — KIẾN TRÚC MODAL DÙNG CHUNG
 
-Chỉ thực hiện sau khi đã khảo sát và xác định các vấn đề thực tế.
+Phải xây dựng hoặc hoàn thiện cơ chế Modal dùng chung để những tính năng được xác định là tác vụ con có thể mở đúng nội dung trong ngữ cảnh màn hình cha.
 
-## 6.1. Kiểm tra ScreenTemplate.vue
+Không được mặc định tất cả màn hình con đều là Modal. Cũng không được mặc định mọi variant `.b` là Modal.
 
-Prompt cũ cho rằng `ScreenTemplate.vue` bị thiếu và gây lỗi import. Phải xác minh lại.
+### 7.1. Kiểm kê trước khi tạo
 
-Kiểm tra:
+Kiểm tra các Modal, Dialog, Drawer và shared components hiện có.
 
-- File có thực sự tồn tại không.
-- Import có đúng đường dẫn không.
-- Những màn hình nào đang sử dụng.
-- `AppSidebar.vue` và `AppHeader.vue` có tồn tại không.
-- Props, slots và event.
-- Layout hiện có.
-- Những lỗi build thực tế liên quan.
+Nếu đã có component phù hợp, ưu tiên tái sử dụng hoặc sửa tại nguồn. Không tạo một cơ chế Modal thứ hai chỉ vì tên component khác nhau.
 
-Nếu component thực sự thiếu và cần thiết, tạo:
+Nếu chưa có, xây dựng component Modal dùng chung trong phạm vi cho phép.
 
-`prototype/src/views/screens/ScreenTemplate.vue`
+### 7.2. Trách nhiệm của Modal dùng chung
 
-Trước khi tạo, phải kiểm tra các layout và component hiện có để tránh trùng chức năng.
+Component Modal quản lý:
 
-## 6.2. Yêu cầu đối với ScreenTemplate
+- Trạng thái mở và đóng.
+- Tiêu đề và i18n.
+- Kích thước, bố cục và vùng cuộn.
+- Hiển thị nội dung component tương ứng.
+- Truyền dữ liệu đầu vào.
+- Sự kiện xác nhận, hoàn tất, lưu và hủy.
+- Kết quả trả về màn hình cha.
+- Loading, error và validation khi cần.
+- Khả năng đóng và xử lý bàn phím phù hợp.
+- Responsive behavior và khả năng truy cập.
+- Dọn dẹp trạng thái khi đóng hoặc thay đổi nội dung.
 
-Nếu cần tạo, component phải:
+Modal dùng chung chỉ chịu trách nhiệm về khung và cơ chế tích hợp. Nghiệp vụ riêng vẫn nằm trong component nội dung tương ứng.
 
-- Sử dụng layout theo design system.
-- Hỗ trợ slot cho nội dung màn hình.
-- Có props với kiểu dữ liệu rõ ràng.
-- Không hardcode screen ID hoặc tiêu đề của một màn hình cụ thể.
-- Không tạo breadcrumb, header, sidebar hoặc badge trùng với thành phần đã render ở nơi khác.
-- Không áp đặt một layout chung lên những màn hình có layout khác biệt đã được SPEC phê duyệt.
-- Không chứa nghiệp vụ riêng của từng screen.
+Không tạo một Modal khổng lồ chứa hàng loạt điều kiện nghiệp vụ riêng của từng màn hình.
 
-## 6.3. Kiểm tra shared components
+### 7.3. Cách mở Modal
 
-Kiểm tra các component đang thực sự tồn tại và được sử dụng, ví dụ:
+Khi một tính năng được xác định là Modal:
 
-- `AppSidebar.vue`
-- `AppHeader.vue`
-- `AppFooter.vue`
-- `FinoraTable.vue`
-- `FinoraMetrics.vue`
-- Các component UI khác.
+1. Người dùng thực hiện đúng hành động trên màn hình cha.
+2. Cơ chế điều phối mở đúng component nội dung.
+3. Nội dung nhận dữ liệu và ngữ cảnh cần thiết.
+4. Người dùng thực hiện tác vụ.
+5. Kết quả được trả về màn hình cha theo hợp đồng đã xác định.
+6. Màn hình cha cập nhật khi cần.
+7. Modal đóng hoặc giữ mở theo kết quả và quy tắc nghiệp vụ.
 
-Không mặc định các component trên đều thiếu hoặc đều cần sửa.
+Không mở Modal rỗng, sai tiêu đề, sai nội dung hoặc thiếu handler.
 
-Nếu một component dùng chung gây lỗi trên nhiều màn hình, ưu tiên sửa tại nguồn trong phạm vi cho phép thay vì thêm workaround riêng cho từng screen.
+Không tạo route hoặc mục Navigation riêng chỉ để truy cập một tác vụ đã được xác định là Modal.
 
-## 6.4. Build baseline
+### 7.4. Ví dụ ACC001.b
 
-Trước khi sửa hàng loạt:
+`ACC001 → click tính năng → Modal hiển thị nội dung ACC001.b → xác nhận hoặc hủy → trả kết quả về ACC001`
 
-1. Xác định script build thực tế.
-2. Chạy kiểm tra trong môi trường hiện có.
-3. Ghi lại kết quả.
-4. Phân loại lỗi nền tảng và lỗi riêng của từng screen.
-5. Ghi nhận vào checkpoint.
+Đây là ví dụ minh họa yêu cầu tích hợp, không phải xác nhận vai trò thực tế của `ACC001.b`.
 
-Không sửa cấu hình ngoài phạm vi để che giấu lỗi.
+Agent phải đọc SPEC, domain và code để xác minh:
+
+- `ACC001.b` thực sự là gì.
+- Có phải Modal hay không.
+- Màn hình cha nào được phép mở.
+- Dữ liệu đầu vào cần truyền.
+- Kết quả đầu ra.
+- Hành vi khi xác nhận, hủy hoặc xảy ra lỗi.
+
+**Không dùng hậu tố `.a`, `.b`, `.c`, `.d` để tự động quyết định hình thức trình bày.** Chỉ áp dụng quy ước variant khi đã xác minh quy ước dự án và đối chiếu với SPEC.
+
+### 7.5. Khi nào không dùng Modal
+
+Dùng trang độc lập khi cần một route riêng, điều hướng trực tiếp hoặc một không gian làm việc đầy đủ theo thiết kế.
+
+Dùng Tab khi các nội dung thuộc cùng ngữ cảnh và SPEC yêu cầu chuyển đổi trong một màn hình.
+
+Dùng Drawer hoặc Dialog khi phù hợp với nhiệm vụ và đặc tả.
+
+Không nhồi một workflow phức tạp vào Modal nếu điều đó trái với SPEC hoặc làm mất ngữ cảnh thao tác.
+
+Nếu cùng một nội dung thực sự cần được truy cập dưới cả dạng trang độc lập và Modal, chỉ dùng chung logic/component khi phù hợp, tránh nhân đôi nghiệp vụ.
+
+### 7.6. Kiểm thử Modal
+
+Kiểm tra thực tế:
+
+- Mở đúng nội dung từ đúng màn hình cha.
+- Truyền đúng dữ liệu.
+- Tiêu đề và locale chính xác.
+- Xác nhận và hủy đúng hành vi.
+- Validation và lỗi được giữ đúng.
+- Màn hình cha được cập nhật đúng.
+- Trạng thái màn hình cha không bị mất ngoài ý muốn.
+- Mở lại Modal không giữ dữ liệu cũ sai quy tắc.
+- Không có Modal chồng lấp ngoài thiết kế.
+- Không có sự kiện hoặc thao tác không hoạt động.
+- Không làm hỏng router và các luồng khác.
 
 ---
 
-# VII. BƯỚC 4 — MIGRATION THEO TỪNG SCREEN
+## VIII. BƯỚC 5 — ỔN ĐỊNH SHARED FOUNDATION
 
-Mọi màn hình phải được triển khai theo cùng một quy trình nhưng dựa trên SPEC riêng.
+Chỉ sửa những vấn đề đã xác minh.
 
-Không copy màn hình khác rồi chỉ đổi tiêu đề và dữ liệu.
+### 8.1. ScreenTemplate
 
-## 7.1. Đọc nguồn trước khi code
+Kiểm tra `ScreenTemplate.vue` có thực sự tồn tại, đang được dùng ở đâu và có lỗi gì.
 
-Với mỗi màn hình:
+Nếu cần tạo hoặc sửa, phải:
 
-1. Đọc SPEC.
-2. Đọc domain references.
-3. Đọc HTML mock.
-4. Đọc code hiện tại.
-5. Đối chiếu Navigation và route.
-6. Lập danh sách các thành phần và chức năng phải triển khai.
-7. Xác định các khoảng trống hoặc mâu thuẫn.
+- Tái sử dụng layout và design system hiện có.
+- Hỗ trợ slot hoặc cơ chế truyền nội dung phù hợp.
+- Khai báo props, event và kiểu dữ liệu rõ ràng.
+- Không hardcode Screen ID hoặc title riêng.
+- Không tạo sidebar, header, breadcrumb hoặc page title trùng lặp.
+- Không ép mọi màn hình dùng một layout nếu SPEC quy định khác.
+- Không chứa nghiệp vụ riêng của từng màn hình.
 
-Nếu thiếu nguồn chuẩn, ghi nhận blocker. Không tự suy diễn để lấp chỗ trống.
+Không mặc định `ScreenTemplate.vue` đang thiếu.
 
-## 7.2. Implementation mapping
+### 8.2. Shared components
 
-Tạo bảng đối chiếu những thành phần thực sự có trong SPEC:
+Kiểm tra các component thực tế đang có, bao gồm Navigation, header, table, metrics, form controls, Modal, Drawer và các UI primitives khác.
 
-| Thành phần SPEC | Implementation | Nguồn dữ liệu | Điều kiện xác minh |
-|---|---|---|---|
-| Layout | Vue template và CSS | SPEC/design system | Đúng bố cục |
-| KPI | Component phù hợp | DTO/domain | Giá trị và trạng thái |
-| Table | Component bảng | DTO hoặc mock minh bạch | Cột, sort, filter, pagination |
-| Tabs | Vue state/template | SPEC | Nội dung đổi đúng |
-| Forms | Form controls | DTO/domain | Validation và submit |
-| Dialog/drawer | Component tương ứng | SPEC | Mở, đóng và nội dung |
-| Loading/empty/error | State và template | Quy tắc hiện có | Render đúng điều kiện |
-| i18n | Translation keys | Quy ước dự án | Đúng ngôn ngữ |
+Ưu tiên sửa lỗi dùng chung tại nguồn. Không thêm workaround riêng cho từng màn hình nếu nguyên nhân thực sự nằm ở shared component.
 
-Không tạo chức năng không có căn cứ trong SPEC.
+Không tạo component trùng chức năng.
 
-## 7.3. ViewModel — TypeScript
+### 8.3. Build baseline
 
-File ViewModel quản lý state, kiểu dữ liệu và logic trình bày.
+1. Xác định script build và kiểm tra hiện có.
+2. Chạy trong môi trường hiện tại.
+3. Ghi lại kết quả và lỗi.
+4. Phân biệt lỗi nền tảng với lỗi từng màn hình.
+5. Lưu kết quả vào checkpoint.
 
-Yêu cầu:
+Nếu công cụ hoặc dependency không khả dụng, ghi rõ. Không tự tuyên bố build thành công.
+
+---
+
+## IX. BƯỚC 6 — MIGRATION TỪNG MÀN HÌNH
+
+Thực hiện tuần tự từng màn hình trong một luồng, không cho nhiều agent sửa đồng thời shared components hoặc cùng screen.
+
+### 9.1. Quy trình cho mỗi màn hình
+
+1. Đọc SPEC và domain references.
+2. Đọc HTML mock.
+3. Đọc Vue, TypeScript và CSS hiện tại.
+4. Xác định vai trò, quan hệ màn hình và hình thức trình bày.
+5. Đối chiếu Navigation, route và các điểm truy cập.
+6. Lập danh sách sai lệch so với SPEC.
+7. Triển khai phần còn thiếu.
+8. Kiểm tra i18n.
+9. Kiểm tra tương tác và trạng thái.
+10. Kiểm tra tích hợp với màn hình cha, con và shared components.
+11. Chạy các kiểm tra kỹ thuật phù hợp.
+12. Cập nhật checkpoint bằng bằng chứng.
+13. Chuyển sang màn hình tiếp theo.
+
+Không copy một màn hình khác rồi chỉ thay tiêu đề và dữ liệu.
+
+### 9.2. Giữ nguyên thiết kế đã phê duyệt
+
+- SPEC là chuẩn triển khai giao diện.
+- HTML mock là nguồn đối chiếu và tham khảo implementation.
+- Nếu HTML mock khác SPEC, ưu tiên SPEC đã được phê duyệt.
+- Không tự đổi thứ tự các vùng.
+- Không bỏ KPI, bảng, bộ lọc, tab hoặc hành vi đã đặc tả.
+- Không thay bảng bằng card chỉ vì tiện triển khai.
+- Không tự thêm chức năng nghiệp vụ.
+- Không làm giao diện sơ sài để đánh dấu hoàn thành.
+
+Nếu SPEC và domain mâu thuẫn, ghi nhận và xử lý theo quy tắc source conflict; không tự giải quyết bằng cách bịa nghiệp vụ.
+
+### 9.3. ViewModel — TypeScript
 
 - Khai báo kiểu dữ liệu rõ ràng cho biến, tham số, props, state, mock data, event và kiểu trả về.
 - Tái sử dụng domain model và DTO phù hợp.
-- Không tự tạo domain model mới để tiện cho UI.
-- Không trình bày dữ liệu mock như dữ liệu backend thực.
-- Không bịa công thức tài chính hoặc quy tắc nghiệp vụ.
-- Phân biệt rõ dữ liệu thực, dữ liệu mẫu và dữ liệu chưa xác minh.
-- Không đặt nghiệp vụ phức tạp trực tiếp trong template.
+- Không tự tạo domain model chỉ để thuận tiện cho UI.
+- Không bịa công thức hoặc quy tắc nghiệp vụ.
+- Phân biệt rõ dữ liệu thực, dữ liệu mock và dữ liệu chưa xác minh.
+- Không trình bày mock data như dữ liệu backend thực.
+- Không đặt logic phức tạp trong template.
 - Không dùng `@ts-ignore`.
 - Không tắt `strict`.
-- Chỉ dùng `any` tường minh khi chưa thể xác định kiểu cụ thể, trong phạm vi tối thiểu.
+- Chỉ dùng `any` tường minh khi chưa xác định được kiểu cụ thể và giới hạn phạm vi sử dụng.
 
-Các thao tác trong SPEC phải được triển khai trong prototype hoặc được ghi nhận rõ nếu phụ thuộc backend chưa có.
+Không tuyên bố đã tích hợp API nếu chưa có API hoặc bằng chứng tích hợp thực tế.
 
-## 7.4. Vue template và giao diện
+### 9.4. Chức năng
 
-`index.vue` phải tuân thủ thiết kế đã chốt.
+Triển khai tất cả hành vi có trong SPEC:
 
-Không được:
+- Tab và nested tab phải đổi đúng nội dung.
+- Search và filter phải ảnh hưởng đến kết quả.
+- Sort và pagination phải hoạt động.
+- Form phải xử lý input và validation.
+- Modal, Drawer, Dialog và Picker phải mở đúng nội dung.
+- Các nút phải có handler phù hợp.
+- Các liên kết phải mở đúng màn hình và truyền đúng ngữ cảnh.
+- Loading, empty, error và success phải phản ánh đúng trạng thái.
+- Không hiển thị thông báo thành công khi thao tác chưa thành công.
 
-- Tự đổi thứ tự vùng giao diện.
-- Bỏ KPI, bảng, tab hoặc bộ lọc đã được đặc tả.
-- Gộp các thành phần khác nhau mà không có căn cứ.
-- Tự thêm chức năng nghiệp vụ.
-- Thay bảng bằng card chỉ vì thuận tiện.
-- Ép màn hình vào một layout chung khi SPEC yêu cầu cấu trúc khác.
-- Tạo giao diện sơ sài rồi coi là hoàn thành.
-
-Nếu HTML mock khác SPEC, ưu tiên SPEC.
-
-## 7.5. CSS
-
-CSS phải:
-
-- Phản ánh đúng bố cục và hierarchy của SPEC.
-- Tuân thủ design system.
-- Có phạm vi class rõ ràng.
-- Không làm ảnh hưởng các màn hình khác.
-- Không dùng style để che lỗi cấu trúc.
-- Không tự ý thiết kế lại giao diện đã phê duyệt.
-
-## 7.6. Chức năng tương tác
-
-Tất cả hành vi được mô tả trong SPEC phải được triển khai.
-
-Ví dụ:
-
-- Tab đổi nội dung.
-- Nested tab đổi vùng nội dung tương ứng.
-- Search và filter tác động đến kết quả.
-- Sort thay đổi thứ tự.
-- Pagination chuyển trang.
-- Form xử lý input và validation.
-- Dialog, drawer và picker hoạt động đúng.
-- Nút thực hiện hành động được mô tả.
-- Loading, empty, error và success state hiển thị đúng điều kiện.
-
-Không tạo nút chỉ có hình thức.
-
-Không tạo các tab hiển thị cùng một nội dung nếu SPEC yêu cầu khác nhau.
-
-Không hiển thị thông báo thành công khi thao tác chưa thành công.
-
-Nếu chưa có backend, có thể sử dụng mô phỏng có giới hạn và minh bạch. Không tuyên bố đã tích hợp API khi chưa có bằng chứng.
+Nếu backend chưa tồn tại, chỉ mô phỏng hành vi trong phạm vi có thể kiểm chứng và ghi rõ giới hạn. Không giả lập thành công cho những thao tác chưa thực sự xử lý.
 
 ---
 
-# VIII. BƯỚC 5 — I18N VÀ THUẬT NGỮ TÀI CHÍNH
+## X. BƯỚC 7 — I18N VÀ THUẬT NGỮ
 
-## 8.1. Locale
+### 10.1. Locale
 
 - `en`: tiếng Anh.
-- `vi`: tiếng Việt có dấu và thuật ngữ tài chính phù hợp.
+- `vi`: tiếng Việt có dấu, đúng ngữ pháp và thuật ngữ tài chính.
 
-Không dùng bản dịch không dấu.
+Không dùng tiếng Việt không dấu. Không trộn ngôn ngữ tùy tiện.
 
-Không trộn ngôn ngữ tùy tiện.
+Không để `Search`, `Cancel`, `Loading` xuất hiện trong giao diện tiếng Việt nếu không được glossary hoặc quy ước đã duyệt cho phép.
 
-Không để các chuỗi như `Search`, `Cancel`, `Loading` xuất hiện trong locale tiếng Việt nếu không có căn cứ từ glossary được duyệt.
+### 10.2. Translation keys
 
-Không tự dịch những thuật ngữ domain đã có quy ước chuẩn.
+Đọc quy ước i18n hiện có và áp dụng đúng.
 
-## 8.2. Translation keys
+Nếu dự án sử dụng dạng `SEC001_1`, phải tuân thủ chính xác. Không tự tạo quy ước key mới.
 
-Đọc quy ước i18n hiện có và áp dụng chính xác.
+Không để chuỗi giao diện viết cứng trong template khi dự án yêu cầu dùng translation keys.
 
-Nếu dự án quy định dạng `SEC001_1`, sử dụng đúng dạng đó.
+### 10.3. Phạm vi kiểm tra
 
-Không tự tạo một quy ước mới.
-
-Không để chuỗi hiển thị trực tiếp trong template nếu hệ thống yêu cầu dùng translation keys.
-
-## 8.3. Phạm vi kiểm tra
-
-Kiểm tra:
+Kiểm tra tất cả nội dung của màn hình:
 
 - Page title và breadcrumb.
-- Tab và nested tab.
-- KPI.
-- Header bảng.
+- Navigation.
+- Tabs và nested tabs.
+- KPI và header bảng.
 - Filter và placeholder.
-- Button và menu.
-- Dialog, drawer và picker.
-- Loading, empty và error.
-- Validation và confirmation.
-- Tooltip.
-- Navigation labels.
+- Buttons, menus và tooltips.
+- Modal, Drawer, Dialog và Picker.
+- Loading, empty, error và success.
+- Validation, confirmation và thông báo.
+- Các trạng thái mặc định và tương tác.
 
-Không kết luận i18n hoàn chỉnh chỉ từ một vài chuỗi mặc định.
+Kiểm tra cả hai locale trên từng màn hình đã triển khai. Không kết luận hoàn chỉnh chỉ từ một số chuỗi mặc định.
 
 ---
 
-# IX. BƯỚC 6 — QUY ƯỚC FILE VÀ CẤU TRÚC THƯ MỤC
+## XI. BƯỚC 8 — QUY ƯỚC FILE
 
-## 9.1. Cấu trúc thư mục
+Trước khi đổi tên hoặc tạo file, xác minh quy ước thực tế và các tham chiếu hiện có.
 
-Xác minh cấu trúc thực tế. Khi phù hợp với kiến trúc hiện hành, sử dụng:
+Khi phù hợp với cấu trúc hiện hành, sử dụng:
 
 `prototype/src/views/{context}/{number}/{variant}/`
 
@@ -617,19 +631,11 @@ Ví dụ:
 
 `prototype/src/views/gov/001/a/`
 
-## 9.2. Tên file chuẩn
+Quy ước file:
 
-File Vue chính:
-
-`index.vue`
-
-File ViewModel:
-
-`{screenId-lowercase}.vm.ts`
-
-File CSS:
-
-`{screenId-lowercase}.style.css`
+- Vue chính: `index.vue`
+- ViewModel: `{screenId-lowercase}.vm.ts`
+- CSS: `{screenId-lowercase}.style.css`
 
 Ví dụ:
 
@@ -637,74 +643,67 @@ Ví dụ:
 - `gov001.vm.ts`
 - `gov001.style.css`
 
-Không thêm hậu tố `.a`, `.b`, `.c`, `.d` vào file ViewModel hoặc CSS nếu quy ước hiện hành yêu cầu pattern `{screenId-lowercase}.vm.ts` và `{screenId-lowercase}.style.css`.
+Không thêm `.a`, `.b`, `.c`, `.d` vào tên file Vue chính nếu quy ước yêu cầu `index.vue`.
 
-Phải phân biệt variant trong cấu trúc thư mục với hậu tố của tên file.
+Không thêm các hậu tố này vào file ViewModel hoặc CSS nếu quy ước chuẩn là `{screenId-lowercase}.vm.ts` và `{screenId-lowercase}.style.css`.
 
-Trước khi đổi tên bất kỳ file nào:
+Phải phân biệt variant trong cấu trúc thư mục với tên file thực tế.
 
-1. Xác minh quy ước hiện hành.
-2. Kiểm tra filesystem.
-3. Kiểm tra các tham chiếu.
-4. Kiểm tra xung đột.
-5. Đổi tên file thực tế nếu cần.
-6. Xác minh lại sau thao tác.
+Trước khi đổi tên:
 
-Không chỉ sửa tài liệu hoặc prompt rồi báo đã đổi tên file.
+1. Xác minh quy ước.
+2. Kiểm tra file và tham chiếu.
+3. Kiểm tra xung đột.
+4. Thực hiện thay đổi thực tế.
+5. Kiểm tra lại các import và đường dẫn.
+
+Không chỉ sửa tài liệu rồi báo đã đổi tên file.
 
 ---
 
-# X. BƯỚC 7 — THỨ TỰ MIGRATION
+## XII. BƯỚC 9 — THỨ TỰ THỰC THI
 
-Thực hiện tuần tự trong một luồng, không cho nhiều agent đồng thời sửa cùng shared components hoặc cùng màn hình.
+### Giai đoạn A — Khảo sát
 
-## 10.1. Giai đoạn A — Khảo sát và lập bản đồ
-
-- Xác định nguồn domain và SPEC.
+- Tìm nguồn chuẩn thực tế.
 - Lập danh mục màn hình.
-- Review code hiện tại.
-- Nghiên cứu Navigation.
-- Lập bản đồ domain → màn hình → Navigation → route.
-- Xác định các blocker.
+- Review implementation.
+- Nghiên cứu domain và SPEC.
+- Lập bản đồ quan hệ màn hình.
+- Đánh giá Navigation và Modal.
+- Xác định blocker.
 
-## 10.2. Giai đoạn B — Ổn định nền tảng
+### Giai đoạn B — Thiết kế kiến trúc tích hợp
 
-- Kiểm tra `ScreenTemplate.vue`.
-- Kiểm tra shared layouts và components.
-- Xử lý import và route.
-- Sửa các lỗi nền tảng đã xác minh.
+- Hoàn thiện mô hình cây màn hình và đồ thị liên kết.
+- Phân loại trang, Modal, Drawer, Tab và Dialog.
+- Xác định Navigation và route phù hợp.
+- Xác định các shared components cần sửa.
+- Không triển khai theo suy đoán khi chưa có căn cứ.
+
+### Giai đoạn C — Ổn định nền tảng
+
+- Kiểm tra ScreenTemplate và shared components.
+- Sửa lỗi import, layout và routing trong phạm vi.
+- Xây dựng hoặc hoàn thiện Modal dùng chung.
+- Tích hợp Navigation với cấu trúc màn hình đã xác minh.
 - Chạy build baseline và kiểm tra lại.
 
-## 10.3. Giai đoạn C — Xác minh các màn hình đã triển khai
+### Giai đoạn D — Review màn hình đã có
 
-Ưu tiên:
+Ưu tiên review những màn hình từng được ghi nhận trong checkpoint cũ:
 
-- PFL001
-- PFL002
-- ACC001
-- SEC002
-- ORD002
-- ACC101
-- ACC102
-- ACC003
-- ACC005
-- SYS101
-- SYS102
-- SYS103
-- SYS104
-- SYS105
-- SYS106
-- SYS107
+- PFL001, PFL002.
+- ACC001, ACC003, ACC005, ACC101, ACC102.
+- SEC002.
+- ORD002.
+- SYS101–SYS107.
 
-Danh sách này lấy từ checkpoint cũ, không phải bằng chứng các màn hình đã đạt yêu cầu.
+Danh sách này chỉ là thứ tự ưu tiên ban đầu, không phải danh sách đầy đủ hoặc bằng chứng màn hình đã đạt yêu cầu.
 
-Đối chiếu từng màn hình với SPEC và domain. Sửa các lỗi đã xác minh trước khi mở rộng migration.
+### Giai đoạn E — Các màn hình còn lại
 
-Không chỉ sửa TypeScript của ACC005 rồi kết luận màn hình hoàn chỉnh.
-
-## 10.4. Giai đoạn D — Các màn hình còn lại
-
-Đối chiếu MATRIX và danh mục thực tế, bao gồm những nhóm đã được ghi nhận trong checkpoint cũ:
+Đối chiếu MATRIX và danh mục chuẩn thực tế. Kiểm tra các nhóm đã được ghi nhận trước đây, bao gồm:
 
 - HOM001.
 - SEC001, SEC003.
@@ -713,281 +712,239 @@ Không chỉ sửa TypeScript của ACC005 rồi kết luận màn hình hoàn c
 - ANL001, ANL002.
 - APA001, APA002, APA003, APA101, APA102.
 - CAS001, CAS002, CAS003, CAS101, CAS102.
-- CFN001, CFN002, CFN003, CFN004, CFN101, CFN102.
+- CFN001–CFN004, CFN101, CFN102.
 - DAT001–DAT006, DAT101–DAT103.
 - FRM001, FRM002, FRM101, FRM102.
 - GOV001.
 - TAX001, TAX002.
-- TSX001, TSX002, TSX003, TSX101, TSX102 và các variant thực tế.
+- TSX001–TSX003, TSX101, TSX102 và các variant thực tế.
 - UID001, UID002.
 
-Đây không phải danh sách đầy đủ đã được xác nhận. Phải kiểm tra MATRIX hoặc nguồn danh mục chuẩn để phát hiện những màn hình khác.
+Đây không phải danh sách đầy đủ đã được xác nhận. Phải tìm các màn hình khác trong nguồn chuẩn và không bỏ sót màn hình chỉ vì nó không xuất hiện trong checkpoint cũ.
 
-Không bỏ sót màn hình chỉ vì nó không có trong checkpoint cũ.
+### Giai đoạn F — Tích hợp và hồi quy
 
-## 10.5. Quy tắc chuyển màn hình
-
-Với mỗi màn hình:
-
-1. Đọc SPEC và domain.
-2. Review implementation hiện tại.
-3. Triển khai phần còn thiếu.
-4. Kiểm tra i18n.
-5. Kiểm tra chức năng.
-6. Kiểm tra route và Navigation.
-7. Chạy các kiểm tra kỹ thuật phù hợp.
-8. Cập nhật checkpoint.
-9. Chuyển sang màn hình tiếp theo.
-
-Nếu một màn hình bị block vì thiếu SPEC, ghi nhận bằng chứng và chuyển sang màn hình khác có đủ nguồn chuẩn. Không tự thiết kế để lấp khoảng trống.
+- Kiểm tra Navigation toàn hệ thống.
+- Kiểm tra các luồng cha–con.
+- Kiểm tra các Modal và kết quả trả về màn hình cha.
+- Kiểm tra route, breadcrumb và page title.
+- Kiểm tra shared components sau thay đổi.
+- Kiểm tra các màn hình đã triển khai để phát hiện lỗi hồi quy.
+- Cập nhật checkpoint.
 
 ---
 
-# XI. BƯỚC 8 — VERIFY DOMAIN, UI, CHỨC NĂNG VÀ TÍCH HỢP
+## XIII. BƯỚC 10 — VERIFICATION
 
-Build thành công chỉ là một điều kiện trong nhiều điều kiện nghiệm thu.
+Build thành công là điều kiện cần, không phải điều kiện đủ.
 
-## 11.1. Domain verification
+### 13.1. Domain verification
 
-Kiểm tra:
+Kiểm tra thuật ngữ, quan hệ dữ liệu, trạng thái, công thức và hành vi theo domain đã xác nhận. Không có nghiệp vụ hoặc quy tắc tự bịa.
 
-- Thuật ngữ đúng.
-- Dữ liệu có ý nghĩa nghiệp vụ đúng.
-- Quan hệ dữ liệu phù hợp.
-- Trạng thái hợp lệ.
-- Công thức có nguồn xác nhận.
-- Hành vi phù hợp với quy tắc.
-- Không có quy tắc hoặc dữ liệu tự bịa.
-
-## 11.2. Visual verification
+### 13.2. Visual verification
 
 So sánh giao diện render thực tế với SPEC:
 
-- Cấu trúc tổng thể.
-- Thứ tự các vùng.
-- Kích thước và vị trí.
-- Khoảng cách và căn chỉnh.
+- Bố cục tổng thể và thứ tự các vùng.
+- Khoảng cách, kích thước và căn chỉnh.
 - Typography và hierarchy.
-- KPI, bảng, form và controls.
-- Tabs, dialogs và drawers.
-- Loading, empty, error và validation.
-- Giao diện ở các locale.
+- KPI, bảng, form, tab và controls.
+- Modal, Drawer và Dialog.
+- Trạng thái dữ liệu.
+- Locale và responsive behavior.
 
-Nếu có công cụ trình duyệt hoặc chụp ảnh, dùng chúng để kiểm tra giao diện thực tế.
+Nếu môi trường hỗ trợ trình duyệt hoặc screenshot, phải kiểm tra giao diện thực tế. Không chỉ đọc code rồi kết luận UI đúng.
 
-Không chỉ đọc code rồi kết luận giao diện đúng.
+Nếu không thể kiểm tra trực quan, ghi `NOT_VERIFIED_VISUAL`.
 
-Nếu không thể kiểm tra trực quan, ghi rõ `NOT_VERIFIED_VISUAL`.
+### 13.3. Functional verification
 
-## 11.3. Functional verification
+Thực hiện các thao tác thực tế:
 
-Thực hiện các thao tác được đặc tả:
-
-- Chuyển tab và nested tab.
-- Search, filter, sort, pagination.
-- Mở và đóng dialog, drawer, picker.
-- Nhập dữ liệu và kiểm tra validation.
-- Kiểm tra nút hành động.
-- Kiểm tra các trạng thái dữ liệu.
+- Navigation và route.
+- Tab và nested tab.
+- Search, filter, sort và pagination.
+- Mở và đóng Modal, Drawer, Dialog và Picker.
+- Truyền dữ liệu giữa màn hình cha–con.
+- Xác nhận, hủy và validation.
+- Cập nhật màn hình cha sau thao tác.
+- Loading, empty, error và success.
 - Chuyển locale.
-- Điều hướng qua menu và route.
+- Quay lại và bảo toàn ngữ cảnh.
 
-Ghi nhận kết quả thực tế, không ghi kết quả dự kiến.
+Ghi kết quả đã thực hiện, không ghi kết quả dự kiến.
 
-## 11.4. Technical verification
+### 13.4. Technical verification
 
-Kiểm tra:
+Kiểm tra import/export, TypeScript, Vue template, CSS, assets, route registration, runtime errors và build bằng các công cụ thực tế có sẵn.
 
-- Import/export.
-- TypeScript.
-- Vue template.
-- CSS và assets.
-- Route registration.
-- Runtime errors nếu môi trường hỗ trợ.
-- Build trước và sau sửa.
-- Regression đối với các màn hình dùng chung component vừa thay đổi.
+Ghi rõ lệnh kiểm tra và kết quả. Không dùng một lệnh lọc log không trả kết quả làm bằng chứng duy nhất cho build PASS.
 
-Chạy đúng script thực tế của dự án.
-
-Không coi một lệnh lọc log không trả kết quả là bằng chứng duy nhất rằng build thành công.
+Nếu môi trường không hỗ trợ một loại kiểm thử, ghi rõ phạm vi chưa xác minh.
 
 ---
 
-# XII. CHECKPOINT VÀ BẰNG CHỨNG
+## XIV. CHECKPOINT VÀ QUẢN LÝ TIẾN ĐỘ
 
-Sau mỗi màn hình, cập nhật checkpoint hiện có trong phạm vi `.claude/screens/`.
+Sau mỗi màn hình hoặc nhóm thay đổi nền tảng, cập nhật checkpoint trong `.claude/screens/`.
 
-Không tạo nhiều checkpoint trùng chức năng.
+Tái sử dụng checkpoint phù hợp đã tồn tại. Không tạo nhiều tài liệu trùng chức năng.
 
-Mỗi màn hình phải có:
+Mỗi màn hình phải ghi:
 
 - Screen ID và variant.
 - Đường dẫn SPEC.
-- Nguồn domain đã đối chiếu.
-- Các file đã tạo, sửa, đổi tên hoặc xóa.
-- Những sai lệch đã xử lý.
-- Kết quả kiểm tra domain.
-- Kết quả kiểm tra giao diện.
-- Kết quả chức năng.
-- Kết quả i18n.
+- Domain references đã đối chiếu.
+- Vai trò và quan hệ màn hình.
+- Hình thức trình bày: trang, Modal, Drawer, Tab hoặc loại khác.
 - Route và Navigation.
+- File đã tạo, sửa, đổi tên hoặc xóa.
+- Sai lệch đã xử lý.
+- Kết quả domain, UI, chức năng và i18n.
 - Kết quả build.
-- Những mục chưa xác minh.
+- Mục chưa xác minh.
 - Blocker và nguyên nhân.
 - Màn hình tiếp theo.
 
-Không ghi kết quả dự kiến như kết quả đã xảy ra.
-
-Không dùng số lượng file hoặc số lượng màn hình để thay thế bằng chứng chất lượng.
+Không ghi kết quả dự kiến như kết quả đã xảy ra. Không dùng số lượng file hoặc số màn hình đã tạo để thay thế bằng chứng chất lượng.
 
 ---
 
-# XIII. ĐIỀU KIỆN NGHIỆM THU
+## XV. ĐIỀU KIỆN NGHIỆM THU
 
-Một màn hình chỉ được đánh dấu `VERIFIED` khi đã đáp ứng những điều kiện áp dụng:
+Một màn hình chỉ được đánh dấu `VERIFIED` khi đáp ứng các điều kiện áp dụng và có bằng chứng:
 
-1. Đã đọc SPEC.
-2. Đã đối chiếu domain.
-3. Giao diện tuân thủ SPEC.
-4. Các thành phần đã đặc tả được triển khai.
+1. Đã đọc SPEC và domain references.
+2. Đã xác định vai trò và quan hệ điều hướng.
+3. Giao diện đúng SPEC.
+4. Các thành phần được đặc tả đã triển khai.
 5. Các tương tác hoạt động.
-6. Các trạng thái hiển thị được xử lý.
-7. i18n đã được kiểm tra.
+6. Trạng thái dữ liệu được xử lý phù hợp.
+7. i18n tiếng Anh và tiếng Việt được kiểm tra.
 8. TypeScript và Vue được kiểm tra.
-9. Route và Navigation phù hợp.
-10. Build đã chạy và kết quả được xác nhận.
-11. Giao diện thực tế đã được kiểm tra nếu môi trường hỗ trợ.
-12. Chức năng đã được kiểm tra trong phạm vi có thể thực hiện.
+9. Route, Navigation và cơ chế Modal phù hợp.
+10. Build đã chạy và có kết quả xác nhận.
+11. Giao diện render thực tế đã được kiểm tra nếu môi trường hỗ trợ.
+12. Các luồng liên quan đã được kiểm tra trong phạm vi có thể thực hiện.
 13. Không che giấu blocker chưa giải quyết.
 
-Nếu chưa đủ điều kiện, sử dụng `IMPLEMENTED`, `IN_PROGRESS` hoặc `BLOCKED` tùy tình trạng thực tế.
+Nếu chưa đủ điều kiện, sử dụng `IMPLEMENTED`, `IN_PROGRESS` hoặc `BLOCKED` phù hợp.
 
-Không đánh dấu `PASS`, `DONE` hoặc `VERIFIED` khi chưa có bằng chứng.
+### 15.1. Nghiệm thu Navigation và tích hợp
 
-## 13.1. Điều kiện nghiệm thu Navigation
+Chỉ xác nhận hoàn thành khi:
 
-Navigation chỉ được xác nhận hoàn thành khi:
-
-- Đã nghiên cứu domain, danh mục màn hình và SPEC.
-- Đã lập bản đồ màn hình → nhóm navigation → route.
-- Đã triển khai cấu trúc điều hướng phù hợp.
-- Các route liên kết hoạt động.
-- Active state và breadcrumb đúng.
-- i18n chính xác.
-- Không bỏ sót màn hình cần được điều hướng.
-- Không ép mọi màn hình thành menu item trực tiếp.
-- Không làm sai lệch cấu trúc domain.
-- Đã ghi nhận những phần chưa thể xác minh.
+- Toàn bộ màn hình trong phạm vi đã được đối chiếu với danh mục chuẩn.
+- Navigation phản ánh đúng các phân hệ.
+- Cây màn hình và đồ thị liên kết được lập dựa trên bằng chứng.
+- Không đưa mọi màn hình vào menu một cách máy móc.
+- Các màn hình con được mở bằng đúng hình thức trình bày.
+- Modal dùng chung được tích hợp và kiểm thử nếu cần.
+- Dữ liệu và kết quả được truyền đúng giữa màn hình cha–con.
+- Các route và liên kết hợp lệ.
+- Breadcrumb, page title và i18n chính xác.
+- Không có lỗi điều hướng hoặc tích hợp chưa được ghi nhận.
 
 ---
 
-# XIV. CÁC HÀNH VI BỊ CẤM
+## XVI. CÁC HÀNH VI BỊ CẤM
 
-- Bỏ qua SPEC để triển khai theo HTML mock.
+- Bỏ qua SPEC và triển khai theo HTML mock khi hai nguồn mâu thuẫn.
 - Tự thiết kế lại giao diện đã chốt.
-- Tự bịa domain, công thức, API, DTO hoặc business rules.
-- Chỉ sửa label và icon của Navigation mẫu.
-- Tạo menu theo cây thư mục Vue.
-- Chỉ sửa TypeScript hoặc build mà bỏ qua giao diện và chức năng.
-- Tạo file stub rồi đánh dấu hoàn thành.
-- Tạo nút không có handler.
-- Tạo tab không đổi nội dung.
+- Bịa domain, công thức, API, DTO hoặc business rules.
+- Tạo Navigation bằng cách liệt kê toàn bộ Screen ID.
+- Xác định quan hệ màn hình chỉ từ tên file hoặc variant.
+- Mặc định mọi màn hình con đều là Modal.
+- Mặc định mọi variant `.b` đều là Modal.
+- Tạo Modal riêng lẻ trùng chức năng khi đã có cơ chế dùng chung phù hợp.
+- Đưa logic nghiệp vụ của mọi màn hình vào một Modal manager khổng lồ.
+- Chỉ đổi URL mà nội dung không thay đổi.
+- Tạo nút không hoạt động hoặc tab không đổi nội dung.
 - Dùng mock data như dữ liệu thật.
 - Dùng tiếng Việt không dấu.
-- Đổi quy ước file mà không xác minh quy ước chuẩn.
+- Tạo file stub rồi đánh dấu hoàn thành.
 - Sửa file ngoài phạm vi.
-- Chạy nhiều luồng sửa code song song gây xung đột.
+- Thay đổi quy ước file mà không xác minh.
+- Chạy nhiều luồng sửa code đồng thời gây xung đột.
 - Báo cáo đã kiểm tra khi chưa kiểm tra.
 - Dùng checkpoint cũ thay cho bằng chứng thực tế.
 - Tuyên bố build PASS khi chưa có kết quả xác nhận.
 - Tuyên bố visual verification khi không kiểm tra giao diện render thực tế.
-- Đánh dấu hoàn thành toàn bộ dự án khi vẫn còn màn hình chưa được review.
+- Đánh dấu toàn bộ dự án hoàn thành khi còn màn hình chưa được review.
 
 ---
 
-# XV. BÁO CÁO KẾT QUẢ CUỐI CÙNG
+## XVII. BÁO CÁO KẾT QUẢ
 
-Báo cáo bằng tiếng Việt.
+Báo cáo bằng tiếng Việt, ngắn gọn nhưng đủ bằng chứng.
 
-## 15.1. Nguồn chuẩn
+### 17.1. Nguồn chuẩn
 
-- Các thư mục đã khảo sát.
-- Vị trí SPEC.
-- Domain artifacts đã sử dụng.
-- Design system.
-- Những nguồn thiếu hoặc mâu thuẫn.
+- Các thư mục và nguồn đã khảo sát.
+- Vị trí MATRIX, SPEC và domain artifacts.
+- Design system và Navigation mẫu.
+- Nguồn thiếu hoặc mâu thuẫn.
 
-## 15.2. Navigation
+### 17.2. Kiến trúc màn hình và Navigation
 
-- Cấu trúc Navigation ban đầu.
-- Các vấn đề đã phát hiện.
-- Cây Navigation mới.
-- Căn cứ phân nhóm.
-- Bảng ánh xạ Screen ID → nhóm menu → route.
-- Những màn hình còn thiếu route hoặc cần xác minh.
-- Kết quả kiểm tra điều hướng.
+- Cấu trúc Navigation trước và sau.
+- Cây màn hình theo nghiệp vụ.
+- Các liên kết ngang quan trọng.
+- Bảng ánh xạ Screen ID → nhóm Navigation → route hoặc cơ chế mở.
+- Danh sách màn hình được phân loại là trang, Modal, Drawer, Tab hoặc Dialog.
+- Những quan hệ chưa đủ căn cứ.
 
-## 15.3. Nền tảng dùng chung
+### 17.3. Shared components
 
-- Trạng thái thực tế của `ScreenTemplate.vue`.
-- Shared components đã kiểm tra.
-- Các lỗi đã sửa.
-- Kết quả build baseline và sau sửa.
+- Trạng thái thực tế của ScreenTemplate.
+- Shared components đã kiểm tra hoặc sửa.
+- Component Modal dùng chung và các màn hình đã tích hợp.
+- Các vấn đề còn lại.
 
-## 15.4. Kết quả theo màn hình
+### 17.4. Kết quả theo màn hình
 
-| Screen ID | SPEC | Domain | UI | Chức năng | I18N | Navigation | Build | Trạng thái |
-|---|---|---|---|---|---|---|---|---|
+| Screen ID | SPEC/domain | UI | Chức năng | I18N | Navigation/Modal | Build | Trạng thái |
+|---|---|---|---|---|---|---|---|
 
-Chỉ sử dụng các trạng thái có bằng chứng. Mục chưa kiểm tra phải ghi `NOT VERIFIED`.
+Chỉ điền kết quả có bằng chứng. Mục chưa kiểm tra phải ghi `NOT VERIFIED`.
 
-## 15.5. Các vấn đề còn lại
+### 17.5. Phạm vi thay đổi
 
-Ghi rõ:
+Liệt kê các file đã tạo, sửa, đổi tên hoặc xóa. Xác nhận tất cả thay đổi đều nằm trong `.claude/screens/`.
 
-- Screen ID.
-- Loại lỗi.
-- Bằng chứng.
-- Ảnh hưởng.
-- Nguyên nhân đã xác minh.
-- Hướng xử lý.
-- Blocker ngoài phạm vi nếu có.
+### 17.6. Việc còn lại
 
-## 15.6. Phạm vi thay đổi
+Nêu Screen ID, lỗi, bằng chứng, ảnh hưởng, nguyên nhân đã xác minh, blocker và hướng xử lý tiếp theo.
 
-Liệt kê các file đã tạo, sửa, đổi tên hoặc xóa.
-
-Xác nhận phạm vi thay đổi không vượt quá `.claude/screens/`.
-
-## 15.7. Công việc tiếp theo
-
-Nêu màn hình hoặc vấn đề tiếp theo theo mức độ ưu tiên và lý do.
-
-Không báo cáo tỷ lệ hoàn thành nếu chưa có danh sách tổng thể được xác minh.
+Không báo cáo tỷ lệ hoàn thành nếu chưa có danh sách tổng thể đã xác minh.
 
 ---
 
-# XVI. LỆNH BẮT ĐẦU THỰC THI
+## XVIII. LỆNH BẮT ĐẦU
 
-**BẮT ĐẦU NGAY TỪ BƯỚC 0 — KHẢO SÁT NGUỒN CHUẨN VÀ HIỆN TRẠNG THỰC TẾ.**
+**BẮT ĐẦU NGAY TỪ BƯỚC 0 — KHẢO SÁT NGUỒN CHUẨN VÀ IMPLEMENTATION THỰC TẾ.**
 
-Không bắt đầu bằng cách tạo `ScreenTemplate.vue` theo giả định từ prompt cũ.
+Thực hiện theo đúng thứ tự:
 
-Trình tự bắt buộc:
+1. Xác minh filesystem và nguồn chuẩn.
+2. Lập danh mục toàn bộ màn hình.
+3. Review implementation.
+4. Đọc domain và SPEC.
+5. Lập cây màn hình và đồ thị liên kết nghiệp vụ.
+6. Phân loại trang độc lập, Modal, Drawer, Tab và Dialog.
+7. Nghiên cứu và tái thiết kế Navigation.
+8. Xác định và sửa shared foundation trong phạm vi.
+9. Migration tuần tự từng màn hình.
+10. Kiểm tra i18n, giao diện, chức năng và tích hợp.
+11. Chạy build và các kiểm tra khả dụng.
+12. Cập nhật checkpoint bằng bằng chứng.
+13. Tiếp tục cho đến khi hoàn thành phạm vi có thể thực hiện; ghi rõ mọi blocker.
 
-1. Xác định vị trí thật của MATRIX, SPEC, domain artifacts, HTML mock và design system.
-2. Lập bản đồ toàn bộ màn hình hiện tại.
-3. Review implementation hiện có.
-4. Nghiên cứu Navigation mẫu và tái thiết kế dựa trên domain, SPEC và danh mục màn hình.
-5. Xác định các lỗi nền tảng thực sự cần sửa.
-6. Ổn định shared components và routing.
-7. Review và hoàn thiện từng màn hình theo SPEC.
-8. Kiểm tra i18n, giao diện, chức năng và tích hợp.
-9. Cập nhật checkpoint bằng bằng chứng.
-10. Báo cáo các phần hoàn thành và chưa hoàn thành một cách trung thực.
+Không chỉ trả về kế hoạch. Hãy trực tiếp nghiên cứu, sửa code, kiểm tra và cập nhật checkpoint.
 
-Không chỉ trả về kế hoạch. Hãy trực tiếp thực hiện công việc trong phạm vi được phép.
+Nếu không thể hoàn thành toàn bộ trong một lượt, hãy hoàn thành phần có thể xác minh, cập nhật checkpoint và tiếp tục tuần tự ở lượt sau.
 
-Nếu không thể hoàn thành toàn bộ trong một lượt, hãy hoàn thành các bước có thể xác minh, cập nhật checkpoint và tiếp tục tuần tự ở lượt sau.
+**KẾT QUẢ CUỐI CÙNG:** Một ứng dụng Finora có domain chính xác, giao diện tuân thủ SPEC, Navigation phù hợp với hệ thống chức năng, các màn hình được liên kết theo nghiệp vụ, Modal và các hình thức trình bày khác được tích hợp đúng ngữ cảnh, các tương tác hoạt động thực tế và mọi kết quả được báo cáo trung thực.
 
-**Kết quả cuối cùng phải là một ứng dụng Finora có domain đúng, giao diện đúng SPEC đã chốt, Navigation phù hợp với hệ thống chức năng thực tế và các tương tác hoạt động đúng. Build PASS là điều kiện cần, không phải điều kiện đủ.**
+Build PASS là điều kiện cần, không phải điều kiện đủ.

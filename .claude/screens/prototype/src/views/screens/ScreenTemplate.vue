@@ -1,78 +1,45 @@
 <template>
     <div class="screen-wrapper">
-        <AppSidebar/>
-        <div class="screen-main">
-            <AppHeader :title="title">
-                <span v-if="screenId" class="screen-id-badge">{{ screenId }}</span>
-            </AppHeader>
-            <main class="screen-content">
-                <div v-if="screenId" class="screen-breadcrumb">
-                    <span>Home</span>
-                    <span class="sep">/</span>
-                    <span>{{ screenId }}</span>
-                </div>
-                <slot/>
-            </main>
-        </div>
+        <main class="screen-content">
+            <slot/>
+        </main>
     </div>
 </template>
 
 <script lang="ts" setup>
-import AppSidebar from '@/layouts/AppSidebar.vue'
-import AppHeader from '@/layouts/AppHeader.vue'
-
 interface Props {
+    // Kept for backward compatibility but no longer rendered
     screenId?: string
     title?: string
+    subtitle?: string
 }
 
 withDefaults(defineProps<Props>(), {
     screenId: '',
     title: '',
+    subtitle: '',
 })
 </script>
 
 <style scoped>
 .screen-wrapper {
     display: flex;
-    min-height: 100vh;
-    background: var(--bg);
-}
-
-.screen-main {
-    flex: 1;
-    display: flex;
     flex-direction: column;
-    min-width: 0;
+    min-height: 100%;
+    background: var(--bg);
 }
 
 .screen-content {
     flex: 1;
-    padding: 24px;
     overflow-y: auto;
+    min-width: 0;
+    padding: var(--space-xl);
 }
 
-.screen-breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 16px;
-}
-
-.screen-breadcrumb .sep {
-    color: var(--border);
-}
-
-.screen-id-badge {
-    font-family: 'JetBrains Mono', Consolas, monospace;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 4px;
-    background: var(--bg-secondary);
-    color: var(--text-muted);
-    letter-spacing: 0.05em;
+/* Responsive */
+@media (max-width: 768px) {
+    .screen-content {
+        padding: var(--space-md);
+    }
 }
 </style>

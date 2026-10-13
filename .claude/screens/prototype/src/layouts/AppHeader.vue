@@ -1,82 +1,73 @@
 <template>
-    <header class="header flex items-center justify-between px-4">
+    <header class="header">
         <!-- Logo/Brand -->
-        <div class="flex items-center gap-3">
-            <div class="logo">
-                <span class="text-xl font-bold text-primary">UK Financial</span>
-                <span class="text-sm text-muted">Prototype</span>
-            </div>
+        <div class="header-brand">
+            <router-link class="brand-link" to="/view/hom/001/a">
+                <span aria-hidden="true" class="brand-icon">📊</span>
+                <span class="brand-text-primary">UK Financial</span>
+                <span class="brand-text-secondary">Prototype</span>
+            </router-link>
         </div>
 
         <!-- Navigation/Search -->
-        <div class="flex items-center gap-4">
+        <div class="header-actions">
             <!-- Search -->
-            <div class="relative w-64">
+            <div class="search-box" role="search">
                 <input
-                    class="w-full pl-10 pr-4 py-2 rounded-md bg-neutral-50 border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                    class="search-input"
                     placeholder="Tìm kiếm..."
                     type="text"
+                    aria-label="Tìm kiếm"
                 />
-                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400"
-                     fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M21 21l-4.35-4.35M10.5 10.5a6 6 0 1012 0-6 6 0 00-12 0z" stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"/>
+                          stroke-linejoin="round" stroke-width="2"/>
                 </svg>
             </div>
 
             <!-- Language Switcher -->
-            <div class="relative">
+            <div class="dropdown">
                 <button
-                    class="flex items-center gap-2 px-3 py-2 rounded-md text-sm hover:bg-neutral-100 focus:outline-none focus:ring-2 focus-ring-primary focus:ring-offset-2">
-                    <span class="text-capitalize">{{ currentLanguage }}</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                         xmlns="http://www.w3.org/2000/svg">
+                    class="btn btn--outline btn--sm dropdown-toggle"
+                    @click="showLangDropdown = !showLangDropdown"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    <span>{{ currentLanguage }}</span>
+                    <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                     </svg>
                 </button>
-                <div class="absolute right-0 mt-2 w-32 bg-card border border-neutral-200 rounded-md shadow-lg z-20">
-                    <button class="w-full text-left px-3 py-2 hover:bg-neutral-100" @click="changeLanguage('vi')">Tiếng
-                        Việt
-                    </button>
-                    <button class="w-full text-left px-3 py-2 hover:bg-neutral-100" @click="changeLanguage('en')">
-                        English
-                    </button>
+                <div v-if="showLangDropdown" class="dropdown-menu" role="menu">
+                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('vi')">Tiếng Việt</button>
+                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('en')">English</button>
                 </div>
             </div>
 
             <!-- User Menu -->
-            <div class="relative">
+            <div class="dropdown">
                 <button
-                    class="flex items-center gap-2 px-3 py-2 rounded-md text-sm hover:bg-neutral-100 focus:outline-none focus:ring-2 focus-ring-primary focus:ring-offset-2">
-                    <span class="hidden md:inline">{{ userName }}</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M5.25 5.653a9.74 9.74 0 00-1.607-.296A5.986 5.986 0 004.5 12a5.986 5.986 0 002.239.764A9.753 9.753 0 0012 16.5a9.753 9.753 0 009.761-2.29c1.257-.487 2.239-1.08 2.239-1.764A5.986 5.986 0 0019.5 12a5.986 5.986 0 00-2.239-.764A9.74 9.74 0 0018.75 5.653z"
-                            stroke-linecap="round" stroke-linejoin="round"
-                            stroke-width="2"/>
+                    class="btn btn--outline btn--sm dropdown-toggle"
+                    @click="showUserDropdown = !showUserDropdown"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    <span class="user-name">{{ userName }}</span>
+                    <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                     </svg>
                 </button>
-                <div
-                    class="absolute right-0 mt-2 w-40 bg-card border border-neutral-200 rounded-md shadow-lg z-20 py-1">
-                    <div class="flex items-center gap-2 px-3 py-2 text-sm hover:bg-neutral-100 cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                             xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                stroke-width="2"/>
+                <div v-if="showUserDropdown" class="dropdown-menu dropdown-menu--user" role="menu">
+                    <div class="dropdown-item" role="menuitem">
+                        <svg class="dropdown-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                         </svg>
                         Hồ sơ
                     </div>
-                    <div class="border-t border-neutral-200"></div>
-                    <div class="flex items-center gap-2 px-3 py-2 text-sm hover:bg-neutral-100 cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                             xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 7.5V4.5m0 0l3-3m-3 3l3 3M7.5 9l7.5-7.5" stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  stroke-width="2"/>
+                    <hr class="dropdown-divider"/>
+                    <div class="dropdown-item dropdown-item--danger" role="menuitem" @click="logout">
+                        <svg class="dropdown-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 7.5V4.5m0 0l3-3m-3 3l3 3M7.5 9l7.5-7.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                         </svg>
                         Đăng xuất
                     </div>
@@ -87,39 +78,254 @@
 </template>
 
 <script lang="ts" setup>
-import {ref} from 'vue'
+import {ref, onMounted} from 'vue'
 import {useAuthStore} from '@/store/auth'
+import {useRouter} from 'vue-router'
 
 const authStore = useAuthStore()
+const router = useRouter()
 
 const userName = ref(authStore.user?.name || 'Người dùng')
 const currentLanguage = ref('Tiếng Việt')
+const showLangDropdown = ref(false)
+const showUserDropdown = ref(false)
 
 function changeLanguage(lang: string) {
     currentLanguage.value = lang === 'vi' ? 'Tiếng Việt' : 'English'
+    showLangDropdown.value = false
+}
+
+function logout() {
+    authStore.logout()
+    router.push('/login')
+    showUserDropdown.value = false
+}
+
+// Close dropdowns on outside click
+onMounted(() => {
+    document.addEventListener('click', handleOutsideClick)
+})
+
+function handleOutsideClick(event: MouseEvent) {
+    const target = event.target as HTMLElement
+    if (!target.closest('.dropdown')) {
+        showLangDropdown.value = false
+        showUserDropdown.value = false
+    }
 }
 </script>
 
 <style scoped>
 .header {
     height: var(--header-height);
-    background-color: var(--card-bg);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    /* Fixed positioning will be handled by layout */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
-.logo span:first-child {
-    background: linear-gradient(to right, var(--primary), var(--primary-dark));
+/* Brand */
+.header-brand {
+    flex-shrink: 0;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.brand-icon {
+    font-size: var(--font-size-xl);
+}
+
+.brand-text-primary {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    background: linear-gradient(to right, var(--primary), var(--primary-hover));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
-.logo span:last-child {
-    font-weight: var(--font-weight-medium);
+.brand-text-secondary {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    font-weight: 500;
 }
 
-input::placeholder {
+/* Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Search Box */
+.search-box {
+    position: relative;
+    flex: 0 0 280px;
+    max-width: 280px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 12px 8px 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-sunken);
+    font-size: var(--font-size-sm);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.search-input:focus {
+    border-color: var(--primary);
+    background: var(--card-bg);
+}
+
+.search-input::placeholder {
     color: var(--text-muted);
+}
+
+.search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dropdown-arrow {
+    width: 14px;
+    height: 14px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 140px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 4px 0;
+    z-index: 100;
+    animation: fadeIn 0.15s ease;
+}
+
+.dropdown-menu--user {
+    min-width: 160px;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    font-size: var(--font-size-sm);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.dropdown-item:hover {
+    background: var(--surface-sunken);
+}
+
+.dropdown-item--danger {
+    color: var(--danger);
+}
+
+.dropdown-item--danger:hover {
+    background: var(--danger-bg);
+}
+
+.dropdown-item-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.dropdown-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 4px 0;
+}
+
+.user-name {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile menu button */
+.mobile-menu-btn {
+    display: none;
+    height: 36px;
+    width: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .header {
+        padding: 0 16px;
+    }
 }
 </style>
