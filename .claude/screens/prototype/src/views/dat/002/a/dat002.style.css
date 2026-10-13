@@ -1,0 +1,109 @@
+/*
+ * DAT002 — Financial Statements Set
+ * Styles
+ */
+.dat002 {
+    --primary: #2563eb;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-light: #64748b;
+}
+
+.dat002 .cmd-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.dat002 .cmd-bar__left { display: flex; align-items: center; gap: 16px; }
+.dat002 .cmd-bar__title { font-size: 18px; font-weight: 700; }
+.dat002 .cmd-bar__subtitle { font-size: 12px; color: var(--text-light); }
+.dat002 .cmd-bar__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.dat002 .period-selector { display: flex; gap: 4px; align-items: center; }
+.dat002 .period-selector__label { font-size: 13px; font-weight: 500; color: var(--text-light); margin-right: 8px; }
+.dat002 .period-chip { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--text-light); font-size: 12px; cursor: pointer; font-family: inherit; }
+.dat002 .period-chip.active { background: var(--primary); border-color: var(--primary); color: white; font-weight: 600; }
+
+.dat002 .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 13px; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; }
+.dat002 .btn--primary { background: var(--primary); color: white; }
+.dat002 .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.dat002 .btn--success { background: var(--success); color: white; }
+.dat002 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.dat002 .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+
+.dat002 .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.dat002 .kpi-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.dat002 .kpi-card__label { font-size: 11px; color: var(--text-light); margin-bottom: 4px; font-weight: 500; text-transform: uppercase; }
+.dat002 .kpi-card__value { font-size: 18px; font-weight: 700; font-family: 'Noto Sans Mono', monospace; }
+.dat002 .kpi-card__value--success { color: var(--success); }
+
+.dat002 .tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.dat002 .tab { padding: 10px 20px; border: none; background: transparent; color: var(--text-light); font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent; font-family: inherit; white-space: nowrap; }
+.dat002 .tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+.dat002 .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 16px; }
+.dat002 .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dat002 .card__title { font-size: 14px; font-weight: 600; }
+.dat002 .card__body { padding: 0; overflow-x: auto; }
+
+.dat002 .search-bar { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.dat002 .search-input { flex: 1; max-width: 300px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit; }
+.dat002 .search-input:focus { outline: none; border-color: var(--primary); }
+
+.dat002 .data-table { width: 100%; border-collapse: collapse; }
+.dat002 .data-table th, .dat002 .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.dat002 .data-table th { background: #f8fafc; color: var(--text-light); font-weight: 600; text-transform: uppercase; font-size: 11px; text-align: left; }
+.dat002 .data-table td.cell-right { text-align: right; }
+.dat002 .data-table tr.section-header { background: #f0f9ff; font-weight: 600; }
+.dat002 .data-table tr.total-row { background: #f0f9ff; font-weight: 700; }
+.dat002 .data-table tr:last-child td { border-bottom: none; }
+
+.dat002 .cell-code { font-family: 'Noto Sans Mono', monospace; color: var(--text-light); width: 80px; }
+.dat002 .cell-value { font-family: 'Noto Sans Mono', monospace; font-weight: 600; text-align: right; }
+.dat002 .cell-comparison { font-family: 'Noto Sans Mono', monospace; font-size: 12px; text-align: right; min-width: 70px; }
+.dat002 .positive { color: var(--success); }
+.dat002 .negative { color: var(--danger); }
+
+.dat002 .history-list { display: flex; flex-direction: column; }
+.dat002 .history-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.dat002 .history-item:last-child { border-bottom: none; }
+.dat002 .history-item__date { color: var(--text-light); font-size: 12px; font-family: 'Noto Sans Mono', monospace; }
+.dat002 .history-item__action { flex: 1; margin: 0 16px; }
+.dat002 .history-item__user { color: var(--text-light); font-size: 12px; }
+
+.dat002 .badge { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.dat002 .badge--complete { background: var(--success-bg); color: var(--success); }
+
+.dat002 .empty-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+.dat002 .loading-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1024px) { .dat002 .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .dat002 .kpi-strip { grid-template-columns: 1fr; } }

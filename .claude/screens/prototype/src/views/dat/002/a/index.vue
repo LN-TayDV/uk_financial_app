@@ -1,12 +1,194 @@
 <template>
-    <screen-template screen-id="Dat002" title="Dat002View - MOCK">
-        <div class="card p-6 text-center">
-            <p class="text-muted">Màn hình Dat002View đang được phát triển</p>
-            <p class="text-sm text-muted mt-2">MOCK DATA</p>
+    <screen-template screen-id="DAT002A" :title="t('DAT002_1')">
+        <template #actions>
+            <button class="btn btn--outline" :disabled="importing" @click="handleImport()">
+                <span v-if="importing" class="spinner"></span>
+                {{ importing ? t('DAT002_46') : t('DAT002_8') }}
+            </button>
+            <button class="btn btn--success" :disabled="publishing" @click="handlePublish()">
+                {{ publishing ? t('DAT002_47') : t('DAT002_9') }}
+            </button>
+        </template>
+
+        <div class="dat002">
+            <!-- Period Selector -->
+            <div class="cmd-bar">
+                <div class="cmd-bar__left">
+                    <span class="cmd-bar__title">{{ t('DAT002_2') }}</span>
+                    <div class="period-selector">
+                        <span class="period-selector__label">{{ t('DAT002_3') }}</span>
+                        <button
+                            v-for="period in periods"
+                            :key="period.id"
+                            class="period-chip"
+                            :class="{ active: selectedPeriod.id === period.id }"
+                            @click="selectPeriod(period)"
+                        >
+                            {{ period.label }}
+                        </button>
+                    </div>
+                </div>
+                <div class="cmd-bar__actions">
+                    <button class="btn btn--outline" @click="exportExcel()">{{ t('DAT002_38') }}</button>
+                    <button class="btn btn--outline" @click="refresh()">{{ t('DAT002_39') }}</button>
+                </div>
+            </div>
+
+            <!-- KPI Strip -->
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ t('DAT002_22') }}</div>
+                    <div class="kpi-card__value">{{ fmtMoney(156000000000) }}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ t('DAT002_26') }}</div>
+                    <div class="kpi-card__value kpi-card__value--success">{{ fmtMoney(27360000000) }}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ t('DAT002_27') }}</div>
+                    <div class="kpi-card__value">{{ fmtMoney(312000000000) }}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ t('DAT002_29') }}</div>
+                    <div class="kpi-card__value">{{ fmtMoney(186000000000) }}</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs" role="tablist">
+                <button
+                    v-for="tab in tabDefs"
+                    :key="tab.id"
+                    class="tab"
+                    :class="{ active: activeTab === tab.id }"
+                    role="tab"
+                    @click="setTab(tab.id)"
+                >
+                    {{ t(tab.key) }}
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div v-if="loading" class="loading-state">
+                {{ t('DAT002_30') }}
+            </div>
+
+            <!-- Statement Tables -->
+            <template v-else>
+                <!-- B01, B02, B03 Tabs -->
+                <div v-if="activeTab !== 'flat' && activeTab !== 'history'" class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">{{ t(tabDefs.find(t => t.id === activeTab)?.key || '') }} — {{ selectedPeriod.label }}</h2>
+                    </div>
+                    <div class="card__body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="cell-code">{{ t('DAT002_17') }}</th>
+                                    <th>{{ t('DAT002_18') }}</th>
+                                    <th class="cell-right">{{ t('DAT002_19') }}</th>
+                                    <th class="cell-right">{{ t('DAT002_20') }}</th>
+                                    <th class="cell-right">{{ t('DAT002_16') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(row, idx) in getCurrentData()" :key="idx" :class="{ 'total-row': row.code === '' && row.label.includes('TỔNG') }">
+                                    <td class="cell-code">{{ row.code }}</td>
+                                    <td>{{ row.label }}</td>
+                                    <td class="cell-right cell-value">{{ fmtMoney(row.value) }}</td>
+                                    <td class="cell-right">{{ row.unit }}</td>
+                                    <td class="cell-right cell-comparison" :class="getComparisonClass(row.periodComparison)">
+                                        {{ fmtPct(row.periodComparison) }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Flat Indicators Tab -->
+                <div v-else-if="activeTab === 'flat'" class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">{{ t('DAT002_15') }}</h2>
+                    </div>
+                    <div class="card__body">
+                        <div class="search-bar">
+                            <input v-model="searchQuery" type="text" class="search-input" :placeholder="t('DAT002_40')" />
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="cell-code">{{ t('DAT002_17') }}</th>
+                                    <th>{{ t('DAT002_18') }}</th>
+                                    <th class="cell-right">{{ t('DAT002_19') }}</th>
+                                    <th class="cell-right">{{ t('DAT002_20') }}</th>
+                                    <th class="cell-right">{{ t('DAT002_16') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(row, idx) in flatData" :key="idx">
+                                    <td class="cell-code">{{ row.code }}</td>
+                                    <td>{{ row.label }}</td>
+                                    <td class="cell-right cell-value">{{ fmtMoney(row.value) }}</td>
+                                    <td class="cell-right">{{ row.unit }}</td>
+                                    <td class="cell-right cell-comparison" :class="getComparisonClass(row.periodComparison)">
+                                        {{ fmtPct(row.periodComparison) }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div v-else-if="activeTab === 'history'" class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">{{ t('DAT002_14') }}</h2>
+                    </div>
+                    <div class="card__body">
+                        <div class="history-list">
+                            <div class="history-item" v-for="(item, idx) in historyData" :key="idx">
+                                <div class="history-item__date">{{ item.date }}</div>
+                                <div class="history-item__action">{{ item.action }}</div>
+                                <div class="history-item__user">{{ item.user }}</div>
+                                <span class="badge badge--complete">{{ item.status }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
+import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import {
+    t,
+    periods,
+    selectedPeriod,
+    activeTab,
+    loading,
+    tabDefs,
+    flatData,
+    historyData,
+    loadData,
+    setTab,
+    selectPeriod,
+    handleImport,
+    handlePublish,
+    exportExcel,
+    refresh,
+    getCurrentData,
+    fmtMoney,
+    fmtPct,
+    getComparisonClass
+} from './dat002.vm'
+
+onMounted(() => {
+    loadData()
+})
 </script>
+
+<style scoped src="./dat002.style.css"></style>
