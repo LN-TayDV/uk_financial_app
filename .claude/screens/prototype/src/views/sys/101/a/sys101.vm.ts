@@ -66,7 +66,7 @@ export const i18n = {
     },
     en: {
         SYS101_1: 'Company & Financial Reporting Regime',
-        SYS101_2: 'Legal info and accounting circulars — per TT 99/2025',
+        SYS101_2: 'Legal general-info and accounting circulars — per TT 99/2025',
         SYS101_3: 'Circular change → remind remap SET-DATA-02. Old data is not deleted.',
         SYS101_4: 'Legal Information',
         SYS101_5: 'Accounting Circular',

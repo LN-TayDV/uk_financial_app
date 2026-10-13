@@ -54,8 +54,8 @@ const onConfirmNo = (): void => {
 };
 
 const runDialogInfo = async (): Promise<void> => {
-    await getDialogService().info({message: 'Hộp thoại info (getDialogService)'});
-    apiLog.value = 'đã đóng info';
+    await getDialogService().info({message: 'Hộp thoại general-info (getDialogService)'});
+    apiLog.value = 'đã đóng general-info';
 };
 
 const runDialogCaution = async (): Promise<void> => {

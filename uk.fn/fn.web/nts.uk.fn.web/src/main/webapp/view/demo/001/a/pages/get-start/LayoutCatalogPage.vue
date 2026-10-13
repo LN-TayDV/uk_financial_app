@@ -36,7 +36,7 @@ onUnmounted(() => {
     document.body.classList.remove(BODY_LAYOUT_ERROR_CLASS);
 });
 
-const masterNotifMessage = ref('Thông báo master mẫu — slot #operation-info.');
+const masterNotifMessage = ref('Thông báo master mẫu — slot #operation-general-info.');
 const masterNotifKey = 'catalog-master-notification';
 const pgNameBackLog = ref('—');
 

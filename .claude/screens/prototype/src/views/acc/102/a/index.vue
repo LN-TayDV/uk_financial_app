@@ -45,7 +45,7 @@
                         </div>
                     </div>
 
-                    <!-- Transaction info -->
+                    <!-- Transaction general-info -->
                     <div class="detail-section">
                         <h3 class="section-title">{{ t('ACC102_36') }}</h3>
                         <div class="detail-row">
@@ -83,7 +83,7 @@
                         </div>
                     </div>
 
-                    <!-- Bank info -->
+                    <!-- Bank general-info -->
                     <div class="detail-section">
                         <h3 class="section-title">{{ t('ACC102_22') }}</h3>
                         <div class="detail-row">

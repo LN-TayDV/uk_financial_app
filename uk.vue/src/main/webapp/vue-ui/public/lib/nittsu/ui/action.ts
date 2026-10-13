@@ -20,18 +20,18 @@ module nts.uk.ui.action {
                 $('#sidebar').ntsSideBar("reactive");
             }
         });
-        
+
          ui.viewModelApplied.add(function () {
-            if(!nts.uk.util.isNullOrUndefined(__viewContext.program.operationSetting) 
+            if(!nts.uk.util.isNullOrUndefined(__viewContext.program.operationSetting)
                 && (__viewContext.program.operationSetting.state == 1 || __viewContext.program.operationSetting.state == 2)){
-                let operationInfo = $("<div>", { 'class': 'operation-info-container marquee', 'id': 'operation-info' }),
+                let operationInfo = $("<div>", { 'class': 'operation-general-info-container marquee', 'id': 'operation-info' }),
                     moving = $("<div>"), text = $("<label>"), text2 = $("<label>");
                 moving.append(text).append(text2);
                 operationInfo.append(moving).css({ right: ($("#manual").outerWidth() + 5) + "px" });
                 text.text(__viewContext.program.operationSetting.message);
                 text2.text(__viewContext.program.operationSetting.message);
                 $("#pg-area").append(operationInfo);
-                
+
                 operationInfo.hover(
                     function() {
                         moving.addClass( "animate-stopping" );
@@ -39,7 +39,7 @@ module nts.uk.ui.action {
                         moving.removeClass( "animate-stopping" );
                     }
                 );
-                
+
                 let limit = Math.floor(0 - moving.width()), current = limit, id = setInterval(running, 50);
                 moving.css({ "right": current + "px" });
                 operationInfo.data("animate-id", id);

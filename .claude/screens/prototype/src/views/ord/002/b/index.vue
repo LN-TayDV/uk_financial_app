@@ -62,7 +62,7 @@
                                 </div>
                             </div>
 
-                            <!-- Stock info -->
+                            <!-- Stock general-info -->
                             <div class="stock-info" :class="{ visible: selectedStock }" id="stockInfo">
                                 <div class="stock-info__item">
                                     <span class="stock-info__label">{{ t('ORD002B_7') }}</span>

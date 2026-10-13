@@ -1,4 +1,4 @@
-"""nts.arc.task — async task info + in-memory registry."""
+"""nts.arc.task — async task general-info + in-memory registry."""
 from __future__ import annotations
 
 from nts.arc.task.async_task import AsyncTask

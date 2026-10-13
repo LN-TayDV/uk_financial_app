@@ -29,7 +29,7 @@ module nts.uk.ui.jqueryExtentions {
                 overMaxFileMessageId: 'Msg_0000449',
                 overMaxSizeMessageId: 'Msg_0000448',
                 onPreview: null,
-                enablePdfPreview: true 
+                enablePdfPreview: true
             },
             _create: function () {
                 const self = this;
@@ -114,7 +114,7 @@ module nts.uk.ui.jqueryExtentions {
                 const self = this;
                 const hasPdf = (self._files || []).some((f: any) => f.name.toLowerCase().endsWith('.pdf')) ||
                              (self.options.listPdfUploadedPreview || []).length > 0;
-                
+
                 if (self.btnPreview) {
                     if (hasPdf) {
                         self.btnPreview.removeAttr("disabled").removeClass("is-disabled");
@@ -409,7 +409,7 @@ module nts.uk.ui.jqueryExtentions {
                         nts.uk.ui.dialog.error({ messageId: self.options.overMaxSizeMessageId || 'Msg_0000448' });
                     } else if (hasInvalid) {
                         const supportedText = nts.uk.resource.getText("Name_0001131");
-                        nts.uk.ui.dialog.error({ 
+                        nts.uk.ui.dialog.error({
                             messageId: self.options.invalidFileMessageId || 'Hcs_0000280',
                             messageParams: [supportedText]
                         });
@@ -676,7 +676,7 @@ module nts.uk.ui.jqueryExtentions {
                                 dfd.resolve();
                             })
                             .fail((err) => {
-                                console.error('Failed to load file info:', fileId, err);
+                                console.error('Failed to load file general-info:', fileId, err);
                                 const fakeFile: any = {
                                     id: fileId,
                                     name: fileId,

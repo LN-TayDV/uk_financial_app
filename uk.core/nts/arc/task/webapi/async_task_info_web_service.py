@@ -7,7 +7,7 @@ from nts.arc.task.async_task_info import AsyncTaskInfo, getRegistry
 
 
 class AsyncTaskInfoWebService:
-    """Parity with Java AsyncTaskInfoWebService (info + requesttocancel)."""
+    """Parity with Java AsyncTaskInfoWebService (general-info + requesttocancel)."""
 
     def __init__(self, registry=None) -> None:
         self.registry = registry or getRegistry()

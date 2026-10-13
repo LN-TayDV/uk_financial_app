@@ -184,7 +184,7 @@ export const FORMULA_API_ENDPOINTS: FormulaApiEndpoint[] = [
         method: 'POST',
         path: 'ctx/func/formula/catalog',
         bodyHint: '—',
-        formulas: 'Catalog info',
+        formulas: 'Catalog general-info',
         formulasVi: 'Thông tin catalog',
     },
     {

@@ -93,5 +93,5 @@ class FileGate:
     def download(self, file_id: str) -> StoredFileInfo:
         info = self.storage.getInfo(file_id)
         if info is None:
-            raise RuntimeError("stored file info is not found.")
+            raise RuntimeError("stored file general-info is not found.")
         return info

@@ -1,11 +1,11 @@
 /**
- * operation-info / ui-notification — layout SoT (UI-MSG-002)
+ * operation-general-info / ui-notification — layout SoT (UI-MSG-002)
  * Flex strip: icon | message | close — works in master chrome AND in-content.
  * Màu: L2 hr-notification-strip (frame-shim / component scoped).
  */
 @use '../theme/hr-tokens' as hr;
 
-/** Shared flex strip — in-page banners + master #operation-info */
+/** Shared flex strip — in-page banners + master #operation-general-info */
 @mixin ui-notification-strip-layout {
     display: flex;
     flex-direction: row;

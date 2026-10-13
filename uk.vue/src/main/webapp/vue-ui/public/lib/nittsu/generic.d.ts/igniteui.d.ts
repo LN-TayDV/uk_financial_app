@@ -563,7 +563,7 @@ export class DataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -611,15 +611,15 @@ export class DataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -636,7 +636,7 @@ export class DataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -644,7 +644,7 @@ export class DataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -790,7 +790,7 @@ export class DataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -847,8 +847,8 @@ export class DataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -910,7 +910,7 @@ export class DataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -991,9 +991,9 @@ export class TypeParser {
 	/**
  	 * L.A. 18 June 2012 Fixing bug #113265 Column 'date' shows empty values as 'NaN'
 	 *
-	 * @param obj 
-	 * @param pk 
-	 * @param key 
+	 * @param obj
+	 * @param pk
+	 * @param key
 	 */
 	toDate(obj: Object, pk: Object, key: Object): void;
 	toNumber(obj: Object): void;
@@ -1128,7 +1128,7 @@ export class RemoteDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -1176,15 +1176,15 @@ export class RemoteDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -1201,7 +1201,7 @@ export class RemoteDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -1209,7 +1209,7 @@ export class RemoteDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -1355,7 +1355,7 @@ export class RemoteDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -1412,8 +1412,8 @@ export class RemoteDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -1475,7 +1475,7 @@ export class RemoteDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -1581,7 +1581,7 @@ export class JSONDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -1629,15 +1629,15 @@ export class JSONDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -1654,7 +1654,7 @@ export class JSONDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -1662,7 +1662,7 @@ export class JSONDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -1808,7 +1808,7 @@ export class JSONDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -1865,8 +1865,8 @@ export class JSONDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -1928,7 +1928,7 @@ export class JSONDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -2129,8 +2129,8 @@ export class RESTDataSource {
 	/**
  	 * Posts to the restSettings urls using $.ajax, by serializing the changes as url params.
 	 *
-	 * @param success 
-	 * @param error 
+	 * @param success
+	 * @param error
 	 */
 	saveChanges(success: Object, error: Object): void;
 
@@ -2162,7 +2162,7 @@ export class RESTDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -2210,15 +2210,15 @@ export class RESTDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -2235,7 +2235,7 @@ export class RESTDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -2243,7 +2243,7 @@ export class RESTDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -2381,7 +2381,7 @@ export class RESTDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -2438,8 +2438,8 @@ export class RESTDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -2501,7 +2501,7 @@ export class RESTDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -2626,7 +2626,7 @@ export class JSONPDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -2674,15 +2674,15 @@ export class JSONPDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -2699,7 +2699,7 @@ export class JSONPDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -2707,7 +2707,7 @@ export class JSONPDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -2853,7 +2853,7 @@ export class JSONPDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -2910,8 +2910,8 @@ export class JSONPDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -2973,7 +2973,7 @@ export class JSONPDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -3079,7 +3079,7 @@ export class XmlDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -3127,15 +3127,15 @@ export class XmlDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -3152,7 +3152,7 @@ export class XmlDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -3160,7 +3160,7 @@ export class XmlDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -3306,7 +3306,7 @@ export class XmlDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -3363,8 +3363,8 @@ export class XmlDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -3426,7 +3426,7 @@ export class XmlDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -3532,7 +3532,7 @@ export class FunctionDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -3580,15 +3580,15 @@ export class FunctionDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -3605,7 +3605,7 @@ export class FunctionDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -3613,7 +3613,7 @@ export class FunctionDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -3759,7 +3759,7 @@ export class FunctionDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -3816,8 +3816,8 @@ export class FunctionDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -3879,7 +3879,7 @@ export class FunctionDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -3985,7 +3985,7 @@ export class HtmlTableDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -4033,15 +4033,15 @@ export class HtmlTableDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -4058,7 +4058,7 @@ export class HtmlTableDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -4066,7 +4066,7 @@ export class HtmlTableDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -4212,7 +4212,7 @@ export class HtmlTableDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -4269,8 +4269,8 @@ export class HtmlTableDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -4332,7 +4332,7 @@ export class HtmlTableDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -4438,7 +4438,7 @@ export class ArrayDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -4486,15 +4486,15 @@ export class ArrayDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -4511,7 +4511,7 @@ export class ArrayDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -4519,7 +4519,7 @@ export class ArrayDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -4665,7 +4665,7 @@ export class ArrayDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -4722,8 +4722,8 @@ export class ArrayDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -4785,7 +4785,7 @@ export class ArrayDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -4954,7 +4954,7 @@ export class MashupDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -5002,15 +5002,15 @@ export class MashupDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -5027,7 +5027,7 @@ export class MashupDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -5035,7 +5035,7 @@ export class MashupDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -5120,7 +5120,7 @@ export class MashupDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -5177,8 +5177,8 @@ export class MashupDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -5240,7 +5240,7 @@ export class MashupDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -5778,7 +5778,7 @@ export class TreeHierarchicalDataSource {
 	 * @param fieldExpressions    a list of field expression definitions
 	 * @param boolLogic    boolean logic. Accepted values are AND and OR.
 	 * @param keepFilterState    if keepFilterState is set to true, it will not discard previous filtering expressions
-	 * @param fieldExpressionsOnStrings 
+	 * @param fieldExpressionsOnStrings
 	 */
 	filter(fieldExpressions: Object, boolLogic: Object, keepFilterState: boolean, fieldExpressionsOnStrings: Object): void;
 
@@ -5829,7 +5829,7 @@ export class TreeHierarchicalDataSource {
  	 * Removes a specific record denoted by the primaryKey of the passed key parameter from the data source
 	 *
 	 * @param key    primary key of the record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByKey(key: Object, origDs: Object): void;
 
@@ -5888,7 +5888,7 @@ export class TreeHierarchicalDataSource {
 	 * 			2. After filtering before paging
 	 * 			3. After filtering and paging
 	 *
-	 * @param transformedExecution 
+	 * @param transformedExecution
 	 */
 	transformedData(transformedExecution: Object): Object;
 
@@ -5936,15 +5936,15 @@ export class TreeHierarchicalDataSource {
 	/**
  	 * Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource
 	 *
-	 * @param ds    
+	 * @param ds
 	 */
 	dataSource(ds?: Object): Object;
 
 	/**
  	 * Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type
 	 *
-	 * @param t    
-	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty    
+	 * @param t
+	 * @return json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty
 	 */
 	type(t?: Object): string;
 
@@ -5952,7 +5952,7 @@ export class TreeHierarchicalDataSource {
  	 * Removes a record from the data source at specific index.
 	 *
 	 * @param index    index of record
-	 * @param origDs 
+	 * @param origDs
 	 */
 	removeRecordByIndex(index: number, origDs: Object): void;
 
@@ -6057,7 +6057,7 @@ export class TreeHierarchicalDataSource {
 	 * 			Takes summary data from passed argument dsObj(using argument key)
 	 *
 	 * @param key    response key to take summary data(for example "Metadata.Summaries")
-	 * @param dsObj    data source object - usually contains information about data records and metadata(holds info about summaries)
+	 * @param dsObj    data source object - usually contains information about data records and metadata(holds general-info about summaries)
 	 */
 	summariesResponse(key?: string, dsObj?: Object): Object;
 
@@ -6080,8 +6080,8 @@ export class TreeHierarchicalDataSource {
 	 *
 	 * @param count    the total number of records
 	 * @param key    the name of the property which hold the total records count value
-	 * @param dsObj    
-	 * @param context    
+	 * @param dsObj
+	 * @param context
 	 */
 	totalRecordsCount(count?: number, key?: string, dsObj?: Object, context?: Object): void;
 
@@ -6133,7 +6133,7 @@ export class TreeHierarchicalDataSource {
 	/**
  	 * For internal use
 	 *
-	 * @param dirty    
+	 * @param dirty
 	 */
 	pageSizeDirty(dirty: Object): void;
 
@@ -6644,8 +6644,8 @@ export class OlapXmlaDataSource {
 	constructor(options: OlapXmlaDataSourceOptions);
 
 	/**
- 	 * Initializes the data source and returns a promise that will be resolved once the data source is initialized. 
-	 *             The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data. 
+ 	 * Initializes the data source and returns a promise that will be resolved once the data source is initialized.
+	 *             The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data.
 	 *             The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.
 	 */
 	initialize(): Object;
@@ -6711,7 +6711,7 @@ export class OlapXmlaDataSource {
 
 	/**
  	 * Sets the current measure group for the data source and updates the measureGroup() and metadataTree() properties.
-	 *             Even though the catalogs/cubes/measureGroups items are cascading(e.g. in order to load the cubes a catalog has to be set) in order to construct the metadata tree a measure group is not required as it just filters the resulting metadata. 
+	 *             Even though the catalogs/cubes/measureGroups items are cascading(e.g. in order to load the cubes a catalog has to be set) in order to construct the metadata tree a measure group is not required as it just filters the resulting metadata.
 	 *             Once setCube(cubeName) is called the metadata tree would be loaded and the measureGroup() property would be filled with the default '(All)' measure group which indicates that no measure group is selected.
 	 *
 	 * @param measureGroupName the name of the measure group.
@@ -6905,7 +6905,7 @@ export class OlapXmlaDataSource {
 	getFilterMemberNames(hierarchyUniqueName: string): any[];
 
 	/**
- 	 * Adds a member to list of filter members that will be present in result. 
+ 	 * Adds a member to list of filter members that will be present in result.
 	 *             If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.
 	 *
 	 * @param hierarchyUniqueName the unique name of the hierarchy this member belongs to.
@@ -7050,8 +7050,8 @@ interface OlapFlatDataSourceOptionsMetadataCubeDimensionHierarchie {
 	caption?: string;
 
 	/**
- 	 * The path to be used when displaying the hierarchy in the user interface. 
-	 *                                 Nested folders are indicated by a backslash (\). 
+ 	 * The path to be used when displaying the hierarchy in the user interface.
+	 *                                 Nested folders are indicated by a backslash (\).
 	 *                                 The folder hierarchy will appear under parent dimension node.
 	 */
 	displayFolder?: string;
@@ -7194,8 +7194,8 @@ export class OlapFlatDataSource {
 	constructor(options: OlapFlatDataSourceOptions);
 
 	/**
- 	 * Initializes the data source and returns a promise that will be resolved once the data source is initialized. 
-	 *             The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data. 
+ 	 * Initializes the data source and returns a promise that will be resolved once the data source is initialized.
+	 *             The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data.
 	 *             The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.
 	 */
 	initialize(): Object;
@@ -7419,7 +7419,7 @@ export class OlapFlatDataSource {
 	getFilterMemberNames(hierarchyUniqueName: string): any[];
 
 	/**
- 	 * Adds a member to list of filter members that will be present in result. 
+ 	 * Adds a member to list of filter members that will be present in result.
 	 *             If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.
 	 *
 	 * @param hierarchyUniqueName the unique name of the hierarchy this member belongs to.
@@ -7478,40 +7478,40 @@ export class OlapMetadataTreeItem {
 
 	/**
  	 * Returns the metadata tree item type which is a value from the $.ig.MetadataTreeItemType enumeration.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.cube = 0;
 	 *             Item type for the cube tree items. Contain an item() of type $.ig.Cube.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.dimension = 1;
 	 *             Item type for the dimension tree items. Contain an item() of type $.ig.Dimension.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.group = 2;
 	 *             Item type for the group tree items. Does not have item().
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.userDefinedHierarchy = 3;
 	 *             Item type for the userDefinedHierarchy tree items. Contain an item() of type $.ig.Hierarchy.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.systemEnabledHierarchy = 4;
 	 *             Item type for the systemEnabledHierarchy tree items. Contain an item() of type $.ig.Hierarchy.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.parentChildHierarchy = 5;
 	 *             Item type for the parentChildHierarchy tree items. Contain an item() of type $.ig.Hierarchy.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.measure = 6;
 	 *             Item type for the measure tree items. Contain an item() of type $.ig.Measure.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.level1 = 7;
 	 *             Item type for the level1 tree items. Contain an item() of type $.ig.Level.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.level2 = 8;
 	 *             Item type for the level2 tree items. Contain an item() of type $.ig.Level.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.level3 = 9;
 	 *             Item type for the level3 tree items. Contain an item() of type $.ig.Level.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.level4 = 10;
 	 *             Item type for the level4 tree items. Contain an item() of type $.ig.Level.
-	 * 
+	 *
 	 *             $.ig.MetadataTreeItemType.prototype.level5 = 11;
 	 *             Item type for the level5 tree items. Contain an item() of type $.ig.Level.
 	 */
@@ -7564,26 +7564,26 @@ export class OlapResultView {
 	/**
  	 * Creates a new $.ig.OlapResultView object with result object having the same structure as the original one and new visibleResult where the tuples which appear as children under specified tuple and member index are no longer present.
 	 *
-	 * @param axisName 
-	 * @param tupleIndex 
-	 * @param memberIndex 
+	 * @param axisName
+	 * @param tupleIndex
+	 * @param memberIndex
 	 */
 	collapseTupleMember(axisName: Object, tupleIndex: Object, memberIndex: Object): Object;
 
 	/**
  	 * Creates a $.ig.OlapResultView view object with result object having the same structure as the original one and new visibleResult where the tuples which appear as children under specified tuple and member index are accessible as part of the visibleResult.
 	 *
-	 * @param axisName 
-	 * @param tupleIndex 
-	 * @param memberIndex 
+	 * @param axisName
+	 * @param tupleIndex
+	 * @param memberIndex
 	 */
 	expandTupleMember(axisName: Object, tupleIndex: Object, memberIndex: Object): Object;
 
 	/**
  	 * Creates a new $.ig.OlapResultView object as the axis specified by axisName of the original result object is extended with the tuples of the same axis found into supplied partialResult object.
 	 *
-	 * @param partialResult 
-	 * @param axisName 
+	 * @param partialResult
+	 * @param axisName
 	 */
 	extend(partialResult: Object, axisName: Object): Object;
 }
@@ -7596,7 +7596,7 @@ interface OlapTableViewOptionsViewSettings {
 
 	/**
  	 * Optional="false" a value indicating whether parent for columns is in front of its children.
-	 *                 If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified. 
+	 *                 If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified.
 	 *                 Child members immediately follow their parent members.
 	 *                 If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.
 	 */
@@ -7604,7 +7604,7 @@ interface OlapTableViewOptionsViewSettings {
 
 	/**
  	 * Optional="false" a value indicating whether parent for rows is in front of its children.
-	 *                 If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified. 
+	 *                 If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified.
 	 *                 Child members immediately follow their parent members.
 	 *                 If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.
 	 */
@@ -7659,7 +7659,7 @@ export class OlapTableView {
 	constructor(options: OlapTableViewOptions);
 
 	/**
- 	 * Initializes the table view object as its rowHeaders, columnHeaders and resultCells are created for the result object the table view is related to. 
+ 	 * Initializes the table view object as its rowHeaders, columnHeaders and resultCells are created for the result object the table view is related to.
 	 *             Applies the items from the columnSortDirections and levelDortDirections to produce the sorted result.
 	 */
 	initialize(): void;
@@ -7688,7 +7688,7 @@ export class OlapTableView {
 	appliedColumnSortDirections(): any[];
 
 	/**
- 	 * Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is 
+ 	 * Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is
 	 *             - levelUniqueName (string): the name of the level to be sorted.
 	 *             - sortDirection (string: ascending|descending): indicates the sort direction for the level. The allowed values are 'ascending' (default) and 'descending'.
 	 *             - sortBehavior (string:alphabetical|system): indicates the type of sorting to be applied. The allowed values are 'alphabetical' (default) and 'system'.
@@ -7703,7 +7703,7 @@ export class OlapTableView {
 	appliedLevelSortDirections(): any[];
 
 	/**
- 	 * Returns a javascript object, which maps the applied level sort directions to the axis name, hierarchy index in the axis and the level depth. 
+ 	 * Returns a javascript object, which maps the applied level sort directions to the axis name, hierarchy index in the axis and the level depth.
 	 *             It is used internally to determine, which $.ig.OlapTableViewHeaderCell needs to display a sorting indicator in the user interface.
 	 */
 	appliedSortDirectionsMap(): Object;
@@ -7819,28 +7819,28 @@ export class Catalog {
 	/**
  	 * Returns the name of the catalog.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	name(value: Object): string;
 
 	/**
  	 * Returns the unique name of the catalog.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	uniqueName(value: Object): string;
 
 	/**
  	 * Returns the caption of the catalog used when displaying the name of the catalog to the user.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	caption(value: Object): string;
 
 	/**
  	 * Returns the description of the catalog which is a human-readable description of the catalog
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	description(value: Object): string;
 }
@@ -7852,53 +7852,53 @@ export class Cube {
 	/**
  	 * Returns the name of the cube.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	name(value: Object): string;
 
 	/**
  	 * Returns the unique name of the cube.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	uniqueName(value: Object): string;
 
 	/**
  	 * Returns the caption of the cube used when displaying the name of the cube to the user.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	caption(value: Object): string;
 
 	/**
  	 * Returns a user-friendly description of the cube.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	description(value: Object): string;
 
 	/**
  	 * Returns the type of the cube which is a value from the $.ig.CubeType enumeration.
-	 * 
+	 *
 	 *             $.ig.CubeType.prototype.cube = 0;
 	 *             $.ig.CubeType.prototype.dimension = 1;
 	 *             $.ig.CubeType.prototype.unknown = 2;
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	cubeType(value: Object): number;
 
 	/**
  	 * Returns the date and time on which the cube was last processed.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	lastProcessed(value: Object): Object;
 
 	/**
  	 * Returns the date and time on which the cube was last updated.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	lastUpdated(value: Object): Object;
 }
@@ -7910,34 +7910,34 @@ export class Dimension {
 	/**
  	 * Returns the name of the dimension.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	name(value: Object): string;
 
 	/**
  	 * Returns the unique name of the dimension.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	uniqueName(value: Object): string;
 
 	/**
  	 * Returns the caption of the dimension used when displaying the name of the dimension to the user.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	caption(value: Object): string;
 
 	/**
  	 * Returns a user-friendly description of the dimension.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	description(value: Object): string;
 
 	/**
  	 * Returns the type of the dimension which is a value from the $.ig.DimensionType enumeration.
-	 * 
+	 *
 	 *             $.ig.DimensionType.prototype.unknown = 0;
 	 *             $.ig.DimensionType.prototype.time = 1;
 	 *             $.ig.DimensionType.prototype.measure = 2;
@@ -7956,7 +7956,7 @@ export class Dimension {
 	 *             $.ig.DimensionType.prototype.billOfMaterials = 16;
 	 *             $.ig.DimensionType.prototype.geography = 17;
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	dimensionType(value: Object): number;
 }
@@ -7968,73 +7968,73 @@ export class Hierarchy {
 	/**
  	 * Returns the name of the hierarchy.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	name(value: Object): string;
 
 	/**
  	 * Returns the unique name of the hierarchy.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	uniqueName(value: Object): string;
 
 	/**
  	 * Returns the caption of the hierarchy used when displaying the name of the hierarchy to the user.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	caption(value: Object): string;
 
 	/**
  	 * Returns a user-friendly description of the hierarchy.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	description(value: Object): string;
 
 	/**
  	 * Returns the unique name of the default member for the hierarchy.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	defaultMember(value: Object): string;
 
 	/**
  	 * Returns the unique name of the 'All' member for the hierarchy.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	allMember(value: Object): string;
 
 	/**
  	 * Returns the unique name of the dimension that contains the hierarchy.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	dimensionUniqueName(value: Object): string;
 
 	/**
  	 * Returns the source of the hierarchy which is a value from the $.ig.HierarchyOrigin enumeration.
-	 * 
+	 *
 	 *             $.ig.HierarchyOrigin.prototype.userDefined = 1;
 	 *             Identifies user defined hierarchies.
-	 * 
+	 *
 	 *             $.ig.HierarchyOrigin.prototype.systemEnabled = 2;
 	 *             Identifies attribute hierarchies.
-	 * 
+	 *
 	 *             $.ig.HierarchyOrigin.prototype.systemInternal = 4;
 	 *             Identifies attributes with no attribute .
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	hierarchyOrigin(value: Object): number;
 
 	/**
- 	 * Returns the hierarchy display folder path to be used when displaying the hierarchy in the user interface. 
+ 	 * Returns the hierarchy display folder path to be used when displaying the hierarchy in the user interface.
 	 *             Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	hierarchyDisplayFolder(value: Object): string;
 }
@@ -8046,102 +8046,102 @@ export class Measure {
 	/**
  	 * Returns the name of the measure.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	name(value: Object): string;
 
 	/**
  	 * Returns the unique name of the measure.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	uniqueName(value: Object): string;
 
 	/**
  	 * Returns the caption of the measure used when displaying the name of the measure to the user.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	caption(value: Object): string;
 
 	/**
  	 * Returns a user-friendly description of the measure.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	description(value: Object): string;
 
 	/**
  	 * Returns the name of the measure group this measure belongs to.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	measureGroupName(value: Object): string;
 
 	/**
  	 * Returns the aggregator type that identifies how a measure was derived. It is a value from the $.ig.AggregatorType enumeration.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.unknown = 0;
 	 *             The aggregated function is undefined.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.sum = 1;
 	 *             The aggregated function adds all values.
-	 *             
+	 *
 	 *             $.ig.AggregatorType.prototype.count = 2;
 	 *             The aggregated function will count the number of the values.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.min = 3;
 	 *             The aggregated function will returns the smallest value.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.max = 4;
 	 *             The aggregated function will returns the largest value.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.average = 5;
 	 *             The aggregated function will returns the average of cells value.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.variance = 6;
 	 *             The aggregated function will estimates variance based on the sample.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.std = 7;
 	 *             The aggregated function will estimates the standart deviation based on sample.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.distinctCount = 8;
 	 *             The aggregated function will returns the number of distinct, nonempty tuples in a set.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.none = 9;
 	 *             No aggregation performed.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.averageOfChildren = 10;
 	 *             The aggregated function will returns the average of the measure's children.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.firstNonEmpty = 13;
 	 *             The aggregated function will returns the measure's first nonempty member.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.lastNonEmpty = 14;
 	 *             The aggregated function will returns the measure's last nonempty member.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.byAccount = 15;
 	 *             Aggregated by the aggregation function associated with the specified account type of an attribute in an account dimension.
-	 * 
+	 *
 	 *             $.ig.AggregatorType.prototype.calculated = 127;
 	 *             The aggregated function will returns the result derived from a formula.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	aggregatorType(value: Object): number;
 
 	/**
  	 * Returns the default format string for the measure.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	defaultFormatString(value: Object): string;
 
 	/**
- 	 * Returns the measure display folder path to be used when displaying the measure in the user interface. 
+ 	 * Returns the measure display folder path to be used when displaying the measure in the user interface.
 	 *             Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	measureDisplayFolder(value: Object): string;
 }
@@ -8153,70 +8153,70 @@ export class Level {
 	/**
  	 * Returns the name of the level.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	name(value: Object): string;
 
 	/**
  	 * Returns the unique name of the level.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	uniqueName(value: Object): string;
 
 	/**
  	 * Returns the caption of the level used when displaying the name of the level to the user.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	caption(value: Object): string;
 
 	/**
  	 * Returns a user-friendly description of the level.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	description(value: Object): string;
 
 	/**
  	 * Returns the distance of the level from the root of the level. Root level is zero (0)
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	depth(value: Object): number;
 
 	/**
  	 * Returns the unique name of the hierarchy that contains the level.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	hierarchyUniqueName(value: Object): string;
 
 	/**
  	 * Returns the unique name of the dimension that contains the level.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	dimensionUniqueName(value: Object): string;
 
 	/**
  	 * Returns the count of all members in the level.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	membersCount(value: Object): number;
 
 	/**
  	 * Returns a value that defines how the level was sourced.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	levelOrigin(value: Object): number;
 
 	/**
  	 * Returns the ID of the attribute that the level is sorted on.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	levelOrderingProperty(value: Object): number;
 }
@@ -8228,35 +8228,35 @@ export class MeasureGroup {
 	/**
  	 * Returns the name of the measure group.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	name(value: Object): string;
 
 	/**
  	 * Returns the caption of the measure group used when displaying the name of the measure group to the user.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	caption(value: Object): string;
 
 	/**
  	 * Returns a user-friendly description of the measure group.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	description(value: Object): string;
 
 	/**
  	 * Returns the name of the catalog to which this measure group belongs.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	catalogName(value: Object): string;
 
 	/**
  	 * Returns the name of the cube to which this measure group belongs
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	cubeName(value: Object): string;
 }
@@ -8268,14 +8268,14 @@ export class MeasureList {
 	/**
  	 * Returns the caption of the measure list used when displaying the name of the measure list to the user.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	caption(value: Object): string;
 
 	/**
  	 * Returns an array of $.ig.Measure objects this measure list is grouping.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	measures(value: Object): any[];
 }
@@ -8287,21 +8287,21 @@ export class OlapResult {
 	/**
  	 * Returns a value indicating whether the result object contains any data.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	isEmpty(value: Object): boolean;
 
 	/**
  	 * Returns an array of $.ig.OlapResultAxis objects this result is built on.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	axes(value: Object): any[];
 
 	/**
  	 * Returns an array of $.ig.OlapResultCell objects which hold the result data.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	cells(value: Object): any[];
 }
@@ -8377,70 +8377,70 @@ export class OlapResultAxisMember {
 	/**
  	 * Returns the unique name of the axis member.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	uniqueName(value: Object): string;
 
 	/**
  	 * Returns the caption of the axis member used when displaying the name of the axis member to the user.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	caption(value: Object): string;
 
 	/**
  	 * Returns the unique name of the level this member belongs to.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	levelUniqueName(value: Object): string;
 
 	/**
  	 * Returns the unique name of the hierarchy that contains the level.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	hierarchyUniqueName(value: Object): string;
 
 	/**
  	 * Returns the distance of member parent level from the root of the level. Root level is zero (0)
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	levelNumber(value: Object): number;
 
 	/**
  	 * A bitmap of the information projected by childCount, drilledDown and parentSameAsPrev properties.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	displayInfo(value: Object): number;
 
 	/**
  	 * Returns the count of children members this member has.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	childCount(value: Object): number;
 
 	/**
  	 * Returns a value that indicates whether at least one child of this member appears on the axis, immediately following all occurrences of that member. This can be used by applications to display a "+" or a "-" next to the member.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	drilledDown(value: Object): boolean;
 
 	/**
  	 * Returns a value that indicates whether the parent of this member is the same as the parent of the member preceding all occurrences of the current member.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	parentSameAsPrev(value: Object): boolean;
 
 	/**
  	 * Returns a key value map of the members' properties. By default only 'PARENT_UNIQUE_NAME' and 'CHILDREN_CARDINALITY' properties are available.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	properties(value: Object): Object;
 }
@@ -8452,14 +8452,14 @@ export class OlapResultCell {
 	/**
  	 * Returns the position of the cell when cells are iterated row by row.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	cellOrdinal(value: Object): number;
 
 	/**
  	 * Returns a key value map of the cell's properties. Currently only 'Value' and 'FmtValue' properties are available.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	properties(value: Object): Object;
 }
@@ -8589,9 +8589,9 @@ interface IgQRCodeBarcode {
  	 * Gets or sets the stretch.
 	 *
 	 * Valid values:
-	 * "none" 
-	 * "fill" 
-	 * "uniform" 
+	 * "none"
+	 * "fill"
+	 * "uniform"
 	 * "uniformToFill"
 	 */
 	stretch?: string;
@@ -8687,7 +8687,7 @@ interface IgQRCodeBarcode {
 	encodingMode?: string;
 
 	/**
- 	 * Each Extended Channel Interpretation (ECI) is designated by a six-digit assignment number: 000000 - 999999. 
+ 	 * Each Extended Channel Interpretation (ECI) is designated by a six-digit assignment number: 000000 - 999999.
 	 * The default value depends on the loaded encodings. The default is ECI 000003 (representing ISO/IEC 8859-1) if the ISO/IEC 8859-1 character set is loaded. Otherwise the default value is 000026 (representing UTF-8).
 	 */
 	eciNumber?: number;
@@ -8975,13 +8975,13 @@ interface JQuery {
 	igQRCodeBarcode(optionLiteral: 'option', optionName: "encodingMode", optionValue: string): void;
 
 	/**
-	 * Each Extended Channel Interpretation (ECI) is designated by a six-digit assignment number: 000000 - 999999. 
+	 * Each Extended Channel Interpretation (ECI) is designated by a six-digit assignment number: 000000 - 999999.
 	 * The default value depends on the loaded encodings. The default is ECI 000003 (representing ISO/IEC 8859-1) if the ISO/IEC 8859-1 character set is loaded. Otherwise the default value is 000026 (representing UTF-8).
 	 */
 	igQRCodeBarcode(optionLiteral: 'option', optionName: "eciNumber"): number;
 
 	/**
-	 * Each Extended Channel Interpretation (ECI) is designated by a six-digit assignment number: 000000 - 999999. 
+	 * Each Extended Channel Interpretation (ECI) is designated by a six-digit assignment number: 000000 - 999999.
 	 * The default value depends on the loaded encodings. The default is ECI 000003 (representing ISO/IEC 8859-1) if the ISO/IEC 8859-1 character set is loaded. Otherwise the default value is 000026 (representing UTF-8).
 	 *
 	 * @optionValue New value to be set.
@@ -9706,7 +9706,7 @@ interface IgBulletGraph {
  	 * Gets or sets the orientation of the scale.
 	 *
 	 * Valid values:
-	 * "horizontal" 
+	 * "horizontal"
 	 * "vertical"
 	 */
 	orientation?: string;
@@ -11150,9 +11150,9 @@ interface IgCategoryChart {
  	 * Gets or sets horizontal alignment which determines the title position, relative to the left and right edges of the chart.
 	 *
 	 * Valid values:
-	 * "left" 
-	 * "center" 
-	 * "right" 
+	 * "left"
+	 * "center"
+	 * "right"
 	 * "stretch"
 	 */
 	titleAlignment?: string;
@@ -11161,9 +11161,9 @@ interface IgCategoryChart {
  	 * Gets or sets horizontal alignment which determines the subtitle position, relative to the left and right edges of the chart.
 	 *
 	 * Valid values:
-	 * "left" 
-	 * "center" 
-	 * "right" 
+	 * "left"
+	 * "center"
+	 * "right"
 	 * "stretch"
 	 */
 	subtitleAlignment?: string;
@@ -11173,7 +11173,7 @@ interface IgCategoryChart {
 	 *
 	 *
 	 * Valid values:
-	 * "linearInterpolate" 
+	 * "linearInterpolate"
 	 * "dontPlot"
 	 */
 	unknownValuePlotting?: string;
@@ -11182,7 +11182,7 @@ interface IgCategoryChart {
  	 * Gets or sets behavior for markers in each series which are placed too close together for the current view, resulting in a collision.
 	 *
 	 * Valid values:
-	 * "none" 
+	 * "none"
 	 * "omit"
 	 */
 	markerCollisionAvoidance?: string;
@@ -11196,25 +11196,25 @@ interface IgCategoryChart {
  	 * Gets or sets the method that determines how to animate series plots when the chart is loading into view
 	 *
 	 * Valid values:
-	 * "auto" 
-	 * "fromZero" 
-	 * "sweepFromLeft" 
-	 * "sweepFromRight" 
-	 * "sweepFromTop" 
-	 * "sweepFromBottom" 
-	 * "sweepFromCenter" 
-	 * "accordionFromLeft" 
-	 * "accordionFromRight" 
-	 * "accordionFromTop" 
-	 * "accordionFromBottom" 
-	 * "expand" 
-	 * "sweepFromCategoryAxisMinimum" 
-	 * "sweepFromCategoryAxisMaximum" 
-	 * "sweepFromValueAxisMinimum" 
-	 * "sweepFromValueAxisMaximum" 
-	 * "accordionFromCategoryAxisMinimum" 
-	 * "accordionFromCategoryAxisMaximum" 
-	 * "accordionFromValueAxisMinimum" 
+	 * "auto"
+	 * "fromZero"
+	 * "sweepFromLeft"
+	 * "sweepFromRight"
+	 * "sweepFromTop"
+	 * "sweepFromBottom"
+	 * "sweepFromCenter"
+	 * "accordionFromLeft"
+	 * "accordionFromRight"
+	 * "accordionFromTop"
+	 * "accordionFromBottom"
+	 * "expand"
+	 * "sweepFromCategoryAxisMinimum"
+	 * "sweepFromCategoryAxisMaximum"
+	 * "sweepFromValueAxisMinimum"
+	 * "sweepFromValueAxisMaximum"
+	 * "accordionFromCategoryAxisMinimum"
+	 * "accordionFromCategoryAxisMaximum"
+	 * "accordionFromValueAxisMinimum"
 	 * "accordionFromValueAxisMaximum"
 	 */
 	transitionInMode?: string;
@@ -11223,10 +11223,10 @@ interface IgCategoryChart {
  	 * Gets or sets the arrival speed used for animating series plots when the chart is loading into view
 	 *
 	 * Valid values:
-	 * "auto" 
-	 * "normal" 
-	 * "valueScaled" 
-	 * "indexScaled" 
+	 * "auto"
+	 * "normal"
+	 * "valueScaled"
+	 * "indexScaled"
 	 * "random"
 	 */
 	transitionInSpeedType?: string;
@@ -11443,19 +11443,19 @@ interface IgCategoryChart {
  	 * Gets or sets the formula used for calculating trend lines in this chart.
 	 *
 	 * Valid values:
-	 * "none" 
-	 * "linearFit" 
-	 * "quadraticFit" 
-	 * "cubicFit" 
-	 * "quarticFit" 
-	 * "quinticFit" 
-	 * "logarithmicFit" 
-	 * "exponentialFit" 
-	 * "powerLawFit" 
-	 * "simpleAverage" 
-	 * "exponentialAverage" 
-	 * "modifiedAverage" 
-	 * "cumulativeAverage" 
+	 * "none"
+	 * "linearFit"
+	 * "quadraticFit"
+	 * "cubicFit"
+	 * "quarticFit"
+	 * "quinticFit"
+	 * "logarithmicFit"
+	 * "exponentialFit"
+	 * "powerLawFit"
+	 * "simpleAverage"
+	 * "exponentialAverage"
+	 * "modifiedAverage"
+	 * "cumulativeAverage"
 	 * "weightedAverage"
 	 */
 	trendLineType?: string;
@@ -11508,9 +11508,9 @@ interface IgCategoryChart {
  	 * Gets or sets the horizontal alignment of the X-axis title.
 	 *
 	 * Valid values:
-	 * "left" 
-	 * "center" 
-	 * "right" 
+	 * "left"
+	 * "center"
+	 * "right"
 	 * "stretch"
 	 */
 	xAxisTitleAlignment?: string;
@@ -11519,9 +11519,9 @@ interface IgCategoryChart {
  	 * Gets or sets the vertical alignment of the Y-axis title.
 	 *
 	 * Valid values:
-	 * "top" 
-	 * "center" 
-	 * "bottom" 
+	 * "top"
+	 * "center"
+	 * "bottom"
 	 * "stretch"
 	 */
 	yAxisTitleAlignment?: string;
@@ -11530,9 +11530,9 @@ interface IgCategoryChart {
  	 * Gets or sets the horizontal alignment of X-axis labels.
 	 *
 	 * Valid values:
-	 * "left" 
-	 * "center" 
-	 * "right" 
+	 * "left"
+	 * "center"
+	 * "right"
 	 * "stretch"
 	 */
 	xAxisLabelHorizontalAlignment?: string;
@@ -11541,9 +11541,9 @@ interface IgCategoryChart {
  	 * Gets or sets the horizontal alignment of Y-axis labels.
 	 *
 	 * Valid values:
-	 * "left" 
-	 * "center" 
-	 * "right" 
+	 * "left"
+	 * "center"
+	 * "right"
 	 * "stretch"
 	 */
 	yAxisLabelHorizontalAlignment?: string;
@@ -11552,9 +11552,9 @@ interface IgCategoryChart {
  	 * Gets or sets the vertical alignment of X-axis labels.
 	 *
 	 * Valid values:
-	 * "top" 
-	 * "center" 
-	 * "bottom" 
+	 * "top"
+	 * "center"
+	 * "bottom"
 	 * "stretch"
 	 */
 	xAxisLabelVerticalAlignment?: string;
@@ -11563,9 +11563,9 @@ interface IgCategoryChart {
  	 * Gets or sets the vertical alignment of Y-axis labels.
 	 *
 	 * Valid values:
-	 * "top" 
-	 * "center" 
-	 * "bottom" 
+	 * "top"
+	 * "center"
+	 * "bottom"
 	 * "stretch"
 	 */
 	yAxisLabelVerticalAlignment?: string;
@@ -11574,7 +11574,7 @@ interface IgCategoryChart {
  	 * Gets or sets the visibility of X-axis labels.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	xAxisLabelVisibility?: string;
@@ -11583,7 +11583,7 @@ interface IgCategoryChart {
  	 * Gets or sets the visibility of Y-axis labels.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	yAxisLabelVisibility?: string;
@@ -20252,7 +20252,7 @@ interface IgColorPicker {
 
 	/**
  	 * The event is fired when a color is selected.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.color to get a reference to the color object.
 	 */
@@ -20346,7 +20346,7 @@ interface JQuery {
 
 	/**
 	 * The event is fired when a color is selected.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.color to get a reference to the color object.
 	 */
@@ -20354,7 +20354,7 @@ interface JQuery {
 
 	/**
 	 * The event is fired when a color is selected.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.color to get a reference to the color object.
 	 *
@@ -20461,7 +20461,7 @@ interface IgColorPickerSplitButton {
 
 	/**
  	 * Event fired when the button is clicked.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.item to get a reference the igSplitButton element.
 	 */
@@ -20469,7 +20469,7 @@ interface IgColorPickerSplitButton {
 
 	/**
  	 * Event fired after the button is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -20477,7 +20477,7 @@ interface IgColorPickerSplitButton {
 
 	/**
  	 * Event fired before a button item is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -20485,7 +20485,7 @@ interface IgColorPickerSplitButton {
 
 	/**
  	 * Event fired after the button is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -20493,7 +20493,7 @@ interface IgColorPickerSplitButton {
 
 	/**
  	 * Event fired before a button item is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -20516,14 +20516,14 @@ interface IgColorPickerSplitButtonMethods {
 	/**
  	 * Collapse the widget.
 	 *
-	 * @param e 
+	 * @param e
 	 */
 	collapse(e: Object): Object;
 
 	/**
  	 * Expands the widget.
 	 *
-	 * @param e 
+	 * @param e
 	 */
 	expand(e: Object): Object;
 
@@ -20632,7 +20632,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when the button is clicked.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.item to get a reference the igSplitButton element.
 	 */
@@ -20640,7 +20640,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when the button is clicked.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.item to get a reference the igSplitButton element.
 	 *
@@ -20650,7 +20650,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the button is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -20658,7 +20658,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the button is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 *
@@ -20668,7 +20668,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a button item is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -20676,7 +20676,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a button item is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 *
@@ -20686,7 +20686,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the button is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -20694,7 +20694,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the button is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 *
@@ -20704,7 +20704,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a button item is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -20712,7 +20712,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a button item is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 *
@@ -21114,7 +21114,7 @@ interface IgCombo {
 
 	/**
  	 * Gets/Sets a template used to render an item in list. The igCombo utilizes igTemplating for generating node content templates.
-	 *     More info on the templating engine can be found here: http://www.igniteui.com/help/infragistics-templating-engine.
+	 *     More general-info on the templating engine can be found here: http://www.igniteui.com/help/infragistics-templating-engine.
 	 *
 	 */
 	itemTemplate?: string;
@@ -21165,7 +21165,7 @@ interface IgCombo {
 
 	/**
  	 * Gets/Sets type of filtering.Note: option is set to "remote", then the "css.waitFiltering" is applied to combo and its drop-down list.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -21183,7 +21183,7 @@ interface IgCombo {
 
 	/**
  	 * Gets/Sets condition used for filtering.Note: When [autoComplete](ui.igcombo#options:autoComplete) is enabled, the filtering condition is always "startsWith".
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -21371,9 +21371,9 @@ interface IgCombo {
 	 * Valid options are:
 	 * "auto" (default) - uses automatic formatting for Date and number objects.
 	 * "none", "", or null - will disable formatting
-	 * 
+	 *
 	 * Custom values can be something like "currency", "percent", "dateLong", "time", "MMM-dd-yyyy H:mm tt", etc.
-	 * 
+	 *
 	 * Custom format strings should match the data type in "textKey" column.
 	 *
 	 */
@@ -21418,7 +21418,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised after rendering of the combo completes.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the combo performing rendering.
 	 * Use ui.element to get a reference to the main/top combo element.
@@ -21427,7 +21427,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised before data binding is performed.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to igCombo performing the databinding.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is to be databound to.
@@ -21436,7 +21436,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised after data binding is complete.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo performing the data binding.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is databound to.
@@ -21447,7 +21447,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised before data filtering.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
 	 * Use ui.expression to obtain reference to array which contains expressions supported by [$.ig.DataSource](ig.datasource).
@@ -21457,7 +21457,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised after filtering.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use evt.originalEvent to obtain reference to event of browser. That can be null.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -21467,7 +21467,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised before rendering of the combo items is performed.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the combo performing rendering.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is databound to.
@@ -21476,7 +21476,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised after rendering of the combo items completes.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the combo performing rendering.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is databound to.
@@ -21485,7 +21485,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised before drop-down list is opened.
-	 *             
+	 *
 	 * Return false in order to cancel drop-down action.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -21495,7 +21495,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised after drop-down list was opened.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
 	 * Use ui.list to obtain reference to jquery DOM element which represents drop down list container.
@@ -21504,7 +21504,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised before drop-down list is closed.
-	 *             
+	 *
 	 * Return false in order to cancel hide action.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -21514,7 +21514,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised after drop-down list was closed.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use evt.originalEvent to obtain reference to event of browser.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -21524,7 +21524,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised before selection change.
-	 *             
+	 *
 	 * Return false in order to cancel change.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -21535,7 +21535,7 @@ interface IgCombo {
 
 	/**
  	 * Event which is raised after selection change.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
 	 * Use ui.items to obtain reference to array of new selected items. That can be null.
@@ -21557,7 +21557,7 @@ interface IgComboMethods {
 
 	/**
  	 * Forces an update of the igCombo value according to the current text in the igCombo input.
-	 *             
+	 *
 	 * 				The refresh is primarily intended to be used with [allowCustomValue](ui.igcombo#options:allowCustomValue) set to true.
 	 * 				The refresh will take the current text and, if no selection is applied, will set it as igCombo value provided that [allowCustomValue](ui.igcombo#options:allowCustomValue) true.
 	 */
@@ -22099,14 +22099,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets a template used to render an item in list. The igCombo utilizes igTemplating for generating node content templates.
-	 *     More info on the templating engine can be found here: http://www.igniteui.com/help/infragistics-templating-engine.
+	 *     More general-info on the templating engine can be found here: http://www.igniteui.com/help/infragistics-templating-engine.
 	 *
 	 */
 	igCombo(optionLiteral: 'option', optionName: "itemTemplate"): string;
 
 	/**
 	 * /Sets a template used to render an item in list. The igCombo utilizes igTemplating for generating node content templates.
-	 *     More info on the templating engine can be found here: http://www.igniteui.com/help/infragistics-templating-engine.
+	 *     More general-info on the templating engine can be found here: http://www.igniteui.com/help/infragistics-templating-engine.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -22215,14 +22215,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets type of filtering.Note: option is set to "remote", then the "css.waitFiltering" is applied to combo and its drop-down list.
-	 * 
+	 *
 	 *
 	 */
 	igCombo(optionLiteral: 'option', optionName: "filteringType"): string;
 
 	/**
 	 * /Sets type of filtering.Note: option is set to "remote", then the "css.waitFiltering" is applied to combo and its drop-down list.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -22245,14 +22245,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets condition used for filtering.Note: When [autoComplete](ui.igcombo#options:autoComplete) is enabled, the filtering condition is always "startsWith".
-	 * 
+	 *
 	 *
 	 */
 	igCombo(optionLiteral: 'option', optionName: "filteringCondition"): string;
 
 	/**
 	 * /Sets condition used for filtering.Note: When [autoComplete](ui.igcombo#options:autoComplete) is enabled, the filtering condition is always "startsWith".
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -22608,9 +22608,9 @@ interface JQuery {
 	 * Valid options are:
 	 * "auto" (default) - uses automatic formatting for Date and number objects.
 	 * "none", "", or null - will disable formatting
-	 * 
+	 *
 	 * Custom values can be something like "currency", "percent", "dateLong", "time", "MMM-dd-yyyy H:mm tt", etc.
-	 * 
+	 *
 	 * Custom format strings should match the data type in "textKey" column.
 	 *
 	 */
@@ -22621,9 +22621,9 @@ interface JQuery {
 	 * Valid options are:
 	 * "auto" (default) - uses automatic formatting for Date and number objects.
 	 * "none", "", or null - will disable formatting
-	 * 
+	 *
 	 * Custom values can be something like "currency", "percent", "dateLong", "time", "MMM-dd-yyyy H:mm tt", etc.
-	 * 
+	 *
 	 * Custom format strings should match the data type in "textKey" column.
 	 *
 	 *
@@ -22707,7 +22707,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after rendering of the combo completes.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the combo performing rendering.
 	 * Use ui.element to get a reference to the main/top combo element.
@@ -22716,7 +22716,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after rendering of the combo completes.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the combo performing rendering.
 	 * Use ui.element to get a reference to the main/top combo element.
@@ -22727,7 +22727,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before data binding is performed.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to igCombo performing the databinding.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is to be databound to.
@@ -22736,7 +22736,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before data binding is performed.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to igCombo performing the databinding.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is to be databound to.
@@ -22747,7 +22747,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after data binding is complete.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo performing the data binding.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is databound to.
@@ -22758,7 +22758,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after data binding is complete.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo performing the data binding.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is databound to.
@@ -22771,7 +22771,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before data filtering.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
 	 * Use ui.expression to obtain reference to array which contains expressions supported by [$.ig.DataSource](ig.datasource).
@@ -22781,7 +22781,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before data filtering.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
 	 * Use ui.expression to obtain reference to array which contains expressions supported by [$.ig.DataSource](ig.datasource).
@@ -22793,7 +22793,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after filtering.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use evt.originalEvent to obtain reference to event of browser. That can be null.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22803,7 +22803,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after filtering.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use evt.originalEvent to obtain reference to event of browser. That can be null.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22815,7 +22815,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before rendering of the combo items is performed.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the combo performing rendering.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is databound to.
@@ -22824,7 +22824,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before rendering of the combo items is performed.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the combo performing rendering.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is databound to.
@@ -22835,7 +22835,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after rendering of the combo items completes.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the combo performing rendering.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is databound to.
@@ -22844,7 +22844,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after rendering of the combo items completes.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the combo performing rendering.
 	 * Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) combo is databound to.
@@ -22855,7 +22855,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before drop-down list is opened.
-	 *             
+	 *
 	 * Return false in order to cancel drop-down action.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22865,7 +22865,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before drop-down list is opened.
-	 *             
+	 *
 	 * Return false in order to cancel drop-down action.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22877,7 +22877,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after drop-down list was opened.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
 	 * Use ui.list to obtain reference to jquery DOM element which represents drop down list container.
@@ -22886,7 +22886,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after drop-down list was opened.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
 	 * Use ui.list to obtain reference to jquery DOM element which represents drop down list container.
@@ -22897,7 +22897,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before drop-down list is closed.
-	 *             
+	 *
 	 * Return false in order to cancel hide action.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22907,7 +22907,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before drop-down list is closed.
-	 *             
+	 *
 	 * Return false in order to cancel hide action.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22919,7 +22919,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after drop-down list was closed.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use evt.originalEvent to obtain reference to event of browser.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22929,7 +22929,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after drop-down list was closed.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use evt.originalEvent to obtain reference to event of browser.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22941,7 +22941,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before selection change.
-	 *             
+	 *
 	 * Return false in order to cancel change.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22952,7 +22952,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised before selection change.
-	 *             
+	 *
 	 * Return false in order to cancel change.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
@@ -22965,7 +22965,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after selection change.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
 	 * Use ui.items to obtain reference to array of new selected items. That can be null.
@@ -22975,7 +22975,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after selection change.
-	 *             
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to obtain reference to igCombo.
 	 * Use ui.items to obtain reference to array of new selected items. That can be null.
@@ -23110,7 +23110,7 @@ interface IgDialog {
 
 	/**
  	 * Gets/Sets the state of the dialog.Note: when the dialog is modal, then pinned and minimized states are not supported, because that will trigger misbehavior.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -23216,7 +23216,7 @@ interface IgDialog {
 	/**
  	 * Gets/Sets the initial height of the dialog in pixels for normal state.Besides numeric values, following units are supported: "px", "em" and "%".
 	 * In case of "%", the size of browser window is used and it has effect only on open action.
-	 * 
+	 *
 	 *
 	 */
 	height?: number|string;
@@ -23224,7 +23224,7 @@ interface IgDialog {
 	/**
  	 * Gets/Sets the initial width of the dialog in pixels for normal state.Besides numeric values, following units are supported: "px", "em" and "%".
 	 * In case of "%", the size of browser window is used and it has effect only on open action.
-	 * 
+	 *
 	 *
 	 */
 	width?: number|string;
@@ -23366,7 +23366,7 @@ interface IgDialog {
  	 * Gets/Sets the processing of the double-click on the dialog-header.If this option is not false and dialog was minimized, then its state will be set to normal.
 	 * If this option is set to "auto" and showMaximizeButton is enabled or if this option is set to true, then the dialog will be maximized when it was in normal state,
 	 * and dialog-state will be set to normal if it was maximized.
-	 * 
+	 *
 	 *
 	 */
 	enableDblclick?: any;
@@ -23374,7 +23374,7 @@ interface IgDialog {
 	/**
  	 * Event which is raised before the state of dialog was changed.
 	 * Return false in order to cancel action.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -23394,7 +23394,7 @@ interface IgDialog {
 
 	/**
  	 * Event which is raised after the state of the dialog was changed.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -23414,7 +23414,7 @@ interface IgDialog {
 
 	/**
  	 * Event which is raised after the end of the animation when the dialod was closed or opened.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use ui.owner to obtain a reference to the igDialog.
 	 * Use ui.action to obtain the name of the action, which triggered the animation.
@@ -23425,7 +23425,7 @@ interface IgDialog {
 
 	/**
  	 * Event which is raised when the dialog or its content gets focus.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -23434,7 +23434,7 @@ interface IgDialog {
 
 	/**
  	 * Event which is raised when the dialog or its content loses focus.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -23588,14 +23588,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets the state of the dialog.Note: when the dialog is modal, then pinned and minimized states are not supported, because that will trigger misbehavior.
-	 * 
+	 *
 	 *
 	 */
 	igDialog(optionLiteral: 'option', optionName: "state"): string;
 
 	/**
 	 * /Sets the state of the dialog.Note: when the dialog is modal, then pinned and minimized states are not supported, because that will trigger misbehavior.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -23817,7 +23817,7 @@ interface JQuery {
 	/**
 	 * Gets/Sets the initial height of the dialog in pixels for normal state.Besides numeric values, following units are supported: "px", "em" and "%".
 	 * In case of "%", the size of browser window is used and it has effect only on open action.
-	 * 
+	 *
 	 *
 	 */
 	igDialog(optionLiteral: 'option', optionName: "height"): number|string;
@@ -23825,7 +23825,7 @@ interface JQuery {
 	/**
 	 * /Sets the initial height of the dialog in pixels for normal state.Besides numeric values, following units are supported: "px", "em" and "%".
 	 * In case of "%", the size of browser window is used and it has effect only on open action.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -23835,7 +23835,7 @@ interface JQuery {
 	/**
 	 * Gets/Sets the initial width of the dialog in pixels for normal state.Besides numeric values, following units are supported: "px", "em" and "%".
 	 * In case of "%", the size of browser window is used and it has effect only on open action.
-	 * 
+	 *
 	 *
 	 */
 	igDialog(optionLiteral: 'option', optionName: "width"): number|string;
@@ -23843,7 +23843,7 @@ interface JQuery {
 	/**
 	 * /Sets the initial width of the dialog in pixels for normal state.Besides numeric values, following units are supported: "px", "em" and "%".
 	 * In case of "%", the size of browser window is used and it has effect only on open action.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -24162,7 +24162,7 @@ interface JQuery {
 	 * Gets/Sets the processing of the double-click on the dialog-header.If this option is not false and dialog was minimized, then its state will be set to normal.
 	 * If this option is set to "auto" and showMaximizeButton is enabled or if this option is set to true, then the dialog will be maximized when it was in normal state,
 	 * and dialog-state will be set to normal if it was maximized.
-	 * 
+	 *
 	 *
 	 */
 	igDialog(optionLiteral: 'option', optionName: "enableDblclick"): any;
@@ -24171,7 +24171,7 @@ interface JQuery {
 	 * /Sets the processing of the double-click on the dialog-header.If this option is not false and dialog was minimized, then its state will be set to normal.
 	 * If this option is set to "auto" and showMaximizeButton is enabled or if this option is set to true, then the dialog will be maximized when it was in normal state,
 	 * and dialog-state will be set to normal if it was maximized.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -24181,7 +24181,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before the state of dialog was changed.
 	 * Return false in order to cancel action.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -24202,7 +24202,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before the state of dialog was changed.
 	 * Return false in order to cancel action.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -24224,7 +24224,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after the state of the dialog was changed.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -24244,7 +24244,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after the state of the dialog was changed.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -24266,7 +24266,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after the end of the animation when the dialod was closed or opened.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use ui.owner to obtain a reference to the igDialog.
 	 * Use ui.action to obtain the name of the action, which triggered the animation.
@@ -24277,7 +24277,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after the end of the animation when the dialod was closed or opened.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use ui.owner to obtain a reference to the igDialog.
 	 * Use ui.action to obtain the name of the action, which triggered the animation.
@@ -24290,7 +24290,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised when the dialog or its content gets focus.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -24299,7 +24299,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised when the dialog or its content gets focus.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -24310,7 +24310,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised when the dialog or its content loses focus.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -24319,7 +24319,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised when the dialog or its content loses focus.
-	 * 
+	 *
 	 * The function takes arguments "evt" and "ui".
 	 * Use evt to obtain the browser event.
 	 * Use ui.owner to obtain a reference to the igDialog.
@@ -24377,10 +24377,10 @@ interface IgDoughnutChartSeries {
  	 * Gets or sets the position of chart labels.
 	 *
 	 * Valid values:
-	 * "none" 
-	 * "center" 
-	 * "insideEnd" 
-	 * "outsideEnd" 
+	 * "none"
+	 * "center"
+	 * "insideEnd"
+	 * "outsideEnd"
 	 * "bestFit"
 	 */
 	labelsPosition?: string;
@@ -24389,7 +24389,7 @@ interface IgDoughnutChartSeries {
  	 * Gets or sets whether the leader lines are visible.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	leaderLineVisibility?: string;
@@ -24403,8 +24403,8 @@ interface IgDoughnutChartSeries {
  	 * Gets or sets what type of leader lines will be used for the outside end labels.
 	 *
 	 * Valid values:
-	 * "straight" 
-	 * "arc" 
+	 * "straight"
+	 * "arc"
 	 * "spline"
 	 */
 	leaderLineType?: string;
@@ -24423,7 +24423,7 @@ interface IgDoughnutChartSeries {
  	 * Gets or sets whether to use numeric or percent-based threshold value.
 	 *
 	 * Valid values:
-	 * "number" 
+	 * "number"
 	 * "percent"
 	 */
 	othersCategoryType?: string;
@@ -24582,7 +24582,7 @@ interface IgDoughnutChart {
 	responseDataKey?: string;
 
 	/**
- 	 * Event fired when the mouse has hovered on a series and the tooltip is about to show 
+ 	 * Event fired when the mouse has hovered on a series and the tooltip is about to show
 	 * Function takes arguments evt and ui.
 	 * Use ui.element to get reference to tooltip DOM element.
 	 * Use ui.item to get reference to current series item object.
@@ -24618,7 +24618,7 @@ interface IgDoughnutChart {
 	tooltipHiding?: TooltipHidingEvent;
 
 	/**
- 	 * Event fired after a tooltip is hidden 
+ 	 * Event fired after a tooltip is hidden
 	 * Function takes arguments evt and ui.
 	 * Use ui.element to get reference to tooltip DOM element.
 	 * Use ui.item to get reference to current series item object.
@@ -25049,7 +25049,7 @@ interface JQuery {
 	igDoughnutChart(optionLiteral: 'option', optionName: "responseDataKey", optionValue: string): void;
 
 	/**
-	 * Event fired when the mouse has hovered on a series and the tooltip is about to show 
+	 * Event fired when the mouse has hovered on a series and the tooltip is about to show
 	 * Function takes arguments evt and ui.
 	 * Use ui.element to get reference to tooltip DOM element.
 	 * Use ui.item to get reference to current series item object.
@@ -25061,7 +25061,7 @@ interface JQuery {
 	igDoughnutChart(optionLiteral: 'option', optionName: "tooltipShowing"): TooltipShowingEvent;
 
 	/**
-	 * Event fired when the mouse has hovered on a series and the tooltip is about to show 
+	 * Event fired when the mouse has hovered on a series and the tooltip is about to show
 	 * Function takes arguments evt and ui.
 	 * Use ui.element to get reference to tooltip DOM element.
 	 * Use ui.item to get reference to current series item object.
@@ -25127,7 +25127,7 @@ interface JQuery {
 	igDoughnutChart(optionLiteral: 'option', optionName: "tooltipHiding", optionValue: TooltipHidingEvent): void;
 
 	/**
-	 * Event fired after a tooltip is hidden 
+	 * Event fired after a tooltip is hidden
 	 * Function takes arguments evt and ui.
 	 * Use ui.element to get reference to tooltip DOM element.
 	 * Use ui.item to get reference to current series item object.
@@ -25139,7 +25139,7 @@ interface JQuery {
 	igDoughnutChart(optionLiteral: 'option', optionName: "tooltipHidden"): TooltipHiddenEvent;
 
 	/**
-	 * Event fired after a tooltip is hidden 
+	 * Event fired after a tooltip is hidden
 	 * Function takes arguments evt and ui.
 	 * Use ui.element to get reference to tooltip DOM element.
 	 * Use ui.item to get reference to current series item object.
@@ -25955,7 +25955,7 @@ interface IgTextEditor {
 
 	/**
  	 * Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -26722,7 +26722,7 @@ interface IgNumericEditor {
  	 * Gets/Sets support for scientific format in edit mode.
 	 * If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
 	 * Notes: The "+" character is not supported in edit mode.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -26766,20 +26766,20 @@ interface IgNumericEditor {
 	toUpper?: any;
 
 	/**
- 	 * 
+ 	 *
 	 */
 	textMode?: any;
 
 	/**
  	 * Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.
-	 * 
+	 *
 	 *
 	 */
 	value?: any;
 
 	/**
  	 * Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -27296,7 +27296,7 @@ interface IgCurrencyEditor {
  	 * Gets/Sets support for scientific format in edit mode.
 	 * If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
 	 * Notes: The "+" character is not supported in edit mode.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -27340,20 +27340,20 @@ interface IgCurrencyEditor {
 	toUpper?: any;
 
 	/**
- 	 * 
+ 	 *
 	 */
 	textMode?: any;
 
 	/**
  	 * Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.
-	 * 
+	 *
 	 *
 	 */
 	value?: any;
 
 	/**
  	 * Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -27749,7 +27749,7 @@ interface IgPercentEditor {
  	 * Gets/Sets support for scientific format in edit mode.
 	 * If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
 	 * Notes: The "+" character is not supported in edit mode.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -27793,20 +27793,20 @@ interface IgPercentEditor {
 	toUpper?: any;
 
 	/**
- 	 * 
+ 	 *
 	 */
 	textMode?: any;
 
 	/**
  	 * Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.
-	 * 
+	 *
 	 *
 	 */
 	value?: any;
 
 	/**
  	 * Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -28057,7 +28057,7 @@ interface IgMaskEditor {
 
 	/**
  	 * Gets visibility of the clear button. That option can be set only on initialization.
-	 * 
+	 *
 	 * clear  A button to clear the value is located on the right side of the editor.
 	 */
 	buttonType?: string;
@@ -28181,7 +28181,7 @@ interface IgMaskEditor {
 	dropDownOnReadOnly?: boolean;
 
 	/**
- 	 * 
+ 	 *
 	 */
 	textMode?: any;
 
@@ -28693,7 +28693,7 @@ interface IgDateEditor {
 	dropDownOrientation?: string;
 
 	/**
- 	 * 
+ 	 *
 	 */
 	textMode?: any;
 
@@ -28859,7 +28859,7 @@ interface IgDateEditorMethods {
 
 	/**
  	 * Gets/Sets editor value.
-	 * 			
+	 *
 	 * 				Note! This option doesn't use the displayInputFormat to extract the date
 	 *
 	 * @param newValue     New editor value. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).
@@ -28874,7 +28874,7 @@ interface IgDateEditorMethods {
 	/**
  	 * Sets selected date.
 	 *
-	 * @param date     
+	 * @param date
 	 */
 	selectDate(date: Object): void;
 
@@ -29222,7 +29222,7 @@ interface IgDatePicker {
 	dropDownOrientation?: string;
 
 	/**
- 	 * 
+ 	 *
 	 */
 	textMode?: any;
 
@@ -29444,7 +29444,7 @@ interface IgDatePickerMethods {
 
 	/**
  	 * Gets/Sets editor value.
-	 * 			
+	 *
 	 * 				Note! This option doesn't use the displayInputFormat to extract the date
 	 *
 	 * @param newValue     New editor value. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).
@@ -29459,7 +29459,7 @@ interface IgDatePickerMethods {
 	/**
  	 * Sets selected date.
 	 *
-	 * @param date     
+	 * @param date
 	 */
 	selectDate(date: Object): void;
 
@@ -29506,7 +29506,7 @@ interface IgCheckboxEditor {
 
 	/**
  	 * Gets/Sets size of the checkbox based on preset styles.For different sizes, define 'width' and 'height' options instead.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -29734,7 +29734,7 @@ interface IgCheckboxEditorMethods {
 	 * 				2. If the [value](ui.igcheckboxeditor#options:value) option IS defined, then 'value' method will return the value that will be submitted when the editor is checked and the form is submitted.
 	 * 				To get checked state regardless of the 'value' option, use $(".selector").igCheckboxEditor("option", "checked");
 	 *
-	 * @param newValue 
+	 * @param newValue
 	 */
 	value(newValue: Object): string;
 
@@ -30289,14 +30289,14 @@ interface JQuery {
 
 	/**
 	 * Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 */
 	igTextEditor(optionLiteral: 'option', optionName: "buttonType"): string;
 
 	/**
 	 * Visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -31535,7 +31535,7 @@ interface JQuery {
 	 * Gets/Sets support for scientific format in edit mode.
 	 * If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
 	 * Notes: The "+" character is not supported in edit mode.
-	 * 
+	 *
 	 *
 	 */
 	igNumericEditor(optionLiteral: 'option', optionName: "scientificFormat"): string;
@@ -31544,7 +31544,7 @@ interface JQuery {
 	 * /Sets support for scientific format in edit mode.
 	 * If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
 	 * Notes: The "+" character is not supported in edit mode.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -31635,14 +31635,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.
-	 * 
+	 *
 	 *
 	 */
 	igNumericEditor(optionLiteral: 'option', optionName: "value"): any;
 
 	/**
 	 * /Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -31651,14 +31651,14 @@ interface JQuery {
 
 	/**
 	 * Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 */
 	igNumericEditor(optionLiteral: 'option', optionName: "buttonType"): string;
 
 	/**
 	 * Visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -32453,7 +32453,7 @@ interface JQuery {
 	 * Gets/Sets support for scientific format in edit mode.
 	 * If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
 	 * Notes: The "+" character is not supported in edit mode.
-	 * 
+	 *
 	 *
 	 */
 	igCurrencyEditor(optionLiteral: 'option', optionName: "scientificFormat"): string;
@@ -32462,7 +32462,7 @@ interface JQuery {
 	 * /Sets support for scientific format in edit mode.
 	 * If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
 	 * Notes: The "+" character is not supported in edit mode.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -32553,14 +32553,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.
-	 * 
+	 *
 	 *
 	 */
 	igCurrencyEditor(optionLiteral: 'option', optionName: "value"): any;
 
 	/**
 	 * /Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -32569,14 +32569,14 @@ interface JQuery {
 
 	/**
 	 * Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 */
 	igCurrencyEditor(optionLiteral: 'option', optionName: "buttonType"): string;
 
 	/**
 	 * Visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -33250,7 +33250,7 @@ interface JQuery {
 	 * Gets/Sets support for scientific format in edit mode.
 	 * If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
 	 * Notes: The "+" character is not supported in edit mode.
-	 * 
+	 *
 	 *
 	 */
 	igPercentEditor(optionLiteral: 'option', optionName: "scientificFormat"): string;
@@ -33259,7 +33259,7 @@ interface JQuery {
 	 * /Sets support for scientific format in edit mode.
 	 * If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
 	 * Notes: The "+" character is not supported in edit mode.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -33350,14 +33350,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.
-	 * 
+	 *
 	 *
 	 */
 	igPercentEditor(optionLiteral: 'option', optionName: "value"): any;
 
 	/**
 	 * /Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -33366,14 +33366,14 @@ interface JQuery {
 
 	/**
 	 * Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 */
 	igPercentEditor(optionLiteral: 'option', optionName: "buttonType"): string;
 
 	/**
 	 * Visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.Note! This option can not be set runtime.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -33752,14 +33752,14 @@ interface JQuery {
 
 	/**
 	 * Gets visibility of the clear button. That option can be set only on initialization.
-	 * 
+	 *
 	 * clear  A button to clear the value is located on the right side of the editor.
 	 */
 	igMaskEditor(optionLiteral: 'option', optionName: "buttonType"): string;
 
 	/**
 	 * Visibility of the clear button. That option can be set only on initialization.
-	 * 
+	 *
 	 * clear  A button to clear the value is located on the right side of the editor.
 	 *
 	 * @optionValue New value to be set.
@@ -36346,14 +36346,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets size of the checkbox based on preset styles.For different sizes, define 'width' and 'height' options instead.
-	 * 
+	 *
 	 *
 	 */
 	igCheckboxEditor(optionLiteral: 'option', optionName: "size"): string;
 
 	/**
 	 * /Sets size of the checkbox based on preset styles.For different sizes, define 'width' and 'height' options instead.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -36898,7 +36898,7 @@ interface IgFunnelChart {
  	 * Gets or sets whether the inner labels are visible.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	innerLabelVisibility?: string;
@@ -36907,7 +36907,7 @@ interface IgFunnelChart {
  	 * Gets or sets whether the outer labels are visible.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	outerLabelVisibility?: string;
@@ -37988,7 +37988,7 @@ interface RowsRequestedEventUIParam {
 interface IgGridAppendRowsOnDemand {
 
 	/**
- 	 * 
+ 	 *
 	 *
 	 * Valid values:
 	 * "remote" request data from the remote endpoint
@@ -39818,7 +39818,7 @@ interface IgGridColumnMoving {
 
 	/**
  	 * Controls containment behavior of column moving dialog.
-	 * 
+	 *
 	 * owner  The dialog will be draggable only in the grid area
 	 * window  The dialog will be draggable in the whole window area
 	 */
@@ -40386,7 +40386,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior of column moving dialog.
-	 * 
+	 *
 	 * owner  The dialog will be draggable only in the grid area
 	 * window  The dialog will be draggable in the whole window area
 	 */
@@ -40394,7 +40394,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior of column moving dialog.
-	 * 
+	 *
 	 * owner  The dialog will be draggable only in the grid area
 	 * window  The dialog will be draggable in the whole window area
 	 *
@@ -41608,19 +41608,19 @@ interface IgGridFilteringColumnSettingDefaultExpressions {
 interface IgGridFilteringColumnSetting {
 
 	/**
- 	 * Identifies the grid column by key. Either key or index must be set in every column setting. 
+ 	 * Identifies the grid column by key. Either key or index must be set in every column setting.
 	 *
 	 */
 	columnKey?: string;
 
 	/**
- 	 * Identifies the grid column by index. Either key or index must be set in every column setting. 
+ 	 * Identifies the grid column by index. Either key or index must be set in every column setting.
 	 *
 	 */
 	columnIndex?: number;
 
 	/**
- 	 * Enables/disables filtering for the column. 
+ 	 * Enables/disables filtering for the column.
 	 *
 	 */
 	allowFiltering?: boolean;
@@ -41662,20 +41662,20 @@ interface IgGridFilteringColumnSetting {
 	condition?: string|boolean;
 
 	/**
- 	 * An array of strings that determine which [conditions](ui.iggridfiltering#options:columnSettings.condition) to display for this column. 
+ 	 * An array of strings that determine which [conditions](ui.iggridfiltering#options:columnSettings.condition) to display for this column.
 	 *
 	 */
 	conditionList?: any[];
 
 	/**
- 	 * Initial filtering expressions - if set they will be applied on initialization together with the preset [condition](ui.iggridfiltering#options:columnSettings.condition). 
+ 	 * Initial filtering expressions - if set they will be applied on initialization together with the preset [condition](ui.iggridfiltering#options:columnSettings.condition).
 	 *
 	 */
 	defaultExpressions?: IgGridFilteringColumnSettingDefaultExpressions;
 
 	/**
  	 * An object used to specify custom filtering conditions as objects for this column.
-	 * 
+	 *
 	 * labelText  The label as it will appear in the column's condition dropdown.
 	 * expressionText  The text to display in the editor when requireExpr is false.
 	 * requireExpr  If this condition requires the user to input a filtering expression.
@@ -42007,7 +42007,7 @@ interface IgGridFiltering {
 	caseSensitive?: boolean;
 
 	/**
- 	 * Enable/disable footer visibility with summary info about the filter.
+ 	 * Enable/disable footer visibility with summary general-info about the filter.
 	 * When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).
 	 * When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.
 	 *
@@ -42015,13 +42015,13 @@ interface IgGridFiltering {
 	filterSummaryAlwaysVisible?: boolean;
 
 	/**
- 	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser) 
+ 	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser)
 	 *
 	 */
 	renderFC?: boolean;
 
 	/**
- 	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. 
+ 	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'.
 	 *
 	 */
 	filterSummaryTemplate?: string;
@@ -42037,7 +42037,7 @@ interface IgGridFiltering {
 	filterDropDownAnimations?: string;
 
 	/**
- 	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations). 
+ 	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations).
 	 *
 	 */
 	filterDropDownAnimationDuration?: number;
@@ -42054,7 +42054,7 @@ interface IgGridFiltering {
 
 	/**
  	 * Height of the column filter dropdowns.
-	 * 
+	 *
 	 * string  The height of the column filter dropdowns in pixels (0px).
 	 * number  The height of the column filter dropdowns in pixels as a number (0).
 	 */
@@ -42077,7 +42077,7 @@ interface IgGridFiltering {
 	filterDropDownItemIcons?: boolean;
 
 	/**
- 	 * A list of column settings that specifies custom filtering options on a per column basis. 
+ 	 * A list of column settings that specifies custom filtering options on a per column basis.
 	 *
 	 */
 	columnSettings?: IgGridFilteringColumnSetting[];
@@ -42093,7 +42093,7 @@ interface IgGridFiltering {
 	type?: string;
 
 	/**
- 	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests. 
+ 	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests.
 	 *
 	 */
 	filterDelay?: number;
@@ -42109,7 +42109,7 @@ interface IgGridFiltering {
 	mode?: string;
 
 	/**
- 	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode). 
+ 	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode).
 	 *
 	 */
 	advancedModeEditorsVisible?: boolean;
@@ -42191,19 +42191,19 @@ interface IgGridFiltering {
 	filterButtonLocation?: string;
 
 	/**
- 	 * List of configurable and localized null texts that will be used for the filter editors. 
+ 	 * List of configurable and localized null texts that will be used for the filter editors.
 	 *
 	 */
 	nullTexts?: IgGridFilteringNullTexts;
 
 	/**
- 	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
+ 	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.
 	 *
 	 */
 	labels?: IgGridFilteringLabels;
 
 	/**
- 	 * Custom tooltip template for the filter button, when a filter is applied. 
+ 	 * Custom tooltip template for the filter button, when a filter is applied.
 	 *
 	 */
 	tooltipTemplate?: string;
@@ -42264,7 +42264,7 @@ interface IgGridFiltering {
 
 	/**
  	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The filter dialog will be draggable only within the grid area.
 	 * window  The filter dialog will be draggable within the whole window area.
 	 */
@@ -42301,7 +42301,7 @@ interface IgGridFiltering {
 	featureChooserTextAdvancedFilter?: string;
 
 	/**
- 	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog. 
+ 	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.
 	 *
 	 */
 	dialogWidget?: string;
@@ -42313,7 +42313,7 @@ interface IgGridFiltering {
 	persist?: boolean;
 
 	/**
- 	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid). 
+ 	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid).
 	 *
 	 */
 	inherit?: boolean;
@@ -42502,7 +42502,7 @@ interface IgGridFilteringMethods {
 	 *
 	 * @param expressions     An array of filtering expressions, each one having the format {fieldName: , expr: , cond: , logic: } where  fieldName is the key of the column, expr is the actual expression string with which we would like to filter, logic is 'AND' or 'OR', and cond is one of the following strings: "equals", "doesNotEqual", "contains", "doesNotContain", "greaterThan", "lessThan", "greaterThanOrEqualTo", "lessThanOrEqualTo", "true", "false", "null", "notNull", "empty", "notEmpty", "startsWith", "endsWith", "today", "yesterday", "on", "notOn", "thisMonth", "lastMonth", "nextMonth", "before", "after", "thisYear", "lastYear", "nextYear". The difference between the empty and null filtering conditions is that empty includes null, NaN, and undefined, as well as the empty string.
 	 * @param updateUI     specifies whether the filter row should be also updated once the grid is filtered
-	 * @param addedFromAdvanced     
+	 * @param addedFromAdvanced
 	 */
 	filter(expressions: any[], updateUI?: boolean, addedFromAdvanced?: boolean): void;
 
@@ -42539,7 +42539,7 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "caseSensitive", optionValue: boolean): void;
 
 	/**
-	 * Enable/disable footer visibility with summary info about the filter.
+	 * Enable/disable footer visibility with summary general-info about the filter.
 	 * When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).
 	 * When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.
 	 *
@@ -42547,7 +42547,7 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "filterSummaryAlwaysVisible"): boolean;
 
 	/**
-	 * Enable/disable footer visibility with summary info about the filter.
+	 * Enable/disable footer visibility with summary general-info about the filter.
 	 * When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).
 	 * When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.
 	 *
@@ -42557,13 +42557,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "filterSummaryAlwaysVisible", optionValue: boolean): void;
 
 	/**
-	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser) 
+	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser)
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "renderFC"): boolean;
 
 	/**
-	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser) 
+	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser)
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -42571,13 +42571,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "renderFC", optionValue: boolean): void;
 
 	/**
-	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. 
+	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'.
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "filterSummaryTemplate"): string;
 
 	/**
-	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. 
+	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -42599,13 +42599,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "filterDropDownAnimations", optionValue: string): void;
 
 	/**
-	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations). 
+	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations).
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "filterDropDownAnimationDuration"): number;
 
 	/**
-	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations). 
+	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -42628,7 +42628,7 @@ interface JQuery {
 
 	/**
 	 * Height of the column filter dropdowns.
-	 * 
+	 *
 	 * string  The height of the column filter dropdowns in pixels (0px).
 	 * number  The height of the column filter dropdowns in pixels as a number (0).
 	 */
@@ -42636,7 +42636,7 @@ interface JQuery {
 
 	/**
 	 * Height of the column filter dropdowns.
-	 * 
+	 *
 	 * string  The height of the column filter dropdowns in pixels (0px).
 	 * number  The height of the column filter dropdowns in pixels as a number (0).
 	 *
@@ -42673,13 +42673,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "filterDropDownItemIcons", optionValue: boolean): void;
 
 	/**
-	 * A list of column settings that specifies custom filtering options on a per column basis. 
+	 * A list of column settings that specifies custom filtering options on a per column basis.
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "columnSettings"): IgGridFilteringColumnSetting[];
 
 	/**
-	 * A list of column settings that specifies custom filtering options on a per column basis. 
+	 * A list of column settings that specifies custom filtering options on a per column basis.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -42701,13 +42701,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "type", optionValue: string): void;
 
 	/**
-	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests. 
+	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests.
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "filterDelay"): number;
 
 	/**
-	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests. 
+	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -42729,13 +42729,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "mode", optionValue: string): void;
 
 	/**
-	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode). 
+	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode).
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "advancedModeEditorsVisible"): boolean;
 
 	/**
-	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode). 
+	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -42855,13 +42855,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "filterButtonLocation", optionValue: string): void;
 
 	/**
-	 * List of configurable and localized null texts that will be used for the filter editors. 
+	 * List of configurable and localized null texts that will be used for the filter editors.
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "nullTexts"): IgGridFilteringNullTexts;
 
 	/**
-	 * List of configurable and localized null texts that will be used for the filter editors. 
+	 * List of configurable and localized null texts that will be used for the filter editors.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -42869,13 +42869,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "nullTexts", optionValue: IgGridFilteringNullTexts): void;
 
 	/**
-	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
+	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "labels"): IgGridFilteringLabels;
 
 	/**
-	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
+	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -42883,13 +42883,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "labels", optionValue: IgGridFilteringLabels): void;
 
 	/**
-	 * Custom tooltip template for the filter button, when a filter is applied. 
+	 * Custom tooltip template for the filter button, when a filter is applied.
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "tooltipTemplate"): string;
 
 	/**
-	 * Custom tooltip template for the filter button, when a filter is applied. 
+	 * Custom tooltip template for the filter button, when a filter is applied.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -43004,7 +43004,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The filter dialog will be draggable only within the grid area.
 	 * window  The filter dialog will be draggable within the whole window area.
 	 */
@@ -43012,7 +43012,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The filter dialog will be draggable only within the grid area.
 	 * window  The filter dialog will be draggable within the whole window area.
 	 *
@@ -43091,13 +43091,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "featureChooserTextAdvancedFilter", optionValue: string): void;
 
 	/**
-	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog. 
+	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "dialogWidget"): string;
 
 	/**
-	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog. 
+	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -43119,13 +43119,13 @@ interface JQuery {
 	igGridFiltering(optionLiteral: 'option', optionName: "persist", optionValue: boolean): void;
 
 	/**
-	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid). 
+	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid).
 	 *
 	 */
 	igGridFiltering(optionLiteral: 'option', optionName: "inherit"): boolean;
 
 	/**
-	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid). 
+	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -43537,7 +43537,7 @@ interface IgGridColumn {
 
 	/**
  	 * Gets/Sets the type of formatting for cells of the column. Default value is null. Checkout [Formatting Dates, Numbers and Strings](http://www.igniteui.com/help/formatting-dates-numbers-and-strings) for details on the valid formatting specifiers.
-	 * 
+	 *
 	 * If dataType is "date", then supported formats are following: "date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM", etc.
 	 * If dataType is "number", then supported numeric formats are following: "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######", etc.
 	 * The value of "double" will be similar to "number", but with unlimited maximum number of decimal places.
@@ -43560,7 +43560,7 @@ interface IgGridColumn {
 
 	/**
  	 * Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).If width is not defined and [defaultColumnWidth](ui.iggrid#options:defaultColumnWidth) is set, it is assumed for all columns.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -44161,7 +44161,7 @@ interface DestroyedEventUIParam {
 interface IgGrid {
 
 	/**
- 	 * Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+ 	 * Defines the grid width in pixels or percents. [Here you can find more general-info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 *
 	 * Valid values:
@@ -44172,7 +44172,7 @@ interface IgGrid {
 	width?: string|number;
 
 	/**
- 	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+ 	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more general-info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 *
 	 * Valid values:
@@ -44227,7 +44227,7 @@ interface IgGrid {
 	autoGenerateColumns?: boolean;
 
 	/**
- 	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
+ 	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more general-info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
 	 *
 	 */
 	virtualization?: boolean;
@@ -44248,7 +44248,7 @@ interface IgGrid {
 	requiresDataBinding?: boolean;
 
 	/**
- 	 * Enables virtualization for rows only. [Here you can find more info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
+ 	 * Enables virtualization for rows only. [Here you can find more general-info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
 	 *
 	 */
 	rowVirtualization?: boolean;
@@ -44498,7 +44498,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired when a cell is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -44511,7 +44511,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired when a cell is right clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -44525,7 +44525,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired before data binding takes place.
-	 * 
+	 *
 	 * Return false in order to cancel data binding.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -44535,7 +44535,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired after data binding is complete.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.dataSource to get reference to the igDataSource object.
@@ -44549,7 +44549,7 @@ interface IgGrid {
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
 	 * Return false in order to cancel grid rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -44561,7 +44561,7 @@ interface IgGrid {
 	 * It will not be fired if the grid is rebound to its data
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -44570,7 +44570,7 @@ interface IgGrid {
 	/**
  	 * Event fired before the TBODY holding the data records starts its rendering.
 	 * Return false in order to cancel data records rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -44578,7 +44578,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired after all of the data records in the grid table body have been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -44587,7 +44587,7 @@ interface IgGrid {
 	/**
  	 * Event fired before the header starts its rendering.
 	 * Return false in order to cancel header rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -44595,7 +44595,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired after the header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to headers table DOM element.
@@ -44604,7 +44604,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired before the footer starts its rendering.
-	 * 
+	 *
 	 * Return false in order to cancel footer rendering.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -44613,7 +44613,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired after the footer has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to footers table DOM element.
@@ -44622,7 +44622,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired after every TH in the grid header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.columnKey to get column key.
@@ -44633,7 +44633,7 @@ interface IgGrid {
 	/**
  	 * Event fired before actual data rows (TRs) are rendered.
 	 * Return false in order to cancel rows rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -44642,7 +44642,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired after data rows are rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -44651,7 +44651,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.schema to get reference to data source schema.
@@ -44661,7 +44661,7 @@ interface IgGrid {
 
 	/**
  	 * Event fired after the columns colection has been modified(e.g. a column is hidden)
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -44670,7 +44670,7 @@ interface IgGrid {
 	/**
  	 * Event fired if there is an error in the request, when the grid is doing a remote operation,
 	 * such as data binding, paging, sorting, etc.
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 * use ui.message to get the processed error message sent by the server
 	 * use ui.response to get reference to the whole response object
@@ -44679,14 +44679,14 @@ interface IgGrid {
 
 	/**
  	 * Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 */
 	created?: CreatedEvent;
 
 	/**
  	 * Fired when the grid is destroyed
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 */
 	destroyed?: DestroyedEvent;
@@ -44715,7 +44715,7 @@ interface IgGridMethods {
 
 	/**
  	 * Returns the current fixing direction. NOTE - use only if ColumnFixing feature is enabled
-	 * @return left|right     
+	 * @return left|right
 	 */
 	fixingDirection(): string;
 
@@ -44740,7 +44740,7 @@ interface IgGridMethods {
 
 	/**
  	 * Returns an object that contains information on the passed Dom element
-	 * 		
+	 *
 	 * 				rowId - the id of the record associated with the element - if primaryKey is not set this will be null.
 	 * 				rowIndex - the index (in the DOM) of the row associated with the element.
 	 * 				recordIndex - index of the data record associated with this element in the current dataView.
@@ -45045,7 +45045,7 @@ interface IgGridMethods {
 	/**
  	 * Causes the grid to data bind to the data source (local or remote) , and re-render all of the data as well
 	 *
-	 * @param internal     
+	 * @param internal
 	 */
 	dataBind(internal: Object): void;
 
@@ -45165,7 +45165,7 @@ interface IgGridMethods {
 	 * 				2. Unwrap any wrapping elements such as scrolling divs and other containers.
 	 * 				3. Unbind all events that were bound.
 	 *
-	 * @param notToCallDestroy 
+	 * @param notToCallDestroy
 	 */
 	destroy(notToCallDestroy: Object): void;
 }
@@ -45247,13 +45247,13 @@ interface JQuery {
 	igGrid(methodName: "destroy", notToCallDestroy: Object): void;
 
 	/**
-	 * Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+	 * Defines the grid width in pixels or percents. [Here you can find more general-info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 */
 	igGrid(optionLiteral: 'option', optionName: "width"): string|number;
 
 	/**
-	 * Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+	 * Defines the grid width in pixels or percents. [Here you can find more general-info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -45261,13 +45261,13 @@ interface JQuery {
 	igGrid(optionLiteral: 'option', optionName: "width", optionValue: string|number): void;
 
 	/**
-	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more general-info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 */
 	igGrid(optionLiteral: 'option', optionName: "height"): string|number;
 
 	/**
-	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more general-info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -45349,13 +45349,13 @@ interface JQuery {
 	igGrid(optionLiteral: 'option', optionName: "autoGenerateColumns", optionValue: boolean): void;
 
 	/**
-	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
+	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more general-info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
 	 *
 	 */
 	igGrid(optionLiteral: 'option', optionName: "virtualization"): boolean;
 
 	/**
-	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
+	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more general-info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -45389,13 +45389,13 @@ interface JQuery {
 	igGrid(optionLiteral: 'option', optionName: "requiresDataBinding", optionValue: boolean): void;
 
 	/**
-	 * Enables virtualization for rows only. [Here you can find more info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
+	 * Enables virtualization for rows only. [Here you can find more general-info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
 	 *
 	 */
 	igGrid(optionLiteral: 'option', optionName: "rowVirtualization"): boolean;
 
 	/**
-	 * Enables virtualization for rows only. [Here you can find more info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
+	 * Enables virtualization for rows only. [Here you can find more general-info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -45932,7 +45932,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when a cell is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -45945,7 +45945,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when a cell is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -45960,7 +45960,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when a cell is right clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -45974,7 +45974,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when a cell is right clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -45990,7 +45990,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before data binding takes place.
-	 * 
+	 *
 	 * Return false in order to cancel data binding.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -46000,7 +46000,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before data binding takes place.
-	 * 
+	 *
 	 * Return false in order to cancel data binding.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -46012,7 +46012,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after data binding is complete.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.dataSource to get reference to the igDataSource object.
@@ -46021,7 +46021,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after data binding is complete.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.dataSource to get reference to the igDataSource object.
@@ -46037,7 +46037,7 @@ interface JQuery {
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
 	 * Return false in order to cancel grid rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -46050,7 +46050,7 @@ interface JQuery {
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
 	 * Return false in order to cancel grid rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -46064,7 +46064,7 @@ interface JQuery {
 	 * It will not be fired if the grid is rebound to its data
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -46076,7 +46076,7 @@ interface JQuery {
 	 * It will not be fired if the grid is rebound to its data
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -46087,7 +46087,7 @@ interface JQuery {
 	/**
 	 * Event fired before the TBODY holding the data records starts its rendering.
 	 * Return false in order to cancel data records rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -46096,7 +46096,7 @@ interface JQuery {
 	/**
 	 * Event fired before the TBODY holding the data records starts its rendering.
 	 * Return false in order to cancel data records rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -46106,7 +46106,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after all of the data records in the grid table body have been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -46114,7 +46114,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after all of the data records in the grid table body have been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -46125,7 +46125,7 @@ interface JQuery {
 	/**
 	 * Event fired before the header starts its rendering.
 	 * Return false in order to cancel header rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -46134,7 +46134,7 @@ interface JQuery {
 	/**
 	 * Event fired before the header starts its rendering.
 	 * Return false in order to cancel header rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -46144,7 +46144,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to headers table DOM element.
@@ -46153,7 +46153,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to headers table DOM element.
@@ -46164,7 +46164,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before the footer starts its rendering.
-	 * 
+	 *
 	 * Return false in order to cancel footer rendering.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -46173,7 +46173,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before the footer starts its rendering.
-	 * 
+	 *
 	 * Return false in order to cancel footer rendering.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -46184,7 +46184,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the footer has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to footers table DOM element.
@@ -46193,7 +46193,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the footer has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to footers table DOM element.
@@ -46204,7 +46204,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after every TH in the grid header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.columnKey to get column key.
@@ -46214,7 +46214,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after every TH in the grid header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.columnKey to get column key.
@@ -46227,7 +46227,7 @@ interface JQuery {
 	/**
 	 * Event fired before actual data rows (TRs) are rendered.
 	 * Return false in order to cancel rows rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -46237,7 +46237,7 @@ interface JQuery {
 	/**
 	 * Event fired before actual data rows (TRs) are rendered.
 	 * Return false in order to cancel rows rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -46248,7 +46248,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after data rows are rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -46257,7 +46257,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after data rows are rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -46268,7 +46268,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.schema to get reference to data source schema.
@@ -46278,7 +46278,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.schema to get reference to data source schema.
@@ -46290,7 +46290,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the columns colection has been modified(e.g. a column is hidden)
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -46298,7 +46298,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the columns colection has been modified(e.g. a column is hidden)
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -46309,7 +46309,7 @@ interface JQuery {
 	/**
 	 * Event fired if there is an error in the request, when the grid is doing a remote operation,
 	 * such as data binding, paging, sorting, etc.
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 * use ui.message to get the processed error message sent by the server
 	 * use ui.response to get reference to the whole response object
@@ -46319,7 +46319,7 @@ interface JQuery {
 	/**
 	 * Event fired if there is an error in the request, when the grid is doing a remote operation,
 	 * such as data binding, paging, sorting, etc.
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 * use ui.message to get the processed error message sent by the server
 	 * use ui.response to get reference to the whole response object
@@ -46330,14 +46330,14 @@ interface JQuery {
 
 	/**
 	 * Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 */
 	igGrid(optionLiteral: 'option', optionName: "created"): CreatedEvent;
 
 	/**
 	 * Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 *
 	 * @optionValue New value to be set.
@@ -46346,14 +46346,14 @@ interface JQuery {
 
 	/**
 	 * Fired when the grid is destroyed
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 */
 	igGrid(optionLiteral: 'option', optionName: "destroyed"): DestroyedEvent;
 
 	/**
 	 * Fired when the grid is destroyed
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 *
 	 * @optionValue New value to be set.
@@ -46444,7 +46444,7 @@ interface IgGridGroupByColumnSettingsSummaries {
 	 * array - array of cell values for the specified column,
 	 * key - key of the grouped column,
 	 * allGroupData - array of data records for the group(for the whole data source - not only for the data view)
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -48806,7 +48806,7 @@ interface IgGridHiding {
 
 	/**
  	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The column chooser dialog will be draggable only in the grid area
 	 * window  The column chooser dialog will be draggable in the whole window area
 	 */
@@ -49187,7 +49187,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The column chooser dialog will be draggable only in the grid area
 	 * window  The column chooser dialog will be draggable in the whole window area
 	 */
@@ -49195,7 +49195,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The column chooser dialog will be draggable only in the grid area
 	 * window  The column chooser dialog will be draggable in the whole window area
 	 *
@@ -51159,7 +51159,7 @@ interface IgGridPaging {
 	persist?: boolean;
 
 	/**
- 	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. 
+ 	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.
 	 *
 	 */
 	inherit?: boolean;
@@ -51735,13 +51735,13 @@ interface JQuery {
 	igGridPaging(optionLiteral: 'option', optionName: "persist", optionValue: boolean): void;
 
 	/**
-	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. 
+	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.
 	 *
 	 */
 	igGridPaging(optionLiteral: 'option', optionName: "inherit"): boolean;
 
 	/**
-	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. 
+	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -53096,7 +53096,7 @@ interface IgGridRowSelectors {
 	rowNumberingSeed?: number;
 
 	/**
- 	 * 
+ 	 *
 	 *
 	 * Valid values:
 	 * "string" The row selector column width can be set in pixels (px) and percentage (%)
@@ -53913,28 +53913,28 @@ interface IgGridSelectionMethods {
 
 	/**
  	 * Returns an array of selected cells in arbitrary order where every objects has the format { element: , row: , index: , rowIndex: , columnKey: } .
-	 * 			
+	 *
 	 * 				If multiple selection is disabled the function will return null.
 	 */
 	selectedCells(): any[];
 
 	/**
  	 * Returns an array of selected rows in arbitrary order where every object has the format { element: , index: } .
-	 * 			
+	 *
 	 * 				If multiple selection is disabled the function will return null.
 	 */
 	selectedRows(): any[];
 
 	/**
  	 * Returns the currently selected cell that has the format { element: , row: , index: , rowIndex: , columnKey: }, if any.
-	 * 			
+	 *
 	 * 				If multiple selection is enabled the function will return null.
 	 */
 	selectedCell(): Object;
 
 	/**
  	 * Returns the currently selected row that has the format { element: , index: }, if any.
-	 * 			
+	 *
 	 * 				If multiple selection is enabled the function will return null.
 	 */
 	selectedRow(): Object;
@@ -54668,12 +54668,12 @@ export class EditorProvider {
 	/**
  	 * Create handlers cache
 	 *
-	 * @param callbacks 
-	 * @param key 
-	 * @param editorOptions 
-	 * @param tabIndex 
-	 * @param format 
-	 * @param element 
+	 * @param callbacks
+	 * @param key
+	 * @param editorOptions
+	 * @param tabIndex
+	 * @param format
+	 * @param element
 	 */
 	createEditor(callbacks: Object, key: Object, editorOptions: Object, tabIndex: Object, format: Object, element: Object): void;
 	keyDown(evt: Object, ui: Object): void;
@@ -54699,12 +54699,12 @@ export class EditorProviderBase {
 	/**
  	 * Call parent createEditor
 	 *
-	 * @param callbacks 
-	 * @param key 
-	 * @param editorOptions 
-	 * @param tabIndex 
-	 * @param format 
-	 * @param element 
+	 * @param callbacks
+	 * @param key
+	 * @param editorOptions
+	 * @param tabIndex
+	 * @param format
+	 * @param element
 	 */
 	createEditor(callbacks: Object, key: Object, editorOptions: Object, tabIndex: Object, format: Object, element: Object): void;
 	textChanged(evt: Object, ui: Object): void;
@@ -54912,9 +54912,9 @@ export class SortingExpressionsManager {
  	 * Insert expr at the first position of the se (sorting expressions) if there are not any other expressions with flag group by
 	 * 			 otherwise if there are such expressions inserts after the last
 	 *
-	 * @param se 
-	 * @param expr 
-	 * @param feature 
+	 * @param se
+	 * @param expr
+	 * @param feature
 	 */
 	addSortingExpression(se: Object, expr: Object, feature: Object): void;
 	setFormattersForSortingExprs(exprs: Object, grid: Object): void;
@@ -55605,7 +55605,7 @@ interface IgGridSorting {
 
 	/**
  	 * Controls containment behavior of multiple sorting dialog.
-	 * 
+	 *
 	 * owner  The multi sorting dialog will be draggable only in the grid area
 	 * window  The multi sorting dialog will be draggable in the whole window area
 	 */
@@ -55773,7 +55773,7 @@ interface IgGridSortingMethods {
 	 *
 	 * @param index     Column key (string) or index (number) - for multi-row grid only column key can be used. Specifies the column which we want to sort. If the mode is multiple, previous sorting states are not cleared.
 	 * @param direction     Specifies sorting direction (ascending or descending)
-	 * @param header     
+	 * @param header
 	 */
 	sortColumn(index: Object, direction: Object, header: Object): void;
 
@@ -55813,7 +55813,7 @@ interface IgGridSortingMethods {
 	/**
  	 * Renders content of multiple sorting dialog - sorted and unsorted columns.
 	 *
-	 * @param isToCallEvents 
+	 * @param isToCallEvents
 	 */
 	renderMultipleSortingDialogContent(isToCallEvents: Object): void;
 
@@ -56229,7 +56229,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior of multiple sorting dialog.
-	 * 
+	 *
 	 * owner  The multi sorting dialog will be draggable only in the grid area
 	 * window  The multi sorting dialog will be draggable in the whole window area
 	 */
@@ -56237,7 +56237,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior of multiple sorting dialog.
-	 * 
+	 *
 	 * owner  The multi sorting dialog will be draggable only in the grid area
 	 * window  The multi sorting dialog will be draggable in the whole window area
 	 *
@@ -57124,7 +57124,7 @@ interface IgGridSummariesMethods {
 	 * @param columnMethods    Array of column methods objects
 	 * @param data    Object which represents result
    represents dataType for the current column
-	 * @param dataType 
+	 * @param dataType
 	 */
 	calculateSummaryColumn(ck: string, columnMethods: any[], data: Object, dataType: Object): void;
 
@@ -57136,7 +57136,7 @@ interface IgGridSummariesMethods {
 	/**
  	 * Return a JQUERY object which holds all summaries for column with the specified column key
 	 *
-	 * @param columnKey 
+	 * @param columnKey
 	 */
 	summariesFor(columnKey: Object): void;
 }
@@ -58292,14 +58292,14 @@ interface IgGridUpdatingRowEditDialogOptions {
 
 	/**
  	 * Specifies a template to be rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the [editorsTemplate](ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate) option. For custom dialogs, the elements can be decorated with 'data-editor-for-<columnKey>' attributes where columnKey is the key of the column that editor or input will be used to edit. If both dialogTemplate and [dialogTemplateSelector](ui.iggridupdating#options:rowEditDialogOptions.dialogTemplateSelector) are specified, dialogTemplateSelector will be used.The default template is '<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>'.
-	 * 
+	 *
 	 *
 	 */
 	dialogTemplate?: string;
 
 	/**
  	 * Specifies a selector to a template rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the [editorsTemplate](ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate) option. For custom dialogs, the elements can be decorated with 'data-editor-for-<columnKey>' attributes where columnKey is the key of the column that editor or input will be used to edit. If both [dialogTemplate](ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate) and dialogTemplateSelector are specified, dialogTemplateSelector will be used.The default template is '<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>'.
-	 * 
+	 *
 	 *
 	 */
 	dialogTemplateSelector?: string;
@@ -61875,7 +61875,7 @@ interface IgLinearGauge {
  	 * Gets or sets the orientation of the scale.
 	 *
 	 * Valid values:
-	 * "horizontal" 
+	 * "horizontal"
 	 * "vertical"
 	 */
 	orientation?: string;
@@ -61911,10 +61911,10 @@ interface IgLinearGauge {
  	 * Gets or sets the shape to use when rendering the needle from a number of options.
 	 *
 	 * Valid values:
-	 * "custom" 
-	 * "rectangle" 
-	 * "triangle" 
-	 * "needle" 
+	 * "custom"
+	 * "rectangle"
+	 * "triangle"
+	 * "needle"
 	 * "trapezoid"
 	 */
 	needleShape?: string;
@@ -62231,8 +62231,8 @@ interface IgLinearGaugeMethods {
 	/**
  	 * Gets the value for the main scale of the gauge for a given point within the bounds of the gauge.
 	 *
-	 * @param x 
-	 * @param y 
+	 * @param x
+	 * @param y
 	 */
 	getValueForPoint(x: Object, y: Object): number;
 
@@ -64279,14 +64279,14 @@ interface IgMapMethods {
 	/**
  	 * Gets the actual minimum value of the target xAxis or yAxis
 	 *
-	 * @param targetName 
+	 * @param targetName
 	 */
 	getActualMinimumValue(targetName: Object): void;
 
 	/**
  	 * Gets the actual maximum value of the target xAxis or yAxis
 	 *
-	 * @param targetName 
+	 * @param targetName
 	 */
 	getActualMaximumValue(targetName: Object): void;
 
@@ -65486,7 +65486,7 @@ interface IgNotifier {
 	 *
 	 * Valid values:
 	 * "success" Messages and target CSS have success styles applied.
-	 * "info" Messages have info applied. Target is unaffected.
+	 * "general-info" Messages have general-info applied. Target is unaffected.
 	 * "warning" Messages and target CSS have warning styles applied.
 	 * "error" Messages and target CSS have error styles applied.
 	 */
@@ -65498,7 +65498,7 @@ interface IgNotifier {
 	 *
 	 * Valid values:
 	 * "success" Show all types of messages
-	 * "info" Show everything from info level messages up
+	 * "general-info" Show everything from general-info level messages up
 	 * "warning" Show everything from warning level messages up
 	 * "error" Show only error messages
 	 */
@@ -65516,11 +65516,11 @@ interface IgNotifier {
 
 	/**
  	 * Controls the positioning mode of messages. Setting a mode will override the default behavior which is auto.Note: Inline element uses a block container as is always placed after the target.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
-	 * "auto" Uses popover for info and warning messages and inline for errors and success.
+	 * "auto" Uses popover for general-info and warning messages and inline for errors and success.
 	 * "popover" Displays messages in a configurable popover.
 	 * "inline" Displays messages in a simplified notification text under the target.
 	 */
@@ -65827,14 +65827,14 @@ interface JQuery {
 
 	/**
 	 * Controls the positioning mode of messages. Setting a mode will override the default behavior which is auto.Note: Inline element uses a block container as is always placed after the target.
-	 * 
+	 *
 	 *
 	 */
 	igNotifier(optionLiteral: 'option', optionName: "mode"): string;
 
 	/**
 	 * Controls the positioning mode of messages. Setting a mode will override the default behavior which is auto.Note: Inline element uses a block container as is always placed after the target.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -66377,8 +66377,8 @@ interface IgPivotDataSelectorDataSourceOptionsFlatDataOptionsMetadataCubeDimensi
 	caption?: string;
 
 	/**
- 	 * The path to be used when displaying the hierarchy in the user interface. 
-	 *                                         Nested folders are indicated by a backslash (\). 
+ 	 * The path to be used when displaying the hierarchy in the user interface.
+	 *                                         Nested folders are indicated by a backslash (\).
 	 *                                         The folder hierarchy will appear under parent dimension node.
 	 */
 	displayFolder?: string;
@@ -66476,8 +66476,8 @@ interface IgPivotDataSelectorDataSourceOptionsFlatDataOptions {
 	dataSourceType?: string;
 
 	/**
- 	 * See $.ig.DataSource. 
-	 *                         string Specifies the name of the property in which data records are held if the response is wrapped. 
+ 	 * See $.ig.DataSource.
+	 *                         string Specifies the name of the property in which data records are held if the response is wrapped.
 	 *                         null Option is ignored.
 	 */
 	responseDataKey?: string;
@@ -67861,8 +67861,8 @@ interface IgPivotGridDataSourceOptionsFlatDataOptionsMetadataCubeDimensionHierar
 	caption?: string;
 
 	/**
- 	 * The path to be used when displaying the hierarchy in the user interface. 
-	 *                                     Nested folders are indicated by a backslash (\). 
+ 	 * The path to be used when displaying the hierarchy in the user interface.
+	 *                                     Nested folders are indicated by a backslash (\).
 	 *                                     The folder hierarchy will appear under parent dimension node.
 	 */
 	displayFolder?: string;
@@ -67960,8 +67960,8 @@ interface IgPivotGridDataSourceOptionsFlatDataOptions {
 	dataSourceType?: string;
 
 	/**
- 	 * See $.ig.DataSource. 
-	 *                     string Specifies the name of the property in which data records are held if the response is wrapped. 
+ 	 * See $.ig.DataSource.
+	 *                     string Specifies the name of the property in which data records are held if the response is wrapped.
 	 *                     null Option is ignored.
 	 */
 	responseDataKey?: string;
@@ -69994,8 +69994,8 @@ interface IgPivotViewDataSourceOptionsFlatDataOptionsMetadataCubeDimensionHierar
 	caption?: string;
 
 	/**
- 	 * The path to be used when displaying the hierarchy in the user interface. 
-	 * Nested folders are indicated by a backslash (\). 
+ 	 * The path to be used when displaying the hierarchy in the user interface.
+	 * Nested folders are indicated by a backslash (\).
 	 * The folder hierarchy will appear under parent dimension node.
 	 */
 	displayFolder?: string;
@@ -70093,8 +70093,8 @@ interface IgPivotViewDataSourceOptionsFlatDataOptions {
 	dataSourceType?: string;
 
 	/**
- 	 * See $.ig.DataSource. 
-	 * string  Specifies the name of the property in which data records are held if the response is wrapped. 
+ 	 * See $.ig.DataSource.
+	 * string  Specifies the name of the property in which data records are held if the response is wrapped.
 	 * null  Option is ignored.
 	 */
 	responseDataKey?: string;
@@ -71317,7 +71317,7 @@ interface IgRadialGauge {
  	 * Gets or sets the direction in which the scale sweeps around the center from the start angle to end angle.
 	 *
 	 * Valid values:
-	 * "counterclockwise" 
+	 * "counterclockwise"
 	 * "clockwise"
 	 */
 	scaleSweepDirection?: string;
@@ -71343,7 +71343,7 @@ interface IgRadialGauge {
 	needleOutline?: string;
 
 	/**
- 	 * Gets or sets the extent (from -1 to 1) at which to start rendering the needle, measured from the center of the gauge. 
+ 	 * Gets or sets the extent (from -1 to 1) at which to start rendering the needle, measured from the center of the gauge.
 	 * Values further from zero than 1 can be used to make this extend further than the normal radius of the gauge.
 	 */
 	needleStartExtent?: number;
@@ -71358,14 +71358,14 @@ interface IgRadialGauge {
  	 * Gets or sets the shape to use when rendering the needle from a number of options.
 	 *
 	 * Valid values:
-	 * "none" 
-	 * "rectangle" 
-	 * "triangle" 
-	 * "needle" 
-	 * "trapezoid" 
-	 * "rectangleWithBulb" 
-	 * "triangleWithBulb" 
-	 * "needleWithBulb" 
+	 * "none"
+	 * "rectangle"
+	 * "triangle"
+	 * "needle"
+	 * "trapezoid"
+	 * "rectangleWithBulb"
+	 * "triangleWithBulb"
+	 * "needleWithBulb"
 	 * "trapezoidWithBulb"
 	 */
 	needleShape?: string;
@@ -71421,12 +71421,12 @@ interface IgRadialGauge {
  	 * Gets or sets the shape to use for the needle cap.
 	 *
 	 * Valid values:
-	 * "none" 
-	 * "circle" 
-	 * "circleWithHole" 
-	 * "circleOverlay" 
-	 * "circleOverlayWithHole" 
-	 * "circleUnderlay" 
+	 * "none"
+	 * "circle"
+	 * "circleWithHole"
+	 * "circleOverlay"
+	 * "circleOverlayWithHole"
+	 * "circleUnderlay"
 	 * "circleUnderlayWithHole"
 	 */
 	needlePivotShape?: string;
@@ -71567,8 +71567,8 @@ interface IgRadialGauge {
  	 * Gets or sets the over or shape to use for the excess fill area for the scale.
 	 *
 	 * Valid values:
-	 * "auto" 
-	 * "circular" 
+	 * "auto"
+	 * "circular"
 	 * "fitted"
 	 */
 	scaleOversweepShape?: string;
@@ -71587,14 +71587,14 @@ interface IgRadialGauge {
  	 * Gets or sets the type of shape to use for the backing of the gauge.
 	 *
 	 * Valid values:
-	 * "circular" 
+	 * "circular"
 	 * "fitted"
 	 */
 	backingShape?: string;
 
 	/**
- 	 * Gets or sets the multiplying factor to apply to the normal radius of the gauge. 
-	 * The radius of the gauge is defined by the minimum of the width and height of the control divided by 2.0. 
+ 	 * Gets or sets the multiplying factor to apply to the normal radius of the gauge.
+	 * The radius of the gauge is defined by the minimum of the width and height of the control divided by 2.0.
 	 * This introduces a multiplicative factor to that value.
 	 */
 	radiusMultiplier?: number;
@@ -71603,9 +71603,9 @@ interface IgRadialGauge {
  	 * Gets or sets the strategy to use for omitting labels if the first and last label have the same value.
 	 *
 	 * Valid values:
-	 * "omitLast" 
-	 * "omitFirst" 
-	 * "omitNeither" 
+	 * "omitLast"
+	 * "omitFirst"
+	 * "omitNeither"
 	 * "omitBoth"
 	 */
 	duplicateLabelOmissionStrategy?: string;
@@ -71657,21 +71657,21 @@ interface IgRadialGaugeMethods {
 	/**
  	 * Adds a new range to the radial gauge.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	addRange(value: Object): void;
 
 	/**
  	 * Removes a specified range.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	removeRange(value: Object): void;
 
 	/**
  	 * Updates the range.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	updateRange(value: Object): void;
 
@@ -71683,38 +71683,38 @@ interface IgRadialGaugeMethods {
 	/**
  	 * Scales a value on the gauge's main scale to an angle around the center point of the gauge, in radians.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	scaleValue(value: Object): void;
 
 	/**
  	 * Unscales a value from an angle in radians to the represented value along the main scale of the gauge.
 	 *
-	 * @param value 
+	 * @param value
 	 */
 	unscaleValue(value: Object): void;
 
 	/**
  	 * Gets the value for the main scale of the gauge for a given point within the bounds of the gauge.
 	 *
-	 * @param x 
-	 * @param y 
+	 * @param x
+	 * @param y
 	 */
 	getValueForPoint(x: Object, y: Object): number;
 
 	/**
  	 * Gets the point on the gauge for a given scale value and extent.
 	 *
-	 * @param value 
-	 * @param extent 
+	 * @param value
+	 * @param extent
 	 */
 	getPointForValue(value: Object, extent: Object): void;
 
 	/**
  	 * Returns true if the main gauge needle bounding box contains the point provided, otherwise false.
 	 *
-	 * @param x 
-	 * @param y 
+	 * @param x
+	 * @param y
 	 */
 	needleContainsPoint(x: Object, y: Object): void;
 
@@ -71979,13 +71979,13 @@ interface JQuery {
 	igRadialGauge(optionLiteral: 'option', optionName: "needleOutline", optionValue: string): void;
 
 	/**
-	 * Gets  the extent (from -1 to 1) at which to start rendering the needle, measured from the center of the gauge. 
+	 * Gets  the extent (from -1 to 1) at which to start rendering the needle, measured from the center of the gauge.
 	 * Values further from zero than 1 can be used to make this extend further than the normal radius of the gauge.
 	 */
 	igRadialGauge(optionLiteral: 'option', optionName: "needleStartExtent"): number;
 
 	/**
-	 * Sets the extent (from -1 to 1) at which to start rendering the needle, measured from the center of the gauge. 
+	 * Sets the extent (from -1 to 1) at which to start rendering the needle, measured from the center of the gauge.
 	 * Values further from zero than 1 can be used to make this extend further than the normal radius of the gauge.
 	 *
 	 * @optionValue New value to be set.
@@ -72503,15 +72503,15 @@ interface JQuery {
 	igRadialGauge(optionLiteral: 'option', optionName: "backingShape", optionValue: string): void;
 
 	/**
-	 * Gets  the multiplying factor to apply to the normal radius of the gauge. 
-	 * The radius of the gauge is defined by the minimum of the width and height of the control divided by 2.0. 
+	 * Gets  the multiplying factor to apply to the normal radius of the gauge.
+	 * The radius of the gauge is defined by the minimum of the width and height of the control divided by 2.0.
 	 * This introduces a multiplicative factor to that value.
 	 */
 	igRadialGauge(optionLiteral: 'option', optionName: "radiusMultiplier"): number;
 
 	/**
-	 * Sets the multiplying factor to apply to the normal radius of the gauge. 
-	 * The radius of the gauge is defined by the minimum of the width and height of the control divided by 2.0. 
+	 * Sets the multiplying factor to apply to the normal radius of the gauge.
+	 * The radius of the gauge is defined by the minimum of the width and height of the control divided by 2.0.
 	 * This introduces a multiplicative factor to that value.
 	 *
 	 * @optionValue New value to be set.
@@ -72630,11 +72630,11 @@ interface IgRadialMenuItem {
 	 *
 	 *
 	 * Valid values:
-	 * "button" 
-	 * "coloritem" 
-	 * "colorwell" 
-	 * "list" 
-	 * "numericitem" 
+	 * "button"
+	 * "coloritem"
+	 * "colorwell"
+	 * "list"
+	 * "numericitem"
 	 * "numericgauge"
 	 */
 	type?: string;
@@ -73677,7 +73677,7 @@ interface IgRating {
 	/**
  	 * Event which is raised before hover value is changed.
 	 * If application returns false, then action is canceled and hover value stays unchanged.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.value to get new value.
 	 * Use ui.oldValue to get old value.
@@ -73687,7 +73687,7 @@ interface IgRating {
 	/**
  	 * Event which is raised before (selected) value is changed.
 	 * If application returns false, then action is canceled and value stays unchanged.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.value to get new value.
 	 * Use ui.oldValue to get old value.
@@ -74026,7 +74026,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before hover value is changed.
 	 * If application returns false, then action is canceled and hover value stays unchanged.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.value to get new value.
 	 * Use ui.oldValue to get old value.
@@ -74036,7 +74036,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before hover value is changed.
 	 * If application returns false, then action is canceled and hover value stays unchanged.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.value to get new value.
 	 * Use ui.oldValue to get old value.
@@ -74048,7 +74048,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before (selected) value is changed.
 	 * If application returns false, then action is canceled and value stays unchanged.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.value to get new value.
 	 * Use ui.oldValue to get old value.
@@ -74058,7 +74058,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before (selected) value is changed.
 	 * If application returns false, then action is canceled and value stays unchanged.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.value to get new value.
 	 * Use ui.oldValue to get old value.
@@ -75904,7 +75904,7 @@ interface IgSparkline {
  	 * Gets or sets the display state of the horizontal axis.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	horizontalAxisVisibility?: string;
@@ -75913,7 +75913,7 @@ interface IgSparkline {
  	 * Gets or sets the display state of the vertical axis.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	verticalAxisVisibility?: string;
@@ -75922,7 +75922,7 @@ interface IgSparkline {
  	 * Gets or sets the marker visibility of the sparkline.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	markerVisibility?: string;
@@ -75931,7 +75931,7 @@ interface IgSparkline {
  	 * Gets or sets the negative marker visibility of the sparkline.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	negativeMarkerVisibility?: string;
@@ -75940,7 +75940,7 @@ interface IgSparkline {
  	 * Gets or sets the first marker visibility of the sparkline.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	firstMarkerVisibility?: string;
@@ -75949,7 +75949,7 @@ interface IgSparkline {
  	 * Gets or sets the last marker visibility of the sparkline.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	lastMarkerVisibility?: string;
@@ -75958,7 +75958,7 @@ interface IgSparkline {
  	 * Gets or sets the low marker visibility of the sparkline.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	lowMarkerVisibility?: string;
@@ -75967,7 +75967,7 @@ interface IgSparkline {
  	 * Gets or sets the high marker visibility of the sparkline.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	highMarkerVisibility?: string;
@@ -75976,7 +75976,7 @@ interface IgSparkline {
  	 * Gets or sets the normal range visibility of the sparkline.
 	 *
 	 * Valid values:
-	 * "visible" 
+	 * "visible"
 	 * "collapsed"
 	 */
 	normalRangeVisibility?: string;
@@ -76035,19 +76035,19 @@ interface IgSparkline {
  	 * Gets or sets the type of trendline used by the sparkline.
 	 *
 	 * Valid values:
-	 * "none" 
-	 * "linearFit" 
-	 * "quadraticFit" 
-	 * "cubicFit" 
-	 * "quarticFit" 
-	 * "quinticFit" 
-	 * "logarithmicFit" 
-	 * "exponentialFit" 
-	 * "powerLawFit" 
-	 * "simpleAverage" 
-	 * "exponentialAverage" 
-	 * "modifiedAverage" 
-	 * "cumulativeAverage" 
+	 * "none"
+	 * "linearFit"
+	 * "quadraticFit"
+	 * "cubicFit"
+	 * "quarticFit"
+	 * "quinticFit"
+	 * "logarithmicFit"
+	 * "exponentialFit"
+	 * "powerLawFit"
+	 * "simpleAverage"
+	 * "exponentialAverage"
+	 * "modifiedAverage"
+	 * "cumulativeAverage"
 	 * "weightedAverage"
 	 */
 	trendLineType?: string;
@@ -76087,7 +76087,7 @@ interface IgSparkline {
  	 * Gets or sets the way null values are interpreted.
 	 *
 	 * Valid values:
-	 * "linearInterpolate" 
+	 * "linearInterpolate"
 	 * "dontPlot"
 	 */
 	unknownValuePlotting?: string;
@@ -77069,7 +77069,7 @@ interface IgSplitButton {
 
 	/**
  	 * Event fired when the button is clicked.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.item to get a reference the igSplitButton element.
 	 */
@@ -77077,7 +77077,7 @@ interface IgSplitButton {
 
 	/**
  	 * Event fired after the button is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -77085,7 +77085,7 @@ interface IgSplitButton {
 
 	/**
  	 * Event fired before a button item is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -77093,7 +77093,7 @@ interface IgSplitButton {
 
 	/**
  	 * Event fired after the button is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -77101,7 +77101,7 @@ interface IgSplitButton {
 
 	/**
  	 * Event fired before a button item is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -77204,7 +77204,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when the button is clicked.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.item to get a reference the igSplitButton element.
 	 */
@@ -77212,7 +77212,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when the button is clicked.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.item to get a reference the igSplitButton element.
 	 *
@@ -77222,7 +77222,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the button is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -77230,7 +77230,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the button is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 *
@@ -77240,7 +77240,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a button item is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -77248,7 +77248,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a button item is expanded.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 *
@@ -77258,7 +77258,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the button is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -77266,7 +77266,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the button is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 *
@@ -77276,7 +77276,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a button item is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 */
@@ -77284,7 +77284,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a button item is collapsed.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference the igSplitButton.
 	 *
@@ -77451,7 +77451,7 @@ interface IgSplitter {
 
 	/**
  	 * Fired after collapsing is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *                 Use ui.index to get an index of collapsed panel.
@@ -77460,7 +77460,7 @@ interface IgSplitter {
 
 	/**
  	 * Fired after expanding is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *                 Use ui.index to get an index of expanded panel.
@@ -77469,7 +77469,7 @@ interface IgSplitter {
 
 	/**
  	 * Fired before split bar move is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77477,7 +77477,7 @@ interface IgSplitter {
 
 	/**
  	 * Fired while split bar move is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77485,7 +77485,7 @@ interface IgSplitter {
 
 	/**
  	 * Fired after split bar move is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77493,7 +77493,7 @@ interface IgSplitter {
 
 	/**
  	 * Fired before the panels are refreshed because of browser"s resizing.
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77501,7 +77501,7 @@ interface IgSplitter {
 
 	/**
  	 * Fired after the panels are refreshed because of browser"s resizing.
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77668,7 +77668,7 @@ interface JQuery {
 
 	/**
 	 * Fired after collapsing is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *                 Use ui.index to get an index of collapsed panel.
@@ -77677,7 +77677,7 @@ interface JQuery {
 
 	/**
 	 * Fired after collapsing is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *                 Use ui.index to get an index of collapsed panel.
@@ -77688,7 +77688,7 @@ interface JQuery {
 
 	/**
 	 * Fired after expanding is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *                 Use ui.index to get an index of expanded panel.
@@ -77697,7 +77697,7 @@ interface JQuery {
 
 	/**
 	 * Fired after expanding is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *                 Use ui.index to get an index of expanded panel.
@@ -77708,7 +77708,7 @@ interface JQuery {
 
 	/**
 	 * Fired before split bar move is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77716,7 +77716,7 @@ interface JQuery {
 
 	/**
 	 * Fired before split bar move is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *
@@ -77726,7 +77726,7 @@ interface JQuery {
 
 	/**
 	 * Fired while split bar move is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77734,7 +77734,7 @@ interface JQuery {
 
 	/**
 	 * Fired while split bar move is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *
@@ -77744,7 +77744,7 @@ interface JQuery {
 
 	/**
 	 * Fired after split bar move is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77752,7 +77752,7 @@ interface JQuery {
 
 	/**
 	 * Fired after split bar move is performed
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *
@@ -77762,7 +77762,7 @@ interface JQuery {
 
 	/**
 	 * Fired before the panels are refreshed because of browser"s resizing.
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77770,7 +77770,7 @@ interface JQuery {
 
 	/**
 	 * Fired before the panels are refreshed because of browser"s resizing.
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *
@@ -77780,7 +77780,7 @@ interface JQuery {
 
 	/**
 	 * Fired after the panels are refreshed because of browser"s resizing.
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 */
@@ -77788,7 +77788,7 @@ interface JQuery {
 
 	/**
 	 * Fired after the panels are refreshed because of browser"s resizing.
-	 *                 
+	 *
 	 *                 Function takes arguments evt and ui.
 	 *                 Use ui.owner to get a reference to the splitter instance.
 	 *
@@ -77805,7 +77805,7 @@ interface IgTileManagerSplitterOptionsEvents {
 
 	/**
  	 * Event fired after collapsing is performed. Not cancellable.
-	 *                     
+	 *
 	 *                     Function takes arguments evt and ui.
 	 *                     Use ui.owner to get a reference to the splitter instance.
 	 *                     Use ui.index to get an index of collased panel.
@@ -77814,7 +77814,7 @@ interface IgTileManagerSplitterOptionsEvents {
 
 	/**
  	 * Event fired after expanding is performed. Not cancellable.
-	 *                     
+	 *
 	 *                     Function takes arguments evt and ui.
 	 *                     Use ui.owner to get a reference to the splitter instance.
 	 *                     Use ui.index to get an index of expanded panel.
@@ -77974,7 +77974,7 @@ interface TileMinimizedEventUIParam {
 interface IgTileManager {
 
 	/**
- 	 * 
+ 	 *
 	 *
 	 * Valid values:
 	 * "string" The container width can be set in pixels (px) and percentage (%).
@@ -78037,14 +78037,14 @@ interface IgTileManager {
 
 	/**
  	 * Gets/Sets the horizontal spacing between tiles.
-	 *             
+	 *
 	 *                 number  The horizontal spacing between tiles can be set as a number.
 	 */
 	marginLeft?: number;
 
 	/**
  	 * Gets/Sets the vertical spacing between tiles.
-	 *             
+	 *
 	 *                 number  The vertical spacing between tiles can be set as a number.
 	 */
 	marginTop?: number;
@@ -78173,7 +78173,7 @@ interface IgTileManager {
 
 	/**
  	 * String Explicitly set data source type (such as "json"). Please refer to the documentation of [$.ig.DataSource type](ig.datasource#options:settings.type) and its type property.
-	 *             
+	 *
 	 *                 string  Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.
 	 * null  Option is ignored.
 	 */
@@ -78199,7 +78199,7 @@ interface IgTileManager {
 
 	/**
  	 * Fired before databinding is performed
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing databinding.
 	 *             Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) the tile manager is to be databound to.
@@ -78208,7 +78208,7 @@ interface IgTileManager {
 
 	/**
  	 * Fired after databinding is complete
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing databinding.
 	 *             Use ui.dataView to get a reference to the data the tile manager is databound to.
@@ -78219,7 +78219,7 @@ interface IgTileManager {
 
 	/**
  	 * Fired before rendering of the tile manager begins.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *             Use ui.tiles to get a reference to the tiles the tile manager is going to render. If using data source this referes to the data provided.
@@ -78229,7 +78229,7 @@ interface IgTileManager {
 
 	/**
  	 * Fired after rendering of the tile manager completes.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 */
@@ -78237,7 +78237,7 @@ interface IgTileManager {
 
 	/**
  	 * Event fired before a tile is rendered in the container
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *             Use ui.tile to get a reference to the tile being rendered
@@ -78246,7 +78246,7 @@ interface IgTileManager {
 
 	/**
  	 * Event Fired after a tile has been rendered in the container
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *             Use ui.tile to get a reference to the rendered tile
@@ -78255,7 +78255,7 @@ interface IgTileManager {
 
 	/**
  	 * Fired before a tile in the tile manager is maximized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing the maximizing the tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the tile being maximized
@@ -78265,7 +78265,7 @@ interface IgTileManager {
 
 	/**
  	 * Fired after a tile in the tile manager is maximized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager the maximized tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the maximized tile
@@ -78274,7 +78274,7 @@ interface IgTileManager {
 
 	/**
  	 * Fired before a tile in the tile manager is minimized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing the minimizing the tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the tile being minimized
@@ -78284,7 +78284,7 @@ interface IgTileManager {
 
 	/**
  	 * Fired after a tile in the tile manager is minimized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager the minimized tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the minimized tile
@@ -78330,7 +78330,7 @@ interface IgTileManagerMethods {
 	/**
  	 * Returns the splitter associated with this tile manager or
 	 *                 null if the tile manager was instantiated with maximizedTileIndex.
-	 *             
+	 *
 	 *                 null if the tile manager was instantiated with maximizedTileIndex.
 	 * @return object|null Returns the splitter associated with this tile manager or
 	 */
@@ -78465,14 +78465,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets the horizontal spacing between tiles.
-	 *             
+	 *
 	 *                 number  The horizontal spacing between tiles can be set as a number.
 	 */
 	igTileManager(optionLiteral: 'option', optionName: "marginLeft"): number;
 
 	/**
 	 * /Sets the horizontal spacing between tiles.
-	 *             
+	 *
 	 *                 number  The horizontal spacing between tiles can be set as a number.
 	 *
 	 * @optionValue New value to be set.
@@ -78481,14 +78481,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets the vertical spacing between tiles.
-	 *             
+	 *
 	 *                 number  The vertical spacing between tiles can be set as a number.
 	 */
 	igTileManager(optionLiteral: 'option', optionName: "marginTop"): number;
 
 	/**
 	 * /Sets the vertical spacing between tiles.
-	 *             
+	 *
 	 *                 number  The vertical spacing between tiles can be set as a number.
 	 *
 	 * @optionValue New value to be set.
@@ -78707,7 +78707,7 @@ interface JQuery {
 
 	/**
 	 * String Explicitly set data source type (such as "json"). Please refer to the documentation of [$.ig.DataSource type](ig.datasource#options:settings.type) and its type property.
-	 *             
+	 *
 	 *                 string  Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.
 	 * null  Option is ignored.
 	 */
@@ -78715,7 +78715,7 @@ interface JQuery {
 
 	/**
 	 * String Explicitly set data source type (such as "json"). Please refer to the documentation of [$.ig.DataSource type](ig.datasource#options:settings.type) and its type property.
-	 *             
+	 *
 	 *                 string  Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.
 	 * null  Option is ignored.
 	 *
@@ -78767,7 +78767,7 @@ interface JQuery {
 
 	/**
 	 * Fired before databinding is performed
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing databinding.
 	 *             Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) the tile manager is to be databound to.
@@ -78776,7 +78776,7 @@ interface JQuery {
 
 	/**
 	 * Fired before databinding is performed
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing databinding.
 	 *             Use ui.dataSource to get a reference to the [$.ig.DataSource](ig.datasource) the tile manager is to be databound to.
@@ -78787,7 +78787,7 @@ interface JQuery {
 
 	/**
 	 * Fired after databinding is complete
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing databinding.
 	 *             Use ui.dataView to get a reference to the data the tile manager is databound to.
@@ -78798,7 +78798,7 @@ interface JQuery {
 
 	/**
 	 * Fired after databinding is complete
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing databinding.
 	 *             Use ui.dataView to get a reference to the data the tile manager is databound to.
@@ -78811,7 +78811,7 @@ interface JQuery {
 
 	/**
 	 * Fired before rendering of the tile manager begins.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *             Use ui.tiles to get a reference to the tiles the tile manager is going to render. If using data source this referes to the data provided.
@@ -78821,7 +78821,7 @@ interface JQuery {
 
 	/**
 	 * Fired before rendering of the tile manager begins.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *             Use ui.tiles to get a reference to the tiles the tile manager is going to render. If using data source this referes to the data provided.
@@ -78833,7 +78833,7 @@ interface JQuery {
 
 	/**
 	 * Fired after rendering of the tile manager completes.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 */
@@ -78841,7 +78841,7 @@ interface JQuery {
 
 	/**
 	 * Fired after rendering of the tile manager completes.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *
@@ -78851,7 +78851,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a tile is rendered in the container
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *             Use ui.tile to get a reference to the tile being rendered
@@ -78860,7 +78860,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before a tile is rendered in the container
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *             Use ui.tile to get a reference to the tile being rendered
@@ -78871,7 +78871,7 @@ interface JQuery {
 
 	/**
 	 * Event Fired after a tile has been rendered in the container
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *             Use ui.tile to get a reference to the rendered tile
@@ -78880,7 +78880,7 @@ interface JQuery {
 
 	/**
 	 * Event Fired after a tile has been rendered in the container
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing rendering.
 	 *             Use ui.tile to get a reference to the rendered tile
@@ -78891,7 +78891,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a tile in the tile manager is maximized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing the maximizing the tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the tile being maximized
@@ -78901,7 +78901,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a tile in the tile manager is maximized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing the maximizing the tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the tile being maximized
@@ -78913,7 +78913,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a tile in the tile manager is maximized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager the maximized tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the maximized tile
@@ -78922,7 +78922,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a tile in the tile manager is maximized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager the maximized tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the maximized tile
@@ -78933,7 +78933,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a tile in the tile manager is minimized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing the minimizing the tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the tile being minimized
@@ -78943,7 +78943,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a tile in the tile manager is minimized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager performing the minimizing the tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the tile being minimized
@@ -78955,7 +78955,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a tile in the tile manager is minimized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager the minimized tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the minimized tile
@@ -78964,7 +78964,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a tile in the tile manager is minimized.
-	 *             
+	 *
 	 *             Function takes arguments evt and ui.
 	 *             Use ui.owner to get a reference to the tile manager the minimized tile belongs to.
 	 *             Use ui.tile to get the jQuery element of the minimized tile
@@ -79627,14 +79627,14 @@ interface IgToolbarButtonMethods {
 	/**
  	 * Activate toolbar button
 	 *
-	 * @param event 
+	 * @param event
 	 */
 	activate(event: Object): void;
 
 	/**
  	 * Deactivate toolbar button
 	 *
-	 * @param event 
+	 * @param event
 	 */
 	deactivate(event: Object): void;
 
@@ -79957,7 +79957,7 @@ interface IgTreeDragAndDropSettings {
 
 	/**
  	 * Gets the containment for the drag helper. The area inside of which thehelper is contained would be scrollable while dragging.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -80575,7 +80575,7 @@ interface IgTree {
 
 	/**
  	 * Fired before databinding is performed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree performing databinding.
 	 */
@@ -80583,7 +80583,7 @@ interface IgTree {
 
 	/**
  	 * Fired after databinding is finished.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree performing the databinding.
 	 * Use ui.dataView to get a reference to the data the tree has been databound to.
@@ -80592,7 +80592,7 @@ interface IgTree {
 
 	/**
  	 * Fired before rendering of the tree begins.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree performing rendering.
 	 * Use ui.dataView to get a reference to the data the tree is going to render.
@@ -80601,7 +80601,7 @@ interface IgTree {
 
 	/**
  	 * Fired after rendering of the tree has finished.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 */
@@ -80609,7 +80609,7 @@ interface IgTree {
 
 	/**
  	 * Fired before a new node is selected.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.selectedNodes to get a reference to currently selected nodes.
@@ -80619,7 +80619,7 @@ interface IgTree {
 
 	/**
  	 * Fired after a new node is selected.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.selectedNodes to get a reference to the selected nodes.
@@ -80629,7 +80629,7 @@ interface IgTree {
 
 	/**
  	 * Fired before the checkbox state of a node is changed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object the checkbox of which is being interacted with.
@@ -80641,7 +80641,7 @@ interface IgTree {
 
 	/**
  	 * Fired after the checkstate of a node is changed.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object the checkbox of which is being interacted with.
 	 * Use ui.newState to get the new state that is already applied to the checkbox.
@@ -80652,7 +80652,7 @@ interface IgTree {
 
 	/**
  	 * Fired before the children of a node are populated in the case of load on demand.
-	 * 
+	 *
 	 * Use ui.path to get the data-path attribute of the node being populated.
 	 * Use ui.element to get a reference to the jQuery element of the node being populated.
 	 * Use ui.data to get the node data.
@@ -80662,7 +80662,7 @@ interface IgTree {
 
 	/**
  	 * Fired after the children of a node are populated in the case of load on demand.
-	 * 
+	 *
 	 * Use ui.path to get the data-path atrribute of the populated node.
 	 * Use ui.element to get a reference to the jQuery element of the populated node.
 	 * Use ui.data to get the node data.
@@ -80672,7 +80672,7 @@ interface IgTree {
 
 	/**
  	 * Fired before a node is collapsed.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object about to collapse.
 	 */
@@ -80680,7 +80680,7 @@ interface IgTree {
 
 	/**
  	 * Fired after a node is collapsed.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the collapsed node object.
 	 */
@@ -80688,7 +80688,7 @@ interface IgTree {
 
 	/**
  	 * Fired before a node is expanded.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object about to expand.
 	 */
@@ -80696,7 +80696,7 @@ interface IgTree {
 
 	/**
  	 * Fired after a node is expanded.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the expanded node object.
 	 */
@@ -80704,7 +80704,7 @@ interface IgTree {
 
 	/**
  	 * Fired on node click.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object being clicked.
 	 */
@@ -80712,7 +80712,7 @@ interface IgTree {
 
 	/**
  	 * Fired on node double click.
-	 * 
+	 *
 	 * Use ui.path to get the data-path attribute of the double clicked node.
 	 * Use ui.element to get a reference to the jQuery element of the double clicked node.
 	 * Use ui.data to get the node data.
@@ -80722,7 +80722,7 @@ interface IgTree {
 
 	/**
  	 * Fired on node drag start.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the bindings object for the level at which the dragged node is located.
 	 * Use ui.datato get a reference to the node data.
 	 * Use ui.element to get a reference to the node element.
@@ -80736,7 +80736,7 @@ interface IgTree {
 
 	/**
  	 * Fired on node drag.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the binding object for the level at which the dragged node is located.
 	 * Use ui.datato get a reference to the node data.
 	 * Use ui.element to get a reference to the node element.
@@ -80750,7 +80750,7 @@ interface IgTree {
 
 	/**
  	 * Fired after a drag operation has completed.
-	 * 
+	 *
 	 * Use ui.helper to get a reference to the helper.
 	 * Use ui.offset to get a reference to the offset.
 	 * Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).
@@ -80760,7 +80760,7 @@ interface IgTree {
 
 	/**
  	 * Fired before a node is dropped.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the binding object for the level at which the target node is located.
 	 * Use ui.datato get a reference to the target node data.
 	 * Use ui.draggable to get a reference to the draggable element (the node).
@@ -80774,7 +80774,7 @@ interface IgTree {
 
 	/**
  	 * Fired after a node is dropped.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the binding object for the level at which the target node is located.
 	 * Use ui.datato get a reference to the target node data.
 	 * Use ui.draggable to get a reference to the draggable element (the node).
@@ -81439,7 +81439,7 @@ interface JQuery {
 
 	/**
 	 * Fired before databinding is performed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree performing databinding.
 	 */
@@ -81447,7 +81447,7 @@ interface JQuery {
 
 	/**
 	 * Fired before databinding is performed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree performing databinding.
 	 *
@@ -81457,7 +81457,7 @@ interface JQuery {
 
 	/**
 	 * Fired after databinding is finished.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree performing the databinding.
 	 * Use ui.dataView to get a reference to the data the tree has been databound to.
@@ -81466,7 +81466,7 @@ interface JQuery {
 
 	/**
 	 * Fired after databinding is finished.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree performing the databinding.
 	 * Use ui.dataView to get a reference to the data the tree has been databound to.
@@ -81477,7 +81477,7 @@ interface JQuery {
 
 	/**
 	 * Fired before rendering of the tree begins.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree performing rendering.
 	 * Use ui.dataView to get a reference to the data the tree is going to render.
@@ -81486,7 +81486,7 @@ interface JQuery {
 
 	/**
 	 * Fired before rendering of the tree begins.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree performing rendering.
 	 * Use ui.dataView to get a reference to the data the tree is going to render.
@@ -81497,7 +81497,7 @@ interface JQuery {
 
 	/**
 	 * Fired after rendering of the tree has finished.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 */
@@ -81505,7 +81505,7 @@ interface JQuery {
 
 	/**
 	 * Fired after rendering of the tree has finished.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 *
@@ -81515,7 +81515,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a new node is selected.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.selectedNodes to get a reference to currently selected nodes.
@@ -81525,7 +81525,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a new node is selected.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.selectedNodes to get a reference to currently selected nodes.
@@ -81537,7 +81537,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a new node is selected.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.selectedNodes to get a reference to the selected nodes.
@@ -81547,7 +81547,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a new node is selected.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.selectedNodes to get a reference to the selected nodes.
@@ -81559,7 +81559,7 @@ interface JQuery {
 
 	/**
 	 * Fired before the checkbox state of a node is changed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object the checkbox of which is being interacted with.
@@ -81571,7 +81571,7 @@ interface JQuery {
 
 	/**
 	 * Fired before the checkbox state of a node is changed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object the checkbox of which is being interacted with.
@@ -81585,7 +81585,7 @@ interface JQuery {
 
 	/**
 	 * Fired after the checkstate of a node is changed.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object the checkbox of which is being interacted with.
 	 * Use ui.newState to get the new state that is already applied to the checkbox.
@@ -81596,7 +81596,7 @@ interface JQuery {
 
 	/**
 	 * Fired after the checkstate of a node is changed.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object the checkbox of which is being interacted with.
 	 * Use ui.newState to get the new state that is already applied to the checkbox.
@@ -81609,7 +81609,7 @@ interface JQuery {
 
 	/**
 	 * Fired before the children of a node are populated in the case of load on demand.
-	 * 
+	 *
 	 * Use ui.path to get the data-path attribute of the node being populated.
 	 * Use ui.element to get a reference to the jQuery element of the node being populated.
 	 * Use ui.data to get the node data.
@@ -81619,7 +81619,7 @@ interface JQuery {
 
 	/**
 	 * Fired before the children of a node are populated in the case of load on demand.
-	 * 
+	 *
 	 * Use ui.path to get the data-path attribute of the node being populated.
 	 * Use ui.element to get a reference to the jQuery element of the node being populated.
 	 * Use ui.data to get the node data.
@@ -81631,7 +81631,7 @@ interface JQuery {
 
 	/**
 	 * Fired after the children of a node are populated in the case of load on demand.
-	 * 
+	 *
 	 * Use ui.path to get the data-path atrribute of the populated node.
 	 * Use ui.element to get a reference to the jQuery element of the populated node.
 	 * Use ui.data to get the node data.
@@ -81641,7 +81641,7 @@ interface JQuery {
 
 	/**
 	 * Fired after the children of a node are populated in the case of load on demand.
-	 * 
+	 *
 	 * Use ui.path to get the data-path atrribute of the populated node.
 	 * Use ui.element to get a reference to the jQuery element of the populated node.
 	 * Use ui.data to get the node data.
@@ -81653,7 +81653,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a node is collapsed.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object about to collapse.
 	 */
@@ -81661,7 +81661,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a node is collapsed.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object about to collapse.
 	 *
@@ -81671,7 +81671,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a node is collapsed.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the collapsed node object.
 	 */
@@ -81679,7 +81679,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a node is collapsed.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the collapsed node object.
 	 *
@@ -81689,7 +81689,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a node is expanded.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object about to expand.
 	 */
@@ -81697,7 +81697,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a node is expanded.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object about to expand.
 	 *
@@ -81707,7 +81707,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a node is expanded.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the expanded node object.
 	 */
@@ -81715,7 +81715,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a node is expanded.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the expanded node object.
 	 *
@@ -81725,7 +81725,7 @@ interface JQuery {
 
 	/**
 	 * Fired on node click.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object being clicked.
 	 */
@@ -81733,7 +81733,7 @@ interface JQuery {
 
 	/**
 	 * Fired on node click.
-	 * 
+	 *
 	 * Use ui.owner to get a reference to the tree.
 	 * Use ui.node to get a reference to the node object being clicked.
 	 *
@@ -81743,7 +81743,7 @@ interface JQuery {
 
 	/**
 	 * Fired on node double click.
-	 * 
+	 *
 	 * Use ui.path to get the data-path attribute of the double clicked node.
 	 * Use ui.element to get a reference to the jQuery element of the double clicked node.
 	 * Use ui.data to get the node data.
@@ -81753,7 +81753,7 @@ interface JQuery {
 
 	/**
 	 * Fired on node double click.
-	 * 
+	 *
 	 * Use ui.path to get the data-path attribute of the double clicked node.
 	 * Use ui.element to get a reference to the jQuery element of the double clicked node.
 	 * Use ui.data to get the node data.
@@ -81765,7 +81765,7 @@ interface JQuery {
 
 	/**
 	 * Fired on node drag start.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the bindings object for the level at which the dragged node is located.
 	 * Use ui.datato get a reference to the node data.
 	 * Use ui.element to get a reference to the node element.
@@ -81779,7 +81779,7 @@ interface JQuery {
 
 	/**
 	 * Fired on node drag start.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the bindings object for the level at which the dragged node is located.
 	 * Use ui.datato get a reference to the node data.
 	 * Use ui.element to get a reference to the node element.
@@ -81795,7 +81795,7 @@ interface JQuery {
 
 	/**
 	 * Fired on node drag.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the binding object for the level at which the dragged node is located.
 	 * Use ui.datato get a reference to the node data.
 	 * Use ui.element to get a reference to the node element.
@@ -81809,7 +81809,7 @@ interface JQuery {
 
 	/**
 	 * Fired on node drag.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the binding object for the level at which the dragged node is located.
 	 * Use ui.datato get a reference to the node data.
 	 * Use ui.element to get a reference to the node element.
@@ -81825,7 +81825,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a drag operation has completed.
-	 * 
+	 *
 	 * Use ui.helper to get a reference to the helper.
 	 * Use ui.offset to get a reference to the offset.
 	 * Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).
@@ -81835,7 +81835,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a drag operation has completed.
-	 * 
+	 *
 	 * Use ui.helper to get a reference to the helper.
 	 * Use ui.offset to get a reference to the offset.
 	 * Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).
@@ -81847,7 +81847,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a node is dropped.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the binding object for the level at which the target node is located.
 	 * Use ui.datato get a reference to the target node data.
 	 * Use ui.draggable to get a reference to the draggable element (the node).
@@ -81861,7 +81861,7 @@ interface JQuery {
 
 	/**
 	 * Fired before a node is dropped.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the binding object for the level at which the target node is located.
 	 * Use ui.datato get a reference to the target node data.
 	 * Use ui.draggable to get a reference to the draggable element (the node).
@@ -81877,7 +81877,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a node is dropped.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the binding object for the level at which the target node is located.
 	 * Use ui.datato get a reference to the target node data.
 	 * Use ui.draggable to get a reference to the draggable element (the node).
@@ -81891,7 +81891,7 @@ interface JQuery {
 
 	/**
 	 * Fired after a node is dropped.
-	 * 
+	 *
 	 * Use ui.binding to gets a reference to the binding object for the level at which the target node is located.
 	 * Use ui.datato get a reference to the target node data.
 	 * Use ui.draggable to get a reference to the draggable element (the node).
@@ -82630,7 +82630,7 @@ interface IgTreeGridColumnMoving {
 
 	/**
  	 * Controls containment behavior of column moving dialog.
-	 * 
+	 *
 	 * owner  The dialog will be draggable only in the grid area
 	 * window  The dialog will be draggable in the whole window area
 	 */
@@ -83194,7 +83194,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior of column moving dialog.
-	 * 
+	 *
 	 * owner  The dialog will be draggable only in the grid area
 	 * window  The dialog will be draggable in the whole window area
 	 */
@@ -83202,7 +83202,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior of column moving dialog.
-	 * 
+	 *
 	 * owner  The dialog will be draggable only in the grid area
 	 * window  The dialog will be draggable in the whole window area
 	 *
@@ -83647,7 +83647,7 @@ interface IgTreeGridFiltering {
 	caseSensitive?: boolean;
 
 	/**
- 	 * Enable/disable footer visibility with summary info about the filter.
+ 	 * Enable/disable footer visibility with summary general-info about the filter.
 	 * When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).
 	 * When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.
 	 *
@@ -83655,13 +83655,13 @@ interface IgTreeGridFiltering {
 	filterSummaryAlwaysVisible?: boolean;
 
 	/**
- 	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser) 
+ 	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser)
 	 *
 	 */
 	renderFC?: boolean;
 
 	/**
- 	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. 
+ 	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'.
 	 *
 	 */
 	filterSummaryTemplate?: string;
@@ -83677,7 +83677,7 @@ interface IgTreeGridFiltering {
 	filterDropDownAnimations?: string;
 
 	/**
- 	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations). 
+ 	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations).
 	 *
 	 */
 	filterDropDownAnimationDuration?: number;
@@ -83694,7 +83694,7 @@ interface IgTreeGridFiltering {
 
 	/**
  	 * Height of the column filter dropdowns.
-	 * 
+	 *
 	 * string  The height of the column filter dropdowns in pixels (0px).
 	 * number  The height of the column filter dropdowns in pixels as a number (0).
 	 */
@@ -83717,7 +83717,7 @@ interface IgTreeGridFiltering {
 	filterDropDownItemIcons?: boolean;
 
 	/**
- 	 * A list of column settings that specifies custom filtering options on a per column basis. 
+ 	 * A list of column settings that specifies custom filtering options on a per column basis.
 	 *
 	 */
 	columnSettings?: IgGridFilteringColumnSetting[];
@@ -83733,7 +83733,7 @@ interface IgTreeGridFiltering {
 	type?: string;
 
 	/**
- 	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests. 
+ 	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests.
 	 *
 	 */
 	filterDelay?: number;
@@ -83749,7 +83749,7 @@ interface IgTreeGridFiltering {
 	mode?: string;
 
 	/**
- 	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode). 
+ 	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode).
 	 *
 	 */
 	advancedModeEditorsVisible?: boolean;
@@ -83831,19 +83831,19 @@ interface IgTreeGridFiltering {
 	filterButtonLocation?: string;
 
 	/**
- 	 * List of configurable and localized null texts that will be used for the filter editors. 
+ 	 * List of configurable and localized null texts that will be used for the filter editors.
 	 *
 	 */
 	nullTexts?: IgGridFilteringNullTexts;
 
 	/**
- 	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
+ 	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.
 	 *
 	 */
 	labels?: IgGridFilteringLabels;
 
 	/**
- 	 * Custom tooltip template for the filter button, when a filter is applied. 
+ 	 * Custom tooltip template for the filter button, when a filter is applied.
 	 *
 	 */
 	tooltipTemplate?: string;
@@ -83904,7 +83904,7 @@ interface IgTreeGridFiltering {
 
 	/**
  	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The filter dialog will be draggable only within the grid area.
 	 * window  The filter dialog will be draggable within the whole window area.
 	 */
@@ -83941,7 +83941,7 @@ interface IgTreeGridFiltering {
 	featureChooserTextAdvancedFilter?: string;
 
 	/**
- 	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog. 
+ 	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.
 	 *
 	 */
 	dialogWidget?: string;
@@ -83953,7 +83953,7 @@ interface IgTreeGridFiltering {
 	persist?: boolean;
 
 	/**
- 	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid). 
+ 	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid).
 	 *
 	 */
 	inherit?: boolean;
@@ -84138,7 +84138,7 @@ interface IgTreeGridFilteringMethods {
 	 *
 	 * @param expressions     An array of filtering expressions, each one having the format {fieldName: , expr: , cond: , logic: } where  fieldName is the key of the column, expr is the actual expression string with which we would like to filter, logic is 'AND' or 'OR', and cond is one of the following strings: "equals", "doesNotEqual", "contains", "doesNotContain", "greaterThan", "lessThan", "greaterThanOrEqualTo", "lessThanOrEqualTo", "true", "false", "null", "notNull", "empty", "notEmpty", "startsWith", "endsWith", "today", "yesterday", "on", "notOn", "thisMonth", "lastMonth", "nextMonth", "before", "after", "thisYear", "lastYear", "nextYear". The difference between the empty and null filtering conditions is that empty includes null, NaN, and undefined, as well as the empty string.
 	 * @param updateUI     specifies whether the filter row should be also updated once the grid is filtered
-	 * @param addedFromAdvanced     
+	 * @param addedFromAdvanced
 	 */
 	filter(expressions: any[], updateUI?: boolean, addedFromAdvanced?: boolean): void;
 
@@ -84273,7 +84273,7 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "caseSensitive", optionValue: boolean): void;
 
 	/**
-	 * Enable/disable footer visibility with summary info about the filter.
+	 * Enable/disable footer visibility with summary general-info about the filter.
 	 * When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).
 	 * When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.
 	 *
@@ -84281,7 +84281,7 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "filterSummaryAlwaysVisible"): boolean;
 
 	/**
-	 * Enable/disable footer visibility with summary info about the filter.
+	 * Enable/disable footer visibility with summary general-info about the filter.
 	 * When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).
 	 * When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.
 	 *
@@ -84291,13 +84291,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "filterSummaryAlwaysVisible", optionValue: boolean): void;
 
 	/**
-	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser) 
+	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser)
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "renderFC"): boolean;
 
 	/**
-	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser) 
+	 * Render in [Feature Chooser](http://www.igniteui.com/help/iggrid-feature-chooser)
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84305,13 +84305,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "renderFC", optionValue: boolean): void;
 
 	/**
-	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. 
+	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'.
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "filterSummaryTemplate"): string;
 
 	/**
-	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'. 
+	 * Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84333,13 +84333,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "filterDropDownAnimations", optionValue: string): void;
 
 	/**
-	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations). 
+	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations).
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "filterDropDownAnimationDuration"): number;
 
 	/**
-	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations). 
+	 * Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84362,7 +84362,7 @@ interface JQuery {
 
 	/**
 	 * Height of the column filter dropdowns.
-	 * 
+	 *
 	 * string  The height of the column filter dropdowns in pixels (0px).
 	 * number  The height of the column filter dropdowns in pixels as a number (0).
 	 */
@@ -84370,7 +84370,7 @@ interface JQuery {
 
 	/**
 	 * Height of the column filter dropdowns.
-	 * 
+	 *
 	 * string  The height of the column filter dropdowns in pixels (0px).
 	 * number  The height of the column filter dropdowns in pixels as a number (0).
 	 *
@@ -84407,13 +84407,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "filterDropDownItemIcons", optionValue: boolean): void;
 
 	/**
-	 * A list of column settings that specifies custom filtering options on a per column basis. 
+	 * A list of column settings that specifies custom filtering options on a per column basis.
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "columnSettings"): IgGridFilteringColumnSetting[];
 
 	/**
-	 * A list of column settings that specifies custom filtering options on a per column basis. 
+	 * A list of column settings that specifies custom filtering options on a per column basis.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84435,13 +84435,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "type", optionValue: string): void;
 
 	/**
-	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests. 
+	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests.
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "filterDelay"): number;
 
 	/**
-	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests. 
+	 * Time in milliseconds for which widget will wait between keystrokes before sending filtering requests.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84463,13 +84463,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "mode", optionValue: string): void;
 
 	/**
-	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode). 
+	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode).
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "advancedModeEditorsVisible"): boolean;
 
 	/**
-	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode). 
+	 * Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84589,13 +84589,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "filterButtonLocation", optionValue: string): void;
 
 	/**
-	 * List of configurable and localized null texts that will be used for the filter editors. 
+	 * List of configurable and localized null texts that will be used for the filter editors.
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "nullTexts"): IgGridFilteringNullTexts;
 
 	/**
-	 * List of configurable and localized null texts that will be used for the filter editors. 
+	 * List of configurable and localized null texts that will be used for the filter editors.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84603,13 +84603,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "nullTexts", optionValue: IgGridFilteringNullTexts): void;
 
 	/**
-	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
+	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "labels"): IgGridFilteringLabels;
 
 	/**
-	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns. 
+	 * A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84617,13 +84617,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "labels", optionValue: IgGridFilteringLabels): void;
 
 	/**
-	 * Custom tooltip template for the filter button, when a filter is applied. 
+	 * Custom tooltip template for the filter button, when a filter is applied.
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "tooltipTemplate"): string;
 
 	/**
-	 * Custom tooltip template for the filter button, when a filter is applied. 
+	 * Custom tooltip template for the filter button, when a filter is applied.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84738,7 +84738,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The filter dialog will be draggable only within the grid area.
 	 * window  The filter dialog will be draggable within the whole window area.
 	 */
@@ -84746,7 +84746,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The filter dialog will be draggable only within the grid area.
 	 * window  The filter dialog will be draggable within the whole window area.
 	 *
@@ -84825,13 +84825,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "featureChooserTextAdvancedFilter", optionValue: string): void;
 
 	/**
-	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog. 
+	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "dialogWidget"): string;
 
 	/**
-	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog. 
+	 * Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -84853,13 +84853,13 @@ interface JQuery {
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "persist", optionValue: boolean): void;
 
 	/**
-	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid). 
+	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid).
 	 *
 	 */
 	igTreeGridFiltering(optionLiteral: 'option', optionName: "inherit"): boolean;
 
 	/**
-	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid). 
+	 * Enables/disables feature inheritance for the child [layouts](ui.ighierarchicalgrid#options:columnLayouts). NOTE: It only applies for [igHierarchicalGrid](ui.ighierarchicalgrid).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -85229,7 +85229,7 @@ interface IgTreeGridHiding {
 
 	/**
  	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The column chooser dialog will be draggable only in the grid area
 	 * window  The column chooser dialog will be draggable in the whole window area
 	 */
@@ -85606,7 +85606,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The column chooser dialog will be draggable only in the grid area
 	 * window  The column chooser dialog will be draggable in the whole window area
 	 */
@@ -85614,7 +85614,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior.
-	 * 
+	 *
 	 * owner  The column chooser dialog will be draggable only in the grid area
 	 * window  The column chooser dialog will be draggable in the whole window area
 	 *
@@ -86300,7 +86300,7 @@ interface IgTreeGrid {
 	dataSourceSettings?: IgTreeGridDataSourceSettings;
 
 	/**
- 	 * Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+ 	 * Defines the grid width in pixels or percents. [Here you can find more general-info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 *
 	 * Valid values:
@@ -86311,7 +86311,7 @@ interface IgTreeGrid {
 	width?: string|number;
 
 	/**
- 	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+ 	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more general-info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 *
 	 * Valid values:
@@ -86366,7 +86366,7 @@ interface IgTreeGrid {
 	autoGenerateColumns?: boolean;
 
 	/**
- 	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
+ 	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more general-info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
 	 *
 	 */
 	virtualization?: boolean;
@@ -86387,7 +86387,7 @@ interface IgTreeGrid {
 	requiresDataBinding?: boolean;
 
 	/**
- 	 * Enables virtualization for rows only. [Here you can find more info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
+ 	 * Enables virtualization for rows only. [Here you can find more general-info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
 	 *
 	 */
 	rowVirtualization?: boolean;
@@ -86675,7 +86675,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired when a cell is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -86688,7 +86688,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired when a cell is right clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -86702,7 +86702,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired before data binding takes place.
-	 * 
+	 *
 	 * Return false in order to cancel data binding.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -86712,7 +86712,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired after data binding is complete.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.dataSource to get reference to the igDataSource object.
@@ -86726,7 +86726,7 @@ interface IgTreeGrid {
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
 	 * Return false in order to cancel grid rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -86738,7 +86738,7 @@ interface IgTreeGrid {
 	 * It will not be fired if the grid is rebound to its data
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -86747,7 +86747,7 @@ interface IgTreeGrid {
 	/**
  	 * Event fired before the TBODY holding the data records starts its rendering.
 	 * Return false in order to cancel data records rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -86755,7 +86755,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired after all of the data records in the grid table body have been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -86764,7 +86764,7 @@ interface IgTreeGrid {
 	/**
  	 * Event fired before the header starts its rendering.
 	 * Return false in order to cancel header rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -86772,7 +86772,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired after the header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to headers table DOM element.
@@ -86781,7 +86781,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired before the footer starts its rendering.
-	 * 
+	 *
 	 * Return false in order to cancel footer rendering.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -86790,7 +86790,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired after the footer has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to footers table DOM element.
@@ -86799,7 +86799,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired after every TH in the grid header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.columnKey to get column key.
@@ -86810,7 +86810,7 @@ interface IgTreeGrid {
 	/**
  	 * Event fired before actual data rows (TRs) are rendered.
 	 * Return false in order to cancel rows rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -86819,7 +86819,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired after data rows are rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -86828,7 +86828,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.schema to get reference to data source schema.
@@ -86838,7 +86838,7 @@ interface IgTreeGrid {
 
 	/**
  	 * Event fired after the columns colection has been modified(e.g. a column is hidden)
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -86847,7 +86847,7 @@ interface IgTreeGrid {
 	/**
  	 * Event fired if there is an error in the request, when the grid is doing a remote operation,
 	 * such as data binding, paging, sorting, etc.
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 * use ui.message to get the processed error message sent by the server
 	 * use ui.response to get reference to the whole response object
@@ -86856,14 +86856,14 @@ interface IgTreeGrid {
 
 	/**
  	 * Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 */
 	created?: CreatedEvent;
 
 	/**
  	 * Fired when the grid is destroyed
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 */
 	destroyed?: DestroyedEvent;
@@ -86942,7 +86942,7 @@ interface IgTreeGridMethods {
 
 	/**
  	 * Returns the current fixing direction. NOTE - use only if ColumnFixing feature is enabled
-	 * @return left|right     
+	 * @return left|right
 	 */
 	fixingDirection(): string;
 
@@ -86967,7 +86967,7 @@ interface IgTreeGridMethods {
 
 	/**
  	 * Returns an object that contains information on the passed Dom element
-	 * 		
+	 *
 	 * 				rowId - the id of the record associated with the element - if primaryKey is not set this will be null.
 	 * 				rowIndex - the index (in the DOM) of the row associated with the element.
 	 * 				recordIndex - index of the data record associated with this element in the current dataView.
@@ -87649,13 +87649,13 @@ interface JQuery {
 	igTreeGrid(optionLiteral: 'option', optionName: "dataSourceSettings", optionValue: IgTreeGridDataSourceSettings): void;
 
 	/**
-	 * Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+	 * Defines the grid width in pixels or percents. [Here you can find more general-info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 */
 	igTreeGrid(optionLiteral: 'option', optionName: "width"): string|number;
 
 	/**
-	 * Defines the grid width in pixels or percents. [Here you can find more info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+	 * Defines the grid width in pixels or percents. [Here you can find more general-info about setting igGrid width](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -87663,13 +87663,13 @@ interface JQuery {
 	igTreeGrid(optionLiteral: 'option', optionName: "width", optionValue: string|number): void;
 
 	/**
-	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more general-info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 */
 	igTreeGrid(optionLiteral: 'option', optionName: "height"): string|number;
 
 	/**
-	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
+	 * This is the total height of the grid, including all UI elements - scroll container with data rows, header, footer, filter row - (if any), etc. [Here you can find more general-info about setting igGrid height](http://www.igniteui.com/help/iggrid-columns-and-layout#width-height).
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -87751,13 +87751,13 @@ interface JQuery {
 	igTreeGrid(optionLiteral: 'option', optionName: "autoGenerateColumns", optionValue: boolean): void;
 
 	/**
-	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
+	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more general-info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
 	 *
 	 */
 	igTreeGrid(optionLiteral: 'option', optionName: "virtualization"): boolean;
 
 	/**
-	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
+	 * Enables/disables column and row virtualization at the same time. Virtualization can greatly enhance rendering performance. If enabled, the number of actual rendered rows (DOM elements) will be constant and related to the visible viewport of the grid. As the end user scrolls, those DOM elements will be dynamically reused to render the new data. [Here you can find more general-info about the performance guidelines when using the igGrid](http://www.igniteui.com/help/iggrid-performance-guide)
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -87791,13 +87791,13 @@ interface JQuery {
 	igTreeGrid(optionLiteral: 'option', optionName: "requiresDataBinding", optionValue: boolean): void;
 
 	/**
-	 * Enables virtualization for rows only. [Here you can find more info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
+	 * Enables virtualization for rows only. [Here you can find more general-info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
 	 *
 	 */
 	igTreeGrid(optionLiteral: 'option', optionName: "rowVirtualization"): boolean;
 
 	/**
-	 * Enables virtualization for rows only. [Here you can find more info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
+	 * Enables virtualization for rows only. [Here you can find more general-info about igGrid row virtualization](http://www.igniteui.com/help/iggrid-virtualization-overview)
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -88418,7 +88418,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when a cell is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -88431,7 +88431,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when a cell is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -88446,7 +88446,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when a cell is right clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -88460,7 +88460,7 @@ interface JQuery {
 
 	/**
 	 * Event fired when a cell is right clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.cellElement to get reference to cell DOM element.
 	 * Use ui.rowIndex to get row index.
@@ -88476,7 +88476,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before data binding takes place.
-	 * 
+	 *
 	 * Return false in order to cancel data binding.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -88486,7 +88486,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before data binding takes place.
-	 * 
+	 *
 	 * Return false in order to cancel data binding.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -88498,7 +88498,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after data binding is complete.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.dataSource to get reference to the igDataSource object.
@@ -88507,7 +88507,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after data binding is complete.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.dataSource to get reference to the igDataSource object.
@@ -88523,7 +88523,7 @@ interface JQuery {
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
 	 * Return false in order to cancel grid rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -88536,7 +88536,7 @@ interface JQuery {
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
 	 * Return false in order to cancel grid rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -88550,7 +88550,7 @@ interface JQuery {
 	 * It will not be fired if the grid is rebound to its data
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -88562,7 +88562,7 @@ interface JQuery {
 	 * It will not be fired if the grid is rebound to its data
 	 * (for example, when calling the dataBind() API method
 	 * or when changing the page size (when paging is enabled)).
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -88573,7 +88573,7 @@ interface JQuery {
 	/**
 	 * Event fired before the TBODY holding the data records starts its rendering.
 	 * Return false in order to cancel data records rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -88582,7 +88582,7 @@ interface JQuery {
 	/**
 	 * Event fired before the TBODY holding the data records starts its rendering.
 	 * Return false in order to cancel data records rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -88592,7 +88592,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after all of the data records in the grid table body have been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -88600,7 +88600,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after all of the data records in the grid table body have been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -88611,7 +88611,7 @@ interface JQuery {
 	/**
 	 * Event fired before the header starts its rendering.
 	 * Return false in order to cancel header rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -88620,7 +88620,7 @@ interface JQuery {
 	/**
 	 * Event fired before the header starts its rendering.
 	 * Return false in order to cancel header rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -88630,7 +88630,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to headers table DOM element.
@@ -88639,7 +88639,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to headers table DOM element.
@@ -88650,7 +88650,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before the footer starts its rendering.
-	 * 
+	 *
 	 * Return false in order to cancel footer rendering.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -88659,7 +88659,7 @@ interface JQuery {
 
 	/**
 	 * Event fired before the footer starts its rendering.
-	 * 
+	 *
 	 * Return false in order to cancel footer rendering.
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
@@ -88670,7 +88670,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the footer has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to footers table DOM element.
@@ -88679,7 +88679,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the footer has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.table to get reference to footers table DOM element.
@@ -88690,7 +88690,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after every TH in the grid header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.columnKey to get column key.
@@ -88700,7 +88700,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after every TH in the grid header has been rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.columnKey to get column key.
@@ -88713,7 +88713,7 @@ interface JQuery {
 	/**
 	 * Event fired before actual data rows (TRs) are rendered.
 	 * Return false in order to cancel rows rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -88723,7 +88723,7 @@ interface JQuery {
 	/**
 	 * Event fired before actual data rows (TRs) are rendered.
 	 * Return false in order to cancel rows rendering.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -88734,7 +88734,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after data rows are rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -88743,7 +88743,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after data rows are rendered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.tbody to get reference to grid's table body.
@@ -88754,7 +88754,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.schema to get reference to data source schema.
@@ -88764,7 +88764,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 * Use ui.schema to get reference to data source schema.
@@ -88776,7 +88776,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the columns colection has been modified(e.g. a column is hidden)
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 */
@@ -88784,7 +88784,7 @@ interface JQuery {
 
 	/**
 	 * Event fired after the columns colection has been modified(e.g. a column is hidden)
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the grid.
 	 *
@@ -88795,7 +88795,7 @@ interface JQuery {
 	/**
 	 * Event fired if there is an error in the request, when the grid is doing a remote operation,
 	 * such as data binding, paging, sorting, etc.
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 * use ui.message to get the processed error message sent by the server
 	 * use ui.response to get reference to the whole response object
@@ -88805,7 +88805,7 @@ interface JQuery {
 	/**
 	 * Event fired if there is an error in the request, when the grid is doing a remote operation,
 	 * such as data binding, paging, sorting, etc.
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 * use ui.message to get the processed error message sent by the server
 	 * use ui.response to get reference to the whole response object
@@ -88816,14 +88816,14 @@ interface JQuery {
 
 	/**
 	 * Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 */
 	igTreeGrid(optionLiteral: 'option', optionName: "created"): CreatedEvent;
 
 	/**
 	 * Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 *
 	 * @optionValue New value to be set.
@@ -88832,14 +88832,14 @@ interface JQuery {
 
 	/**
 	 * Fired when the grid is destroyed
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 */
 	igTreeGrid(optionLiteral: 'option', optionName: "destroyed"): DestroyedEvent;
 
 	/**
 	 * Fired when the grid is destroyed
-	 * 
+	 *
 	 * use ui.owner to get a reference to the grid
 	 *
 	 * @optionValue New value to be set.
@@ -89379,7 +89379,7 @@ interface IgTreeGridPaging {
 	persist?: boolean;
 
 	/**
- 	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. 
+ 	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.
 	 *
 	 */
 	inherit?: boolean;
@@ -90087,13 +90087,13 @@ interface JQuery {
 	igTreeGridPaging(optionLiteral: 'option', optionName: "persist", optionValue: boolean): void;
 
 	/**
-	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. 
+	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.
 	 *
 	 */
 	igTreeGridPaging(optionLiteral: 'option', optionName: "inherit"): boolean;
 
 	/**
-	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid. 
+	 * Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -90560,7 +90560,7 @@ interface IgTreeGridRowSelectors {
 	rowNumberingSeed?: number;
 
 	/**
- 	 * 
+ 	 *
 	 *
 	 * Valid values:
 	 * "string" The row selector column width can be set in pixels (px) and percentage (%)
@@ -90712,7 +90712,7 @@ interface IgTreeGridRowSelectorsMethods {
 	/**
  	 * Returns the check state of the row by id.
 	 *
-	 * @param rowId 
+	 * @param rowId
 	 */
 	checkStateById(rowId: Object): string;
 }
@@ -91275,28 +91275,28 @@ interface IgTreeGridSelectionMethods {
 
 	/**
  	 * Returns an array of selected cells in arbitrary order where every objects has the format { element: , row: , index: , rowIndex: , columnKey: } .
-	 * 			
+	 *
 	 * 				If multiple selection is disabled the function will return null.
 	 */
 	selectedCells(): any[];
 
 	/**
  	 * Returns an array of selected rows in arbitrary order where every object has the format { element: , index: } .
-	 * 			
+	 *
 	 * 				If multiple selection is disabled the function will return null.
 	 */
 	selectedRows(): any[];
 
 	/**
  	 * Returns the currently selected cell that has the format { element: , row: , index: , rowIndex: , columnKey: }, if any.
-	 * 			
+	 *
 	 * 				If multiple selection is enabled the function will return null.
 	 */
 	selectedCell(): Object;
 
 	/**
  	 * Returns the currently selected row that has the format { element: , index: }, if any.
-	 * 			
+	 *
 	 * 				If multiple selection is enabled the function will return null.
 	 */
 	selectedRow(): Object;
@@ -91941,7 +91941,7 @@ interface IgTreeGridSorting {
 
 	/**
  	 * Controls containment behavior of multiple sorting dialog.
-	 * 
+	 *
 	 * owner  The multi sorting dialog will be draggable only in the grid area
 	 * window  The multi sorting dialog will be draggable in the whole window area
 	 */
@@ -92117,7 +92117,7 @@ interface IgTreeGridSortingMethods {
 	 *
 	 * @param index     Column key (string) or index (number) - for multi-row grid only column key can be used. Specifies the column which we want to sort. If the mode is multiple, previous sorting states are not cleared.
 	 * @param direction     Specifies sorting direction (ascending or descending)
-	 * @param header     
+	 * @param header
 	 */
 	sortColumn(index: Object, direction: Object, header: Object): void;
 
@@ -92152,7 +92152,7 @@ interface IgTreeGridSortingMethods {
 	/**
  	 * Renders content of multiple sorting dialog - sorted and unsorted columns.
 	 *
-	 * @param isToCallEvents 
+	 * @param isToCallEvents
 	 */
 	renderMultipleSortingDialogContent(isToCallEvents: Object): void;
 
@@ -92597,7 +92597,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior of multiple sorting dialog.
-	 * 
+	 *
 	 * owner  The multi sorting dialog will be draggable only in the grid area
 	 * window  The multi sorting dialog will be draggable in the whole window area
 	 */
@@ -92605,7 +92605,7 @@ interface JQuery {
 
 	/**
 	 * Controls containment behavior of multiple sorting dialog.
-	 * 
+	 *
 	 * owner  The multi sorting dialog will be draggable only in the grid area
 	 * window  The multi sorting dialog will be draggable in the whole window area
 	 *
@@ -96717,7 +96717,7 @@ interface IgValidator {
 
 	/**
  	 * Gets/Sets number validation rule options.Default separators for decimals and thousands are '.' and ',' respectively and are defined in the "$.ui.igValidator.defaults" object.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -96728,7 +96728,7 @@ interface IgValidator {
 
 	/**
  	 * Gets/Sets date validation rule options. This can additionally help guide the [valueRange](ui.igvalidator#options:valueRange) validation.Note: Dependat on JavaScript Date parsing which will accept a wide range of values.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -96769,7 +96769,7 @@ interface IgValidator {
 
 	/**
  	 * Gets/Sets Credit Card number validation rule options.Note: This rule will only validate the checksum of the number using Luhn algorithm irregardless of card type.
-	 * 
+	 *
 	 *
 	 *
 	 * Valid values:
@@ -96864,7 +96864,7 @@ interface IgValidator {
 	/**
  	 * Event which is raised on validation before default validation logic is applied.
 	 * Return false in order to cancel the event and consider the field valid.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
@@ -96874,7 +96874,7 @@ interface IgValidator {
 
 	/**
  	 * Event which is raised after value was validated but before any action takes effect.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
@@ -96888,7 +96888,7 @@ interface IgValidator {
 	/**
  	 * Event raised for valid field after value was validated but before any action takes effect.
 	 * Function takes arguments evt and ui.
-	 * 
+	 *
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
 	 * Use ui.valid to determine the outcome of the validation.
@@ -96900,7 +96900,7 @@ interface IgValidator {
 	/**
  	 * Event raised for invalid field after value was validated but before any action takes effect.
 	 * Function takes arguments evt and ui.
-	 * 
+	 *
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
 	 * Use ui.valid to determine the outcome of the validation.
@@ -96913,7 +96913,7 @@ interface IgValidator {
 	/**
  	 * Event which is raised before error message is displayed.
 	 * Return false in order to prevent error message display.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -96925,7 +96925,7 @@ interface IgValidator {
 	/**
  	 * Event which is raised before error message is hidden.
 	 * Return false in order to keep the error message displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -96936,7 +96936,7 @@ interface IgValidator {
 
 	/**
  	 * Event which is raised after error message was displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -96947,7 +96947,7 @@ interface IgValidator {
 
 	/**
  	 * Event which is raised after error message was hidden.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -96959,7 +96959,7 @@ interface IgValidator {
 	/**
  	 * Event which is raised before success message is displayed.
 	 * Return false in order to prevent success message display.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -96971,7 +96971,7 @@ interface IgValidator {
 	/**
  	 * Event which is raised before success message is hidden.
 	 * Return false in order to keep success message displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -96982,7 +96982,7 @@ interface IgValidator {
 
 	/**
  	 * Event which is raised after success message was displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -96993,7 +96993,7 @@ interface IgValidator {
 
 	/**
  	 * Event which is raised after success message was hidden.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -97005,7 +97005,7 @@ interface IgValidator {
 	/**
  	 * Event triggered on Validator instance level before handling a form submit event.
 	 * Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -97014,7 +97014,7 @@ interface IgValidator {
 
 	/**
  	 * Event triggered on Validator instance level after validation on form submit event..
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -97024,7 +97024,7 @@ interface IgValidator {
 
 	/**
  	 * Event triggered on Validator instance level after failed validation on form submit event.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -97033,7 +97033,7 @@ interface IgValidator {
 
 	/**
  	 * Event triggered on Validator instance level after successful validation on form submit event.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -97132,14 +97132,14 @@ export class IgValidatorBaseRule {
  	 * Gets the error message type to get from locale settings (matching as "<type>Message>"). Returns the rule name by default.
 	 * 			Only used when there's no errorMessage option available through getRuleMessage.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getMessageType(options: Object): string;
 
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97175,7 +97175,7 @@ export class IgValidatorRequiredRule {
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97200,7 +97200,7 @@ export class IgValidatorControlRule {
 	/**
  	 * Returns an error message for the rule from options
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): void;
 	isValid(options: Object): void;
@@ -97227,14 +97227,14 @@ export class IgValidatorNumberRule {
  	 * Gets the error message type to get from locale settings (matching as "<type>Message>"). Returns the rule name by default.
 	 * 			Only used when there's no errorMessage option available through getRuleMessage.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getMessageType(options: Object): string;
 
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97260,14 +97260,14 @@ export class IgValidatorDateRule {
  	 * Gets the error message type to get from locale settings (matching as "<type>Message>"). Returns the rule name by default.
 	 * 			Only used when there's no errorMessage option available through getRuleMessage.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getMessageType(options: Object): string;
 
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97293,7 +97293,7 @@ export class IgValidatorLengthRule {
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97331,14 +97331,14 @@ export class IgValidatorEqualToRule {
  	 * Gets the error message type to get from locale settings (matching as "<type>Message>"). Returns the rule name by default.
 	 * 			Only used when there's no errorMessage option available through getRuleMessage.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getMessageType(options: Object): string;
 
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97364,14 +97364,14 @@ export class IgValidatorEmailRule {
  	 * Gets the error message type to get from locale settings (matching as "<type>Message>"). Returns the rule name by default.
 	 * 			Only used when there's no errorMessage option available through getRuleMessage.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getMessageType(options: Object): string;
 
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97397,14 +97397,14 @@ export class IgValidatorPatternRule {
  	 * Gets the error message type to get from locale settings (matching as "<type>Message>"). Returns the rule name by default.
 	 * 			Only used when there's no errorMessage option available through getRuleMessage.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getMessageType(options: Object): string;
 
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97430,7 +97430,7 @@ export class IgValidatorCustomRule {
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97456,8 +97456,8 @@ export class IgValidatorCreditCardRule {
 	 * 			https://github.com/Microsoft/referencesource/blob/master/System.ComponentModel.DataAnnotations/DataAnnotations/CreditCardAttribute.cs
 	 * 		   using Luhn algorithm https://en.wikipedia.org/wiki/Luhn_algorithm
 	 *
-	 * @param options 
-	 * @param value 
+	 * @param options
+	 * @param value
 	 */
 	isValid(options: Object, value: Object): void;
 
@@ -97465,14 +97465,14 @@ export class IgValidatorCreditCardRule {
  	 * Gets the error message type to get from locale settings (matching as "<type>Message>"). Returns the rule name by default.
 	 * 			Only used when there's no errorMessage option available through getRuleMessage.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getMessageType(options: Object): string;
 
 	/**
  	 * Gets an errorMessage from either the rule or field/global options.
 	 *
-	 * @param options 
+	 * @param options
 	 */
 	getRuleMessage(options: Object): string;
 
@@ -97564,14 +97564,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets number validation rule options.Default separators for decimals and thousands are '.' and ',' respectively and are defined in the "$.ui.igValidator.defaults" object.
-	 * 
+	 *
 	 *
 	 */
 	igValidator(optionLiteral: 'option', optionName: "number"): boolean|Object;
 
 	/**
 	 * /Sets number validation rule options.Default separators for decimals and thousands are '.' and ',' respectively and are defined in the "$.ui.igValidator.defaults" object.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -97580,14 +97580,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets date validation rule options. This can additionally help guide the [valueRange](ui.igvalidator#options:valueRange) validation.Note: Dependat on JavaScript Date parsing which will accept a wide range of values.
-	 * 
+	 *
 	 *
 	 */
 	igValidator(optionLiteral: 'option', optionName: "date"): boolean|Object;
 
 	/**
 	 * /Sets date validation rule options. This can additionally help guide the [valueRange](ui.igvalidator#options:valueRange) validation.Note: Dependat on JavaScript Date parsing which will accept a wide range of values.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -97638,14 +97638,14 @@ interface JQuery {
 
 	/**
 	 * Gets/Sets Credit Card number validation rule options.Note: This rule will only validate the checksum of the number using Luhn algorithm irregardless of card type.
-	 * 
+	 *
 	 *
 	 */
 	igValidator(optionLiteral: 'option', optionName: "creditCard"): boolean|Object;
 
 	/**
 	 * /Sets Credit Card number validation rule options.Note: This rule will only validate the checksum of the number using Luhn algorithm irregardless of card type.
-	 * 
+	 *
 	 *
 	 *
 	 * @optionValue New value to be set.
@@ -97817,7 +97817,7 @@ interface JQuery {
 	/**
 	 * Event which is raised on validation before default validation logic is applied.
 	 * Return false in order to cancel the event and consider the field valid.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
@@ -97828,7 +97828,7 @@ interface JQuery {
 	/**
 	 * Event which is raised on validation before default validation logic is applied.
 	 * Return false in order to cancel the event and consider the field valid.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
@@ -97840,7 +97840,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after value was validated but before any action takes effect.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
@@ -97853,7 +97853,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after value was validated but before any action takes effect.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
@@ -97869,7 +97869,7 @@ interface JQuery {
 	/**
 	 * Event raised for valid field after value was validated but before any action takes effect.
 	 * Function takes arguments evt and ui.
-	 * 
+	 *
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
 	 * Use ui.valid to determine the outcome of the validation.
@@ -97881,7 +97881,7 @@ interface JQuery {
 	/**
 	 * Event raised for valid field after value was validated but before any action takes effect.
 	 * Function takes arguments evt and ui.
-	 * 
+	 *
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
 	 * Use ui.valid to determine the outcome of the validation.
@@ -97895,7 +97895,7 @@ interface JQuery {
 	/**
 	 * Event raised for invalid field after value was validated but before any action takes effect.
 	 * Function takes arguments evt and ui.
-	 * 
+	 *
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
 	 * Use ui.valid to determine the outcome of the validation.
@@ -97908,7 +97908,7 @@ interface JQuery {
 	/**
 	 * Event raised for invalid field after value was validated but before any action takes effect.
 	 * Function takes arguments evt and ui.
-	 * 
+	 *
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.value to get current value in target.
 	 * Use ui.valid to determine the outcome of the validation.
@@ -97923,7 +97923,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before error message is displayed.
 	 * Return false in order to prevent error message display.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -97935,7 +97935,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before error message is displayed.
 	 * Return false in order to prevent error message display.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -97949,7 +97949,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before error message is hidden.
 	 * Return false in order to keep the error message displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -97961,7 +97961,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before error message is hidden.
 	 * Return false in order to keep the error message displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -97974,7 +97974,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after error message was displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -97985,7 +97985,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after error message was displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -97998,7 +97998,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after error message was hidden.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98009,7 +98009,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after error message was hidden.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98023,7 +98023,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before success message is displayed.
 	 * Return false in order to prevent success message display.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98035,7 +98035,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before success message is displayed.
 	 * Return false in order to prevent success message display.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98049,7 +98049,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before success message is hidden.
 	 * Return false in order to keep success message displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98061,7 +98061,7 @@ interface JQuery {
 	/**
 	 * Event which is raised before success message is hidden.
 	 * Return false in order to keep success message displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98074,7 +98074,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after success message was displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98085,7 +98085,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after success message was displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98098,7 +98098,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after success message was hidden.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98109,7 +98109,7 @@ interface JQuery {
 
 	/**
 	 * Event which is raised after success message was hidden.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.message to get text of message.
@@ -98123,7 +98123,7 @@ interface JQuery {
 	/**
 	 * Event triggered on Validator instance level before handling a form submit event.
 	 * Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -98133,7 +98133,7 @@ interface JQuery {
 	/**
 	 * Event triggered on Validator instance level before handling a form submit event.
 	 * Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -98144,7 +98144,7 @@ interface JQuery {
 
 	/**
 	 * Event triggered on Validator instance level after validation on form submit event..
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -98154,7 +98154,7 @@ interface JQuery {
 
 	/**
 	 * Event triggered on Validator instance level after validation on form submit event..
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -98166,7 +98166,7 @@ interface JQuery {
 
 	/**
 	 * Event triggered on Validator instance level after failed validation on form submit event.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -98175,7 +98175,7 @@ interface JQuery {
 
 	/**
 	 * Event triggered on Validator instance level after failed validation on form submit event.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -98186,7 +98186,7 @@ interface JQuery {
 
 	/**
 	 * Event triggered on Validator instance level after successful validation on form submit event.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -98195,7 +98195,7 @@ interface JQuery {
 
 	/**
 	 * Event triggered on Validator instance level after successful validation on form submit event.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.owner to get reference to the igValidator widget.
 	 * Use ui.target to get reference of the event target form.
@@ -98838,7 +98838,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when video has ended.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.duration to get the video duration in seconds.
@@ -98847,7 +98847,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when video gets playing.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.duration to get the video duration in seconds.
@@ -98856,7 +98856,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when video is paused.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.duration to get the video duration in seconds.
@@ -98865,7 +98865,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when a chunk of data is buffered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.buffered to get buffered percentage.
@@ -98874,7 +98874,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when video has advanced the playback position.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.currentTime to get current position in the video at which the event was fired.
@@ -98884,7 +98884,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when igVideoPlayer is waiting for data from the server.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.currentTime to get current position in the video at which the event was fired.
@@ -98894,7 +98894,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when the bookmark is hit.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.bookmark to get the bookmark object from the bookmarks array.
@@ -98904,7 +98904,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when the bookmark is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.bookmark to get the bookmark object from the bookmarks array.
 	 * Use ui.bookmarkElement to get the html element in the DOM.
@@ -98913,7 +98913,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when igVideoPlayer enters full screen mode.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 */
@@ -98921,7 +98921,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when igVideoPlayer exits full screen mode.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 */
@@ -98929,7 +98929,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when related video is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.relatedVideo to get the relatedVideo object from the relatedVideos array.
 	 * Use ui.relatedVideoElement to get the relatedVideo html element in the DOM.
@@ -98938,7 +98938,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Defines the name of the player banner visible event. Fired when the banner has been displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.index to get the banner index in the banners array.
 	 * Use ui.banner to get the banner object from the banners array.
@@ -98948,7 +98948,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when the banner is hidden.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.index to get the banner index in the banners array.
 	 * Use ui.banner to get the banner object from the banners array.
@@ -98958,7 +98958,7 @@ interface IgVideoPlayer {
 
 	/**
  	 * Occurs when the banner is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.bannerElement to get the banner html element in the DOM.
 	 */
@@ -99408,7 +99408,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when video has ended.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.duration to get the video duration in seconds.
@@ -99417,7 +99417,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when video has ended.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.duration to get the video duration in seconds.
@@ -99428,7 +99428,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when video gets playing.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.duration to get the video duration in seconds.
@@ -99437,7 +99437,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when video gets playing.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.duration to get the video duration in seconds.
@@ -99448,7 +99448,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when video is paused.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.duration to get the video duration in seconds.
@@ -99457,7 +99457,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when video is paused.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.duration to get the video duration in seconds.
@@ -99468,7 +99468,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when a chunk of data is buffered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.buffered to get buffered percentage.
@@ -99477,7 +99477,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when a chunk of data is buffered.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.buffered to get buffered percentage.
@@ -99488,7 +99488,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when video has advanced the playback position.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.currentTime to get current position in the video at which the event was fired.
@@ -99498,7 +99498,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when video has advanced the playback position.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.currentTime to get current position in the video at which the event was fired.
@@ -99510,7 +99510,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when igVideoPlayer is waiting for data from the server.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.currentTime to get current position in the video at which the event was fired.
@@ -99520,7 +99520,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when igVideoPlayer is waiting for data from the server.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.currentTime to get current position in the video at which the event was fired.
@@ -99532,7 +99532,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when the bookmark is hit.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.bookmark to get the bookmark object from the bookmarks array.
@@ -99542,7 +99542,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when the bookmark is hit.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 * Use ui.bookmark to get the bookmark object from the bookmarks array.
@@ -99554,7 +99554,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when the bookmark is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.bookmark to get the bookmark object from the bookmarks array.
 	 * Use ui.bookmarkElement to get the html element in the DOM.
@@ -99563,7 +99563,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when the bookmark is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.bookmark to get the bookmark object from the bookmarks array.
 	 * Use ui.bookmarkElement to get the html element in the DOM.
@@ -99574,7 +99574,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when igVideoPlayer enters full screen mode.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 */
@@ -99582,7 +99582,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when igVideoPlayer enters full screen mode.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 *
@@ -99592,7 +99592,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when igVideoPlayer exits full screen mode.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 */
@@ -99600,7 +99600,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when igVideoPlayer exits full screen mode.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.source to get the url of the playing video.
 	 *
@@ -99610,7 +99610,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when related video is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.relatedVideo to get the relatedVideo object from the relatedVideos array.
 	 * Use ui.relatedVideoElement to get the relatedVideo html element in the DOM.
@@ -99619,7 +99619,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when related video is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.relatedVideo to get the relatedVideo object from the relatedVideos array.
 	 * Use ui.relatedVideoElement to get the relatedVideo html element in the DOM.
@@ -99630,7 +99630,7 @@ interface JQuery {
 
 	/**
 	 * Defines the name of the player banner visible event. Fired when the banner has been displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.index to get the banner index in the banners array.
 	 * Use ui.banner to get the banner object from the banners array.
@@ -99640,7 +99640,7 @@ interface JQuery {
 
 	/**
 	 * Defines the name of the player banner visible event. Fired when the banner has been displayed.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.index to get the banner index in the banners array.
 	 * Use ui.banner to get the banner object from the banners array.
@@ -99652,7 +99652,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when the banner is hidden.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.index to get the banner index in the banners array.
 	 * Use ui.banner to get the banner object from the banners array.
@@ -99662,7 +99662,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when the banner is hidden.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.index to get the banner index in the banners array.
 	 * Use ui.banner to get the banner object from the banners array.
@@ -99674,7 +99674,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when the banner is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.bannerElement to get the banner html element in the DOM.
 	 */
@@ -99682,7 +99682,7 @@ interface JQuery {
 
 	/**
 	 * Occurs when the banner is clicked.
-	 * 
+	 *
 	 * Function takes arguments evt and ui.
 	 * Use ui.bannerElement to get the banner html element in the DOM.
 	 *
@@ -100162,8 +100162,8 @@ export class ZoombarProviderDefault {
 	/**
  	 * Jshint ignore:line
 	 *
-	 * @param a 
-	 * @param b 
+	 * @param a
+	 * @param b
 	 */
 	update(a: Object, b: Object): void;
 }

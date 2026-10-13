@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Host cho DialogService thật (info/caution/error/alertError/confirm) — dùng NtsDialog thật
+ * Host cho DialogService thật (general-info/caution/error/alertError/confirm) — dùng NtsDialog thật
  * (import trực tiếp, KHÔNG qua tag global <nts-dialog> vì mount-screen alias tag đó thành
  * ScreenDialog — component khác, dùng để mở 1 màn con làm modal, không phải message box).
  */

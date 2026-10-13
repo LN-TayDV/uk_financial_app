@@ -18,4 +18,4 @@ def test_openapi_available():
     r = c.get("/api/v1/openapi.json")
     assert r.status_code == 200
     body = r.json()
-    assert body.get("info", {}).get("title") == "UK FN API"
+    assert body.get("general-info", {}).get("title") == "UK FN API"

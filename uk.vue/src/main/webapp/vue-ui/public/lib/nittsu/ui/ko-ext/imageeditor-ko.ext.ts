@@ -8,7 +8,7 @@ module nts.uk.ui.koExtentions {
     class NtsImageEditorBindingHandler implements KnockoutBindingHandler {
 
         /**
-         * Init. 
+         * Init.
          */
         init(element: any, valueAccessor: () => any, allBindingsAccessor: () => any, viewModel: any, bindingContext: KnockoutBindingContext) {
             let data = valueAccessor();
@@ -22,7 +22,7 @@ module nts.uk.ui.koExtentions {
             let msgIdForUnknownFile = nts.uk.util.isNullOrUndefined(data.msgIdForUnknownFile) ? 'Msg_77' : ko.unwrap(data.msgIdForUnknownFile);
             let croppable = false;
 			let maxSize = nts.uk.util.isNullOrUndefined(data.maxSize) ? undefined : ko.unwrap(data.maxSize);
-            
+
             let helper: ImageEditorHelper = new ImageEditorHelper(extension, msgIdForUnknownFile, undefined, maxSize);
 
             let $container = $("<div>", { 'class': 'image-editor-container' }),
@@ -43,7 +43,7 @@ module nts.uk.ui.koExtentions {
                 $container.append($editContainer);
 
                 constructSite.buildCheckBoxArea(allBindingsAccessor, viewModel, bindingContext);
-            } 
+            }
 
             constructSite.buildActionArea();
             constructSite.$imageInfomation.width(width - 110);
@@ -64,7 +64,7 @@ module nts.uk.ui.koExtentions {
             constructSite.buildSrcChangeHandler();
 
             constructSite.buildImageDropEvent();
-            
+
             $element.find(".image-holder").width(width - 12).height(height - 12);
 
             return { 'controlsDescendantBindings': true };
@@ -121,8 +121,8 @@ module nts.uk.ui.koExtentions {
             let $mousePointerIcon = $("<div>", { "class": "mouse-icon inline-container" });
             let $mouseText = $("<div>", { "class": "mouse-description-text inline-container" });
 
-            $("<label>", { "class": "info-label", "text": toBeResource.showInsideAreaToMain }).appendTo($cropText);
-            $("<label>", { "class": "info-label", "text": toBeResource.dragAndDropToChangeArea }).appendTo($mouseText);
+            $("<label>", { "class": "general-info-label", "text": toBeResource.showInsideAreaToMain }).appendTo($cropText);
+            $("<label>", { "class": "general-info-label", "text": toBeResource.dragAndDropToChangeArea }).appendTo($mouseText);
 
             $comment.append($cropAreaIcon).append($cropText).append($mousePointerIcon).append($mouseText);
 
@@ -137,16 +137,16 @@ module nts.uk.ui.koExtentions {
             let self = this;
             self.$uploadBtn = $("<button>", { "class": "upload-btn" })
                 .appendTo($("<div>", { "class": "image-editor-component inline-container" }));
-            
+
             self.$imageInfomation = $("<div>", { "class": "image-editor-component inline-container" });
-            self.$imageNameLbl = $("<label>", { "class": "image-name-lbl info-label limited-label" })
+            self.$imageNameLbl = $("<label>", { "class": "image-name-lbl general-info-label limited-label" })
                 .appendTo(self.$imageInfomation);
-            self.$imageSizeLbl = $("<label>", { "class": "image-info-lbl info-label" })
+            self.$imageSizeLbl = $("<label>", { "class": "image-general-info-lbl general-info-label" })
                 .appendTo(self.$imageInfomation);
-            
+
             self.$inputFile = $("<input>", { "class": "fileinput", "type": "file", "accept": self.helper.toStringExtension() })
                 .appendTo($("<div>", { "class": "image-editor-component inline-container nts-fileupload-container" }));
-            
+
             let $uploadArea = self.$root.find(".image-upload-container");
             $uploadArea.append(self.$uploadBtn.parent());
             $uploadArea.append(self.$imageInfomation);
@@ -229,10 +229,10 @@ module nts.uk.ui.koExtentions {
                     //self.$root.data("img-status", self.buildImgStatus("loaded", 4));
                     self.changeStatus(ImageStatus.LOADED);
                     let evtData = {
-                        size: self.$root.data("size"), 
-                        height: this.height, 
-                        width: this.width, 
-                        name: self.$root.data("file-name"), 
+                        size: self.$root.data("size"),
+                        height: this.height,
+                        width: this.width,
+                        name: self.$root.data("file-name"),
                         fileType: self.$root.data("file-type")
                     };
                     self.$root.trigger("imgloaded", evtData);
@@ -242,29 +242,29 @@ module nts.uk.ui.koExtentions {
                 self.changeStatus(ImageStatus.FAIL);
             });
         }
-        
+
         changeStatus(status: ImageStatus) {
             let self = this;
             let dataStatus = self.$root.data("img-status");
             let imgOnView = false;
             if (dataStatus) {
-                imgOnView = dataStatus.imgOnView;    
-            }  
-            
+                imgOnView = dataStatus.imgOnView;
+            }
+
             if (status == ImageStatus.LOADED) {
-                imgOnView = true;    
+                imgOnView = true;
             }
             self.$root.data("img-status", {
                 imgOnView : imgOnView,
-                status : status 
+                status : status
             });
         }
-        
+
 //        buildImgStatus(status: string, statusCode: number, imgOnView: boolean){
 //            return {
 //                imgOnView: imgOnView,
 //                imgStatus: status,
-//                imgStatusCode: statusCode    
+//                imgStatusCode: statusCode
 //            };
 //        }
 
@@ -290,7 +290,7 @@ module nts.uk.ui.koExtentions {
 
                     return;
                 }
-                
+
                 var xhr = self.getXRequest();
                 if(xhr === null){
                     self.destroyImg(query);
@@ -314,18 +314,18 @@ module nts.uk.ui.koExtentions {
                                     self.$imagePreview.closest(".image-holder").removeClass(".image-upload-icon");
                                     self.$imagePreview.closest(".image-container").removeClass(".container-no-upload-background");
                                 });
-                            };    
+                            };
                         } else {
-                            self.destroyImg(query);  
+                            self.destroyImg(query);
                         }
                     } else {
                         self.destroyImg(query);
                     }
-                }; 
+                };
                 xhr.send();
             });
         }
-        
+
         destroyImg(query?: SrcChangeQuery){
             let self = this;
             nts.uk.ui.dialog.alert(toBeResource.invalidImageData).then(function(){
@@ -337,13 +337,13 @@ module nts.uk.ui.koExtentions {
                 self.$imagePreview.closest(".image-container").addClass(".container-no-upload-background");
                 self.$imageSizeLbl.text("");
                 if(!nts.uk.util.isNullOrUndefined(self.cropper)){
-                    self.cropper.destroy();     
-                }   
+                    self.cropper.destroy();
+                }
                 self.$root.data("cropper", self.cropper);
-                query.actionOnClose();    
+                query.actionOnClose();
             });
         }
-        
+
         getXRequest(){
             return new XMLHttpRequest();
         }
@@ -353,31 +353,31 @@ module nts.uk.ui.koExtentions {
             self.$inputFile.change(function() {
                 //self.$root.data("img-status", self.buildImgStatus("img loading", 2));
                 self.changeStatus(ImageStatus.lOADING);
-                
+
                 if (nts.uk.util.isNullOrEmpty(this.files)) {
                     self.changeStatus(ImageStatus.FAIL);
                     return;
                 }
-                
+
                 let firstImageFile = self.helper.getFirstFile(this.files);
-                
+
                 if (!self.validateFile(firstImageFile)) {
                     // remove file
-                    $(this).val('');    
+                    $(this).val('');
                     self.changeStatus(ImageStatus.FAIL);
                     return;
                 }
-                    
+
                 self.assignImageToView(firstImageFile);
-                
+
             });
         }
-        
+
         validateFile(firstImageFile: File): boolean {
             let self = this;
 
             if (nts.uk.util.isNullOrUndefined(firstImageFile)) {
-                nts.uk.ui.dialog.alertError({ messageId: self.helper.getMsgIdForUnknownFile(), 
+                nts.uk.ui.dialog.alertError({ messageId: self.helper.getMsgIdForUnknownFile(),
                                                 messageParams: [self.helper.toStringExtension()] });
                 return false;
             }
@@ -424,7 +424,7 @@ module nts.uk.ui.koExtentions {
     }
 
     class ImageEditorHelper {
-        IMAGE_EXTENSION: Array<string> = [".png",".PNG", ".jpg",".JPG",".JPEG", ".jpeg"]; 
+        IMAGE_EXTENSION: Array<string> = [".png",".PNG", ".jpg",".JPG",".JPEG", ".jpeg"];
         data: SrcChangeQuery;
         BYTE_SIZE: number = 1024;
         SIZE_UNITS: Array<string> = ["BYTE", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
@@ -454,7 +454,7 @@ module nts.uk.ui.koExtentions {
         }
 
         getFirstFile(files: Array<File>) {
-            let IMAGE_EXTENSION = this.IMAGE_EXTENSION; 
+            let IMAGE_EXTENSION = this.IMAGE_EXTENSION;
             return _.find(files, function(file: File) {
                 return _.find(IMAGE_EXTENSION, function(ie: string) {
                     let isType = file.type === ie.replace(".", "");
@@ -468,7 +468,7 @@ module nts.uk.ui.koExtentions {
             let i = 0, result = originalSize;
             while (result > 5 * this.BYTE_SIZE) {
                 result = result / this.BYTE_SIZE;
-                i++; 
+                i++;
             }
             let idx = i < this.SIZE_UNITS.length ? i : this.SIZE_UNITS.length - 1;
             return ntsNumber.trunc(result) + this.SIZE_UNITS[idx];
@@ -482,7 +482,7 @@ module nts.uk.ui.koExtentions {
             if (!this.isOutSiteUrl(this.data.url)) {
                 return this.data.url;
             } else {
-                return `http://cors-anywhere.herokuapp.com/${this.data.url}`; 
+                return `http://cors-anywhere.herokuapp.com/${this.data.url}`;
             }
         }
 

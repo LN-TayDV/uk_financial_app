@@ -801,7 +801,7 @@ declare module nts.uk.ui.menu {
      */
     function request(): void;
     /**
-     * Display user info.
+     * Display user general-info.
      */
     function displayUserInfo(): void;
 }
@@ -966,7 +966,7 @@ declare module nts.uk.ui.errors {
         stashMemento(): ErrorViewModelMemento;
         restoreFrom(memento: ErrorViewModelMemento): void;
     }
-    
+
     class ErrorViewModelMemento {
         errors: ErrorListItem[];
         gridErrors: GridCellError[];
@@ -1113,7 +1113,7 @@ declare module nts.uk.ui {
 declare module nts.uk.ui {
     /**
      * Dialog Module
-     * Using for display info or confirm dialog
+     * Using for display general-info or confirm dialog
      */
     module dialog {
         function getMaxZIndex(): number;

@@ -35,7 +35,7 @@ def has_sdl_reference(sec4_content):
 
 
 def extract_pattern_from_header(content):
-    """Extract existing pattern info from SPEC header."""
+    """Extract existing pattern general-info from SPEC header."""
     header = content.split('\n## ')[0] if '\n## ' in content else content
     pattern_match = re.search(r'\*\*Pattern\*\*[:\s]*(.*?)(?:\n|$)', header)
     screen_type = re.search(r'\*\*Screen type\*\*[:\s]*(.*?)(?:\n|$)', header)
@@ -69,7 +69,7 @@ def add_sdl_reference(spec_path):
     if has_sdl_reference(sec4_content):
         return False
 
-    # Extract existing pattern info
+    # Extract existing pattern general-info
     pattern, stype = extract_pattern_from_header(content)
 
     # Build SDL reference block
@@ -81,7 +81,7 @@ def add_sdl_reference(spec_path):
     else:
         sdl_block += "Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task."
 
-    # Add zone info based on screen type
+    # Add zone general-info based on screen type
     if stype and 'S1' in stype:
         sdl_block += " Zones: Z-CMD (TOP) + Z-WORK (center)."
     elif stype and 'S2' in stype:

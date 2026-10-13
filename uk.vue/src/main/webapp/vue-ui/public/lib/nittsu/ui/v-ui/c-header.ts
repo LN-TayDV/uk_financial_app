@@ -23,7 +23,7 @@ module nts.uk.ui.header {
                         <div class="item" data-bind="
                             i18n: $data.webMenuName,
                             click: function() { $component.selectSet($data, true) },
-                            css: { 
+                            css: {
                                 selected: $component.menuSet.items() && $data.selected
                             }"></div>
                     </div>
@@ -72,8 +72,8 @@ module nts.uk.ui.header {
                                         <div class="menu-items" data-bind="foreach: title.treeMenu">
                                             <div class="item" data-bind="
                                                 i18n: $component.getName($data),
-                                                click: function() { $component.selectMenu($data, bar) },                        
-                                                css: { 
+                                                click: function() { $component.selectMenu($data, bar) },
+                                                css: {
                                                     selected: false,
                                                     'divider': !$data.url || $data.url === '-'
                                                 }"></div>
@@ -114,8 +114,8 @@ module nts.uk.ui.header {
                             <div class="menu-items" data-bind="foreach: title.treeMenu">
                                 <div class="item" data-bind="
                                     i18n: $component.getName($data),
-                                    click: function() { $component.selectMenu($data, bar) },                        
-                                    css: { 
+                                    click: function() { $component.selectMenu($data, bar) },
+                                    css: {
                                         selected: false,
                                         'divider': !$data.url || $data.url === '-'
                                     }"></div>
@@ -266,9 +266,9 @@ module nts.uk.ui.header {
 
             vm.companyName = ko.computed({
                 read: () => {
-                    
+
                     const selectedCid = ko.unwrap<string>(vm.currentCompanyId);
-                    
+
                     const companies = ko.unwrap<any>(vm.companies);
 
                     const comp = _.find(companies, (c: any) => c.companyId === selectedCid);
@@ -306,7 +306,7 @@ module nts.uk.ui.header {
                 vm.setDisplayTab(true);
                 vm.showPrevOrNextSlider();
             });
-        
+
             $(document).on('click', (evt) => {
                 const isNot = ($c) => !$c.is(evt.target) && $c.has(evt.target).length === 0;
                 if (isNot($(".item-group")) && isNot($(".menu-dropdown"))) {
@@ -415,10 +415,10 @@ module nts.uk.ui.header {
                                         return !_.isNil(findResult);
                                     });
                                     const pgName = findResult.length > 0 ? findResult[0] : response[0];
-                
+
                                     if (pgName) {
                                         const { name } = pgName;
-                
+
                                         if (name) {
                                             vm.pgNameInit(name);
                                         }
@@ -563,7 +563,7 @@ module nts.uk.ui.header {
 
             _.each(vm.menuBars(), (bar: MenuBar, index: number) => {
                 const $item = $('.slide-item').eq(index);
-                const $userInfo = $('.user-info').last();
+                const $userInfo = $('.user-general-info').last();
 
                 if (!$item.length || !$userInfo.length) {
                     bar.canHover = ko.observable(false);
@@ -689,7 +689,7 @@ module nts.uk.ui.header {
 
         getOverflowCount() {
             let overflowCount = 0;
-            const userInfoLeftTab = $('.user-info').offset().left;
+            const userInfoLeftTab = $('.user-general-info').offset().left;
 
             $('.menu-set-groups .tabs-list label').each(function () {
                 const $tab = $(this);
@@ -706,7 +706,7 @@ module nts.uk.ui.header {
             const vm = this;
             _.each(vm.menuBars(), (bar: MenuBar, index: number) => {
                 const $item = $('.slide-item').eq(index);
-                const $userInfo = $('.user-info').last();
+                const $userInfo = $('.user-general-info').last();
 
                 if (!$item.length || !$userInfo.length) {
                     bar.canHover(false);
@@ -736,12 +736,12 @@ module nts.uk.ui.header {
 
         positionLastMenuItem() {
             const vm = this;
-            const userInfoPosition = $('.user-info').last().position().left;
+            const userInfoPosition = $('.user-general-info').last().position().left;
             const currentLastPosition = $('.slide-item').last().position()
                 ? $('.slide-item').last().position().left + $('.slide-item').last().outerWidth()
                 : 0;
             if (currentLastPosition < userInfoPosition
-                && vm.countMenuBar() > 0 
+                && vm.countMenuBar() > 0
             ) {
                 vm.countMenuBar(vm.countMenuBar() - 1);
             }
@@ -752,7 +752,7 @@ module nts.uk.ui.header {
 
         calculateOverflowTabCount() {
             let overflowCount = 0;
-            const userInfoLeftTab = $('.user-info').offset().left;
+            const userInfoLeftTab = $('.user-general-info').offset().left;
 
             $('.menu-set-groups .tabs-list label').each(function () {
                 const $tab = $(this);
@@ -859,7 +859,7 @@ module nts.uk.ui.header {
                         .$ajax('com', 'sys/portal/webmenu/companies')
                         .then((data: any) => vm.companies(data));
                 })
-                
+
         }
 
         showPrevOrNextSlider() {
@@ -876,7 +876,7 @@ module nts.uk.ui.header {
             const lastItemPositionLeft = $lastItem.length
                 ? $lastItem.offset().left + $lastItem.outerWidth()
                 : 0;
-            const userInfoLeft = $('.user-info').last() ? $('.user-info').last().position().left : 0;
+            const userInfoLeft = $('.user-general-info').last() ? $('.user-general-info').last().position().left : 0;
             if (lastItemPositionLeft > userInfoLeft || vm.visibleTab()) {
                 $('.next-slider').css("visibility", "");
                 $('.next-slider').css("visibility", "none");
@@ -939,8 +939,8 @@ module nts.uk.ui.header {
                 $('.slide-item').last().outerWidth()
                 : 0;
 
-            const userInfoLeftMenu = $('.user-info').length
-                ? $('.user-info').last().position().left
+            const userInfoLeftMenu = $('.user-general-info').length
+                ? $('.user-general-info').last().position().left
                 : 0;
 
             if (lastItemRight > userInfoLeftMenu) {

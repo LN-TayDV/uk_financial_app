@@ -763,7 +763,7 @@
             var realColor = get({ format: format }),
                 displayColor = '';
 
-             //reset background info for preview element
+             //reset background general-info for preview element
             previewElement.removeClass("sp-clear-display");
             previewElement.css('background-color', 'transparent');
 

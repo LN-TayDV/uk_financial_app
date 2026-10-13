@@ -28,7 +28,7 @@ interface IntegrationItem {
     lastSync: string | null;      // ISO timestamp of last successful sync
     recordCount: number;          // number of records synced
     errorMessage: string | null;  // error details if status != HEALTHY
-    config: Record<string, unknown>;  // non-sensitive config info
+    config: Record<string, unknown>;  // non-sensitive config general-info
 }
 ```
 

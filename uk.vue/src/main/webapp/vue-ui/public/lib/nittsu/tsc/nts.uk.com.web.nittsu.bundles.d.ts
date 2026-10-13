@@ -1018,7 +1018,7 @@ declare module nts.uk.ui {
 declare module nts.uk.ui {
     /**
      * Dialog Module
-     * Using for display info or confirm dialog
+     * Using for display general-info or confirm dialog
      */
     module dialog {
     }

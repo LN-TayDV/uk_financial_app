@@ -227,7 +227,7 @@ html.uk-vue-app .uk-app-screen-body > .uk-app-page:not(.app-workspace__scroll-ho
 
 /* pg-area — layout ui-header.layout.scss（左寄せ · padding-left:10px）*/
 
-/* operation-info — layout L1 flex strip / màu L2 */
+/* operation-general-info — layout L1 flex strip / màu L2 */
 div#master-wrapper > div#operation-info {
     @include op-info.ui-notification-strip-layout;
     @include hr-mixins.hr-notification-strip;

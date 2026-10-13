@@ -1,12 +1,12 @@
 /// <reference path="../../reference.ts"/>
 
 module nts.uk.ui {
-    
+
     let PS: any = util.getParent();
 
     /**
      * Dialog Module
-     * Using for display info or confirm dialog
+     * Using for display general-info or confirm dialog
      */
     export module dialog {
         interface DialogHeader {
@@ -73,10 +73,10 @@ module nts.uk.ui {
                     open: function() {
                         $(this).closest('.ui-dialog').css('z-index', getMaxZIndex() + 2);
                         $('.ui-widget-overlay').last().css('z-index', getMaxZIndex() + 1);
-                        
+
                         let $buttons = $(this).parent().find('.ui-dialog-buttonset > button')
                             .removeClass('ui-button ui-corner-all ui-widget');
-                        
+
                         if ($buttons.filter(".proceed").length === 1) {
                             $buttons.filter(".proceed").focus();
                         } else if ($buttons.filter(".danger").length === 1) {
@@ -84,7 +84,7 @@ module nts.uk.ui {
                         } else {
                             $buttons.eq(0).focus();
                         }
-                        
+
 
                         //add header icon if it has
                         if (header && header.icon) {
@@ -93,8 +93,8 @@ module nts.uk.ui {
                             $headerContainer.append($(this).parent().find(".ui-dialog-title"));
                             $(this).parent().children(".ui-dialog-titlebar").prepend($headerContainer);
                         }
-                        
-                        
+
+
                     },
                     close: function(event) {
                         PS.$(this).dialog('destroy');
@@ -125,22 +125,22 @@ module nts.uk.ui {
             if (header && header.text) {
                 $this.dialog("option", "title", header.text);
             }
-            
+
             dialogPositionControlTablet($this);
-            
+
             return $this;
         }
-        
+
         export function version() {
             let versinText = "AP version: ...";
-            
+
             let $this = PS.$('<div/>').addClass('version-dialog')
                 .append($('<div/>').addClass('text').append(versinText))
                 .appendTo('body')
                 .dialog({
                 });
         }
-        
+
         function simpleDialog(message: any, option: any) {
             var then = $.noop;
             var $dialog = PS.$('<div/>').hide();
@@ -168,25 +168,25 @@ module nts.uk.ui {
                     then = callback;
                 }
             };
-            
+
         }
 
         export function info(message) {
             return simpleDialog(message, { title: toBeResource.info });
         }
-        
+
         export function caution(message) {
             return simpleDialog(message, { title: toBeResource.warn });
         }
-        
+
         export function error(message) {
             return simpleDialog(message, { title: toBeResource.error });
         }
-        
+
         export function alertError(message) {
             return error(message);
         }
-        
+
         export function alert(message) {
             return error(message);
         };
@@ -278,7 +278,7 @@ module nts.uk.ui {
             var handleThen = $.noop;
             var hasNoButton = true;
             var hasCancelButton = false;
-            
+
             var option = option || {
                 buttonStyles: { yes: "danger" }
             };
@@ -348,19 +348,19 @@ module nts.uk.ui {
 
             return handlers;
         };
-        
+
         export function confirmDanger(message: any) {
             return confirm(message);
         }
-        
+
         export function confirmProceed(message: any) {
             return confirm(message, { buttonStyles: { yes: "proceed" } });
         }
-        
+
         function addError(errorBody: JQuery, error: any, idx: number){
             let row = $("<tr/>");
             row.append("<td style='display: none;'>" + idx + "/td><td>" + error["message"] + "</td><td>" + error["messageId"] + "</td>");
-            let nameId = error["supplements"]["NameID"];   
+            let nameId = error["supplements"]["NameID"];
             if (!util.isNullOrUndefined(nameId)) {
                 row.click(function(evt, ui){
                     let element = $("body").find('[NameID="' + nameId + '"]');
@@ -382,7 +382,7 @@ module nts.uk.ui {
                         additonalTop = currentDialogOffset.top+ $currentHeadBar.height();
                         additonalLeft = currentDialogOffset.left;
                     }
-                    
+
                     let currentControlOffset = element.offset();
                     let doc = document.documentElement;
                     let scrollX = (window.pageXOffset || doc.scrollLeft) - (doc.clientLeft || 0);
@@ -400,51 +400,51 @@ module nts.uk.ui {
                     if (($errorDialogOffset.left < left && left < maxLeft) ){
                         $dialogContainer.css("left", left);
                     }
-                });    
+                });
             }
-            row.appendTo(errorBody);  
+            row.appendTo(errorBody);
         }
-        
+
         function getRoot(): JQuery {
             let self = nts.uk.ui.windows.getSelf();
             while(!self.isRoot){
-                self = self.parent; 
+                self = self.parent;
             }
             return $(self.globalContext.document).find("body");
         }
-        
+
         export function bundledErrors(errors) {
             var then = $.noop;
             let id = util.randomId();
-            let container = $("<div id='" + id + "' class='bundled-errors-alert'/>"), 
+            let container = $("<div id='" + id + "' class='bundled-errors-alert'/>"),
                 functionArea = $("<div id='functions-area-bottom'/>"),
                 errorBoard = $(`<div id='error-board'>    <table> <thead> <tr>    <th style='width: auto;'>`
                      + toBeResource.errorContent + `</th><th style='display: none;'/>    <th style='width: 150px;'>`
                      + toBeResource.errorCode + `</th>   </tr>   </thead>    <tbody/>    </table> </div>`),
                 closeButton = $("<button class='ntsButton ntsClose large'/>");
-            
+
             let errorBody = errorBoard.find("tbody");
             if($.isArray(errors["errors"])) {
-                 _.forEach(errors["errors"], function(error, idx: number){ 
-                    addError(errorBody, error, idx + 1);  
-                 });   
+                 _.forEach(errors["errors"], function(error, idx: number){
+                    addError(errorBody, error, idx + 1);
+                 });
             } else {
                 return alertError(errors);
             }
-                       
+
             let dialogInfo = nts.uk.ui.windows.getSelf();
-            
+
             closeButton.appendTo(functionArea);
             functionArea.appendTo(container);
             errorBoard.appendTo(container);
-            container.appendTo(getRoot()); 
-            
+            container.appendTo(getRoot());
+
             setTimeout(function() {
                 container.dialog({
                     classes: {
                         "ui-dialog": "no-close-btn"
                     },
-                    title: toBeResource.errorList,   
+                    title: toBeResource.errorList,
                     dialogClass: "no-close-btn",
                     modal: false,
                     resizable: false,
@@ -456,11 +456,11 @@ module nts.uk.ui {
                         errorBoard.css({"overflow": "auto", "max-height" : "300px", "max-width" : "400px", "margin-bottom": "20px", "padding": "10px"});
                         functionArea.css({"left": "0px"});
                         closeButton.text(toBeResource.close).click(function(evt){
-                            container.dialog("destroy");  
+                            container.dialog("destroy");
                             container.remove();
                             then();
                         });
-                        
+
                         container.ntsDialogEx("centerUp", dialogInfo);
                     },
                     close: function(event) {
@@ -468,7 +468,7 @@ module nts.uk.ui {
                 }).dialogPositionControl();
                 dialogPositionControlTablet(container);
             }, 0);
-            
+
             if(!dialogInfo.isRoot){
                 var normalClose = dialogInfo.onClosedHandler;
                 var onCloseAuto = function(){
@@ -479,8 +479,8 @@ module nts.uk.ui {
                 }
                 dialogInfo.onClosedHandler = onCloseAuto;
             }
-            
-            
+
+
             return {
                 then: function(callback) {
                     then = callback;
@@ -496,5 +496,5 @@ module nts.uk.ui {
             }
         }
     }
-    
+
 }

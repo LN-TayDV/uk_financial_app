@@ -667,13 +667,13 @@ class InsightService:
                 "label": "Chốt số kỳ",
                 "reason": "Kỳ còn Nháp / Mở lại — chốt trên GOV-01",
                 "screenId": "GOV001_A",
-                "severity": "info",
+                "severity": "general-info",
             }
         return {
             "label": "Xem phân tích Dupont",
             "reason": "ROE / driver kỳ hiện tại",
             "screenId": "CFO001_A",
-            "severity": "info",
+            "severity": "general-info",
         }
 
     def _aparOverdue(self, apar: dict[str, Any]) -> float | None:

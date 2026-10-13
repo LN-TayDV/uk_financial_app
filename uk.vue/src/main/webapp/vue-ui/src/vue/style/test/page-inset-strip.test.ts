@@ -1,6 +1,6 @@
 /**
  * UI-MSG-002 â€” Warning / ui-notification layout owned by the component,
- * not page CSS or legacy absolute #operation-info.
+ * not page CSS or legacy absolute #operation-general-info.
  */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -16,12 +16,12 @@ function declarationsOf(file: string): string {
 }
 
 const notification = declarationsOf('vue/feedback/NtsNotification.vue');
-const opInfoLayout = declarationsOf('vue/style/shared/_operation-info.layout.scss');
+const opInfoLayout = declarationsOf('vue/style/shared/_operation-general-info.layout.scss');
 const masterNotif = declarationsOf('vue/layout/UiMasterNotification.vue');
 const frameShim = declarationsOf('vue/style/shims/frame-shim.scss');
 
 describe('ui-notification CSS isolation (UI-MSG-002)', () => {
-    it('owns flex strip (icon | message | close); in-page has no fixed #operation-info', () => {
+    it('owns flex strip (icon | message | close); in-page has no fixed #operation-general-info', () => {
         assert.match(notification, /class="ui-notification nts-ui-notification"/);
         assert.match(notification, /masterChrome được 'operation-info'/);
         assert.match(notification, /display:\s*flex/);
@@ -40,7 +40,7 @@ describe('ui-notification CSS isolation (UI-MSG-002)', () => {
         assert.doesNotMatch(opInfoLayout, /line-height:\s*12px/);
     });
 
-    it('UiMasterNotification opts into masterChrome; frame-shim scopes #operation-info to master-wrapper', () => {
+    it('UiMasterNotification opts into masterChrome; frame-shim scopes #operation-general-info to master-wrapper', () => {
         assert.match(masterNotif, /master-chrome/);
         assert.match(frameShim, /div#master-wrapper\s*>\s*div#operation-info/);
         assert.match(frameShim, /ui-notification-strip-layout/);

@@ -115,7 +115,7 @@ class TransactionDetailService {
     /**
      * ACC-102: Get full transaction detail
      * UC-ACC-102
-     * Reads Transaction entity + enriches with account info
+     * Reads Transaction entity + enriches with account general-info
      * Fires TransactionViewed event for audit
      */
     getTransactionDetail(transactionId: string, accountId: string): TransactionDetailVM;

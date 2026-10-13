@@ -1090,7 +1090,7 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - (1-T) = auto-computed readonly
 - PP VAT = VAT method reference (not editable here)
 - Ky VAT = VAT declaration period (reference)
-- ℹ️ = info tooltip explaining impact
+- ℹ️ = general-info tooltip explaining impact
 - Saved → WACC on CFN-001 recomputed (BR-SYS102-03)
 
 """

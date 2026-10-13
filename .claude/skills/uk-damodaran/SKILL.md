@@ -186,7 +186,7 @@ from pathlib import Path
 DAMODARAN_PATH = Path(".claude/archive/docs/excel/damodaran")
 
 def extract_workbook(filepath):
-    """Extract structural info from a single workbook."""
+    """Extract structural general-info from a single workbook."""
     result = {
         "file": filepath.name,
         "sheets": []

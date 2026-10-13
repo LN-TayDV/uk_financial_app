@@ -6514,7 +6514,7 @@ var nts;
                                     $dammy.remove();
                                     $button.click();
                                 });
-        
+
                             $(window).on("mouseup.dammyevent", () => {
                                 $dammy.remove();
                                 $(window).off("mouseup.dammyevent");
@@ -7148,7 +7148,7 @@ var nts;
             var PS = uk.util.getParent();
             /**
              * Dialog Module
-             * Using for display info or confirm dialog
+             * Using for display general-info or confirm dialog
              */
             var dialog;
             (function (dialog) {
@@ -8600,7 +8600,7 @@ var nts;
                         var self = this;
                         self.$container.addXEventListener(events.BODY_HEIGHT_CHANGED, resize.onBodyHeightChanged.bind(self));
                         //            if (self.heightSetter && self.heightSetter.showBodyHeightButton) {
-                        //                
+                        //
                         //                let $lastHeader = headerWrappers[headerWrappers.length - 1];
                         //                let btnPosTop = $lastHeader.height() - parseInt(H_BTN_HEIGHT) - DISTANCE;
                         //                let btnPosLeft = parseInt($lastHeader.css("left")) + $lastHeader.outerWidth();
@@ -11279,7 +11279,7 @@ var nts;
                             //                            gen.dataSource[rowIdx][columnKey][codeFieldName] = value[codeFieldName];
                             //                        }
                             //                    }
-                            //                    
+                            //
                             //                    if (!helper.isEqual(origDs[rowIdx][columnKey], value, [ tField ])) {
                             //                        events.trigger($table, events.CELL_UPDATED, new selection.Cell(rowIdx, columnKey, value, innerIdx));
                             //                    }
@@ -11368,7 +11368,7 @@ var nts;
                             //                                gen.dataSource[rowIdx][columnKey][codeFieldName] = clonedVal[codeFieldName];
                             //                            }
                             //                        }
-                            //                    } else { 
+                            //                    } else {
                             //                        clonedVal[tField] = gen.dataSource[rowIdx][columnKey][tField];
                             //                        if (tField.slice(-4) === "Name") {
                             //                            let codeFieldName = tField.substr(0, tField.length - 4) + "Code";
@@ -11459,16 +11459,16 @@ var nts;
                                                     origData[key][codeFieldName] = objVal[codeFieldName];
                                                 }
                                             }
-                                            
+
                                             cellPartialUpdate = true;
                                             return;
                                         }
-                                        
+
                                         if (!helper.isEqual(srcVal[f], objVal[f])) {
                                             changedCells.push(new selection.Cell(rowIdx, key, _.cloneDeep(objVal), i));
                                         }
                                     });
-                                    
+
                                     if (cellPartialUpdate) return srcValCloned;
                                 } else*/ if (!helper.isEqual(src[key], obj[key])) {
                                     changedCells.push(new selection.Cell(rowIdx, key, _.cloneDeep(objVal)));
@@ -12042,7 +12042,7 @@ var nts;
                                 self.copy();
                             }
                             else if (evt.ctrlKey && helper.isCutKey(evt)) {
-                                //                    self.cut();   
+                                //                    self.cut();
                             }
                             else if (evt.ctrlKey && helper.isUndoKey(evt)) {
                                 //                    self.undo();
@@ -12341,11 +12341,11 @@ var nts;
                                 //                    } else {
                                 //                        undoItem = _.find(currentItems, ci => ci.rowIndex === item.rowIndex && ci.columnKey === item.columnKey);
                                 //                    }
-                                //                    
+                                //
                                 //                    if (undoItem) {
                                 //                        if (item.innerIdx !== -1 && !_.isNil(item.innerIdx)) {
                                 //                            let tField = fieldArr[item.innerIdx];
-                                //                            currentItem.value[tField] = undoItem.value[tField]; 
+                                //                            currentItem.value[tField] = undoItem.value[tField];
                                 //                        } else {
                                 //                            currentItem.value = undoItem.value;
                                 //                        }
@@ -14065,7 +14065,7 @@ var nts;
                         var $rightHorzSumHeader = $container.querySelector(".".concat(HEADER_PRF + RIGHT_HORZ_SUM));
                         var $rightHorzSumContent = $container.querySelector(".".concat(BODY_PRF + RIGHT_HORZ_SUM));
                         var $detailHorzScroll = $container.querySelector(".".concat(BODY_PRF + DETAIL_HORZ_SCROLL));
-                        var detailOffsetLeft = parseFloat($detailHeader.style.left), //selector.offset($detailHeader).left, 
+                        var detailOffsetLeft = parseFloat($detailHeader.style.left), //selector.offset($detailHeader).left,
                         width = window.innerWidth - detailOffsetLeft;
                         var scrollWidth = helper.getScrollWidth();
                         var $sup = table.$follower, oMiddleWidth = 0;
@@ -19258,19 +19258,19 @@ var nts;
                 var ComboBoxBindingHandler = /** @class */ (function () {
                     function ComboBoxBindingHandler() {
                         this.init = function (element, valueAccessor, allBindingsAccessor, viewModel, bindingContext) {
-                            var template = '', $element = $(element), accessor = valueAccessor(), 
+                            var template = '', $element = $(element), accessor = valueAccessor(),
                             // dataSource of igCombo
-                            options = ko.unwrap(accessor.options), 
+                            options = ko.unwrap(accessor.options),
                             // enable or disable
-                            enable = _.has(accessor, 'enable') ? ko.unwrap(accessor.enable) : true, 
+                            enable = _.has(accessor, 'enable') ? ko.unwrap(accessor.enable) : true,
                             // mode of dropdown
-                            editable = _.has(accessor, 'editable') ? ko.unwrap(accessor.editable) : false, 
+                            editable = _.has(accessor, 'editable') ? ko.unwrap(accessor.editable) : false,
                             // require or no
-                            required = _.has(accessor, 'required') ? ko.unwrap(accessor.required) : false, 
+                            required = _.has(accessor, 'required') ? ko.unwrap(accessor.required) : false,
                             // textKey
-                            optionsText = _.has(accessor, 'optionsText') ? ko.unwrap(accessor.optionsText) : null, 
+                            optionsText = _.has(accessor, 'optionsText') ? ko.unwrap(accessor.optionsText) : null,
                             // valueKey
-                            optionsValue = _.has(accessor, 'optionsValue') ? ko.unwrap(accessor.optionsValue) : null, 
+                            optionsValue = _.has(accessor, 'optionsValue') ? ko.unwrap(accessor.optionsValue) : null,
                             // columns
                             columns = _.has(accessor, 'columns') ? ko.unwrap(accessor.columns) : [{ prop: optionsText }], visibleItemsCount = _.has(accessor, 'visibleItemsCount') ? ko.unwrap(accessor.visibleItemsCount) : 5, dropDownAttachedToBody = _.has(accessor, 'dropDownAttachedToBody') ? ko.unwrap(accessor.dropDownAttachedToBody) : true, $show = $('<div>', {
                                 'class': 'nts-toggle-dropdown',
@@ -19568,28 +19568,28 @@ var nts;
                                 .removeAttr('data-bind');
                         };
                         this.update = function (element, valueAccessor, allBindingsAccessor, viewModel, bindingContext) {
-                            var ss = new Date().getTime(), $element = $(element), accessor = valueAccessor(), width = _.has(accessor, 'width') ? ko.unwrap(accessor.width) : undefined, name = ko.unwrap(accessor.name), value = ko.unwrap(accessor.value), 
+                            var ss = new Date().getTime(), $element = $(element), accessor = valueAccessor(), width = _.has(accessor, 'width') ? ko.unwrap(accessor.width) : undefined, name = ko.unwrap(accessor.name), value = ko.unwrap(accessor.value),
                             // dataSource of igCombo
-                            options = ko.unwrap(accessor.options), 
+                            options = ko.unwrap(accessor.options),
                             // init default selection
                             selectFirstIfNull = !(ko.unwrap(accessor.selectFirstIfNull) === false), // default: true
                             // enable or disable
-                            enable = _.has(accessor, 'enable') ? ko.unwrap(accessor.enable) : true, 
+                            enable = _.has(accessor, 'enable') ? ko.unwrap(accessor.enable) : true,
                             // mode of dropdown
-                            editable = _.has(accessor, 'editable') ? ko.unwrap(accessor.editable) : false, 
+                            editable = _.has(accessor, 'editable') ? ko.unwrap(accessor.editable) : false,
                             // require or no
-                            required = _.has(accessor, 'required') ? ko.unwrap(accessor.required) : false, 
+                            required = _.has(accessor, 'required') ? ko.unwrap(accessor.required) : false,
                             // textKey
-                            optionsText = _.has(accessor, 'optionsText') ? ko.unwrap(accessor.optionsText) : null, 
+                            optionsText = _.has(accessor, 'optionsText') ? ko.unwrap(accessor.optionsText) : null,
                             // valueKey
-                            optionsValue = _.has(accessor, 'optionsValue') ? ko.unwrap(accessor.optionsValue) : null, 
+                            optionsValue = _.has(accessor, 'optionsValue') ? ko.unwrap(accessor.optionsValue) : null,
                             // columns
                             columns = _.has(accessor, 'columns') ? ko.unwrap(accessor.columns) : [{ prop: optionsText }];
                             // filter valid options
                             options = _(options)
                                 .filter(function (x) { return _.isObject(x); })
                                 .value();
-                            var props = columns.map(function (c) { return c.prop; }), 
+                            var props = columns.map(function (c) { return c.prop; }),
                             // list key value
                             vkl = _(options)
                                 .map(function (m) {
@@ -19658,7 +19658,7 @@ var nts;
                             var sto = setTimeout(function () {
                                 if ($element.data("igCombo")) {
                                     $element
-                                        // enable or disable 
+                                        // enable or disable
                                         .igCombo(OPTION, "disabled", !enable);
                                     clearTimeout(sto);
                                 }
@@ -21172,7 +21172,7 @@ var nts;
                             }
                             else {
                                 $dialog.closest("[role='dialog']").hide();
-                                //$dialog.dialog("close"); 
+                                //$dialog.dialog("close");
                             }
                         });
                     };
@@ -22208,7 +22208,7 @@ var nts;
                         return new uk.text.TimeWithDayFormatter(option);
                     };
                     TimeWithDayAttrEditorProcessor.prototype.getValidator = function (data) {
-                        //TODO: 
+                        //TODO:
                         var name = data.name !== undefined ? ko.unwrap(data.name) : "";
                         name = nts.uk.resource.getControlName(name);
                         var constraintName = (data.constraint !== undefined) ? ko.unwrap(data.constraint) : "";
@@ -24554,12 +24554,12 @@ var nts;
                                         //selected.valueHasMutated();
                                         //                            let source = _.filter(data.items(), function (item: any){
                                         //                                             return _.find(result.options, function (itemFilterd: any){
-                                        //                                            return itemFilterd[primaryKey] === item[primaryKey];        
+                                        //                                            return itemFilterd[primaryKey] === item[primaryKey];
                                         //                                                }) !== undefined || _.find(srh.getDataSource(), function (oldItem: any){
-                                        //                                             return oldItem[primaryKey] === item[primaryKey];        
-                                        //                                            }) === undefined;            
+                                        //                                             return oldItem[primaryKey] === item[primaryKey];
+                                        //                                            }) === undefined;
                                         //                            });
-                                        //                            component.igGrid("option", "dataSource", _.cloneDeep(source));  
+                                        //                            component.igGrid("option", "dataSource", _.cloneDeep(source));
                                         component_1.igGrid("option", "dataSource", _.cloneDeep(result.options));
                                         component_1.igGrid("dataBind");
                                         //                            if(_.isEmpty(selectedProperties)){
@@ -24849,7 +24849,7 @@ var nts;
                             }));
                         }
                         $grid1.igGrid({
-                            // width: leftGridWidth + SCROLL_WIDTH + CHECKBOX_WIDTH, 
+                            // width: leftGridWidth + SCROLL_WIDTH + CHECKBOX_WIDTH,
                             height: (gridHeight) + "px",
                             primaryKey: primaryKey,
                             columns: leftIggridColumns,
@@ -25478,11 +25478,11 @@ var nts;
                             //                    } else {
                             //                        selectId = secondSource[selectIndex][primaryKey];
                             //                    }
-                            //                    
-                            //                    $source.igGridSelection("selectRowById", selectId);    
-                            //                } 
+                            //
+                            //                    $source.igGridSelection("selectRowById", selectId);
+                            //                }
                             //                if(!forward){
-                            //                    $dest.ntsGridList("setSelected", selectedIds);    
+                            //                    $dest.ntsGridList("setSelected", selectedIds);
                             //                }
                         }, 10);
                     };
@@ -25563,7 +25563,7 @@ var nts;
                     };
                     ListItemTransporter.prototype.moveAllItems = function (src, dest) {
                         dest.push.apply(dest, src);
-                        //            dest.splice(0, 0, src);       
+                        //            dest.splice(0, 0, src);
                         _.remove(src);
                     };
                     ListItemTransporter.prototype.determineDirection = function () {
@@ -25862,7 +25862,7 @@ var nts;
                         }
                     }
                 }
-            }*/ 
+            }*/
 /// <reference path="../../reference.ts"/>
 var nts;
 (function (nts) {
@@ -26166,7 +26166,7 @@ var nts;
                                 var holder = $treegrid.data("expand");
                                 //                    if(!nts.uk.util.isNullOrEmpty(holder.nodes)){
                                 //                    _.forEach(holder.nodes, function(node: any){
-                                //                        $treegrid.igTreeGrid("expandRow", node); 
+                                //                        $treegrid.igTreeGrid("expandRow", node);
                                 //                    });
                                 //                    }
                                 if (virtualization) {
@@ -27594,7 +27594,7 @@ var nts;
                     function groupHeader($container, options, isUpdate) {
                         var $table = selector.create("table").html("<tbody></tbody>").addClass(options.containerClass + "-table")
                             .css({ position: "relative", "table-layout": "fixed", width: "100%",
-                            //                                "border-collapse": "separate", 
+                            //                                "border-collapse": "separate",
                             "user-select": "none" }).getSingle();
                         $container.appendChild($table);
                         var $tbody = $table.getElementsByTagName("tbody")[0];
@@ -29475,10 +29475,10 @@ var nts;
                             //                        case "Time":
                             //                            sum.total.add(moment.duration(data));
                             //                            break;
-                            //                        case "Number": 
+                            //                        case "Number":
                             //                            sum.total += (!_.isNil(data) ? parseFloat(data) : 0);
                             //                            break;
-                            //                    } 
+                            //                    }
                             //                }
                             return td;
                         };
@@ -29797,10 +29797,10 @@ var nts;
                             //                        case "Time":
                             //                            sum.total.add(moment.duration(data));
                             //                            break;
-                            //                        case "Number": 
+                            //                        case "Number":
                             //                            sum.total += (!_.isNil(data) ? parseFloat(data) : 0);
                             //                            break;
-                            //                    } 
+                            //                    }
                             //                }
                             return td;
                         };
@@ -31838,7 +31838,7 @@ var nts;
                             if (dc.length === 0) {
                                 //                    if (_.find(_cstifle(), c => c.key === key)) {
                                 tt.popState(id, key, color.Disable);
-                                //                    }    
+                                //                    }
                                 return;
                             }
                             dc.forEach(function ($cell) {
@@ -33957,7 +33957,7 @@ var nts;
                                 //                            && !_.isNil(maf.dirties[id]) && !_.isNil(maf.dirties[id][coord.columnKey])) {
                                 //                            delete maf.dirties[id][coord.columnKey];
                                 //                        }
-                                //                        
+                                //
                                 //                        return;
                                 //                    }
                                 if (!some(_mafollicle[SheetDef][s].columns) && !_.find(_fixedColumns, function (fc) { return fc.key === coord.columnKey; }))
@@ -34978,11 +34978,11 @@ var nts;
                         //            $arrowStopImg.classList.add("ui-icon");
                         //            $arrowStopImg.classList.add("ui-icon-arrowstop-1-w");
                         //            $firstPage.appendChild($arrowStopImg);
-                        //            
+                        //
                         //            let $buttons = document.createElement("ul");
                         //            $buttons.classList.add("mgrid-page-buttonlist");
                         //            $gridPaging.appendChild($buttons);
-                        //            
+                        //
                         //            let pageList = _.filter(Object.keys(_mafollicle), p => p !== SheetDef).sort((p1, p2) => parseFloat(p1) - parseFloat(p2));
                         //            $firstPage.addXEventListener(ssk.CLICK_EVT, evt => {
                         //                if (parseInt(pageList[0]) === _currentPage) return;
@@ -34992,12 +34992,12 @@ var nts;
                         //                        li.classList.remove("ui-state-active");
                         //                    }
                         //                });
-                        //                
+                        //
                         //                lungeto(0);
                         //                btns[0].classList.add("ui-state-active");
                         //                if (_.isFunction(load)) load(1);
                         //            });
-                        //            
+                        //
                         //            _.forEach(pageList, p => {
                         //                if (p !== SheetDef) {
                         //                    let $pageBtn = document.createElement("li");
@@ -35013,15 +35013,15 @@ var nts;
                         //                                li.classList.remove("ui-state-active");
                         //                            }
                         //                        });
-                        //                        
+                        //
                         //                        $pageBtn.classList.add("ui-state-active");
                         //                        if (_.isFunction(load)) load(parseInt(p) + 1);
                         //                    });
-                        //                    
+                        //
                         //                    $buttons.appendChild($pageBtn);
                         //                }
                         //            });
-                        //            
+                        //
                         //            let $lastPage = _prtDiv.cloneNode();
                         //            $lastPage.classList.add("mgrid-lastpage");
                         //            $lastPage.classList.add("mgrid-paging-item");
@@ -35035,12 +35035,12 @@ var nts;
                         //                        li.classList.remove("ui-state-active");
                         //                    }
                         //                });
-                        //                
+                        //
                         //                lungeto(pageList.length - 1);
                         //                btns[btns.length - 1].classList.add("ui-state-active");
                         //                if (_.isFunction(load)) load(pageList.length);
                         //            });
-                        //            
+                        //
                         //            let $arrowStopEImg = document.createElement("span");
                         //            $arrowStopEImg.classList.add("mgrid-pageimg");
                         //            $arrowStopEImg.classList.add("ui-icon");
@@ -39236,12 +39236,12 @@ var nts;
 /// <reference path="ui/ko-ext/listbox-ko-ext.ts"/>
 /// <reference path="ui/ko-ext/listbox-hiring-ko-ext.ts"/>
 /// <reference path="ui/jquery-ext/listbox-hiring-jquery-ext.ts"/>
-/// <reference path="ui/ko-ext/radiobox-ko-ext.ts"/> 
+/// <reference path="ui/ko-ext/radiobox-ko-ext.ts"/>
 /// <reference path="ui/ko-ext/searchbox-ko-ext.ts"/>
 /// <reference path="ui/ko-ext/swaplist-ko-ext.ts"/>
 /// <reference path="ui/ko-ext/switch-button-ko-ext.ts"/>
 /// <reference path="ui/ko-ext/tabpanel-ko-ext.ts"/>
-/// <reference path="ui/ko-ext/panel-ko-ext.ts"/> 
+/// <reference path="ui/ko-ext/panel-ko-ext.ts"/>
 /// <reference path="ui/ko-ext/treegrid-ko-ext.ts"/>
 /// <reference path="ui/ko-ext/updown-button-ko-ext.ts"/>
 /// <reference path="ui/ko-ext/wizard-ko-ext.ts"/>
@@ -39365,7 +39365,7 @@ var nts;
                     ui.viewModelApplied.add(function () {
                         if (!nts.uk.util.isNullOrUndefined(__viewContext.program.operationSetting)
                             && (__viewContext.program.operationSetting.state == 1 || __viewContext.program.operationSetting.state == 2)) {
-                            var operationInfo = $("<div>", { 'class': 'operation-info-container marquee', 'id': 'operation-info' }), moving_1 = $("<div>"), text_5 = $("<label>"), text2 = $("<label>");
+                            var operationInfo = $("<div>", { 'class': 'operation-general-info-container marquee', 'id': 'operation-info' }), moving_1 = $("<div>"), text_5 = $("<label>"), text2 = $("<label>");
                             moving_1.append(text_5).append(text2);
                             operationInfo.append(moving_1).css({ right: ($("#manual").outerWidth() + 5) + "px" });
                             text_5.text(__viewContext.program.operationSetting.message);
@@ -41919,7 +41919,7 @@ var nts;
                     function groupHeader($container, options, isUpdate) {
                         var $table = selector.create("table").html("<tbody></tbody>").addClass(options.containerClass + "-table")
                             .css({ position: "relative", "table-layout": "fixed", width: "100%",
-                            //                                "border-collapse": "separate", 
+                            //                                "border-collapse": "separate",
                             "user-select": "none" }).getSingle();
                         $container.appendChild($table);
                         var $tbody = $table.getElementsByTagName("tbody")[0];
@@ -43862,10 +43862,10 @@ var nts;
                             //                        case "Time":
                             //                            sum.total.add(moment.duration(data));
                             //                            break;
-                            //                        case "Number": 
+                            //                        case "Number":
                             //                            sum.total += (!_.isNil(data) ? parseFloat(data) : 0);
                             //                            break;
-                            //                    } 
+                            //                    }
                             //                }
                             return td;
                         };
@@ -44246,10 +44246,10 @@ var nts;
                             //                        case "Time":
                             //                            sum.total.add(moment.duration(data));
                             //                            break;
-                            //                        case "Number": 
+                            //                        case "Number":
                             //                            sum.total += (!_.isNil(data) ? parseFloat(data) : 0);
                             //                            break;
-                            //                    } 
+                            //                    }
                             //                }
                             return td;
                         };
@@ -46370,7 +46370,7 @@ var nts;
                             if (dc.length === 0) {
                                 //                    if (_.find(_cstifle(), c => c.key === key)) {
                                 tt.popState(id, key, color.Disable);
-                                //                    }    
+                                //                    }
                                 return;
                             }
                             dc.forEach(function ($cell) {
@@ -48571,7 +48571,7 @@ var nts;
                                 //                            && !_.isNil(maf.dirties[id]) && !_.isNil(maf.dirties[id][coord.columnKey])) {
                                 //                            delete maf.dirties[id][coord.columnKey];
                                 //                        }
-                                //                        
+                                //
                                 //                        return;
                                 //                    }
                                 if (!some(_mafollicle[SheetDef][s].columns) && !_.find(_fixedColumns, function (fc) { return fc.key === coord.columnKey; }))
@@ -49603,11 +49603,11 @@ var nts;
                         //            $arrowStopImg.classList.add("ui-icon");
                         //            $arrowStopImg.classList.add("ui-icon-arrowstop-1-w");
                         //            $firstPage.appendChild($arrowStopImg);
-                        //            
+                        //
                         //            let $buttons = document.createElement("ul");
                         //            $buttons.classList.add("mgrid-page-buttonlist");
                         //            $gridPaging.appendChild($buttons);
-                        //            
+                        //
                         //            let pageList = _.filter(Object.keys(_mafollicle), p => p !== SheetDef).sort((p1, p2) => parseFloat(p1) - parseFloat(p2));
                         //            $firstPage.addXEventListener(ssk.CLICK_EVT, evt => {
                         //                if (parseInt(pageList[0]) === _currentPage) return;
@@ -49617,12 +49617,12 @@ var nts;
                         //                        li.classList.remove("ui-state-active");
                         //                    }
                         //                });
-                        //                
+                        //
                         //                lungeto(0);
                         //                btns[0].classList.add("ui-state-active");
                         //                if (_.isFunction(load)) load(1);
                         //            });
-                        //            
+                        //
                         //            _.forEach(pageList, p => {
                         //                if (p !== SheetDef) {
                         //                    let $pageBtn = document.createElement("li");
@@ -49638,15 +49638,15 @@ var nts;
                         //                                li.classList.remove("ui-state-active");
                         //                            }
                         //                        });
-                        //                        
+                        //
                         //                        $pageBtn.classList.add("ui-state-active");
                         //                        if (_.isFunction(load)) load(parseInt(p) + 1);
                         //                    });
-                        //                    
+                        //
                         //                    $buttons.appendChild($pageBtn);
                         //                }
                         //            });
-                        //            
+                        //
                         //            let $lastPage = _prtDiv.cloneNode();
                         //            $lastPage.classList.add("mgrid-lastpage");
                         //            $lastPage.classList.add("mgrid-paging-item");
@@ -49660,12 +49660,12 @@ var nts;
                         //                        li.classList.remove("ui-state-active");
                         //                    }
                         //                });
-                        //                
+                        //
                         //                lungeto(pageList.length - 1);
                         //                btns[btns.length - 1].classList.add("ui-state-active");
                         //                if (_.isFunction(load)) load(pageList.length);
                         //            });
-                        //            
+                        //
                         //            let $arrowStopEImg = document.createElement("span");
                         //            $arrowStopEImg.classList.add("mgrid-pageimg");
                         //            $arrowStopEImg.classList.add("ui-icon");
@@ -51319,7 +51319,7 @@ var nts;
                                     relatedItemList: function (nama) {
                                         var ctrl = _mafollicle[SheetDef][_currentSheet].controlMap && _mafollicle[SheetDef][_currentSheet].controlMap[nama];
                                         if (ctrl) {
-                                            // TODO: get ctrl correct 
+                                            // TODO: get ctrl correct
                                             ctrl = ctrl[0];
                                             if (ctrl.pattern && ctrl.list) {
                                                 return ctrl.pattern[ctrl.list[data.rowId]];
@@ -60638,7 +60638,7 @@ var nts;
                         },
                         _renderFile: function (file) {
                             var self = this;
-                            var $item = $("\n                    <div class=\"nts-upload-item\">\n                        <div class=\"upload-file-icon delete-icon\"></div>\n                        <div class=\"upload-file-icon attach-icon\"></div>\n                        <div class=\"upload-file-info\">\n                            <span class=\"limited-label\">".concat(file.name, "</span>\n                            <span>").concat(self._formatFileSize(file.size), "</span>\n                        </div>\n                        <div class=\"upload-file-icon download-icon\"></div>\n                    </div>\n                "));
+                            var $item = $("\n                    <div class=\"nts-upload-item\">\n                        <div class=\"upload-file-icon delete-icon\"></div>\n                        <div class=\"upload-file-icon attach-icon\"></div>\n                        <div class=\"upload-file-general-info\">\n                            <span class=\"limited-label\">".concat(file.name, "</span>\n                            <span>").concat(self._formatFileSize(file.size), "</span>\n                        </div>\n                        <div class=\"upload-file-icon download-icon\"></div>\n                    </div>\n                "));
                             $item.find(".delete-icon").on("click", function (e) {
                                 if (self._disableUpload) {
                                     e.preventDefault();
@@ -60875,7 +60875,7 @@ var nts;
                                         dfd.resolve();
                                     })
                                         .fail(function (err) {
-                                        console.error('Failed to load file info:', fileId, err);
+                                        console.error('Failed to load file general-info:', fileId, err);
                                         var fakeFile = {
                                             id: fileId,
                                             name: fileId,
@@ -61011,7 +61011,7 @@ var nts;
                                     //                        }else {
                                     $headerScroll.width(16);
                                     $bodyContainer.css("padding-right", "17px");
-                                    //                        }    
+                                    //                        }
                                     $headerScroll.css({ "border-right": "1px #CCC solid", "border-top": "1px #CCC solid", "border-bottom": "1px #CCC solid" });
                                 }
                                 else {
@@ -62438,7 +62438,7 @@ var nts;
                         events.afterRendered(options, cbSelectionColumns);
                         columnSize.init($self, options.columns);
                         ntsControls.bindCbHeaderColumns(options, cbHeaderColumns, cbSelectionColumns);
-                        // Group column key and its control type 
+                        // Group column key and its control type
                         $self.data(internal.CONTROL_TYPES, columnControlTypes);
                         // Group column key and its special type
                         $self.data(internal.SPECIAL_COL_TYPES, columnSpecialTypes);
@@ -64570,7 +64570,7 @@ var nts;
                                     ],
                                     itemTemplate: itemTemplate,
                                     //                        selectionChanging: function(evt: any, ui: any) {
-                                    //                            var __self = self; 
+                                    //                            var __self = self;
                                     //                            let $gridControl = $(evt.target).closest("div[class*=nts-grid-control]");
                                     //                            if (util.isNullOrUndefined($gridControl)) return;
                                     //                            let cls = $gridControl.attr("class");
@@ -66093,7 +66093,7 @@ var nts;
                                         processor.copyHandler();
                                     }
                                     else if (evt.ctrlKey && utils.isCutKey(evt)) {
-                                        //                            processor.cutHandler();   
+                                        //                            processor.cutHandler();
                                     }
                                 });
                                 return this;
@@ -66986,7 +66986,7 @@ var nts;
                                         //                            let aColumn = _.find(_self.colorFeatureDef, function(col: any) {
                                         //                                return col.key === column.key;
                                         //                            });
-                                        //                            
+                                        //
                                         //                            if (util.isNullOrUndefined(aColumn)) return;
                                         //                            let cellColor = aColumn.map(aColumn.parse(value));
                                         //                            $gridCell.css("background-color", cellColor);
@@ -69490,13 +69490,13 @@ var nts;
                     function setupIgTreeScroll($control) {
                         var id = $control.attr('id');
                         $control.on("selectChange", function () {
-                            //                var selectedRows = $control.ntsTreeDrag("getSelected");   
+                            //                var selectedRows = $control.ntsTreeDrag("getSelected");
                             //                if ($.isArray(selectedRows)) {
                             //                    selectedRows = selectedRows[0];
-                            //                } 
+                            //                }
                             //                if (!nts.uk.util.isNullOrUndefined(selectedRows)) {
                             //                    $control.igTree("expandToNode", selectedRows.element);
-                            //                    setTimeout(() =>{ $control[0].scrollTop = $control.ntsTreeDrag("getPosition", $(selectedRows.element)); }, 100);   
+                            //                    setTimeout(() =>{ $control[0].scrollTop = $control.ntsTreeDrag("getPosition", $(selectedRows.element)); }, 100);
                             //                }
                         });
                         return $control;
@@ -69611,10 +69611,10 @@ var nts;
                                         //selected.valueHasMutated();
                                         //                            let source = _.filter(srh.getDataSource(), function (item: any){
                                         //                                             return _.find(result.options, function (itemFilterd: any){
-                                        //                                            return itemFilterd[primaryKey] === item[primaryKey];        
+                                        //                                            return itemFilterd[primaryKey] === item[primaryKey];
                                         //                                                }) !== undefined || _.find(srh.getDataSource(), function (oldItem: any){
-                                        //                                             return oldItem[primaryKey] === item[primaryKey];        
-                                        //                                            }) === undefined;            
+                                        //                                             return oldItem[primaryKey] === item[primaryKey];
+                                        //                                            }) === undefined;
                                         //                            });
                                         //                            component.igGrid("option", "dataSource", _.cloneDeep(source));
                                         component_2.igGrid("option", "dataSource", _.cloneDeep(result.options));
@@ -70045,7 +70045,7 @@ var nts;
                                 $treegrid.data("autoExpanding", true);
                                 //                    let holder: koExtentions.ExpandNodeHolder = $treegrid.data("expand");
                                 //                    _.forEach(holder.nodes, function(node: any){
-                                //                        $treegrid.igTreeGrid("expandRow", node); 
+                                //                        $treegrid.igTreeGrid("expandRow", node);
                                 //                    });
                                 if (virtualization) {
                                     var disabledRows = $treegrid.data("rowDisabled");
@@ -70059,7 +70059,7 @@ var nts;
                         var treeGridId = $treegrid.attr('id');
                         $treegrid.closest('.ui-igtreegrid').addClass('nts-treegridview').attr("tabindex", tabIndex);
                         $treegrid.on('selectionchanged', function () {
-                            //                if (options.multiple) { 
+                            //                if (options.multiple) {
                             //                    let selected: Array<any> = $treegrid.ntsTreeView('getSelected');
                             //                    if (!nts.uk.util.isNullOrEmpty(selected)) {
                             //                        selectRows($treegrid, _.map(selected, s => s.id));
@@ -71338,7 +71338,7 @@ var nts;
                                 var required = $picker.data("required");
                                 $picker.ntsError('clear');
                                 if (!nts.uk.util.isNullOrUndefined(color) && !nts.uk.util.isNullOrUndefined(data.value)) {
-                                    data.value(color.toHexString()); // #ff0000    
+                                    data.value(color.toHexString()); // #ff0000
                                 }
                                 else if (nts.uk.util.isNullOrUndefined(color)) {
                                     if (required === true) {
@@ -71347,8 +71347,8 @@ var nts;
                                     else {
                                         data.value(null);
                                     }
-                                    //                        _.defer(() => { 
-                                    //                        });      
+                                    //                        _.defer(() => {
+                                    //                        });
                                 }
                             }
                         });
@@ -72874,8 +72874,8 @@ var nts;
                         var $cropText = $("<div>", { "class": "crop-description-text inline-container" });
                         var $mousePointerIcon = $("<div>", { "class": "mouse-icon inline-container" });
                         var $mouseText = $("<div>", { "class": "mouse-description-text inline-container" });
-                        $("<label>", { "class": "info-label", "text": ui_34.toBeResource.showInsideAreaToMain }).appendTo($cropText);
-                        $("<label>", { "class": "info-label", "text": ui_34.toBeResource.dragAndDropToChangeArea }).appendTo($mouseText);
+                        $("<label>", { "class": "general-info-label", "text": ui_34.toBeResource.showInsideAreaToMain }).appendTo($cropText);
+                        $("<label>", { "class": "general-info-label", "text": ui_34.toBeResource.dragAndDropToChangeArea }).appendTo($mouseText);
                         $comment.append($cropAreaIcon).append($cropText).append($mousePointerIcon).append($mouseText);
                         var checkboxId = nts.uk.util.randomId();
                         ko.bindingHandlers["ntsCheckBox"].init(this.$checkbox[0], function () {
@@ -72887,9 +72887,9 @@ var nts;
                         self.$uploadBtn = $("<button>", { "class": "upload-btn" })
                             .appendTo($("<div>", { "class": "image-editor-component inline-container" }));
                         self.$imageInfomation = $("<div>", { "class": "image-editor-component inline-container" });
-                        self.$imageNameLbl = $("<label>", { "class": "image-name-lbl info-label limited-label" })
+                        self.$imageNameLbl = $("<label>", { "class": "image-name-lbl general-info-label limited-label" })
                             .appendTo(self.$imageInfomation);
-                        self.$imageSizeLbl = $("<label>", { "class": "image-info-lbl info-label" })
+                        self.$imageSizeLbl = $("<label>", { "class": "image-general-info-lbl general-info-label" })
                             .appendTo(self.$imageInfomation);
                         self.$inputFile = $("<input>", { "class": "fileinput", "type": "file", "accept": self.helper.toStringExtension() })
                             .appendTo($("<div>", { "class": "image-editor-component inline-container nts-fileupload-container" }));
@@ -73001,7 +73001,7 @@ var nts;
                     //            return {
                     //                imgOnView: imgOnView,
                     //                imgStatus: status,
-                    //                imgStatusCode: statusCode    
+                    //                imgStatusCode: statusCode
                     //            };
                     //        }
                     ImageEditorConstructSite.prototype.buildSrcChangeHandler = function () {
@@ -74008,7 +74008,7 @@ var nts;
                     NtsTreeDragAndDropBindingHandler.prototype.init = function (element, valueAccessor, allBindingsAccessor, viewModel, bindingContext) {
                         var ROW_HEIGHT = 30;
                         var HEADER_HEIGHT = 24;
-                        // Get data. 
+                        // Get data.
                         var data = valueAccessor();
                         var options = ko.unwrap(data.dataSource !== undefined ? data.dataSource : data.options);
                         var optionsValue = ko.unwrap(data.primaryKey !== undefined ? data.primaryKey : data.optionsValue);
@@ -74032,7 +74032,7 @@ var nts;
                         $(element).addClass("ig-tree-background");
                         var $tree = $(element);
                         $tree.data("dataSource", _.cloneDeep(options));
-                        //            let template = "{{if ${"+optionsValue+"}.indexOf('1') >= 0}} <img src='http://igniteui.com/images/samples/tree/book.png'>" + 
+                        //            let template = "{{if ${"+optionsValue+"}.indexOf('1') >= 0}} <img src='http://igniteui.com/images/samples/tree/book.png'>" +
                         //                " {{elseif ${"+optionsValue+"}.indexOf('2') >= 0}}<img src='http://igniteui.com/images/samples/tree/coins.png'>" +
                         //                "{{else}}<img src='http://igniteui.com/images/samples/tree/documents-folder.png'/>{{/if}}${"+optionsValue+"}"
                         // Init ig grid.
@@ -74560,7 +74560,7 @@ var nts;
                     NtsFormLabelComponent = __decorate([
                         component({
                             name: 'nts-form-label',
-                            template: "<span class=\"text\" data-bind=\"html: $component.html\"></span>\n        <svg data-bind=\"svg-icon: 'info', label-constraint: $component.constraint\"></svg>"
+                            template: "<span class=\"text\" data-bind=\"html: $component.html\"></span>\n        <svg data-bind=\"svg-icon: 'general-info', label-constraint: $component.constraint\"></svg>"
                         })
                     ], NtsFormLabelComponent);
                     return NtsFormLabelComponent;
@@ -74941,7 +74941,7 @@ var nts;
                         }
                         _.each(vm.menuBars(), function (bar, index) {
                             var $item = $('.slide-item').eq(index);
-                            var $userInfo = $('.user-info').last();
+                            var $userInfo = $('.user-general-info').last();
                             if (!$item.length || !$userInfo.length) {
                                 bar.canHover = ko.observable(false);
                                 return;
@@ -75042,7 +75042,7 @@ var nts;
                     };
                     HeaderViewModel.prototype.getOverflowCount = function () {
                         var overflowCount = 0;
-                        var userInfoLeftTab = $('.user-info').offset().left;
+                        var userInfoLeftTab = $('.user-general-info').offset().left;
                         $('.menu-set-groups .tabs-list label').each(function () {
                             var $tab = $(this);
                             var tabRight = $tab.offset().left + $tab.outerWidth();
@@ -75056,7 +75056,7 @@ var nts;
                         var vm = this;
                         _.each(vm.menuBars(), function (bar, index) {
                             var $item = $('.slide-item').eq(index);
-                            var $userInfo = $('.user-info').last();
+                            var $userInfo = $('.user-general-info').last();
                             if (!$item.length || !$userInfo.length) {
                                 bar.canHover(false);
                                 return;
@@ -75081,7 +75081,7 @@ var nts;
                     };
                     HeaderViewModel.prototype.positionLastMenuItem = function () {
                         var vm = this;
-                        var userInfoPosition = $('.user-info').last().position().left;
+                        var userInfoPosition = $('.user-general-info').last().position().left;
                         var currentLastPosition = $('.slide-item').last().position()
                             ? $('.slide-item').last().position().left + $('.slide-item').last().outerWidth()
                             : 0;
@@ -75094,7 +75094,7 @@ var nts;
                     };
                     HeaderViewModel.prototype.calculateOverflowTabCount = function () {
                         var overflowCount = 0;
-                        var userInfoLeftTab = $('.user-info').offset().left;
+                        var userInfoLeftTab = $('.user-general-info').offset().left;
                         $('.menu-set-groups .tabs-list label').each(function () {
                             var $tab = $(this);
                             var tabRight = $tab.offset().left + $tab.outerWidth();
@@ -75195,7 +75195,7 @@ var nts;
                         var lastItemPositionLeft = $lastItem.length
                             ? $lastItem.offset().left + $lastItem.outerWidth()
                             : 0;
-                        var userInfoLeft = $('.user-info').last() ? $('.user-info').last().position().left : 0;
+                        var userInfoLeft = $('.user-general-info').last() ? $('.user-general-info').last().position().left : 0;
                         if (lastItemPositionLeft > userInfoLeft || vm.visibleTab()) {
                             $('.next-slider').css("visibility", "");
                             $('.next-slider').css("visibility", "none");
@@ -75247,8 +75247,8 @@ var nts;
                             ? $('.slide-item').last().position().left +
                                 $('.slide-item').last().outerWidth()
                             : 0;
-                        var userInfoLeftMenu = $('.user-info').length
-                            ? $('.user-info').last().position().left
+                        var userInfoLeftMenu = $('.user-general-info').length
+                            ? $('.user-general-info').last().position().left
                             : 0;
                         if (lastItemRight > userInfoLeftMenu) {
                             vm.countMenuBar(vm.countMenuBar() + 1);
@@ -75364,7 +75364,7 @@ var nts;
                     HeaderViewModel = __decorate([
                         component({
                             name: 'ui-header',
-                            template: "\n        <div class=\"hamberger\" data-bind=\"\n                click: $component.hambergerClick,\n                if: $component.isHamburgerMenu() === true,\n                css: {\n                    'hover': $component.menuSet.click(),\n                    'disabled-pointer': !$component.isHamburgerMenu()\n                }\">\n            <svg viewBox=\"0 0 16 14\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                <rect width=\"16\" height=\"2\" rx=\"1\" fill=\"white\"/>\n                <rect y=\"6\" width=\"16\" height=\"2\" rx=\"1\" fill=\"white\"/>\n                <rect y=\"12\" width=\"16\" height=\"2\" rx=\"1\" fill=\"white\"/>\n            </svg>\n            <div class=\"menu-dropdown menu-hamberger\" data-bind=\"css: { hidden: !$component.menuSet.click() }\">\n                <div class=\"menu-column\">\n                    <div class=\"menu-header\" data-bind=\"i18n: 'CCG020_1'\"></div>\n                    <div class=\"menu-item\" data-bind=\"foreach: $component.menuSet.items\">\n                        <div class=\"item\" data-bind=\"\n                            i18n: $data.webMenuName,\n                            click: function() { $component.selectSet($data, true) },\n                            css: { \n                                selected: $component.menuSet.items() && $data.selected\n                            }\"></div>\n                    </div>\n                </div>\n            </div>\n        </div>\n        <div class=\"logo-area\" data-bind=\"visible: $component.showLogo, css: { 'logo-option1' : !$component.isHamburgerMenu() }\" >\n            <!-- ko if: $component.editionType() == '0' -->\n                <i id=\"logo\" data-bind = \"ntsIcon: { no: 162, width: 75, height: 37 }\" class=\"img-icon\"></i>\n            <!-- /ko -->\n            <!-- ko if: $component.editionType() == '1' -->\n                <i id=\"logo\" data-bind = \"ntsIcon: { no: 362, width: 75, height: 37 }, click: $component.goToTopPage\" class=\"img-icon\"></i>\n            <!-- /ko -->\n            <i class=\"control-slider pre-slider\" data-bind=\"\n                ntsIcon: { no: 129, width: 25, height: 25 },\n                click: $component.handlePrevSlider\"></i>\n        </div>\n        <div data-bind=\"if: menuSet?.items().length != 0 &amp;&amp; $component.isHamburgerMenu() === false\">\n            <div class=\"menu-set-groups\" data-bind=\"ntsTabPanel: { dataSource: tabs, active: selectedTab }\">\n                <div data-bind=\"foreach: { data: $component.menuSet.items, as: 'set' }\">\n                    <div data-bind=\"attr: { class: 'tab-content-' + ($index() + 1) }, if: $component.selectedTab() === 'tab-' + ( $index() + 1 ) \">\n                        <div class=\"menu-groups-1\" data-bind=\"foreach: { data: $component.menuBars, as: 'bar', afterRender: $component.showPrevOrNextSlider.bind($component) }\">\n                            <div class=\"item-group slide-item\" data-bind=\"\n                                    event: {\n                                        mouseover: function() { $component.itemBarHover(bar) },\n                                        mouseout: function() { $component.itemBarMouseOut(bar) }\n                                    },\n                                    css: {\n                                        'hover': bar.click()\n                                    },\n                                    style: {\n                                        'display': bar.display()\n                                    },\n                                    attr: {\n                                        'data-column': (bar.titleMenu || []).length\n                                    }\">\n                                    <span class=\"bar-item-title\" data-bind=\"text: bar.menuBarName, click: function() { $component.selectBar(bar) }\"></span>\n                                <div class=\"menu-dropdown menu-item menu-bar\" data-bind=\"css: { hidden: !bar.click() || !bar.titleMenu.length }, foreach: { data: bar.titleMenu, as: 'title' }\" style=\"z-index: 90012\">\n                                    <div class=\"menu-column\">\n                                        <div class=\"menu-header\" data-bind=\"\n                                            i18n: title.titleMenuName,\n                                            style: {\n                                                'color': title.textColor,\n                                                'background-color': title.backgroundColor\n                                            }\"></div>\n                                        <div class=\"menu-items\" data-bind=\"foreach: title.treeMenu\">\n                                            <div class=\"item\" data-bind=\"\n                                                i18n: $component.getName($data),\n                                                click: function() { $component.selectMenu($data, bar) },                        \n                                                css: { \n                                                    selected: false,\n                                                    'divider': !$data.url || $data.url === '-'\n                                                }\"></div>\n                                        </div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n            </div>\n        </div>\n        <div data-bind=\"if: menuBars().length != 0 &amp;&amp; $component.isHamburgerMenu() === true\">\n            <div class=\"menu-groups\" data-bind=\"foreach: { data: $component.menuBars, as: 'bar', afterRender: $component.showPrevOrNextSlider.bind($component) }\">\n                <div class=\"item-group slide-item\" data-bind=\"\n                        event: {\n                            mouseover: function() { $component.itemBarHover(bar) },\n                            mouseout: function() { $component.itemBarMouseOut(bar) }\n                        },\n                        css: {\n                            'hover': bar.click()\n                        },\n                        style: {\n                            'display': bar.display()\n                        },\n                        attr: {\n                            'data-column': (bar.titleMenu || []).length\n                        }\">\n                        <span class=\"bar-item-title\" data-bind=\"text: bar.menuBarName, click: function() { $component.selectBar(bar) }\"></span>\n                    <div class=\"menu-dropdown menu-item menu-bar\" data-bind=\"css: { hidden: !bar.click() || !bar.titleMenu.length }, foreach: { data: bar.titleMenu, as: 'title' }\" style=\"z-index: 90012\">\n                        <div class=\"menu-column\">\n                            <div class=\"menu-header\" data-bind=\"\n                                i18n: title.titleMenuName,\n                                style: {\n                                    'color': title.textColor,\n                                    'background-color': title.backgroundColor\n                                }\"></div>\n                            <div class=\"menu-items\" data-bind=\"foreach: title.treeMenu\">\n                                <div class=\"item\" data-bind=\"\n                                    i18n: $component.getName($data),\n                                    click: function() { $component.selectMenu($data, bar) },                        \n                                    css: { \n                                        selected: false,\n                                        'divider': !$data.url || $data.url === '-'\n                                    }\"></div>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n            </div>\n        </div>\n        <div data-bind=\"if: menuBars().length === 0 || $component.isLoading()\">\n            <div class=\"menu-groups\" data-bind=\"css: { 'menu-groups-hamburger-menu': $component.isHamburgerMenu() === false }\">\n                <div class=\"item-group slide-item\">\n                    <span class=\"bar-item-title\"></span>\n                </div>\n            </div>\n        </div>\n        <div class=\"user-info\">\n            <div class=\"next-slider-area\">\n                <i class=\"control-slider next-slider\" data-bind=\"\n                    ntsIcon: { no: 128, width: 25, height: 25 },\n                    click: $component.handleNextSlider\"></i>\n            </div>\n            <div class=\"menu-groups\">\n                <div class=\"item-group\" style=\"margin-right: 10px;\">\n                    <ccg020-component style=\"position: relative; top: -3px;\"></ccg020-component>\n                </div>\n                <div class=\"item-group\" data-bind=\"\n                        css: {\n                            hover: $component.companyNameClick\n                        }\">\n                    <span class=\"bar-item-title company\" data-bind=\"text: $component.companyName\" style=\"padding-right: 3px;\"></span>\n                    <!-- , click: $component.companiesClick -->\n                    <!--\n                    <div class=\"menu-dropdown menu-item\">\n                        <div class=\"menu-column\">\n                            <div class=\"menu-items\" data-bind=\"foreach: { data: $component.companies, as: 'company' }\">\n                                <div class=\"item\" data-bind=\"\n                                    i18n: company.companyName,\n                                    click: function() { $component.selectCompany($data) }\n                                \"></div>\n                                <div class=\"item divider divider-company\"></div>\n                            </div>\n                        </div>\n                    </div>\n                    <i data-bind=\"ntsIcon: { no: 135, width: 10, height: 10 }\" style=\"margin-right: 5px; cursor: pointer;\"></i>\n                    -->\n                </div>\n                <span class=\"divider\"></span>\n                <div class=\"item-group\" data-bind=\"\n                        css: {\n                            hover: $component.userNameClick\n                        }\">\n                    <span class=\"bar-item-title user-name\" data-bind=\"text: $component.userName, click: $component.userClick\"></span>\n                    <div class=\"menu-dropdown menu-item\">\n                        <div class=\"menu-column\">\n                            <div class=\"menu-items\">\n                                <div class=\"item\" data-bind=\"i18n: 'CCG020_5', click: $component.settingPerson, if: $component.showPersonSetting\"></div>\n                                <div data-bind=\"if: $component.showPersonSetting\" class=\"item divider\"></div>\n                                <div class=\"item\" data-bind=\"i18n: 'CCG020_4', click: $component.manual, if: $component.showManual\"></div>\n                                <div data-bind=\"if: $component.showManual\" class=\"item divider\"></div>\n                                <div class=\"item\" data-bind=\"i18n: 'CCG020_6', click: $component.showVersionDialog \" id=\"A3_5\"></div>\n                                <div class=\"item divider\"></div>\n                                <div class=\"item\" data-bind=\"i18n: 'CCG020_3', click: $component.logout\"></div>\n                            </div>\n                        </div>\n                    </div>\n                    <i data-bind=\"ntsIcon: { no: 135, width: 10, height: 10 }, click: $component.userClick\" style=\"margin-right: 5px; cursor: pointer;\"></i>\n                </div>\n            </div>\n            <div id=\"notice-msg\" class=\"avatar notification\">\n                <i id=\"new-mark-msg\" style=\"display: none\" data-bind=\"ntsIcon: { no: 165, width: 13, height: 13 }\"></i>\n            </div>\n        </div>\n        <div class=\"pg-area\">\n            <div class=\"pg-name\">\n                <span id=\"pg-disp-name\" data-bind=\"text: pgName\" style=\"cursor: default\"></span>\n            </div>\n        </div>\n        "
+                            template: "\n        <div class=\"hamberger\" data-bind=\"\n                click: $component.hambergerClick,\n                if: $component.isHamburgerMenu() === true,\n                css: {\n                    'hover': $component.menuSet.click(),\n                    'disabled-pointer': !$component.isHamburgerMenu()\n                }\">\n            <svg viewBox=\"0 0 16 14\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                <rect width=\"16\" height=\"2\" rx=\"1\" fill=\"white\"/>\n                <rect y=\"6\" width=\"16\" height=\"2\" rx=\"1\" fill=\"white\"/>\n                <rect y=\"12\" width=\"16\" height=\"2\" rx=\"1\" fill=\"white\"/>\n            </svg>\n            <div class=\"menu-dropdown menu-hamberger\" data-bind=\"css: { hidden: !$component.menuSet.click() }\">\n                <div class=\"menu-column\">\n                    <div class=\"menu-header\" data-bind=\"i18n: 'CCG020_1'\"></div>\n                    <div class=\"menu-item\" data-bind=\"foreach: $component.menuSet.items\">\n                        <div class=\"item\" data-bind=\"\n                            i18n: $data.webMenuName,\n                            click: function() { $component.selectSet($data, true) },\n                            css: { \n                                selected: $component.menuSet.items() && $data.selected\n                            }\"></div>\n                    </div>\n                </div>\n            </div>\n        </div>\n        <div class=\"logo-area\" data-bind=\"visible: $component.showLogo, css: { 'logo-option1' : !$component.isHamburgerMenu() }\" >\n            <!-- ko if: $component.editionType() == '0' -->\n                <i id=\"logo\" data-bind = \"ntsIcon: { no: 162, width: 75, height: 37 }\" class=\"img-icon\"></i>\n            <!-- /ko -->\n            <!-- ko if: $component.editionType() == '1' -->\n                <i id=\"logo\" data-bind = \"ntsIcon: { no: 362, width: 75, height: 37 }, click: $component.goToTopPage\" class=\"img-icon\"></i>\n            <!-- /ko -->\n            <i class=\"control-slider pre-slider\" data-bind=\"\n                ntsIcon: { no: 129, width: 25, height: 25 },\n                click: $component.handlePrevSlider\"></i>\n        </div>\n        <div data-bind=\"if: menuSet?.items().length != 0 &amp;&amp; $component.isHamburgerMenu() === false\">\n            <div class=\"menu-set-groups\" data-bind=\"ntsTabPanel: { dataSource: tabs, active: selectedTab }\">\n                <div data-bind=\"foreach: { data: $component.menuSet.items, as: 'set' }\">\n                    <div data-bind=\"attr: { class: 'tab-content-' + ($index() + 1) }, if: $component.selectedTab() === 'tab-' + ( $index() + 1 ) \">\n                        <div class=\"menu-groups-1\" data-bind=\"foreach: { data: $component.menuBars, as: 'bar', afterRender: $component.showPrevOrNextSlider.bind($component) }\">\n                            <div class=\"item-group slide-item\" data-bind=\"\n                                    event: {\n                                        mouseover: function() { $component.itemBarHover(bar) },\n                                        mouseout: function() { $component.itemBarMouseOut(bar) }\n                                    },\n                                    css: {\n                                        'hover': bar.click()\n                                    },\n                                    style: {\n                                        'display': bar.display()\n                                    },\n                                    attr: {\n                                        'data-column': (bar.titleMenu || []).length\n                                    }\">\n                                    <span class=\"bar-item-title\" data-bind=\"text: bar.menuBarName, click: function() { $component.selectBar(bar) }\"></span>\n                                <div class=\"menu-dropdown menu-item menu-bar\" data-bind=\"css: { hidden: !bar.click() || !bar.titleMenu.length }, foreach: { data: bar.titleMenu, as: 'title' }\" style=\"z-index: 90012\">\n                                    <div class=\"menu-column\">\n                                        <div class=\"menu-header\" data-bind=\"\n                                            i18n: title.titleMenuName,\n                                            style: {\n                                                'color': title.textColor,\n                                                'background-color': title.backgroundColor\n                                            }\"></div>\n                                        <div class=\"menu-items\" data-bind=\"foreach: title.treeMenu\">\n                                            <div class=\"item\" data-bind=\"\n                                                i18n: $component.getName($data),\n                                                click: function() { $component.selectMenu($data, bar) },                        \n                                                css: { \n                                                    selected: false,\n                                                    'divider': !$data.url || $data.url === '-'\n                                                }\"></div>\n                                        </div>\n                                    </div>\n                                </div>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n            </div>\n        </div>\n        <div data-bind=\"if: menuBars().length != 0 &amp;&amp; $component.isHamburgerMenu() === true\">\n            <div class=\"menu-groups\" data-bind=\"foreach: { data: $component.menuBars, as: 'bar', afterRender: $component.showPrevOrNextSlider.bind($component) }\">\n                <div class=\"item-group slide-item\" data-bind=\"\n                        event: {\n                            mouseover: function() { $component.itemBarHover(bar) },\n                            mouseout: function() { $component.itemBarMouseOut(bar) }\n                        },\n                        css: {\n                            'hover': bar.click()\n                        },\n                        style: {\n                            'display': bar.display()\n                        },\n                        attr: {\n                            'data-column': (bar.titleMenu || []).length\n                        }\">\n                        <span class=\"bar-item-title\" data-bind=\"text: bar.menuBarName, click: function() { $component.selectBar(bar) }\"></span>\n                    <div class=\"menu-dropdown menu-item menu-bar\" data-bind=\"css: { hidden: !bar.click() || !bar.titleMenu.length }, foreach: { data: bar.titleMenu, as: 'title' }\" style=\"z-index: 90012\">\n                        <div class=\"menu-column\">\n                            <div class=\"menu-header\" data-bind=\"\n                                i18n: title.titleMenuName,\n                                style: {\n                                    'color': title.textColor,\n                                    'background-color': title.backgroundColor\n                                }\"></div>\n                            <div class=\"menu-items\" data-bind=\"foreach: title.treeMenu\">\n                                <div class=\"item\" data-bind=\"\n                                    i18n: $component.getName($data),\n                                    click: function() { $component.selectMenu($data, bar) },                        \n                                    css: { \n                                        selected: false,\n                                        'divider': !$data.url || $data.url === '-'\n                                    }\"></div>\n                            </div>\n                        </div>\n                    </div>\n                </div>\n            </div>\n        </div>\n        <div data-bind=\"if: menuBars().length === 0 || $component.isLoading()\">\n            <div class=\"menu-groups\" data-bind=\"css: { 'menu-groups-hamburger-menu': $component.isHamburgerMenu() === false }\">\n                <div class=\"item-group slide-item\">\n                    <span class=\"bar-item-title\"></span>\n                </div>\n            </div>\n        </div>\n        <div class=\"user-general-info\">\n            <div class=\"next-slider-area\">\n                <i class=\"control-slider next-slider\" data-bind=\"\n                    ntsIcon: { no: 128, width: 25, height: 25 },\n                    click: $component.handleNextSlider\"></i>\n            </div>\n            <div class=\"menu-groups\">\n                <div class=\"item-group\" style=\"margin-right: 10px;\">\n                    <ccg020-component style=\"position: relative; top: -3px;\"></ccg020-component>\n                </div>\n                <div class=\"item-group\" data-bind=\"\n                        css: {\n                            hover: $component.companyNameClick\n                        }\">\n                    <span class=\"bar-item-title company\" data-bind=\"text: $component.companyName\" style=\"padding-right: 3px;\"></span>\n                    <!-- , click: $component.companiesClick -->\n                    <!--\n                    <div class=\"menu-dropdown menu-item\">\n                        <div class=\"menu-column\">\n                            <div class=\"menu-items\" data-bind=\"foreach: { data: $component.companies, as: 'company' }\">\n                                <div class=\"item\" data-bind=\"\n                                    i18n: company.companyName,\n                                    click: function() { $component.selectCompany($data) }\n                                \"></div>\n                                <div class=\"item divider divider-company\"></div>\n                            </div>\n                        </div>\n                    </div>\n                    <i data-bind=\"ntsIcon: { no: 135, width: 10, height: 10 }\" style=\"margin-right: 5px; cursor: pointer;\"></i>\n                    -->\n                </div>\n                <span class=\"divider\"></span>\n                <div class=\"item-group\" data-bind=\"\n                        css: {\n                            hover: $component.userNameClick\n                        }\">\n                    <span class=\"bar-item-title user-name\" data-bind=\"text: $component.userName, click: $component.userClick\"></span>\n                    <div class=\"menu-dropdown menu-item\">\n                        <div class=\"menu-column\">\n                            <div class=\"menu-items\">\n                                <div class=\"item\" data-bind=\"i18n: 'CCG020_5', click: $component.settingPerson, if: $component.showPersonSetting\"></div>\n                                <div data-bind=\"if: $component.showPersonSetting\" class=\"item divider\"></div>\n                                <div class=\"item\" data-bind=\"i18n: 'CCG020_4', click: $component.manual, if: $component.showManual\"></div>\n                                <div data-bind=\"if: $component.showManual\" class=\"item divider\"></div>\n                                <div class=\"item\" data-bind=\"i18n: 'CCG020_6', click: $component.showVersionDialog \" id=\"A3_5\"></div>\n                                <div class=\"item divider\"></div>\n                                <div class=\"item\" data-bind=\"i18n: 'CCG020_3', click: $component.logout\"></div>\n                            </div>\n                        </div>\n                    </div>\n                    <i data-bind=\"ntsIcon: { no: 135, width: 10, height: 10 }, click: $component.userClick\" style=\"margin-right: 5px; cursor: pointer;\"></i>\n                </div>\n            </div>\n            <div id=\"notice-msg\" class=\"avatar notification\">\n                <i id=\"new-mark-msg\" style=\"display: none\" data-bind=\"ntsIcon: { no: 165, width: 13, height: 13 }\"></i>\n            </div>\n        </div>\n        <div class=\"pg-area\">\n            <div class=\"pg-name\">\n                <span id=\"pg-disp-name\" data-bind=\"text: pgName\" style=\"cursor: default\"></span>\n            </div>\n        </div>\n        "
                         })
                     ], HeaderViewModel);
                     return HeaderViewModel;
@@ -76283,26 +76283,26 @@ var nts;
                             /*if (title && mode === 'view') {
                                 const pgName = $(element).find('.pg-name');
                                 const $title = pgName.get(0) || document.createElement('div');
-            
+
                                 if (!pgName.length) {
                                     ko.applyBindingsToNode($title, { 'pg-name': title, back }, bindingContext);
                                 }
-            
+
                                 $(element).prepend($title);
-            
+
                                 if (element.childNodes.length > 1) {
                                     const $btnGroup = document.createElement('div');
                                     $btnGroup.classList.add('button-group');
                                     const $pgName = $(element).find('.pg-name');
-            
+
                                     $(element).children().each((__: null, e: HTMLElement) => {
                                         if (!e.classList.contains('pg-name') && !e.classList.contains('floating-btn')) {
                                             $($btnGroup).append(e);
                                         }
                                     });
-            
+
                                     $($btnGroup).insertAfter($pgName);
-            
+
                                     ko.applyBindingsToNode($btnGroup, null, bindingContext);
                                 }
                             }*/
