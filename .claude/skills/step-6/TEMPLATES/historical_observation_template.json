@@ -1,0 +1,30 @@
+{
+  "observationId": "OBS-{metric}-{period}-{scope}",
+  "metricId": "MTX-{category}-{NNN}",
+  "value": 0.0,
+  "unit": "PERCENT|NUMBER|MONETARY|RATIO|BOOLEAN",
+  "valueType": "NUMBER|PERCENT|RATIO|BOOLEAN",
+  "dataFrequency": "ANNUAL|QUARTERLY|MONTHLY|DAILY|ON_DEMAND",
+  "period": "YYYY|YYYY-QX|YYYY-MM|YYYY-MM-DD",
+  "effectiveDate": "YYYY-MM-DD",
+  "geographicScope": "GLOBAL|VN|US|EMERGING|ALL",
+  "industryScope": "ALL|{industry_name}",
+  "measuredEntity": "COMPANY|SECURITY|PORTFOLIO|MARKET|INDEX|FIRM_TYPE",
+  "entityValue": "",
+  "sourceArtifact": "workbook_name.json|reference_data_damodaran.json|step1_computation.json",
+  "sourceSheet": "sheet_name",
+  "sourceCell": "cell_address",
+  "methodologyVersion": "Damodaran-{model}-v{date}",
+  "isAssumption": false,
+  "isComputed": false,
+  "isHistorical": true,
+  "isReference": true,
+  "isUserInput": false,
+  "verificationStatus": "VERIFIED|PARTIALLY_VERIFIED|DERIVED|SOURCE_GAP|UNKNOWN",
+  "provenanceChain": [
+    "workbook:{file}.xls",
+    "sheet:{sheet_name}",
+    "cell:{cell_address}"
+  ],
+  "note": ""
+}

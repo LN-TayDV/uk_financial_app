@@ -1,0 +1,38 @@
+{
+  "verificationId": "VFY-{model}-{timestamp}",
+  "formulaId": "FM-{workbook}-{NNN}",
+  "metricId": "MTX-{category}-{NNN}",
+  "modelName": "WACC|DCF|DDM|FCFF|FCFE|CAPM|Beta|...",
+  "sourceWorkbook": "workbook_name.xls",
+  "sourceSheet": "sheet_name",
+  "sourceCell": "cell_address",
+  "sourceValue": 0.0,
+  "expectedValue": 0.0,
+  "independentResult": 0.0,
+  "difference": 0.0,
+  "tolerance": 0.0,
+  "unit": "PERCENT|NUMBER|MONETARY|RATIO",
+  "toleranceExplanation": "Why this tolerance for this metric type",
+  "passed": true,
+  "failureReason": null,
+  "inputs": {
+    "description": "Values used in independent calculation",
+    "values": {}
+  },
+  "methodology": {
+    "source": "Damodaran workbook / academic paper",
+    "formula": "Independent reimplementation",
+    "note": "Any deviation explained here"
+  },
+  "provenance": {
+    "workbookHash": "sha256_hash",
+    "jsonExtractionPath": "extracted_v2/workbook.json",
+    "verificationDate": "YYYY-MM-DDTHH:MM:SSZ",
+    "verifier": "step-6-skill"
+  },
+  "coverage": {
+    "totalModelsInWorkbook": 0,
+    "modelsVerified": 0,
+    "scope": "Which cells/formulas were verified vs sampled"
+  }
+}

@@ -689,3 +689,125 @@ Trước khi chỉnh sửa, xác minh quy định phạm vi chỉnh sửa của 
 Ưu tiên xây dựng Step-6 thành một skill có thể tái sử dụng và chạy lại an toàn. Chỉ thay đổi prototype khi cần thiết để chứng minh khả năng tích hợp hoặc khi phạm vi đã cho phép rõ ràng.
 
 **Nguyên tắc cuối cùng:** Step-6 phải làm cho dữ liệu và tri thức tài chính có thể được tái sử dụng trong prototype Vue.js hiện có, đồng thời giữ đường chuyển tiếp rõ ràng sang ứng dụng hoàn chỉnh sau này. Không xây dựng một hệ thống độc lập xa rời kiến trúc hiện tại.
+
+# XIV. RÀNG BUỘC NGHIỆP VỤ CỐT LÕI — HAI HỆ THỐNG FINORA
+
+## 14.1. Bối cảnh kiến trúc
+
+Finora đang phát triển hai hệ thống nghiệp vụ riêng biệt:
+
+1. **Investment Portfolio Management — Quản lý danh mục đầu tư.**
+2. **Corporate Financial Management — Quản lý tài chính doanh nghiệp.**
+
+Đây là hai hệ thống có mục đích nghiệp vụ, đối tượng quản lý, quy trình và yêu cầu phân tích khác nhau. Step-6 phải hỗ trợ cả hai nhưng không được mặc định rằng chúng thuộc cùng một domain nghiệp vụ hoặc có thể dùng chung toàn bộ mô hình dữ liệu.
+
+Trước khi thiết kế, phải nghiên cứu domain artifacts, màn hình, SPEC, DTO, ALGO và các tài liệu kiến trúc thực tế để xác định ranh giới hiện có. Không suy diễn ranh giới domain chỉ từ tên màn hình hoặc tên workbook.
+
+## 14.2. Domain A — Investment Portfolio Management
+
+Nghiên cứu các nghiệp vụ thực tế liên quan đến quản lý và phân tích đầu tư, có thể bao gồm:
+
+- Chứng khoán, tài sản đầu tư và dữ liệu thị trường.
+- Danh mục đầu tư, vị thế nắm giữ và giao dịch.
+- Giá mua, giá thị trường và giá trị danh mục.
+- Lợi suất, hiệu quả đầu tư và benchmark.
+- Rủi ro, biến động, tương quan và phân bổ tài sản.
+- CAPM, beta và các mô hình phân tích lợi suất.
+- Các phương pháp định giá và tham số tham chiếu phục vụ quyết định đầu tư.
+
+Đây là phạm vi khảo sát, không phải danh sách domain bắt buộc. Chỉ triển khai các capability có căn cứ trong kiến trúc và mục tiêu sản phẩm.
+
+Phải phân biệt dữ liệu thị trường, dữ liệu tham chiếu Damodaran, dữ liệu giao dịch của người dùng, vị thế danh mục và kết quả phân tích được tính toán.
+
+Không được coi workbook Damodaran là nguồn dữ liệu về danh mục hoặc giao dịch cá nhân.
+
+## 14.3. Domain B — Corporate Financial Management
+
+Nghiên cứu các nghiệp vụ thực tế liên quan đến quản lý và phân tích tài chính doanh nghiệp, có thể bao gồm:
+
+- Báo cáo tài chính và các chỉ tiêu kế toán.
+- Doanh thu, chi phí, lợi nhuận và dòng tiền.
+- Tài sản, nợ phải trả và vốn chủ sở hữu.
+- Khả năng thanh toán, hiệu quả hoạt động và cấu trúc vốn.
+- Vốn lưu động và các chỉ tiêu liên quan.
+- Chi phí vốn, WACC và các tham số định giá.
+- FCFF, FCFE, NOPAT, EVA và các phương pháp định giá phù hợp.
+- Phân tích lịch sử, so sánh theo kỳ và dự báo khi có đủ cơ sở.
+
+Phải xác minh các phương pháp, quy ước kế toán, đơn vị, kỳ báo cáo và nguồn dữ liệu trước khi đưa vào domain.
+
+Không mặc định dữ liệu tài chính doanh nghiệp trong workbook Damodaran là báo cáo tài chính chi tiết của một doanh nghiệp cụ thể. Phải xác định dữ liệu đó là số liệu tổng hợp, số liệu ngành, tham số tham chiếu, dữ liệu doanh nghiệp hay một loại dữ liệu khác dựa trên bằng chứng nguồn.
+
+## 14.4. Shared Financial Knowledge — Lớp tri thức tài chính dùng chung
+
+Step-6 cần xác định những thành phần có thể tái sử dụng giữa hai hệ thống, chẳng hạn:
+
+- Định nghĩa metric và quy tắc quản lý phiên bản.
+- Đơn vị, currency, quy ước kỳ dữ liệu và metadata.
+- Nguồn dữ liệu và data provenance.
+- Phương pháp tính và bằng chứng kiểm chứng.
+- Tham số tham chiếu thị trường, quốc gia hoặc ngành.
+- Các phương pháp định giá và mô hình tài chính có thể áp dụng cho nhiều mục đích.
+- Cơ chế truy xuất chuỗi lịch sử và kiểm tra chất lượng dữ liệu.
+
+Chỉ chia sẻ những thành phần có cùng ngữ nghĩa và hợp đồng dữ liệu. Không hợp nhất hai khái niệm chỉ vì chúng có cùng tên, đơn vị hoặc công thức hình thức.
+
+Mỗi metric hoặc calculation method dùng chung phải ghi nhận phạm vi áp dụng, điều kiện sử dụng và các khác biệt ngữ nghĩa có liên quan.
+
+## 14.5. Quy tắc phân định domain và tái sử dụng
+
+Với mỗi metric, historical series, formula hoặc calculation method được đưa vào Step-6, phải xác định:
+
+- Domain sở hữu chính.
+- Domain nào được phép sử dụng.
+- Nó là khái niệm dùng chung hay khái niệm đặc thù.
+- Nguồn và phương pháp xác định ngữ nghĩa.
+- Các điều kiện và giới hạn áp dụng.
+- Các quan hệ phụ thuộc giữa hai hệ thống.
+- Trạng thái xác minh và các gap còn tồn tại.
+
+Có thể sử dụng phân loại `INVESTMENT_PORTFOLIO`, `CORPORATE_FINANCE`, `SHARED_FINANCIAL_KNOWLEDGE` và `UNASSIGNED` làm nhãn nghiên cứu ban đầu nếu không xung đột với convention hiện có. Đây không phải yêu cầu tạo thêm bounded context hoặc thay đổi kiến trúc chỉ để phù hợp với tên nhãn.
+
+Nếu chưa đủ bằng chứng xác định domain sở hữu, giữ trạng thái chưa phân định thay vì tự chọn một domain.
+
+### Ví dụ về yêu cầu phân biệt ngữ nghĩa
+
+WACC có thể được dùng trong mô hình định giá doanh nghiệp và các phân tích đầu tư. Tuy nhiên, việc tái sử dụng phải xét đến doanh nghiệp được định giá, cấu trúc vốn, thời điểm, currency, cơ sở thuế, cách xác định chi phí vốn và các giả định liên quan.
+
+Tương tự, beta có thể là beta cổ phiếu, beta ngành đã unlever/relever hoặc tham số đầu vào của một mô hình cụ thể. Không hợp nhất chúng thành một metric chỉ vì đều mang tên beta.
+
+Lợi nhuận doanh nghiệp, lợi suất chứng khoán và lợi suất danh mục cũng phải được phân biệt theo định nghĩa, đối tượng đo lường và phương pháp tính.
+
+## 14.6. Yêu cầu tích hợp với Vue.js prototype
+
+Trước khi tích hợp, phải kiểm kê các màn hình hiện có và ánh xạ chúng vào một trong hai hệ thống hoặc lớp tri thức dùng chung dựa trên bằng chứng thực tế.
+
+Đối với từng màn hình có liên quan, xác định:
+
+- Domain nghiệp vụ sở hữu.
+- Các metric và chuỗi lịch sử cần sử dụng.
+- Nguồn dữ liệu và trạng thái kiểm chứng.
+- Calculation method liên quan.
+- Các component, kiểu dữ liệu và cơ chế tương tác hiện có có thể tái sử dụng.
+- Các thay đổi tối thiểu cần thiết để tích hợp.
+
+Không tạo một màn hình lịch sử riêng cho mỗi workbook nếu một trải nghiệm khám phá dữ liệu dùng chung có thể phục vụ cả hai hệ thống mà vẫn giữ được ngữ nghĩa và quyền truy cập dữ liệu phù hợp.
+
+Ngược lại, không ép hai hệ thống sử dụng cùng một màn hình hoặc cùng một mô hình tương tác nếu mục đích nghiệp vụ khác nhau.
+
+Không tự ý viết lại navigation, thay đổi toàn bộ prototype hoặc tạo ứng dụng Vue.js thứ hai.
+
+## 14.7. Quality gate bổ sung
+
+Step-6 chỉ được đánh dấu đạt quality gate về phân định domain khi có bằng chứng cho thấy:
+
+1. Hai hệ thống đã được nhận diện từ artifacts và kiến trúc thực tế.
+2. Các metric và calculation method trong pilot có domain sở hữu hoặc trạng thái chưa phân định rõ ràng.
+3. Các thành phần dùng chung được xác định theo ngữ nghĩa, không chỉ theo tên.
+4. Dữ liệu tham chiếu Damodaran được phân biệt với dữ liệu danh mục và dữ liệu tài chính doanh nghiệp cụ thể.
+5. Có ít nhất một luồng sử dụng dữ liệu đại diện được phân tích cho mỗi hệ thống, nếu nguồn hiện có đủ điều kiện.
+6. Những gì chưa đủ bằng chứng được ghi nhận thành gap hoặc blocker.
+
+Nếu chỉ có thể xác minh một hệ thống trong pilot, báo cáo rõ phạm vi đã xác minh và phạm vi chưa thực hiện. Không tuyên bố Step-6 đã chứng minh khả năng tích hợp cho cả hai hệ thống khi mới kiểm tra một hệ thống.
+
+**Nguyên tắc kiến trúc:** Một nền tảng tri thức tài chính có thể dùng chung; hai hệ thống nghiệp vụ vẫn phải giữ ranh giới và ngữ nghĩa riêng. Step-6 có nhiệm vụ kết nối chúng bằng dữ liệu, metric và phương pháp đã được kiểm chứng, không làm mất đi sự phân biệt đó.

@@ -348,19 +348,3 @@ export interface AppSettings {
     defaultReturnType: 'TWR' | 'XIRR'
     priceSource: string
 }
-
-// ============ WORKSPACE ============
-
-export interface WorkspaceTab {
-    id: string
-    screenId: string
-    title: string
-    path: string
-    params?: Record<string, string>
-    isClosable: boolean
-}
-
-export interface WorkspaceState {
-    tabs: WorkspaceTab[]
-    activeTabId: string | null
-}

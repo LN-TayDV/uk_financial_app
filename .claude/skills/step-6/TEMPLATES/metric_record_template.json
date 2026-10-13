@@ -1,0 +1,34 @@
+{
+  "metricId": "MTX-{category}-{NNN}",
+  "canonicalName": "",
+  "aliases": [],
+  "definition": "",
+  "unit": "PERCENT|NUMBER|MONETARY|RATIO|BOOLEAN|PERCENT_POINT",
+  "valueType": "NUMBER|PERCENT|PERCENT_POINT|RATIO|BOOLEAN",
+  "dataFrequency": "ANNUAL|QUARTERLY|MONTHLY|DAILY|ON_DEMAND",
+  "geographicScope": "GLOBAL|VN|US|EMERGING|ALL",
+  "industryScope": "ALL|{industry_name}",
+  "measuredEntity": "COMPANY|SECURITY|PORTFOLIO|MARKET|INDEX|FIRM_TYPE",
+  "calculationMethod": "FM-{workbook}-{NNN}",
+  "references": [
+    {
+      "sourceFile": "workbook_name.json",
+      "sourceSheet": "sheet_name",
+      "sourceCell": "cell_address",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/filename.xls"
+    }
+  ],
+  "verificationStatus": "VERIFIED|PARTIALLY_VERIFIED|DERIVED|SOURCE_GAP|SOURCE_CONFLICT|DOMAIN_GAP|UNKNOWN|UNREADABLE",
+  "usageConstraints": [],
+  "relatedMetrics": {
+    "dependsOn": ["MTX-{NNN}"],
+    "dependedOn": ["MTX-{NNN}"]
+  },
+  "step1FormulaId": "SF-{NNN}",
+  "step2DomainConcept": "CONCEPT-{ID}",
+  "evidence": {
+    "source": "Damodaran Excel / Academic paper / Regulation",
+    "excerpt": "Direct quote or cell content",
+    "confidence": "HIGH|MEDIUM|LOW"
+  }
+}
