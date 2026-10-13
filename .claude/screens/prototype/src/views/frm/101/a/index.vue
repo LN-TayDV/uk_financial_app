@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="FRM101A" :title="t('FRM101_1')">
+    <screen-template :title="t('FRM101_1')" screen-id="FRM101A">
         <template #actions>
             <button class="btn btn--outline" @click="loadData()">{{ t('FRM101_18') }}</button>
             <button class="btn btn--primary" @click="addVariable()">{{ t('FRM101_16') }}</button>
@@ -20,31 +20,35 @@
                     </div>
                     <table v-else class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('FRM101_3') }}</th>
-                                <th>{{ t('FRM101_4') }}</th>
-                                <th>{{ t('FRM101_5') }}</th>
-                                <th>{{ t('FRM101_6') }}</th>
-                                <th>{{ t('FRM101_7') }}</th>
-                                <th>{{ t('FRM101_8') }}</th>
-                                <th>Hành động</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('FRM101_3') }}</th>
+                            <th>{{ t('FRM101_4') }}</th>
+                            <th>{{ t('FRM101_5') }}</th>
+                            <th>{{ t('FRM101_6') }}</th>
+                            <th>{{ t('FRM101_7') }}</th>
+                            <th>{{ t('FRM101_8') }}</th>
+                            <th>Hành động</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="v in variables" :key="v.id">
-                                <td class="cell-code">{{ v.code }}</td>
-                                <td>{{ v.displayName }}</td>
-                                <td class="cell-mono">{{ v.type }}</td>
-                                <td>{{ v.source }}</td>
-                                <td class="cell-mono">{{ v.bctcIndicator }}</td>
-                                <td>{{ v.description }}</td>
-                                <td>
-                                    <div style="display: flex; gap: 6px;">
-                                        <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;" @click="editVariable(v)">{{ t('FRM101_15') }}</button>
-                                        <button class="btn btn--danger" style="padding: 4px 10px; font-size: 11px;" @click="deleteVariable(v)">{{ t('FRM101_14') }}</button>
-                                    </div>
-                                </td>
-                            </tr>
+                        <tr v-for="v in variables" :key="v.id">
+                            <td class="cell-code">{{ v.code }}</td>
+                            <td>{{ v.displayName }}</td>
+                            <td class="cell-mono">{{ v.type }}</td>
+                            <td>{{ v.source }}</td>
+                            <td class="cell-mono">{{ v.bctcIndicator }}</td>
+                            <td>{{ v.description }}</td>
+                            <td>
+                                <div style="display: flex; gap: 6px;">
+                                    <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;"
+                                            @click="editVariable(v)">{{ t('FRM101_15') }}
+                                    </button>
+                                    <button class="btn btn--danger" style="padding: 4px 10px; font-size: 11px;"
+                                            @click="deleteVariable(v)">{{ t('FRM101_14') }}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -54,17 +58,9 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {
-    t,
-    variables,
-    loading,
-    loadData,
-    addVariable,
-    editVariable,
-    deleteVariable
-} from './frm101.vm'
+import {addVariable, deleteVariable, editVariable, loadData, loading, t, variables} from './frm101.vm'
 
 onMounted(() => {
     loadData()

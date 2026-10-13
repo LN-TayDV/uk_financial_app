@@ -1,12 +1,12 @@
 <template>
-    <screen-template screen-id="SEC001A" :title="t('SEC001_1')">
+    <screen-template :title="t('SEC001_1')" screen-id="SEC001A">
         <div class="sec001">
             <!-- Search Form -->
             <div class="search-card">
                 <div class="search-form">
                     <div class="field">
                         <label>{{ t('SEC001_3') }}</label>
-                        <input v-model="searchQuery" type="text" class="input" :placeholder="t('SEC001_3')" />
+                        <input v-model="searchQuery" :placeholder="t('SEC001_3')" class="input" type="text"/>
                     </div>
                     <div class="field">
                         <label>{{ t('SEC001_21') }}</label>
@@ -44,32 +44,33 @@
                     </div>
                     <table v-else class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('SEC001_19') }}</th>
-                                <th>{{ t('SEC001_20') }}</th>
-                                <th>{{ t('SEC001_21') }}</th>
-                                <th class="cell-right">{{ t('SEC001_22') }}</th>
-                                <th class="cell-right">{{ t('SEC001_23') }}</th>
-                                <th class="cell-right">{{ t('SEC001_24') }}</th>
-                                <th>{{ t('SEC001_25') }}</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('SEC001_19') }}</th>
+                            <th>{{ t('SEC001_20') }}</th>
+                            <th>{{ t('SEC001_21') }}</th>
+                            <th class="cell-right">{{ t('SEC001_22') }}</th>
+                            <th class="cell-right">{{ t('SEC001_23') }}</th>
+                            <th class="cell-right">{{ t('SEC001_24') }}</th>
+                            <th>{{ t('SEC001_25') }}</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="sec in results" :key="sec.ticker">
-                                <td>
-                                    <span class="ticker-badge" :style="getTickerStyle(sec.ticker)">{{ sec.ticker }}</span>
-                                </td>
-                                <td><strong>{{ sec.name }}</strong></td>
-                                <td>{{ sec.exchange }}</td>
-                                <td class="cell-right num">{{ sec.price.toLocaleString('vi-VN') }}</td>
-                                <td class="cell-right num" :class="sec.change >= 0 ? 'positive' : 'negative'">
-                                    {{ sec.change >= 0 ? '+' : '' }}{{ sec.change.toFixed(2) }}%
-                                </td>
-                                <td class="cell-right num">{{ formatVolume(sec.volume) }}</td>
-                                <td>
-                                    <button class="btn btn--outline btn--sm" @click.stop="addToWatchlist(sec)">+ Watch</button>
-                                </td>
-                            </tr>
+                        <tr v-for="sec in results" :key="sec.ticker">
+                            <td>
+                                <span :style="getTickerStyle(sec.ticker)" class="ticker-badge">{{ sec.ticker }}</span>
+                            </td>
+                            <td><strong>{{ sec.name }}</strong></td>
+                            <td>{{ sec.exchange }}</td>
+                            <td class="cell-right num">{{ sec.price.toLocaleString('vi-VN') }}</td>
+                            <td :class="sec.change >= 0 ? 'positive' : 'negative'" class="cell-right num">
+                                {{ sec.change >= 0 ? '+' : '' }}{{ sec.change.toFixed(2) }}%
+                            </td>
+                            <td class="cell-right num">{{ formatVolume(sec.volume) }}</td>
+                            <td>
+                                <button class="btn btn--outline btn--sm" @click.stop="addToWatchlist(sec)">+ Watch
+                                </button>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -79,19 +80,19 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    results,
-    loading,
-    searchQuery,
-    exchange,
-    assetType,
-    loadData,
-    search,
     addToWatchlist,
-    formatVolume
+    assetType,
+    exchange,
+    formatVolume,
+    loadData,
+    loading,
+    results,
+    search,
+    searchQuery,
+    t
 } from './sec001.vm'
 
 onMounted(() => {
@@ -100,15 +101,15 @@ onMounted(() => {
 
 function getTickerStyle(ticker: string): Record<string, string> {
     const colors: Record<string, { bg: string; color: string }> = {
-        'FPT': { bg: '#4263eb', color: 'white' },
-        'VNM': { bg: '#fff3dd', color: '#9b6a14' },
-        'E1VFVN30': { bg: '#e8f7f0', color: '#16805e' },
-        'HPG': { bg: '#fff0f1', color: '#c2444c' },
-        'VCB': { bg: '#e9f4ff', color: '#3475b7' },
-        'MWG': { bg: '#f0eaff', color: '#7453b9' }
+        'FPT': {bg: '#4263eb', color: 'white'},
+        'VNM': {bg: '#fff3dd', color: '#9b6a14'},
+        'E1VFVN30': {bg: '#e8f7f0', color: '#16805e'},
+        'HPG': {bg: '#fff0f1', color: '#c2444c'},
+        'VCB': {bg: '#e9f4ff', color: '#3475b7'},
+        'MWG': {bg: '#f0eaff', color: '#7453b9'}
     }
-    const style = colors[ticker] || { bg: '#4263eb', color: 'white' }
-    return { background: style.bg, color: style.color }
+    const style = colors[ticker] || {bg: '#4263eb', color: 'white'}
+    return {background: style.bg, color: style.color}
 }
 </script>
 

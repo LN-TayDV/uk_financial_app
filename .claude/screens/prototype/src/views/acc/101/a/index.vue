@@ -1,8 +1,8 @@
 <template>
-    <screen-template screen-id="ACC101" :title="t('ACC101_1')">
+    <screen-template :title="t('ACC101_1')" screen-id="ACC101">
         <div class="acc101">
             <!-- Breadcrumb -->
-            <nav class="breadcrumb" :aria-label="t('ACC101_27')">
+            <nav :aria-label="t('ACC101_27')" class="breadcrumb">
                 <a href="#" @click.prevent>{{ t('ACC101_26') }}</a>
                 <span>/</span>
                 <a href="#" @click.prevent>{{ t('ACC101_27') }}</a>
@@ -17,10 +17,10 @@
 
             <!-- Z-CMD: Save / Cancel -->
             <div class="cmd-bar">
-                <button class="btn btn--primary" type="button" :disabled="!dirty || saving" @click="save">
+                <button :disabled="!dirty || saving" class="btn btn--primary" type="button" @click="save">
                     {{ saving ? t('ACC101_22') : t('ACC101_14') }}
                 </button>
-                <button class="btn btn--outline" type="button" :disabled="!dirty || saving" @click="cancel">
+                <button :disabled="!dirty || saving" class="btn btn--outline" type="button" @click="cancel">
                     {{ t('ACC101_15') }}
                 </button>
             </div>
@@ -30,28 +30,29 @@
                 <h2 class="section-title">{{ t('ACC101_28') }}</h2>
                 <table class="data-table">
                     <thead>
-                        <tr>
-                            <th>{{ t('ACC101_29') }}</th>
-                            <th>{{ t('ACC101_30') }}</th>
-                            <th>{{ t('ACC101_31') }}</th>
-                            <th>{{ t('ACC101_32') }}</th>
-                            <th>{{ t('ACC101_33') }}</th>
-                            <th>{{ t('ACC101_34') }}</th>
-                        </tr>
+                    <tr>
+                        <th>{{ t('ACC101_29') }}</th>
+                        <th>{{ t('ACC101_30') }}</th>
+                        <th>{{ t('ACC101_31') }}</th>
+                        <th>{{ t('ACC101_32') }}</th>
+                        <th>{{ t('ACC101_33') }}</th>
+                        <th>{{ t('ACC101_34') }}</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="acc in bankAccounts" :key="acc.accountNumber">
-                            <td>{{ acc.accountNumber }}</td>
-                            <td>{{ acc.name }}</td>
-                            <td>{{ acc.type }}</td>
-                            <td>{{ acc.glAccount }}</td>
-                            <td>
-                                <span class="badge" :class="acc.status === 'ACTIVE' ? 'badge--success' : 'badge--danger'">
+                    <tr v-for="acc in bankAccounts" :key="acc.accountNumber">
+                        <td>{{ acc.accountNumber }}</td>
+                        <td>{{ acc.name }}</td>
+                        <td>{{ acc.type }}</td>
+                        <td>{{ acc.glAccount }}</td>
+                        <td>
+                                <span :class="acc.status === 'ACTIVE' ? 'badge--success' : 'badge--danger'"
+                                      class="badge">
                                     {{ acc.status === 'ACTIVE' ? t('ACC101_35') : t('ACC101_36') }}
                                 </span>
-                            </td>
-                            <td>{{ acc.lastSync }}</td>
-                        </tr>
+                        </td>
+                        <td>{{ acc.lastSync }}</td>
+                    </tr>
                     </tbody>
                 </table>
             </section>
@@ -68,10 +69,12 @@
                                 id="deposit-limit"
                                 v-model.number="depositLimit"
                                 class="form-input"
-                                type="number"
                                 min="0"
+                                type="number"
                             >
-                            <span v-if="!(Number(depositLimit) > 0)" class="error-message visible">{{ t('ACC101_17') }}</span>
+                            <span v-if="!(Number(depositLimit) > 0)" class="error-message visible">{{
+                                    t('ACC101_17')
+                                }}</span>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="withdraw-limit">{{ t('ACC101_5') }}</label>
@@ -79,12 +82,16 @@
                                 id="withdraw-limit"
                                 v-model.number="withdrawLimit"
                                 class="form-input"
-                                type="number"
                                 min="0"
+                                type="number"
                             >
-                            <span v-if="!(Number(withdrawLimit) > 0)" class="error-message visible">{{ t('ACC101_18') }}</span>
+                            <span v-if="!(Number(withdrawLimit) > 0)" class="error-message visible">{{
+                                    t('ACC101_18')
+                                }}</span>
                             <!-- INV-SET-003 -->
-                            <span class="warning-message" :class="{ visible: limitWarningVisible }">{{ t('ACC101_6') }}</span>
+                            <span :class="{ visible: limitWarningVisible }" class="warning-message">{{
+                                    t('ACC101_6')
+                                }}</span>
                         </div>
                     </div>
                 </div>
@@ -119,8 +126,8 @@
                             id="large-balance-threshold"
                             v-model.number="largeBalanceThreshold"
                             class="form-input threshold-input"
-                            type="number"
                             min="0"
+                            type="number"
                         >
                         <span
                             v-if="emailOnLargeChange && !(Number(largeBalanceThreshold) >= 0)"
@@ -145,7 +152,7 @@
             </section>
 
             <!-- Toast -->
-            <div class="toast" :class="{ visible: toastVisible }" role="status">{{ t('ACC101_16') }}</div>
+            <div :class="{ visible: toastVisible }" class="toast" role="status">{{ t('ACC101_16') }}</div>
         </div>
     </screen-template>
 </template>
@@ -153,24 +160,24 @@
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
     bankAccounts,
-    saving,
-    toastVisible,
-    errorVisible,
-    errorText,
+    cancel,
     depositLimit,
-    withdrawLimit,
-    emailOnDeposit,
-    emailOnWithdraw,
-    emailOnLargeChange,
-    largeBalanceThreshold,
-    smsOnDeposit,
-    smsOnWithdraw,
     dirty,
+    emailOnDeposit,
+    emailOnLargeChange,
+    emailOnWithdraw,
+    errorText,
+    errorVisible,
+    largeBalanceThreshold,
     limitWarningVisible,
     save,
-    cancel
+    saving,
+    smsOnDeposit,
+    smsOnWithdraw,
+    t,
+    toastVisible,
+    withdrawLimit
 } from './acc101.vm'
 </script>
 

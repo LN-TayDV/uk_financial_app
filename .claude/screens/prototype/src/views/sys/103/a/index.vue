@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="SYS103" :title="t('SYS103_1')">
+    <screen-template :title="t('SYS103_1')" screen-id="SYS103">
         <div class="sys103">
             <div class="sys103-card">
                 <h2 class="sys103-card__title">{{ t('SYS103_2') }}</h2>
@@ -21,8 +21,9 @@
                 <h2 class="sys103-card__title">{{ t('SYS103_5') }}</h2>
                 <div class="sys103-form-group">
                     <label class="sys103-form-label">{{ t('SYS103_6') }}</label>
-                    <select class="sys103-form-select" v-model="defaultAccount" @change="onFieldChange">
-                        <option v-for="acc in bankAccounts" :key="acc.accountNumber" :value="`${acc.bank} — ${acc.accountNumber}`">
+                    <select v-model="defaultAccount" class="sys103-form-select" @change="onFieldChange">
+                        <option v-for="acc in bankAccounts" :key="acc.accountNumber"
+                                :value="`${acc.bank} — ${acc.accountNumber}`">
                             {{ acc.bank }} — {{ acc.accountNumber }}
                         </option>
                     </select>
@@ -30,10 +31,10 @@
             </div>
 
             <div class="sys103-action-bar">
-                <button class="sys103-btn sys103-btn--outline" type="button" @click="handleCancel" style="width: auto;">
+                <button class="sys103-btn sys103-btn--outline" style="width: auto;" type="button" @click="handleCancel">
                     {{ t('SYS103_8') }}
                 </button>
-                <button class="sys103-btn sys103-btn--primary" type="button" @click="handleSave" style="width: auto;">
+                <button class="sys103-btn sys103-btn--primary" style="width: auto;" type="button" @click="handleSave">
                     {{ t('SYS103_7') }}
                 </button>
             </div>
@@ -42,17 +43,9 @@
 </template>
 
 <script lang="ts" setup>
-import { useRouter } from 'vue-router'
+import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {
-    t,
-    bankAccounts,
-    defaultAccount,
-    hasChanges,
-    onFieldChange,
-    onSave,
-    restoreOriginal,
-} from './sys103.vm'
+import {bankAccounts, defaultAccount, hasChanges, onFieldChange, onSave, restoreOriginal, t,} from './sys103.vm'
 
 const router = useRouter()
 

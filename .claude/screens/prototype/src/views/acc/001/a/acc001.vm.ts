@@ -11,7 +11,7 @@
  *   ALGO-004: ExportPayload -> exportBtn
  *   ALGO-005: DrillDownResult -> auto-scroll to breach row
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -248,7 +248,14 @@ export interface MovementsResponse {
 }
 
 export interface CategoryBreakdown {
-    categories: { category: FlowCategory; inflow: number; outflow: number; count: number; total: number; percentage: number }[]
+    categories: {
+        category: FlowCategory;
+        inflow: number;
+        outflow: number;
+        count: number;
+        total: number;
+        percentage: number
+    }[]
     totalInflow: MonetaryValue
     totalOutflow: MonetaryValue
     transactionCount: number
@@ -287,15 +294,96 @@ export const SAFETY_THRESHOLD = 120
 // ============================================================
 function _getLockedV2Data(): CashFlowMovement[] {
     return [
-        { id: 'CF001', date: '2026-07-01', type: 'INFLOW',  category: 'OPERATING',  amount: 45.0, status: 'PENDING',   description: 'Thu tien ban hang', reference: 'NAP-001' },
-        { id: 'CF002', date: '2026-07-15', type: 'OUTFLOW', category: 'OPERATING',  amount: 38.0, status: 'COMPLETED', description: 'Chi tra nha cung cap', reference: 'WIT-001' },
-        { id: 'CF003', date: '2026-08-05', type: 'OUTFLOW', category: 'INVESTING',  amount: 12.5, status: 'PENDING',   description: 'Mua thiet bi moi', reference: 'WIT-002' },
-        { id: 'CF004', date: '2026-08-20', type: 'INFLOW',  category: 'FINANCING',  amount: 22.0, status: 'PENDING',   description: 'Von vay ngan hang', reference: 'NAP-002' },
-        { id: 'CF005', date: '2026-08-25', type: 'OUTFLOW', category: 'OPERATING',  amount: 8.3,  status: 'BREACH',     description: 'Thanh toan ky phi', reference: 'WIT-003' },
-        { id: 'CF006', date: '2026-09-01', type: 'OUTFLOW', category: 'OPERATING',  amount: 15.0, status: 'PENDING',   description: 'Luong thang 9', reference: 'WIT-004' },
-        { id: 'CF007', date: '2026-09-15', type: 'INFLOW',  category: 'OPERATING',  amount: 35.0, status: 'PENDING',   description: 'Thu tien KH lon', reference: 'NAP-003' },
-        { id: 'CF008', date: '2026-09-25', type: 'OUTFLOW', category: 'INVESTING',  amount: 10.0, status: 'PENDING',   description: 'Dau tu co phieu', reference: 'WIT-005' },
-        { id: 'CF009', date: '2026-09-30', type: 'OUTFLOW', category: 'OPERATING',  amount: 2.3,  status: 'PENDING',   description: 'Chi phi cuoi ky', reference: 'WIT-006' }
+        {
+            id: 'CF001',
+            date: '2026-07-01',
+            type: 'INFLOW',
+            category: 'OPERATING',
+            amount: 45.0,
+            status: 'PENDING',
+            description: 'Thu tien ban hang',
+            reference: 'NAP-001'
+        },
+        {
+            id: 'CF002',
+            date: '2026-07-15',
+            type: 'OUTFLOW',
+            category: 'OPERATING',
+            amount: 38.0,
+            status: 'COMPLETED',
+            description: 'Chi tra nha cung cap',
+            reference: 'WIT-001'
+        },
+        {
+            id: 'CF003',
+            date: '2026-08-05',
+            type: 'OUTFLOW',
+            category: 'INVESTING',
+            amount: 12.5,
+            status: 'PENDING',
+            description: 'Mua thiet bi moi',
+            reference: 'WIT-002'
+        },
+        {
+            id: 'CF004',
+            date: '2026-08-20',
+            type: 'INFLOW',
+            category: 'FINANCING',
+            amount: 22.0,
+            status: 'PENDING',
+            description: 'Von vay ngan hang',
+            reference: 'NAP-002'
+        },
+        {
+            id: 'CF005',
+            date: '2026-08-25',
+            type: 'OUTFLOW',
+            category: 'OPERATING',
+            amount: 8.3,
+            status: 'BREACH',
+            description: 'Thanh toan ky phi',
+            reference: 'WIT-003'
+        },
+        {
+            id: 'CF006',
+            date: '2026-09-01',
+            type: 'OUTFLOW',
+            category: 'OPERATING',
+            amount: 15.0,
+            status: 'PENDING',
+            description: 'Luong thang 9',
+            reference: 'WIT-004'
+        },
+        {
+            id: 'CF007',
+            date: '2026-09-15',
+            type: 'INFLOW',
+            category: 'OPERATING',
+            amount: 35.0,
+            status: 'PENDING',
+            description: 'Thu tien KH lon',
+            reference: 'NAP-003'
+        },
+        {
+            id: 'CF008',
+            date: '2026-09-25',
+            type: 'OUTFLOW',
+            category: 'INVESTING',
+            amount: 10.0,
+            status: 'PENDING',
+            description: 'Dau tu co phieu',
+            reference: 'WIT-005'
+        },
+        {
+            id: 'CF009',
+            date: '2026-09-30',
+            type: 'OUTFLOW',
+            category: 'OPERATING',
+            amount: 2.3,
+            status: 'PENDING',
+            description: 'Chi phi cuoi ky',
+            reference: 'WIT-006'
+        }
     ]
 }
 
@@ -303,7 +391,7 @@ function _getLockedV2Data(): CashFlowMovement[] {
 // LAYER 3: DOMAIN DATA SOURCE (ALGO-001 to ALGO-005)
 // ============================================================
 export function getCashFlowMovements(query: MovementsQuery): MovementsResponse {
-    let rows: CashFlowMovement[] = _getLockedV2Data().map(r => ({ ...r }))
+    let rows: CashFlowMovement[] = _getLockedV2Data().map(r => ({...r}))
 
     // Apply filters
     if (query.filters) {
@@ -368,16 +456,19 @@ export function getCashFlowMovements(query: MovementsQuery): MovementsResponse {
 
     let breachDate: string | null = null
     for (let i = 0; i < rows.length; i++) {
-        if (rows[i].isBreachDate) { breachDate = rows[i].date; break }
+        if (rows[i].isBreachDate) {
+            breachDate = rows[i].date;
+            break
+        }
     }
 
     return {
         accountId: 'ABC-COMPANY',
-        period: { year: 2026, quarter: 3, dateFrom: '2026-07-01', dateTo: '2026-09-30' },
-        totalInflow: { value: Math.round(totalIn * 10) / 10, currency: 'VND', unit: 'ty' },
-        totalOutflow: { value: Math.round(totalOut * 10) / 10, currency: 'VND', unit: 'ty' },
-        netFlow: { value: Math.round((totalIn - totalOut) * 10) / 10, currency: 'VND', unit: 'ty' },
-        safetyThreshold: { value: SAFETY_THRESHOLD, currency: 'VND', unit: 'ty' },
+        period: {year: 2026, quarter: 3, dateFrom: '2026-07-01', dateTo: '2026-09-30'},
+        totalInflow: {value: Math.round(totalIn * 10) / 10, currency: 'VND', unit: 'ty'},
+        totalOutflow: {value: Math.round(totalOut * 10) / 10, currency: 'VND', unit: 'ty'},
+        netFlow: {value: Math.round((totalIn - totalOut) * 10) / 10, currency: 'VND', unit: 'ty'},
+        safetyThreshold: {value: SAFETY_THRESHOLD, currency: 'VND', unit: 'ty'},
         breachDate,
         statements: paged,
         pagination: {
@@ -391,10 +482,17 @@ export function getCashFlowMovements(query: MovementsQuery): MovementsResponse {
 
 export function getCategoryBreakdown(): CategoryBreakdown {
     const rows = _getLockedV2Data()
-    const cats: { category: FlowCategory; inflow: number; outflow: number; count: number; total: number; percentage: number }[] = [
-        { category: 'OPERATING', inflow: 0, outflow: 0, count: 0, total: 0, percentage: 0 },
-        { category: 'INVESTING', inflow: 0, outflow: 0, count: 0, total: 0, percentage: 0 },
-        { category: 'FINANCING', inflow: 0, outflow: 0, count: 0, total: 0, percentage: 0 }
+    const cats: {
+        category: FlowCategory;
+        inflow: number;
+        outflow: number;
+        count: number;
+        total: number;
+        percentage: number
+    }[] = [
+        {category: 'OPERATING', inflow: 0, outflow: 0, count: 0, total: 0, percentage: 0},
+        {category: 'INVESTING', inflow: 0, outflow: 0, count: 0, total: 0, percentage: 0},
+        {category: 'FINANCING', inflow: 0, outflow: 0, count: 0, total: 0, percentage: 0}
     ]
     rows.forEach(r => {
         cats.forEach(c => {
@@ -417,8 +515,8 @@ export function getCategoryBreakdown(): CategoryBreakdown {
     })
     return {
         categories: cats,
-        totalInflow: { value: Math.round(totalIn * 10) / 10, currency: 'VND', unit: 'ty' },
-        totalOutflow: { value: Math.round(totalOut * 10) / 10, currency: 'VND', unit: 'ty' },
+        totalInflow: {value: Math.round(totalIn * 10) / 10, currency: 'VND', unit: 'ty'},
+        totalOutflow: {value: Math.round(totalOut * 10) / 10, currency: 'VND', unit: 'ty'},
         transactionCount: rows.length
     }
 }
@@ -428,7 +526,7 @@ export function getTrendAnalysis(): TrendAnalysis {
     // Aggregate by date
     const byDate: Record<string, { inflow: number; outflow: number }> = {}
     rows.forEach(r => {
-        if (!byDate[r.date]) byDate[r.date] = { inflow: 0, outflow: 0 }
+        if (!byDate[r.date]) byDate[r.date] = {inflow: 0, outflow: 0}
         if (r.type === 'INFLOW') byDate[r.date].inflow += r.amount
         else byDate[r.date].outflow += r.amount
     })
@@ -469,18 +567,18 @@ export function getTrendAnalysis(): TrendAnalysis {
         if (p.cumulative > maxCum) maxCum = p.cumulative
     })
     return {
-        period: { year: 2026, quarter: 3 },
-        safetyThreshold: { value: SAFETY_THRESHOLD, currency: 'VND', unit: 'ty' },
+        period: {year: 2026, quarter: 3},
+        safetyThreshold: {value: SAFETY_THRESHOLD, currency: 'VND', unit: 'ty'},
         breachDate,
         points,
         summary: {
-            avgDailyInflow: { value: Math.round((sumIn / dayCount) * 10) / 10, currency: 'VND', unit: 'ty' },
-            avgDailyOutflow: { value: Math.round((sumOut / dayCount) * 10) / 10, currency: 'VND', unit: 'ty' },
-            peakInflow: { value: peakIn, currency: 'VND', unit: 'ty' },
-            peakOutflow: { value: peakOut, currency: 'VND', unit: 'ty' },
-            avgBalance: { value: Math.round((sumCum / dayCount) * 10) / 10, currency: 'VND', unit: 'ty' },
-            minCumulative: { value: minCum, currency: 'VND', unit: 'ty' },
-            maxCumulative: { value: maxCum, currency: 'VND', unit: 'ty' }
+            avgDailyInflow: {value: Math.round((sumIn / dayCount) * 10) / 10, currency: 'VND', unit: 'ty'},
+            avgDailyOutflow: {value: Math.round((sumOut / dayCount) * 10) / 10, currency: 'VND', unit: 'ty'},
+            peakInflow: {value: peakIn, currency: 'VND', unit: 'ty'},
+            peakOutflow: {value: peakOut, currency: 'VND', unit: 'ty'},
+            avgBalance: {value: Math.round((sumCum / dayCount) * 10) / 10, currency: 'VND', unit: 'ty'},
+            minCumulative: {value: minCum, currency: 'VND', unit: 'ty'},
+            maxCumulative: {value: maxCum, currency: 'VND', unit: 'ty'}
         }
     }
 }
@@ -496,7 +594,11 @@ export const period = ref('ACC001_PERIOD_Q3')
 export const filterCategory = ref('')
 export const filterStatus = ref('')
 export const filterType = ref('')
-export const appliedFilters = ref<{ category: string[]; status: string[]; type: string[] }>({ category: [], status: [], type: [] })
+export const appliedFilters = ref<{ category: string[]; status: string[]; type: string[] }>({
+    category: [],
+    status: [],
+    type: []
+})
 export const sortField = ref('date')
 export const sortOrder = ref<'asc' | 'desc'>('desc')
 export const currentPage = ref(1)
@@ -531,7 +633,7 @@ export function clearFilters() {
     filterCategory.value = ''
     filterStatus.value = ''
     filterType.value = ''
-    appliedFilters.value = { category: [], status: [], type: [] }
+    appliedFilters.value = {category: [], status: [], type: []}
     currentPage.value = 1
 }
 

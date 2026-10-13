@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="CAS101A" :title="i18n.vi.screenName">
+    <screen-template :title="i18n.vi.screenName" screen-id="CAS101A">
         <div class="cas101">
             <!-- Command Bar -->
             <div class="cmd-bar">
@@ -25,46 +25,54 @@
                     <!-- Search -->
                     <div class="search-bar">
                         <input
-                            type="text"
-                            class="search-input"
-                            :placeholder="i18n.vi.search"
                             v-model="searchQuery"
+                            :placeholder="i18n.vi.search"
+                            class="search-input"
+                            type="text"
                             @input="searchItems(searchQuery)"
                         />
                     </div>
 
                     <!-- Table -->
-                    <table class="data-table" v-if="filteredItems.length > 0">
+                    <table v-if="filteredItems.length > 0" class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ i18n.vi.fields_TenNganHang }}</th>
-                                <th>{{ i18n.vi.fields_SoTaiKhoan }}</th>
-                                <th>{{ i18n.vi.fields_TenChuTK }}</th>
-                                <th>{{ i18n.vi.fields_MaAPI }}</th>
-                                <th>{{ i18n.vi.fields_TaiKhoanKeToan }}</th>
-                                <th>{{ i18n.vi.fields_TrangThaiKetNoi }}</th>
-                                <th>{{ i18n.vi.fields_LanDongBoCuoi }}</th>
-                                <th></th>
-                            </tr>
+                        <tr>
+                            <th>{{ i18n.vi.fields_TenNganHang }}</th>
+                            <th>{{ i18n.vi.fields_SoTaiKhoan }}</th>
+                            <th>{{ i18n.vi.fields_TenChuTK }}</th>
+                            <th>{{ i18n.vi.fields_MaAPI }}</th>
+                            <th>{{ i18n.vi.fields_TaiKhoanKeToan }}</th>
+                            <th>{{ i18n.vi.fields_TrangThaiKetNoi }}</th>
+                            <th>{{ i18n.vi.fields_LanDongBoCuoi }}</th>
+                            <th></th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="item in filteredItems" :key="item.id">
-                                <td>{{ item.tenNganHang }}</td>
-                                <td>{{ item.soTaiKhoan }}</td>
-                                <td>{{ item.tenChuTK }}</td>
-                                <td>{{ item.maAPI }}</td>
-                                <td>{{ item.taiKhoanKeToan }}</td>
-                                <td>
-                                    <span class="status-badge" :class="'status-badge--' + item.trangThaiKetNoi">
-                                        {{ item.trangThaiKetNoi === 'connected' ? i18n.vi.connected : i18n.vi.disconnected }}
+                        <tr v-for="item in filteredItems" :key="item.id">
+                            <td>{{ item.tenNganHang }}</td>
+                            <td>{{ item.soTaiKhoan }}</td>
+                            <td>{{ item.tenChuTK }}</td>
+                            <td>{{ item.maAPI }}</td>
+                            <td>{{ item.taiKhoanKeToan }}</td>
+                            <td>
+                                    <span :class="'status-badge--' + item.trangThaiKetNoi" class="status-badge">
+                                        {{
+                                            item.trangThaiKetNoi === 'connected' ? i18n.vi.connected : i18n.vi.disconnected
+                                        }}
                                     </span>
-                                </td>
-                                <td>{{ item.lanDongBoCuoi }}</td>
-                                <td class="actions">
-                                    <button class="btn btn--outline btn--sm" @click="openEditModal(item)">{{ i18n.vi.edit }}</button>
-                                    <button class="btn btn--danger btn--sm" @click="deleteItem(item.id)">{{ i18n.vi.delete }}</button>
-                                </td>
-                            </tr>
+                            </td>
+                            <td>{{ item.lanDongBoCuoi }}</td>
+                            <td class="actions">
+                                <button class="btn btn--outline btn--sm" @click="openEditModal(item)">{{
+                                        i18n.vi.edit
+                                    }}
+                                </button>
+                                <button class="btn btn--danger btn--sm" @click="deleteItem(item.id)">{{
+                                        i18n.vi.delete
+                                    }}
+                                </button>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
 
@@ -82,30 +90,30 @@
                         <div class="modal__title">{{ modalMode === 'add' ? i18n.vi.add : i18n.vi.edit }}</div>
                         <button class="btn btn--outline btn--sm" @click="closeModal">&times;</button>
                     </div>
-                    <div class="modal__body" v-if="editingItem">
+                    <div v-if="editingItem" class="modal__body">
                         <div class="form-group">
                             <label class="form-label">{{ i18n.vi.fields_TenNganHang }} *</label>
-                            <input type="text" class="form-input" v-model="editingItem.tenNganHang" />
+                            <input v-model="editingItem.tenNganHang" class="form-input" type="text"/>
                         </div>
                         <div class="form-group">
                             <label class="form-label">{{ i18n.vi.fields_SoTaiKhoan }} *</label>
-                            <input type="text" class="form-input" v-model="editingItem.soTaiKhoan" />
+                            <input v-model="editingItem.soTaiKhoan" class="form-input" type="text"/>
                         </div>
                         <div class="form-group">
                             <label class="form-label">{{ i18n.vi.fields_TenChuTK }}</label>
-                            <input type="text" class="form-input" v-model="editingItem.tenChuTK" />
+                            <input v-model="editingItem.tenChuTK" class="form-input" type="text"/>
                         </div>
                         <div class="form-group">
                             <label class="form-label">{{ i18n.vi.fields_MaAPI }}</label>
-                            <input type="text" class="form-input" v-model="editingItem.maAPI" />
+                            <input v-model="editingItem.maAPI" class="form-input" type="text"/>
                         </div>
                         <div class="form-group">
                             <label class="form-label">{{ i18n.vi.fields_TaiKhoanKeToan }}</label>
-                            <input type="text" class="form-input" v-model="editingItem.taiKhoanKeToan" />
+                            <input v-model="editingItem.taiKhoanKeToan" class="form-input" type="text"/>
                         </div>
                         <div class="form-group">
                             <label class="form-label">{{ i18n.vi.fields_TrangThaiKetNoi }}</label>
-                            <select class="form-select" v-model="editingItem.trangThaiKetNoi">
+                            <select v-model="editingItem.trangThaiKetNoi" class="form-select">
                                 <option value="connected">{{ i18n.vi.connected }}</option>
                                 <option value="disconnected">{{ i18n.vi.disconnected }}</option>
                             </select>
@@ -119,35 +127,38 @@
             </div>
 
             <!-- Toast -->
-            <div v-if="showToast" class="toast" :class="'toast--' + toastType">{{ toastMessage }}</div>
+            <div v-if="showToast" :class="'toast--' + toastType" class="toast">{{ toastMessage }}</div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    i18n,
-    showToast,
-    toastMessage,
-    toastType,
-    showModal,
-    modalMode,
-    searchQuery,
+    closeModal,
+    deleteItem,
     editingItem,
+    exportExcel,
     filteredItems,
-    searchItems,
+    i18n,
+    loadData,
+    modalMode,
     openAddModal,
     openEditModal,
-    closeModal,
-    saveItem,
-    deleteItem,
     refreshData,
-    exportExcel,
-    loadData
+    saveItem,
+    searchItems,
+    searchQuery,
+    showModal,
+    showToast,
+    toastMessage,
+    toastType
 } from './cas101.vm'
-onMounted(() => { loadData() })
+
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./cas101.style.css"></style>

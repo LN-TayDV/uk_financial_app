@@ -2,7 +2,7 @@
  * DAT102 — Indicator Mapping & Validation Rules
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -76,14 +76,28 @@ export interface MappingRow {
 }
 
 export const mappings = ref<MappingRow[]>([
-    { id: '1', internalCode: 'A.1', fileColumn: 'Tien_mat', circularCode: '110', pack: 'B01-CDKT', calcWC: false },
-    { id: '2', internalCode: 'A.2', fileColumn: 'Dau_tu_ngan_han', circularCode: '120', pack: 'B01-CDKT', calcWC: false },
-    { id: '3', internalCode: 'A.3', fileColumn: 'Phai_thu_ngan_han', circularCode: '130', pack: 'B01-CDKT', calcWC: false },
-    { id: '4', internalCode: 'A.4', fileColumn: 'Ton_kho', circularCode: '140', pack: 'B01-CDKT', calcWC: false },
-    { id: '5', internalCode: 'A', fileColumn: 'Tong_tai_san_ngan_han', circularCode: '100', pack: 'B01-CDKT', calcWC: false },
-    { id: '6', internalCode: '1', fileColumn: 'Doanh_thu_thuan', circularCode: '01', pack: 'B02-KQKD', calcWC: false },
-    { id: '7', internalCode: '2', fileColumn: 'Gia_von_hang_ban', circularCode: '02', pack: 'B02-KQKD', calcWC: false },
-    { id: '8', internalCode: '3', fileColumn: 'Loi_nhuan_gop', circularCode: '10', pack: 'B02-KQKD', calcWC: false }
+    {id: '1', internalCode: 'A.1', fileColumn: 'Tien_mat', circularCode: '110', pack: 'B01-CDKT', calcWC: false},
+    {id: '2', internalCode: 'A.2', fileColumn: 'Dau_tu_ngan_han', circularCode: '120', pack: 'B01-CDKT', calcWC: false},
+    {
+        id: '3',
+        internalCode: 'A.3',
+        fileColumn: 'Phai_thu_ngan_han',
+        circularCode: '130',
+        pack: 'B01-CDKT',
+        calcWC: false
+    },
+    {id: '4', internalCode: 'A.4', fileColumn: 'Ton_kho', circularCode: '140', pack: 'B01-CDKT', calcWC: false},
+    {
+        id: '5',
+        internalCode: 'A',
+        fileColumn: 'Tong_tai_san_ngan_han',
+        circularCode: '100',
+        pack: 'B01-CDKT',
+        calcWC: false
+    },
+    {id: '6', internalCode: '1', fileColumn: 'Doanh_thu_thuan', circularCode: '01', pack: 'B02-KQKD', calcWC: false},
+    {id: '7', internalCode: '2', fileColumn: 'Gia_von_hang_ban', circularCode: '02', pack: 'B02-KQKD', calcWC: false},
+    {id: '8', internalCode: '3', fileColumn: 'Loi_nhuan_gop', circularCode: '10', pack: 'B02-KQKD', calcWC: false}
 ])
 
 export const loading = ref(false)

@@ -238,7 +238,9 @@
 }
 
 @keyframes acc003-spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .acc003-generating__text {

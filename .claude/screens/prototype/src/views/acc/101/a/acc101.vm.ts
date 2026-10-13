@@ -14,7 +14,7 @@
  *   INV-SET-003: dailyWithdrawLimit <= 50% dailyDepositLimit (warning)
  * State machine: INITIAL / LOADING / LOADED / DIRTY / SAVING / SAVED / ERROR
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -156,14 +156,35 @@ const DomainDataSource = {
     // ALGO-007: BankAccountsList
     getBankAccounts(): BankAccount[] {
         return [
-            { accountNumber: '1234567890', name: 'TK Chinh VND', type: 'TK chinh', glAccount: '1121', status: 'ACTIVE', lastSync: '30/06/2026 10:00' },
-            { accountNumber: '0987654321', name: 'TK Phu VND', type: 'TK phu', glAccount: '1121', status: 'ACTIVE', lastSync: '30/06/2026 10:00' },
-            { accountNumber: '5678901234', name: 'TK USD', type: 'TK ngoai te', glAccount: '1122', status: 'ERROR', lastSync: '28/06/2026 14:23' }
+            {
+                accountNumber: '1234567890',
+                name: 'TK Chinh VND',
+                type: 'TK chinh',
+                glAccount: '1121',
+                status: 'ACTIVE',
+                lastSync: '30/06/2026 10:00'
+            },
+            {
+                accountNumber: '0987654321',
+                name: 'TK Phu VND',
+                type: 'TK phu',
+                glAccount: '1121',
+                status: 'ACTIVE',
+                lastSync: '30/06/2026 10:00'
+            },
+            {
+                accountNumber: '5678901234',
+                name: 'TK USD',
+                type: 'TK ngoai te',
+                glAccount: '1122',
+                status: 'ERROR',
+                lastSync: '28/06/2026 14:23'
+            }
         ]
     },
 
     updateSettings(_data: AccountSettings): { success: boolean; updatedAt: string } {
-        return { success: true, updatedAt: new Date().toISOString() }
+        return {success: true, updatedAt: new Date().toISOString()}
     }
 }
 
@@ -257,7 +278,9 @@ export function save() {
             original = data
             console.log('[Mock] Settings saved:', result.updatedAt)
             toastVisible.value = true
-            setTimeout(() => { toastVisible.value = false }, 3000)
+            setTimeout(() => {
+                toastVisible.value = false
+            }, 3000)
         } else {
             errorText.value = t('ACC101_24')
             errorVisible.value = true

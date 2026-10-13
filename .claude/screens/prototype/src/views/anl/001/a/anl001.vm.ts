@@ -4,7 +4,7 @@
  * Screen Type: S2 — Analytics Dashboard
  * Pattern: Dashboard + Tabs (Performance | Allocation | Risk | Rebalance)
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============ Types ============
 export type TabName = 'performance' | 'allocation' | 'risk' | 'rebalance'
@@ -194,30 +194,75 @@ const MOCK_RISK: RiskData = {
 }
 
 const MOCK_HOLDINGS: Holding[] = [
-    { symbol: 'VNM', name: 'Vinamilk', sector: 'Tiêu dùng', value: 1520000000, percentage: 15.2, gainLoss: 230000000, gainLossPct: 3.7, trend: 'up' },
-    { symbol: 'FPT', name: 'FPT Corp', sector: 'Công nghệ', value: 1050000000, percentage: 10.5, gainLoss: 105000000, gainLossPct: 9.1, trend: 'up' },
-    { symbol: 'VHM', name: 'Vinhomes', sector: 'Bất động sản', value: 1200000000, percentage: 12.0, gainLoss: -60000000, gainLossPct: -7.9, trend: 'down' },
-    { symbol: 'VPB', name: 'VPBank', sector: 'Tài chính', value: 980000000, percentage: 9.8, gainLoss: 49000000, gainLossPct: 5.3, trend: 'up' },
-    { symbol: 'TCB', name: 'Techcombank', sector: 'Tài chính', value: 870000000, percentage: 8.7, gainLoss: -29000000, gainLossPct: -3.2, trend: 'down' },
+    {
+        symbol: 'VNM',
+        name: 'Vinamilk',
+        sector: 'Tiêu dùng',
+        value: 1520000000,
+        percentage: 15.2,
+        gainLoss: 230000000,
+        gainLossPct: 3.7,
+        trend: 'up'
+    },
+    {
+        symbol: 'FPT',
+        name: 'FPT Corp',
+        sector: 'Công nghệ',
+        value: 1050000000,
+        percentage: 10.5,
+        gainLoss: 105000000,
+        gainLossPct: 9.1,
+        trend: 'up'
+    },
+    {
+        symbol: 'VHM',
+        name: 'Vinhomes',
+        sector: 'Bất động sản',
+        value: 1200000000,
+        percentage: 12.0,
+        gainLoss: -60000000,
+        gainLossPct: -7.9,
+        trend: 'down'
+    },
+    {
+        symbol: 'VPB',
+        name: 'VPBank',
+        sector: 'Tài chính',
+        value: 980000000,
+        percentage: 9.8,
+        gainLoss: 49000000,
+        gainLossPct: 5.3,
+        trend: 'up'
+    },
+    {
+        symbol: 'TCB',
+        name: 'Techcombank',
+        sector: 'Tài chính',
+        value: 870000000,
+        percentage: 8.7,
+        gainLoss: -29000000,
+        gainLossPct: -3.2,
+        trend: 'down'
+    },
 ]
 
 const MOCK_ALLOCATION: Allocation[] = [
-    { sector: 'Tài chính', current: 25.3, target: 20.0, drift: 5.3 },
-    { sector: 'Tiêu dùng', current: 20.0, target: 20.0, drift: 0.0 },
-    { sector: 'Bất động sản', current: 15.0, target: 20.0, drift: -5.0 },
-    { sector: 'Công nghệ', current: 12.5, target: 15.0, drift: -2.5 },
-    { sector: 'Năng lượng', current: 8.0, target: 10.0, drift: -2.0 },
-    { sector: 'Y tế', current: 7.2, target: 8.0, drift: -0.8 },
-    { sector: 'Khác', current: 12.0, target: 7.0, drift: 5.0 },
+    {sector: 'Tài chính', current: 25.3, target: 20.0, drift: 5.3},
+    {sector: 'Tiêu dùng', current: 20.0, target: 20.0, drift: 0.0},
+    {sector: 'Bất động sản', current: 15.0, target: 20.0, drift: -5.0},
+    {sector: 'Công nghệ', current: 12.5, target: 15.0, drift: -2.5},
+    {sector: 'Năng lượng', current: 8.0, target: 10.0, drift: -2.0},
+    {sector: 'Y tế', current: 7.2, target: 8.0, drift: -0.8},
+    {sector: 'Khác', current: 12.0, target: 7.0, drift: 5.0},
 ]
 
 export const PORTFOLIOS = [
-    { value: 'main', label: 'Danh mục chính' },
-    { value: 'lt', label: 'Danh mục dài hạn' },
-    { value: 'st', label: 'Danh mục ngắn hạn' },
+    {value: 'main', label: 'Danh mục chính'},
+    {value: 'lt', label: 'Danh mục dài hạn'},
+    {value: 'st', label: 'Danh mục ngắn hạn'},
 ]
 
-export { PORTFOLIOS as portfolios }
+export {PORTFOLIOS as portfolios}
 
 export const periods: Period[] = ['1W', '1M', '3M', '6M', '1Y', '3Y', 'ALL']
 
@@ -302,7 +347,9 @@ export function showToastMsg(msg: string, type: 'success' | 'error' = 'success')
     toastMessage.value = msg
     toastType.value = type
     showToast.value = true
-    setTimeout(() => { showToast.value = false }, 3000)
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
 }
 
 export function onRefresh() {

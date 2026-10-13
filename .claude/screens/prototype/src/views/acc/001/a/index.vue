@@ -1,7 +1,7 @@
 <template>
-    <screen-template screen-id="ACC001" :title="t('ACC001_2')" :subtitle="t('ACC001_1')">
+    <screen-template :subtitle="t('ACC001_1')" :title="t('ACC001_2')" screen-id="ACC001">
         <template #actions>
-            <select v-model="period" class="filter-select" style="min-width:150px" :aria-label="t('ACC001_3')">
+            <select v-model="period" :aria-label="t('ACC001_3')" class="filter-select" style="min-width:150px">
                 <option value="ACC001_PERIOD_Q3">{{ t('ACC001_PERIOD_Q3') }}</option>
                 <option value="ACC001_PERIOD_Q2">{{ t('ACC001_PERIOD_Q2') }}</option>
                 <option value="ACC001_PERIOD_Q1">{{ t('ACC001_PERIOD_Q1') }}</option>
@@ -14,10 +14,11 @@
 
         <div class="acc001">
             <!-- KPI Strip -->
-            <div class="kpi-strip" role="region" aria-live="polite">
+            <div aria-live="polite" class="kpi-strip" role="region">
                 <div class="kpi-card kpi-card--positive">
                     <div class="kpi-card__label">{{ t('ACC001_5') }}</div>
-                    <div class="kpi-card__value">{{ fmtNum(movementsData.totalInflow.value) }}<span class="kpi-card__unit"> {{ t('ACC001_91') }}</span></div>
+                    <div class="kpi-card__value">{{ fmtNum(movementsData.totalInflow.value) }}<span
+                        class="kpi-card__unit"> {{ t('ACC001_91') }}</span></div>
                     <div class="kpi-card__indicator kpi-card__indicator--positive">
                         <span aria-hidden="true">▲</span>
                         <span>+0%</span>
@@ -25,16 +26,21 @@
                 </div>
                 <div class="kpi-card kpi-card--negative">
                     <div class="kpi-card__label">{{ t('ACC001_6') }}</div>
-                    <div class="kpi-card__value">{{ fmtNum(movementsData.totalOutflow.value) }}<span class="kpi-card__unit"> {{ t('ACC001_91') }}</span></div>
+                    <div class="kpi-card__value">{{ fmtNum(movementsData.totalOutflow.value) }}<span
+                        class="kpi-card__unit"> {{ t('ACC001_91') }}</span></div>
                     <div class="kpi-card__indicator kpi-card__indicator--negative">
                         <span aria-hidden="true">▼</span>
                         <span>+0%</span>
                     </div>
                 </div>
-                <div class="kpi-card" :class="movementsData.netFlow.value >= 0 ? 'kpi-card--positive' : 'kpi-card--negative'">
+                <div :class="movementsData.netFlow.value >= 0 ? 'kpi-card--positive' : 'kpi-card--negative'"
+                     class="kpi-card">
                     <div class="kpi-card__label">{{ t('ACC001_7') }}</div>
-                    <div class="kpi-card__value">{{ fmtNum(movementsData.netFlow.value) }}<span class="kpi-card__unit"> {{ t('ACC001_91') }}</span></div>
-                    <div v-if="movementsData.netFlow.value >= 0" class="kpi-card__indicator kpi-card__indicator--positive">
+                    <div class="kpi-card__value">{{ fmtNum(movementsData.netFlow.value) }}<span class="kpi-card__unit"> {{
+                            t('ACC001_91')
+                        }}</span></div>
+                    <div v-if="movementsData.netFlow.value >= 0"
+                         class="kpi-card__indicator kpi-card__indicator--positive">
                         <span aria-hidden="true">▲</span>
                         <span>Dư cương</span>
                     </div>
@@ -45,7 +51,8 @@
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-card__label">{{ t('ACC001_8') }}</div>
-                    <div class="kpi-card__value">{{ movementsData.safetyThreshold.value.toFixed(0) }}<span class="kpi-card__unit"> {{ t('ACC001_91') }}</span></div>
+                    <div class="kpi-card__value">{{ movementsData.safetyThreshold.value.toFixed(0) }}<span
+                        class="kpi-card__unit"> {{ t('ACC001_91') }}</span></div>
                     <div v-if="movementsData.breachDate" class="kpi-card__indicator kpi-card__indicator--negative">
                         <span aria-hidden="true">⚠</span>
                         <span>{{ t('ACC001_44') }}: {{ movementsData.breachDate }}</span>
@@ -65,9 +72,15 @@
                         <div class="chart-caption">{{ chartCaption }}</div>
                     </div>
                     <div class="tab-list" role="tablist">
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'list' }" role="tab" @click="switchTab('list')">{{ t('ACC001_12') }}</button>
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'category' }" role="tab" @click="switchTab('category')">{{ t('ACC001_11') }}</button>
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'trend' }" role="tab" @click="switchTab('trend')">{{ t('ACC001_9') }}</button>
+                        <button :class="{ 'tab--active': activeTab === 'list' }" class="tab" role="tab"
+                                @click="switchTab('list')">{{ t('ACC001_12') }}
+                        </button>
+                        <button :class="{ 'tab--active': activeTab === 'category' }" class="tab" role="tab"
+                                @click="switchTab('category')">{{ t('ACC001_11') }}
+                        </button>
+                        <button :class="{ 'tab--active': activeTab === 'trend' }" class="tab" role="tab"
+                                @click="switchTab('trend')">{{ t('ACC001_9') }}
+                        </button>
                     </div>
                 </div>
 
@@ -79,19 +92,25 @@
                 <!-- Category tab -->
                 <div v-if="activeTab === 'category'" class="tab-content">
                     <div class="chart-split">
-                        <div class="summary-panel" aria-live="polite">
+                        <div aria-live="polite" class="summary-panel">
                             <div class="summary-panel__title">{{ t('ACC001_70') }}</div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_5') }}</span>
-                                <span class="summary-row__value summary-row__value--positive">{{ fmtSigned(categoryData.totalInflow.value) }}</span>
+                                <span class="summary-row__value summary-row__value--positive">{{
+                                        fmtSigned(categoryData.totalInflow.value)
+                                    }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_6') }}</span>
-                                <span class="summary-row__value summary-row__value--negative">{{ fmtSigned(categoryData.totalOutflow.value) }}</span>
+                                <span class="summary-row__value summary-row__value--negative">{{
+                                        fmtSigned(categoryData.totalOutflow.value)
+                                    }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_7') }}</span>
-                                <span class="summary-row__value">{{ fmtSigned(categoryData.totalInflow.value - categoryData.totalOutflow.value) }}</span>
+                                <span class="summary-row__value">{{
+                                        fmtSigned(categoryData.totalInflow.value - categoryData.totalOutflow.value)
+                                    }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_71') }}</span>
@@ -102,26 +121,38 @@
                                 <span class="summary-row__value">{{ largestCategory }}</span>
                             </div>
                             <div class="legend">
-                                <span class="legend__item"><span class="legend__swatch legend__swatch--inflow"></span><span>{{ t('ACC001_24') }}</span></span>
-                                <span class="legend__item"><span class="legend__swatch legend__swatch--outflow"></span><span>{{ t('ACC001_25') }}</span></span>
+                                <span class="legend__item"><span
+                                    class="legend__swatch legend__swatch--inflow"></span><span>{{
+                                        t('ACC001_24')
+                                    }}</span></span>
+                                <span class="legend__item"><span
+                                    class="legend__swatch legend__swatch--outflow"></span><span>{{
+                                        t('ACC001_25')
+                                    }}</span></span>
                             </div>
                         </div>
                         <div class="chart-area">
                             <div class="chart-area__header">
                                 <span class="chart-area__title">{{ t('ACC001_73') }}</span>
                             </div>
-                            <svg class="chart-echarts" viewBox="0 0 600 280" role="img" :aria-label="t('ACC001_73')">
+                            <svg :aria-label="t('ACC001_73')" class="chart-echarts" role="img" viewBox="0 0 600 280">
                                 <!-- Y axis grid -->
-                                <line v-for="gy in gridYs" :key="'gy' + gy" x1="40" :y1="gy" x2="590" :y2="gy" stroke="#e2e8f0" stroke-width="1" />
+                                <line v-for="gy in gridYs" :key="'gy' + gy" :y1="gy" :y2="gy" stroke="#e2e8f0" stroke-width="1"
+                                      x1="40" x2="590"/>
                                 <!-- Bars -->
                                 <g v-for="cat in categoryBars" :key="cat.category">
-                                    <rect :x="cat.inX" :y="cat.inY" width="40" :height="cat.inH" fill="#16a34a" rx="2">
-                                        <title>{{ t('FLOW_CATEGORY.' + cat.category) }} — {{ t('ACC001_24') }}: {{ cat.inflow }}</title>
+                                    <rect :height="cat.inH" :x="cat.inX" :y="cat.inY" fill="#16a34a" rx="2" width="40">
+                                        <title>{{ t('FLOW_CATEGORY.' + cat.category) }} — {{ t('ACC001_24') }}: {{
+                                            cat.inflow }}</title>
                                     </rect>
-                                    <rect :x="cat.outX" :y="cat.outY" width="40" :height="cat.outH" fill="#dc2626" rx="2">
-                                        <title>{{ t('FLOW_CATEGORY.' + cat.category) }} — {{ t('ACC001_25') }}: {{ cat.outflow }}</title>
+                                    <rect :height="cat.outH" :x="cat.outX" :y="cat.outY" fill="#dc2626" rx="2"
+                                          width="40">
+                                        <title>{{ t('FLOW_CATEGORY.' + cat.category) }} — {{ t('ACC001_25') }}: {{
+                                            cat.outflow }}</title>
                                     </rect>
-                                    <text :x="cat.labelX" y="272" text-anchor="middle" font-size="11" fill="#64748b">{{ t('FLOW_CATEGORY.' + cat.category) }}</text>
+                                    <text :x="cat.labelX" fill="#64748b" font-size="11" text-anchor="middle" y="272">
+                                        {{ t('FLOW_CATEGORY.' + cat.category) }}
+                                    </text>
                                 </g>
                             </svg>
                         </div>
@@ -131,7 +162,7 @@
                 <!-- Trend tab -->
                 <div v-if="activeTab === 'trend'" class="tab-content">
                     <div class="chart-split">
-                        <div class="summary-panel" aria-live="polite">
+                        <div aria-live="polite" class="summary-panel">
                             <div class="summary-panel__title">{{ t('ACC001_74') }}</div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_83') }}</span>
@@ -139,56 +170,82 @@
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_75') }}</span>
-                                <span class="summary-row__value summary-row__value--positive">{{ fmtSigned(trendData.summary.avgDailyInflow.value) }}</span>
+                                <span class="summary-row__value summary-row__value--positive">{{
+                                        fmtSigned(trendData.summary.avgDailyInflow.value)
+                                    }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_76') }}</span>
-                                <span class="summary-row__value summary-row__value--negative">{{ fmtSigned(trendData.summary.avgDailyOutflow.value) }}</span>
+                                <span class="summary-row__value summary-row__value--negative">{{
+                                        fmtSigned(trendData.summary.avgDailyOutflow.value)
+                                    }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_77') }}</span>
-                                <span class="summary-row__value">{{ fmtSigned(trendData.summary.peakInflow.value) }}</span>
+                                <span class="summary-row__value">{{
+                                        fmtSigned(trendData.summary.peakInflow.value)
+                                    }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_78') }}</span>
-                                <span class="summary-row__value">{{ fmtSigned(trendData.summary.peakOutflow.value) }}</span>
+                                <span class="summary-row__value">{{
+                                        fmtSigned(trendData.summary.peakOutflow.value)
+                                    }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_79') }}</span>
-                                <span class="summary-row__value">{{ fmtSigned(trendData.summary.avgBalance.value) }}</span>
+                                <span class="summary-row__value">{{
+                                        fmtSigned(trendData.summary.avgBalance.value)
+                                    }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_80') }}</span>
-                                <span class="summary-row__value summary-row__value--negative">{{ fmtSigned(trendData.summary.minCumulative.value) }}</span>
+                                <span class="summary-row__value summary-row__value--negative">{{
+                                        fmtSigned(trendData.summary.minCumulative.value)
+                                    }}</span>
                             </div>
                             <div class="summary-row">
                                 <span class="summary-row__label">{{ t('ACC001_81') }}</span>
-                                <span class="summary-row__value summary-row__value--positive">{{ fmtSigned(trendData.summary.maxCumulative.value) }}</span>
+                                <span class="summary-row__value summary-row__value--positive">{{
+                                        fmtSigned(trendData.summary.maxCumulative.value)
+                                    }}</span>
                             </div>
                             <div class="legend">
-                                <span class="legend__item"><span class="legend__swatch legend__swatch--cumulative"></span><span>{{ t('ACC001_84') }}</span></span>
-                                <span class="legend__item"><span class="legend__swatch legend__swatch--threshold"></span><span>{{ t('ACC001_85') }}</span></span>
+                                <span class="legend__item"><span
+                                    class="legend__swatch legend__swatch--cumulative"></span><span>{{
+                                        t('ACC001_84')
+                                    }}</span></span>
+                                <span class="legend__item"><span
+                                    class="legend__swatch legend__swatch--threshold"></span><span>{{
+                                        t('ACC001_85')
+                                    }}</span></span>
                             </div>
                         </div>
                         <div class="chart-area">
                             <div class="chart-area__header">
                                 <span class="chart-area__title">{{ t('ACC001_86') }}</span>
                             </div>
-                            <svg class="chart-echarts" viewBox="0 0 600 280" role="img" :aria-label="t('ACC001_10')">
+                            <svg :aria-label="t('ACC001_10')" class="chart-echarts" role="img" viewBox="0 0 600 280">
                                 <!-- Y axis grid -->
-                                <line v-for="gy in trendGridYs" :key="'tgy' + gy" x1="40" :y1="gy" x2="590" :y2="gy" stroke="#e2e8f0" stroke-width="1" />
+                                <line v-for="gy in trendGridYs" :key="'tgy' + gy" :y1="gy" :y2="gy" stroke="#e2e8f0" stroke-width="1"
+                                      x1="40" x2="590"/>
                                 <!-- Threshold dashed line -->
-                                <line :x1="40" :y1="thresholdY" x2="590" :y2="thresholdY" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4">
+                                <line :x1="40" :y1="thresholdY" :y2="thresholdY" stroke="#dc2626" stroke-dasharray="6 4"
+                                      stroke-width="1.5" x2="590">
                                     <title>{{ t('ACC001_85') }}: {{ SAFETY_THRESHOLD }}</title>
                                 </line>
                                 <!-- Cumulative polyline -->
-                                <polyline :points="trendPolyline" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round" />
+                                <polyline :points="trendPolyline" fill="none" stroke="#3b82f6" stroke-linejoin="round"
+                                          stroke-width="2.5"/>
                                 <!-- Points + labels -->
                                 <g v-for="p in trendSvgPoints" :key="p.date">
-                                    <circle :cx="p.x" :cy="p.y" :r="p.isBreachDate ? 6 : 4" :fill="p.isBreachDate ? '#dc2626' : '#3b82f6'">
+                                    <circle :cx="p.x" :cy="p.y" :fill="p.isBreachDate ? '#dc2626' : '#3b82f6'"
+                                            :r="p.isBreachDate ? 6 : 4">
                                         <title>{{ p.date }} — {{ t('ACC001_93') }}: {{ p.cumulative }}</title>
                                     </circle>
-                                    <text v-if="p.showLabel" :x="p.x" :y="p.y - 12" text-anchor="middle" font-size="10" fill="#64748b">{{ p.cumulative.toFixed(1) }}</text>
+                                    <text v-if="p.showLabel" :x="p.x" :y="p.y - 12" fill="#64748b" font-size="10"
+                                          text-anchor="middle">{{ p.cumulative.toFixed(1) }}
+                                    </text>
                                 </g>
                             </svg>
                         </div>
@@ -226,10 +283,16 @@
                             <option value="OUTFLOW">{{ t('ACC001_25') }}</option>
                         </select>
                     </div>
-                    <div class="filter-divider" aria-hidden="true"></div>
+                    <div aria-hidden="true" class="filter-divider"></div>
                     <div class="filter-group">
-                        <button class="btn btn--outline" type="button" @click="applyFilters()">{{ t('ACC001_29') }}</button>
-                        <button class="btn btn--outline" type="button" @click="clearFilters()">{{ t('ACC001_30') }}</button>
+                        <button class="btn btn--outline" type="button" @click="applyFilters()">{{
+                                t('ACC001_29')
+                            }}
+                        </button>
+                        <button class="btn btn--outline" type="button" @click="clearFilters()">{{
+                                t('ACC001_30')
+                            }}
+                        </button>
                     </div>
                 </div>
 
@@ -237,60 +300,64 @@
                     <div class="data-table-wrap">
                         <table class="data-table" role="grid">
                             <thead>
-                                <tr role="row">
-                                    <th class="sortable" scope="col" @click="sortBy('date')">{{ t('ACC001_17') }}</th>
-                                    <th scope="col">{{ t('ACC001_95') }}</th>
-                                    <th class="sortable" scope="col" @click="sortBy('type')">{{ t('ACC001_15') }}</th>
-                                    <th scope="col">{{ t('ACC001_13') }}</th>
-                                    <th class="sortable" scope="col" @click="sortBy('amount')">{{ t('ACC001_18') }}</th>
-                                    <th class="sortable" scope="col" @click="sortBy('netAmount')">{{ t('ACC001_96') }}</th>
-                                    <th class="sortable" scope="col" @click="sortBy('cumulative')">{{ t('ACC001_97') }}</th>
-                                    <th scope="col">{{ t('ACC001_14') }}</th>
-                                    <th scope="col">{{ t('ACC001_52') }}</th>
-                                </tr>
+                            <tr role="row">
+                                <th class="sortable" scope="col" @click="sortBy('date')">{{ t('ACC001_17') }}</th>
+                                <th scope="col">{{ t('ACC001_95') }}</th>
+                                <th class="sortable" scope="col" @click="sortBy('type')">{{ t('ACC001_15') }}</th>
+                                <th scope="col">{{ t('ACC001_13') }}</th>
+                                <th class="sortable" scope="col" @click="sortBy('amount')">{{ t('ACC001_18') }}</th>
+                                <th class="sortable" scope="col" @click="sortBy('netAmount')">{{ t('ACC001_96') }}</th>
+                                <th class="sortable" scope="col" @click="sortBy('cumulative')">{{ t('ACC001_97') }}</th>
+                                <th scope="col">{{ t('ACC001_14') }}</th>
+                                <th scope="col">{{ t('ACC001_52') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-if="movementsData.statements.length === 0">
-                                    <td colspan="9">
-                                        <div class="state-empty">
-                                            <div class="state-empty__icon">📋</div>
-                                            <div class="state-empty__message">{{ t('ACC001_36') }}</div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr
-                                    v-for="s in movementsData.statements"
-                                    :key="s.id"
-                                    :class="{ 'row--breach': s.isBreachDate }"
-                                    tabindex="0"
-                                >
-                                    <td>{{ s.date }}</td>
-                                    <td><span class="ref-code">{{ s.reference || '—' }}</span></td>
-                                    <td>
-                                        <span class="type-badge" :class="s.type === 'INFLOW' ? 'type-badge--inflow' : 'type-badge--outflow'">
+                            <tr v-if="movementsData.statements.length === 0">
+                                <td colspan="9">
+                                    <div class="state-empty">
+                                        <div class="state-empty__icon">📋</div>
+                                        <div class="state-empty__message">{{ t('ACC001_36') }}</div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr
+                                v-for="s in movementsData.statements"
+                                :key="s.id"
+                                :class="{ 'row--breach': s.isBreachDate }"
+                                tabindex="0"
+                            >
+                                <td>{{ s.date }}</td>
+                                <td><span class="ref-code">{{ s.reference || '—' }}</span></td>
+                                <td>
+                                        <span :class="s.type === 'INFLOW' ? 'type-badge--inflow' : 'type-badge--outflow'"
+                                              class="type-badge">
                                             {{ t('TRANSACTION_TYPE.' + s.type) }}
                                         </span>
-                                    </td>
-                                    <td>{{ t('FLOW_CATEGORY.' + s.category) }}</td>
-                                    <td><span class="amount--neutral">{{ s.amount.toFixed(1) }} {{ t('ACC001_91') }}</span></td>
-                                    <td>
-                                        <span :class="(s.netAmount ?? 0) >= 0 ? 'amount--positive' : 'amount--negative'">
+                                </td>
+                                <td>{{ t('FLOW_CATEGORY.' + s.category) }}</td>
+                                <td><span class="amount--neutral">{{ s.amount.toFixed(1) }} {{ t('ACC001_91') }}</span>
+                                </td>
+                                <td>
+                                        <span
+                                            :class="(s.netAmount ?? 0) >= 0 ? 'amount--positive' : 'amount--negative'">
                                             {{ fmtSigned(s.netAmount ?? 0) }} {{ t('ACC001_91') }}
                                         </span>
-                                    </td>
-                                    <td>
+                                </td>
+                                <td>
                                         <span :class="cumClass(s.cumulative ?? 0)">
                                             <strong>{{ (s.cumulative ?? 0).toFixed(1) }}</strong> {{ t('ACC001_91') }}
-                                            <span v-if="s.isBreachDate" class="breach-mark" :title="t('ACC001_94')">⚠</span>
+                                            <span v-if="s.isBreachDate" :title="t('ACC001_94')"
+                                                  class="breach-mark">⚠</span>
                                         </span>
-                                    </td>
-                                    <td>
-                                        <span class="badge" :class="'badge--' + s.status.toLowerCase()">
+                                </td>
+                                <td>
+                                        <span :class="'badge--' + s.status.toLowerCase()" class="badge">
                                             {{ t('MOVEMENT_STATUS.' + s.status) }}
                                         </span>
-                                    </td>
-                                    <td>{{ s.description }}</td>
-                                </tr>
+                                </td>
+                                <td>{{ s.description }}</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -303,11 +370,16 @@
                             <span>{{ t('ACC001_90') }}</span>
                         </div>
                         <div class="pagination-nav" role="group">
-                            <button class="page-btn" type="button" :disabled="movementsData.pagination.current <= 1" @click="prevPage()">‹</button>
+                            <button :disabled="movementsData.pagination.current <= 1" class="page-btn" type="button"
+                                    @click="prevPage()">‹
+                            </button>
                             <span>{{ movementsData.pagination.current }}</span>
                             <span>/</span>
                             <span>{{ movementsData.pagination.totalPages }}</span>
-                            <button class="page-btn" type="button" :disabled="movementsData.pagination.current >= movementsData.pagination.totalPages" @click="nextPage()">›</button>
+                            <button :disabled="movementsData.pagination.current >= movementsData.pagination.totalPages" class="page-btn"
+                                    type="button"
+                                    @click="nextPage()">›
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -317,16 +389,29 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
+import {computed} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import './acc001.style.css'
 import {
+    activeTab,
+    applyFilters,
+    categoryData,
+    clearFilters,
+    exportData,
+    filterCategory,
+    filterStatus,
+    filterType,
+    fmtNum,
+    fmtSigned,
+    movementsData,
+    nextPage,
+    period,
+    prevPage,
+    SAFETY_THRESHOLD,
+    sortBy,
+    switchTab,
     t,
-    activeTab, period,
-    filterCategory, filterStatus, filterType,
-    movementsData, categoryData, trendData, SAFETY_THRESHOLD,
-    applyFilters, clearFilters, sortBy, prevPage, nextPage, switchTab, exportData,
-    fmtNum, fmtSigned
+    trendData
 } from './acc001.vm'
 
 // Chart title/caption by tab

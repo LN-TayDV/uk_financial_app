@@ -2,7 +2,7 @@
  * TAX002 — Tax Report
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -89,19 +89,62 @@ export const years = ref(['2026', '2025', '2024'])
 export const selectedYear = ref('2026')
 
 export const incomeSummary = ref([
-    { type: 'Lãi chứng khoán', grossAmount: 15000000, taxRate: 0.1, taxAmount: 1500000, netAmount: 13500000 },
-    { type: 'Cổ tức tiền mặt', grossAmount: 8500000, taxRate: 0.05, taxAmount: 425000, netAmount: 8075000 }
+    {type: 'Lãi chứng khoán', grossAmount: 15000000, taxRate: 0.1, taxAmount: 1500000, netAmount: 13500000},
+    {type: 'Cổ tức tiền mặt', grossAmount: 8500000, taxRate: 0.05, taxAmount: 425000, netAmount: 8075000}
 ])
 
 export const lotDetails = ref([
-    { symbol: 'FPT', buyDate: '2025-01-15', buyPrice: 125000, sellDate: '2026-03-20', sellPrice: 136400, gainLoss: 11400000, tax: 1140000, status: 'Đã nộp' },
-    { symbol: 'HPG', buyDate: '2025-06-10', buyPrice: 25000, sellDate: '2026-02-15', sellPrice: 27450, gainLoss: 4900000, tax: 490000, status: 'Đã nộp' },
-    { symbol: 'SSI', buyDate: '2026-07-05', buyPrice: 28000, sellDate: '2026-09-10', sellPrice: 31200, gainLoss: 9600000, tax: 960000, status: 'Đã nộp' }
+    {
+        symbol: 'FPT',
+        buyDate: '2025-01-15',
+        buyPrice: 125000,
+        sellDate: '2026-03-20',
+        sellPrice: 136400,
+        gainLoss: 11400000,
+        tax: 1140000,
+        status: 'Đã nộp'
+    },
+    {
+        symbol: 'HPG',
+        buyDate: '2025-06-10',
+        buyPrice: 25000,
+        sellDate: '2026-02-15',
+        sellPrice: 27450,
+        gainLoss: 4900000,
+        tax: 490000,
+        status: 'Đã nộp'
+    },
+    {
+        symbol: 'SSI',
+        buyDate: '2026-07-05',
+        buyPrice: 28000,
+        sellDate: '2026-09-10',
+        sellPrice: 31200,
+        gainLoss: 9600000,
+        tax: 960000,
+        status: 'Đã nộp'
+    }
 ])
 
 export const dividends = ref([
-    { symbol: 'VCB', recordDate: '2026-08-15', shares: 200, dividendPerShare: 2500, totalDividend: 500000, tax: 25000, netReceived: 475000 },
-    { symbol: 'VNM', recordDate: '2026-06-20', shares: 500, dividendPerShare: 5000, totalDividend: 2500000, tax: 250000, netReceived: 2250000 }
+    {
+        symbol: 'VCB',
+        recordDate: '2026-08-15',
+        shares: 200,
+        dividendPerShare: 2500,
+        totalDividend: 500000,
+        tax: 25000,
+        netReceived: 475000
+    },
+    {
+        symbol: 'VNM',
+        recordDate: '2026-06-20',
+        shares: 500,
+        dividendPerShare: 5000,
+        totalDividend: 2500000,
+        tax: 250000,
+        netReceived: 2250000
+    }
 ])
 
 export const loading = ref(false)

@@ -3,7 +3,7 @@
  * ViewModel - Logic & State
  * Data Source: .claude/screens/PFL/001/a/pfl-001.html
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -157,9 +157,33 @@ export interface PortfolioSummary {
 }
 
 const _mockData: Portfolio[] = [
-    { id: 'pfl-001', name: 'Danh mục chính', value: 150000000, pl: 15000000, plPercent: 11.11, positions: 5, status: 'ACTIVE' },
-    { id: 'pfl-002', name: 'Danh mục dài hạn', value: 80000000, pl: 5000000, plPercent: 6.67, positions: 3, status: 'ACTIVE' },
-    { id: 'pfl-003', name: 'Danh mục ngắn hạn', value: 20000000, pl: -500000, plPercent: -2.44, positions: 2, status: 'INACTIVE' }
+    {
+        id: 'pfl-001',
+        name: 'Danh mục chính',
+        value: 150000000,
+        pl: 15000000,
+        plPercent: 11.11,
+        positions: 5,
+        status: 'ACTIVE'
+    },
+    {
+        id: 'pfl-002',
+        name: 'Danh mục dài hạn',
+        value: 80000000,
+        pl: 5000000,
+        plPercent: 6.67,
+        positions: 3,
+        status: 'ACTIVE'
+    },
+    {
+        id: 'pfl-003',
+        name: 'Danh mục ngắn hạn',
+        value: 20000000,
+        pl: -500000,
+        plPercent: -2.44,
+        positions: 2,
+        status: 'INACTIVE'
+    }
 ]
 
 export function getPortfolioList(query?: { search?: string; status?: string }): Portfolio[] {

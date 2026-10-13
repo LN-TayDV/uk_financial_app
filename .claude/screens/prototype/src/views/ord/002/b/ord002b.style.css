@@ -20,9 +20,9 @@
     --uk-app-radius-lg: 12px;
     --uk-app-radius-sm: 6px;
     --uk-app-radius-sm-lg: 8px;
-    --uk-app-shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
-    --uk-app-shadow-md: 0 4px 6px rgba(0,0,0,0.1);
-    --uk-app-shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1);
+    --uk-app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --uk-app-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --uk-app-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
     --uk-app-gap-xs: 8px;
     --uk-app-gap-sm: 12px;
     --uk-app-gap: 16px;
@@ -454,12 +454,14 @@
 .ord002b-spinner {
     width: 20px;
     height: 20px;
-    border: 2px solid rgba(255,255,255,0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
     border-top-color: white;
     border-radius: 50%;
     animation: ord002b-spin 0.8s linear infinite;
 }
 
 @keyframes ord002b-spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }

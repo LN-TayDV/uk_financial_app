@@ -4,7 +4,7 @@
  * Screen Type: S9 — Workflow Form
  * Pattern: 3-step workflow (Drift → Trades → Confirm)
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============ Types ============
 export type Step = 1 | 2 | 3
@@ -145,15 +145,35 @@ export function t(key: I18nKey): string {
 
 // ============ Mock Data ============
 const MOCK_ALLOCATIONS: AllocationRow[] = [
-    { sector: 'Ngân hàng', current: 35, target: 30, drift: 5, status: 'over' },
-    { sector: 'Bảo hiểm', current: 20, target: 25, drift: -5, status: 'under' },
-    { sector: 'Công nghệ', current: 25, target: 25, drift: 0, status: 'ok' },
-    { sector: 'Tài chính', current: 20, target: 20, drift: 0, status: 'ok' },
+    {sector: 'Ngân hàng', current: 35, target: 30, drift: 5, status: 'over'},
+    {sector: 'Bảo hiểm', current: 20, target: 25, drift: -5, status: 'under'},
+    {sector: 'Công nghệ', current: 25, target: 25, drift: 0, status: 'ok'},
+    {sector: 'Tài chính', current: 20, target: 20, drift: 0, status: 'ok'},
 ]
 
 const MOCK_TRADES: TradeRow[] = [
-    { action: 'SELL', symbol: 'VCB', name: 'Vietcombank', sector: 'Ngân hàng', quantity: 50, price: 85000, value: 4250000, fee: 12750, reason: 'Overweight: +5%' },
-    { action: 'BUY', symbol: 'BVH', name: 'Bảo hiểm Vietinbank', sector: 'Bảo hiểm', quantity: 40, price: 62500, value: 2500000, fee: 7500, reason: 'Underweight: -5%' },
+    {
+        action: 'SELL',
+        symbol: 'VCB',
+        name: 'Vietcombank',
+        sector: 'Ngân hàng',
+        quantity: 50,
+        price: 85000,
+        value: 4250000,
+        fee: 12750,
+        reason: 'Overweight: +5%'
+    },
+    {
+        action: 'BUY',
+        symbol: 'BVH',
+        name: 'Bảo hiểm Vietinbank',
+        sector: 'Bảo hiểm',
+        quantity: 40,
+        price: 62500,
+        value: 2500000,
+        fee: 7500,
+        reason: 'Underweight: -5%'
+    },
 ]
 
 const MOCK_KPI: KPI = {
@@ -165,8 +185,8 @@ const MOCK_KPI: KPI = {
 }
 
 export const portfolios = [
-    { value: 'main', label: 'Danh mục chính' },
-    { value: 'longterm', label: 'Danh mục dài hạn' },
+    {value: 'main', label: 'Danh mục chính'},
+    {value: 'longterm', label: 'Danh mục dài hạn'},
 ]
 
 // ============ State ============
@@ -212,7 +232,9 @@ export function showToastMsg(msg: string, type: 'success' | 'error' = 'success')
     toastMessage.value = msg
     toastType.value = type
     showToast.value = true
-    setTimeout(() => { showToast.value = false }, 3000)
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
 }
 
 // ============ Actions ============

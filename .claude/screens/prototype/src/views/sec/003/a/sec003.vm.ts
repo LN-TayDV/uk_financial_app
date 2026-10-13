@@ -2,7 +2,7 @@
  * SEC003 — Watchlist / Securities Analytics
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -91,10 +91,10 @@ export const watchlists = ref<Watchlist[]>([
         name: 'Watchlist mặc định',
         isDefault: true,
         items: [
-            { ticker: 'FPT', name: 'FPT Corporation', price: 136400, change: 1650, changePct: 1.24 },
-            { ticker: 'VNM', name: 'Vinamilk', price: 63850, change: -290, changePct: -0.45 },
-            { ticker: 'HPG', name: 'Hòa Phát Group', price: 27450, change: 578, changePct: 2.15 },
-            { ticker: 'VCB', name: 'Vietcombank', price: 89500, change: 294, changePct: 0.33 }
+            {ticker: 'FPT', name: 'FPT Corporation', price: 136400, change: 1650, changePct: 1.24},
+            {ticker: 'VNM', name: 'Vinamilk', price: 63850, change: -290, changePct: -0.45},
+            {ticker: 'HPG', name: 'Hòa Phát Group', price: 27450, change: 578, changePct: 2.15},
+            {ticker: 'VCB', name: 'Vietcombank', price: 89500, change: 294, changePct: 0.33}
         ]
     },
     {
@@ -102,9 +102,9 @@ export const watchlists = ref<Watchlist[]>([
         name: 'Cổ phiếu ngành tài chính',
         isDefault: false,
         items: [
-            { ticker: 'VCB', name: 'Vietcombank', price: 89500, change: 294, changePct: 0.33 },
-            { ticker: 'TCB', name: 'Techcombank', price: 42800, change: 612, changePct: 1.45 },
-            { ticker: 'ACB', name: 'Á Châu Bank', price: 32400, change: 295, changePct: 0.92 }
+            {ticker: 'VCB', name: 'Vietcombank', price: 89500, change: 294, changePct: 0.33},
+            {ticker: 'TCB', name: 'Techcombank', price: 42800, change: 612, changePct: 1.45},
+            {ticker: 'ACB', name: 'Á Châu Bank', price: 32400, change: 295, changePct: 0.92}
         ]
     }
 ])

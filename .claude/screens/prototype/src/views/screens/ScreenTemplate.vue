@@ -1,17 +1,17 @@
 <template>
     <div class="screen-wrapper">
-        <AppSidebar />
+        <AppSidebar/>
         <div class="screen-main">
             <AppHeader :title="title">
                 <span v-if="screenId" class="screen-id-badge">{{ screenId }}</span>
             </AppHeader>
             <main class="screen-content">
-                <div class="screen-breadcrumb" v-if="screenId">
+                <div v-if="screenId" class="screen-breadcrumb">
                     <span>Home</span>
                     <span class="sep">/</span>
                     <span>{{ screenId }}</span>
                 </div>
-                <slot />
+                <slot/>
             </main>
         </div>
     </div>

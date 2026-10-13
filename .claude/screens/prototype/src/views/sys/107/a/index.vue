@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="SYS107" :title="t('SYS107_2')">
+    <screen-template :title="t('SYS107_2')" screen-id="SYS107">
         <div class="sys107">
             <div class="sys107-header">
                 <div>
@@ -7,7 +7,7 @@
                     <div class="sys107-header__meta">{{ t('SYS107_2') }}</div>
                 </div>
                 <div class="sys107-header-actions">
-                    <span class="sys107-status" :class="`sys107-status--${status}`">{{ t('SYS107_5') }}</span>
+                    <span :class="`sys107-status--${status}`" class="sys107-status">{{ t('SYS107_5') }}</span>
                     <button class="sys107-btn sys107-btn--outline">{{ t('SYS107_3') }}</button>
                     <button class="sys107-btn sys107-btn--primary">{{ t('SYS107_4') }}</button>
                 </div>
@@ -16,18 +16,18 @@
             <div class="sys107-wire-block">
                 <div class="sys107-wire-block__label">Wire — SPEC §4</div>
                 <div class="sys107-wire-block__content">-- Ngôn ngữ & định dạng
--------------------------------------------------------------
-- Ngôn ngữ: Tiếng Việt (readonly MVP) -
-- Định dạng ngày: dd/MM/yyyy (readonly) -
-- Định dạng tiền: #.### ₫ (readonly) -
-- Đơn vị tiền mặc định:
-<mark>VND ▼</mark>
--
--
-<mark>Lưu</mark>
-<mark>Hủy</mark>
--
---------------------------------------------------------------------------------------
+                    -------------------------------------------------------------
+                    - Ngôn ngữ: Tiếng Việt (readonly MVP) -
+                    - Định dạng ngày: dd/MM/yyyy (readonly) -
+                    - Định dạng tiền: #.### ₫ (readonly) -
+                    - Đơn vị tiền mặc định:
+                    <mark>VND ▼</mark>
+                    -
+                    -
+                    <mark>Lưu</mark>
+                    <mark>Hủy</mark>
+                    -
+                    --------------------------------------------------------------------------------------
                 </div>
             </div>
 
@@ -40,11 +40,11 @@
             <div class="sys107-filters">
                 <div class="sys107-filter-control">
                     <label>Từ ngày</label>
-                    <input type="date" />
+                    <input type="date"/>
                 </div>
                 <div class="sys107-filter-control">
                     <label>Đến ngày</label>
-                    <input type="date" />
+                    <input type="date"/>
                 </div>
             </div>
         </div>
@@ -53,7 +53,7 @@
 
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import { t, status } from './sys107.vm'
+import {status, t} from './sys107.vm'
 </script>
 
 <style scoped src="./sys107.style.css"></style>

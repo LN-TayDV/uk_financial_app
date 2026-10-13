@@ -13,7 +13,7 @@
  *   ALGO-ORD06: ProgressVM -> progress bar
  * State machine: INITIAL / LOADING / LOADED / CANCELLING / NAVIGATING
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -190,7 +190,7 @@ const DomainDataSource = {
 
     _getMockFills(): Fill[] {
         return [
-            { time: '2026-09-19 10:30:05', price: 85000, quantity: 50, total: 4250000, fee: 12750 }
+            {time: '2026-09-19 10:30:05', price: 85000, quantity: 50, total: 4250000, fee: 12750}
         ]
     }
 }

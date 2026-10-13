@@ -2,7 +2,7 @@
  * DAT103 — Stale Thresholds & Missing Field Alerts
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -72,9 +72,9 @@ export interface StaleThreshold {
 }
 
 export const thresholds = ref<StaleThreshold[]>([
-    { id: '1', type: 'BCTC', days: 7, alertEmail: 'finance@company.com' },
-    { id: '2', type: 'BANK', days: 3, alertEmail: 'finance@company.com' },
-    { id: '3', type: 'ARAP', days: 14, alertEmail: 'arap@company.com' }
+    {id: '1', type: 'BCTC', days: 7, alertEmail: 'finance@company.com'},
+    {id: '2', type: 'BANK', days: 3, alertEmail: 'finance@company.com'},
+    {id: '3', type: 'ARAP', days: 14, alertEmail: 'arap@company.com'}
 ])
 
 export const loading = ref(false)

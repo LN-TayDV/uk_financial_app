@@ -2,7 +2,7 @@
  * FRM101 — System Variables Management
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -77,12 +77,60 @@ export interface SystemVariable {
 }
 
 export const variables = ref<SystemVariable[]>([
-    { id: '1', code: 'NI', displayName: 'Lợi nhuận sau thuế', type: 'number', source: 'B02-KQKD', bctcIndicator: 'Mã 52', description: 'Net Income sau thuế TNDN' },
-    { id: '2', code: 'Revenue', displayName: 'Doanh thu thuần', type: 'number', source: 'B02-KQKD', bctcIndicator: 'Mã 01', description: 'Revenue from sales' },
-    { id: '3', code: 'COGS', displayName: 'Giá vốn hàng bán', type: 'number', source: 'B02-KQKD', bctcIndicator: 'Mã 02', description: 'Cost of Goods Sold' },
-    { id: '4', code: 'Equity', displayName: 'Vốn chủ sở hữu', type: 'number', source: 'B01-CDKT', bctcIndicator: 'Mã 400', description: 'Total Equity' },
-    { id: '5', code: 'TotalAssets', displayName: 'Tổng tài sản', type: 'number', source: 'B01-CDKT', bctcIndicator: 'Mã 270', description: 'Total Assets' },
-    { id: '6', code: 'CurrentAssets', displayName: 'Tài sản ngắn hạn', type: 'number', source: 'B01-CDKT', bctcIndicator: 'Mã 100', description: 'Current Assets' }
+    {
+        id: '1',
+        code: 'NI',
+        displayName: 'Lợi nhuận sau thuế',
+        type: 'number',
+        source: 'B02-KQKD',
+        bctcIndicator: 'Mã 52',
+        description: 'Net Income sau thuế TNDN'
+    },
+    {
+        id: '2',
+        code: 'Revenue',
+        displayName: 'Doanh thu thuần',
+        type: 'number',
+        source: 'B02-KQKD',
+        bctcIndicator: 'Mã 01',
+        description: 'Revenue from sales'
+    },
+    {
+        id: '3',
+        code: 'COGS',
+        displayName: 'Giá vốn hàng bán',
+        type: 'number',
+        source: 'B02-KQKD',
+        bctcIndicator: 'Mã 02',
+        description: 'Cost of Goods Sold'
+    },
+    {
+        id: '4',
+        code: 'Equity',
+        displayName: 'Vốn chủ sở hữu',
+        type: 'number',
+        source: 'B01-CDKT',
+        bctcIndicator: 'Mã 400',
+        description: 'Total Equity'
+    },
+    {
+        id: '5',
+        code: 'TotalAssets',
+        displayName: 'Tổng tài sản',
+        type: 'number',
+        source: 'B01-CDKT',
+        bctcIndicator: 'Mã 270',
+        description: 'Total Assets'
+    },
+    {
+        id: '6',
+        code: 'CurrentAssets',
+        displayName: 'Tài sản ngắn hạn',
+        type: 'number',
+        source: 'B01-CDKT',
+        bctcIndicator: 'Mã 100',
+        description: 'Current Assets'
+    }
 ])
 
 export const loading = ref(false)

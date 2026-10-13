@@ -2,7 +2,7 @@
  * DAT101 — Source Connection & Schedule Config
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -78,10 +78,38 @@ export interface SourceConnection {
 }
 
 export const connections = ref<SourceConnection[]>([
-    { id: '1', channel: 'Bank Feed', sourceSystem: 'Vietcombank API', config: { apiKey: '***', endpoint: 'https://api.vcb.com' }, status: 'connected', lastSync: '2026-09-19 10:30' },
-    { id: '2', channel: 'Bank Feed', sourceSystem: 'VietinBank API', config: { apiKey: '***', endpoint: 'https://api.vtb.com' }, status: 'connected', lastSync: '2026-09-19 10:25' },
-    { id: '3', channel: 'Broker API', sourceSystem: 'SSI Broker', config: { brokerId: 'SSI', apiKey: '***' }, status: 'connected', lastSync: '2026-09-19 09:00' },
-    { id: '4', channel: 'Excel Import', sourceSystem: 'Shared Folder', config: { path: '\\\\server\\excel\\bctc' }, status: 'disconnected', lastSync: '2026-09-15 16:00' }
+    {
+        id: '1',
+        channel: 'Bank Feed',
+        sourceSystem: 'Vietcombank API',
+        config: {apiKey: '***', endpoint: 'https://api.vcb.com'},
+        status: 'connected',
+        lastSync: '2026-09-19 10:30'
+    },
+    {
+        id: '2',
+        channel: 'Bank Feed',
+        sourceSystem: 'VietinBank API',
+        config: {apiKey: '***', endpoint: 'https://api.vtb.com'},
+        status: 'connected',
+        lastSync: '2026-09-19 10:25'
+    },
+    {
+        id: '3',
+        channel: 'Broker API',
+        sourceSystem: 'SSI Broker',
+        config: {brokerId: 'SSI', apiKey: '***'},
+        status: 'connected',
+        lastSync: '2026-09-19 09:00'
+    },
+    {
+        id: '4',
+        channel: 'Excel Import',
+        sourceSystem: 'Shared Folder',
+        config: {path: '\\\\server\\excel\\bctc'},
+        status: 'disconnected',
+        lastSync: '2026-09-15 16:00'
+    }
 ])
 
 export const loading = ref(false)

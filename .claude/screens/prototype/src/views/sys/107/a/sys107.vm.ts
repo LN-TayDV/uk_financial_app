@@ -1,7 +1,7 @@
 /**
  * SYS107 ViewModel — Ngôn ngữ & định dạng
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 // ============ i18n ============
 export const i18n = {

@@ -1,7 +1,7 @@
 /**
  * SYS103 ViewModel — Ngân hàng
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 // ============ Types ============
 export interface BankAccount {
@@ -42,9 +42,9 @@ export function t(key: I18nKey): string {
 
 // ============ State ============
 export const bankAccounts = ref<BankAccount[]>([
-    { bank: 'Vietcombank', accountNumber: '1234567890', isDefault: true },
-    { bank: 'VietinBank', accountNumber: '9876543210', isDefault: false },
-    { bank: 'Quỹ tiền mặt', accountNumber: 'CASH-001', isDefault: false },
+    {bank: 'Vietcombank', accountNumber: '1234567890', isDefault: true},
+    {bank: 'VietinBank', accountNumber: '9876543210', isDefault: false},
+    {bank: 'Quỹ tiền mặt', accountNumber: 'CASH-001', isDefault: false},
 ])
 
 export const defaultAccount = ref('Vietcombank — 1234567890')

@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="DAT103A" :title="t('DAT103_1')">
+    <screen-template :title="t('DAT103_1')" screen-id="DAT103A">
         <template #actions>
             <button class="btn btn--outline" @click="loadData()">{{ t('DAT103_17') }}</button>
             <button class="btn btn--primary" @click="saveThresholds()">{{ t('DAT103_11') }}</button>
@@ -21,25 +21,29 @@
                     </div>
                     <table v-else class="data-table">
                         <thead>
-                            <tr>
-                                <th>Loại dữ liệu</th>
-                                <th>Số ngày Stale</th>
-                                <th>{{ t('DAT103_6') }}</th>
-                                <th>Hành động</th>
-                            </tr>
+                        <tr>
+                            <th>Loại dữ liệu</th>
+                            <th>Số ngày Stale</th>
+                            <th>{{ t('DAT103_6') }}</th>
+                            <th>Hành động</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="threshold in thresholds" :key="threshold.id">
-                                <td><strong>{{ threshold.type }}</strong></td>
-                                <td>{{ threshold.days }} ngày</td>
-                                <td>{{ threshold.alertEmail }}</td>
-                                <td>
-                                    <div style="display: flex; gap: 6px;">
-                                        <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;" @click="editThreshold(threshold)">{{ t('DAT103_14') }}</button>
-                                        <button class="btn btn--danger" style="padding: 4px 10px; font-size: 11px;" @click="deleteThreshold(threshold)">{{ t('DAT103_13') }}</button>
-                                    </div>
-                                </td>
-                            </tr>
+                        <tr v-for="threshold in thresholds" :key="threshold.id">
+                            <td><strong>{{ threshold.type }}</strong></td>
+                            <td>{{ threshold.days }} ngày</td>
+                            <td>{{ threshold.alertEmail }}</td>
+                            <td>
+                                <div style="display: flex; gap: 6px;">
+                                    <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;"
+                                            @click="editThreshold(threshold)">{{ t('DAT103_14') }}
+                                    </button>
+                                    <button class="btn btn--danger" style="padding: 4px 10px; font-size: 11px;"
+                                            @click="deleteThreshold(threshold)">{{ t('DAT103_13') }}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -49,17 +53,17 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    thresholds,
-    loading,
-    loadData,
     addThreshold,
-    editThreshold,
     deleteThreshold,
-    saveThresholds
+    editThreshold,
+    loadData,
+    loading,
+    saveThresholds,
+    t,
+    thresholds
 } from './dat103.vm'
 
 onMounted(() => {

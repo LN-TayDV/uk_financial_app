@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="DAT101A" :title="t('DAT101_1')">
+    <screen-template :title="t('DAT101_1')" screen-id="DAT101A">
         <template #actions>
             <button class="btn btn--outline" @click="loadData()">{{ t('DAT101_15') }}</button>
             <button class="btn btn--outline" @click="addConnection()">{{ t('DAT101_13') }}</button>
@@ -21,34 +21,40 @@
                     </div>
                     <table v-else class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('DAT101_3') }}</th>
-                                <th>{{ t('DAT101_4') }}</th>
-                                <th>{{ t('DAT101_5') }}</th>
-                                <th>{{ t('DAT101_25') }}</th>
-                                <th>Last Sync</th>
-                                <th>Hành động</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('DAT101_3') }}</th>
+                            <th>{{ t('DAT101_4') }}</th>
+                            <th>{{ t('DAT101_5') }}</th>
+                            <th>{{ t('DAT101_25') }}</th>
+                            <th>Last Sync</th>
+                            <th>Hành động</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="conn in connections" :key="conn.id">
-                                <td><strong>{{ conn.channel }}</strong></td>
-                                <td>{{ conn.sourceSystem }}</td>
-                                <td class="cell-mono">{{ Object.values(conn.config).join(' | ') }}</td>
-                                <td>
-                                    <span class="badge" :class="'badge--' + conn.status">
+                        <tr v-for="conn in connections" :key="conn.id">
+                            <td><strong>{{ conn.channel }}</strong></td>
+                            <td>{{ conn.sourceSystem }}</td>
+                            <td class="cell-mono">{{ Object.values(conn.config).join(' | ') }}</td>
+                            <td>
+                                    <span :class="'badge--' + conn.status" class="badge">
                                         {{ conn.status }}
                                     </span>
-                                </td>
-                                <td class="cell-mono">{{ conn.lastSync || '-' }}</td>
-                                <td>
-                                    <div style="display: flex; gap: 6px;">
-                                        <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;" @click="testConnection(conn)">{{ t('DAT101_24') }}</button>
-                                        <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;" @click="editConnection(conn)">{{ t('DAT101_12') }}</button>
-                                        <button class="btn btn--danger" style="padding: 4px 10px; font-size: 11px;" @click="deleteConnection(conn)">{{ t('DAT101_11') }}</button>
-                                    </div>
-                                </td>
-                            </tr>
+                            </td>
+                            <td class="cell-mono">{{ conn.lastSync || '-' }}</td>
+                            <td>
+                                <div style="display: flex; gap: 6px;">
+                                    <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;"
+                                            @click="testConnection(conn)">{{ t('DAT101_24') }}
+                                    </button>
+                                    <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;"
+                                            @click="editConnection(conn)">{{ t('DAT101_12') }}
+                                    </button>
+                                    <button class="btn btn--danger" style="padding: 4px 10px; font-size: 11px;"
+                                            @click="deleteConnection(conn)">{{ t('DAT101_11') }}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -58,16 +64,16 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    connections,
-    loading,
-    loadData,
     addConnection,
-    editConnection,
+    connections,
     deleteConnection,
+    editConnection,
+    loadData,
+    loading,
+    t,
     testConnection
 } from './dat101.vm'
 

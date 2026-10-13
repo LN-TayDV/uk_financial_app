@@ -3,7 +3,7 @@
  * ALGO-101..106: Master-detail CRUD
  * Pattern: PATTERN-005 Man B
  */
-import { ref, reactive, computed } from 'vue'
+import {computed, reactive, ref} from 'vue'
 
 // ============ Types ============
 export type Category = 'OPERATING' | 'INVESTING' | 'FINANCING'
@@ -233,16 +233,96 @@ export function statusMark(status: CodeStatus): string {
 
 // ============ Mock Data Store ============
 let items = [
-    { id: '0001', label: 'Chi phí cuối kỳ', category: 'OPERATING' as Category, status: 'ACTIVE' as CodeStatus, usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-09-15T10:30:00Z' },
-    { id: '0002', label: 'Đầu tư cổ phiếu', category: 'INVESTING' as Category, status: 'ACTIVE' as CodeStatus, usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
-    { id: '0003', label: 'Vay ngân hàng', category: 'FINANCING' as Category, status: 'ACTIVE' as CodeStatus, usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
-    { id: '0004', label: 'Trả lương', category: 'OPERATING' as Category, status: 'ACTIVE' as CodeStatus, usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
-    { id: '0005', label: 'Mua thiết bị', category: 'INVESTING' as Category, status: 'ACTIVE' as CodeStatus, usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
-    { id: '0006', label: 'Thu tiền bán hàng', category: 'OPERATING' as Category, status: 'ACTIVE' as CodeStatus, usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
-    { id: '0007', label: 'Chi trả nhà cung cấp', category: 'OPERATING' as Category, status: 'ACTIVE' as CodeStatus, usageCount: 1, createdAt: '2026-08-01T09:00:00Z', updatedAt: '2026-08-01T09:00:00Z' },
-    { id: '0008', label: 'Hoàn tất danh mục cũ', category: 'OPERATING' as Category, status: 'INACTIVE' as CodeStatus, usageCount: 0, createdAt: '2026-07-15T09:00:00Z', updatedAt: '2026-07-20T09:00:00Z' },
-    { id: '0009', label: 'Dự phòng tài chính', category: 'FINANCING' as Category, status: 'INACTIVE' as CodeStatus, usageCount: 0, createdAt: '2026-07-15T09:00:00Z', updatedAt: '2026-07-20T09:00:00Z' },
-    { id: '0010', label: 'Đầu tư trái phiếu', category: 'INVESTING' as Category, status: 'ACTIVE' as CodeStatus, usageCount: 0, createdAt: '2026-09-01T09:00:00Z', updatedAt: '2026-09-01T09:00:00Z' },
+    {
+        id: '0001',
+        label: 'Chi phí cuối kỳ',
+        category: 'OPERATING' as Category,
+        status: 'ACTIVE' as CodeStatus,
+        usageCount: 1,
+        createdAt: '2026-08-01T09:00:00Z',
+        updatedAt: '2026-09-15T10:30:00Z'
+    },
+    {
+        id: '0002',
+        label: 'Đầu tư cổ phiếu',
+        category: 'INVESTING' as Category,
+        status: 'ACTIVE' as CodeStatus,
+        usageCount: 1,
+        createdAt: '2026-08-01T09:00:00Z',
+        updatedAt: '2026-08-01T09:00:00Z'
+    },
+    {
+        id: '0003',
+        label: 'Vay ngân hàng',
+        category: 'FINANCING' as Category,
+        status: 'ACTIVE' as CodeStatus,
+        usageCount: 1,
+        createdAt: '2026-08-01T09:00:00Z',
+        updatedAt: '2026-08-01T09:00:00Z'
+    },
+    {
+        id: '0004',
+        label: 'Trả lương',
+        category: 'OPERATING' as Category,
+        status: 'ACTIVE' as CodeStatus,
+        usageCount: 1,
+        createdAt: '2026-08-01T09:00:00Z',
+        updatedAt: '2026-08-01T09:00:00Z'
+    },
+    {
+        id: '0005',
+        label: 'Mua thiết bị',
+        category: 'INVESTING' as Category,
+        status: 'ACTIVE' as CodeStatus,
+        usageCount: 1,
+        createdAt: '2026-08-01T09:00:00Z',
+        updatedAt: '2026-08-01T09:00:00Z'
+    },
+    {
+        id: '0006',
+        label: 'Thu tiền bán hàng',
+        category: 'OPERATING' as Category,
+        status: 'ACTIVE' as CodeStatus,
+        usageCount: 1,
+        createdAt: '2026-08-01T09:00:00Z',
+        updatedAt: '2026-08-01T09:00:00Z'
+    },
+    {
+        id: '0007',
+        label: 'Chi trả nhà cung cấp',
+        category: 'OPERATING' as Category,
+        status: 'ACTIVE' as CodeStatus,
+        usageCount: 1,
+        createdAt: '2026-08-01T09:00:00Z',
+        updatedAt: '2026-08-01T09:00:00Z'
+    },
+    {
+        id: '0008',
+        label: 'Hoàn tất danh mục cũ',
+        category: 'OPERATING' as Category,
+        status: 'INACTIVE' as CodeStatus,
+        usageCount: 0,
+        createdAt: '2026-07-15T09:00:00Z',
+        updatedAt: '2026-07-20T09:00:00Z'
+    },
+    {
+        id: '0009',
+        label: 'Dự phòng tài chính',
+        category: 'FINANCING' as Category,
+        status: 'INACTIVE' as CodeStatus,
+        usageCount: 0,
+        createdAt: '2026-07-15T09:00:00Z',
+        updatedAt: '2026-07-20T09:00:00Z'
+    },
+    {
+        id: '0010',
+        label: 'Đầu tư trái phiếu',
+        category: 'INVESTING' as Category,
+        status: 'ACTIVE' as CodeStatus,
+        usageCount: 0,
+        createdAt: '2026-09-01T09:00:00Z',
+        updatedAt: '2026-09-01T09:00:00Z'
+    },
 ]
 
 function exists(id: string): boolean {
@@ -275,7 +355,7 @@ interface DomainError {
 }
 
 function fail(field: string | null, key: I18nKey, vars: Record<string, string | number> = {}): DomainError {
-    return { isDomainError: true, field, key, vars }
+    return {isDomainError: true, field, key, vars}
 }
 
 function isDomainErr(r: DescriptionCode | DomainError): r is DomainError {
@@ -340,7 +420,15 @@ function create(input: { id: string; label: string; category: Category }): Descr
     if (existsLabelIn(label, input.category, null)) return fail('label', 'ACC005_A3')
 
     const ts = new Date().toISOString()
-    const record = { id, label, category: input.category, status: 'ACTIVE' as CodeStatus, usageCount: 0, createdAt: ts, updatedAt: ts }
+    const record = {
+        id,
+        label,
+        category: input.category,
+        status: 'ACTIVE' as CodeStatus,
+        usageCount: 0,
+        createdAt: ts,
+        updatedAt: ts
+    }
     items.push(record)
     return toDescriptionCode(record)
 }
@@ -376,7 +464,7 @@ function deactivate(id: string): DescriptionCode | DomainError {
     const item = items.find(x => x.id === id)
     if (!item) return fail('id', 'ACC005_A1')
     if (item.status === 'INACTIVE') return toDescriptionCode(item)
-    if (item.usageCount > 0) return fail(null, 'ACC005_A6', { n: item.usageCount })
+    if (item.usageCount > 0) return fail(null, 'ACC005_A6', {n: item.usageCount})
     if (item.category === 'OPERATING' && countActiveByCategory('OPERATING') === 1) {
         return fail(null, 'ACC005_A9')
     }
@@ -402,17 +490,17 @@ export const screenState = ref<ScreenState>('INITIAL')
 export const viewMode = ref<ViewMode>('list')
 export const selectedId = ref<string | null>(null)
 export const editTargetId = ref<string | null>(null)
-export const query = reactive<ListQuery>({ search: '', category: '', status: '', page: 1, pageSize: 20 })
+export const query = reactive<ListQuery>({search: '', category: '', status: '', page: 1, pageSize: 20})
 export const listResult = ref<ListResult | null>(null)
 
 // Create form
-export const createForm = reactive({ id: '', label: '', category: '' as Category | '' })
-export const createErrors = reactive({ id: '', label: '', category: '' })
+export const createForm = reactive({id: '', label: '', category: '' as Category | ''})
+export const createErrors = reactive({id: '', label: '', category: ''})
 
 // Edit modal
 export const editModalOpen = ref(false)
-export const editForm = reactive({ label: '', category: '' as Category | '' })
-export const editErrors = reactive({ label: '', category: '' })
+export const editForm = reactive({label: '', category: '' as Category | ''})
+export const editErrors = reactive({label: '', category: ''})
 export const editUsageCount = ref(0)
 export const editUsageNote = ref('')
 
@@ -476,7 +564,7 @@ export function saveCreate(): boolean {
     createErrors.label = ''
     createErrors.category = ''
 
-    const result = create({ id: createForm.id, label: createForm.label, category: createForm.category as Category })
+    const result = create({id: createForm.id, label: createForm.label, category: createForm.category as Category})
     if (isDomainErr(result)) {
         if (result.field === 'id') createErrors.id = t(result.key)
         else if (result.field === 'label') createErrors.label = t(result.key)
@@ -489,7 +577,7 @@ export function saveCreate(): boolean {
     query.page = 1
     viewMode.value = 'list'
     load()
-    showToast(formatTemplate(t('ACC005_B1'), { code: result.id }), false)
+    showToast(formatTemplate(t('ACC005_B1'), {code: result.id}), false)
     return true
 }
 
@@ -516,7 +604,7 @@ export function openEdit() {
     editErrors.category = ''
     editUsageCount.value = item.usageCount
     editUsageNote.value = item.usageCount > 0
-        ? formatTemplate(t('ACC005_72'), { n: item.usageCount })
+        ? formatTemplate(t('ACC005_72'), {n: item.usageCount})
         : t('ACC005_71')
     editModalOpen.value = true
 }
@@ -544,7 +632,7 @@ export function saveEdit(): boolean {
 
     editModalOpen.value = false
     load()
-    showToast(formatTemplate(t('ACC005_B2'), { code: result.id }), false)
+    showToast(formatTemplate(t('ACC005_B2'), {code: result.id}), false)
     return true
 }
 
@@ -557,7 +645,7 @@ export function runStatusCommand(kind: 'deactivate' | 'reactivate') {
     confirmTitle.value = kind === 'deactivate' ? t('ACC005_80') : t('ACC005_82')
     confirmBody.value = formatTemplate(
         kind === 'deactivate' ? t('ACC005_81') : t('ACC005_83'),
-        { code }
+        {code}
     )
     confirmKind.value = kind
     confirmOpen.value = true
@@ -585,7 +673,7 @@ export function confirmStatusCommand() {
         showToast(
             formatTemplate(
                 confirmKind.value === 'deactivate' ? t('ACC005_B3') : t('ACC005_B4'),
-                { code }
+                {code}
             ),
             false
         )
@@ -603,7 +691,7 @@ export function cancelConfirm() {
 
 export function showToast(message: string, isError = false, _vars?: Record<string, string | number>) {
     const id = ++toastCounter
-    toastList.value.push({ id, message, isError })
+    toastList.value.push({id, message, isError})
     setTimeout(() => {
         toastList.value = toastList.value.filter(t => t.id !== id)
     }, 4000)

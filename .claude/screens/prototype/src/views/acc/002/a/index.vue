@@ -1,12 +1,14 @@
 <template>
-    <screen-template screen-id="Acc002" title="Acc002View - MOCK">
+    <screen-template :title="t('ACC002_1')" screen-id="ACC002A">
         <div class="card p-6 text-center">
-            <p class="text-muted">Màn hình Acc002View đang được phát triển</p>
-            <p class="text-sm text-muted mt-2">MOCK DATA</p>
+            <p class="text-muted">{{ t('ACC002_2') }}</p>
+            <p class="text-sm text-muted mt-2">{{ t('ACC002_3') }}</p>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import {t} from './acc002.vm'
 </script>
+<style scoped src="./acc002.style.css"></style>

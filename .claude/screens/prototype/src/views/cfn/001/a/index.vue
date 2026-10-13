@@ -1,16 +1,16 @@
 <template>
-    <screen-template screen-id="CFN001A" :title="i18n.vi.screenName">
+    <screen-template :title="i18n.vi.screenName" screen-id="CFN001A">
         <div class="cfn001">
             <!-- Command Bar -->
             <div class="cmd-bar">
                 <div class="cmd-bar__title">{{ i18n.vi.screenName }}</div>
                 <div class="cmd-bar__right">
-                    <select class="select" v-model="analysisMode">
+                    <select v-model="analysisMode" class="select">
                         <option value="standard">{{ i18n.vi.fields_AnalysisMode }}: Tiêu chuẩn</option>
                         <option value="detailed">{{ i18n.vi.fields_AnalysisMode }}: Chi tiết</option>
                     </select>
                     <label class="checkbox-label">
-                        <input type="checkbox" v-model="onlyCertified" />
+                        <input v-model="onlyCertified" type="checkbox"/>
                         {{ i18n.vi.fields_OnlyCertified }}
                     </label>
                     <button class="btn btn--outline" @click="exportExcel">{{ i18n.vi.export }}</button>
@@ -45,9 +45,15 @@
             <div class="card">
                 <div class="card__header">
                     <div class="tabs">
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'chart' }" @click="setActiveTab('chart')">Biểu đồ Dupont</button>
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'table' }" @click="setActiveTab('table')">Bảng số liệu</button>
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'formula' }" @click="setActiveTab('formula')">Công thức</button>
+                        <button :class="{ 'tab--active': activeTab === 'chart' }" class="tab"
+                                @click="setActiveTab('chart')">Biểu đồ Dupont
+                        </button>
+                        <button :class="{ 'tab--active': activeTab === 'table' }" class="tab"
+                                @click="setActiveTab('table')">Bảng số liệu
+                        </button>
+                        <button :class="{ 'tab--active': activeTab === 'formula' }" class="tab"
+                                @click="setActiveTab('formula')">Công thức
+                        </button>
                     </div>
                 </div>
                 <div class="card__body">
@@ -62,22 +68,22 @@
                     <div v-if="activeTab === 'table'">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th>Năm</th>
-                                    <th class="num">Biên LN</th>
-                                    <th class="num">Vòng quay TS</th>
-                                    <th class="num">Đòn bẩy</th>
-                                    <th class="num">ROE</th>
-                                </tr>
+                            <tr>
+                                <th>Năm</th>
+                                <th class="num">Biên LN</th>
+                                <th class="num">Vòng quay TS</th>
+                                <th class="num">Đòn bẩy</th>
+                                <th class="num">ROE</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="row in dupontData" :key="row.year">
-                                    <td>{{ row.year }}</td>
-                                    <td class="num">{{ fmtPct(row.profitMargin) }}</td>
-                                    <td class="num">{{ row.assetTurnover.toFixed(2) }}x</td>
-                                    <td class="num">{{ row.leverage.toFixed(2) }}x</td>
-                                    <td class="num positive">{{ fmtPct(row.roe) }}</td>
-                                </tr>
+                            <tr v-for="row in dupontData" :key="row.year">
+                                <td>{{ row.year }}</td>
+                                <td class="num">{{ fmtPct(row.profitMargin) }}</td>
+                                <td class="num">{{ row.assetTurnover.toFixed(2) }}x</td>
+                                <td class="num">{{ row.leverage.toFixed(2) }}x</td>
+                                <td class="num positive">{{ fmtPct(row.roe) }}</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -96,18 +102,18 @@
                         <div style="margin-top: 16px;">
                             <table class="data-table">
                                 <thead>
-                                    <tr>
-                                        <th>Chỉ tiêu</th>
-                                        <th class="num">Giá trị</th>
-                                        <th class="num">Thay đổi</th>
-                                    </tr>
+                                <tr>
+                                    <th>Chỉ tiêu</th>
+                                    <th class="num">Giá trị</th>
+                                    <th class="num">Thay đổi</th>
+                                </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="row in metricsTable" :key="row.indicator">
-                                        <td>{{ row.indicator }}</td>
-                                        <td class="num">{{ fmtMoney(row.value) }}</td>
-                                        <td class="num positive">{{ row.change }}</td>
-                                    </tr>
+                                <tr v-for="row in metricsTable" :key="row.indicator">
+                                    <td>{{ row.indicator }}</td>
+                                    <td class="num">{{ fmtMoney(row.value) }}</td>
+                                    <td class="num positive">{{ row.change }}</td>
+                                </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -116,32 +122,35 @@
             </div>
 
             <!-- Toast -->
-            <div v-if="showToast" class="toast" :class="'toast--' + toastType">{{ toastMessage }}</div>
+            <div v-if="showToast" :class="'toast--' + toastType" class="toast">{{ toastMessage }}</div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    i18n,
-    showToast,
-    toastMessage,
-    toastType,
     activeTab,
     analysisMode,
-    onlyCertified,
-    kpiData,
     dupontData,
-    metricsTable,
+    exportExcel,
     fmtMoney,
     fmtPct,
+    i18n,
+    kpiData,
+    loadData,
+    metricsTable,
+    onlyCertified,
     setActiveTab,
-    exportExcel,
-    loadData
+    showToast,
+    toastMessage,
+    toastType
 } from './cfn001.vm'
-onMounted(() => { loadData() })
+
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./cfn001.style.css"></style>

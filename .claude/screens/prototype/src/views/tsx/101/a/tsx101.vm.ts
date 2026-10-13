@@ -1,0 +1,89 @@
+import {ref} from 'vue'
+
+export const i18n = {
+    vi: {
+        'TSX101_TITLE': 'TSX-101 — Default Metrics & Period Settings',
+        'TSX101_LOADING': 'Đang tải...',
+        'TSX101_ERROR': 'Đã xảy ra lỗi',
+        'TSX101_NO_DATA': 'Không có dữ liệu',
+        'TSX101_SAVE': 'Lưu',
+        'TSX101_CANCEL': 'Hủy',
+        'TSX101_DELETE': 'Xóa',
+        'TSX101_EDIT': 'Sửa',
+        'TSX101_ADD': 'Thêm',
+        'TSX101_EXPORT': 'Xuất Excel',
+        'TSX101_REFRESH': 'Làm mới',
+        'TSX101_SEARCH': 'Tìm kiếm',
+        'TSX101_FILTER': 'Lọc',
+        'TSX101_CONFIRM': 'Xác nhận',
+        'TSX101_SUCCESS': 'Thành công',
+        'TSX101_REQUIRED': 'Bắt buộc',
+        'TSX101_INVALID': 'Không hợp lệ',
+        'TSX101_DEFAULT_GRAIN': 'Đơn vị thời gian mặc định',
+        'TSX101_DEFAULT_HORIZON': 'Tầm nhìn mặc định',
+        'TSX101_OPEN_MODE': 'Chế độ mở'
+    },
+    en: {
+        'TSX101_TITLE': 'TSX-101 — Default Metrics & Period Settings',
+        'TSX101_LOADING': 'Loading...',
+        'TSX101_ERROR': 'An error occurred',
+        'TSX101_NO_DATA': 'No data',
+        'TSX101_SAVE': 'Save',
+        'TSX101_CANCEL': 'Cancel',
+        'TSX101_DELETE': 'Delete',
+        'TSX101_EDIT': 'Edit',
+        'TSX101_ADD': 'Add',
+        'TSX101_EXPORT': 'Export Excel',
+        'TSX101_REFRESH': 'Refresh',
+        'TSX101_SEARCH': 'Search',
+        'TSX101_FILTER': 'Filter',
+        'TSX101_CONFIRM': 'Confirm',
+        'TSX101_SUCCESS': 'Success',
+        'TSX101_REQUIRED': 'Required',
+        'TSX101_INVALID': 'Invalid',
+        'TSX101_DEFAULT_GRAIN': 'Default Grain',
+        'TSX101_DEFAULT_HORIZON': 'Default Horizon',
+        'TSX101_OPEN_MODE': 'Open Mode'
+    }
+}
+export type I18nKey = keyof typeof i18n.vi
+
+export function t(key: I18nKey): string {
+    return i18n.vi[key] || key
+}
+
+export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
+export const toastMessage = ref('')
+export const toastType = ref<'success' | 'error'>('success')
+export const showToast = ref(false)
+
+export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
+    toastMessage.value = msg;
+    toastType.value = type;
+    showToast.value = true
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
+}
+
+export function fmtMoney(n: number) {
+    if (Math.abs(n) >= 1e9) return `${(n / 1e9).toFixed(1)} Tỷ`
+    if (Math.abs(n) >= 1e6) return `${(n / 1e6).toFixed(0)} M`
+    return new Intl.NumberFormat('vi-VN').format(n)
+}
+
+export const settings = ref({
+    defaultGrain: 'QUARTER',
+    defaultHorizonBack: 4,
+    openMode: 'LAST_CERTIFIED'
+})
+
+export async function loadData() {
+    screenState.value = 'LOADING'
+    await new Promise(r => setTimeout(r, 300))
+    screenState.value = 'LOADED'
+}
+
+export function onSave() {
+    showToastMsg(t('TSX101_SUCCESS'), 'success')
+}

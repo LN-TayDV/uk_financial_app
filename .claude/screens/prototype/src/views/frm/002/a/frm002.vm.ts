@@ -2,7 +2,7 @@
  * FRM002 — Formula Editor
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -95,20 +95,20 @@ export function t(key: string): string {
 }
 
 export const groups = ref([
-    { id: 'profitability', name: 'Khả năng sinh lời' },
-    { id: 'liquidity', name: 'Thanh khoản' },
-    { id: 'risk', name: 'Rủi ro & Vốn' },
-    { id: 'financials', name: 'BCTC & Ross' }
+    {id: 'profitability', name: 'Khả năng sinh lời'},
+    {id: 'liquidity', name: 'Thanh khoản'},
+    {id: 'risk', name: 'Rủi ro & Vốn'},
+    {id: 'financials', name: 'BCTC & Ross'}
 ])
 
 export const variables = ref([
-    { code: 'NI', name: 'Net Income', type: 'number' },
-    { code: 'Revenue', name: 'Doanh thu', type: 'number' },
-    { code: 'COGS', name: 'Giá vốn hàng bán', type: 'number' },
-    { code: 'Equity', name: 'Vốn chủ sở hữu', type: 'number' },
-    { code: 'TotalAssets', name: 'Tổng tài sản', type: 'number' },
-    { code: 'CurrentAssets', name: 'Tài sản ngắn hạn', type: 'number' },
-    { code: 'CurrentLiabilities', name: 'Nợ ngắn hạn', type: 'number' }
+    {code: 'NI', name: 'Net Income', type: 'number'},
+    {code: 'Revenue', name: 'Doanh thu', type: 'number'},
+    {code: 'COGS', name: 'Giá vốn hàng bán', type: 'number'},
+    {code: 'Equity', name: 'Vốn chủ sở hữu', type: 'number'},
+    {code: 'TotalAssets', name: 'Tổng tài sản', type: 'number'},
+    {code: 'CurrentAssets', name: 'Tài sản ngắn hạn', type: 'number'},
+    {code: 'CurrentLiabilities', name: 'Nợ ngắn hạn', type: 'number'}
 ])
 
 export const loading = ref(false)

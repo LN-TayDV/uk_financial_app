@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="SYS101" :title="t('SYS101_1')">
+    <screen-template :title="t('SYS101_1')" screen-id="SYS101">
         <div class="sys101">
             <!-- Alert banner -->
             <div class="sys101-alert" role="alert">
@@ -17,12 +17,12 @@
                             <span class="sys101-required">*</span>
                         </label>
                         <input
-                            class="sys101-form-input"
-                            type="text"
                             id="tenDoanhNghiep"
                             v-model="formData.tenDoanhNghiep"
+                            class="sys101-form-input"
                             maxlength="200"
                             required
+                            type="text"
                             @change="onFieldChange"
                         />
                         <span class="sys101-form-hint">{{ t('SYS101_22') }}</span>
@@ -34,13 +34,13 @@
                             <span class="sys101-required">*</span>
                         </label>
                         <input
-                            class="sys101-form-input"
-                            :class="{ 'sys101-form-input--error': errors.maSoThue }"
-                            type="text"
                             id="maSoThue"
                             v-model="formData.maSoThue"
+                            :class="{ 'sys101-form-input--error': errors.maSoThue }"
+                            class="sys101-form-input"
                             maxlength="13"
                             required
+                            type="text"
                             @change="onFieldChange"
                         />
                         <span class="sys101-form-hint">{{ t('SYS101_23') }}</span>
@@ -53,12 +53,12 @@
                             <span class="sys101-required">*</span>
                         </label>
                         <input
-                            class="sys101-form-input"
-                            type="text"
                             id="diaChiTruSo"
                             v-model="formData.diaChiTruSo"
+                            class="sys101-form-input"
                             maxlength="500"
                             required
+                            type="text"
                             @change="onFieldChange"
                         />
                     </div>
@@ -69,9 +69,9 @@
                             <span class="sys101-required">*</span>
                         </label>
                         <select
-                            class="sys101-form-select"
                             id="quanThanhPho"
                             v-model="formData.quanThanhPho"
+                            class="sys101-form-select"
                             required
                             @change="onFieldChange"
                         >
@@ -87,9 +87,9 @@
                             <span class="sys101-required">*</span>
                         </label>
                         <select
-                            class="sys101-form-select"
                             id="loaiHinhDN"
                             v-model="formData.loaiHinhDN"
+                            class="sys101-form-select"
                             required
                             @change="onFieldChange"
                         >
@@ -102,10 +102,10 @@
                     <div class="sys101-form-group">
                         <label class="sys101-form-label" for="soDkkd">{{ t('SYS101_12') }}</label>
                         <input
-                            class="sys101-form-input"
-                            type="text"
                             id="soDkkd"
                             v-model="formData.soDkkd"
+                            class="sys101-form-input"
+                            type="text"
                             @change="onFieldChange"
                         />
                         <span class="sys101-form-hint">{{ t('SYS101_24') }}</span>
@@ -117,12 +117,12 @@
                             <span class="sys101-badge sys101-badge--info">{{ t('SYS101_29') }}</span>
                         </label>
                         <input
-                            class="sys101-form-input"
-                            type="text"
                             id="maNganhKtqd"
                             v-model="formData.maNganhKtqd"
+                            class="sys101-form-input"
                             maxlength="5"
                             placeholder="46100"
+                            type="text"
                             @change="onFieldChange"
                         />
                         <span class="sys101-form-hint">{{ t('SYS101_25') }}</span>
@@ -140,9 +140,9 @@
                             <span class="sys101-required">*</span>
                         </label>
                         <select
-                            class="sys101-form-select"
                             id="cheDoKeToan"
                             v-model="formData.cheDoKeToan"
+                            class="sys101-form-select"
                             required
                             @change="onCheDoChange"
                         >
@@ -159,9 +159,9 @@
                             <span class="sys101-required">*</span>
                         </label>
                         <select
-                            class="sys101-form-select"
                             id="thangBatDau"
                             v-model="formData.thangBatDau"
+                            class="sys101-form-select"
                             required
                             @change="onFieldChange"
                         >
@@ -178,10 +178,10 @@
                             <span class="sys101-badge sys101-badge--info">{{ t('SYS101_30') }}</span>
                         </label>
                         <input
-                            class="sys101-form-input"
-                            type="date"
                             id="ngayNiemYet"
                             v-model="formData.ngayNiemYet"
+                            class="sys101-form-input"
+                            type="date"
                             @change="onFieldChange"
                         />
                         <span class="sys101-form-hint">{{ t('SYS101_28') }}</span>
@@ -196,11 +196,11 @@
                     <div class="sys101-form-group">
                         <label class="sys101-form-label" for="emailKtt">{{ t('SYS101_17') }}</label>
                         <input
-                            class="sys101-form-input"
-                            type="email"
                             id="emailKtt"
                             v-model="formData.emailKtt"
+                            class="sys101-form-input"
                             placeholder="ktt@company.vn"
+                            type="email"
                             @change="onFieldChange"
                         />
                     </div>
@@ -208,10 +208,10 @@
                     <div class="sys101-form-group">
                         <label class="sys101-form-label" for="dienThoai">{{ t('SYS101_18') }}</label>
                         <input
-                            class="sys101-form-input"
-                            type="tel"
                             id="dienThoai"
                             v-model="formData.dienThoai"
+                            class="sys101-form-input"
+                            type="tel"
                             @change="onFieldChange"
                         />
                     </div>
@@ -219,10 +219,10 @@
                     <div class="sys101-form-group sys101-form-group--span2">
                         <label class="sys101-form-label" for="daiDienPhapLuat">{{ t('SYS101_19') }}</label>
                         <input
-                            class="sys101-form-input"
-                            type="text"
                             id="daiDienPhapLuat"
                             v-model="formData.daiDienPhapLuat"
+                            class="sys101-form-input"
+                            type="text"
                             @change="onFieldChange"
                         />
                         <span class="sys101-form-hint">{{ t('SYS101_22') }}</span>
@@ -248,19 +248,21 @@
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    formData,
-    errors,
-    hasChanges,
-    quanThanhPhoOptions,
-    loaiHinhDNOptions,
     cheDoKeToanOptions,
-    thangBatDauOptions,
+    errors,
+    formData,
+    hasChanges,
     loadCompany,
+    loaiHinhDNOptions,
     onFieldChange,
     onSave,
+    quanThanhPhoOptions,
     restoreOriginal,
+    t,
+    thangBatDauOptions,
 } from './sys101.vm'
+import {onMounted} from 'vue'
+import {useRouter} from 'vue-router'
 
 const router = useRouter()
 
@@ -287,9 +289,6 @@ function handleCancel() {
         router.back()
     }
 }
-
-import { onMounted } from 'vue'
-import { useRouter } from 'vue-router'
 
 onMounted(() => {
     loadCompany()

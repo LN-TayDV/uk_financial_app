@@ -2,7 +2,7 @@
  * TAX001 — Tax Management
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -112,11 +112,66 @@ export interface TaxLot {
 }
 
 export const taxLots = ref<TaxLot[]>([
-    { id: '1', symbol: 'FPT', quantity: 1000, buyDate: '2025-01-15', buyPrice: 125000, market: 'HOSE', gainLoss: 11400000, term: 'long', wash: false, status: 'pending' },
-    { id: '2', symbol: 'VNM', quantity: 500, buyDate: '2026-03-20', buyPrice: 65000, market: 'HOSE', gainLoss: -650000, term: 'short', wash: false, status: 'pending' },
-    { id: '3', symbol: 'HPG', quantity: 2000, buyDate: '2025-06-10', buyPrice: 25000, market: 'HOSE', gainLoss: 4900000, term: 'long', wash: true, status: 'completed' },
-    { id: '4', symbol: 'SSI', quantity: 3000, buyDate: '2026-07-05', buyPrice: 28000, market: 'HOSE', gainLoss: 9600000, term: 'short', wash: false, status: 'pending' },
-    { id: '5', symbol: 'VCB', quantity: 200, buyDate: '2025-02-28', buyPrice: 82000, market: 'HOSE', gainLoss: 1500000, term: 'long', wash: false, status: 'completed' }
+    {
+        id: '1',
+        symbol: 'FPT',
+        quantity: 1000,
+        buyDate: '2025-01-15',
+        buyPrice: 125000,
+        market: 'HOSE',
+        gainLoss: 11400000,
+        term: 'long',
+        wash: false,
+        status: 'pending'
+    },
+    {
+        id: '2',
+        symbol: 'VNM',
+        quantity: 500,
+        buyDate: '2026-03-20',
+        buyPrice: 65000,
+        market: 'HOSE',
+        gainLoss: -650000,
+        term: 'short',
+        wash: false,
+        status: 'pending'
+    },
+    {
+        id: '3',
+        symbol: 'HPG',
+        quantity: 2000,
+        buyDate: '2025-06-10',
+        buyPrice: 25000,
+        market: 'HOSE',
+        gainLoss: 4900000,
+        term: 'long',
+        wash: true,
+        status: 'completed'
+    },
+    {
+        id: '4',
+        symbol: 'SSI',
+        quantity: 3000,
+        buyDate: '2026-07-05',
+        buyPrice: 28000,
+        market: 'HOSE',
+        gainLoss: 9600000,
+        term: 'short',
+        wash: false,
+        status: 'pending'
+    },
+    {
+        id: '5',
+        symbol: 'VCB',
+        quantity: 200,
+        buyDate: '2025-02-28',
+        buyPrice: 82000,
+        market: 'HOSE',
+        gainLoss: 1500000,
+        term: 'long',
+        wash: false,
+        status: 'completed'
+    }
 ])
 
 export const loading = ref(false)

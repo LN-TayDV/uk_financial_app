@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="SYS106" :title="t('SYS106_1')">
+    <screen-template :title="t('SYS106_1')" screen-id="SYS106">
         <div class="sys106">
             <!-- Breadcrumb -->
             <nav class="sys106-breadcrumb">
@@ -11,24 +11,24 @@
             </nav>
 
             <!-- Error Banner -->
-            <div class="sys106-error-banner" :class="{ visible: errorBannerVisible }">
+            <div :class="{ visible: errorBannerVisible }" class="sys106-error-banner">
                 <span class="sys106-error-banner__text">{{ errorText }}</span>
             </div>
 
             <!-- Z-CMD -->
             <div class="sys106-cmd-bar">
                 <button
+                    :disabled="!hasChanges"
                     class="sys106-btn sys106-btn--primary"
                     type="button"
-                    :disabled="!hasChanges"
                     @click="handleSave"
                 >
                     {{ t('SYS106_24') }}
                 </button>
                 <button
+                    :disabled="!hasChanges"
                     class="sys106-btn sys106-btn--outline"
                     type="button"
-                    :disabled="!hasChanges"
                     @click="handleCancel"
                 >
                     {{ t('SYS106_25') }}
@@ -45,7 +45,8 @@
                             <div class="sys106-form-row">
                                 <div class="sys106-form-group">
                                     <label class="sys106-form-label">{{ t('SYS106_6') }}</label>
-                                    <select class="sys106-form-select" v-model="formData.localeId" @change="onFieldChange">
+                                    <select v-model="formData.localeId" class="sys106-form-select"
+                                            @change="onFieldChange">
                                         <option value="vi-VN">vi-VN</option>
                                         <option value="en-US">en-US</option>
                                     </select>
@@ -71,7 +72,8 @@
                             <div class="sys106-form-row">
                                 <div class="sys106-form-group">
                                     <label class="sys106-form-label">{{ t('SYS106_12') }}</label>
-                                    <select class="sys106-form-select" v-model="formData.dateFormat.pattern" @change="onFieldChange">
+                                    <select v-model="formData.dateFormat.pattern" class="sys106-form-select"
+                                            @change="onFieldChange">
                                         <option value="dd/MM/yyyy">dd/MM/yyyy</option>
                                         <option value="MM/dd/yyyy">MM/dd/yyyy</option>
                                         <option value="yyyy-MM-dd">yyyy-MM-dd</option>
@@ -92,21 +94,23 @@
                             <div class="sys106-form-row">
                                 <div class="sys106-form-group">
                                     <label class="sys106-form-label">{{ t('SYS106_15') }}</label>
-                                    <select class="sys106-form-select" v-model="formData.decimalSeparator" @change="onFieldChange">
+                                    <select v-model="formData.decimalSeparator" class="sys106-form-select"
+                                            @change="onFieldChange">
                                         <option value=",">{{ t('SYS106_30') }}</option>
                                         <option value=".">{{ t('SYS106_31') }}</option>
                                     </select>
                                 </div>
                                 <div class="sys106-form-group">
                                     <label class="sys106-form-label">{{ t('SYS106_16') }}</label>
-                                    <select class="sys106-form-select" v-model="formData.thousandSeparator" @change="onFieldChange">
+                                    <select v-model="formData.thousandSeparator" class="sys106-form-select"
+                                            @change="onFieldChange">
                                         <option value=".">{{ t('SYS106_31') }}</option>
                                         <option value=",">{{ t('SYS106_30') }}</option>
                                         <option value=" ">{{ t('SYS106_32') }}</option>
                                     </select>
                                 </div>
                             </div>
-                            <div class="sys106-warning-message" :class="{ visible: separatorWarning }">
+                            <div :class="{ visible: separatorWarning }" class="sys106-warning-message">
                                 {{ t('SYS106_26') }}
                             </div>
                             <div class="sys106-form-row">
@@ -126,16 +130,17 @@
                                 <div class="sys106-form-group">
                                     <label class="sys106-form-label">{{ t('SYS106_19') }}</label>
                                     <input
-                                        class="sys106-form-input"
-                                        type="text"
                                         v-model="formData.currencySymbol"
+                                        class="sys106-form-input"
                                         maxlength="3"
+                                        type="text"
                                         @input="onFieldChange"
                                     />
                                 </div>
                                 <div class="sys106-form-group">
                                     <label class="sys106-form-label">{{ t('SYS106_20') }}</label>
-                                    <select class="sys106-form-select" v-model="formData.symbolPosition" @change="onFieldChange">
+                                    <select v-model="formData.symbolPosition" class="sys106-form-select"
+                                            @change="onFieldChange">
                                         <option value="before">{{ t('SYS106_33') }}</option>
                                         <option value="after">{{ t('SYS106_34') }}</option>
                                     </select>
@@ -144,7 +149,8 @@
                             <div class="sys106-form-row">
                                 <div class="sys106-form-group">
                                     <label class="sys106-form-label">{{ t('SYS106_21') }}</label>
-                                    <select class="sys106-form-select" v-model.number="formData.decimalPlaces" @change="onFieldChange">
+                                    <select v-model.number="formData.decimalPlaces" class="sys106-form-select"
+                                            @change="onFieldChange">
                                         <option :value="0">0</option>
                                         <option :value="2">2</option>
                                         <option :value="3">3</option>
@@ -155,7 +161,7 @@
                                     <div class="sys106-example-display">{{ currencyExample }}</div>
                                 </div>
                             </div>
-                            <div class="sys106-warning-message" :class="{ visible: symbolWarning }">
+                            <div :class="{ visible: symbolWarning }" class="sys106-warning-message">
                                 {{ t('SYS106_27') }}
                             </div>
                         </div>
@@ -187,33 +193,33 @@
             </div>
 
             <!-- Toast -->
-            <div class="sys106-toast" :class="{ visible: toastVisible }">{{ t('SYS106_28') }}</div>
+            <div :class="{ visible: toastVisible }" class="sys106-toast">{{ t('SYS106_28') }}</div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    formData,
-    hasChanges,
-    toastVisible,
+    cancel,
+    currencyExample,
+    dateExample,
     errorBannerVisible,
     errorText,
+    formData,
+    hasChanges,
+    loadLocale,
+    numberExample,
+    onFieldChange,
+    previewCurrency,
+    previewDate,
+    previewNumber,
+    save,
     separatorWarning,
     symbolWarning,
-    previewNumber,
-    previewDate,
-    previewCurrency,
-    dateExample,
-    numberExample,
-    currencyExample,
-    loadLocale,
-    onFieldChange,
-    save,
-    cancel,
+    t,
+    toastVisible,
 } from './sys106.vm'
 
 async function handleSave() {

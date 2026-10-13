@@ -2,7 +2,7 @@
  * CAS001 - Bảng điều khiển Dòng tiền
  * ViewModel
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -84,7 +84,10 @@ export const i18n = {
 }
 
 export type I18nKey = keyof typeof i18n.vi
-export function t(key: I18nKey): string { return i18n.vi[key] || key }
+
+export function t(key: I18nKey): string {
+    return i18n.vi[key] || key
+}
 
 export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
 export const totalBalance = ref(12500000000)
@@ -92,18 +95,31 @@ export const netCashFlow = ref(850000000)
 export const quickRatio = ref(1.45)
 export const cashRatio = ref(0.82)
 
-export interface BankAccount { id: string; name: string; balance: number; currency: string }
-export interface Transaction { id: string; date: string; description: string; inflow: number; outflow: number; balance: number }
+export interface BankAccount {
+    id: string;
+    name: string;
+    balance: number;
+    currency: string
+}
+
+export interface Transaction {
+    id: string;
+    date: string;
+    description: string;
+    inflow: number;
+    outflow: number;
+    balance: number
+}
 
 export const accounts = ref<BankAccount[]>([
-    { id: '1', name: 'Vietcombank', balance: 8500000000, currency: 'VND' },
-    { id: '2', name: 'Techcombank', balance: 4000000000, currency: 'VND' },
+    {id: '1', name: 'Vietcombank', balance: 8500000000, currency: 'VND'},
+    {id: '2', name: 'Techcombank', balance: 4000000000, currency: 'VND'},
 ])
 
 export const transactions = ref<Transaction[]>([
-    { id: '1', date: '2025-07-15', description: 'Thu bán hàng', inflow: 150000000, outflow: 0, balance: 8500000000 },
-    { id: '2', date: '2025-07-14', description: 'Thanh toán NCC', inflow: 0, outflow: 45000000, balance: 8350000000 },
-    { id: '3', date: '2025-07-13', description: 'Thu cổ tức', inflow: 320000000, outflow: 0, balance: 8395000000 },
+    {id: '1', date: '2025-07-15', description: 'Thu bán hàng', inflow: 150000000, outflow: 0, balance: 8500000000},
+    {id: '2', date: '2025-07-14', description: 'Thanh toán NCC', inflow: 0, outflow: 45000000, balance: 8350000000},
+    {id: '3', date: '2025-07-13', description: 'Thu cổ tức', inflow: 320000000, outflow: 0, balance: 8395000000},
 ])
 
 export const toastMessage = ref('')
@@ -111,12 +127,16 @@ export const toastType = ref<'success' | 'error'>('success')
 export const showToast = ref(false)
 
 export function fmtMoney(n: number) {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', minimumFractionDigits: 0 }).format(n)
+    return new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND', minimumFractionDigits: 0}).format(n)
 }
 
 export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg; toastType.value = type; showToast.value = true
-    setTimeout(() => { showToast.value = false }, 3000)
+    toastMessage.value = msg;
+    toastType.value = type;
+    showToast.value = true
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
 }
 
 export async function loadData() {
@@ -125,6 +145,15 @@ export async function loadData() {
     screenState.value = 'LOADED'
 }
 
-export function onRefresh() { loadData(); showToastMsg(`${t('CAS001_11')} ✓`, 'success') }
-export function onExport() { showToastMsg(`${t('CAS001_12')} — ${t('CAS001_30')}`, 'success') }
-export function onAdd() { showToastMsg(`${t('CAS001_4')} ✓`, 'success') }
+export function onRefresh() {
+    loadData();
+    showToastMsg(`${t('CAS001_11')} ✓`, 'success')
+}
+
+export function onExport() {
+    showToastMsg(`${t('CAS001_12')} — ${t('CAS001_30')}`, 'success')
+}
+
+export function onAdd() {
+    showToastMsg(`${t('CAS001_4')} ✓`, 'success')
+}

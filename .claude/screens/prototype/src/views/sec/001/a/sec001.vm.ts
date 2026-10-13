@@ -2,7 +2,7 @@
  * SEC001 — Securities Search
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {computed, ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -90,16 +90,106 @@ export interface Security {
 }
 
 export const allSecurities = ref<Security[]>([
-    { ticker: 'FPT', name: 'FPT Corporation', exchange: 'HOSE', price: 136400, change: 1.24, volume: 4820000, marketCap: 149000000000000, type: 'stock' },
-    { ticker: 'VNM', name: 'Vinamilk', exchange: 'HOSE', price: 63850, change: -0.45, volume: 2100000, marketCap: 55000000000000, type: 'stock' },
-    { ticker: 'E1VFVN30', name: 'ETF VN30', exchange: 'HOSE', price: 24275, change: 0.82, volume: 3200000, marketCap: 18000000000000, type: 'etf' },
-    { ticker: 'HPG', name: 'Hòa Phát Group', exchange: 'HOSE', price: 27450, change: 2.15, volume: 8900000, marketCap: 85000000000000, type: 'stock' },
-    { ticker: 'VCB', name: 'Vietcombank', exchange: 'HOSE', price: 89500, change: 0.33, volume: 1200000, marketCap: 520000000000000, type: 'stock' },
-    { ticker: 'MWG', name: 'Đầu tư Thế Giới Di Động', exchange: 'HOSE', price: 66100, change: -1.12, volume: 3400000, marketCap: 45000000000000, type: 'stock' },
-    { ticker: 'SSI', name: 'Chứng khoán SSI', exchange: 'HOSE', price: 31200, change: 0.65, volume: 5600000, marketCap: 32000000000000, type: 'stock' },
-    { ticker: 'VIC', name: 'Vingroup', exchange: 'HOSE', price: 184500, change: -0.78, volume: 1800000, marketCap: 420000000000000, type: 'stock' },
-    { ticker: 'TCB', name: 'Techcombank', exchange: 'HOSE', price: 42800, change: 1.45, volume: 4200000, marketCap: 310000000000000, type: 'stock' },
-    { ticker: 'ACB', name: 'Á Châu Bank', exchange: 'HOSE', price: 32400, change: 0.92, volume: 2800000, marketCap: 95000000000000, type: 'stock' }
+    {
+        ticker: 'FPT',
+        name: 'FPT Corporation',
+        exchange: 'HOSE',
+        price: 136400,
+        change: 1.24,
+        volume: 4820000,
+        marketCap: 149000000000000,
+        type: 'stock'
+    },
+    {
+        ticker: 'VNM',
+        name: 'Vinamilk',
+        exchange: 'HOSE',
+        price: 63850,
+        change: -0.45,
+        volume: 2100000,
+        marketCap: 55000000000000,
+        type: 'stock'
+    },
+    {
+        ticker: 'E1VFVN30',
+        name: 'ETF VN30',
+        exchange: 'HOSE',
+        price: 24275,
+        change: 0.82,
+        volume: 3200000,
+        marketCap: 18000000000000,
+        type: 'etf'
+    },
+    {
+        ticker: 'HPG',
+        name: 'Hòa Phát Group',
+        exchange: 'HOSE',
+        price: 27450,
+        change: 2.15,
+        volume: 8900000,
+        marketCap: 85000000000000,
+        type: 'stock'
+    },
+    {
+        ticker: 'VCB',
+        name: 'Vietcombank',
+        exchange: 'HOSE',
+        price: 89500,
+        change: 0.33,
+        volume: 1200000,
+        marketCap: 520000000000000,
+        type: 'stock'
+    },
+    {
+        ticker: 'MWG',
+        name: 'Đầu tư Thế Giới Di Động',
+        exchange: 'HOSE',
+        price: 66100,
+        change: -1.12,
+        volume: 3400000,
+        marketCap: 45000000000000,
+        type: 'stock'
+    },
+    {
+        ticker: 'SSI',
+        name: 'Chứng khoán SSI',
+        exchange: 'HOSE',
+        price: 31200,
+        change: 0.65,
+        volume: 5600000,
+        marketCap: 32000000000000,
+        type: 'stock'
+    },
+    {
+        ticker: 'VIC',
+        name: 'Vingroup',
+        exchange: 'HOSE',
+        price: 184500,
+        change: -0.78,
+        volume: 1800000,
+        marketCap: 420000000000000,
+        type: 'stock'
+    },
+    {
+        ticker: 'TCB',
+        name: 'Techcombank',
+        exchange: 'HOSE',
+        price: 42800,
+        change: 1.45,
+        volume: 4200000,
+        marketCap: 310000000000000,
+        type: 'stock'
+    },
+    {
+        ticker: 'ACB',
+        name: 'Á Châu Bank',
+        exchange: 'HOSE',
+        price: 32400,
+        change: 0.92,
+        volume: 2800000,
+        marketCap: 95000000000000,
+        type: 'stock'
+    }
 ])
 
 export const loading = ref(false)
@@ -115,8 +205,6 @@ export const results = computed(() => {
         return true
     })
 })
-
-import { computed } from 'vue'
 
 export async function loadData() {
     loading.value = true

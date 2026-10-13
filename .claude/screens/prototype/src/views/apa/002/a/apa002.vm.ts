@@ -2,7 +2,7 @@
  * APA002 - Accounts Payable & Aging
  * ViewModel
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -64,7 +64,10 @@ export const i18n = {
 }
 
 export type I18nKey = keyof typeof i18n.vi
-export function t(key: I18nKey): string { return i18n.vi[key] || key }
+
+export function t(key: I18nKey): string {
+    return i18n.vi[key] || key
+}
 
 export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
 export const totalAP = ref(156000000000)
@@ -72,19 +75,58 @@ export const avgDPO = ref(38)
 export const earlyPaySavings = ref(420000000)
 export const dueIn7Days = ref(8500000000)
 
-export interface APSupplierRow { supplier: string; contract: string; dueDate: string; amount: number; discountPct: number; savings: number; status: 'current' | 'overdue' | 'due-soon' }
-export interface APBucketRow { period: string; dpo: number; change: number; yoy: number; verified: boolean }
+export interface APSupplierRow {
+    supplier: string;
+    contract: string;
+    dueDate: string;
+    amount: number;
+    discountPct: number;
+    savings: number;
+    status: 'current' | 'overdue' | 'due-soon'
+}
+
+export interface APBucketRow {
+    period: string;
+    dpo: number;
+    change: number;
+    yoy: number;
+    verified: boolean
+}
 
 export const supplierRows = ref<APSupplierRow[]>([
-    { supplier: 'Nhà cung cấp A', contract: 'HD-001', dueDate: '2025-07-20', amount: 25000000, discountPct: 2.0, savings: 500000, status: 'due-soon' },
-    { supplier: 'Nhà cung cấp B', contract: 'HD-002', dueDate: '2025-07-25', amount: 15000000, discountPct: 1.5, savings: 225000, status: 'current' },
-    { supplier: 'Nhà cung cấp C', contract: 'HD-003', dueDate: '2025-07-10', amount: 12000000, discountPct: 0, savings: 0, status: 'overdue' },
+    {
+        supplier: 'Nhà cung cấp A',
+        contract: 'HD-001',
+        dueDate: '2025-07-20',
+        amount: 25000000,
+        discountPct: 2.0,
+        savings: 500000,
+        status: 'due-soon'
+    },
+    {
+        supplier: 'Nhà cung cấp B',
+        contract: 'HD-002',
+        dueDate: '2025-07-25',
+        amount: 15000000,
+        discountPct: 1.5,
+        savings: 225000,
+        status: 'current'
+    },
+    {
+        supplier: 'Nhà cung cấp C',
+        contract: 'HD-003',
+        dueDate: '2025-07-10',
+        amount: 12000000,
+        discountPct: 0,
+        savings: 0,
+        status: 'overdue'
+    },
 ])
 
 export const bucketRows = ref<APBucketRow[]>([
-    { period: '2025-Q2', dpo: 38, change: -2, yoy: -5.3, verified: true },
-    { period: '2025-Q1', dpo: 40, change: 3, yoy: -2.1, verified: true },
-    { period: '2024-Q4', dpo: 37, change: -4, yoy: -1.8, verified: true },
+    {period: '2025-Q2', dpo: 38, change: -2, yoy: -5.3, verified: true},
+    {period: '2025-Q1', dpo: 40, change: 3, yoy: -2.1, verified: true},
+    {period: '2024-Q4', dpo: 37, change: -4, yoy: -1.8, verified: true},
 ])
 
 export const toastMessage = ref('')
@@ -98,8 +140,12 @@ export function fmtMoney(n: number) {
 }
 
 export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg; toastType.value = type; showToast.value = true
-    setTimeout(() => { showToast.value = false }, 3000)
+    toastMessage.value = msg;
+    toastType.value = type;
+    showToast.value = true
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
 }
 
 export async function loadData() {
@@ -108,6 +154,15 @@ export async function loadData() {
     screenState.value = 'LOADED'
 }
 
-export function onExport() { showToastMsg(`${t('APA002_31')} ✓`, 'success') }
-export function onRefresh() { loadData(); showToastMsg(`${t('APA002_50')} ✓`, 'success') }
-export function onFilter() { showToastMsg(`${t('APA002_52')} ✓`, 'success') }
+export function onExport() {
+    showToastMsg(`${t('APA002_31')} ✓`, 'success')
+}
+
+export function onRefresh() {
+    loadData();
+    showToastMsg(`${t('APA002_50')} ✓`, 'success')
+}
+
+export function onFilter() {
+    showToastMsg(`${t('APA002_52')} ✓`, 'success')
+}

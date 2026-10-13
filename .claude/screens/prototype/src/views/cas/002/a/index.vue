@@ -1,11 +1,11 @@
 <template>
-    <screen-template screen-id="CAS002A" :title="t('CAS002_36')">
+    <screen-template :title="t('CAS002_36')" screen-id="CAS002A">
         <div class="cas002">
             <!-- Command Bar -->
             <div class="cmd-bar">
                 <div class="cmd-bar__title">{{ t('CAS002_36') }}</div>
                 <div class="cmd-bar__right">
-                    <select class="select" v-model="selectedPeriod">
+                    <select v-model="selectedPeriod" class="select">
                         <option value="2024-Q1">{{ t('CAS002_1') }}: 2024-Q1</option>
                         <option value="2024-Q2">{{ t('CAS002_1') }}: 2024-Q2</option>
                         <option value="2024-Q3">{{ t('CAS002_1') }}: 2024-Q3</option>
@@ -24,12 +24,14 @@
                 <button
                     v-for="s in scenarios"
                     :key="s.id"
-                    class="scenario-chip"
                     :class="{ 'scenario-chip--active': currentScenario.id === s.id, 'scenario-chip--live': s.status === 'live', 'scenario-chip--draft': s.status === 'draft' }"
+                    class="scenario-chip"
                     @click="selectScenario(s)"
                 >
                     {{ s.name }} ({{ s.version }})
-                    <span v-if="s.status === 'live'" class="alert-badge alert-badge--success">{{ t('CAS002_23') }}</span>
+                    <span v-if="s.status === 'live'" class="alert-badge alert-badge--success">{{
+                            t('CAS002_23')
+                        }}</span>
                     <span v-else class="alert-badge alert-badge--warning">{{ t('CAS002_24') }}</span>
                 </button>
             </div>
@@ -46,7 +48,9 @@
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-card__label">{{ t('CAS002_40') }}</div>
-                    <div class="kpi-card__value" :class="kpiData.netCashFlow >= 0 ? 'positive' : 'negative'">{{ fmtMoney(kpiData.netCashFlow) }}</div>
+                    <div :class="kpiData.netCashFlow >= 0 ? 'positive' : 'negative'" class="kpi-card__value">
+                        {{ fmtMoney(kpiData.netCashFlow) }}
+                    </div>
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-card__label">{{ t('CAS002_17') }}</div>
@@ -58,10 +62,18 @@
             <div class="card">
                 <div class="card__header">
                     <div class="tabs">
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'chart' }" @click="setActiveTab('chart')">{{ t('CAS002_10') }}</button>
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'summary' }" @click="setActiveTab('summary')">{{ t('CAS002_11') }}</button>
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'forecast' }" @click="setActiveTab('forecast')">{{ t('CAS002_12') }}</button>
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'actual' }" @click="setActiveTab('actual')">{{ t('CAS002_13') }}</button>
+                        <button :class="{ 'tab--active': activeTab === 'chart' }" class="tab"
+                                @click="setActiveTab('chart')">{{ t('CAS002_10') }}
+                        </button>
+                        <button :class="{ 'tab--active': activeTab === 'summary' }" class="tab"
+                                @click="setActiveTab('summary')">{{ t('CAS002_11') }}
+                        </button>
+                        <button :class="{ 'tab--active': activeTab === 'forecast' }" class="tab"
+                                @click="setActiveTab('forecast')">{{ t('CAS002_12') }}
+                        </button>
+                        <button :class="{ 'tab--active': activeTab === 'actual' }" class="tab"
+                                @click="setActiveTab('actual')">{{ t('CAS002_13') }}
+                        </button>
                     </div>
                     <div v-if="kpiData.maxDeficit < 0" class="alert-badge alert-badge--danger">
                         <span>&#9888;</span> {{ t('CAS002_32') }}
@@ -93,25 +105,26 @@
                     <div v-if="activeTab === 'summary'">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th>{{ t('CAS002_21') }}</th>
-                                    <th>{{ t('CAS002_2') }}</th>
-                                    <th>{{ t('CAS002_17') }}</th>
-                                    <th>{{ t('CAS002_20') }}</th>
-                                    <th>{{ t('CAS002_22') }}</th>
-                                </tr>
+                            <tr>
+                                <th>{{ t('CAS002_21') }}</th>
+                                <th>{{ t('CAS002_2') }}</th>
+                                <th>{{ t('CAS002_17') }}</th>
+                                <th>{{ t('CAS002_20') }}</th>
+                                <th>{{ t('CAS002_22') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="s in scenarios" :key="s.id">
-                                    <td>{{ s.version }}</td>
-                                    <td>{{ s.name }}</td>
-                                    <td class="num">{{ fmtMoney(kpiData.endingBalance) }}</td>
-                                    <td class="num">{{ fmtMoney(kpiData.safetyThreshold) }}</td>
-                                    <td>
-                                        <span v-if="s.status === 'live'" class="alert-badge alert-badge--success">{{ t('CAS002_23') }}</span>
-                                        <span v-else class="alert-badge alert-badge--warning">{{ t('CAS002_24') }}</span>
-                                    </td>
-                                </tr>
+                            <tr v-for="s in scenarios" :key="s.id">
+                                <td>{{ s.version }}</td>
+                                <td>{{ s.name }}</td>
+                                <td class="num">{{ fmtMoney(kpiData.endingBalance) }}</td>
+                                <td class="num">{{ fmtMoney(kpiData.safetyThreshold) }}</td>
+                                <td>
+                                    <span v-if="s.status === 'live'"
+                                          class="alert-badge alert-badge--success">{{ t('CAS002_23') }}</span>
+                                    <span v-else class="alert-badge alert-badge--warning">{{ t('CAS002_24') }}</span>
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -120,29 +133,38 @@
                     <div v-if="activeTab === 'forecast'">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th>{{ t('CAS002_37') }}</th>
-                                    <th class="num">{{ t('CAS002_38') }}</th>
-                                    <th class="num">{{ t('CAS002_39') }}</th>
-                                    <th class="num">{{ t('CAS002_40') }}</th>
-                                    <th class="num">{{ t('CAS002_41') }}</th>
-                                </tr>
+                            <tr>
+                                <th>{{ t('CAS002_37') }}</th>
+                                <th class="num">{{ t('CAS002_38') }}</th>
+                                <th class="num">{{ t('CAS002_39') }}</th>
+                                <th class="num">{{ t('CAS002_40') }}</th>
+                                <th class="num">{{ t('CAS002_41') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="row in forecastData" :key="row.week">
-                                    <td>{{ row.week }}</td>
-                                    <td class="num positive">{{ fmtMoney(row.inflow) }}</td>
-                                    <td class="num negative">{{ fmtMoney(row.outflow) }}</td>
-                                    <td class="num" :class="row.net >= 0 ? 'positive' : 'negative'">{{ fmtMoney(row.net) }}</td>
-                                    <td class="num">{{ fmtMoney(row.balance) }}</td>
-                                </tr>
-                                <tr class="total-row">
-                                    <td>{{ t('CAS002_43') }}</td>
-                                    <td class="num positive">{{ fmtMoney(forecastData.reduce((a, b) => a + b.inflow, 0)) }}</td>
-                                    <td class="num negative">{{ fmtMoney(forecastData.reduce((a, b) => a + b.outflow, 0)) }}</td>
-                                    <td class="num">{{ fmtMoney(forecastData.reduce((a, b) => a + b.net, 0)) }}</td>
-                                    <td></td>
-                                </tr>
+                            <tr v-for="row in forecastData" :key="row.week">
+                                <td>{{ row.week }}</td>
+                                <td class="num positive">{{ fmtMoney(row.inflow) }}</td>
+                                <td class="num negative">{{ fmtMoney(row.outflow) }}</td>
+                                <td :class="row.net >= 0 ? 'positive' : 'negative'" class="num">{{
+                                        fmtMoney(row.net)
+                                    }}
+                                </td>
+                                <td class="num">{{ fmtMoney(row.balance) }}</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td>{{ t('CAS002_43') }}</td>
+                                <td class="num positive">{{
+                                        fmtMoney(forecastData.reduce((a, b) => a + b.inflow, 0))
+                                    }}
+                                </td>
+                                <td class="num negative">{{
+                                        fmtMoney(forecastData.reduce((a, b) => a + b.outflow, 0))
+                                    }}
+                                </td>
+                                <td class="num">{{ fmtMoney(forecastData.reduce((a, b) => a + b.net, 0)) }}</td>
+                                <td></td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -151,26 +173,35 @@
                     <div v-if="activeTab === 'actual'">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th>{{ t('CAS002_42') }}</th>
-                                    <th class="num">{{ t('CAS002_38') }}</th>
-                                    <th class="num">{{ t('CAS002_39') }}</th>
-                                    <th class="num">{{ t('CAS002_40') }}</th>
-                                </tr>
+                            <tr>
+                                <th>{{ t('CAS002_42') }}</th>
+                                <th class="num">{{ t('CAS002_38') }}</th>
+                                <th class="num">{{ t('CAS002_39') }}</th>
+                                <th class="num">{{ t('CAS002_40') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="row in actualData" :key="row.month">
-                                    <td>{{ row.month }}</td>
-                                    <td class="num positive">{{ fmtMoney(row.inflow) }}</td>
-                                    <td class="num negative">{{ fmtMoney(row.outflow) }}</td>
-                                    <td class="num" :class="row.net >= 0 ? 'positive' : 'negative'">{{ fmtMoney(row.net) }}</td>
-                                </tr>
-                                <tr class="total-row">
-                                    <td>{{ t('CAS002_43') }}</td>
-                                    <td class="num positive">{{ fmtMoney(actualData.reduce((a, b) => a + b.inflow, 0)) }}</td>
-                                    <td class="num negative">{{ fmtMoney(actualData.reduce((a, b) => a + b.outflow, 0)) }}</td>
-                                    <td class="num">{{ fmtMoney(actualData.reduce((a, b) => a + b.net, 0)) }}</td>
-                                </tr>
+                            <tr v-for="row in actualData" :key="row.month">
+                                <td>{{ row.month }}</td>
+                                <td class="num positive">{{ fmtMoney(row.inflow) }}</td>
+                                <td class="num negative">{{ fmtMoney(row.outflow) }}</td>
+                                <td :class="row.net >= 0 ? 'positive' : 'negative'" class="num">{{
+                                        fmtMoney(row.net)
+                                    }}
+                                </td>
+                            </tr>
+                            <tr class="total-row">
+                                <td>{{ t('CAS002_43') }}</td>
+                                <td class="num positive">{{
+                                        fmtMoney(actualData.reduce((a, b) => a + b.inflow, 0))
+                                    }}
+                                </td>
+                                <td class="num negative">{{
+                                        fmtMoney(actualData.reduce((a, b) => a + b.outflow, 0))
+                                    }}
+                                </td>
+                                <td class="num">{{ fmtMoney(actualData.reduce((a, b) => a + b.net, 0)) }}</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -178,35 +209,38 @@
             </div>
 
             <!-- Toast -->
-            <div v-if="showToast" class="toast" :class="'toast--' + toastType">{{ toastMessage }}</div>
+            <div v-if="showToast" :class="'toast--' + toastType" class="toast">{{ toastMessage }}</div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    showToast,
-    toastMessage,
-    toastType,
     activeTab,
-    scenarios,
-    currentScenario,
-    selectedPeriod,
-    kpiData,
-    forecastData,
     actualData,
+    currentScenario,
     fmtMoney,
-    setActiveTab,
-    selectScenario,
+    forecastData,
+    kpiData,
+    loadData,
+    lockVersion,
     runForecast,
     saveVersion,
-    lockVersion,
-    loadData
+    scenarios,
+    selectedPeriod,
+    selectScenario,
+    setActiveTab,
+    showToast,
+    t,
+    toastMessage,
+    toastType
 } from './cas002.vm'
-onMounted(() => { loadData() })
+
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./cas002.style.css"></style>

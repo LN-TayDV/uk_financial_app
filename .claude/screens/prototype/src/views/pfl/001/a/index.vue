@@ -1,7 +1,7 @@
 <template>
-    <screen-template screen-id="PFL001" :title="t('PFL001_1')">
+    <screen-template :title="t('PFL001_1')" screen-id="PFL001">
         <!-- KPI Strip -->
-        <section class="kpi-strip" role="region" aria-live="polite">
+        <section aria-live="polite" class="kpi-strip" role="region">
             <div class="kpi-card">
                 <div class="kpi-card__label">{{ t('PFL001_10') }}</div>
                 <div class="kpi-card__value">{{ formatAUM(summary.totalAUM) }}</div>
@@ -10,7 +10,7 @@
             </div>
             <div class="kpi-card">
                 <div class="kpi-card__label">{{ t('PFL001_14') }}</div>
-                <div class="kpi-card__value" :class="summary.totalPL >= 0 ? 'amount--positive' : 'amount--negative'">
+                <div :class="summary.totalPL >= 0 ? 'amount--positive' : 'amount--negative'" class="kpi-card__value">
                     {{ summary.totalPL >= 0 ? '+' : '' }}{{ formatCurrency(summary.totalPL) }}
                 </div>
                 <div class="kpi-card__change kpi-card__change--positive">{{ t('PFL001_16') }}</div>
@@ -34,9 +34,9 @@
         <div class="search-bar" role="search">
             <input
                 v-model="searchQuery"
+                :placeholder="t('PFL001_27')"
                 class="search-input"
                 type="search"
-                :placeholder="t('PFL001_27')"
                 @input="filterPortfolios"
             />
             <select v-model="statusFilter" class="filter-select" @change="filterPortfolios">
@@ -55,49 +55,52 @@
             <div class="data-table-wrap">
                 <table class="data-table" role="grid">
                     <thead>
-                        <tr>
-                            <th scope="col">{{ t('PFL001_40') }}</th>
-                            <th scope="col" class="cell-right">{{ t('PFL001_41') }}</th>
-                            <th scope="col" class="cell-right">{{ t('PFL001_42') }}</th>
-                            <th scope="col" class="cell-right">{{ t('PFL001_43') }}</th>
-                            <th scope="col" class="cell-right">{{ t('PFL001_44') }}</th>
-                            <th scope="col" class="cell-center">{{ t('PFL001_45') }}</th>
-                            <th scope="col" class="cell-center">{{ t('PFL001_46') }}</th>
-                        </tr>
+                    <tr>
+                        <th scope="col">{{ t('PFL001_40') }}</th>
+                        <th class="cell-right" scope="col">{{ t('PFL001_41') }}</th>
+                        <th class="cell-right" scope="col">{{ t('PFL001_42') }}</th>
+                        <th class="cell-right" scope="col">{{ t('PFL001_43') }}</th>
+                        <th class="cell-right" scope="col">{{ t('PFL001_44') }}</th>
+                        <th class="cell-center" scope="col">{{ t('PFL001_45') }}</th>
+                        <th class="cell-center" scope="col">{{ t('PFL001_46') }}</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <tr
-                            v-for="p in filteredPortfolios"
-                            :key="p.id"
-                            @click="viewPortfolio(p)"
-                        >
-                            <td><strong class="symbol">{{ p.name }}</strong></td>
-                            <td class="cell-right">{{ formatCurrency(p.value) }}</td>
-                            <td class="cell-right" :class="p.pl >= 0 ? 'gain--positive' : 'gain--negative'">
-                                {{ p.pl >= 0 ? '+' : '' }}{{ formatCurrency(p.pl) }}
-                            </td>
-                            <td class="cell-right" :class="p.plPercent >= 0 ? 'gain--positive' : 'gain--negative'">
-                                {{ formatPercent(p.plPercent) }}
-                            </td>
-                            <td class="cell-right">{{ p.positions }}</td>
-                            <td class="cell-center">
-                                <span class="badge" :class="p.status === 'ACTIVE' ? 'badge--active' : 'badge--inactive'">
+                    <tr
+                        v-for="p in filteredPortfolios"
+                        :key="p.id"
+                        @click="viewPortfolio(p)"
+                    >
+                        <td><strong class="symbol">{{ p.name }}</strong></td>
+                        <td class="cell-right">{{ formatCurrency(p.value) }}</td>
+                        <td :class="p.pl >= 0 ? 'gain--positive' : 'gain--negative'" class="cell-right">
+                            {{ p.pl >= 0 ? '+' : '' }}{{ formatCurrency(p.pl) }}
+                        </td>
+                        <td :class="p.plPercent >= 0 ? 'gain--positive' : 'gain--negative'" class="cell-right">
+                            {{ formatPercent(p.plPercent) }}
+                        </td>
+                        <td class="cell-right">{{ p.positions }}</td>
+                        <td class="cell-center">
+                                <span :class="p.status === 'ACTIVE' ? 'badge--active' : 'badge--inactive'"
+                                      class="badge">
                                     {{ p.status === 'ACTIVE' ? t('PFL001_30') : t('PFL001_60') }}
                                 </span>
-                            </td>
-                            <td class="cell-center">
-                                <button class="action-btn" @click.stop="viewPortfolio(p)">{{ t('PFL001_50') }}</button>
-                                <button class="action-btn" @click.stop="editPortfolio(p)">{{ t('PFL001_51') }}</button>
-                                <button class="action-btn action-btn--danger" @click.stop="confirmDelete(p)">{{ t('PFL001_52') }}</button>
-                            </td>
-                        </tr>
+                        </td>
+                        <td class="cell-center">
+                            <button class="action-btn" @click.stop="viewPortfolio(p)">{{ t('PFL001_50') }}</button>
+                            <button class="action-btn" @click.stop="editPortfolio(p)">{{ t('PFL001_51') }}</button>
+                            <button class="action-btn action-btn--danger" @click.stop="confirmDelete(p)">
+                                {{ t('PFL001_52') }}
+                            </button>
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
         <!-- Create Modal -->
-        <div class="modal-overlay" :class="{ active: showCreateModal }" @click.self="closeCreateModal">
+        <div :class="{ active: showCreateModal }" class="modal-overlay" @click.self="closeCreateModal">
             <div class="modal">
                 <div class="modal__header">
                     <h2 class="modal__title">{{ t('PFL001_70') }}</h2>
@@ -106,11 +109,13 @@
                 <div class="modal__body">
                     <div class="form-group">
                         <label class="form-label required">{{ t('PFL001_71') }}</label>
-                        <input v-model="newPortfolio.name" class="form-input" type="text" :placeholder="t('PFL001_72')" />
+                        <input v-model="newPortfolio.name" :placeholder="t('PFL001_72')" class="form-input"
+                               type="text"/>
                     </div>
                     <div class="form-group">
                         <label class="form-label">{{ t('PFL001_73') }}</label>
-                        <textarea v-model="newPortfolio.description" class="form-textarea" :placeholder="t('PFL001_74')"></textarea>
+                        <textarea v-model="newPortfolio.description" :placeholder="t('PFL001_74')"
+                                  class="form-textarea"></textarea>
                     </div>
                     <div class="form-group">
                         <label class="form-label required">{{ t('PFL001_75') }}</label>
@@ -135,7 +140,7 @@
         </div>
 
         <!-- Delete Confirm Modal -->
-        <div class="modal-overlay modal--danger" :class="{ active: showDeleteModal }" @click.self="closeDeleteModal">
+        <div :class="{ active: showDeleteModal }" class="modal-overlay modal--danger" @click.self="closeDeleteModal">
             <div class="modal">
                 <div class="modal__header">
                     <h2 class="modal__title">{{ t('PFL001_92') }}</h2>
@@ -155,18 +160,28 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, reactive } from 'vue'
-import { useRouter } from 'vue-router'
+import {computed, reactive, ref} from 'vue'
+import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import './pfl001.style.css'
 import {
-    t,
-    getPortfolioList, getPortfolioSummary,
-    showCreateModal, showDeleteModal, deleteTarget,
-    openCreateModal, closeCreateModal, confirmDelete, closeDeleteModal, deletePortfolio,
+    closeCreateModal,
+    closeDeleteModal,
+    confirmDelete,
+    deletePortfolio,
+    deleteTarget,
     editPortfolio,
-    formatCurrency, formatPercent, formatAUM,
-    type Portfolio, type PortfolioSummary
+    formatAUM,
+    formatCurrency,
+    formatPercent,
+    getPortfolioList,
+    getPortfolioSummary,
+    openCreateModal,
+    type Portfolio,
+    type PortfolioSummary,
+    showCreateModal,
+    showDeleteModal,
+    t
 } from './pfl001.vm'
 
 const router = useRouter()
@@ -198,7 +213,7 @@ function filterPortfolios() {
 }
 
 function viewPortfolio(p: Portfolio) {
-    router.push({ name: 'PFL002', query: { id: p.id } })
+    router.push({name: 'PFL002', query: {id: p.id}})
 }
 
 function exportExcel() {

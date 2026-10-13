@@ -2,7 +2,7 @@
  * FRM102 — Formula Test Environment
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -73,11 +73,51 @@ export interface TestCase {
 }
 
 export const testCases = ref<TestCase[]>([
-    { id: '1', formulaCode: 'ROE', formulaName: 'Return on Equity', inputValues: { NI: 27360000000, Equity: 186000000000 }, expected: 14.71, actual: 14.71, status: 'pass' },
-    { id: '2', formulaCode: 'ROA', formulaName: 'Return on Assets', inputValues: { NI: 27360000000, TotalAssets: 312000000000 }, expected: 8.77, actual: 8.77, status: 'pass' },
-    { id: '3', formulaCode: 'GROSS_MARGIN', formulaName: 'Biên lợi nhuận gộp', inputValues: { Revenue: 156000000000, COGS: 98000000000 }, expected: 37.18, actual: 37.18, status: 'pass' },
-    { id: '4', formulaCode: 'CURRENT_RATIO', formulaName: 'Hệ số thanh toán', inputValues: { CurrentAssets: 185000000000, CurrentLiabilities: 100000000000 }, expected: 1.85, actual: null, status: 'pending' },
-    { id: '5', formulaCode: 'DSO', formulaName: 'Days Sales Outstanding', inputValues: { AR: 38000000000, Revenue: 156000000000 }, expected: 88.7, actual: null, status: 'pending' }
+    {
+        id: '1',
+        formulaCode: 'ROE',
+        formulaName: 'Return on Equity',
+        inputValues: {NI: 27360000000, Equity: 186000000000},
+        expected: 14.71,
+        actual: 14.71,
+        status: 'pass'
+    },
+    {
+        id: '2',
+        formulaCode: 'ROA',
+        formulaName: 'Return on Assets',
+        inputValues: {NI: 27360000000, TotalAssets: 312000000000},
+        expected: 8.77,
+        actual: 8.77,
+        status: 'pass'
+    },
+    {
+        id: '3',
+        formulaCode: 'GROSS_MARGIN',
+        formulaName: 'Biên lợi nhuận gộp',
+        inputValues: {Revenue: 156000000000, COGS: 98000000000},
+        expected: 37.18,
+        actual: 37.18,
+        status: 'pass'
+    },
+    {
+        id: '4',
+        formulaCode: 'CURRENT_RATIO',
+        formulaName: 'Hệ số thanh toán',
+        inputValues: {CurrentAssets: 185000000000, CurrentLiabilities: 100000000000},
+        expected: 1.85,
+        actual: null,
+        status: 'pending'
+    },
+    {
+        id: '5',
+        formulaCode: 'DSO',
+        formulaName: 'Days Sales Outstanding',
+        inputValues: {AR: 38000000000, Revenue: 156000000000},
+        expected: 88.7,
+        actual: null,
+        status: 'pending'
+    }
 ])
 
 export const loading = ref(false)

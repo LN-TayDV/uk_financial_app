@@ -6,7 +6,7 @@
  * ALGO-ORD08: StockSearchVM -> symbol autocomplete
  * ALGO-ORD09: OrderSummaryVM -> fee calculation
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============ Types ============
 export type OrderSide = 'BUY' | 'SELL'
@@ -116,24 +116,24 @@ export function t(key: I18nKey): string {
 
 // ============ Mock Data ============
 const ALL_STOCKS: Stock[] = [
-    { symbol: 'VNM', name: 'Vinamilk', price: 85000, change: '+0.59%' },
-    { symbol: 'FPT', name: 'FPT Corporation', price: 125000, change: '+1.2%' },
-    { symbol: 'VPB', name: 'VPBank', price: 45000, change: '-0.3%' },
-    { symbol: 'VIC', name: 'Vingroup', price: 42000, change: '+0.5%' },
-    { symbol: 'TCB', name: 'Techcombank', price: 35000, change: '+1.8%' },
-    { symbol: 'CTG', name: 'VietinBank', price: 28000, change: '-0.2%' },
+    {symbol: 'VNM', name: 'Vinamilk', price: 85000, change: '+0.59%'},
+    {symbol: 'FPT', name: 'FPT Corporation', price: 125000, change: '+1.2%'},
+    {symbol: 'VPB', name: 'VPBank', price: 45000, change: '-0.3%'},
+    {symbol: 'VIC', name: 'Vingroup', price: 42000, change: '+0.5%'},
+    {symbol: 'TCB', name: 'Techcombank', price: 35000, change: '+1.8%'},
+    {symbol: 'CTG', name: 'VietinBank', price: 28000, change: '-0.2%'},
 ]
 
 export const PORTFOLIOS = [
-    { value: 'PFL-MAIN', label: 'Danh mục chính' },
-    { value: 'PFL-LT', label: 'Danh mục dài hạn' },
-    { value: 'PFL-ST', label: 'Danh mục ngắn hạn' },
+    {value: 'PFL-MAIN', label: 'Danh mục chính'},
+    {value: 'PFL-LT', label: 'Danh mục dài hạn'},
+    {value: 'PFL-ST', label: 'Danh mục ngắn hạn'},
 ]
 
 export const portfolios = [
-    { value: 'PFL-MAIN', labelKey: 'ORD002B_15b' as I18nKey },
-    { value: 'PFL-LT', labelKey: 'ORD002B_15c' as I18nKey },
-    { value: 'PFL-ST', labelKey: 'ORD002B_15d' as I18nKey },
+    {value: 'PFL-MAIN', labelKey: 'ORD002B_15b' as I18nKey},
+    {value: 'PFL-LT', labelKey: 'ORD002B_15c' as I18nKey},
+    {value: 'PFL-ST', labelKey: 'ORD002B_15d' as I18nKey},
 ]
 
 // ============ State ============

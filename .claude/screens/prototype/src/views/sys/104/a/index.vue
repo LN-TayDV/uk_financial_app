@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="SYS104" :title="t('SYS104_1')">
+    <screen-template :title="t('SYS104_1')" screen-id="SYS104">
         <div class="sys104">
             <div class="sys104-card">
                 <div class="sys104-card__header">
@@ -10,30 +10,30 @@
                 </div>
                 <table class="sys104-perm-table">
                     <thead>
-                        <tr>
-                            <th>Màn hình</th>
-                            <th>KTT</th>
-                            <th>CFO</th>
-                            <th>GD</th>
-                            <th>QTV</th>
-                        </tr>
+                    <tr>
+                        <th>Màn hình</th>
+                        <th>KTT</th>
+                        <th>CFO</th>
+                        <th>GD</th>
+                        <th>QTV</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="row in permRows" :key="row.screen">
-                            <td>{{ row.screen }}</td>
-                            <td v-for="role in ROLES" :key="role">
-                                <div class="sys104-perm-cell">
-                                    <div
-                                        class="sys104-perm-icon"
-                                        :class="`sys104-perm-icon--${row.perms[role]}`"
-                                        @click="cyclePermission(row, role)"
-                                        :title="`${role}: ${row.perms[role]}`"
-                                    >
-                                        {{ getPermIcon(row.perms[role]) }}
-                                    </div>
+                    <tr v-for="row in permRows" :key="row.screen">
+                        <td>{{ row.screen }}</td>
+                        <td v-for="role in ROLES" :key="role">
+                            <div class="sys104-perm-cell">
+                                <div
+                                    :class="`sys104-perm-icon--${row.perms[role]}`"
+                                    :title="`${role}: ${row.perms[role]}`"
+                                    class="sys104-perm-icon"
+                                    @click="cyclePermission(row, role)"
+                                >
+                                    {{ getPermIcon(row.perms[role]) }}
                                 </div>
-                            </td>
-                        </tr>
+                            </div>
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
                 <div class="sys104-perm-table-footer">
@@ -54,18 +54,9 @@
 </template>
 
 <script lang="ts" setup>
-import { useRouter } from 'vue-router'
+import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {
-    t,
-    permRows,
-    ROLES,
-    hasChanges,
-    cyclePermission,
-    getPermIcon,
-    onSave,
-    restoreOriginal,
-} from './sys104.vm'
+import {cyclePermission, getPermIcon, hasChanges, onSave, permRows, restoreOriginal, ROLES, t,} from './sys104.vm'
 
 const router = useRouter()
 

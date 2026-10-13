@@ -2,7 +2,7 @@
  * SYS101 ViewModel — Doanh nghiệp & BCTC
  * ALGO-SYS101: CompanySettings, TaxRegimeChange, BusinessTypeSelect
  */
-import { ref, reactive } from 'vue'
+import {reactive, ref} from 'vue'
 
 // ============ Types ============
 export interface CompanySettings {
@@ -126,39 +126,39 @@ const defaultCompanyData: CompanySettings = {
 
 // ============ Options ============
 export const quanThanhPhoOptions = [
-    { value: 'HCM-Q1', label: 'TP. Hồ Chí Minh — Quận 1' },
-    { value: 'HCM-Q3', label: 'TP. Hồ Chí Minh — Quận 3' },
-    { value: 'HN-HB', label: 'TP. Hà Nội — Hoàn Kiếm' },
-    { value: 'DN-BS', label: 'TP. Đà Nẵng — Hải Châu' },
+    {value: 'HCM-Q1', label: 'TP. Hồ Chí Minh — Quận 1'},
+    {value: 'HCM-Q3', label: 'TP. Hồ Chí Minh — Quận 3'},
+    {value: 'HN-HB', label: 'TP. Hà Nội — Hoàn Kiếm'},
+    {value: 'DN-BS', label: 'TP. Đà Nẵng — Hải Châu'},
 ]
 
 export const loaiHinhDNOptions = [
-    { value: 'TNHH_2TV_PLUS', label: 'Công ty TNHH 2 thành viên trở lên' },
-    { value: 'TNHH_1TV', label: 'Công ty TNHH 1 thành viên' },
-    { value: 'CTCP', label: 'Công ty cổ phần' },
-    { value: 'DNNN', label: 'Doanh nghiệp nhà nước' },
-    { value: 'HOP_TAC', label: 'Hợp tác xã' },
-    { value: 'TAM', label: 'Doanh nghiệp tư nhân' },
-    { value: 'KHAC', label: 'Khác' },
+    {value: 'TNHH_2TV_PLUS', label: 'Công ty TNHH 2 thành viên trở lên'},
+    {value: 'TNHH_1TV', label: 'Công ty TNHH 1 thành viên'},
+    {value: 'CTCP', label: 'Công ty cổ phần'},
+    {value: 'DNNN', label: 'Doanh nghiệp nhà nước'},
+    {value: 'HOP_TAC', label: 'Hợp tác xã'},
+    {value: 'TAM', label: 'Doanh nghiệp tư nhân'},
+    {value: 'KHAC', label: 'Khác'},
 ]
 
 export const cheDoKeToanOptions = [
-    { value: 'TT_99_2025', label: 'TT 99/2025/TT-BTC (DN đại chúng từ 2025)' },
-    { value: 'TT_200_2014', label: 'TT 200/2014/TT-BTC (DN đại chúng trước 2025)' },
-    { value: 'TT_133_2016', label: 'TT 133/2016/TT-BTC (DN nhỏ, siêu nhỏ)' },
+    {value: 'TT_99_2025', label: 'TT 99/2025/TT-BTC (DN đại chúng từ 2025)'},
+    {value: 'TT_200_2014', label: 'TT 200/2014/TT-BTC (DN đại chúng trước 2025)'},
+    {value: 'TT_133_2016', label: 'TT 133/2016/TT-BTC (DN nhỏ, siêu nhỏ)'},
 ]
 
 export const thangBatDauOptions = [
-    { value: '1', label: 'Tháng 1' },
-    { value: '4', label: 'Tháng 4' },
-    { value: '7', label: 'Tháng 7' },
-    { value: '10', label: 'Tháng 10' },
+    {value: '1', label: 'Tháng 1'},
+    {value: '4', label: 'Tháng 4'},
+    {value: '7', label: 'Tháng 7'},
+    {value: '10', label: 'Tháng 10'},
 ]
 
 // ============ State ============
 export const state = ref<ScreenState>('INITIAL')
-export const formData = reactive<CompanySettings>({ ...defaultCompanyData })
-export const originalData = reactive<CompanySettings>({ ...defaultCompanyData })
+export const formData = reactive<CompanySettings>({...defaultCompanyData})
+export const originalData = reactive<CompanySettings>({...defaultCompanyData})
 export const errors = reactive<FormErrors>({})
 export const hasChanges = ref(false)
 export const cheDoKeToanOld = ref(defaultCompanyData.cheDoKeToan)

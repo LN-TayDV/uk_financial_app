@@ -5,29 +5,29 @@
  */
 
 .ord002 {
-    --uk-app-primary:        #2563eb;
-    --uk-app-primary-hover:  #1d4ed8;
-    --uk-app-success:        #16a34a;
-    --uk-app-success-bg:      #dcfce7;
-    --uk-app-danger:         #dc2626;
-    --uk-app-danger-bg:      #fee2e2;
-    --uk-app-warning:        #d97706;
-    --uk-app-warning-bg:     #fef3c7;
-    --uk-app-canvas:         #f8fafc;
-    --uk-app-surface:        #ffffff;
+    --uk-app-primary: #2563eb;
+    --uk-app-primary-hover: #1d4ed8;
+    --uk-app-success: #16a34a;
+    --uk-app-success-bg: #dcfce7;
+    --uk-app-danger: #dc2626;
+    --uk-app-danger-bg: #fee2e2;
+    --uk-app-warning: #d97706;
+    --uk-app-warning-bg: #fef3c7;
+    --uk-app-canvas: #f8fafc;
+    --uk-app-surface: #ffffff;
     --uk-app-surface-sunken: #f8fafc;
-    --uk-app-border:         #e2e8f0;
-    --uk-app-text:           #1e293b;
-    --uk-app-text-muted:     #64748b;
-    --uk-app-radius-lg:      12px;
-    --uk-app-radius-sm:      6px;
-    --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
-    --uk-app-gap-xs:         8px;
-    --uk-app-gap-sm:        12px;
-    --uk-app-gap:           16px;
-    --uk-app-gap-lg:        24px;
-    --uk-app-action-height:  40px;
-    --uk-app-card-pad:       16px;
+    --uk-app-border: #e2e8f0;
+    --uk-app-text: #1e293b;
+    --uk-app-text-muted: #64748b;
+    --uk-app-radius-lg: 12px;
+    --uk-app-radius-sm: 6px;
+    --uk-app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --uk-app-gap-xs: 8px;
+    --uk-app-gap-sm: 12px;
+    --uk-app-gap: 16px;
+    --uk-app-gap-lg: 24px;
+    --uk-app-action-height: 40px;
+    --uk-app-card-pad: 16px;
     font-size: 13px;
     line-height: 1.5;
 }

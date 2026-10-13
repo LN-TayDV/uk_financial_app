@@ -1,20 +1,20 @@
 <template>
     <screen-template
-        screen-id="ORD002"
-        :title="order.orderId + ' — ' + headerSubtitle"
         :subtitle="t('ORD002_1')"
+        :title="order.orderId + ' — ' + headerSubtitle"
+        screen-id="ORD002"
     >
-        <div class="ord002" role="main" :aria-label="t('ORD002_ARIA_APP')">
+        <div :aria-label="t('ORD002_ARIA_APP')" class="ord002" role="main">
             <!-- Header: back + order id/side + actions -->
             <header class="header" role="banner">
                 <div class="header__left">
                     <button class="back-btn" type="button" @click="goBack">{{ t('ORD002_2') }}</button>
                     <div class="header__info">
                         <span class="header__title">{{ order.orderId }}</span>
-                        <span class="header__subtitle" :class="sideClass">{{ headerSubtitle }}</span>
+                        <span :class="sideClass" class="header__subtitle">{{ headerSubtitle }}</span>
                     </div>
                 </div>
-                <div class="header__actions" :aria-label="t('ORD002_ARIA_TOOLBAR')">
+                <div :aria-label="t('ORD002_ARIA_TOOLBAR')" class="header__actions">
                     <button class="btn btn--primary" type="button" @click="newOrder()">{{ t('ORD002_5') }}</button>
                     <button class="btn btn--danger" type="button" @click="cancelOrder()">{{ t('ORD002_6') }}</button>
                 </div>
@@ -24,14 +24,14 @@
             <section class="status-card">
                 <div class="status-card__header">
                     <span class="status-card__label">{{ t('ORD002_7') }}</span>
-                    <span class="badge" :class="statusBadgeClass">{{ statusText }}</span>
+                    <span :class="statusBadgeClass" class="badge">{{ statusText }}</span>
                 </div>
                 <div class="status-card__progress">
                     <div class="progress-bar">
                         <div
-                            class="progress-bar__fill"
                             :class="{ 'progress-bar__fill--partial': progressPct < 100 }"
                             :style="{ width: progressPct + '%' }"
+                            class="progress-bar__fill"
                         ></div>
                     </div>
                     <span class="progress-text">{{ progressText }}</span>
@@ -48,7 +48,7 @@
                     </div>
                     <div class="detail-row">
                         <span class="detail-row__label">{{ t('ORD002_12') }}</span>
-                        <span class="detail-row__value" :class="sideClass">{{ sideText }}</span>
+                        <span :class="sideClass" class="detail-row__value">{{ sideText }}</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-row__label">{{ t('ORD002_13') }}</span>
@@ -98,23 +98,25 @@
             </div>
 
             <!-- Tabs: Details / Fills -->
-            <div class="tabs" role="tablist" :aria-label="t('ORD002_ARIA_TABS')">
+            <div :aria-label="t('ORD002_ARIA_TABS')" class="tabs" role="tablist">
                 <button
-                    class="tab"
-                    :class="{ active: activeTab === 'details' }"
-                    role="tab"
-                    type="button"
                     :aria-selected="activeTab === 'details'"
-                    @click="switchTab('details')"
-                >{{ t('ORD002_24') }}</button>
-                <button
+                    :class="{ active: activeTab === 'details' }"
                     class="tab"
-                    :class="{ active: activeTab === 'fills' }"
                     role="tab"
                     type="button"
+                    @click="switchTab('details')"
+                >{{ t('ORD002_24') }}
+                </button>
+                <button
                     :aria-selected="activeTab === 'fills'"
+                    :class="{ active: activeTab === 'fills' }"
+                    class="tab"
+                    role="tab"
+                    type="button"
                     @click="switchTab('fills')"
-                >{{ t('ORD002_25') }}</button>
+                >{{ t('ORD002_25') }}
+                </button>
             </div>
 
             <!-- Details tab -->
@@ -155,22 +157,22 @@
                     <div class="card__body">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th>{{ t('ORD002_32') }}</th>
-                                    <th>{{ t('ORD002_33') }}</th>
-                                    <th>{{ t('ORD002_34') }}</th>
-                                    <th>{{ t('ORD002_35') }}</th>
-                                    <th>{{ t('ORD002_36') }}</th>
-                                </tr>
+                            <tr>
+                                <th>{{ t('ORD002_32') }}</th>
+                                <th>{{ t('ORD002_33') }}</th>
+                                <th>{{ t('ORD002_34') }}</th>
+                                <th>{{ t('ORD002_35') }}</th>
+                                <th>{{ t('ORD002_36') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="f in fills" :key="f.time">
-                                    <td>{{ f.time }}</td>
-                                    <td>{{ fmtNum(f.price) }} đ</td>
-                                    <td>{{ f.quantity }}</td>
-                                    <td>{{ fmtNum(f.total) }} đ</td>
-                                    <td>{{ fmtNum(f.fee) }} đ</td>
-                                </tr>
+                            <tr v-for="f in fills" :key="f.time">
+                                <td>{{ f.time }}</td>
+                                <td>{{ fmtNum(f.price) }} đ</td>
+                                <td>{{ f.quantity }}</td>
+                                <td>{{ fmtNum(f.total) }} đ</td>
+                                <td>{{ fmtNum(f.fee) }} đ</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -181,32 +183,32 @@
 </template>
 
 <script lang="ts" setup>
-import { useRouter } from 'vue-router'
+import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    order,
+    activeTab,
+    cancelOrder,
     fills,
-    sideText,
-    sideClass,
+    fmtNum,
     headerSubtitle,
+    newOrder,
+    order,
     orderTypeText,
-    statusText,
-    statusBadgeClass,
     progressPct,
     progressText,
     remainingQty,
-    activeTab,
+    sideClass,
+    sideText,
+    statusBadgeClass,
+    statusText,
     switchTab,
-    newOrder,
-    cancelOrder,
-    fmtNum
+    t
 } from './ord002.vm'
 import './ord002.style.css'
 
 const router = useRouter()
 
 function goBack() {
-    router.push({ name: 'ORD001' })
+    router.push({name: 'ORD001'})
 }
 </script>

@@ -3,7 +3,7 @@
  * ViewModel — Logic & State
  * Data Source: .claude/screens/DAT/001/a/
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -87,19 +87,19 @@ export interface MatrixRow {
 // LAYER 3: MOCK DATA
 // ============================================================
 const packs = [
-    { id: 'B01-CDKT', name: 'B01 CDKT' },
-    { id: 'B02-KQKD', name: 'B02 KQHĐKD' },
-    { id: 'B03-LCTT', name: 'B03 LCTT' },
-    { id: 'B04-CSTT', name: 'B04 CSTT' },
-    { id: 'CASH-FLOW', name: 'Tiền mặt' },
-    { id: 'PORTFOLIO', name: 'Danh mục' }
+    {id: 'B01-CDKT', name: 'B01 CDKT'},
+    {id: 'B02-KQKD', name: 'B02 KQHĐKD'},
+    {id: 'B03-LCTT', name: 'B03 LCTT'},
+    {id: 'B04-CSTT', name: 'B04 CSTT'},
+    {id: 'CASH-FLOW', name: 'Tiền mặt'},
+    {id: 'PORTFOLIO', name: 'Danh mục'}
 ]
 
 export const sources = [
-    { id: 'EXCEL', name: 'Excel Import' },
-    { id: 'BANK-FEED', name: 'Bank Feed' },
-    { id: 'BROKER', name: 'Broker API' },
-    { id: 'MANUAL', name: 'Manual Entry' }
+    {id: 'EXCEL', name: 'Excel Import'},
+    {id: 'BANK-FEED', name: 'Bank Feed'},
+    {id: 'BROKER', name: 'Broker API'},
+    {id: 'MANUAL', name: 'Manual Entry'}
 ]
 
 const createCells = (): MatrixCell[] => {
@@ -113,16 +113,16 @@ const createCells = (): MatrixCell[] => {
 }
 
 export const periods = ref<PeriodData[]>([
-    { id: '2026-Q2', label: '2026-Q2', isCurrent: true, isDraft: true, coverage: 85, todoItems: 3 },
-    { id: '2026-Q1', label: '2026-Q1', isCurrent: false, isDraft: false, coverage: 100, todoItems: 0 },
-    { id: '2025-Q4', label: '2025-Q4', isCurrent: false, isDraft: false, coverage: 100, todoItems: 0 },
-    { id: '2025-Q3', label: '2025-Q3', isCurrent: false, isDraft: false, coverage: 95, todoItems: 1 }
+    {id: '2026-Q2', label: '2026-Q2', isCurrent: true, isDraft: true, coverage: 85, todoItems: 3},
+    {id: '2026-Q1', label: '2026-Q1', isCurrent: false, isDraft: false, coverage: 100, todoItems: 0},
+    {id: '2025-Q4', label: '2025-Q4', isCurrent: false, isDraft: false, coverage: 100, todoItems: 0},
+    {id: '2025-Q3', label: '2025-Q3', isCurrent: false, isDraft: false, coverage: 95, todoItems: 1}
 ])
 
 export const matrixRows = computed<MatrixRow[]>(() => {
     return packs.map(pack => {
-        const cells = createCells().map(cell => ({ ...cell, packId: pack.id }))
-        return { packId: pack.id, packName: pack.name, cells }
+        const cells = createCells().map(cell => ({...cell, packId: pack.id}))
+        return {packId: pack.id, packName: pack.name, cells}
     })
 })
 
@@ -179,22 +179,34 @@ export function selectPeriod(period: PeriodData) {
 // Helper
 export function getStatusColor(status: MatrixCell['status']): string {
     switch (status) {
-        case 'complete': return 'var(--success)'
-        case 'missing': return 'var(--danger)'
-        case 'stale': return 'var(--warning)'
-        case 'error': return 'var(--danger)'
-        case 'missing_period': return 'var(--text-light)'
-        default: return 'var(--border)'
+        case 'complete':
+            return 'var(--success)'
+        case 'missing':
+            return 'var(--danger)'
+        case 'stale':
+            return 'var(--warning)'
+        case 'error':
+            return 'var(--danger)'
+        case 'missing_period':
+            return 'var(--text-light)'
+        default:
+            return 'var(--border)'
     }
 }
 
 export function getStatusLabel(status: MatrixCell['status']): string {
     switch (status) {
-        case 'complete': return t('DAT001_7').split(' / ')[0]
-        case 'missing': return t('DAT001_7').split(' / ')[1]
-        case 'stale': return t('DAT001_7').split(' / ')[2]
-        case 'error': return t('DAT001_7').split(' / ')[3]
-        case 'missing_period': return t('DAT001_7').split(' / ')[4]
-        default: return status
+        case 'complete':
+            return t('DAT001_7').split(' / ')[0]
+        case 'missing':
+            return t('DAT001_7').split(' / ')[1]
+        case 'stale':
+            return t('DAT001_7').split(' / ')[2]
+        case 'error':
+            return t('DAT001_7').split(' / ')[3]
+        case 'missing_period':
+            return t('DAT001_7').split(' / ')[4]
+        default:
+            return status
     }
 }

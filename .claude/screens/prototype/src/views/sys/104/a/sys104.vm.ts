@@ -1,7 +1,7 @@
 /**
  * SYS104 ViewModel — Phân quyền màn hình
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 // ============ Types ============
 export type Role = 'KTT' | 'CFO' | 'GD' | 'QTV'
@@ -47,13 +47,13 @@ export function t(key: I18nKey): string {
 
 // ============ State ============
 const defaultPerms: ScreenRow[] = [
-    { screen: 'HOME', perms: { KTT: 'edit', CFO: 'edit', GD: 'view', QTV: 'edit' } },
-    { screen: 'CFO-*', perms: { KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-    { screen: 'FORM', perms: { KTT: 'edit', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-    { screen: 'CF-*', perms: { KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-    { screen: 'APAR-*', perms: { KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-    { screen: 'DATA-*', perms: { KTT: 'edit', CFO: 'edit', GD: 'none', QTV: 'edit' } },
-    { screen: 'SET-*', perms: { KTT: 'none', CFO: 'view', GD: 'none', QTV: 'edit' } },
+    {screen: 'HOME', perms: {KTT: 'edit', CFO: 'edit', GD: 'view', QTV: 'edit'}},
+    {screen: 'CFO-*', perms: {KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit'}},
+    {screen: 'FORM', perms: {KTT: 'edit', CFO: 'edit', GD: 'none', QTV: 'edit'}},
+    {screen: 'CF-*', perms: {KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit'}},
+    {screen: 'APAR-*', perms: {KTT: 'view', CFO: 'edit', GD: 'none', QTV: 'edit'}},
+    {screen: 'DATA-*', perms: {KTT: 'edit', CFO: 'edit', GD: 'none', QTV: 'edit'}},
+    {screen: 'SET-*', perms: {KTT: 'none', CFO: 'view', GD: 'none', QTV: 'edit'}},
 ]
 
 export const permRows = ref<ScreenRow[]>(JSON.parse(JSON.stringify(defaultPerms)))
@@ -71,9 +71,12 @@ export function cyclePermission(row: ScreenRow, role: Role) {
 
 export function getPermIcon(level: PermLevel): string {
     switch (level) {
-        case 'edit': return '●'
-        case 'view': return '○'
-        case 'none': return '✗'
+        case 'edit':
+            return '●'
+        case 'view':
+            return '○'
+        case 'none':
+            return '✗'
     }
 }
 

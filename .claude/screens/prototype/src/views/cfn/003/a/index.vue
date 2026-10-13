@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="CFN003A" :title="i18n.vi.screenName">
+    <screen-template :title="i18n.vi.screenName" screen-id="CFN003A">
         <div class="cfn003">
             <!-- Command Bar -->
             <div class="cmd-bar">
@@ -20,7 +20,7 @@
                     <div class="kpi-card__label">{{ i18n.vi.outflow }}</div>
                     <div class="kpi-card__value">{{ fmtMoney(kpiData.totalOutflow) }}</div>
                 </div>
-                <div class="kpi-card" :class="kpiData.netCashFlow >= 0 ? 'kpi-card--success' : 'kpi-card--danger'">
+                <div :class="kpiData.netCashFlow >= 0 ? 'kpi-card--success' : 'kpi-card--danger'" class="kpi-card">
                     <div class="kpi-card__label">{{ i18n.vi.netCashFlow }}</div>
                     <div class="kpi-card__value">{{ fmtMoney(kpiData.netCashFlow) }}</div>
                 </div>
@@ -34,9 +34,15 @@
             <div class="card">
                 <div class="card__header">
                     <div class="tabs">
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'summary' }" @click="setActiveTab('summary')">Tổng hợp</button>
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'bytype' }" @click="setActiveTab('bytype')">Theo loại hoạt động</button>
-                        <button class="tab" :class="{ 'tab--active': activeTab === 'history' }" @click="setActiveTab('history')">Lịch sử</button>
+                        <button :class="{ 'tab--active': activeTab === 'summary' }" class="tab"
+                                @click="setActiveTab('summary')">Tổng hợp
+                        </button>
+                        <button :class="{ 'tab--active': activeTab === 'bytype' }" class="tab"
+                                @click="setActiveTab('bytype')">Theo loại hoạt động
+                        </button>
+                        <button :class="{ 'tab--active': activeTab === 'history' }" class="tab"
+                                @click="setActiveTab('history')">Lịch sử
+                        </button>
                     </div>
                 </div>
                 <div class="card__body">
@@ -47,22 +53,29 @@
                         </div>
                         <table class="data-table" style="margin-top: 16px;">
                             <thead>
-                                <tr>
-                                    <th>Kỳ</th>
-                                    <th class="num">HĐKD</th>
-                                    <th class="num">HĐĐT</th>
-                                    <th class="num">HĐTC</th>
-                                    <th class="num">Net</th>
-                                </tr>
+                            <tr>
+                                <th>Kỳ</th>
+                                <th class="num">HĐKD</th>
+                                <th class="num">HĐĐT</th>
+                                <th class="num">HĐTC</th>
+                                <th class="num">Net</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="row in cashFlowHistory" :key="row.period">
-                                    <td>{{ row.period }}</td>
-                                    <td class="num positive">{{ fmtMoney(row.operating) }}</td>
-                                    <td class="num" :class="row.investing >= 0 ? 'positive' : 'negative'">{{ fmtMoney(row.investing) }}</td>
-                                    <td class="num" :class="row.financing >= 0 ? 'positive' : 'negative'">{{ fmtMoney(row.financing) }}</td>
-                                    <td class="num" :class="row.net >= 0 ? 'positive' : 'negative'">{{ fmtMoney(row.net) }}</td>
-                                </tr>
+                            <tr v-for="row in cashFlowHistory" :key="row.period">
+                                <td>{{ row.period }}</td>
+                                <td class="num positive">{{ fmtMoney(row.operating) }}</td>
+                                <td :class="row.investing >= 0 ? 'positive' : 'negative'" class="num">
+                                    {{ fmtMoney(row.investing) }}
+                                </td>
+                                <td :class="row.financing >= 0 ? 'positive' : 'negative'" class="num">
+                                    {{ fmtMoney(row.financing) }}
+                                </td>
+                                <td :class="row.net >= 0 ? 'positive' : 'negative'" class="num">{{
+                                        fmtMoney(row.net)
+                                    }}
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -122,22 +135,29 @@
                     <div v-if="activeTab === 'history'">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th>Kỳ</th>
-                                    <th class="num">{{ i18n.vi.operating }}</th>
-                                    <th class="num">{{ i18n.vi.investing }}</th>
-                                    <th class="num">{{ i18n.vi.financing }}</th>
-                                    <th class="num">{{ i18n.vi.netCashFlow }}</th>
-                                </tr>
+                            <tr>
+                                <th>Kỳ</th>
+                                <th class="num">{{ i18n.vi.operating }}</th>
+                                <th class="num">{{ i18n.vi.investing }}</th>
+                                <th class="num">{{ i18n.vi.financing }}</th>
+                                <th class="num">{{ i18n.vi.netCashFlow }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="row in cashFlowHistory" :key="row.period">
-                                    <td>{{ row.period }}</td>
-                                    <td class="num positive">{{ fmtMoney(row.operating) }}</td>
-                                    <td class="num" :class="row.investing >= 0 ? 'positive' : 'negative'">{{ fmtMoney(row.investing) }}</td>
-                                    <td class="num" :class="row.financing >= 0 ? 'positive' : 'negative'">{{ fmtMoney(row.financing) }}</td>
-                                    <td class="num" :class="row.net >= 0 ? 'positive' : 'negative'">{{ fmtMoney(row.net) }}</td>
-                                </tr>
+                            <tr v-for="row in cashFlowHistory" :key="row.period">
+                                <td>{{ row.period }}</td>
+                                <td class="num positive">{{ fmtMoney(row.operating) }}</td>
+                                <td :class="row.investing >= 0 ? 'positive' : 'negative'" class="num">
+                                    {{ fmtMoney(row.investing) }}
+                                </td>
+                                <td :class="row.financing >= 0 ? 'positive' : 'negative'" class="num">
+                                    {{ fmtMoney(row.financing) }}
+                                </td>
+                                <td :class="row.net >= 0 ? 'positive' : 'negative'" class="num">{{
+                                        fmtMoney(row.net)
+                                    }}
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -145,29 +165,32 @@
             </div>
 
             <!-- Toast -->
-            <div v-if="showToast" class="toast" :class="'toast--' + toastType">{{ toastMessage }}</div>
+            <div v-if="showToast" :class="'toast--' + toastType" class="toast">{{ toastMessage }}</div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    i18n,
-    showToast,
-    toastMessage,
-    toastType,
     activeTab,
-    kpiData,
     cashFlowByType,
     cashFlowHistory,
-    fmtMoney,
-    setActiveTab,
     exportExcel,
-    loadData
+    fmtMoney,
+    i18n,
+    kpiData,
+    loadData,
+    setActiveTab,
+    showToast,
+    toastMessage,
+    toastType
 } from './cfn003.vm'
-onMounted(() => { loadData() })
+
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./cfn003.style.css"></style>

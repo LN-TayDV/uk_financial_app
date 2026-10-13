@@ -1,10 +1,10 @@
 <template>
-    <div class="acc003-overlay" role="dialog" aria-modal="true" aria-labelledby="acc003-title" @keydown.esc="handleEsc">
+    <div aria-labelledby="acc003-title" aria-modal="true" class="acc003-overlay" role="dialog" @keydown.esc="handleEsc">
         <div class="acc003-modal">
             <!-- Z-DLG-HEADER -->
             <div class="acc003-modal__header">
-                <h2 class="acc003-modal__title" id="acc003-title">{{ t('ACC003_1') }}</h2>
-                <button class="acc003-modal__close" type="button" aria-label="Close" @click="handleClose">
+                <h2 id="acc003-title" class="acc003-modal__title">{{ t('ACC003_1') }}</h2>
+                <button aria-label="Close" class="acc003-modal__close" type="button" @click="handleClose">
                     <span aria-hidden="true">&#x2715;</span>
                 </button>
             </div>
@@ -18,19 +18,19 @@
                         <label class="acc003-form-label">{{ t('ACC003_2') }}</label>
                         <div class="acc003-radio-group" role="radiogroup">
                             <div class="acc003-radio-item">
-                                <input type="radio" id="format-pdf" value="PDF" v-model="selectedFormat" />
+                                <input id="format-pdf" v-model="selectedFormat" type="radio" value="PDF"/>
                                 <label for="format-pdf">{{ t('ACC003_3') }}</label>
                             </div>
                             <div class="acc003-radio-item">
-                                <input type="radio" id="format-excel" value="EXCEL" v-model="selectedFormat" />
+                                <input id="format-excel" v-model="selectedFormat" type="radio" value="EXCEL"/>
                                 <label for="format-excel">{{ t('ACC003_4') }}</label>
                             </div>
                             <div class="acc003-radio-item">
-                                <input type="radio" id="format-csv" value="CSV" v-model="selectedFormat" />
+                                <input id="format-csv" v-model="selectedFormat" type="radio" value="CSV"/>
                                 <label for="format-csv">{{ t('ACC003_5') }}</label>
                             </div>
                             <div class="acc003-radio-item">
-                                <input type="radio" id="format-json" value="JSON" v-model="selectedFormat" />
+                                <input id="format-json" v-model="selectedFormat" type="radio" value="JSON"/>
                                 <label for="format-json">{{ t('ACC003_6') }}</label>
                             </div>
                         </div>
@@ -41,19 +41,21 @@
                         <label class="acc003-form-label">{{ t('ACC003_7') }}</label>
                         <div class="acc003-date-range">
                             <div>
-                                <label class="acc003-form-label" style="font-size:11px;font-weight:500;color:var(--uk-app-text-muted);margin-bottom:4px;display:block">
+                                <label class="acc003-form-label"
+                                       style="font-size:11px;font-weight:500;color:var(--uk-app-text-muted);margin-bottom:4px;display:block">
                                     {{ t('ACC003_8') }}
                                 </label>
-                                <input type="date" class="acc003-date-input" v-model="dateFrom" @change="onDateChange" />
+                                <input v-model="dateFrom" class="acc003-date-input" type="date" @change="onDateChange"/>
                             </div>
                             <div>
-                                <label class="acc003-form-label" style="font-size:11px;font-weight:500;color:var(--uk-app-text-muted);margin-bottom:4px;display:block">
+                                <label class="acc003-form-label"
+                                       style="font-size:11px;font-weight:500;color:var(--uk-app-text-muted);margin-bottom:4px;display:block">
                                     {{ t('ACC003_9') }}
                                 </label>
-                                <input type="date" class="acc003-date-input" v-model="dateTo" @change="onDateChange" />
+                                <input v-model="dateTo" class="acc003-date-input" type="date" @change="onDateChange"/>
                             </div>
                         </div>
-                        <div class="acc003-date-error" :class="{ visible: dateError }">{{ t('ACC003_11') }}</div>
+                        <div :class="{ visible: dateError }" class="acc003-date-error">{{ t('ACC003_11') }}</div>
                     </div>
 
                     <!-- Record estimate -->
@@ -70,7 +72,7 @@
                 <div v-if="modalState === 'SUCCESS'" class="acc003-success">
                     <div class="acc003-success__icon">&#x2714;</div>
                     <div class="acc003-form-label">{{ t('ACC003_17') }}</div>
-                    <div class="acc003-file-info" v-if="exportResult">
+                    <div v-if="exportResult" class="acc003-file-info">
                         <div class="acc003-file-info__name">{{ exportResult.fileName }}</div>
                         <div class="acc003-file-info__meta">{{ exportResult.recordCount }} bản ghi</div>
                         <div class="acc003-expiry-notice">{{ t('ACC003_19') }}</div>
@@ -114,22 +116,22 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, onUnmounted } from 'vue'
+import {onMounted, onUnmounted} from 'vue'
 import {
-    t,
-    modalState,
-    selectedFormat,
+    close,
+    dateError,
     dateFrom,
     dateTo,
-    dateError,
-    recordEstimate,
-    exportResult,
-    errorMessage,
-    onDateChange,
-    startExport,
-    retry,
     downloadFile,
-    close,
+    errorMessage,
+    exportResult,
+    modalState,
+    onDateChange,
+    recordEstimate,
+    retry,
+    selectedFormat,
+    startExport,
+    t,
 } from './acc003.vm'
 
 const emit = defineEmits<{

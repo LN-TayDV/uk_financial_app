@@ -2,7 +2,7 @@
  * APA001 - Accounts Receivable & Aging
  * ViewModel
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -88,7 +88,10 @@ export const i18n = {
 }
 
 export type I18nKey = keyof typeof i18n.vi
-export function t(key: I18nKey): string { return i18n.vi[key] || key }
+
+export function t(key: I18nKey): string {
+    return i18n.vi[key] || key
+}
 
 export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
 export const totalAR = ref(285000000000)
@@ -96,19 +99,58 @@ export const overdueRate = ref(18.5)
 export const avgCollectionDays = ref(45)
 export const cashCycle = ref(72)
 
-export interface ARAgingRow { customer: string; invoice: string; issueDate: string; dueDate: string; outstanding: number; overdueDays: number; bucket: string }
-export interface DSORow { period: string; dso: number; change: number; yoy: number; certified: boolean }
+export interface ARAgingRow {
+    customer: string;
+    invoice: string;
+    issueDate: string;
+    dueDate: string;
+    outstanding: number;
+    overdueDays: number;
+    bucket: string
+}
+
+export interface DSORow {
+    period: string;
+    dso: number;
+    change: number;
+    yoy: number;
+    certified: boolean
+}
 
 export const agingRows = ref<ARAgingRow[]>([
-    { customer: 'Công ty A', invoice: 'HD-001', issueDate: '2025-06-01', dueDate: '2025-07-01', outstanding: 15000000, overdueDays: 15, bucket: '1-30' },
-    { customer: 'Công ty B', invoice: 'HD-002', issueDate: '2025-05-15', dueDate: '2025-06-15', outstanding: 8500000, overdueDays: 45, bucket: '31-60' },
-    { customer: 'Công ty C', invoice: 'HD-003', issueDate: '2025-04-01', dueDate: '2025-05-01', outstanding: 22000000, overdueDays: 80, bucket: '61-90' },
+    {
+        customer: 'Công ty A',
+        invoice: 'HD-001',
+        issueDate: '2025-06-01',
+        dueDate: '2025-07-01',
+        outstanding: 15000000,
+        overdueDays: 15,
+        bucket: '1-30'
+    },
+    {
+        customer: 'Công ty B',
+        invoice: 'HD-002',
+        issueDate: '2025-05-15',
+        dueDate: '2025-06-15',
+        outstanding: 8500000,
+        overdueDays: 45,
+        bucket: '31-60'
+    },
+    {
+        customer: 'Công ty C',
+        invoice: 'HD-003',
+        issueDate: '2025-04-01',
+        dueDate: '2025-05-01',
+        outstanding: 22000000,
+        overdueDays: 80,
+        bucket: '61-90'
+    },
 ])
 
 export const dsoRows = ref<DSORow[]>([
-    { period: '2025-Q2', dso: 45, change: -3, yoy: -8.2, certified: true },
-    { period: '2025-Q1', dso: 48, change: 2, yoy: -5.1, certified: true },
-    { period: '2024-Q4', dso: 46, change: -5, yoy: -3.4, certified: true },
+    {period: '2025-Q2', dso: 45, change: -3, yoy: -8.2, certified: true},
+    {period: '2025-Q1', dso: 48, change: 2, yoy: -5.1, certified: true},
+    {period: '2024-Q4', dso: 46, change: -5, yoy: -3.4, certified: true},
 ])
 
 export const toastMessage = ref('')
@@ -122,8 +164,12 @@ export function fmtMoney(n: number) {
 }
 
 export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg; toastType.value = type; showToast.value = true
-    setTimeout(() => { showToast.value = false }, 3000)
+    toastMessage.value = msg;
+    toastType.value = type;
+    showToast.value = true
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
 }
 
 export async function loadData() {
@@ -132,5 +178,10 @@ export async function loadData() {
     screenState.value = 'LOADED'
 }
 
-export function onExport() { showToastMsg(`${t('APA001_31')} ✓`, 'success') }
-export function onFilter() { showToastMsg(`${t('APA001_32')} ✓`, 'success') }
+export function onExport() {
+    showToastMsg(`${t('APA001_31')} ✓`, 'success')
+}
+
+export function onFilter() {
+    showToastMsg(`${t('APA001_32')} ✓`, 'success')
+}

@@ -1,0 +1,5 @@
+/* HOM001A - Home Screen Styles */
+.home {
+    min-height: calc(100vh - var(--header-height) - var(--workspace-tabs-height) - var(--footer-height));
+    background-color: var(--bg);
+}

@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="FRM002A" :title="t('FRM002_1')">
+    <screen-template :title="t('FRM002_1')" screen-id="FRM002A">
         <template #actions>
             <button class="btn btn--outline" @click="checkSyntax()">{{ t('FRM002_11') }}</button>
             <button class="btn btn--outline" @click="testRun()">{{ t('FRM002_20') }}</button>
@@ -17,17 +17,20 @@
                     <div class="grid-2">
                         <div class="form-group">
                             <label>{{ t('FRM002_3') }}</label>
-                            <input v-model="formData.name" type="text" placeholder="VD: ROE - Return on Equity" />
+                            <input v-model="formData.name" placeholder="VD: ROE - Return on Equity" type="text"/>
                         </div>
                         <div class="form-group">
                             <label>{{ t('FRM002_4') }}</label>
-                            <input v-model="formData.code" type="text" placeholder="VD: ROE" />
+                            <input v-model="formData.code" placeholder="VD: ROE" type="text"/>
                         </div>
                         <div class="form-group">
                             <label>{{ t('FRM002_5') }}</label>
                             <select v-model="formData.group">
                                 <option value="">-- Chọn nhóm --</option>
-                                <option v-for="group in groups" :key="group.id" :value="group.id">{{ group.name }}</option>
+                                <option v-for="group in groups" :key="group.id" :value="group.id">{{
+                                        group.name
+                                    }}
+                                </option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -51,9 +54,9 @@
                         <button
                             v-for="v in variables"
                             :key="v.code"
+                            :title="v.name"
                             class="var-chip"
                             @click="insertVariable(v.code)"
-                            :title="v.name"
                         >
                             { {{ v.code }} }
                         </button>
@@ -68,14 +71,17 @@
                 </div>
                 <div class="card__body">
                     <div class="form-group">
-                        <textarea v-model="formData.expression" :placeholder="t('FRM002_10') + '... (VD: {NI} / {Equity} * 100)'"></textarea>
+                        <textarea v-model="formData.expression"
+                                  :placeholder="t('FRM002_10') + '... (VD: {NI} / {Equity} * 100)'"></textarea>
                     </div>
                     <div v-if="formData.expression" class="expression-preview">
                         {{ formData.expression }}
                     </div>
                     <div v-if="syntaxValid !== null" class="syntax-status">
-                        <span class="syntax-status__icon" :class="syntaxValid ? 'syntax-status__icon--valid' : 'syntax-status__icon--invalid'"></span>
-                        <span class="syntax-status__text" :class="syntaxValid ? 'syntax-status__text--valid' : 'syntax-status__text--invalid'">
+                        <span :class="syntaxValid ? 'syntax-status__icon--valid' : 'syntax-status__icon--invalid'"
+                              class="syntax-status__icon"></span>
+                        <span :class="syntaxValid ? 'syntax-status__text--valid' : 'syntax-status__text--invalid'"
+                              class="syntax-status__text">
                             {{ syntaxValid ? t('FRM002_37') : t('FRM002_38') }}
                         </span>
                     </div>
@@ -89,7 +95,8 @@
                 </div>
                 <div class="card__body">
                     <div class="form-group">
-                        <textarea v-model="formData.description" :placeholder="t('FRM002_12') + '...'" style="min-height: 80px;"></textarea>
+                        <textarea v-model="formData.description" :placeholder="t('FRM002_12') + '...'"
+                                  style="min-height: 80px;"></textarea>
                     </div>
                 </div>
             </div>
@@ -98,20 +105,20 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    groups,
-    variables,
-    syntaxValid,
-    formData,
-    loadData,
-    insertVariable,
     checkSyntax,
-    saveDraft,
+    formData,
+    groups,
+    insertVariable,
+    loadData,
     saveAndActivate,
-    testRun
+    saveDraft,
+    syntaxValid,
+    t,
+    testRun,
+    variables
 } from './frm002.vm'
 
 onMounted(() => {

@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="SYS102" :title="t('SYS102_1')">
+    <screen-template :title="t('SYS102_1')" screen-id="SYS102">
         <div class="sys102">
             <div class="sys102-card">
                 <h2 class="sys102-card__title">{{ t('SYS102_2') }}</h2>
@@ -10,10 +10,10 @@
                         <span class="sys102-required">*</span>
                     </label>
                     <input
-                        class="sys102-form-input"
-                        type="number"
-                        step="0.1"
                         v-model.number="taxRate"
+                        class="sys102-form-input"
+                        step="0.1"
+                        type="number"
                         @change="onFieldChange"
                     />
                     <div class="sys102-form-hint">{{ t('SYS102_4') }}</div>
@@ -21,7 +21,7 @@
 
                 <div class="sys102-form-group">
                     <label class="sys102-form-label">{{ t('SYS102_5') }}</label>
-                    <select class="sys102-form-select" v-model="vatMethod" @change="onFieldChange">
+                    <select v-model="vatMethod" class="sys102-form-select" @change="onFieldChange">
                         <option value="deduction">{{ t('SYS102_7') }}</option>
                         <option value="direct">{{ t('SYS102_8') }}</option>
                     </select>
@@ -30,7 +30,7 @@
 
                 <div class="sys102-form-group">
                     <label class="sys102-form-label">{{ t('SYS102_9') }}</label>
-                    <select class="sys102-form-select" v-model="vatPeriod" @change="onFieldChange">
+                    <select v-model="vatPeriod" class="sys102-form-select" @change="onFieldChange">
                         <option value="monthly">{{ t('SYS102_10') }}</option>
                         <option value="quarterly">{{ t('SYS102_11') }}</option>
                     </select>
@@ -51,18 +51,9 @@
 </template>
 
 <script lang="ts" setup>
-import { useRouter } from 'vue-router'
+import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {
-    t,
-    taxRate,
-    vatMethod,
-    vatPeriod,
-    hasChanges,
-    onFieldChange,
-    onSave,
-    restoreOriginal,
-} from './sys102.vm'
+import {hasChanges, onFieldChange, onSave, restoreOriginal, t, taxRate, vatMethod, vatPeriod,} from './sys102.vm'
 
 const router = useRouter()
 

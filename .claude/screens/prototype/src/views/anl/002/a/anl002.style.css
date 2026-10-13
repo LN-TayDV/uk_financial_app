@@ -19,7 +19,7 @@
     --uk-app-text-muted: #64748b;
     --uk-app-radius-lg: 12px;
     --uk-app-radius-sm: 8px;
-    --uk-app-shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --uk-app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
     --uk-app-gap: 15px;
     --uk-app-gap-sm: 12px;
     --uk-app-gap-xs: 8px;
@@ -78,12 +78,33 @@
     font-family: inherit;
 }
 
-.anl002 .btn--primary { background: var(--uk-app-primary); color: #fff; }
-.anl002 .btn--primary:hover { background: var(--uk-app-primary-hover); }
-.anl002 .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
-.anl002 .btn--outline:hover { background: var(--uk-app-surface-sunken); }
-.anl002 .btn--success { background: var(--uk-app-success); color: #fff; }
-.anl002 .btn--success:hover { background: #15803d; }
+.anl002 .btn--primary {
+    background: var(--uk-app-primary);
+    color: #fff;
+}
+
+.anl002 .btn--primary:hover {
+    background: var(--uk-app-primary-hover);
+}
+
+.anl002 .btn--outline {
+    background: transparent;
+    border: 1px solid var(--uk-app-border);
+    color: var(--uk-app-text);
+}
+
+.anl002 .btn--outline:hover {
+    background: var(--uk-app-surface-sunken);
+}
+
+.anl002 .btn--success {
+    background: var(--uk-app-success);
+    color: #fff;
+}
+
+.anl002 .btn--success:hover {
+    background: #15803d;
+}
 
 /* Portfolio bar */
 .anl002 .portfolio-bar {
@@ -145,8 +166,13 @@
     font-family: 'Noto Sans Mono', monospace;
 }
 
-.anl002 .kpi-card__value--warning { color: var(--uk-app-warning); }
-.anl002 .kpi-card__value--neutral { color: var(--uk-app-text); }
+.anl002 .kpi-card__value--warning {
+    color: var(--uk-app-warning);
+}
+
+.anl002 .kpi-card__value--neutral {
+    color: var(--uk-app-text);
+}
 
 /* Error Banner */
 .anl002 .error-banner {
@@ -188,7 +214,9 @@
     transition: all 0.15s;
 }
 
-.anl002 .step:hover { background: var(--uk-app-surface-sunken); }
+.anl002 .step:hover {
+    background: var(--uk-app-surface-sunken);
+}
 
 .anl002 .step--active {
     color: var(--uk-app-primary);
@@ -289,8 +317,13 @@
     border-bottom: 1px solid var(--uk-app-border);
 }
 
-.anl002 .data-table tr:last-child td { border-bottom: none; }
-.anl002 .data-table tr:hover td { background: var(--uk-app-surface-sunken); }
+.anl002 .data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.anl002 .data-table tr:hover td {
+    background: var(--uk-app-surface-sunken);
+}
 
 /* Drift Bar */
 .anl002 .drift-bar {
@@ -313,8 +346,13 @@
     border-radius: 3px;
 }
 
-.anl002 .drift-bar__fill--over { background: var(--uk-app-danger); }
-.anl002 .drift-bar__fill--under { background: var(--uk-app-warning); }
+.anl002 .drift-bar__fill--over {
+    background: var(--uk-app-danger);
+}
+
+.anl002 .drift-bar__fill--under {
+    background: var(--uk-app-warning);
+}
 
 .anl002 .drift-value {
     font-size: 12px;
@@ -323,8 +361,13 @@
     min-width: 40px;
 }
 
-.anl002 .drift-value--positive { color: var(--uk-app-danger); }
-.anl002 .drift-value--negative { color: var(--uk-app-warning); }
+.anl002 .drift-value--positive {
+    color: var(--uk-app-danger);
+}
+
+.anl002 .drift-value--negative {
+    color: var(--uk-app-warning);
+}
 
 /* Badge */
 .anl002 .badge {
@@ -335,11 +378,30 @@
     font-weight: 600;
 }
 
-.anl002 .badge--over { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
-.anl002 .badge--under { background: var(--uk-app-warning-bg); color: var(--uk-app-warning); }
-.anl002 .badge--ok { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
-.anl002 .badge--buy { background: var(--uk-app-success-bg); color: var(--uk-app-success); }
-.anl002 .badge--sell { background: var(--uk-app-danger-bg); color: var(--uk-app-danger); }
+.anl002 .badge--over {
+    background: var(--uk-app-danger-bg);
+    color: var(--uk-app-danger);
+}
+
+.anl002 .badge--under {
+    background: var(--uk-app-warning-bg);
+    color: var(--uk-app-warning);
+}
+
+.anl002 .badge--ok {
+    background: var(--uk-app-success-bg);
+    color: var(--uk-app-success);
+}
+
+.anl002 .badge--buy {
+    background: var(--uk-app-success-bg);
+    color: var(--uk-app-success);
+}
+
+.anl002 .badge--sell {
+    background: var(--uk-app-danger-bg);
+    color: var(--uk-app-danger);
+}
 
 /* Confirm Panel */
 .anl002 .confirm-panel {
@@ -391,29 +453,46 @@
     border-radius: 8px;
     font-size: 13px;
     z-index: 9999;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     animation: anl002FadeIn 0.3s;
     color: #fff;
 }
 
-.anl002 .toast--success { background: var(--uk-app-success); }
-.anl002 .toast--error { background: var(--uk-app-danger); }
+.anl002 .toast--success {
+    background: var(--uk-app-success);
+}
+
+.anl002 .toast--error {
+    background: var(--uk-app-danger);
+}
 
 @keyframes anl002FadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Loading */
-.anl002 .is-loading { opacity: 0.6; pointer-events: none; }
+.anl002 .is-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
 .anl002 .skeleton-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(255,255,255,0.7);
+    background: rgba(255, 255, 255, 0.7);
     z-index: 1;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-    .anl002 .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .anl002 .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }

@@ -12,7 +12,7 @@
  * Invariants:
  *   INV-TXN-V-004: balanceBefore + netAmount === balanceAfter (reconciliation)
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -215,10 +215,13 @@ export const typeBadgeClass = computed(() =>
 export const statusText = computed(() => t('TRANSACTION_STATUS.' + tx.value.status))
 export const statusBadgeClass = computed(() => {
     switch (tx.value.status) {
-        case 'COMPLETED': return 'badge--completed'
+        case 'COMPLETED':
+            return 'badge--completed'
         case 'PENDING':
-        case 'PROCESSING': return 'badge--pending'
-        default: return 'badge--failed'
+        case 'PROCESSING':
+            return 'badge--pending'
+        default:
+            return 'badge--failed'
     }
 })
 

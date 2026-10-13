@@ -2,7 +2,7 @@
  * FRM001 — Formula Library
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -85,14 +85,94 @@ export interface Formula {
 }
 
 export const formulas = ref<Formula[]>([
-    { id: '1', code: 'ROE', name: 'Return on Equity', group: 'Khả năng sinh lời', status: 'active', version: '1.2', expression: 'NI / Equity', inputs: ['NI', 'Equity'], exampleValue: 14.71 },
-    { id: '2', code: 'ROA', name: 'Return on Assets', group: 'Khả năng sinh lời', status: 'active', version: '1.1', expression: 'NI / TotalAssets', inputs: ['NI', 'TotalAssets'], exampleValue: 8.77 },
-    { id: '3', code: 'GROSS_MARGIN', name: 'Biên lợi nhuận gộp', group: 'Khả năng sinh lời', status: 'active', version: '1.0', expression: '(Revenue - COGS) / Revenue', inputs: ['Revenue', 'COGS'], exampleValue: 37.18 },
-    { id: '4', code: 'CURRENT_RATIO', name: 'Hệ số thanh toán ngắn hạn', group: 'Thanh khoản', status: 'active', version: '1.0', expression: 'CurrentAssets / CurrentLiabilities', inputs: ['CurrentAssets', 'CurrentLiabilities'], exampleValue: 1.85 },
-    { id: '5', code: 'QUICK_RATIO', name: 'Hệ số thanh toán nhanh', group: 'Thanh khoản', status: 'draft', version: '0.9', expression: '(CurrentAssets - Inventory) / CurrentLiabilities', inputs: ['CurrentAssets', 'Inventory', 'CurrentLiabilities'], exampleValue: 1.42 },
-    { id: '6', code: 'DSO', name: 'Days Sales Outstanding', group: 'Thanh khoản', status: 'active', version: '1.0', expression: 'AR / Revenue * 90', inputs: ['AR', 'Revenue'], exampleValue: 88.7 },
-    { id: '7', code: 'DEBT_RATIO', name: 'Hệ số nợ', group: 'Rủi ro & Vốn', status: 'active', version: '1.0', expression: 'TotalDebt / TotalAssets', inputs: ['TotalDebt', 'TotalAssets'], exampleValue: 0.45 },
-    { id: '8', code: 'EQUITY_MULTIPLIER', name: 'Đòn bẩy tài chính', group: 'Rủi ro & Vốn', status: 'active', version: '1.0', expression: 'TotalAssets / Equity', inputs: ['TotalAssets', 'Equity'], exampleValue: 1.82 }
+    {
+        id: '1',
+        code: 'ROE',
+        name: 'Return on Equity',
+        group: 'Khả năng sinh lời',
+        status: 'active',
+        version: '1.2',
+        expression: 'NI / Equity',
+        inputs: ['NI', 'Equity'],
+        exampleValue: 14.71
+    },
+    {
+        id: '2',
+        code: 'ROA',
+        name: 'Return on Assets',
+        group: 'Khả năng sinh lời',
+        status: 'active',
+        version: '1.1',
+        expression: 'NI / TotalAssets',
+        inputs: ['NI', 'TotalAssets'],
+        exampleValue: 8.77
+    },
+    {
+        id: '3',
+        code: 'GROSS_MARGIN',
+        name: 'Biên lợi nhuận gộp',
+        group: 'Khả năng sinh lời',
+        status: 'active',
+        version: '1.0',
+        expression: '(Revenue - COGS) / Revenue',
+        inputs: ['Revenue', 'COGS'],
+        exampleValue: 37.18
+    },
+    {
+        id: '4',
+        code: 'CURRENT_RATIO',
+        name: 'Hệ số thanh toán ngắn hạn',
+        group: 'Thanh khoản',
+        status: 'active',
+        version: '1.0',
+        expression: 'CurrentAssets / CurrentLiabilities',
+        inputs: ['CurrentAssets', 'CurrentLiabilities'],
+        exampleValue: 1.85
+    },
+    {
+        id: '5',
+        code: 'QUICK_RATIO',
+        name: 'Hệ số thanh toán nhanh',
+        group: 'Thanh khoản',
+        status: 'draft',
+        version: '0.9',
+        expression: '(CurrentAssets - Inventory) / CurrentLiabilities',
+        inputs: ['CurrentAssets', 'Inventory', 'CurrentLiabilities'],
+        exampleValue: 1.42
+    },
+    {
+        id: '6',
+        code: 'DSO',
+        name: 'Days Sales Outstanding',
+        group: 'Thanh khoản',
+        status: 'active',
+        version: '1.0',
+        expression: 'AR / Revenue * 90',
+        inputs: ['AR', 'Revenue'],
+        exampleValue: 88.7
+    },
+    {
+        id: '7',
+        code: 'DEBT_RATIO',
+        name: 'Hệ số nợ',
+        group: 'Rủi ro & Vốn',
+        status: 'active',
+        version: '1.0',
+        expression: 'TotalDebt / TotalAssets',
+        inputs: ['TotalDebt', 'TotalAssets'],
+        exampleValue: 0.45
+    },
+    {
+        id: '8',
+        code: 'EQUITY_MULTIPLIER',
+        name: 'Đòn bẩy tài chính',
+        group: 'Rủi ro & Vốn',
+        status: 'active',
+        version: '1.0',
+        expression: 'TotalAssets / Equity',
+        inputs: ['TotalAssets', 'Equity'],
+        exampleValue: 1.82
+    }
 ])
 
 export const groups = ref(['Khả năng sinh lời', 'Thanh khoản', 'Rủi ro & Vốn', 'BCTC & Ross'])

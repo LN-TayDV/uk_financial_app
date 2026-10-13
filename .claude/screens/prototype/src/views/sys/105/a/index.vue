@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="SYS105" :title="t('SYS105_2')">
+    <screen-template :title="t('SYS105_2')" screen-id="SYS105">
         <div class="sys105">
             <div class="sys105-header">
                 <div>
@@ -7,7 +7,7 @@
                     <div class="sys105-header__meta">{{ t('SYS105_2') }}</div>
                 </div>
                 <div class="sys105-header-actions">
-                    <span class="sys105-status" :class="`sys105-status--${status}`">{{ t('SYS105_5') }}</span>
+                    <span :class="`sys105-status--${status}`" class="sys105-status">{{ t('SYS105_5') }}</span>
                     <button class="sys105-btn sys105-btn--outline">{{ t('SYS105_3') }}</button>
                     <button class="sys105-btn sys105-btn--primary">{{ t('SYS105_4') }}</button>
                 </div>
@@ -16,20 +16,20 @@
             <div class="sys105-wire-block">
                 <div class="sys105-wire-block__label">Wire — SPEC §4</div>
                 <div class="sys105-wire-block__content">-- Kỳ phân tích & báo cáo
-----------------------------------------------------------
-- Kỳ hiện tại *:
-<mark>{{ currentPeriod }}</mark>
-Trạng thái:
-<mark>{{ status === 'draft' ? 'Có BCTC / Thiếu / Stale' : 'Sẵn sàng' }}</mark>
-(readonly) -
-- Hạn nộp BCTC năm (nhắc lịch, tuỳ chọn):
-<mark>{{ deadline || '__/__/____' }}</mark>
--
--
-<mark>Lưu</mark>
-<mark>Hủy</mark>
--
-------------------------------------------------------------------------------------
+                    ----------------------------------------------------------
+                    - Kỳ hiện tại *:
+                    <mark>{{ currentPeriod }}</mark>
+                    Trạng thái:
+                    <mark>{{ status === 'draft' ? 'Có BCTC / Thiếu / Stale' : 'Sẵn sàng' }}</mark>
+                    (readonly) -
+                    - Hạn nộp BCTC năm (nhắc lịch, tuỳ chọn):
+                    <mark>{{ deadline || '__/__/____' }}</mark>
+                    -
+                    -
+                    <mark>Lưu</mark>
+                    <mark>Hủy</mark>
+                    -
+                    ------------------------------------------------------------------------------------
                 </div>
             </div>
 
@@ -42,11 +42,11 @@ Trạng thái:
             <div class="sys105-filters">
                 <div class="sys105-filter-control">
                     <label>Từ ngày</label>
-                    <input type="date" />
+                    <input type="date"/>
                 </div>
                 <div class="sys105-filter-control">
                     <label>Đến ngày</label>
-                    <input type="date" />
+                    <input type="date"/>
                 </div>
             </div>
         </div>
@@ -55,7 +55,7 @@ Trạng thái:
 
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import { t, currentPeriod, status, deadline } from './sys105.vm'
+import {currentPeriod, deadline, status, t} from './sys105.vm'
 </script>
 
 <style scoped src="./sys105.style.css"></style>

@@ -1,11 +1,11 @@
 <template>
-    <screen-template screen-id="DAT002A" :title="t('DAT002_1')">
+    <screen-template :title="t('DAT002_1')" screen-id="DAT002A">
         <template #actions>
-            <button class="btn btn--outline" :disabled="importing" @click="handleImport()">
+            <button :disabled="importing" class="btn btn--outline" @click="handleImport()">
                 <span v-if="importing" class="spinner"></span>
                 {{ importing ? t('DAT002_46') : t('DAT002_8') }}
             </button>
-            <button class="btn btn--success" :disabled="publishing" @click="handlePublish()">
+            <button :disabled="publishing" class="btn btn--success" @click="handlePublish()">
                 {{ publishing ? t('DAT002_47') : t('DAT002_9') }}
             </button>
         </template>
@@ -20,8 +20,8 @@
                         <button
                             v-for="period in periods"
                             :key="period.id"
-                            class="period-chip"
                             :class="{ active: selectedPeriod.id === period.id }"
+                            class="period-chip"
                             @click="selectPeriod(period)"
                         >
                             {{ period.label }}
@@ -59,8 +59,8 @@
                 <button
                     v-for="tab in tabDefs"
                     :key="tab.id"
-                    class="tab"
                     :class="{ active: activeTab === tab.id }"
+                    class="tab"
                     role="tab"
                     @click="setTab(tab.id)"
                 >
@@ -78,29 +78,32 @@
                 <!-- B01, B02, B03 Tabs -->
                 <div v-if="activeTab !== 'flat' && activeTab !== 'history'" class="card">
                     <div class="card__header">
-                        <h2 class="card__title">{{ t(tabDefs.find(t => t.id === activeTab)?.key || '') }} — {{ selectedPeriod.label }}</h2>
+                        <h2 class="card__title">{{ t(tabDefs.find(t => t.id === activeTab)?.key || '') }} —
+                            {{ selectedPeriod.label }}</h2>
                     </div>
                     <div class="card__body">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th class="cell-code">{{ t('DAT002_17') }}</th>
-                                    <th>{{ t('DAT002_18') }}</th>
-                                    <th class="cell-right">{{ t('DAT002_19') }}</th>
-                                    <th class="cell-right">{{ t('DAT002_20') }}</th>
-                                    <th class="cell-right">{{ t('DAT002_16') }}</th>
-                                </tr>
+                            <tr>
+                                <th class="cell-code">{{ t('DAT002_17') }}</th>
+                                <th>{{ t('DAT002_18') }}</th>
+                                <th class="cell-right">{{ t('DAT002_19') }}</th>
+                                <th class="cell-right">{{ t('DAT002_20') }}</th>
+                                <th class="cell-right">{{ t('DAT002_16') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="(row, idx) in getCurrentData()" :key="idx" :class="{ 'total-row': row.code === '' && row.label.includes('TỔNG') }">
-                                    <td class="cell-code">{{ row.code }}</td>
-                                    <td>{{ row.label }}</td>
-                                    <td class="cell-right cell-value">{{ fmtMoney(row.value) }}</td>
-                                    <td class="cell-right">{{ row.unit }}</td>
-                                    <td class="cell-right cell-comparison" :class="getComparisonClass(row.periodComparison)">
-                                        {{ fmtPct(row.periodComparison) }}
-                                    </td>
-                                </tr>
+                            <tr v-for="(row, idx) in getCurrentData()" :key="idx"
+                                :class="{ 'total-row': row.code === '' && row.label.includes('TỔNG') }">
+                                <td class="cell-code">{{ row.code }}</td>
+                                <td>{{ row.label }}</td>
+                                <td class="cell-right cell-value">{{ fmtMoney(row.value) }}</td>
+                                <td class="cell-right">{{ row.unit }}</td>
+                                <td :class="getComparisonClass(row.periodComparison)"
+                                    class="cell-right cell-comparison">
+                                    {{ fmtPct(row.periodComparison) }}
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -113,28 +116,30 @@
                     </div>
                     <div class="card__body">
                         <div class="search-bar">
-                            <input v-model="searchQuery" type="text" class="search-input" :placeholder="t('DAT002_40')" />
+                            <input v-model="searchQuery" :placeholder="t('DAT002_40')" class="search-input"
+                                   type="text"/>
                         </div>
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th class="cell-code">{{ t('DAT002_17') }}</th>
-                                    <th>{{ t('DAT002_18') }}</th>
-                                    <th class="cell-right">{{ t('DAT002_19') }}</th>
-                                    <th class="cell-right">{{ t('DAT002_20') }}</th>
-                                    <th class="cell-right">{{ t('DAT002_16') }}</th>
-                                </tr>
+                            <tr>
+                                <th class="cell-code">{{ t('DAT002_17') }}</th>
+                                <th>{{ t('DAT002_18') }}</th>
+                                <th class="cell-right">{{ t('DAT002_19') }}</th>
+                                <th class="cell-right">{{ t('DAT002_20') }}</th>
+                                <th class="cell-right">{{ t('DAT002_16') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="(row, idx) in flatData" :key="idx">
-                                    <td class="cell-code">{{ row.code }}</td>
-                                    <td>{{ row.label }}</td>
-                                    <td class="cell-right cell-value">{{ fmtMoney(row.value) }}</td>
-                                    <td class="cell-right">{{ row.unit }}</td>
-                                    <td class="cell-right cell-comparison" :class="getComparisonClass(row.periodComparison)">
-                                        {{ fmtPct(row.periodComparison) }}
-                                    </td>
-                                </tr>
+                            <tr v-for="(row, idx) in flatData" :key="idx">
+                                <td class="cell-code">{{ row.code }}</td>
+                                <td>{{ row.label }}</td>
+                                <td class="cell-right cell-value">{{ fmtMoney(row.value) }}</td>
+                                <td class="cell-right">{{ row.unit }}</td>
+                                <td :class="getComparisonClass(row.periodComparison)"
+                                    class="cell-right cell-comparison">
+                                    {{ fmtPct(row.periodComparison) }}
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -147,7 +152,7 @@
                     </div>
                     <div class="card__body">
                         <div class="history-list">
-                            <div class="history-item" v-for="(item, idx) in historyData" :key="idx">
+                            <div v-for="(item, idx) in historyData" :key="idx" class="history-item">
                                 <div class="history-item__date">{{ item.date }}</div>
                                 <div class="history-item__action">{{ item.action }}</div>
                                 <div class="history-item__user">{{ item.user }}</div>
@@ -162,31 +167,31 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    periods,
-    selectedPeriod,
     activeTab,
-    loading,
-    tabDefs,
-    flatData,
-    historyData,
-    loadData,
-    setTab,
-    selectPeriod,
-    handleImport,
-    handlePublish,
     exportExcel,
-    refresh,
-    getCurrentData,
+    flatData,
     fmtMoney,
     fmtPct,
     getComparisonClass,
+    getCurrentData,
+    handleImport,
+    handlePublish,
+    historyData,
     importing,
+    loadData,
+    loading,
+    periods,
     publishing,
+    refresh,
     searchQuery,
+    selectedPeriod,
+    selectPeriod,
+    setTab,
+    t,
+    tabDefs,
 } from './dat002.vm'
 
 onMounted(() => {

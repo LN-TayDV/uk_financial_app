@@ -1,16 +1,15 @@
 # Migration Checkpoint
-**Updated:** 2026-10-13
+**Updated:** 2026-10-13 (evening)
 **Master Task:** `C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\tasks\MIGRATE_TO_VUEJS_COMPLETE_SCREEN_PROTOTYPE.md`
 
 ## Trạng thái tổng thể
-**STATUS: IN_PROGRESS — ~35 screens remain**
+**STATUS: IN_PROGRESS — ~30 screens remain**
 
 ## Inventory
 - Tổng số HTML: ~75 (từ quét .claude/screens)
 - Tổng số Screen ID đã xác minh: 77
-- Đã migrate full 3-file pattern: 37+ screens
-- Pre-existing (Finora-based, cần review lại): HOM001, SEC001, ORD001, SET001-004
-- Chưa bắt đầu: ~30
+- Đã migrate full 3-file pattern: **43 screens** ✅
+- Build: **PASS** (0 TypeScript errors, 2.41s)
 
 ## Danh sách đã hoàn thành
 
@@ -94,7 +93,7 @@
 - PFL variants: PFL003, PFL004
 - ACC variants: ACC002, ACC004
 - APA variants: APA003, APA101, APA102
-- Review pre-existing screens for vm.ts + style.css
+- Review pre-existing screens for vm.ts + style.css (HOM001, SEC001, ORD001, SET001-004)
 - Final build verification
 - HTML mock cleanup
 

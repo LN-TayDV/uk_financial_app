@@ -1,5 +1,5 @@
 <template>
-    <screen-template screen-id="TAX002A" :title="t('TAX002_1')">
+    <screen-template :title="t('TAX002_1')" screen-id="TAX002A">
         <template #actions>
             <button class="btn btn--outline" @click="exportExcel()">{{ t('TAX002_6') }}</button>
             <button class="btn btn--primary" @click="exportPDF()">{{ t('TAX002_7') }}</button>
@@ -14,8 +14,8 @@
                         <button
                             v-for="year in years"
                             :key="year"
-                            class="year-chip"
                             :class="{ active: selectedYear === year }"
+                            class="year-chip"
                             @click="selectYear(year)"
                         >
                             {{ year }}
@@ -56,26 +56,29 @@
                 <div class="card__body">
                     <table class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('TAX002_17') }}</th>
-                                <th class="cell-right">{{ t('TAX002_18') }}</th>
-                                <th class="cell-right">{{ t('TAX002_19') }}</th>
-                                <th class="cell-right">{{ t('TAX002_20') }}</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('TAX002_17') }}</th>
+                            <th class="cell-right">{{ t('TAX002_18') }}</th>
+                            <th class="cell-right">{{ t('TAX002_19') }}</th>
+                            <th class="cell-right">{{ t('TAX002_20') }}</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(item, idx) in incomeSummary" :key="idx">
-                                <td>{{ item.type }}</td>
-                                <td class="cell-right cell-mono">{{ fmtMoney(item.grossAmount) }}</td>
-                                <td class="cell-right cell-mono negative">{{ fmtMoney(item.taxAmount) }}</td>
-                                <td class="cell-right cell-mono positive">{{ fmtMoney(item.netAmount) }}</td>
-                            </tr>
-                            <tr class="total-row">
-                                <td>{{ t('TAX002_23') }}</td>
-                                <td class="cell-right cell-mono">{{ fmtMoney(totalGrossIncome) }}</td>
-                                <td class="cell-right cell-mono negative">{{ fmtMoney(totalTaxPayable) }}</td>
-                                <td class="cell-right cell-mono positive">{{ fmtMoney(totalGrossIncome - totalTaxPayable) }}</td>
-                            </tr>
+                        <tr v-for="(item, idx) in incomeSummary" :key="idx">
+                            <td>{{ item.type }}</td>
+                            <td class="cell-right cell-mono">{{ fmtMoney(item.grossAmount) }}</td>
+                            <td class="cell-right cell-mono negative">{{ fmtMoney(item.taxAmount) }}</td>
+                            <td class="cell-right cell-mono positive">{{ fmtMoney(item.netAmount) }}</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>{{ t('TAX002_23') }}</td>
+                            <td class="cell-right cell-mono">{{ fmtMoney(totalGrossIncome) }}</td>
+                            <td class="cell-right cell-mono negative">{{ fmtMoney(totalTaxPayable) }}</td>
+                            <td class="cell-right cell-mono positive">{{
+                                    fmtMoney(totalGrossIncome - totalTaxPayable)
+                                }}
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -89,28 +92,28 @@
                 <div class="card__body">
                     <table class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('TAX002_25') }}</th>
-                                <th>{{ t('TAX002_26') }}</th>
-                                <th class="cell-right">{{ t('TAX002_27') }}</th>
-                                <th>{{ t('TAX002_28') }}</th>
-                                <th class="cell-right">{{ t('TAX002_29') }}</th>
-                                <th class="cell-right">{{ t('TAX002_30') }}</th>
-                                <th class="cell-right">{{ t('TAX002_31') }}</th>
-                                <th>{{ t('TAX002_32') }}</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('TAX002_25') }}</th>
+                            <th>{{ t('TAX002_26') }}</th>
+                            <th class="cell-right">{{ t('TAX002_27') }}</th>
+                            <th>{{ t('TAX002_28') }}</th>
+                            <th class="cell-right">{{ t('TAX002_29') }}</th>
+                            <th class="cell-right">{{ t('TAX002_30') }}</th>
+                            <th class="cell-right">{{ t('TAX002_31') }}</th>
+                            <th>{{ t('TAX002_32') }}</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(lot, idx) in lotDetails" :key="idx">
-                                <td class="cell-code">{{ lot.symbol }}</td>
-                                <td class="cell-mono">{{ lot.buyDate }}</td>
-                                <td class="cell-right cell-mono">{{ fmtMoney(lot.buyPrice) }}</td>
-                                <td class="cell-mono">{{ lot.sellDate }}</td>
-                                <td class="cell-right cell-mono">{{ fmtMoney(lot.sellPrice) }}</td>
-                                <td class="cell-right cell-mono positive">{{ fmtMoney(lot.gainLoss) }}</td>
-                                <td class="cell-right cell-mono negative">{{ fmtMoney(lot.tax) }}</td>
-                                <td><span class="badge badge--paid">{{ lot.status }}</span></td>
-                            </tr>
+                        <tr v-for="(lot, idx) in lotDetails" :key="idx">
+                            <td class="cell-code">{{ lot.symbol }}</td>
+                            <td class="cell-mono">{{ lot.buyDate }}</td>
+                            <td class="cell-right cell-mono">{{ fmtMoney(lot.buyPrice) }}</td>
+                            <td class="cell-mono">{{ lot.sellDate }}</td>
+                            <td class="cell-right cell-mono">{{ fmtMoney(lot.sellPrice) }}</td>
+                            <td class="cell-right cell-mono positive">{{ fmtMoney(lot.gainLoss) }}</td>
+                            <td class="cell-right cell-mono negative">{{ fmtMoney(lot.tax) }}</td>
+                            <td><span class="badge badge--paid">{{ lot.status }}</span></td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -124,26 +127,26 @@
                 <div class="card__body">
                     <table class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('TAX002_25') }}</th>
-                                <th>{{ t('TAX002_36') }}</th>
-                                <th class="cell-right">{{ t('TAX002_37') }}</th>
-                                <th class="cell-right">{{ t('TAX002_38') }}</th>
-                                <th class="cell-right">{{ t('TAX002_39') }}</th>
-                                <th class="cell-right">{{ t('TAX002_40') }}</th>
-                                <th class="cell-right">{{ t('TAX002_41') }}</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('TAX002_25') }}</th>
+                            <th>{{ t('TAX002_36') }}</th>
+                            <th class="cell-right">{{ t('TAX002_37') }}</th>
+                            <th class="cell-right">{{ t('TAX002_38') }}</th>
+                            <th class="cell-right">{{ t('TAX002_39') }}</th>
+                            <th class="cell-right">{{ t('TAX002_40') }}</th>
+                            <th class="cell-right">{{ t('TAX002_41') }}</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(div, idx) in dividends" :key="idx">
-                                <td class="cell-code">{{ div.symbol }}</td>
-                                <td class="cell-mono">{{ div.recordDate }}</td>
-                                <td class="cell-right cell-mono">{{ div.shares }}</td>
-                                <td class="cell-right cell-mono">{{ fmtMoney(div.dividendPerShare) }}</td>
-                                <td class="cell-right cell-mono positive">{{ fmtMoney(div.totalDividend) }}</td>
-                                <td class="cell-right cell-mono negative">{{ fmtMoney(div.tax) }}</td>
-                                <td class="cell-right cell-mono positive">{{ fmtMoney(div.netReceived) }}</td>
-                            </tr>
+                        <tr v-for="(div, idx) in dividends" :key="idx">
+                            <td class="cell-code">{{ div.symbol }}</td>
+                            <td class="cell-mono">{{ div.recordDate }}</td>
+                            <td class="cell-right cell-mono">{{ div.shares }}</td>
+                            <td class="cell-right cell-mono">{{ fmtMoney(div.dividendPerShare) }}</td>
+                            <td class="cell-right cell-mono positive">{{ fmtMoney(div.totalDividend) }}</td>
+                            <td class="cell-right cell-mono negative">{{ fmtMoney(div.tax) }}</td>
+                            <td class="cell-right cell-mono positive">{{ fmtMoney(div.netReceived) }}</td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -153,24 +156,24 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    years,
-    selectedYear,
-    incomeSummary,
-    lotDetails,
     dividends,
-    totalGrossIncome,
-    totalTaxPayable,
-    totalTaxPaid,
-    remainingTax,
-    loadData,
-    selectYear,
     exportExcel,
     exportPDF,
-    fmtMoney
+    fmtMoney,
+    incomeSummary,
+    loadData,
+    lotDetails,
+    remainingTax,
+    selectedYear,
+    selectYear,
+    t,
+    totalGrossIncome,
+    totalTaxPaid,
+    totalTaxPayable,
+    years
 } from './tax002.vm'
 
 onMounted(() => {

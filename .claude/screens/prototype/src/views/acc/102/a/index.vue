@@ -1,8 +1,8 @@
 <template>
-    <screen-template screen-id="ACC102" :title="t('ACC102_1')" :subtitle="tx.transactionId + ' · ' + tx.reference">
+    <screen-template :subtitle="tx.transactionId + ' · ' + tx.reference" :title="t('ACC102_1')" screen-id="ACC102">
         <div class="acc102">
             <!-- Breadcrumb -->
-            <nav class="breadcrumb" :aria-label="t('ACC102_1')">
+            <nav :aria-label="t('ACC102_1')" class="breadcrumb">
                 <a href="#" @click.prevent>{{ t('ACC102_34') }}</a>
                 <span>/</span>
                 <a href="#" @click.prevent>{{ t('ACC102_35') }}</a>
@@ -24,15 +24,15 @@
                 <div class="card-header">
                     <span class="card-title">{{ tx.transactionId }}</span>
                     <div class="badges">
-                        <span class="badge" :class="typeBadgeClass">{{ typeText }}</span>
-                        <span class="badge" :class="statusBadgeClass">{{ statusText }}</span>
+                        <span :class="typeBadgeClass" class="badge">{{ typeText }}</span>
+                        <span :class="statusBadgeClass" class="badge">{{ statusText }}</span>
                     </div>
                 </div>
                 <div class="card-body">
                     <!-- Amount -->
                     <div class="detail-section">
                         <div class="amount-card">
-                            <div class="amount-value" :class="amountClass">{{ sign }}{{ fmtNum(tx.amount) }}</div>
+                            <div :class="amountClass" class="amount-value">{{ sign }}{{ fmtNum(tx.amount) }}</div>
                             <div class="amount-label">{{ t('ACC102_16') }}</div>
                         </div>
                         <div class="detail-row">
@@ -41,7 +41,9 @@
                         </div>
                         <div class="detail-row">
                             <span class="detail-label">{{ t('ACC102_18') }}</span>
-                            <span class="detail-value detail-value--positive">{{ sign }}{{ fmtMoney(tx.netAmount) }}</span>
+                            <span class="detail-value detail-value--positive">{{ sign }}{{
+                                    fmtMoney(tx.netAmount)
+                                }}</span>
                         </div>
                     </div>
 
@@ -77,9 +79,11 @@
                             <span class="detail-label">{{ t('ACC102_20') }}</span>
                             <span class="detail-value">{{ fmtMoney(tx.balanceAfter) }}</span>
                         </div>
-                        <div class="balance-check" :class="{ 'balance-check--error': !reconciled }">
-                            <span class="balance-check__icon" aria-hidden="true">{{ reconciled ? '✔' : '⚠' }}</span>
-                            <span class="balance-check__text">{{ reconciled ? t('ACC102_21') : 'Số dư không khớp!' }}</span>
+                        <div :class="{ 'balance-check--error': !reconciled }" class="balance-check">
+                            <span aria-hidden="true" class="balance-check__icon">{{ reconciled ? '✔' : '⚠' }}</span>
+                            <span class="balance-check__text">{{
+                                    reconciled ? t('ACC102_21') : 'Số dư không khớp!'
+                                }}</span>
                         </div>
                     </div>
 
@@ -122,8 +126,8 @@
                                 class="timeline-item"
                             >
                                 <div
-                                    class="timeline-dot"
                                     :class="{ 'timeline-dot--done': step.done, 'timeline-dot--current': step.current }"
+                                    class="timeline-dot"
                                 ></div>
                                 <div class="timeline-label">{{ t(step.labelKey) }}</div>
                                 <div class="timeline-time">{{ step.time }}</div>
@@ -148,7 +152,7 @@
             <!-- Error state -->
             <div v-else class="detail-card">
                 <div class="error-state">
-                    <div class="error-state__icon" aria-hidden="true">⚠</div>
+                    <div aria-hidden="true" class="error-state__icon">⚠</div>
                     <div class="error-state__message">{{ t('ACC102_31') }}</div>
                     <button class="btn btn--outline" type="button" @click="retry">Thử lại</button>
                 </div>
@@ -158,32 +162,32 @@
 </template>
 
 <script lang="ts" setup>
-import { useRouter } from 'vue-router'
+import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    tx,
-    error,
-    retry,
-    typeText,
-    typeBadgeClass,
-    statusText,
-    statusBadgeClass,
-    sign,
     amountClass,
-    reconciled,
-    timelineSteps,
     durationText,
-    paymentMethodText,
+    error,
+    fmtMoney,
     fmtNum,
-    fmtMoney
+    paymentMethodText,
+    reconciled,
+    retry,
+    sign,
+    statusBadgeClass,
+    statusText,
+    t,
+    timelineSteps,
+    tx,
+    typeBadgeClass,
+    typeText
 } from './acc102.vm'
 
 const router = useRouter()
 
 // '/acc/account' in the HTML mock -> Account management screen (ACC002)
 function goBack() {
-    router.push({ name: 'ACC002' })
+    router.push({name: 'ACC002'})
 }
 </script>
 

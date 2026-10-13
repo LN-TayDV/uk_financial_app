@@ -1,7 +1,7 @@
 /**
  * SYS105 ViewModel — Kỳ phân tích & báo cáo
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 // ============ i18n ============
 export const i18n = {

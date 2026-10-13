@@ -1,10 +1,10 @@
 <template>
     <screen-template
-        screen-id="SEC002"
-        :title="security.symbol + ' — ' + security.name"
         :subtitle="t('SEC002_1')"
+        :title="security.symbol + ' — ' + security.name"
+        screen-id="SEC002"
     >
-        <div class="sec002" role="main" :aria-label="t('SEC002_ARIA_APP')">
+        <div :aria-label="t('SEC002_ARIA_APP')" class="sec002" role="main">
             <!-- Header: back + symbol + watchlist + Buy/Sell -->
             <header class="header" role="banner">
                 <div class="header__left">
@@ -16,23 +16,24 @@
                 </div>
                 <div class="header__actions">
                     <button
-                        class="watchlist-btn"
-                        :class="{ active: inWatchlist }"
-                        type="button"
                         :aria-label="t('SEC002_ARIA_WATCHLIST')"
+                        :class="{ active: inWatchlist }"
                         :title="t('SEC002_ARIA_WATCHLIST')"
+                        class="watchlist-btn"
+                        type="button"
                         @click="toggleWatchlist()"
-                    >{{ inWatchlist ? '★' : '☆' }}</button>
+                    >{{ inWatchlist ? '★' : '☆' }}
+                    </button>
                     <button class="btn btn--success" type="button" @click="buy()">{{ t('SEC002_3') }}</button>
                     <button class="btn btn--danger" type="button" @click="sell()">{{ t('SEC002_4') }}</button>
                 </div>
             </header>
 
             <!-- Price header (anchor) -->
-            <section class="price-header" role="region" :aria-label="t('SEC002_ARIA_PRICE')">
+            <section :aria-label="t('SEC002_ARIA_PRICE')" class="price-header" role="region">
                 <div class="price-header__main">
                     <span class="price-header__price">{{ fmtNum(security.price) }} đ</span>
-                    <span class="price-header__change" :class="changeClass">{{ changeText }}</span>
+                    <span :class="changeClass" class="price-header__change">{{ changeText }}</span>
                 </div>
                 <div class="price-header__meta">
                     <span v-for="m in priceMetaItems" :key="m.label">{{ m.label }}: {{ m.value }}</span>
@@ -40,21 +41,22 @@
             </section>
 
             <!-- Tabs -->
-            <div class="tabs" role="tablist" :aria-label="t('SEC002_ARIA_TABS')">
+            <div :aria-label="t('SEC002_ARIA_TABS')" class="tabs" role="tablist">
                 <button
                     v-for="def in tabDefs"
                     :key="def.id"
-                    class="tab"
+                    :aria-selected="activeTab === def.id"
                     :class="{ active: activeTab === def.id }"
+                    class="tab"
                     role="tab"
                     type="button"
-                    :aria-selected="activeTab === def.id"
                     @click="setTab(def.id)"
-                >{{ t(def.key) }}</button>
+                >{{ t(def.key) }}
+                </button>
             </div>
 
             <!-- Overview tab -->
-            <div v-if="activeTab === 'overview'" role="tabpanel" :aria-label="t('SEC002_ARIA_OVERVIEW')">
+            <div v-if="activeTab === 'overview'" :aria-label="t('SEC002_ARIA_OVERVIEW')" role="tabpanel">
                 <div class="card">
                     <div class="card__header">
                         <h2 class="card__title">{{ t('SEC002_14') }}</h2>
@@ -79,7 +81,7 @@
             </div>
 
             <!-- Chart tab -->
-            <div v-if="activeTab === 'chart'" role="tabpanel" :aria-label="t('SEC002_ARIA_CHART')">
+            <div v-if="activeTab === 'chart'" :aria-label="t('SEC002_ARIA_CHART')" role="tabpanel">
                 <div class="card">
                     <div class="card__header">
                         <h2 class="card__title">{{ t('SEC002_18') }}</h2>
@@ -87,16 +89,17 @@
                             <button
                                 v-for="p in periodDefs"
                                 :key="p"
-                                class="period-btn"
                                 :class="{ active: activePeriod === p }"
+                                class="period-btn"
                                 type="button"
                                 @click="setPeriod(p)"
-                            >{{ p }}</button>
+                            >{{ p }}
+                            </button>
                         </div>
                     </div>
                     <div class="card__body">
                         <div class="chart-placeholder">
-                            <span class="chart-placeholder__icon" aria-hidden="true">📈</span>
+                            <span aria-hidden="true" class="chart-placeholder__icon">📈</span>
                             <span>{{ t('SEC002_19') }}</span>
                         </div>
                     </div>
@@ -104,7 +107,7 @@
             </div>
 
             <!-- Statistics tab -->
-            <div v-if="activeTab === 'statistics'" role="tabpanel" :aria-label="t('SEC002_ARIA_STATS')">
+            <div v-if="activeTab === 'statistics'" :aria-label="t('SEC002_ARIA_STATS')" role="tabpanel">
                 <div class="card">
                     <div class="card__header">
                         <h2 class="card__title">{{ t('SEC002_12') }}</h2>
@@ -124,7 +127,7 @@
             </div>
 
             <!-- Corporate Actions tab -->
-            <div v-if="activeTab === 'corporate'" role="tabpanel" :aria-label="t('SEC002_ARIA_CORP')">
+            <div v-if="activeTab === 'corporate'" :aria-label="t('SEC002_ARIA_CORP')" role="tabpanel">
                 <div class="card">
                     <div class="card__header">
                         <h2 class="card__title">{{ t('SEC002_25') }}</h2>
@@ -132,18 +135,18 @@
                     <div class="card__body card__body--flush">
                         <table class="corp-table">
                             <thead>
-                                <tr>
-                                    <th class="corp-table__th">{{ t('SEC002_26') }}</th>
-                                    <th class="corp-table__th">{{ t('SEC002_27') }}</th>
-                                    <th class="corp-table__th corp-table__th--right">{{ t('SEC002_28') }}</th>
-                                </tr>
+                            <tr>
+                                <th class="corp-table__th">{{ t('SEC002_26') }}</th>
+                                <th class="corp-table__th">{{ t('SEC002_27') }}</th>
+                                <th class="corp-table__th corp-table__th--right">{{ t('SEC002_28') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="a in corporateActions" :key="a.date" class="corp-table__row">
-                                    <td class="corp-table__td">{{ a.date }}</td>
-                                    <td class="corp-table__td">{{ t(a.typeKey) }}</td>
-                                    <td class="corp-table__td corp-table__td--right">+{{ fmtNum(a.amount) }} đ</td>
-                                </tr>
+                            <tr v-for="a in corporateActions" :key="a.date" class="corp-table__row">
+                                <td class="corp-table__td">{{ a.date }}</td>
+                                <td class="corp-table__td">{{ t(a.typeKey) }}</td>
+                                <td class="corp-table__td corp-table__td--right">+{{ fmtNum(a.amount) }} đ</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -154,34 +157,34 @@
 </template>
 
 <script lang="ts" setup>
-import { useRouter } from 'vue-router'
+import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    security,
-    statisticsCards,
-    corporateActions,
-    priceMetaItems,
-    statsItems,
-    changeText,
-    changeClass,
-    tabDefs,
-    periodDefs,
-    activeTab,
     activePeriod,
-    inWatchlist,
-    setTab,
-    setPeriod,
-    toggleWatchlist,
+    activeTab,
     buy,
+    changeClass,
+    changeText,
+    corporateActions,
+    fmtNum,
+    inWatchlist,
+    periodDefs,
+    priceMetaItems,
+    security,
     sell,
-    fmtNum
+    setPeriod,
+    setTab,
+    statisticsCards,
+    statsItems,
+    t,
+    tabDefs,
+    toggleWatchlist
 } from './sec002.vm'
 import './sec002.style.css'
 
 const router = useRouter()
 
 function goBack() {
-    router.push({ name: 'SEC001' })
+    router.push({name: 'SEC001'})
 }
 </script>

@@ -11,7 +11,7 @@
  *   Transaction (Entity) — date, type, symbol, quantity, price, amount, fee, status
  * State machine: INITIAL / LOADING / LOADED / ADDING_POSITION / CLOSING_POSITION / NAVIGATING / ERROR
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -324,47 +324,139 @@ const DomainDataSource = {
         positionCount: 5
     } as PortfolioDetail,
     positions: [
-        { symbol: 'VCB', name: 'Vietcombank', quantity: 1000000, avgCost: 50000, currentPrice: 57500, marketValue: 57500000000, unrealizedGain: 7500000000, weight: 38.33, dayPct: 1.2, sector: 'Tài chính' },
-        { symbol: 'VNM', name: 'Vinamilk', quantity: 50000, avgCost: 160000, currentPrice: 170000, marketValue: 8500000000, unrealizedGain: 500000000, weight: 5.67, dayPct: -0.4, sector: 'Tiêu dùng' },
-        { symbol: 'VHM', name: 'Vinhomes', quantity: 80000, avgCost: 130000, currentPrice: 145000, marketValue: 11600000000, unrealizedGain: 1200000000, weight: 7.73, dayPct: 2.1, sector: 'Bất động sản' },
-        { symbol: 'BID', name: 'BIDV', quantity: 60000, avgCost: 150000, currentPrice: 150000, marketValue: 9000000000, unrealizedGain: 0, weight: 6.0, dayPct: 0.0, sector: 'Tài chính' },
-        { symbol: 'FPT', name: 'FPT Corporation', quantity: 25000, avgCost: 240000, currentPrice: 250000, marketValue: 6250000000, unrealizedGain: 250000000, weight: 4.17, dayPct: -1.1, sector: 'Công nghệ' }
+        {
+            symbol: 'VCB',
+            name: 'Vietcombank',
+            quantity: 1000000,
+            avgCost: 50000,
+            currentPrice: 57500,
+            marketValue: 57500000000,
+            unrealizedGain: 7500000000,
+            weight: 38.33,
+            dayPct: 1.2,
+            sector: 'Tài chính'
+        },
+        {
+            symbol: 'VNM',
+            name: 'Vinamilk',
+            quantity: 50000,
+            avgCost: 160000,
+            currentPrice: 170000,
+            marketValue: 8500000000,
+            unrealizedGain: 500000000,
+            weight: 5.67,
+            dayPct: -0.4,
+            sector: 'Tiêu dùng'
+        },
+        {
+            symbol: 'VHM',
+            name: 'Vinhomes',
+            quantity: 80000,
+            avgCost: 130000,
+            currentPrice: 145000,
+            marketValue: 11600000000,
+            unrealizedGain: 1200000000,
+            weight: 7.73,
+            dayPct: 2.1,
+            sector: 'Bất động sản'
+        },
+        {
+            symbol: 'BID',
+            name: 'BIDV',
+            quantity: 60000,
+            avgCost: 150000,
+            currentPrice: 150000,
+            marketValue: 9000000000,
+            unrealizedGain: 0,
+            weight: 6.0,
+            dayPct: 0.0,
+            sector: 'Tài chính'
+        },
+        {
+            symbol: 'FPT',
+            name: 'FPT Corporation',
+            quantity: 25000,
+            avgCost: 240000,
+            currentPrice: 250000,
+            marketValue: 6250000000,
+            unrealizedGain: 250000000,
+            weight: 4.17,
+            dayPct: -1.1,
+            sector: 'Công nghệ'
+        }
     ] as Position[],
     transactions: [
-        { date: '19/09/2026 10:30', type: 'BUY', symbol: 'VNM', quantity: 100, price: 170000, amount: 17000000, fee: 17000, status: 'filled' },
-        { date: '18/09/2026 14:20', type: 'SELL', symbol: 'SSI', quantity: 200, price: 45000, amount: 9000000, fee: 9000, status: 'filled' },
-        { date: '17/09/2026 09:00', type: 'BUY', symbol: 'TRC', quantity: 150, price: 88000, amount: 13200000, fee: 13200, status: 'pending' }
+        {
+            date: '19/09/2026 10:30',
+            type: 'BUY',
+            symbol: 'VNM',
+            quantity: 100,
+            price: 170000,
+            amount: 17000000,
+            fee: 17000,
+            status: 'filled'
+        },
+        {
+            date: '18/09/2026 14:20',
+            type: 'SELL',
+            symbol: 'SSI',
+            quantity: 200,
+            price: 45000,
+            amount: 9000000,
+            fee: 9000,
+            status: 'filled'
+        },
+        {
+            date: '17/09/2026 09:00',
+            type: 'BUY',
+            symbol: 'TRC',
+            quantity: 150,
+            price: 88000,
+            amount: 13200000,
+            fee: 13200,
+            status: 'pending'
+        }
     ] as Transaction[],
     recentActivity: [
-        { date: '16/09/2026 11:00', type: 'BUY', symbol: 'VCB', amount: 5750000000, status: 'filled' },
-        { date: '15/09/2026 10:00', type: 'SELL', symbol: 'VHM', amount: 2800000000, status: 'filled' }
+        {date: '16/09/2026 11:00', type: 'BUY', symbol: 'VCB', amount: 5750000000, status: 'filled'},
+        {date: '15/09/2026 10:00', type: 'SELL', symbol: 'VHM', amount: 2800000000, status: 'filled'}
     ] as ActivityItem[],
     performance: {
         labels: ["Q4'25", "Q1'26", "Q2'26", "Q3'26"],
         portfolio: [138.9, 145.2, 154.8, 164.6],
         benchmark: [138.9, 141.5, 144.9, 148.3],
-        metrics: { totalReturn: 18.5, ytd: 8.2, oneYear: 15.3, cagr3y: 12.4, alpha: 11.7, beta: 1.24, sharpe: 1.45, maxDrawdown: -12.5, volatility: 15.2 }
+        metrics: {
+            totalReturn: 18.5,
+            ytd: 8.2,
+            oneYear: 15.3,
+            cagr3y: 12.4,
+            alpha: 11.7,
+            beta: 1.24,
+            sharpe: 1.45,
+            maxDrawdown: -12.5,
+            volatility: 15.2
+        }
     } as PerformanceData,
     allocation: [
-        { symbol: 'VCB', name: 'VCB', sector: 'Tài chính', value: 57500000000, pct: 38.33, color: '#2563eb' },
-        { symbol: 'VHM', name: 'VHM', sector: 'Bất động sản', value: 11600000000, pct: 7.73, color: '#10b981' },
-        { symbol: 'BID', name: 'BID', sector: 'Tài chính', value: 9000000000, pct: 6.0, color: '#f59e0b' },
-        { symbol: 'VNM', name: 'VNM', sector: 'Tiêu dùng', value: 8500000000, pct: 5.67, color: '#8b5cf6' },
-        { symbol: 'FPT', name: 'FPT', sector: 'Công nghệ', value: 6250000000, pct: 4.17, color: '#ec4899' },
-        { symbol: 'CASH', name: 'Tiền mặt', sector: 'Tiền mặt', value: 57150000000, pct: 38.1, color: '#94a3b8' }
+        {symbol: 'VCB', name: 'VCB', sector: 'Tài chính', value: 57500000000, pct: 38.33, color: '#2563eb'},
+        {symbol: 'VHM', name: 'VHM', sector: 'Bất động sản', value: 11600000000, pct: 7.73, color: '#10b981'},
+        {symbol: 'BID', name: 'BID', sector: 'Tài chính', value: 9000000000, pct: 6.0, color: '#f59e0b'},
+        {symbol: 'VNM', name: 'VNM', sector: 'Tiêu dùng', value: 8500000000, pct: 5.67, color: '#8b5cf6'},
+        {symbol: 'FPT', name: 'FPT', sector: 'Công nghệ', value: 6250000000, pct: 4.17, color: '#ec4899'},
+        {symbol: 'CASH', name: 'Tiền mặt', sector: 'Tiền mặt', value: 57150000000, pct: 38.1, color: '#94a3b8'}
     ] as AllocationItem[],
     sectorTargets: [
-        { sector: 'Tài chính (VCB+BID)', target: 40.0, actual: 44.3, status: 'overweight' },
-        { sector: 'Bất động sản (VHM)', target: 25.0, actual: 7.7, status: 'underweight' },
-        { sector: 'Tiêu dùng (VNM)', target: 10.0, actual: 5.7, status: 'underweight' },
-        { sector: 'Công nghệ (FPT)', target: 15.0, actual: 4.2, status: 'underweight' }
+        {sector: 'Tài chính (VCB+BID)', target: 40.0, actual: 44.3, status: 'overweight'},
+        {sector: 'Bất động sản (VHM)', target: 25.0, actual: 7.7, status: 'underweight'},
+        {sector: 'Tiêu dùng (VNM)', target: 10.0, actual: 5.7, status: 'underweight'},
+        {sector: 'Công nghệ (FPT)', target: 15.0, actual: 4.2, status: 'underweight'}
     ] as SectorTarget[],
     rebalance: {
         trades: [
-            { amount: -6450000000, sourceTarget: 'Tài chính → Tiền mặt', side: 'SELL' },
-            { amount: 25950000000, sourceTarget: 'Tiền mặt → Bất động sản', side: 'BUY' },
-            { amount: 6450000000, sourceTarget: 'Tiền mặt → Tiêu dùng', side: 'BUY' },
-            { amount: 16200000000, sourceTarget: 'Tiền mặt → Công nghệ', side: 'BUY' }
+            {amount: -6450000000, sourceTarget: 'Tài chính → Tiền mặt', side: 'SELL'},
+            {amount: 25950000000, sourceTarget: 'Tiền mặt → Bất động sản', side: 'BUY'},
+            {amount: 6450000000, sourceTarget: 'Tiền mặt → Tiêu dùng', side: 'BUY'},
+            {amount: 16200000000, sourceTarget: 'Tiền mặt → Công nghệ', side: 'BUY'}
         ],
         totalTrades: 4,
         net: 42150000000,
@@ -394,21 +486,21 @@ export const exporting = ref(false)
 export const rebalancing = ref(false)
 
 export const tabDefs: { id: TabId; key: string }[] = [
-    { id: 'overview', key: 'PFL002A_14' },
-    { id: 'positions', key: 'PFL002A_15' },
-    { id: 'transactions', key: 'PFL002A_16' },
-    { id: 'allocation', key: 'PFL002A_17' },
-    { id: 'performance', key: 'PFL002A_92' }
+    {id: 'overview', key: 'PFL002A_14'},
+    {id: 'positions', key: 'PFL002A_15'},
+    {id: 'transactions', key: 'PFL002A_16'},
+    {id: 'allocation', key: 'PFL002A_17'},
+    {id: 'performance', key: 'PFL002A_92'}
 ]
 
 export const periodDefs: { id: string; key: string; active?: boolean }[] = [
-    { id: '1w', key: 'PFL002A_81' },
-    { id: '1m', key: 'PFL002A_82' },
-    { id: '3m', key: 'PFL002A_83' },
-    { id: '6m', key: 'PFL002A_84' },
-    { id: '1y', key: 'PFL002A_85', active: true },
-    { id: '3y', key: 'PFL002A_86' },
-    { id: 'all', key: 'PFL002A_51' }
+    {id: '1w', key: 'PFL002A_81'},
+    {id: '1m', key: 'PFL002A_82'},
+    {id: '3m', key: 'PFL002A_83'},
+    {id: '6m', key: 'PFL002A_84'},
+    {id: '1y', key: 'PFL002A_85', active: true},
+    {id: '3y', key: 'PFL002A_86'},
+    {id: 'all', key: 'PFL002A_51'}
 ]
 
 export function setTab(tabId: TabId) {
@@ -422,7 +514,9 @@ export function setPeriod(periodId: string) {
 export function retry() {
     loading.value = true
     error.value = false
-    setTimeout(() => { loading.value = false }, 500)
+    setTimeout(() => {
+        loading.value = false
+    }, 500)
 }
 
 export function exportExcel() {

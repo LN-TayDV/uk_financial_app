@@ -2,7 +2,7 @@
  * DAT003 — Cash & Bank Statement
  * ViewModel — Logic & State
  */
-import { ref } from 'vue'
+import {ref} from 'vue'
 
 export const i18n = {
     vi: {
@@ -123,16 +123,48 @@ export interface Transaction {
 }
 
 export const accounts = ref<BankAccount[]>([
-    { id: '1', bank: 'Vietcombank', accountNumber: '1234567890', balance: 45200000000, asOf: '2026-09-19', source: 'feed', status: 'ok' },
-    { id: '2', bank: 'VietinBank', accountNumber: '9876543210', balance: 12500000000, asOf: '2026-09-18', source: 'feed', status: 'ok' },
-    { id: '3', bank: 'BIDV', accountNumber: '5678901234', balance: 8500000000, asOf: '2026-09-15', source: 'import', status: 'stale' },
-    { id: '4', bank: 'Quỹ tiền mặt', accountNumber: 'CASH-001', balance: 3200000000, asOf: '2026-09-19', source: 'manual', status: 'ok' }
+    {
+        id: '1',
+        bank: 'Vietcombank',
+        accountNumber: '1234567890',
+        balance: 45200000000,
+        asOf: '2026-09-19',
+        source: 'feed',
+        status: 'ok'
+    },
+    {
+        id: '2',
+        bank: 'VietinBank',
+        accountNumber: '9876543210',
+        balance: 12500000000,
+        asOf: '2026-09-18',
+        source: 'feed',
+        status: 'ok'
+    },
+    {
+        id: '3',
+        bank: 'BIDV',
+        accountNumber: '5678901234',
+        balance: 8500000000,
+        asOf: '2026-09-15',
+        source: 'import',
+        status: 'stale'
+    },
+    {
+        id: '4',
+        bank: 'Quỹ tiền mặt',
+        accountNumber: 'CASH-001',
+        balance: 3200000000,
+        asOf: '2026-09-19',
+        source: 'manual',
+        status: 'ok'
+    }
 ])
 
 export const transactions = ref<Transaction[]>([
-    { date: '2026-09-19', description: 'Chuyển khoản từ VCB', amount: 5000000000, type: 'credit', accountId: '1' },
-    { date: '2026-09-18', description: 'Thanh toán NCC', amount: -150000000, type: 'debit', accountId: '1' },
-    { date: '2026-09-17', description: 'Thu tiền bán hàng', amount: 280000000, type: 'credit', accountId: '2' }
+    {date: '2026-09-19', description: 'Chuyển khoản từ VCB', amount: 5000000000, type: 'credit', accountId: '1'},
+    {date: '2026-09-18', description: 'Thanh toán NCC', amount: -150000000, type: 'debit', accountId: '1'},
+    {date: '2026-09-17', description: 'Thu tiền bán hàng', amount: 280000000, type: 'credit', accountId: '2'}
 ])
 
 export const loading = ref(false)

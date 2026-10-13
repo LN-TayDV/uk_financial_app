@@ -1,6 +1,6 @@
 <template>
-    <screen-template screen-id="CAS001A" :title="t('CAS001_1')">
-        <div class="cas001" :class="{ 'is-loading': screenState === 'LOADING' }">
+    <screen-template :title="t('CAS001_1')" screen-id="CAS001A">
+        <div :class="{ 'is-loading': screenState === 'LOADING' }" class="cas001">
             <div class="cas001-container">
                 <!-- Command Bar -->
                 <header class="cmd-bar">
@@ -20,7 +20,10 @@
                     </div>
                     <div class="kpi-card">
                         <div class="kpi-card__label">{{ t('CAS001_6') }}</div>
-                        <div class="kpi-card__value" style="color:var(--uk-app-success)">{{ fmtMoney(netCashFlow) }}</div>
+                        <div class="kpi-card__value" style="color:var(--uk-app-success)">{{
+                                fmtMoney(netCashFlow)
+                            }}
+                        </div>
                     </div>
                     <div class="kpi-card">
                         <div class="kpi-card__label">{{ t('CAS001_7') }}</div>
@@ -38,18 +41,18 @@
                     <div class="card__body">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th>{{ t('CAS001_2') }}</th>
-                                    <th style="text-align:right">{{ t('CAS001_22') }}</th>
-                                    <th style="text-align:right">{{ t('CAS001_15') }}</th>
-                                </tr>
+                            <tr>
+                                <th>{{ t('CAS001_2') }}</th>
+                                <th style="text-align:right">{{ t('CAS001_22') }}</th>
+                                <th style="text-align:right">{{ t('CAS001_15') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="acc in accounts" :key="acc.id">
-                                    <td>{{ acc.name }}</td>
-                                    <td style="text-align:right;font-weight:600">{{ fmtMoney(acc.balance) }}</td>
-                                    <td style="text-align:right">{{ acc.currency }}</td>
-                                </tr>
+                            <tr v-for="acc in accounts" :key="acc.id">
+                                <td>{{ acc.name }}</td>
+                                <td style="text-align:right;font-weight:600">{{ fmtMoney(acc.balance) }}</td>
+                                <td style="text-align:right">{{ acc.currency }}</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -61,38 +64,64 @@
                     <div class="card__body">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th>{{ t('CAS001_18') }}</th>
-                                    <th>{{ t('CAS001_19') }}</th>
-                                    <th style="text-align:right">{{ t('CAS001_20') }}</th>
-                                    <th style="text-align:right">{{ t('CAS001_21') }}</th>
-                                    <th style="text-align:right">{{ t('CAS001_22') }}</th>
-                                </tr>
+                            <tr>
+                                <th>{{ t('CAS001_18') }}</th>
+                                <th>{{ t('CAS001_19') }}</th>
+                                <th style="text-align:right">{{ t('CAS001_20') }}</th>
+                                <th style="text-align:right">{{ t('CAS001_21') }}</th>
+                                <th style="text-align:right">{{ t('CAS001_22') }}</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="tx in transactions" :key="tx.id">
-                                    <td>{{ tx.date }}</td>
-                                    <td>{{ tx.description }}</td>
-                                    <td style="text-align:right;color:var(--uk-app-success)">{{ tx.inflow ? fmtMoney(tx.inflow) : '' }}</td>
-                                    <td style="text-align:right;color:var(--uk-app-danger)">{{ tx.outflow ? fmtMoney(tx.outflow) : '' }}</td>
-                                    <td style="text-align:right;font-weight:600">{{ fmtMoney(tx.balance) }}</td>
-                                </tr>
+                            <tr v-for="tx in transactions" :key="tx.id">
+                                <td>{{ tx.date }}</td>
+                                <td>{{ tx.description }}</td>
+                                <td style="text-align:right;color:var(--uk-app-success)">
+                                    {{ tx.inflow ? fmtMoney(tx.inflow) : '' }}
+                                </td>
+                                <td style="text-align:right;color:var(--uk-app-danger)">
+                                    {{ tx.outflow ? fmtMoney(tx.outflow) : '' }}
+                                </td>
+                                <td style="text-align:right;font-weight:600">{{ fmtMoney(tx.balance) }}</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <div v-if="showToast" class="toast" :class="'toast--' + toastType" role="status" aria-live="polite">{{ toastMessage }}</div>
+            <div v-if="showToast" :class="'toast--' + toastType" aria-live="polite" class="toast" role="status">
+                {{ toastMessage }}
+            </div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import { t, screenState, totalBalance, netCashFlow, quickRatio, cashRatio, accounts, transactions, toastMessage, toastType, showToast, fmtMoney, loadData, onRefresh, onExport, onAdd } from './cas001.vm'
-onMounted(() => { loadData() })
+import {
+    accounts,
+    cashRatio,
+    fmtMoney,
+    loadData,
+    netCashFlow,
+    onAdd,
+    onExport,
+    onRefresh,
+    quickRatio,
+    screenState,
+    showToast,
+    t,
+    toastMessage,
+    toastType,
+    totalBalance,
+    transactions
+} from './cas001.vm'
+
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./cas001.style.css"></style>

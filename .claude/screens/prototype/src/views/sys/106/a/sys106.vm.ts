@@ -3,7 +3,7 @@
  * ALGO-SYS106-001: LocaleDataLoad
  * ALGO-SYS106-002: LocaleFormatValidation
  */
-import { ref, reactive } from 'vue'
+import {reactive, ref} from 'vue'
 
 // ============ Types ============
 export interface LocaleSettings {
@@ -108,7 +108,7 @@ const defaultLocaleData = {
     localeId: 'vi-VN',
     language: 'Tiếng Việt',
     country: 'Việt Nam',
-    dateFormat: { pattern: 'dd/MM/yyyy' },
+    dateFormat: {pattern: 'dd/MM/yyyy'},
     decimalSeparator: ',',
     thousandSeparator: '.',
     currencySymbol: 'VND',
@@ -117,8 +117,8 @@ const defaultLocaleData = {
 }
 
 export const state = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'EDITING' | 'SAVING' | 'SAVED' | 'ERROR'>('INITIAL')
-export const formData = reactive({ ...defaultLocaleData })
-export const originalSettings = reactive({ ...defaultLocaleData })
+export const formData = reactive({...defaultLocaleData})
+export const originalSettings = reactive({...defaultLocaleData})
 export const hasChanges = ref(false)
 export const toastVisible = ref(false)
 export const errorBannerVisible = ref(false)
@@ -180,11 +180,11 @@ export function validateSettings(): ValidationError[] {
     const errors: ValidationError[] = []
 
     if (formData.decimalSeparator === formData.thousandSeparator) {
-        errors.push({ field: 'separator', message: t('SYS106_26') })
+        errors.push({field: 'separator', message: t('SYS106_26')})
     }
 
     if (!/^[A-Z]{3}$/i.test(formData.currencySymbol)) {
-        errors.push({ field: 'symbol', message: t('SYS106_27') })
+        errors.push({field: 'symbol', message: t('SYS106_27')})
     }
 
     return errors
@@ -232,7 +232,9 @@ export async function save() {
     state.value = 'SAVED'
 
     toastVisible.value = true
-    setTimeout(() => { toastVisible.value = false }, 3000)
+    setTimeout(() => {
+        toastVisible.value = false
+    }, 3000)
 
     state.value = 'LOADED'
     return true

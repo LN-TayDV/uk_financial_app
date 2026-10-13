@@ -3,7 +3,7 @@
  * ALGO-004: ExportPayload -> exportBtn
  * Export transformation: CashFlowStatement[] -> PDF/Excel/CSV/JSON
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============ Types ============
 export type ExportFormat = 'PDF' | 'EXCEL' | 'CSV' | 'JSON'
@@ -90,15 +90,96 @@ function formatTemplate(str: string, vars: Record<string, string | number>): str
 
 // ============ Mock Data ============
 const mockStatements = [
-    { id: 'CF001', date: '2026-07-01', type: 'INFLOW', category: 'OPERATING', amount: 45.0, status: 'PENDING', description: 'Thu tien ban hang', reference: 'NAP-001' },
-    { id: 'CF002', date: '2026-07-15', type: 'OUTFLOW', category: 'OPERATING', amount: 38.0, status: 'COMPLETED', description: 'Chi tra nha cung cap', reference: 'WIT-001' },
-    { id: 'CF003', date: '2026-08-05', type: 'OUTFLOW', category: 'INVESTING', amount: 12.5, status: 'PENDING', description: 'Mua thiet bi moi', reference: 'WIT-002' },
-    { id: 'CF004', date: '2026-08-20', type: 'INFLOW', category: 'FINANCING', amount: 22.0, status: 'PENDING', description: 'Von vay ngan hang', reference: 'NAP-002' },
-    { id: 'CF005', date: '2026-08-25', type: 'OUTFLOW', category: 'OPERATING', amount: 8.3, status: 'BREACH', description: 'Thanh toan ky phi', reference: 'WIT-003' },
-    { id: 'CF006', date: '2026-09-01', type: 'OUTFLOW', category: 'OPERATING', amount: 15.0, status: 'PENDING', description: 'Luong thang 9', reference: 'WIT-004' },
-    { id: 'CF007', date: '2026-09-15', type: 'INFLOW', category: 'OPERATING', amount: 35.0, status: 'PENDING', description: 'Thu tien KH lon', reference: 'NAP-003' },
-    { id: 'CF008', date: '2026-09-25', type: 'OUTFLOW', category: 'INVESTING', amount: 10.0, status: 'PENDING', description: 'Dau tu co phieu', reference: 'WIT-005' },
-    { id: 'CF009', date: '2026-09-30', type: 'OUTFLOW', category: 'OPERATING', amount: 2.3, status: 'PENDING', description: 'Chi phi cuoi ky', reference: 'WIT-006' },
+    {
+        id: 'CF001',
+        date: '2026-07-01',
+        type: 'INFLOW',
+        category: 'OPERATING',
+        amount: 45.0,
+        status: 'PENDING',
+        description: 'Thu tien ban hang',
+        reference: 'NAP-001'
+    },
+    {
+        id: 'CF002',
+        date: '2026-07-15',
+        type: 'OUTFLOW',
+        category: 'OPERATING',
+        amount: 38.0,
+        status: 'COMPLETED',
+        description: 'Chi tra nha cung cap',
+        reference: 'WIT-001'
+    },
+    {
+        id: 'CF003',
+        date: '2026-08-05',
+        type: 'OUTFLOW',
+        category: 'INVESTING',
+        amount: 12.5,
+        status: 'PENDING',
+        description: 'Mua thiet bi moi',
+        reference: 'WIT-002'
+    },
+    {
+        id: 'CF004',
+        date: '2026-08-20',
+        type: 'INFLOW',
+        category: 'FINANCING',
+        amount: 22.0,
+        status: 'PENDING',
+        description: 'Von vay ngan hang',
+        reference: 'NAP-002'
+    },
+    {
+        id: 'CF005',
+        date: '2026-08-25',
+        type: 'OUTFLOW',
+        category: 'OPERATING',
+        amount: 8.3,
+        status: 'BREACH',
+        description: 'Thanh toan ky phi',
+        reference: 'WIT-003'
+    },
+    {
+        id: 'CF006',
+        date: '2026-09-01',
+        type: 'OUTFLOW',
+        category: 'OPERATING',
+        amount: 15.0,
+        status: 'PENDING',
+        description: 'Luong thang 9',
+        reference: 'WIT-004'
+    },
+    {
+        id: 'CF007',
+        date: '2026-09-15',
+        type: 'INFLOW',
+        category: 'OPERATING',
+        amount: 35.0,
+        status: 'PENDING',
+        description: 'Thu tien KH lon',
+        reference: 'NAP-003'
+    },
+    {
+        id: 'CF008',
+        date: '2026-09-25',
+        type: 'OUTFLOW',
+        category: 'INVESTING',
+        amount: 10.0,
+        status: 'PENDING',
+        description: 'Dau tu co phieu',
+        reference: 'WIT-005'
+    },
+    {
+        id: 'CF009',
+        date: '2026-09-30',
+        type: 'OUTFLOW',
+        category: 'OPERATING',
+        amount: 2.3,
+        status: 'PENDING',
+        description: 'Chi phi cuoi ky',
+        reference: 'WIT-006'
+    },
 ]
 
 // ============ State ============
@@ -108,7 +189,7 @@ export const dateFrom = ref('')
 export const dateTo = ref('')
 export const dateError = ref(false)
 export const recordCount = ref(9)
-export const recordEstimate = computed(() => formatTemplate(t('ACC003_12'), { n: recordCount.value }))
+export const recordEstimate = computed(() => formatTemplate(t('ACC003_12'), {n: recordCount.value}))
 export const exportResult = ref<ExportResult | null>(null)
 export const errorMessage = ref('')
 
@@ -129,10 +210,14 @@ export function onDateChange() {
 
 export function getFormatExt(format: ExportFormat): string {
     switch (format) {
-        case 'PDF': return 'pdf'
-        case 'EXCEL': return 'xlsx'
-        case 'CSV': return 'csv'
-        case 'JSON': return 'json'
+        case 'PDF':
+            return 'pdf'
+        case 'EXCEL':
+            return 'xlsx'
+        case 'CSV':
+            return 'csv'
+        case 'JSON':
+            return 'json'
     }
 }
 

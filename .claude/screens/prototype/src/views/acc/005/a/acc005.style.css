@@ -448,8 +448,12 @@
 }
 
 @keyframes acc005-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .45; }
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .45;
+    }
 }
 
 /* Pagination */

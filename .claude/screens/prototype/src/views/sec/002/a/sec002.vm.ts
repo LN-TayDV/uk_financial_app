@@ -11,7 +11,7 @@
  *   ALGO-SEC003: WatchlistToggle -> watchlistBtn
  * State machine: INITIAL / LOADING / LOADED / TOGGLING_WATCHLIST / NAVIGATING
  */
-import { ref, computed } from 'vue'
+import {computed, ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -165,52 +165,52 @@ const DomainDataSource = {
         {
             titleKey: 'SEC002_20',
             rows: [
-                { label: 'P/E', value: '18.5' },
-                { label: 'P/B', value: '4.2' },
-                { label: 'P/S', value: '2.1' },
-                { label: 'EPS', value: '4.595' }
+                {label: 'P/E', value: '18.5'},
+                {label: 'P/B', value: '4.2'},
+                {label: 'P/S', value: '2.1'},
+                {label: 'EPS', value: '4.595'}
             ]
         },
         {
             titleKey: 'SEC002_21',
             rows: [
-                { label: 'Profit Margin', value: '15.2%' },
-                { label: 'ROE', value: '22.5%' },
-                { label: 'ROA', value: '8.5%' },
-                { label: 'ROIC', value: '12.3%' }
+                {label: 'Profit Margin', value: '15.2%'},
+                {label: 'ROE', value: '22.5%'},
+                {label: 'ROA', value: '8.5%'},
+                {label: 'ROIC', value: '12.3%'}
             ]
         },
         {
             titleKey: 'SEC002_22',
             rows: [
-                { label: 'Div Yield', value: '3.5%' },
-                { label: 'Annual Div', value: '2.975' },
-                { label: 'Payout', value: '45%' }
+                {label: 'Div Yield', value: '3.5%'},
+                {label: 'Annual Div', value: '2.975'},
+                {label: 'Payout', value: '45%'}
             ]
         },
         {
             titleKey: 'SEC002_23',
             rows: [
-                { label: 'D/E', value: '0.5' },
-                { label: 'Current', value: '1.8' },
-                { label: 'Quick', value: '1.5' }
+                {label: 'D/E', value: '0.5'},
+                {label: 'Current', value: '1.8'},
+                {label: 'Quick', value: '1.5'}
             ]
         },
         {
             titleKey: 'SEC002_24',
             rows: [
-                { label: '52W High', value: '95.000' },
-                { label: '52W Low', value: '65.000' },
-                { label: 'Beta', value: '0.85' },
-                { label: 'Avg Vol', value: '2.5M' }
+                {label: '52W High', value: '95.000'},
+                {label: '52W Low', value: '65.000'},
+                {label: 'Beta', value: '0.85'},
+                {label: 'Avg Vol', value: '2.5M'}
             ]
         }
     ] as MetricCardData[],
     // Corporate Actions tab — cash dividends (from HTML mock)
     corporateActions: [
-        { date: '15/08/2026', typeKey: 'SEC002_29', amount: 750 },
-        { date: '15/05/2026', typeKey: 'SEC002_29', amount: 700 },
-        { date: '15/02/2026', typeKey: 'SEC002_29', amount: 750 }
+        {date: '15/08/2026', typeKey: 'SEC002_29', amount: 750},
+        {date: '15/05/2026', typeKey: 'SEC002_29', amount: 700},
+        {date: '15/02/2026', typeKey: 'SEC002_29', amount: 750}
     ] as CorporateAction[]
 }
 
@@ -228,10 +228,10 @@ export const activePeriod = ref('1M')
 export const inWatchlist = ref(DomainDataSource.security.inWatchlist)
 
 export const tabDefs: { id: TabId; key: string }[] = [
-    { id: 'overview', key: 'SEC002_10' },
-    { id: 'chart', key: 'SEC002_11' },
-    { id: 'statistics', key: 'SEC002_12' },
-    { id: 'corporate', key: 'SEC002_13' }
+    {id: 'overview', key: 'SEC002_10'},
+    {id: 'chart', key: 'SEC002_11'},
+    {id: 'statistics', key: 'SEC002_12'},
+    {id: 'corporate', key: 'SEC002_13'}
 ]
 
 export const periodDefs: string[] = ['1D', '1W', '1M', '3M', '6M', '1Y', 'ALL']
@@ -275,25 +275,25 @@ export const changeClass = computed<string>(() =>
 export const priceMetaItems = computed<{ label: string; value: string }[]>(() => {
     const s = DomainDataSource.security
     return [
-        { label: t('SEC002_5'), value: fmtNum(s.open) },
-        { label: t('SEC002_6'), value: fmtNum(s.high) },
-        { label: t('SEC002_7'), value: fmtNum(s.low) },
-        { label: t('SEC002_8'), value: fmtNum(s.volume) },
-        { label: t('SEC002_9'), value: s.marketCap }
+        {label: t('SEC002_5'), value: fmtNum(s.open)},
+        {label: t('SEC002_6'), value: fmtNum(s.high)},
+        {label: t('SEC002_7'), value: fmtNum(s.low)},
+        {label: t('SEC002_8'), value: fmtNum(s.volume)},
+        {label: t('SEC002_9'), value: s.marketCap}
     ]
 })
 
 export const statsItems = computed<{ label: string; value: string }[]>(() => {
     const s = DomainDataSource.security
     return [
-        { label: t('SEC002_5'), value: fmtNum(s.open) },
-        { label: t('SEC002_6'), value: fmtNum(s.high) },
-        { label: t('SEC002_7'), value: fmtNum(s.low) },
-        { label: t('SEC002_15'), value: fmtNum(s.price) },
-        { label: t('SEC002_8'), value: fmtNum(s.volume) },
-        { label: t('SEC002_9'), value: s.marketCap },
-        { label: 'P/E', value: String(s.pe) },
-        { label: 'P/B', value: String(s.pb) }
+        {label: t('SEC002_5'), value: fmtNum(s.open)},
+        {label: t('SEC002_6'), value: fmtNum(s.high)},
+        {label: t('SEC002_7'), value: fmtNum(s.low)},
+        {label: t('SEC002_15'), value: fmtNum(s.price)},
+        {label: t('SEC002_8'), value: fmtNum(s.volume)},
+        {label: t('SEC002_9'), value: s.marketCap},
+        {label: 'P/E', value: String(s.pe)},
+        {label: 'P/B', value: String(s.pb)}
     ]
 })
 
