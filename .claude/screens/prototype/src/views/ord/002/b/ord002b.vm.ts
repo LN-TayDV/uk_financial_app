@@ -1,0 +1,294 @@
+/**
+ * ORD002B ViewModel — Tạo lệnh (Order Create Form)
+ * Screen Type: S3 — Form/Modal
+ * Pattern: R-fin-F-01 (Order Create Form)
+ * ALGO-ORD07: OrderCreateVM -> order form
+ * ALGO-ORD08: StockSearchVM -> symbol autocomplete
+ * ALGO-ORD09: OrderSummaryVM -> fee calculation
+ */
+import { ref, computed } from 'vue'
+
+// ============ Types ============
+export type OrderSide = 'BUY' | 'SELL'
+export type OrderType = 'MARKET' | 'LIMIT'
+
+export interface Stock {
+    symbol: string
+    name: string
+    price: number
+    change: string
+}
+
+export interface OrderForm {
+    side: OrderSide
+    symbol: string
+    orderType: OrderType
+    quantity: number | null
+    price: number | null
+    portfolio: string
+}
+
+export type ModalState = 'INITIAL' | 'LOADED' | 'SUBMITTING' | 'SUCCESS' | 'ERROR'
+
+// ============ i18n ============
+export const i18n = {
+    vi: {
+        ORD002B_1: 'Tạo lệnh',
+        ORD002B_2: 'Tạo lệnh',
+        ORD002B_3: 'Loại lệnh',
+        ORD002B_4: 'Mua',
+        ORD002B_5: 'Bán',
+        ORD002B_6: 'Mã chứng khoán',
+        ORD002B_6a: 'VD: VNM, FPT, VPB',
+        ORD002B_7: 'Giá hiện tại',
+        ORD002B_8: 'Thay đổi',
+        ORD002B_9: 'Khả dụng',
+        ORD002B_10: 'Phương thức',
+        ORD002B_11: 'Thị trường',
+        ORD002B_12: 'Giới hạn',
+        ORD002B_13: 'Số lượng',
+        ORD002B_13a: '0',
+        ORD002B_13b: 'cổ phiếu',
+        ORD002B_14: 'Giá',
+        ORD002B_14a: 'đ',
+        ORD002B_15: 'Danh mục',
+        ORD002B_15a: 'Chọn danh mục',
+        ORD002B_15b: 'Danh mục chính',
+        ORD002B_15c: 'Danh mục dài hạn',
+        ORD002B_15d: 'Danh mục ngắn hạn',
+        ORD002B_16: 'Số lượng',
+        ORD002B_17: 'Giá',
+        ORD002B_18: 'Phí ước tính (0.3%)',
+        ORD002B_19: 'Tổng thanh toán',
+        ORD002B_20: 'Huỷ',
+        ORD002B_21: 'Đặt lệnh',
+        ORD002B_22: 'cổ phiếu',
+        ORD002B_ARIA_MODAL: 'Tạo lệnh mới',
+        ORD002B_ERR_QTY: 'Số lượng phải lớn hơn 0',
+        ORD002B_ERR_PRICE: 'Giá phải lớn hơn 0',
+        ORD002B_ERR_PORTFOLIO: 'Vui lòng chọn danh mục',
+        ORD002B_ERR_SYMBOL: 'Vui lòng chọn mã chứng khoán',
+    },
+    en: {
+        ORD002B_1: 'Create Order',
+        ORD002B_2: 'Create Order',
+        ORD002B_3: 'Order Type',
+        ORD002B_4: 'Buy',
+        ORD002B_5: 'Sell',
+        ORD002B_6: 'Symbol',
+        ORD002B_6a: 'e.g. VNM, FPT, VPB',
+        ORD002B_7: 'Current Price',
+        ORD002B_8: 'Change',
+        ORD002B_9: 'Available',
+        ORD002B_10: 'Order Type',
+        ORD002B_11: 'Market',
+        ORD002B_12: 'Limit',
+        ORD002B_13: 'Quantity',
+        ORD002B_13a: '0',
+        ORD002B_13b: 'shares',
+        ORD002B_14: 'Price',
+        ORD002B_14a: 'đ',
+        ORD002B_15: 'Portfolio',
+        ORD002B_15a: 'Select portfolio',
+        ORD002B_15b: 'Main Portfolio',
+        ORD002B_15c: 'Long-term Portfolio',
+        ORD002B_15d: 'Short-term Portfolio',
+        ORD002B_16: 'Quantity',
+        ORD002B_17: 'Price',
+        ORD002B_18: 'Estimated Fee (0.3%)',
+        ORD002B_19: 'Total Payment',
+        ORD002B_20: 'Cancel',
+        ORD002B_21: 'Place Order',
+        ORD002B_22: 'shares',
+        ORD002B_ARIA_MODAL: 'Create new order',
+        ORD002B_ERR_QTY: 'Quantity must be greater than 0',
+        ORD002B_ERR_PRICE: 'Price must be greater than 0',
+        ORD002B_ERR_PORTFOLIO: 'Please select a portfolio',
+        ORD002B_ERR_SYMBOL: 'Please select a symbol',
+    },
+} as const
+
+export type I18nKey = keyof typeof i18n.vi
+
+export function t(key: I18nKey): string {
+    return i18n.vi[key] || key
+}
+
+// ============ Mock Data ============
+const ALL_STOCKS: Stock[] = [
+    { symbol: 'VNM', name: 'Vinamilk', price: 85000, change: '+0.59%' },
+    { symbol: 'FPT', name: 'FPT Corporation', price: 125000, change: '+1.2%' },
+    { symbol: 'VPB', name: 'VPBank', price: 45000, change: '-0.3%' },
+    { symbol: 'VIC', name: 'Vingroup', price: 42000, change: '+0.5%' },
+    { symbol: 'TCB', name: 'Techcombank', price: 35000, change: '+1.8%' },
+    { symbol: 'CTG', name: 'VietinBank', price: 28000, change: '-0.2%' },
+]
+
+export const PORTFOLIOS = [
+    { value: 'PFL-MAIN', label: 'Danh mục chính' },
+    { value: 'PFL-LT', label: 'Danh mục dài hạn' },
+    { value: 'PFL-ST', label: 'Danh mục ngắn hạn' },
+]
+
+export const portfolios = [
+    { value: 'PFL-MAIN', labelKey: 'ORD002B_15b' as I18nKey },
+    { value: 'PFL-LT', labelKey: 'ORD002B_15c' as I18nKey },
+    { value: 'PFL-ST', labelKey: 'ORD002B_15d' as I18nKey },
+]
+
+// ============ State ============
+export const screenState = ref<ModalState>('INITIAL')
+export const currentSide = ref<OrderSide>('BUY')
+export const currentOrderType = ref<OrderType>('MARKET')
+export const selectedStock = ref<Stock | null>(null)
+export const symbolInput = ref('')
+export const dropdownOpen = ref(false)
+export const quantity = ref<number | null>(null)
+export const price = ref<number | null>(null)
+export const portfolio = ref('')
+export const errorMessage = ref('')
+export const submittedOrderId = ref('')
+
+// ============ Computed ============
+export const feeRate = computed(() => 0.003)
+
+export const fee = computed(() => {
+    const qty = quantity.value ?? 0
+    const prc = currentOrderType.value === 'MARKET' ? (selectedStock.value?.price ?? 0) : (price.value ?? 0)
+    return qty * prc * feeRate.value
+})
+
+export const total = computed(() => {
+    const qty = quantity.value ?? 0
+    const prc = currentOrderType.value === 'MARKET' ? (selectedStock.value?.price ?? 0) : (price.value ?? 0)
+    const subtotal = qty * prc
+    return currentSide.value === 'BUY' ? subtotal + fee.value : subtotal
+})
+
+export const summaryQty = computed(() =>
+    `${(quantity.value ?? 0).toLocaleString()} ${t('ORD002B_22')}`
+)
+
+export const summaryPrice = computed(() => {
+    const prc = currentOrderType.value === 'MARKET' ? (selectedStock.value?.price ?? 0) : (price.value ?? 0)
+    return prc > 0 ? `${prc.toLocaleString()} ${t('ORD002B_14a')}` : `- ${t('ORD002B_14a')}`
+})
+
+export const summaryFee = computed(() =>
+    `${fee.value.toLocaleString()} ${t('ORD002B_14a')}`
+)
+
+export const summaryTotal = computed(() =>
+    `${total.value.toLocaleString()} ${t('ORD002B_14a')}`
+)
+
+export const filteredStocks = computed(() => {
+    if (!symbolInput.value) return ALL_STOCKS
+    const q = symbolInput.value.toLowerCase()
+    return ALL_STOCKS.filter(s =>
+        s.symbol.toLowerCase().includes(q) ||
+        s.name.toLowerCase().includes(q)
+    )
+})
+
+export const submitLabel = computed(() => t('ORD002B_21'))
+export const submitClass = computed(() =>
+    currentSide.value === 'BUY' ? 'btn--success' : 'btn--danger'
+)
+
+// ============ Actions ============
+export function selectSide(side: OrderSide) {
+    currentSide.value = side
+    recalculate()
+}
+
+export function selectOrderType(type: OrderType) {
+    currentOrderType.value = type
+    recalculate()
+}
+
+export function onSymbolInput() {
+    dropdownOpen.value = symbolInput.value.length > 0
+}
+
+export function selectSymbol(stock: Stock) {
+    selectedStock.value = stock
+    symbolInput.value = stock.symbol
+    dropdownOpen.value = false
+    recalculate()
+}
+
+export function clearSymbol() {
+    selectedStock.value = null
+    symbolInput.value = ''
+    dropdownOpen.value = false
+    recalculate()
+}
+
+export function onQuantityChange() {
+    recalculate()
+}
+
+export function onPriceChange() {
+    recalculate()
+}
+
+function recalculate() {
+    // Triggers computed updates automatically in Vue
+}
+
+export async function submitOrder(): Promise<void> {
+    errorMessage.value = ''
+
+    if (!selectedStock.value) {
+        errorMessage.value = t('ORD002B_ERR_SYMBOL')
+        return
+    }
+    if (!quantity.value || quantity.value <= 0) {
+        errorMessage.value = t('ORD002B_ERR_QTY')
+        return
+    }
+    if (currentOrderType.value === 'LIMIT' && (!price.value || price.value <= 0)) {
+        errorMessage.value = t('ORD002B_ERR_PRICE')
+        return
+    }
+    if (!portfolio.value) {
+        errorMessage.value = t('ORD002B_ERR_PORTFOLIO')
+        return
+    }
+
+    screenState.value = 'SUBMITTING'
+
+    await new Promise(resolve => setTimeout(resolve, 800))
+
+    const orderId = `ORD-${Date.now()}`
+    submittedOrderId.value = orderId
+    screenState.value = 'SUCCESS'
+}
+
+export function showSuccess(orderId: string) {
+    alert(`${t('ORD002B_21')} ${orderId}!`)
+}
+
+export function showError(msg: string) {
+    errorMessage.value = msg
+    screenState.value = 'ERROR'
+}
+
+export function closeModal() {
+    alert(t('ORD002B_20'))
+}
+
+export function resetForm() {
+    screenState.value = 'INITIAL'
+    currentSide.value = 'BUY'
+    currentOrderType.value = 'MARKET'
+    selectedStock.value = null
+    symbolInput.value = ''
+    quantity.value = null
+    price.value = null
+    portfolio.value = ''
+    errorMessage.value = ''
+    submittedOrderId.value = ''
+    dropdownOpen.value = false
+}

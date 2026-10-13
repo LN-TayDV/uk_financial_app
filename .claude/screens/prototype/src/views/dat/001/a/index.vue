@@ -1,12 +1,168 @@
 <template>
-    <screen-template screen-id="Dat001" title="Dat001View - MOCK">
-        <div class="card p-6 text-center">
-            <p class="text-muted">Màn hình Dat001View đang được phát triển</p>
-            <p class="text-sm text-muted mt-2">MOCK DATA</p>
+    <screen-template screen-id="DAT001A" :title="t('DAT001_3')">
+        <template #actions>
+            <button class="btn btn--outline" @click="downloadTemplate()">{{ t('DAT001_14') }}</button>
+            <button class="btn btn--primary" @click="publishDraft()">{{ t('DAT001_12') }}</button>
+        </template>
+
+        <div class="dat001">
+            <!-- KPI Strip -->
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ t('DAT001_1') }}</div>
+                    <div class="kpi-card__value">{{ periods.filter(p => p.isCurrent)[0]?.label }}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ t('DAT001_4') }}</div>
+                    <div class="kpi-card__value kpi-card__value--success">{{ selectedPeriod.coverage }}%</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ t('DAT001_5') }}</div>
+                    <div class="kpi-card__value" :class="selectedPeriod.todoItems > 0 ? 'kpi-card__value--danger' : 'kpi-card__value--success'">
+                        {{ selectedPeriod.todoItems }}
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ t('DAT001_6') }}</div>
+                    <div class="kpi-card__value">{{ selectedPeriod.isDraft ? t('DAT001_6').split(' / ')[0] : t('DAT001_6').split(' / ')[1] }}</div>
+                </div>
+            </div>
+
+            <!-- Period Selector -->
+            <div class="period-selector">
+                <button
+                    v-for="period in periods"
+                    :key="period.id"
+                    class="period-chip"
+                    :class="{ active: selectedPeriod.id === period.id, 'is-current': period.isCurrent }"
+                    @click="selectPeriod(period)"
+                >
+                    {{ period.label }}
+                    <span v-if="period.isCurrent"> ({{ t('DAT001_18') }})</span>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab" :class="{ active: activeTab === 'matrix' }" @click="setTab('matrix')">
+                    {{ t('DAT001_3') }}
+                </button>
+                <button class="tab" :class="{ active: activeTab === 'history' }" @click="setTab('history')">
+                    {{ t('DAT001_8') }}
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div v-if="loading" class="loading-state">
+                {{ t('DAT001_16') }}
+            </div>
+
+            <!-- Matrix Tab -->
+            <div v-else-if="activeTab === 'matrix'" class="card">
+                <div class="card__header">
+                    <h2 class="card__title">{{ t('DAT001_3') }} — {{ selectedPeriod.label }}</h2>
+                    <button class="btn btn--outline" @click="refreshMatrix()">{{ t('DAT001_9') }}</button>
+                </div>
+                <div class="card__body">
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>{{ t('DAT001_3').split('×')[0] }}</th>
+                                <th v-for="source in sources" :key="source.id" class="source-name">{{ source.name }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="row in matrixRows" :key="row.packId">
+                                <td class="pack-name">{{ row.packName }}</td>
+                                <td v-for="cell in row.cells" :key="cell.sourceId">
+                                    <span
+                                        class="matrix-cell"
+                                        :class="'matrix-cell--' + cell.status"
+                                        :title="getStatusLabel(cell.status) + ': ' + cell.coveragePct + '%'"
+                                    >
+                                        {{ cell.coveragePct }}%
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div v-else-if="activeTab === 'history'" class="card">
+                <div class="card__header">
+                    <h2 class="card__title">{{ t('DAT001_8') }}</h2>
+                    <button class="btn btn--outline" @click="loadHistory()">{{ t('DAT001_11') }}</button>
+                </div>
+                <div class="card__body">
+                    <div class="history-list">
+                        <div class="history-item" v-for="(item, idx) in historyItems" :key="idx">
+                            <div>
+                                <div class="history-item__date">{{ item.date }}</div>
+                                <div class="history-item__action">{{ item.action }}</div>
+                            </div>
+                            <span class="badge" :class="'badge--' + item.status">{{ item.status }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- To-Do Section -->
+            <div v-if="selectedPeriod.todoItems > 0" class="card">
+                <div class="card__header">
+                    <h2 class="card__title">{{ t('DAT001_5') }} ({{ selectedPeriod.todoItems }})</h2>
+                    <button class="btn btn--outline" @click="openSource()">{{ t('DAT001_10') }}</button>
+                </div>
+                <div class="card__body">
+                    <div class="todo-list">
+                        <div class="todo-item" v-for="(todo, idx) in todoItems" :key="idx">
+                            <div class="todo-item__icon"></div>
+                            <div class="todo-item__text">{{ todo }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
+import { ref } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import {
+    t,
+    periods,
+    matrixRows,
+    selectedPeriod,
+    loading,
+    activeTab,
+    loadData,
+    refreshMatrix,
+    openSource,
+    loadHistory,
+    publishDraft,
+    downloadTemplate,
+    setTab,
+    selectPeriod,
+    getStatusLabel,
+    sources
+} from './dat001.vm'
+
+// History items (mock)
+const historyItems = ref([
+    { date: '2026-09-19', action: 'Nạp dữ liệu B01-CDKT từ Excel', status: 'complete' },
+    { date: '2026-09-18', action: 'Nạp Bank Feed Vietcombank', status: 'complete' },
+    { date: '2026-09-17', action: 'Chốt số Q1 2026', status: 'complete' },
+    { date: '2026-09-16', action: 'Cảnh báo: B03-LCTT stale', status: 'stale' }
+])
+
+// Todo items (mock)
+const todoItems = ref([
+    'Bổ sung dữ liệu B03-LCTT tháng 6',
+    'Kiểm tra Bank Feed BID',
+    'Cập nhật tỷ giá cuối kỳ'
+])
 </script>
+
+<style scoped src="./dat001.style.css"></style>

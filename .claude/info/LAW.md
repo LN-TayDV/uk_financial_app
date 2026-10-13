@@ -7,8 +7,8 @@
 2. File này (`LAW.md`) — **SSOT duy nhất** cho routine screen edit (Lane C), toàn bộ `uk.fn/**/view/**`
 3. `uk-design/RULES.md` — canonical rule UI ngoài phạm vi LAW
 4. Path-scoped reference (đọc khi path khớp, không auto-attach — Claude Code không có glob hard
-   như Cursor `.mdc` cũ): [`fn-uk-constitution.md`](./fn-uk-constitution.md) (`uk.fn/**/view/**`) ·
-   [`fn-be-python-ddd.md`](./fn-be-python-ddd.md) (`uk.core/**`, `uk.fn/fn.ctx/**`)
+   như Cursor `.mdc` cũ): [`fn-uk-constitution.md`](fn-uk-constitution.md) (`uk.fn/**/view/**`) ·
+   [`fn-be-python-ddd.md`](fn-be-python-ddd.md) (`uk.core/**`, `uk.fn/fn.ctx/**`)
 5. `.claude/archive/**` (gồm constitution pack cũ `09-uk-fn-vue-design-constitution.md` (now in skills/uk-design/),
    `FINAL-UI-CONSTITUTION.md`, `.mdc` gốc) = tra cứu chi tiết/rationale khi LAW.md không nói rõ
    1 pattern cụ thể — **không MUST**, **không** được override LAW.md khi 2 bên khác nhau.

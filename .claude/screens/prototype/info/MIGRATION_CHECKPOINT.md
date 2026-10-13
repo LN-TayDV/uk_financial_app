@@ -32,6 +32,7 @@
 | **SYS107** | view/sys/107/a | **PASS** | Language & format wire, placeholder; build PASS |
 | **ACC003** | view/acc/003/a | **PASS** | Cash flow export modal, 4 states (idle/generating/success/error), format radio, date range, spinner |
 | **ACC005** | view/acc/005/a | **PASS** | Cash flow description code catalogue, master-detail CRUD, 10 items, confirm dialog, toast, pagination |
+| **ORD002B** | view/ord/002/b | **PASS** | Order create form, BUY/SELL toggle, MARKET/LIMIT, stock autocomplete, fee calc, summary panel, submit state |
 
 ## ScreenTemplate.vue
 **CREATED:** `src/views/screens/ScreenTemplate.vue`
@@ -121,9 +122,18 @@ Router giữ nguyên pattern: `const SEC002 = () => import('@/views/sec/002/a/in
 
 ## Bước tiếp theo (theo thứ tự ưu tiên)
 1. ~~SYS101-SYS107~~ ✅ ĐÃ XONG
-2. ACC003/ACC005, ORD002B → ANL/APA → CAS/CFN/DAT → FRM/GOV/SET/TAX/TSX/UID/PFL variants
-3. Review lại HOM001/SEC001/ORD001/SET001-004 (pre-existing, chưa theo 3-file pattern chuẩn)
-4. Final build + xóa HTML mocks sau acceptance
+2. ~~ACC003/ACC005~~ ✅ ĐÃ XONG
+3. ~~ScreenTemplate.vue~~ ✅ ĐÃ XONG (blocker fix)
+4. Review pre-existing views → tạo vm.ts + style.css đầy đủ
+5. Continue: ORD002B → ANL/APA → CAS/CFN/DAT → FRM/GOV/SET/TAX/TSX/UID/PFL variants
+6. Final build + xóa HTML mocks sau acceptance
+
+## Build Status
+**✓ BUILD PASS** (npm run build → 0 TypeScript errors, 0 deprecation warnings)
+- Trước: `error TS2307: Cannot find module '@/views/screens/ScreenTemplate.vue'` — ~75 files
+- Sau: `✓ built in 2.26s` — 0 errors
+
+**Note:** Nếu VS Code hiển thị `TS2307: Cannot find module '@/views/.../index.vue'` mà CLI build PASS → false positive từ VS Code Language Service cache. Fix bằng `Ctrl+Shift+P` → "TypeScript: Restart TS Server" hoặc reload window.
 
 ## Quy tắc cần nhớ khi tiếp tục
 
