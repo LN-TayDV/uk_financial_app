@@ -117,8 +117,9 @@
                                                         class="drift-bar__fill"
                                                     ></div>
                                                 </div>
-                                                <span :class="row.drift > 0 ? 'drift-value--positive' : row.drift < 0 ? 'drift-value--negative' : ''"
-                                                      class="drift-value">
+                                                <span
+                                                    :class="row.drift > 0 ? 'drift-value--positive' : row.drift < 0 ? 'drift-value--negative' : ''"
+                                                    class="drift-value">
                                                         {{ fmtPct(row.drift) }}
                                                     </span>
                                             </div>

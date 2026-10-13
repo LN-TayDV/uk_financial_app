@@ -166,8 +166,9 @@
                             </div>
                             <div class="metric-box">
                                 <div class="metric-box__label">{{ i18n.vi.CFN002_33 }}</div>
-                                <div :class="debtMetrics.netDebtEbitda <= thresholds.netDebtEbitda ? 'positive' : 'danger'"
-                                     class="metric-box__value">
+                                <div
+                                    :class="debtMetrics.netDebtEbitda <= thresholds.netDebtEbitda ? 'positive' : 'danger'"
+                                    class="metric-box__value">
                                     {{ fmtNum(debtMetrics.netDebtEbitda) }}x
                                 </div>
                                 <div class="kpi-card__sub">{{ i18n.vi.CFN002_34 }}: {{

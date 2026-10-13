@@ -29,7 +29,8 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label">{{ t('SET004_IP_WHITELIST') }}</label>
-                            <input v-model="securitySettings.ipWhitelist" class="form-input" placeholder="192.168.1.1, 10.0.0.0"
+                            <input v-model="securitySettings.ipWhitelist" class="form-input"
+                                   placeholder="192.168.1.1, 10.0.0.0"
                                    type="text"/>
                         </div>
                     </div>

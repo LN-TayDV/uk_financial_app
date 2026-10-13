@@ -19,7 +19,8 @@
                 />
                 <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M21 21l-4.35-4.35M10.5 10.5a6 6 0 1012 0-6 6 0 00-12 0z" stroke-linecap="round" stroke-linejoin="round"
+                    <path d="M21 21l-4.35-4.35M10.5 10.5a6 6 0 1012 0-6 6 0 00-12 0z" stroke-linecap="round"
+                          stroke-linejoin="round"
                           stroke-width="2"/>
                 </svg>
             </div>
@@ -51,8 +52,10 @@
                     <span class="hidden md:inline">{{ userName }}</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                          xmlns="http://www.w3.org/2000/svg">
-                        <path d="M5.25 5.653a9.74 9.74 0 00-1.607-.296A5.986 5.986 0 004.5 12a5.986 5.986 0 002.239.764A9.753 9.753 0 0012 16.5a9.753 9.753 0 009.761-2.29c1.257-.487 2.239-1.08 2.239-1.764A5.986 5.986 0 0019.5 12a5.986 5.986 0 00-2.239-.764A9.74 9.74 0 0018.75 5.653z" stroke-linecap="round" stroke-linejoin="round"
-                              stroke-width="2"/>
+                        <path
+                            d="M5.25 5.653a9.74 9.74 0 00-1.607-.296A5.986 5.986 0 004.5 12a5.986 5.986 0 002.239.764A9.753 9.753 0 0012 16.5a9.753 9.753 0 009.761-2.29c1.257-.487 2.239-1.08 2.239-1.764A5.986 5.986 0 0019.5 12a5.986 5.986 0 00-2.239-.764A9.74 9.74 0 0018.75 5.653z"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2"/>
                     </svg>
                 </button>
                 <div
@@ -60,8 +63,10 @@
                     <div class="flex items-center gap-2 px-3 py-2 text-sm hover:bg-neutral-100 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                              xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496" stroke-linecap="round" stroke-linejoin="round"
-                                  stroke-width="2"/>
+                            <path
+                                d="M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2"/>
                         </svg>
                         Hồ sơ
                     </div>
@@ -69,7 +74,8 @@
                     <div class="flex items-center gap-2 px-3 py-2 text-sm hover:bg-neutral-100 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                              xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 7.5V4.5m0 0l3-3m-3 3l3 3M7.5 9l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"
+                            <path d="M9 7.5V4.5m0 0l3-3m-3 3l3 3M7.5 9l7.5-7.5" stroke-linecap="round"
+                                  stroke-linejoin="round"
                                   stroke-width="2"/>
                         </svg>
                         Đăng xuất

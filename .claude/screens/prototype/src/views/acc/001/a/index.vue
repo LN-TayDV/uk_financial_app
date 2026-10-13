@@ -137,7 +137,8 @@
                             </div>
                             <svg :aria-label="t('ACC001_73')" class="chart-echarts" role="img" viewBox="0 0 600 280">
                                 <!-- Y axis grid -->
-                                <line v-for="gy in gridYs" :key="'gy' + gy" :y1="gy" :y2="gy" stroke="#e2e8f0" stroke-width="1"
+                                <line v-for="gy in gridYs" :key="'gy' + gy" :y1="gy" :y2="gy" stroke="#e2e8f0"
+                                      stroke-width="1"
                                       x1="40" x2="590"/>
                                 <!-- Bars -->
                                 <g v-for="cat in categoryBars" :key="cat.category">
@@ -227,7 +228,8 @@
                             </div>
                             <svg :aria-label="t('ACC001_10')" class="chart-echarts" role="img" viewBox="0 0 600 280">
                                 <!-- Y axis grid -->
-                                <line v-for="gy in trendGridYs" :key="'tgy' + gy" :y1="gy" :y2="gy" stroke="#e2e8f0" stroke-width="1"
+                                <line v-for="gy in trendGridYs" :key="'tgy' + gy" :y1="gy" :y2="gy" stroke="#e2e8f0"
+                                      stroke-width="1"
                                       x1="40" x2="590"/>
                                 <!-- Threshold dashed line -->
                                 <line :x1="40" :y1="thresholdY" :y2="thresholdY" stroke="#dc2626" stroke-dasharray="6 4"
@@ -330,8 +332,9 @@
                                 <td>{{ s.date }}</td>
                                 <td><span class="ref-code">{{ s.reference || '—' }}</span></td>
                                 <td>
-                                        <span :class="s.type === 'INFLOW' ? 'type-badge--inflow' : 'type-badge--outflow'"
-                                              class="type-badge">
+                                        <span
+                                            :class="s.type === 'INFLOW' ? 'type-badge--inflow' : 'type-badge--outflow'"
+                                            class="type-badge">
                                             {{ t('TRANSACTION_TYPE.' + s.type) }}
                                         </span>
                                 </td>
@@ -376,7 +379,8 @@
                             <span>{{ movementsData.pagination.current }}</span>
                             <span>/</span>
                             <span>{{ movementsData.pagination.totalPages }}</span>
-                            <button :disabled="movementsData.pagination.current >= movementsData.pagination.totalPages" class="page-btn"
+                            <button :disabled="movementsData.pagination.current >= movementsData.pagination.totalPages"
+                                    class="page-btn"
                                     type="button"
                                     @click="nextPage()">›
                             </button>

@@ -1,300 +1,525 @@
 <template>
-    <aside class="sidebar">
-        <!-- Brand -->
-        <div class="brand">
-            <div class="logo">F</div>
-            <div class="brand-text">
-                <b>finora<span style="color:#6be0c4">.</span></b>
-                <small>Investment workspace</small>
-            </div>
+    <aside :class="['app-sidebar', { collapsed: isCollapsed }]" aria-label="Main navigation">
+        <!-- Logo/Brand -->
+        <div class="sidebar-brand">
+            <router-link class="brand-link" to="/view/hom/001/a" @click.native="toggleCollapse">
+                <span aria-hidden="true" class="brand-icon">📊</span>
+                <span v-if="!isCollapsed" class="brand-text">Finora</span>
+            </router-link>
         </div>
 
-        <!-- Navigation Groups -->
-        <div class="nav-content">
-            <!-- KHÔNG GIAN ĐẦU TƯ -->
-            <div class="navgroup">
-                <label>KHÔNG GIAN ĐẦU TƯ</label>
-                <nav class="nav">
-                    <router-link to="/home" :class="{ active: isActive('/home') }">
-                        <span class="ico">▦</span>
-                        Tổng quan
-                    </router-link>
-                    <router-link to="/portfolio/list" :class="{ active: isActive('/portfolio') }">
-                        <span class="ico">◫</span>
-                        Danh mục đầu tư
-                    </router-link>
-                    <router-link to="/securities/search" :class="{ active: isActive('/securities') }">
-                        <span class="ico">⌕</span>
-                        Chứng khoán
-                    </router-link>
-                    <router-link to="/orders/list" :class="{ active: isActive('/orders') }">
-                        <span class="ico">⇄</span>
-                        Lệnh
-                        <span class="badge">3</span>
-                    </router-link>
-                    <router-link to="/transactions/list" :class="{ active: isActive('/transactions') }">
-                        <span class="ico">↔</span>
-                        Giao dịch
-                    </router-link>
-                    <router-link to="/analytics/portfolio" :class="{ active: isActive('/analytics') }">
-                        <span class="ico">⌁</span>
-                        Hiệu quả đầu tư
-                    </router-link>
-                    <router-link to="/accounts/balance" :class="{ active: isActive('/accounts') }">
-                        <span class="ico">▣</span>
-                        Tài khoản
-                    </router-link>
-                    <router-link to="/cash/deposit" :class="{ active: isActive('/cash') }">
-                        <span class="ico">▤</span>
-                        Tiền & Thanh toán
-                    </router-link>
-                    <router-link to="/tax" :class="{ active: isActive('/tax') }">
-                        <span class="ico">▤</span>
-                        Thuế & Chi phí
-                    </router-link>
-                </nav>
-            </div>
+        <!-- Navigation Menu -->
+        <nav aria-label="Main menu" class="sidebar-nav" role="navigation">
+            <ul class="nav-list">
 
-            <!-- NGHIÊN CỨU & HOẠCH ĐỊNH -->
-            <div class="navgroup">
-                <label>NGHIÊN CỨU & HOẠCH ĐỊNH</label>
-                <nav class="nav">
-                    <router-link to="/data/import" :class="{ active: isActive('/data') }">
-                        <span class="ico">◈</span>
-                        Quản trị dữ liệu
+                <!-- HOM - Home -->
+                <li class="nav-section">
+                    <router-link
+                        :title="t('NAV_HOME')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/hom/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">🏠</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_HOME') }}</span>
                     </router-link>
-                    <router-link to="/approval/list" :class="{ active: isActive('/approval') }">
-                        <span class="ico">✓</span>
-                        Phê duyệt
-                    </router-link>
-                    <router-link to="/forms/list" :class="{ active: isActive('/forms') }">
-                        <span class="ico">☰</span>
-                        Biểu mẫu
-                    </router-link>
-                </nav>
-            </div>
+                </li>
 
-            <!-- QUẢN TRỊ HỆ THỐNG -->
-            <div class="navgroup">
-                <label>QUẢN TRỊ</label>
-                <nav class="nav">
-                    <router-link to="/system/users" :class="{ active: isActive('/system') }">
-                        <span class="ico">⚙</span>
-                        Hệ thống
+                <!-- PFL - Portfolio Management -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_PORTFOLIO') }}</div>
+                    <router-link
+                        :title="t('NAV_PFL_LIST')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/pfl/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">📁</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_PFL_LIST') }}</span>
                     </router-link>
-                    <router-link to="/governance" :class="{ active: isActive('/governance') }">
-                        <span class="ico">◎</span>
-                        Quản trị
-                    </router-link>
-                    <router-link to="/settings/general" :class="{ active: isActive('/settings') }">
-                        <span class="ico">⚙</span>
-                        Cấu hình
-                    </router-link>
-                </nav>
-            </div>
+                </li>
 
-            <!-- THIẾT KẾ UI (không cần auth) -->
-            <div class="navgroup">
-                <label>PHÁT TRIỂN</label>
-                <nav class="nav">
-                    <router-link to="/design/prototype" :class="{ active: isActive('/design') }">
-                        <span class="ico">◉</span>
-                        Screen Registry
+                <!-- SEC - Securities -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_SECURITIES') }}</div>
+                    <router-link
+                        :title="t('NAV_SEC_SEARCH')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/sec/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">📈</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_SEC_SEARCH') }}</span>
                     </router-link>
-                </nav>
-            </div>
-        </div>
+                    <router-link
+                        :title="t('NAV_SEC_WATCHLIST')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/sec/003/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">⭐</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_SEC_WATCHLIST') }}</span>
+                    </router-link>
+                </li>
 
-        <!-- Sidebar Footer -->
-        <div class="sidebar-bottom">
-            <div class="user-info">
-                <div style="font-weight:800;color:#e5edf8;margin-bottom:5px">Không gian cá nhân</div>
-                <div>Danh mục mô phỏng · VND</div>
-            </div>
-            <div class="user">
-                <div class="avatar">{{ userInitials }}</div>
-                <div class="user-details">
-                    <b>{{ userName }}</b>
-                    <small>{{ userRole }}</small>
-                </div>
-            </div>
-        </div>
+                <!-- ORD - Orders -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ORDERS') }}</div>
+                    <router-link
+                        :title="t('NAV_ORD_LIST')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/ord/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">📋</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_ORD_LIST') }}</span>
+                    </router-link>
+                    <router-link
+                        :title="t('NAV_ORD_ENTRY')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/ord/002/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">➕</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_ORD_ENTRY') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- ACC - Accounts / Cash Flow -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ACCOUNTS') }}</div>
+                    <router-link
+                        :title="t('NAV_ACC_CASH')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/acc/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">💰</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_ACC_CASH') }}</span>
+                    </router-link>
+                    <router-link
+                        :title="t('NAV_ACC_TXN')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/acc/002/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">📊</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_ACC_TXN') }}</span>
+                    </router-link>
+                    <router-link
+                        :title="t('NAV_ACC_BALANCE')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/acc/003/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">⚖️</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_ACC_BALANCE') }}</span>
+                    </router-link>
+                    <router-link
+                        :title="t('NAV_ACC_RECON')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/acc/101/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">🔍</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_ACC_RECON') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- ANL - Analytics -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ANALYTICS') }}</div>
+                    <router-link
+                        :title="t('NAV_ANL_PERF')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/anl/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">📊</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_ANL_PERF') }}</span>
+                    </router-link>
+                    <router-link
+                        :title="t('NAV_ANL_RISK')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/anl/002/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">⚠️</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_ANL_RISK') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- APA - Approval -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_APPROVAL') }}</div>
+                    <router-link
+                        :title="t('NAV_APA_LIST')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/apa/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">✅</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_APA_LIST') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- CAS - Cash Management -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_CASH') }}</div>
+                    <router-link
+                        :title="t('NAV_CAS_DEPOSIT')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/cas/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">💵</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_CAS_DEPOSIT') }}</span>
+                    </router-link>
+                    <router-link
+                        :title="t('NAV_CAS_WITHDRAW')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/cas/002/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">💸</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_CAS_WITHDRAW') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- CFN - Cash Flow -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_CASH_FLOW') }}</div>
+                    <router-link
+                        :title="t('NAV_CFN_FORECAST')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/cfn/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">📅</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_CFN_FORECAST') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- DAT - Data Management -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_DATA') }}</div>
+                    <router-link
+                        :title="t('NAV_DAT_IMPORT')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/dat/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">📥</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_DAT_IMPORT') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- FRM - Forms -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_FORMS') }}</div>
+                    <router-link
+                        :title="t('NAV_FRM_LIST')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/frm/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">📝</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_FRM_LIST') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- GOV - Governance -->
+                <li class="nav-section">
+                    <router-link
+                        :title="t('NAV_GOV')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/gov/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">🏛️</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_GOV') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- SET - Settings -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_SETTINGS') }}</div>
+                    <router-link
+                        :title="t('NAV_SET_GENERAL')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/set/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">⚙️</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_SET_GENERAL') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- SYS - System -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_SYSTEM') }}</div>
+                    <router-link
+                        :title="t('NAV_SYS_USERS')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/sys/101/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">👥</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_SYS_USERS') }}</span>
+                    </router-link>
+                    <router-link
+                        :title="t('NAV_SYS_ROLES')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/sys/102/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">🔐</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_SYS_ROLES') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- TAX - Tax -->
+                <li class="nav-section">
+                    <router-link
+                        :title="t('NAV_TAX')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/tax/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">🧾</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_TAX') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- TSX - Transactions -->
+                <li class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_TRANSACTIONS') }}</div>
+                    <router-link
+                        :title="t('NAV_TSX_LIST')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/tsx/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">💱</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_TSX_LIST') }}</span>
+                    </router-link>
+                </li>
+
+                <!-- UID - UI Design (Dev only) -->
+                <li class="nav-section">
+                    <router-link
+                        :title="t('NAV_UID')"
+                        class="nav-item"
+                        exact-active-class="active"
+                        to="/view/uid/001/a"
+                    >
+                        <span aria-hidden="true" class="nav-icon">🎨</span>
+                        <span v-if="!isCollapsed" class="nav-label">{{ t('NAV_UID') }}</span>
+                    </router-link>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Collapse Toggle -->
+        <button
+            :aria-label="isCollapsed ? t('NAV_EXPAND') : t('NAV_COLLAPSE')"
+            aria-expanded="false"
+            class="sidebar-toggle"
+            @click="toggleCollapse"
+        >
+      <span aria-hidden="true" class="toggle-icon">
+        <svg v-if="isCollapsed" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+             width="20">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+        <svg v-else fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </span>
+        </button>
     </aside>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
-import { useAuthStore } from '@/store/auth'
+import {ref} from 'vue'
+import {useI18n} from '@/composables/useI18n'
 
-const route = useRoute()
-const authStore = useAuthStore()
+const {t} = useI18n()
+const isCollapsed = ref(false)
 
-const userName = computed(() => authStore.user?.name || 'Người dùng')
-const userRole = computed(() => authStore.user?.role || 'Quản trị hệ thống')
-
-const userInitials = computed(() => {
-    const name = userName.value
-    if (!name) return 'U'
-    const parts = name.split(' ')
-    if (parts.length >= 2) {
-        return parts[0][0] + parts[parts.length - 1][0]
-    }
-    return name[0]
-})
-
-function isActive(path: string): boolean {
-    return route.path.startsWith(path)
+function toggleCollapse() {
+    isCollapsed.value = !isCollapsed.value
 }
+
+// Expose for potential parent communication
+defineExpose({
+    isCollapsed,
+    toggleCollapse
+})
 </script>
 
-<style lang="scss" scoped>
-.sidebar {
-    background: var(--nav);
-    color: #dce4f2;
-    padding: 22px 14px;
+<style scoped>
+.app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 60px; /* Account for footer */
+    width: 260px;
+    background: var(--uk-app-surface);
+    border-right: 1px solid var(--uk-app-border);
     display: flex;
     flex-direction: column;
-    height: 100%;
+    z-index: 100;
+    transition: width var(--uk-app-transition-fast);
     overflow-y: auto;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 0 10px 22px;
-    border-bottom: 1px solid #29364b;
-    margin-bottom: 22px;
+.app-sidebar.collapsed {
+    width: 72px;
 }
 
-.logo {
-    height: 38px;
-    width: 38px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(140deg, #8da7ff, #57dbc0);
-    color: #142238;
-    font-weight: 900;
-    font-size: 20px;
+/* Brand */
+.sidebar-brand {
+    padding: var(--uk-app-space-4);
+    border-bottom: 1px solid var(--uk-app-border);
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: var(--uk-app-space-3);
+    color: var(--uk-app-text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--uk-app-text-lg);
+}
+
+.brand-icon {
+    font-size: var(--uk-app-text-xl);
+    flex-shrink: 0;
 }
 
 .brand-text {
-    b {
-        display: block;
-        font-size: 16px;
-        letter-spacing: -0.03em;
-        color: white;
-    }
-
-    small {
-        font-size: 11px;
-        color: #9ba9bf;
-    }
+    white-space: nowrap;
+    overflow: hidden;
 }
 
-.nav-content {
+/* Navigation */
+.sidebar-nav {
     flex: 1;
+    padding: var(--uk-app-space-3) 0;
     overflow-y: auto;
 }
 
-.navgroup {
-    margin-bottom: 22px;
-
-    label {
-        display: block;
-        font-size: 10px;
-        color: #7f8da5;
-        letter-spacing: 0.14em;
-        font-weight: 800;
-        margin: 0 11px 9px;
-    }
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.nav {
-    display: grid;
-    gap: 4px;
-
-    a {
-        border: 0;
-        background: transparent;
-        color: #b9c5d8;
-        text-align: left;
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        padding: 11px 12px;
-        border-radius: 10px;
-        font-size: 13px;
-        text-decoration: none;
-        transition: all 0.15s;
-
-        &:hover {
-            background: var(--nav2);
-            color: white;
-        }
-
-        &.active {
-            background: var(--nav2);
-            color: white;
-        }
-
-        .ico {
-            width: 20px;
-            text-align: center;
-            font-size: 16px;
-        }
-
-        .badge {
-            margin-left: auto;
-            background: #34445e;
-            border-radius: 7px;
-            padding: 2px 6px;
-            font-size: 10px;
-        }
-    }
+.nav-section {
+    margin-bottom: var(--uk-app-space-2);
 }
 
-.sidebar-bottom {
-    margin-top: auto;
-    border: 1px solid #2b3a52;
-    background: #18253a;
-    border-radius: 13px;
-    padding: 14px;
-    font-size: 12px;
-    color: #aab8cd;
+.nav-section-header {
+    padding: var(--uk-app-space-2) var(--uk-app-space-4);
+    font-size: var(--uk-app-text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--uk-app-text-muted);
+    white-space: nowrap;
 }
 
-.user {
+.nav-item {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin-top: 14px;
+    gap: var(--uk-app-space-3);
+    padding: var(--uk-app-space-2) var(--uk-app-space-4);
+    color: var(--uk-app-text-secondary);
+    text-decoration: none;
+    border-radius: 0;
+    transition: background-color var(--uk-app-transition-fast), color var(--uk-app-transition-fast);
+    white-space: nowrap;
 }
 
-.avatar {
-    height: 34px;
-    width: 34px;
-    border-radius: 50%;
-    background: #dbe5ff;
-    color: #334da8;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 14px;
+.nav-item:hover {
+    background: var(--uk-app-surface-hover);
+    color: var(--uk-app-text);
 }
 
-.user-details {
-    b {
-        display: block;
-        color: white;
-        font-size: 12px;
+.nav-item.active {
+    background: var(--uk-app-primary-light);
+    color: var(--uk-app-primary);
+    font-weight: 500;
+}
+
+.nav-icon {
+    font-size: var(--uk-app-text-lg);
+    flex-shrink: 0;
+    width: 24px;
+    text-align: center;
+}
+
+.nav-label {
+    font-size: var(--uk-app-text-sm);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-sidebar.collapsed .nav-item {
+    justify-content: center;
+    padding: var(--uk-app-space-2);
+}
+
+.app-sidebar.collapsed .nav-label {
+    display: none;
+}
+
+.app-sidebar.collapsed .nav-section-header {
+    display: none;
+}
+
+/* Toggle Button */
+.sidebar-toggle {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-full);
+    color: var(--uk-app-text-secondary);
+    cursor: pointer;
+    transition: background-color var(--uk-app-transition-fast), color var(--uk-app-transition-fast);
+    z-index: 101;
+}
+
+.sidebar-toggle:hover {
+    background: var(--uk-app-surface-hover);
+    color: var(--uk-app-text);
+}
+
+.toggle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+        transition: transform var(--uk-app-transition-normal);
     }
 
-    small {
-        color: #8e9cb3;
-        font-size: 10px;
+    .app-sidebar.open {
+        transform: translateX(0);
     }
 }
 </style>

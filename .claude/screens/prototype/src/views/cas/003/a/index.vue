@@ -80,7 +80,8 @@
                                     class="num">
                                     {{ fmtMoney(cashFlowData.groupI.totalCurrent) }}
                                 </td>
-                                <td v-if="dualAnchor" :class="cashFlowData.groupI.totalPrevious >= 0 ? 'positive' : 'negative'"
+                                <td v-if="dualAnchor"
+                                    :class="cashFlowData.groupI.totalPrevious >= 0 ? 'positive' : 'negative'"
                                     class="num">
                                     {{ fmtMoney(cashFlowData.groupI.totalPrevious) }}
                                 </td>
@@ -156,7 +157,8 @@
                                         class="num">
                                         {{ fmtMoney(cashFlowData.groupII.totalCurrent) }}
                                     </td>
-                                    <td v-if="dualAnchor" :class="cashFlowData.groupII.totalPrevious >= 0 ? 'positive' : 'negative'"
+                                    <td v-if="dualAnchor"
+                                        :class="cashFlowData.groupII.totalPrevious >= 0 ? 'positive' : 'negative'"
                                         class="num">
                                         {{ fmtMoney(cashFlowData.groupII.totalPrevious) }}
                                     </td>
@@ -194,7 +196,8 @@
                                         class="num">
                                         {{ fmtMoney(cashFlowData.groupIII.totalCurrent) }}
                                     </td>
-                                    <td v-if="dualAnchor" :class="cashFlowData.groupIII.totalPrevious >= 0 ? 'positive' : 'negative'"
+                                    <td v-if="dualAnchor"
+                                        :class="cashFlowData.groupIII.totalPrevious >= 0 ? 'positive' : 'negative'"
                                         class="num">
                                         {{ fmtMoney(cashFlowData.groupIII.totalPrevious) }}
                                     </td>

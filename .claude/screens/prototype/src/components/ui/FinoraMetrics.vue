@@ -1,5 +1,5 @@
 <template>
-    <div class="metrics-grid" :class="`metrics-${columns}`">
+    <div :class="`metrics-${columns}`" class="metrics-grid">
         <article
             v-for="metric in metrics"
             :key="metric.id"
@@ -7,18 +7,18 @@
         >
             <div class="metric-top">
                 <span>{{ metric.label }}</span>
-                <span v-if="metric.icon" class="metric-icon" :style="metric.iconStyle">
+                <span v-if="metric.icon" :style="metric.iconStyle" class="metric-icon">
                     {{ metric.icon }}
                 </span>
             </div>
-            <div class="metric-value" :class="getValueClass(metric)">
+            <div :class="getValueClass(metric)" class="metric-value">
                 {{ formatValue(metric) }}
             </div>
             <div class="metric-foot">
                 <span
                     v-if="metric.change"
-                    class="change"
                     :class="{ negative: metric.changeClass === 'negative' }"
+                    class="change"
                 >
                     {{ metric.change }}
                 </span>
@@ -29,7 +29,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { MonetaryAmount } from '@/types'
+import type {MonetaryAmount} from '@/types'
 
 export interface MetricItem {
     id: string
@@ -52,7 +52,7 @@ withDefaults(defineProps<{
 })
 
 function formatValue(metric: MetricItem): string {
-    const { value, format, unit = 'dong' } = metric
+    const {value, format, unit = 'dong'} = metric
 
     if (typeof value === 'string') return value
 
@@ -104,9 +104,17 @@ function getValueClass(metric: MetricItem): string {
     gap: 15px;
     width: 100%;
 
-    &.metrics-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    &.metrics-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    &.metrics-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    &.metrics-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &.metrics-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &.metrics-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
 // Metric card matches Finora .card .metric-card pattern
@@ -140,8 +148,13 @@ function getValueClass(metric: MetricItem): string {
     margin: 8px 0 4px;
     color: var(--text);
 
-    &.positive { color: var(--success); }
-    &.negative { color: var(--danger); }
+    &.positive {
+        color: var(--success);
+    }
+
+    &.negative {
+        color: var(--danger);
+    }
 }
 
 .metric-foot {
@@ -156,7 +169,9 @@ function getValueClass(metric: MetricItem): string {
     font-weight: 750;
     color: var(--success);
 
-    &.negative { color: var(--danger); }
+    &.negative {
+        color: var(--danger);
+    }
 }
 
 // Responsive

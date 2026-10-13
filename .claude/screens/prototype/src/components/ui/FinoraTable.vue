@@ -7,24 +7,25 @@
                 <p v-if="subtitle" class="muted">{{ subtitle }}</p>
             </div>
             <div v-if="$slots.header" class="table-header-right">
-                <slot name="header" />
+                <slot name="header"/>
             </div>
         </div>
 
         <!-- Filters & Search Bar -->
         <div v-if="showFilters || showSearch" class="table-filters">
             <div v-if="showFilters" class="filters-row">
-                <slot name="filters" />
+                <slot name="filters"/>
             </div>
             <div v-if="showSearch" class="table-search">
                 <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="2"/>
                 </svg>
                 <input
                     v-model="searchQuery"
-                    type="search"
                     :placeholder="searchPlaceholder"
                     class="search-input"
+                    type="search"
                     @input="handleSearch"
                 />
             </div>
@@ -34,86 +35,87 @@
         <div class="table-wrap">
             <table :class="['data-table', { 'table-striped': striped }]">
                 <thead>
-                    <tr>
-                        <th
-                            v-for="col in columns"
-                            :key="col.key"
-                            :class="[
+                <tr>
+                    <th
+                        v-for="col in columns"
+                        :key="col.key"
+                        :class="[
                                 col.align === 'right' ? 'num' : '',
                                 col.align === 'center' ? 'text-center' : '',
                                 col.sortable ? 'sortable' : ''
                             ]"
-                            :style="{ width: col.width }"
-                            @click="col.sortable && handleSort(col.key)"
-                        >
-                            {{ col.label }}
-                            <span v-if="col.sortable" class="sort-indicator">
+                        :style="{ width: col.width }"
+                        @click="col.sortable && handleSort(col.key)"
+                    >
+                        {{ col.label }}
+                        <span v-if="col.sortable" class="sort-indicator">
                                 {{ getSortIndicator(col.key) }}
                             </span>
-                        </th>
-                    </tr>
+                    </th>
+                </tr>
                 </thead>
                 <tbody>
-                    <!-- Loading Skeleton -->
-                    <template v-if="loading">
-                        <tr v-for="i in 5" :key="'skeleton-' + i">
-                            <td v-for="col in columns" :key="col.key">
-                                <div class="skeleton-cell"></div>
-                            </td>
-                        </tr>
-                    </template>
+                <!-- Loading Skeleton -->
+                <template v-if="loading">
+                    <tr v-for="i in 5" :key="'skeleton-' + i">
+                        <td v-for="col in columns" :key="col.key">
+                            <div class="skeleton-cell"></div>
+                        </td>
+                    </tr>
+                </template>
 
-                    <!-- Empty State -->
-                    <template v-else-if="filteredData.length === 0">
-                        <tr class="empty-row">
-                            <td :colspan="columns.length">
-                                <div class="empty-state">
-                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                    </svg>
-                                    <p>{{ emptyMessage }}</p>
-                                </div>
-                            </td>
-                        </tr>
-                    </template>
+                <!-- Empty State -->
+                <template v-else-if="filteredData.length === 0">
+                    <tr class="empty-row">
+                        <td :colspan="columns.length">
+                            <div class="empty-state">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"
+                                          stroke-width="2"/>
+                                </svg>
+                                <p>{{ emptyMessage }}</p>
+                            </div>
+                        </td>
+                    </tr>
+                </template>
 
-                    <!-- Data Rows -->
-                    <template v-else>
-                        <tr
-                            v-for="(row, index) in paginatedData"
-                            :key="getRowKey(row, index)"
-                            :class="{ clickable: rowClickable }"
-                            @click="handleRowClick(row)"
-                        >
-                            <td
-                                v-for="col in columns"
-                                :key="col.key"
-                                :class="[
+                <!-- Data Rows -->
+                <template v-else>
+                    <tr
+                        v-for="(row, index) in paginatedData"
+                        :key="getRowKey(row, index)"
+                        :class="{ clickable: rowClickable }"
+                        @click="handleRowClick(row)"
+                    >
+                        <td
+                            v-for="col in columns"
+                            :key="col.key"
+                            :class="[
                                     col.align === 'right' ? 'num' : '',
                                     col.align === 'center' ? 'text-center' : ''
                                 ]"
-                            >
-                                <slot :name="'cell-' + col.key" :row="row" :value="getNestedValue(row, col.key)">
-                                    <template v-if="col.format === 'asset'">
-                                        <div class="asset">
-                                            <div class="ticker" :style="getTickerStyle(row, col.key)">
-                                                {{ getTicker(row, col.key) }}
-                                            </div>
-                                            <div>
-                                                <b>{{ getAssetName(row, col.key) }}</b>
-                                                <small>{{ getAssetMeta(row, col.key) }}</small>
-                                            </div>
+                        >
+                            <slot :name="'cell-' + col.key" :row="row" :value="getNestedValue(row, col.key)">
+                                <template v-if="col.format === 'asset'">
+                                    <div class="asset">
+                                        <div :style="getTickerStyle(row, col.key)" class="ticker">
+                                            {{ getTicker(row, col.key) }}
                                         </div>
-                                    </template>
-                                    <template v-else>
+                                        <div>
+                                            <b>{{ getAssetName(row, col.key) }}</b>
+                                            <small>{{ getAssetMeta(row, col.key) }}</small>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template v-else>
                                         <span :class="getValueClass(getNestedValue(row, col.key), col)">
                                             {{ formatCell(getNestedValue(row, col.key), col) }}
                                         </span>
-                                    </template>
-                                </slot>
-                            </td>
-                        </tr>
-                    </template>
+                                </template>
+                            </slot>
+                        </td>
+                    </tr>
+                </template>
                 </tbody>
             </table>
         </div>
@@ -129,9 +131,9 @@
                 Hiển thị {{ paginationStart }} - {{ paginationEnd }} của {{ filteredData.length }}
             </div>
             <div class="pagination-controls">
-                <button class="btn btn-sm" :disabled="currentPage === 1" @click="currentPage--">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                <button :disabled="currentPage === 1" class="btn btn-sm" @click="currentPage--">
+                    <svg fill="none" height="16" stroke="currentColor" viewBox="0 0 24 24" width="16">
+                        <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                     </svg>
                 </button>
                 <button
@@ -142,9 +144,9 @@
                 >
                     {{ page }}
                 </button>
-                <button class="btn btn-sm" :disabled="currentPage === totalPages" @click="currentPage++">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                <button :disabled="currentPage === totalPages" class="btn btn-sm" @click="currentPage++">
+                    <svg fill="none" height="16" stroke="currentColor" viewBox="0 0 24 24" width="16">
+                        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                     </svg>
                 </button>
             </div>
@@ -153,7 +155,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, watch } from 'vue'
+import {computed, ref, watch} from 'vue'
 
 export interface TableColumn {
     key: string
@@ -308,7 +310,7 @@ function getAssetMeta(row: any, key: string): string {
 
 function getTickerStyle(_row: any, key: string): Record<string, string> {
     const col = props.columns.find(c => c.key === key)
-    if (col?.tickerColor) return { background: col.tickerColor }
+    if (col?.tickerColor) return {background: col.tickerColor}
     return {}
 }
 
@@ -350,8 +352,12 @@ function formatCell(value: any, col: TableColumn): string {
     return String(value)
 }
 
-watch(searchQuery, () => { currentPage.value = 1 })
-watch(() => props.data, () => { currentPage.value = 1 })
+watch(searchQuery, () => {
+    currentPage.value = 1
+})
+watch(() => props.data, () => {
+    currentPage.value = 1
+})
 </script>
 
 <style lang="scss" scoped>
@@ -444,13 +450,23 @@ watch(() => props.data, () => { currentPage.value = 1 })
         &.sortable {
             cursor: pointer;
             user-select: none;
-            &:hover { background: #f0f2f8; }
+
+            &:hover {
+                background: #f0f2f8;
+            }
         }
 
-        &.num { text-align: right; }
-        &.text-center { text-align: center; }
+        &.num {
+            text-align: right;
+        }
 
-        .sort-indicator { margin-left: 4px; }
+        &.text-center {
+            text-align: center;
+        }
+
+        .sort-indicator {
+            margin-left: 4px;
+        }
     }
 
     td {
@@ -458,13 +474,21 @@ watch(() => props.data, () => { currentPage.value = 1 })
         border-top: 1px solid #edf0f5;
         white-space: nowrap;
 
-        &.num { text-align: right; }
-        &.text-center { text-align: center; }
+        &.num {
+            text-align: right;
+        }
+
+        &.text-center {
+            text-align: center;
+        }
     }
 
     tr.clickable {
         cursor: pointer;
-        &:hover td { background: #f8f9fb; }
+
+        &:hover td {
+            background: #f8f9fb;
+        }
     }
 
     &.table-striped tr:nth-child(even) td {
@@ -491,21 +515,48 @@ watch(() => props.data, () => { currentPage.value = 1 })
         padding: 0 6px;
     }
 
-    b { display: block; font-size: 12px; }
-    small { display: block; color: var(--text-muted); font-size: 10px; }
+    b {
+        display: block;
+        font-size: 12px;
+    }
+
+    small {
+        display: block;
+        color: var(--text-muted);
+        font-size: 10px;
+    }
 }
 
 // Finora value coloring
-.positive { color: var(--success); }
-.negative { color: var(--danger); }
+.positive {
+    color: var(--success);
+}
 
-.status-green { color: var(--success); }
-.status-amber { color: var(--warning); }
-.status-red { color: var(--danger); }
-.status-blue { color: var(--info); }
+.negative {
+    color: var(--danger);
+}
+
+.status-green {
+    color: var(--success);
+}
+
+.status-amber {
+    color: var(--warning);
+}
+
+.status-red {
+    color: var(--danger);
+}
+
+.status-blue {
+    color: var(--info);
+}
 
 // Empty state
-.empty-row td { padding: 48px 17px; }
+.empty-row td {
+    padding: 48px 17px;
+}
+
 .empty-state {
     display: flex;
     flex-direction: column;
@@ -513,7 +564,11 @@ watch(() => props.data, () => { currentPage.value = 1 })
     gap: 12px;
     color: var(--text-muted);
 
-    svg { width: 40px; height: 40px; opacity: 0.5; }
+    svg {
+        width: 40px;
+        height: 40px;
+        opacity: 0.5;
+    }
 }
 
 // Skeleton loading
@@ -526,8 +581,12 @@ watch(() => props.data, () => { currentPage.value = 1 })
 }
 
 @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
 }
 
 // Table footer

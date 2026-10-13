@@ -181,10 +181,13 @@
                                         <td>{{ item.label }}</td>
                                         <td>{{ categoryLabel(item.category) }}</td>
                                         <td>
-                                                <span :class="item.status === 'ACTIVE' ? 'acc005-badge--active' : 'acc005-badge--inactive'"
-                                                      class="acc005-badge">
+                                                <span
+                                                    :class="item.status === 'ACTIVE' ? 'acc005-badge--active' : 'acc005-badge--inactive'"
+                                                    class="acc005-badge">
                                                     <span aria-hidden="true"
-                                                          class="acc005-badge__symbol">{{ statusMark(item.status) }}</span>
+                                                          class="acc005-badge__symbol">{{
+                                                            statusMark(item.status)
+                                                        }}</span>
                                                     {{ statusLabel(item.status) }}
                                                 </span>
                                         </td>
@@ -312,7 +315,8 @@
             </div>
 
             <!-- EDIT MODAL -->
-            <div :class="{ 'is-open': editModalOpen }" aria-labelledby="edit-dialog-title" aria-modal="true" class="acc005-dialog-backdrop"
+            <div :class="{ 'is-open': editModalOpen }" aria-labelledby="edit-dialog-title" aria-modal="true"
+                 class="acc005-dialog-backdrop"
                  role="dialog">
                 <div class="acc005-dialog" role="document">
                     <h2 id="edit-dialog-title" class="acc005-dialog__title">{{ t('ACC005_70') }}</h2>
@@ -363,7 +367,8 @@
             </div>
 
             <!-- CONFIRM DIALOG -->
-            <div :class="{ 'is-open': confirmOpen }" aria-labelledby="confirm-title" aria-modal="true" class="acc005-dialog-backdrop"
+            <div :class="{ 'is-open': confirmOpen }" aria-labelledby="confirm-title" aria-modal="true"
+                 class="acc005-dialog-backdrop"
                  role="dialog">
                 <div class="acc005-dialog" role="document">
                     <h2 id="confirm-title" class="acc005-dialog__title">{{ confirmTitle }}</h2>
@@ -372,7 +377,8 @@
                         <button class="acc005-btn acc005-btn--default" type="button" @click="cancelConfirm">
                             {{ t('ACC005_84') }}
                         </button>
-                        <button :class="confirmKind === 'deactivate' ? 'acc005-btn--danger' : 'acc005-btn--primary'" class="acc005-btn"
+                        <button :class="confirmKind === 'deactivate' ? 'acc005-btn--danger' : 'acc005-btn--primary'"
+                                class="acc005-btn"
                                 type="button"
                                 @click="confirmStatusCommand">{{ t('ACC005_85') }}
                         </button>
