@@ -6,7 +6,7 @@
                 <header class="cmd-bar">
                     <h1 class="cmd-bar__title">{{ t('APA001_1') }}</h1>
                     <div class="cmd-bar__right">
-                        <button class="btn btn--outline" @click="onFilter">🔍 {{ t('APA001_47') }}</button>
+                        <button class="btn btn--outline" @click="() => {}">🔍 {{ t('APA001_47') }}</button>
                         <button class="btn btn--outline" @click="onExport">📥 {{ t('APA001_31') }}</button>
                     </div>
                 </header>
@@ -18,7 +18,7 @@
                         <div class="kpi-card__value">{{ fmtMoney(totalAR) }}</div>
                     </div>
                     <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA001_6') }}</div>
+                        <div class="kpi-card__label">Tỷ lệ quá hạn</div>
                         <div class="kpi-card__value" style="color:var(--uk-app-warning)">{{ overdueRate }}%</div>
                     </div>
                     <div class="kpi-card">
@@ -96,7 +96,7 @@
 <script lang="ts" setup>
 import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import { t, screenState, totalAR, overdueRate, avgCollectionDays, cashCycle, agingRows, dsoRows, toastMessage, toastType, showToast, fmtMoney, loadData, onExport, onFilter } from './apa001.vm'
+import { t, totalAR, overdueRate, avgCollectionDays, cashCycle, agingRows, dsoRows, toastMessage, toastType, showToast, fmtMoney, loadData, onExport } from './apa001.vm'
 onMounted(() => { loadData() })
 </script>
 

@@ -1,12 +1,70 @@
 <template>
-    <screen-template screen-id="Dat103" title="Dat103View - MOCK">
-        <div class="card p-6 text-center">
-            <p class="text-muted">Màn hình Dat103View đang được phát triển</p>
-            <p class="text-sm text-muted mt-2">MOCK DATA</p>
+    <screen-template screen-id="DAT103A" :title="t('DAT103_1')">
+        <template #actions>
+            <button class="btn btn--outline" @click="loadData()">{{ t('DAT103_17') }}</button>
+            <button class="btn btn--primary" @click="saveThresholds()">{{ t('DAT103_11') }}</button>
+        </template>
+
+        <div class="dat103">
+            <!-- Threshold Config Card -->
+            <div class="card">
+                <div class="card__header">
+                    <h2 class="card__title">{{ t('DAT103_7') }}</h2>
+                    <button class="btn btn--outline" @click="addThreshold()">{{ t('DAT103_15') }}</button>
+                </div>
+                <div class="card__body">
+                    <div v-if="loading" class="loading-state">
+                        {{ t('DAT103_8') }}
+                    </div>
+                    <div v-else-if="thresholds.length === 0" class="empty-state">
+                        {{ t('DAT103_10') }}
+                    </div>
+                    <table v-else class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Loại dữ liệu</th>
+                                <th>Số ngày Stale</th>
+                                <th>{{ t('DAT103_6') }}</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="threshold in thresholds" :key="threshold.id">
+                                <td><strong>{{ threshold.type }}</strong></td>
+                                <td>{{ threshold.days }} ngày</td>
+                                <td>{{ threshold.alertEmail }}</td>
+                                <td>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;" @click="editThreshold(threshold)">{{ t('DAT103_14') }}</button>
+                                        <button class="btn btn--danger" style="padding: 4px 10px; font-size: 11px;" @click="deleteThreshold(threshold)">{{ t('DAT103_13') }}</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
+import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import {
+    t,
+    thresholds,
+    loading,
+    loadData,
+    addThreshold,
+    editThreshold,
+    deleteThreshold,
+    saveThresholds
+} from './dat103.vm'
+
+onMounted(() => {
+    loadData()
+})
 </script>
+
+<style scoped src="./dat103.style.css"></style>

@@ -129,6 +129,7 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
+import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     t,
@@ -137,7 +138,6 @@ import {
     selectedPeriod,
     loading,
     activeTab,
-    loadData,
     refreshMatrix,
     openSource,
     loadHistory,
@@ -146,10 +146,13 @@ import {
     setTab,
     selectPeriod,
     getStatusLabel,
-    sources
+    sources,
+    loadData
 } from './dat001.vm'
 
 // History items (mock)
+onMounted(() => { loadData() })
+
 const historyItems = ref([
     { date: '2026-09-19', action: 'Nạp dữ liệu B01-CDKT từ Excel', status: 'complete' },
     { date: '2026-09-18', action: 'Nạp Bank Feed Vietcombank', status: 'complete' },

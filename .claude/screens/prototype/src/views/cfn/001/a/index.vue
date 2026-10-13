@@ -1,12 +1,147 @@
 <template>
-    <screen-template screen-id="Cfn001" title="Cfn001View - MOCK">
-        <div class="card p-6 text-center">
-            <p class="text-muted">Màn hình Cfn001View đang được phát triển</p>
-            <p class="text-sm text-muted mt-2">MOCK DATA</p>
+    <screen-template screen-id="CFN001A" :title="i18n.vi.screenName">
+        <div class="cfn001">
+            <!-- Command Bar -->
+            <div class="cmd-bar">
+                <div class="cmd-bar__title">{{ i18n.vi.screenName }}</div>
+                <div class="cmd-bar__right">
+                    <select class="select" v-model="analysisMode">
+                        <option value="standard">{{ i18n.vi.fields_AnalysisMode }}: Tiêu chuẩn</option>
+                        <option value="detailed">{{ i18n.vi.fields_AnalysisMode }}: Chi tiết</option>
+                    </select>
+                    <label class="checkbox-label">
+                        <input type="checkbox" v-model="onlyCertified" />
+                        {{ i18n.vi.fields_OnlyCertified }}
+                    </label>
+                    <button class="btn btn--outline" @click="exportExcel">{{ i18n.vi.export }}</button>
+                </div>
+            </div>
+
+            <!-- KPI Strip -->
+            <div class="kpi-strip">
+                <div class="kpi-card kpi-card--success">
+                    <div class="kpi-card__label">ROE</div>
+                    <div class="kpi-card__value">{{ fmtPct(kpiData.roe) }}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">ROA</div>
+                    <div class="kpi-card__value">{{ fmtPct(kpiData.roa) }}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">Biên Lợi nhuận</div>
+                    <div class="kpi-card__value">{{ fmtPct(kpiData.profitMargin) }}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ i18n.vi.fields_VongQuayTaiSan }}</div>
+                    <div class="kpi-card__value">{{ kpiData.assetTurnover.toFixed(2) }}x</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-card__label">{{ i18n.vi.fields_HeSoDonBay }}</div>
+                    <div class="kpi-card__value">{{ kpiData.financialLeverage.toFixed(2) }}x</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="card">
+                <div class="card__header">
+                    <div class="tabs">
+                        <button class="tab" :class="{ 'tab--active': activeTab === 'chart' }" @click="setActiveTab('chart')">Biểu đồ Dupont</button>
+                        <button class="tab" :class="{ 'tab--active': activeTab === 'table' }" @click="setActiveTab('table')">Bảng số liệu</button>
+                        <button class="tab" :class="{ 'tab--active': activeTab === 'formula' }" @click="setActiveTab('formula')">Công thức</button>
+                    </div>
+                </div>
+                <div class="card__body">
+                    <!-- Chart Tab -->
+                    <div v-if="activeTab === 'chart'">
+                        <div class="chart-placeholder">
+                            <span>Biểu đồ Dupont - 5 năm</span>
+                        </div>
+                    </div>
+
+                    <!-- Table Tab -->
+                    <div v-if="activeTab === 'table'">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Năm</th>
+                                    <th class="num">Biên LN</th>
+                                    <th class="num">Vòng quay TS</th>
+                                    <th class="num">Đòn bẩy</th>
+                                    <th class="num">ROE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="row in dupontData" :key="row.year">
+                                    <td>{{ row.year }}</td>
+                                    <td class="num">{{ fmtPct(row.profitMargin) }}</td>
+                                    <td class="num">{{ row.assetTurnover.toFixed(2) }}x</td>
+                                    <td class="num">{{ row.leverage.toFixed(2) }}x</td>
+                                    <td class="num positive">{{ fmtPct(row.roe) }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Formula Tab -->
+                    <div v-if="activeTab === 'formula'">
+                        <div class="dupont-formula">
+                            <span>ROE</span>
+                            <span class="op">=</span>
+                            <span>Biên LN</span>
+                            <span class="op">x</span>
+                            <span>Vòng quay TS</span>
+                            <span class="op">x</span>
+                            <span>Đòn bẩy</span>
+                        </div>
+                        <div style="margin-top: 16px;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Chỉ tiêu</th>
+                                        <th class="num">Giá trị</th>
+                                        <th class="num">Thay đổi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="row in metricsTable" :key="row.indicator">
+                                        <td>{{ row.indicator }}</td>
+                                        <td class="num">{{ fmtMoney(row.value) }}</td>
+                                        <td class="num positive">{{ row.change }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast -->
+            <div v-if="showToast" class="toast" :class="'toast--' + toastType">{{ toastMessage }}</div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
+import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import {
+    i18n,
+    showToast,
+    toastMessage,
+    toastType,
+    activeTab,
+    analysisMode,
+    onlyCertified,
+    kpiData,
+    dupontData,
+    metricsTable,
+    fmtMoney,
+    fmtPct,
+    setActiveTab,
+    exportExcel,
+    loadData
+} from './cfn001.vm'
+onMounted(() => { loadData() })
 </script>
+
+<style scoped src="./cfn001.style.css"></style>

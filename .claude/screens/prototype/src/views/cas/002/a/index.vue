@@ -188,7 +188,6 @@ import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     t,
-    screenState,
     showToast,
     toastMessage,
     toastType,
@@ -199,9 +198,7 @@ import {
     kpiData,
     forecastData,
     actualData,
-    showToastMsg,
     fmtMoney,
-    fmtNum,
     setActiveTab,
     selectScenario,
     runForecast,

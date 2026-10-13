@@ -3,7 +3,7 @@
  * ViewModel — Logic & State
  * Data Source: .claude/screens/DAT/002/a/
  */
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
 // ============================================================
 // LAYER 1: I18N

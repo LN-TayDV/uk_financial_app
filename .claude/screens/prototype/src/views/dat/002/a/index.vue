@@ -183,7 +183,10 @@ import {
     getCurrentData,
     fmtMoney,
     fmtPct,
-    getComparisonClass
+    getComparisonClass,
+    importing,
+    publishing,
+    searchQuery,
 } from './dat002.vm'
 
 onMounted(() => {

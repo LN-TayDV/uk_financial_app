@@ -95,7 +95,7 @@ const packs = [
     { id: 'PORTFOLIO', name: 'Danh mục' }
 ]
 
-const sources = [
+export const sources = [
     { id: 'EXCEL', name: 'Excel Import' },
     { id: 'BANK-FEED', name: 'Bank Feed' },
     { id: 'BROKER', name: 'Broker API' },

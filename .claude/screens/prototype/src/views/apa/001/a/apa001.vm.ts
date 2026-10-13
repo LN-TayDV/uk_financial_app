@@ -25,6 +25,8 @@ export const i18n = {
         APA001_24: 'Nhóm tuổi nợ',
         APA001_26: 'Kỳ',
         APA001_27: 'DSO',
+        APA001_28: 'Δ',
+        APA001_29: 'YoY',
         APA001_30: 'Đã chứng thực',
         APA001_31: 'Xuất Excel',
         APA001_32: 'Lọc quá hạn',

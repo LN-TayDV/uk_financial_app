@@ -129,18 +129,14 @@ import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     i18n,
-    t,
-    screenState,
     showToast,
     toastMessage,
     toastType,
     showModal,
     modalMode,
     searchQuery,
-    cashSources,
     editingItem,
     filteredItems,
-    showToastMsg,
     searchItems,
     openAddModal,
     openEditModal,

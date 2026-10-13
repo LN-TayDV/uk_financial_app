@@ -1,0 +1,65 @@
+/*
+ * FRM001 — Formula Library
+ * Styles
+ */
+.frm001 {
+    --primary: #2563eb;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-light: #64748b;
+}
+
+.frm001 .cmd-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.frm001 .cmd-bar__left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.frm001 .cmd-bar__title { font-size: 18px; font-weight: 700; }
+.frm001 .cmd-bar__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.frm001 .search-input { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; min-width: 200px; font-family: inherit; }
+.frm001 .search-input:focus { outline: none; border-color: var(--primary); }
+.frm001 .filter-select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit; }
+
+.frm001 .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 13px; font-family: inherit; }
+.frm001 .btn--primary { background: var(--primary); color: white; }
+.frm001 .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.frm001 .btn--danger { background: var(--danger); color: white; }
+
+.frm001 .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 16px; }
+.frm001 .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.frm001 .card__title { font-size: 14px; font-weight: 600; }
+.frm001 .card__body { padding: 0; overflow-x: auto; }
+
+.frm001 .data-table { width: 100%; border-collapse: collapse; }
+.frm001 .data-table th, .frm001 .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.frm001 .data-table th { background: #f8fafc; color: var(--text-light); font-weight: 600; text-transform: uppercase; font-size: 11px; text-align: left; }
+.frm001 .data-table tr:last-child td { border-bottom: none; }
+.frm001 .data-table tr:hover td { background: #f8fafc; }
+
+.frm001 .cell-code { font-family: 'Noto Sans Mono', monospace; font-weight: 600; color: var(--primary); }
+.frm001 .cell-mono { font-family: 'Noto Sans Mono', monospace; font-size: 12px; }
+
+.frm001 .badge { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.frm001 .badge--active { background: var(--success-bg); color: var(--success); }
+.frm001 .badge--draft { background: var(--warning-bg); color: var(--warning); }
+.frm001 .badge--deprecated { background: #f1f5f9; color: var(--text-light); }
+
+.frm001 .empty-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+.frm001 .loading-state { text-align: center; padding: 48px 20px; color: var(--text-light); }

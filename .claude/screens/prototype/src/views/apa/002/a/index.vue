@@ -106,7 +106,7 @@
 <script lang="ts" setup>
 import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import { t, screenState, totalAP, avgDPO, earlyPaySavings, dueIn7Days, supplierRows, bucketRows, toastMessage, toastType, showToast, fmtMoney, loadData, onExport, onRefresh, onFilter } from './apa002.vm'
+import { t, totalAP, avgDPO, earlyPaySavings, dueIn7Days, supplierRows, bucketRows, toastMessage, toastType, showToast, fmtMoney, loadData, onExport, onRefresh } from './apa002.vm'
 onMounted(() => { loadData() })
 </script>
 

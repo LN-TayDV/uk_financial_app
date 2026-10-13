@@ -75,7 +75,7 @@ export interface Scenario {
 
 export const scenarios = ref<Scenario[]>([
   { id: 1, tenKichBan: 'Kịch bản Cơ sở', nguongTienMatAnToan: 500000000, macDinh: true, active: true, createdAt: '2024-01-01' },
-  { id: 2, tenKichBan: 'Kịch bản Lạc quan', nguongTienMatToan: 400000000, macDinh: false, active: true, createdAt: '2024-01-05' },
+  { id: 2, tenKichBan: 'Kịch bản Lạc quan', nguongTienMatAnToan: 400000000, macDinh: false, active: true, createdAt: '2024-01-05' },
   { id: 3, tenKichBan: 'Kịch bản Bi quan', nguongTienMatAnToan: 600000000, macDinh: false, active: false, createdAt: '2024-01-10' },
 ])
 

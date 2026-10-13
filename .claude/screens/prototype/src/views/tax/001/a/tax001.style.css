@@ -1,0 +1,88 @@
+/*
+ * TAX001 — Tax Management
+ * Styles
+ */
+.tax001 {
+    --primary: #2563eb;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-light: #64748b;
+}
+
+.tax001 .cmd-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 16px;
+}
+.tax001 .cmd-bar__title { font-size: 18px; font-weight: 700; }
+.tax001 .cmd-bar__actions { display: flex; gap: 8px; }
+
+.tax001 .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 13px; font-family: inherit; }
+.tax001 .btn--primary { background: var(--primary); color: white; }
+.tax001 .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.tax001 .btn--success { background: var(--success); color: white; }
+
+.tax001 .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.tax001 .kpi-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.tax001 .kpi-card__label { font-size: 11px; color: var(--text-light); margin-bottom: 4px; font-weight: 500; text-transform: uppercase; }
+.tax001 .kpi-card__value { font-size: 20px; font-weight: 700; }
+.tax001 .kpi-card__value--success { color: var(--success); }
+.tax001 .kpi-card__value--danger { color: var(--danger); }
+
+.tax001 .tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+.tax001 .tab { padding: 10px 20px; border: none; background: transparent; color: var(--text-light); font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent; font-family: inherit; }
+.tax001 .tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+.tax001 .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 16px; }
+.tax001 .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.tax001 .card__title { font-size: 14px; font-weight: 600; }
+.tax001 .card__body { padding: 0; overflow-x: auto; }
+
+.tax001 .data-table { width: 100%; border-collapse: collapse; }
+.tax001 .data-table th, .tax001 .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.tax001 .data-table th { background: #f8fafc; color: var(--text-light); font-weight: 600; text-transform: uppercase; font-size: 11px; text-align: left; }
+.tax001 .data-table td.cell-right { text-align: right; }
+.tax001 .data-table tr:last-child td { border-bottom: none; }
+
+.tax001 .cell-code { font-family: 'Noto Sans Mono', monospace; font-weight: 600; color: var(--primary); }
+.tax001 .cell-mono { font-family: 'Noto Sans Mono', monospace; font-size: 12px; }
+.tax001 .positive { color: var(--success); }
+.tax001 .negative { color: var(--danger); }
+
+.tax001 .badge { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.tax001 .badge--long { background: var(--success-bg); color: var(--success); }
+.tax001 .badge--short { background: var(--warning-bg); color: var(--warning); }
+.tax001 .badge--wash { background: var(--danger-bg); color: var(--danger); }
+.tax001 .badge--pending { background: var(--warning-bg); color: var(--warning); }
+.tax001 .badge--completed { background: var(--success-bg); color: var(--success); }
+
+.tax001 .empty-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+.tax001 .loading-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+
+@media (max-width: 1024px) { .tax001 .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .tax001 .kpi-strip { grid-template-columns: 1fr; } }

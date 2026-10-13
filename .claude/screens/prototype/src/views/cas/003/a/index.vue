@@ -65,7 +65,7 @@
                                     <td v-if="dualAnchor" class="num" :class="item.previous >= 0 ? 'positive' : 'negative'">{{ fmtMoney(item.previous) }}</td>
                                 </tr>
                                 <tr class="subtotal">
-                                    <td>{{ t('CAS003_13') }} {{ t('CAS003_43') || 'Tổng' }}</td>
+                                    <td>{{ t('CAS003_13') }} Tổng</td>
                                     <td class="num" :class="cashFlowData.groupI.totalCurrent >= 0 ? 'positive' : 'negative'">{{ fmtMoney(cashFlowData.groupI.totalCurrent) }}</td>
                                     <td v-if="dualAnchor" class="num" :class="cashFlowData.groupI.totalPrevious >= 0 ? 'positive' : 'negative'">{{ fmtMoney(cashFlowData.groupI.totalPrevious) }}</td>
                                 </tr>
@@ -209,11 +209,9 @@ import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     t,
-    screenState,
     showToast,
     toastMessage,
     toastType,
-    activeTab,
     activeReportTab,
     selectedPeriod,
     selectedMethod,
@@ -222,9 +220,7 @@ import {
     periodOptions,
     cashFlowData,
     fiveYearData,
-    showToastMsg,
     fmtMoney,
-    setActiveTab,
     setReportTab,
     generateReport,
     exportPDF,

@@ -1,12 +1,79 @@
 <template>
-    <screen-template screen-id="Dat101" title="Dat101View - MOCK">
-        <div class="card p-6 text-center">
-            <p class="text-muted">Màn hình Dat101View đang được phát triển</p>
-            <p class="text-sm text-muted mt-2">MOCK DATA</p>
+    <screen-template screen-id="DAT101A" :title="t('DAT101_1')">
+        <template #actions>
+            <button class="btn btn--outline" @click="loadData()">{{ t('DAT101_15') }}</button>
+            <button class="btn btn--outline" @click="addConnection()">{{ t('DAT101_13') }}</button>
+        </template>
+
+        <div class="dat101">
+            <!-- Main Card -->
+            <div class="card">
+                <div class="card__header">
+                    <h2 class="card__title">{{ t('DAT101_5') }}</h2>
+                    <button class="btn btn--outline" @click="loadData()">{{ t('DAT101_15') }}</button>
+                </div>
+                <div class="card__body">
+                    <div v-if="loading" class="loading-state">
+                        {{ t('DAT101_6') }}
+                    </div>
+                    <div v-else-if="connections.length === 0" class="empty-state">
+                        {{ t('DAT101_8') }}
+                    </div>
+                    <table v-else class="data-table">
+                        <thead>
+                            <tr>
+                                <th>{{ t('DAT101_3') }}</th>
+                                <th>{{ t('DAT101_4') }}</th>
+                                <th>{{ t('DAT101_5') }}</th>
+                                <th>{{ t('DAT101_25') }}</th>
+                                <th>Last Sync</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="conn in connections" :key="conn.id">
+                                <td><strong>{{ conn.channel }}</strong></td>
+                                <td>{{ conn.sourceSystem }}</td>
+                                <td class="cell-mono">{{ Object.values(conn.config).join(' | ') }}</td>
+                                <td>
+                                    <span class="badge" :class="'badge--' + conn.status">
+                                        {{ conn.status }}
+                                    </span>
+                                </td>
+                                <td class="cell-mono">{{ conn.lastSync || '-' }}</td>
+                                <td>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;" @click="testConnection(conn)">{{ t('DAT101_24') }}</button>
+                                        <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;" @click="editConnection(conn)">{{ t('DAT101_12') }}</button>
+                                        <button class="btn btn--danger" style="padding: 4px 10px; font-size: 11px;" @click="deleteConnection(conn)">{{ t('DAT101_11') }}</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
+import { onMounted } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import {
+    t,
+    connections,
+    loading,
+    loadData,
+    addConnection,
+    editConnection,
+    deleteConnection,
+    testConnection
+} from './dat101.vm'
+
+onMounted(() => {
+    loadData()
+})
 </script>
+
+<style scoped src="./dat101.style.css"></style>

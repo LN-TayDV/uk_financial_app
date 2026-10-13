@@ -1,0 +1,89 @@
+/*
+ * SEC001 — Securities Search
+ * Styles
+ */
+.sec001 {
+    --primary: #2563eb;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-light: #64748b;
+}
+
+.sec001 .search-card {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.sec001 .search-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.sec001 .field { display: flex; flex-direction: column; gap: 6px; }
+.sec001 .field label { font-size: 12px; font-weight: 600; color: var(--text-light); }
+
+.sec001 .input, .sec001 .select {
+    width: 100%;
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+}
+.sec001 .input:focus, .sec001 .select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.sec001 .btn { padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; font-size: 13px; font-family: inherit; }
+.sec001 .btn--primary { background: var(--primary); color: white; }
+.sec001 .btn--outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.sec001 .btn--sm { height: 28px; padding: 0 10px; font-size: 11px; }
+
+.sec001 .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 16px; }
+.sec001 .card__header { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.sec001 .card__title { font-size: 14px; font-weight: 600; }
+.sec001 .card__body { padding: 0; overflow-x: auto; }
+
+.sec001 .results-count { font-size: 13px; color: var(--text-light); margin-bottom: 12px; }
+
+.sec001 .data-table { width: 100%; border-collapse: collapse; }
+.sec001 .data-table th, .sec001 .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.sec001 .data-table th { background: #f8fafc; color: var(--text-light); font-weight: 600; text-transform: uppercase; font-size: 11px; text-align: left; }
+.sec001 .data-table td.cell-right { text-align: right; }
+.sec001 .data-table tr:last-child td { border-bottom: none; }
+.sec001 .data-table tr:hover td { background: #f8fafc; cursor: pointer; }
+
+.sec001 .ticker-badge {
+    min-width: 50px;
+    height: 26px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 750;
+    font-family: 'Noto Sans Mono', monospace;
+}
+
+.sec001 .num { font-variant-numeric: tabular-nums; font-family: 'Noto Sans Mono', monospace; }
+.sec001 .positive { color: var(--success); font-weight: 600; }
+.sec001 .negative { color: var(--danger); font-weight: 600; }
+
+.sec001 .empty-state { text-align: center; padding: 48px 20px; color: var(--text-light); }
+
+@media (max-width: 1024px) { .sec001 .search-form { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .sec001 .search-form { grid-template-columns: 1fr; } }
