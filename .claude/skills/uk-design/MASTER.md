@@ -1,7 +1,7 @@
 # MASTER — Tài liệu tổng hợp dự án financial-app (Phân tích & Ra quyết định Tài chính VN)
 
 > **Cập nhật 06/08/2026 — Router Round 2:** một SoT + năm lane (A–E).
-> Entry: [`.claude/CONSOLIDATION.md`](../../CONSOLIDATION.md) · Router: [`../fn-router.md`](../../general-info/fn-router.md) · Ops: [`../skills/RULES.md`](../../skills/RULES.md).
+> Entry: [`.claude/CONSOLIDATION.md`](../../CONSOLIDATION.md) · Router: [`../fn-router.md`](../../governance/fn-router.md) · Ops: [`../skills/RULES.md`](../../skills/RULES.md).
 > Vertical slice: [`VERTICAL-SLICE.md`](VERTICAL-SLICE.md) · Taxonomy: [`TAXONOMY-MAP.md`](TAXONOMY-MAP.md).
 > UI runtime = Vue `home/data/gov/cfo/…` — **không** dùng `spa.html` / `fov|frp|…` làm SoT mới.
 > Vue edit = Lane C: **U0** [`CHECKLIST-vue-edit.md`](vue-ui-components/CHECKLIST-vue-edit.md) + **U1** `09-uk-fn-vue…`.

@@ -10,15 +10,15 @@
 | File | Purpose | Read when |
 |---|---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Top-level entrypoint; imports constitution | Always (auto-discovered) |
-| [`general-info/AGENTS.md`](general-info/AGENTS.md) | Read policy, runtime SoT, dev commands | Every task — defines lanes A/C/E and cascade-read guard |
-| [`general-info/fn-router.md`](general-info/fn-router.md) | Ownership table; slash→skill; conflict resolution | Every task — defines who owns what |
-| [`general-info/LAW.md`](general-info/LAW.md) | UI law (Lane C — `uk.fn/**/view/**`) | Touching UI |
-| [`general-info/MEMORY.md`](general-info/MEMORY.md) | Memory index — concerns → authoritative files | Looking for an authoritative source on a topic |
-| [`general-info/fn-uk-constitution.md`](general-info/fn-uk-constitution.md) | Path-scoped UK UI constitution | Touching `uk.fn/**/view/**` |
-| [`general-info/fn-be-python-ddd.md`](general-info/fn-be-python-ddd.md) | Path-scoped BE rules | Touching `uk.core/**` or `uk.fn/fn.ctx/**` |
-| [`general-info/fn-formula.md`](general-info/fn-formula.md) | Formula rules (skill frontmatter) | Working on `FormulaCatalog` / WACC / formula math |
-| [`general-info/launch.json`](general-info/launch.json) | Browser preview launcher | Used by `mcp__Claude_Browser__preview_start` |
-| [`general-info/settings.local.json`](general-info/settings.local.json) | Permissions + additional directories | Permission decisions |
+| [`governance/AGENTS.md`](governance/AGENTS.md) | Read policy, runtime SoT, dev commands | Every task — defines lanes A/C/E and cascade-read guard |
+| [`governance/fn-router.md`](governance/fn-router.md) | Ownership table; slash→skill; conflict resolution | Every task — defines who owns what |
+| [`governance/LAW.md`](governance/LAW.md) | UI law (Lane C — `uk.fn/**/view/**`) | Touching UI |
+| [`governance/MEMORY.md`](governance/MEMORY.md) | Memory index — concerns → authoritative files | Looking for an authoritative source on a topic |
+| [`governance/fn-uk-constitution.md`](governance/fn-uk-constitution.md) | Path-scoped UK UI constitution | Touching `uk.fn/**/view/**` |
+| [`governance/fn-be-python-ddd.md`](governance/fn-be-python-ddd.md) | Path-scoped BE rules | Touching `uk.core/**` or `uk.fn/fn.ctx/**` |
+| [`governance/fn-formula.md`](governance/fn-formula.md) | Formula rules (skill frontmatter) | Working on `FormulaCatalog` / WACC / formula math |
+| [`governance/launch.json`](governance/launch.json) | Browser preview launcher | Used by `mcp__Claude_Browser__preview_start` |
+| [`governance/settings.local.json`](governance/settings.local.json) | Permissions + additional directories | Permission decisions |
 
 ---
 
@@ -77,8 +77,8 @@
 | Domain design artifacts | `uk-domain` | `skills/uk-domain/SKILL.md` |
 | Implementation (code scaffolding) | `uk-code-domain` / `uk-code-html` / `uk-code-i18n` | `skills/uk-*/SKILL.md` (legacy) |
 | Screen/UI design & implementation | `uk-design` | `skills/uk-design/SKILL.md` |
-| Financial formulas (numbers) | `fn-formula.md` (skill) | `general-info/fn-formula.md` |
-| UI law (Lane C) | `LAW.md` | `general-info/LAW.md` |
+| Financial formulas (numbers) | `fn-formula.md` (skill) | `governance/fn-formula.md` |
+| UI law (Lane C) | `LAW.md` | `governance/LAW.md` |
 | UI rules (outside LAW) | `uk-design/RULES.md` (does not exist; superseded by `LAW.md` per `LAW.md` §1) | — |
 
 ---

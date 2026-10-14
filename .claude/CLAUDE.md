@@ -10,15 +10,15 @@
 
 ## 1. CONSTITUTION (READ THESE ON EVERY TASK)
 
-The project's operating rules live at `.claude/general-info/`. Read them in
+The project's operating rules live at `.claude/governance/`. Read them in
 this order; do not skip the order:
 
 | Order | File | Why |
 |---|---|---|
-| 1 | [`general-info/AGENTS.md`](general-info/AGENTS.md) | Routing & read policy (Lane A/C/E, cascade-read guard, audit scope) |
-| 2 | [`general-info/fn-router.md`](general-info/fn-router.md) | Ownership table, slash→skill, lane definitions, conflict resolution |
-| 3 | [`general-info/LAW.md`](general-info/LAW.md) | Living UI law (Lane C — `uk.fn/**/view/**`) |
-| 4 | [`general-info/MEMORY.md`](general-info/MEMORY.md) | Memory index — current authoritative files for each concern |
+| 1 | [`governance/AGENTS.md`](governance/AGENTS.md) | Routing & read policy (Lane A/C/E, cascade-read guard, audit scope) |
+| 2 | [`governance/fn-router.md`](governance/fn-router.md) | Ownership table, slash→skill, lane definitions, conflict resolution |
+| 3 | [`governance/LAW.md`](governance/LAW.md) | Living UI law (Lane C — `uk.fn/**/view/**`) |
+| 4 | [`governance/MEMORY.md`](governance/MEMORY.md) | Memory index — current authoritative files for each concern |
 | 5 | path-scoped (read when path matches) | `fn-uk-constitution.md` (uk.fn/**/view/**) · `fn-be-python-ddd.md` (uk.core/**, uk.fn/fn.ctx/**) · `fn-formula.md` (formula) |
 
 **Claude Code has no path-glob auto-attach** (unlike Cursor's `.mdc`). The
@@ -30,8 +30,8 @@ paths. If your task does, open the file explicitly.
 ## 2. SKILLS (AUTO-DISCOVERED)
 
 Claude Code lists the contents of `.claude/skills/*/SKILL.md` as available
-skills. The **active set** per `general-info/fn-router.md` §1 and
-`general-info/AGENTS.md` is:
+skills. The **active set** per `governance/fn-router.md` §1 and
+`governance/AGENTS.md` is:
 
 | Skill | Use when |
 |---|---|
@@ -58,7 +58,7 @@ Do not create, edit, delete, move, rename, or reorganize anything inside
 `.claude/screens/`. It is reference for design intent; runtime SoT for screens
 lives in `uk.fn/fn.web/.../view/_registry/programs.json` (out of `.claude/`).
 
-See `general-info/AGENTS.md` §"Read policy" and §"`.claude/screens/**`" for
+See `governance/AGENTS.md` §"Read policy" and §"`.claude/screens/**`" for
 the full read policy and runtime-vs-design boundary.
 
 ---
@@ -76,7 +76,7 @@ the full read policy and runtime-vs-design boundary.
 - `docs/ui-excel/` and `docs/ui-reference/` — UI Excel and design references
   (most superseded by `LAW.md` and `uk-design`)
 
-Do not load archive files by default. The `general-info/fn-router.md` §6 rule
+Do not load archive files by default. The `governance/fn-router.md` §6 rule
 applies: "Trước khi mở file thứ 2: *file này có materially ảnh hưởng task
 không?* → không thì **STOP**."
 

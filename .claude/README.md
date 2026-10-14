@@ -32,7 +32,7 @@ by Claude Code and imports the project constitution.
 |---|---|
 | Start a task and don't know where to begin | [`.claude/CLAUDE.md`](CLAUDE.md) |
 | Find a specific authoritative file by topic | [`.claude/INDEX.md`](INDEX.md) |
-| Understand the project constitution | [`.claude/general-info/AGENTS.md`](general-info/AGENTS.md) → [`.claude/general-info/fn-router.md`](general-info/fn-router.md) → [`.claude/general-info/LAW.md`](general-info/LAW.md) |
+| Understand the project constitution | [`.claude/governance/AGENTS.md`](governance/AGENTS.md) → [`.claude/governance/fn-router.md`](governance/fn-router.md) → [`.claude/governance/LAW.md`](governance/LAW.md) |
 | Use a Skill | [`.claude/skills/`](skills/) — auto-listed by Claude Code |
 | Read a screen design (SPEC, HTML, domain, entity, i18n) | [`.claude/screens/`](screens/) (PROTECTED — reference only) |
 | Find Damodaran Excel workbooks or DDD reference | [`.claude/archive/docs/`](archive/docs/) (reference, not SoT) |
@@ -52,17 +52,17 @@ by Claude Code and imports the project constitution.
 
 **Loaded by reference (Claude Code will not auto-load these — read them
 explicitly when needed):**
-- `.claude/general-info/LAW.md` and the rest of the constitution
+- `.claude/governance/LAW.md` and the rest of the constitution
 - `.claude/screens/**` — design reference
 - `.claude/archive/**` — historical record and reference data
 - `.claude/legal_docs/**` — Vietnamese law corpus
 
 **Path-scoped (Claude Code has no path-glob auto-attach unlike Cursor's
 `.mdc`):**
-- `general-info/fn-uk-constitution.md` — applies to `uk.fn/**/view/**`
-- `general-info/fn-be-python-ddd.md` — applies to `uk.core/**` and
+- `governance/fn-uk-constitution.md` — applies to `uk.fn/**/view/**`
+- `governance/fn-be-python-ddd.md` — applies to `uk.core/**` and
   `uk.fn/fn.ctx/**`
-- `general-info/fn-formula.md` — applies to formula work in
+- `governance/fn-formula.md` — applies to formula work in
   `uk.fn/fn.ctx/func/...`
 
 Open these explicitly when the task touches the matching paths.
@@ -86,12 +86,12 @@ Claude Code session that only has authority over `.claude/`.
 ## Conventions specific to this project
 
 This repository does not use the standard Claude Code layout. The
-**operating instructions live in `general-info/`** rather than at the
+**operating instructions live in `governance/`** rather than at the
 top of `.claude/`. Skills live at the canonical `.claude/skills/` path.
 The reason for the split: a previous Cursor-based workflow used
-`.cursor/rules/*.mdc` and was ported into `.claude/general-info/*.md`.
+`.cursor/rules/*.mdc` and was ported into `.claude/governance/*.md`.
 The top-level `.claude/CLAUDE.md` is the bridge: it imports the contents
-of `general-info/` so that Claude Code discovers them through the
+of `governance/` so that Claude Code discovers them through the
 canonical file.
 
 If you extend or restructure this directory, preserve the bridge.
