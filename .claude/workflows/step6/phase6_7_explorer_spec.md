@@ -13,15 +13,15 @@ Three data types = three distinct bounded contexts = three dedicated screens:
 
 | Screen | BC | Data Source | Execute Action |
 |---|---|---|---|
-| **Historical Data Explorer** | DAT-HDE | Damodaran reference_data + workbook | "Refresh from Damodaran" |
-| **Reference Data Manager** | DAT-SET | Rating tables, country ERP, industry beta | "Import / Export" |
-| **Financial Crawl Manager** | DAT-CRAWL | Financial websites (VND exchange, stock prices, CPIs) | **"Execute Crawl"** button |
+| **Historical Data Explorer** | DAT-104.a | Damodaran reference_data + workbook | "Refresh from Damodaran" |
+| **Reference Data Manager** | DAT-105.a | Rating tables, country ERP, industry beta | "Import / Export" |
+| **Financial Crawl Manager** | DAT-106.a | Financial websites (VND exchange, stock prices, CPIs) | **"Execute Crawl"** button |
 
 These are **NOT** filter panels inside WACC/CFN screens. They are standalone screens with independent purpose.
 
 ---
 
-## §2. SCREEN 1 — DAT-HDE: Historical Data Explorer
+## §2. SCREEN 1 — DAT-104: Historical Data Explorer
 
 ### 2.1 Purpose
 
@@ -95,7 +95,7 @@ src/views/dat/hde/
 
 ---
 
-## §3. SCREEN 2 — DAT-SET: Reference Data Manager
+## §3. SCREEN 2 — DAT-105: Reference Data Manager
 
 ### 3.1 Purpose
 
@@ -161,7 +161,7 @@ src/views/dat/set/
 
 ---
 
-## §4. SCREEN 3 — DAT-CRAWL: Financial Data Crawl Manager
+## §4. SCREEN 3 — DAT-106: Financial Data Crawl Manager
 
 ### 4.1 Purpose
 
@@ -255,12 +255,12 @@ Each screen produces data with a specific DataSourceClass:
 
 | Screen | Data Produced | Class |
 |---|---|---|
-| DAT-HDE | Damodaran historical reference | `HISTORICAL_VERIFIED` |
-| DAT-HDE (refreshed) | Re-downloaded Damodaran data | `HISTORICAL_VERIFIED` |
-| DAT-SET | Manually imported reference data | `REFERENCE_VERIFIED` or `ASSUMPTION` |
-| DAT-SET (Damodaran default) | Damodaran lookup table | `REFERENCE_VERIFIED` |
-| DAT-CRAWL | Crawled from external website | `UNVERIFIED` until verified |
-| DAT-CRAWL (saved) | Verified crawl result | `HISTORICAL_VERIFIED` |
+| DAT-104 | Damodaran historical reference | `HISTORICAL_VERIFIED` |
+| DAT-104 (refreshed) | Re-downloaded Damodaran data | `HISTORICAL_VERIFIED` |
+| DAT-105 | Manually imported reference data | `REFERENCE_VERIFIED` or `ASSUMPTION` |
+| DAT-105 (Damodaran default) | Damodaran lookup table | `REFERENCE_VERIFIED` |
+| DAT-106 | Crawled from external website | `UNVERIFIED` until verified |
+| DAT-106 (saved) | Verified crawl result | `HISTORICAL_VERIFIED` |
 
 ---
 
@@ -270,12 +270,12 @@ Each screen produces data with a specific DataSourceClass:
 
 | Consumer Screen | Uses | How |
 |---|---|---|
-| CFN-101 (WACC) | DAT-SET: rating tables | ICR → rating → Kd spread |
-| CFN-101 (WACC) | DAT-SET: country ERP | CRP per country |
-| CFN-101 (WACC) | DAT-SET: industry beta | β_U per industry |
-| CFN-004 (DCF) | DAT-HDE: historical ERP | ERP trend over time |
-| CFN-004 (DCF) | DAT-CRAWL: VND/USD | Exchange rate for currency conversion |
-| TSX-001 (Multi-period) | DAT-HDE: historical series | Chart time series |
+| CFN-101 (WACC) | DAT-105: rating tables | ICR → rating → Kd spread |
+| CFN-101 (WACC) | DAT-105: country ERP | CRP per country |
+| CFN-101 (WACC) | DAT-105: industry beta | β_U per industry |
+| CFN-004 (DCF) | DAT-104: historical ERP | ERP trend over time |
+| CFN-004 (DCF) | DAT-106: VND/USD | Exchange rate for currency conversion |
+| TSX-001 (Multi-period) | DAT-104: historical series | Chart time series |
 | FRM-001 (Formula Library) | All three | Context for formula inputs |
 
 ### Navigation structure:
@@ -284,25 +284,25 @@ Each screen produces data with a specific DataSourceClass:
 HOM-001 (Dashboard)
   └── Analytics
        ├── CFN (Corporate Finance)
-       │    ├── CFN-101 (WACC) ← consumes DAT-SET
-       │    ├── CFN-003 (DCF)  ← consumes DAT-HDE + DAT-CRAWL
+       │    ├── CFN-101 (WACC) ← consumes DAT-105
+       │    ├── CFN-003 (DCF)  ← consumes DAT-104 + DAT-106
        │    └── CFN-004 (Valuation)
        └── Data Management
-            ├── DAT-HDE (Historical Data Explorer)  ← NEW
-            ├── DAT-SET (Reference Data Manager)    ← NEW  
-            └── DAT-CRAWL (Crawl Manager)           ← NEW
+            ├── DAT-104 (Historical Data Explorer)  ← NEW
+            ├── DAT-105 (Reference Data Manager)    ← NEW  
+            └── DAT-106 (Crawl Manager)           ← NEW
 ```
 
 ---
 
 ## §7. QUALITY GATE CHECKLIST
 
-- [ ] DAT-HDE: Screen spec written with filter/search/chart actions
-- [ ] DAT-HDE: "Refresh from Damodaran" action documented
-- [ ] DAT-SET: Screen spec written with CRUD + audit log
-- [ ] DAT-SET: Rating tables / Country ERP / Industry Beta tabs defined
-- [ ] DAT-CRAWL: Screen spec written with "Execute Crawl" as primary action
-- [ ] DAT-CRAWL: Crawler definitions documented (CRAWL-EXRATE, CRAWL-CPI, etc.)
+- [ ] DAT-104: Screen spec written with filter/search/chart actions
+- [ ] DAT-104: "Refresh from Damodaran" action documented
+- [ ] DAT-105: Screen spec written with CRUD + audit log
+- [ ] DAT-105: Rating tables / Country ERP / Industry Beta tabs defined
+- [ ] DAT-106: Screen spec written with "Execute Crawl" as primary action
+- [ ] DAT-106: Crawler definitions documented (CRAWL-EXRATE, CRAWL-CPI, etc.)
 - [ ] All three screens have distinct bounded context identity
 - [ ] DataSourceClass mapping documented per screen
 - [ ] Consumer screens identified for each producer screen
