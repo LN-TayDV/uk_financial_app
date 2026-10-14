@@ -1,319 +1,375 @@
 # Phase 6.7 — Historical Data Explorer Specification
 
-> **Status:** REDESIGNED 2026-10-14 — per user guidance: "dữ liệu lịch sử xứng đáng có bounded context riêng, màn hình riêng, có button thực thi"
-> **Phase gate:** ✅ Screen architecture defined
+> **Status:** REDESIGNED 2026-10-14 — per user guidance
+> **User requirement (translated):** "có rất nhiều loại dữ liệu lịch sử, và mỗi loại đó là một domain con của một domain to. Ví dụ như các dữ liệu lịch sử thì nếu cần thì có thể thiết kế thêm button Crawl data, và khi nhấn button này thì sẽ thực thi một domain service cào data cho domain đó"
+> **Phase gate:** ✅ Sub-domain hierarchy defined
 
 ---
 
 ## §1. DESIGN PRINCIPLE
 
-**User requirement (translated):** "Historical data, setting data, and data from financial website crawls — each deserves its own screen, its own execute button."
+**Mỗi loại dữ liệu lịch sử = một sub-domain của domain chính.**
 
-Three data types = three distinct bounded contexts = three dedicated screens:
+- **Không có màn hình "Crawl Manager" riêng biệt**
+- **Mỗi domain chính** có sub-domain dữ liệu lịch sử riêng
+- **Button "Crawl data"** được đặt trong màn hình của domain đó (nếu domain đó hỗ trợ crawl)
+- **Khi nhấn button** → gọi **domain service** tương ứng để crawl data
 
-| Screen | BC | Data Source | Execute Action |
-|---|---|---|---|
-| **Historical Data Explorer** | DAT-104.a | Damodaran reference_data + workbook | "Refresh from Damodaran" |
-| **Reference Data Manager** | DAT-105.a | Rating tables, country ERP, industry beta | "Import / Export" |
-| **Financial Crawl Manager** | DAT-106.a | Financial websites (VND exchange, stock prices, CPIs) | **"Execute Crawl"** button |
-
-These are **NOT** filter panels inside WACC/CFN screens. They are standalone screens with independent purpose.
+```
+Domain to = Bounded Context (BC)
+  └── Sub-domain = Historical data type cho BC đó
+        └── Screen ID = {BC}-{NNN}.{variant}
+              └── Button "Crawl data" → gọi {domain}Service.crawlData()
+```
 
 ---
 
-## §2. SCREEN 1 — DAT-104: Historical Data Explorer
+## §2. SUB-DOMAIN HIERARCHY
 
-### 2.1 Purpose
+### 2.1 Sub-domain map
 
-Browse, search, and visualize Damodaran reference data (historical financial metrics). This is a **read-only explorer** — the data comes from the Damodaran corpus. The "execute" action is **Refresh from Damodaran** (download updated workbooks).
+| Sub-domain | Parent BC | Screen(s) | Data Type | Crawl Button | Service |
+|---|---|---|---|---|---|
+| `DAT.HISTORICAL` | DAT | DAT-001.a, DAT-002.a | Damodaran reference data | `🔄 Refresh from Damodaran` | `DamodaranService` |
+| `DAT.REFERENCE` | DAT | DAT-001.a | Rating tables, country ERP, industry beta | `📥 Import CSV` | `ReferenceDataService` |
+| `DAT.MARKET` | DAT | DAT-101.a | VN stock prices, indices | `📡 Crawl Market Data` | `MarketDataService` |
+| `DAT.MACRO` | DAT | DAT-102.a | CPI, GDP, interest rates | `📡 Crawl Macro Data` | `MacroDataService` |
+| `DAT.FOREX` | DAT | DAT-103.a | VND/USD exchange rates | `📡 Crawl Forex Data` | `ForexDataService` |
+| `CFN.HISTORICAL` | CFN | CFN-101.a | WACC historical assumptions | (uses DAT.HISTORICAL) | — |
+| `PFL.HISTORICAL` | PFL | PFL-002.b | Portfolio performance history | `📡 Crawl Portfolio Data` | `PortfolioDataService` |
+| `INV.HISTORICAL` | INV | INV-001.a | Historical returns, benchmarks | `📡 Crawl Benchmark Data` | `BenchmarkDataService` |
+| `SEC.HISTORICAL` | SEC | SEC-101.a | Historical securities data | `📡 Crawl Securities Data` | `SecuritiesDataService` |
 
-### 2.2 Data Source
+### 2.2 Crawl button rule
 
 ```
-Primary:   phase6_3_historical_data_domain.json (250 observations)
-Secondary: metric_registry.json (43 metrics, for metadata)
-Tertiary:  reference_data_damodaran.json (raw source)
+IF sub-domain có nguồn crawlable từ external website:
+  THEN màn hình của domain đó CÓ button "📡 Crawl [Data Type]"
+  AND button gọi {Domain}Service.crawl{SubDomain}()
+ELSE:
+  — chỉ hiển thị dữ liệu, không có button
 ```
 
-### 2.3 UI Layout
+---
+
+## §3. DAT.HISTORICAL — Damodaran Historical Data
+
+**Screen:** `DAT-001.a` (existing — Data Readiness)
+**Sub-domain parent:** DAT
+**Data type:** 250 observations from Damodaran (154 countries, 96 industries, 4 rating tables)
+
+### 3.1 Crawl flow
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│ [🔄 Refresh from Damodaran]           Last updated: 2026-10-14  │
-│ [📊 Export CSV] [📊 Export JSON]                              │
-├──────────────────────┬──────────────────────────────────────────┤
-│ FILTERS              │ TABLE / CHART                            │
-│ ─────────────────── │ ─────────────────────────────────────────│
-│ 🔍 Search metric    │ Columns:                                │
-│                      │ [Metric] [Value] [Unit] [Period]        │
-│ 📂 Category          │ [Geo Scope] [Industry] [Source]         │
-│   ○ All             │ [Verification] [Last Update]             │
-│   ○ Risk & Cost     │                                          │
-│   ○ Cash Flows      │ ──────────────────────────────────────── │
-│   ○ Valuation       │ Sort: Value ↓ | Period ↑                │
-│   ○ EVA             │                                          │
-│   ○ Multiples       │ Row 1: ERP / Vietnam / 5.23% / 2026... │
-│   ○ LBO & M&A       │ Row 2: ERP / Thailand / 4.87% / 2026... │
-│                      │ Row 3: β_U / Banks / 0.72 / 2026...    │
-│ 🌏 Geographic        │                                          │
-│   [Dropdown]         │ ──────────────────────────────────────── │
-│                      │ [Chart] [Table] [Map]                    │
-│ 🏭 Industry          │ (Chart: bar/line when metric selected) │
-│   [Dropdown]         │                                          │
-│                      │                                          │
-│ 📅 Period            │                                          │
-│   [2026 ▼]          │                                          │
-│                      │                                          │
-│ ✅ Verification      │                                          │
-│   ☑ Verified only   │                                          │
-└──────────────────────┴──────────────────────────────────────────┘
+Button: [🔄 Refresh from Damodaran]
+  → Gọi: DamodaranService.crawlHistoricalData()
+  → Service:
+       1. Download all Damodaran workbooks from pages.stern.nyu.edu/~adamodar/
+       2. Extract formulas + values via openpyxl
+       3. Update phase6_3_historical_data_domain.json
+       4. Update metric_registry.json (if new metrics found)
+       5. Log: extraction timestamp, workbook versions, record count
+  → Kết quả:
+       ✅ Success: "Updated 250 observations from 37 workbooks"
+       ❌ Failure: "Failed to download wacccalc.xlsx — 404 Not Found"
 ```
 
-### 2.4 Actions
+### 3.2 Data flow
 
-| Action | Description | Endpoint |
+```
+Damodaran website
+  → DamodaranService.crawlHistoricalData()
+    → .claude/archive/docs/excel/damodaran/ (workbooks)
+    → .claude/archive/docs/excel/extracted_v2/ (JSON extraction)
+    → .claude/workflows/step6/phase6_3_historical_data_domain.json
+      → KnowledgeProvider.getSeries()
+        → DAT-001.a display
+```
+
+### 3.3 Actions in DAT-001.a
+
+| Action | Description | Service |
 |---|---|---|
-| **Refresh from Damodaran** | Re-download workbooks from Damodaran website, re-extract, update registry | `POST /api/fkb/refresh-datasource` |
-| Export CSV | Export filtered data to CSV | Client-side |
-| Export JSON | Export filtered data to JSON | Client-side |
-| Click Row | Expand to show full provenance chain | Inline expand |
-| Click "View Formula" | Navigate to FRM-001 with metric pre-selected | Router |
-
-### 2.5 Component Architecture
-
-```
-src/views/dat/hde/
-├── index.vue                    # HistoricalDataExplorer.vue
-├── HistoricalDataExplorer.vm.ts
-├── HistoricalDataExplorer.style.css
-└── components/
-    ├── FilterPanel.vue          # Left sidebar filters
-    ├── DataTable.vue           # Sortable/paginated table
-    ├── ProvenanceDrawer.vue    # Full provenance chain drawer
-    └── ChartPanel.vue          # Time-series chart (when metric selected)
-```
+| `🔄 Refresh from Damodaran` | Re-download + re-extract all workbooks | `DamodaranService.crawlHistoricalData()` |
+| Export CSV | Export filtered data | Client-side |
+| View Provenance | Show workbook → sheet → cell chain | `KnowledgeProvider.getProvenanceChain()` |
 
 ---
 
-## §3. SCREEN 2 — DAT-105: Reference Data Manager
+## §4. DAT.REFERENCE — Reference Data (Rating, Country ERP, Industry Beta)
 
-### 3.1 Purpose
+**Screen:** `DAT-001.a` (same screen, different data tab)
+**Sub-domain parent:** DAT
+**Data type:** Rating tables, country ERP, industry beta (lookup tables)
 
-Manage **reference/setting data** — the lookup tables used by financial calculations:
-- Credit rating tables (ICR → rating → spread)
-- Country ERP (154 countries)
-- Industry unlevered betas (96 industries)
-- Rating spread tables (4 firm types)
-
-This is a **CRUD screen** — view, import, export, and optionally override reference data.
-
-### 3.2 Data Source
+### 4.1 Sub-tabs in DAT-001.a
 
 ```
-Primary:   reference_data_damodaran.json
-Registry:  phase6_3_historical_data_domain.json (for classification)
+DAT-001.a Tabs:
+├── Tab: "Damodaran Data"       → DAT.HISTORICAL (250 obs)
+├── Tab: "Reference Tables"     → DAT.REFERENCE
+│       ├── "Rating Tables"     → 4 tables (large_mfg, small_risky, large_fin, small_fin)
+│       ├── "Country ERP"       → 154 countries
+│       └── "Industry Beta"    → 96 industries
 ```
 
-### 3.3 UI Layout
+### 4.2 Crawl flow
+
+```
+Button: [📥 Import CSV] hoặc [🔄 Sync from Source]
+  → Gọi: ReferenceDataService.syncReferenceData()
+  → Service:
+       1. Fetch from Damodaran website or configured URL
+       2. Validate CSV/JSON format against schema
+       3. Merge with existing reference_data_damodaran.json
+       4. Log: source URL, record count, changes
+  → Kết quả:
+       ✅ Success: "Updated 154 country ERP values"
+       ❌ Failure: "Validation failed — missing 'country_code' column"
+```
+
+### 4.3 Actions in DAT-001.a (Reference tab)
+
+| Action | Description | Service |
+|---|---|---|
+| `📥 Import CSV` | Import reference data from CSV file | `ReferenceDataService.importReferenceData(file)` |
+| `🔄 Sync from Source` | Sync from configured source URL | `ReferenceDataService.syncReferenceData()` |
+| `📤 Export CSV` | Export current reference data | `ReferenceDataService.exportReferenceData(type)` |
+| `Reset to Damodaran` | Restore Damodaran defaults | `ReferenceDataService.resetToDamodaran(type)` |
+
+---
+
+## §5. DAT.MARKET — Market Data (VN Stock Prices)
+
+**Screen:** `DAT-101.a` (existing — Market Data Management)
+**Sub-domain parent:** DAT
+**Data type:** VN stock prices, indices (from VNDirect, SSI, HOSE)
+
+### 5.1 Crawl flow
+
+```
+Button: [📡 Crawl Market Data]
+  → Gọi: MarketDataService.crawlStockPrices({symbols, dateFrom, dateTo})
+  → Service:
+       1. Fetch from VNDirect API: api.vndirect.com/api/v2/securities/quote
+       2. Fetch from SSI: banggia.ssi.com.vn
+       3. Normalize to HistoricalObservation format
+       4. Save to database
+       5. Log: URL, symbols, record count, timestamp
+  → Kết quả:
+       ✅ Success: "Crawled 30 stock prices for 2026-10-14"
+       ❌ Failure: "SSI API returned 403 Forbidden"
+```
+
+### 5.2 Actions in DAT-101.a
+
+| Action | Description | Service |
+|---|---|---|
+| `📡 Crawl Stock Data` | Crawl from VNDirect/SSI/HOSE | `MarketDataService.crawlStockPrices()` |
+| `📡 Crawl Index Data` | Crawl VN-Index, HNX-Index | `MarketDataService.crawlIndexData()` |
+| View Log | Show crawl execution log | `MarketDataService.getCrawlLog(id)` |
+| Save to DB | Persist crawled data | `MarketDataService.saveToDatabase()` |
+
+---
+
+## §6. DAT.MACRO — Macro Economic Data
+
+**Screen:** `DAT-102.a` (existing)
+**Sub-domain parent:** DAT
+**Data type:** CPI, GDP growth, interest rates from GSO Vietnam, SBV
+
+### 6.1 Crawl flow
+
+```
+Button: [📡 Crawl Macro Data]
+  → Gọi: MacroDataService.crawlMacroData({indicators, period})
+  → Service:
+       1. GSO Vietnam: gso.gov.vn (CPI, GDP)
+       2. SBV: sbv.gov.vn (policy interest rates)
+       3. WB API: worldbank.org (GDP, GNI per capita)
+       4. Save to HistoricalObservation format
+       5. Log: source URL, indicator, record count
+  → Kết quả:
+       ✅ Success: "Crawled CPI 2020-2026 (72 observations)"
+```
+
+### 6.2 Actions in DAT-102.a
+
+| Action | Description | Service |
+|---|---|---|
+| `📡 Crawl CPI` | Crawl from GSO Vietnam | `MacroDataService.crawlCPI()` |
+| `📡 Crawl GDP` | Crawl from GSO Vietnam / World Bank | `MacroDataService.crawlGDP()` |
+| `📡 Crawl Interest Rates` | Crawl from SBV | `MacroDataService.crawlInterestRates()` |
+
+---
+
+## §7. DAT.FOREX — Exchange Rate Data
+
+**Screen:** `DAT-103.a` (existing)
+**Sub-domain parent:** DAT
+**Data type:** VND/USD, VND/EUR, VND/GBP exchange rates
+
+### 7.1 Crawl flow
+
+```
+Button: [📡 Crawl Forex Data]
+  → Gọi: ForexDataService.crawlExchangeRates({pairs, dateFrom, dateTo})
+  → Service:
+       1. SBV: sbv.gov.vn (official exchange rates)
+       2. Vietcombank API: vietcombank.com.vn (retail rates)
+       3. Save to HistoricalObservation with metricId = MTX-FX-VND-001
+       4. Log: source, pair, rate, timestamp
+  → Kết quả:
+       ✅ Success: "Crawled VND/USD rate: 24,850 (2026-10-14)"
+```
+
+### 7.2 Actions in DAT-103.a
+
+| Action | Description | Service |
+|---|---|---|
+| `📡 Crawl SBV Rate` | Official rate from SBV | `ForexDataService.crawlSBVRate()` |
+| `📡 Crawl Vietcombank Rate` | Retail rate from Vietcombank | `ForexDataService.crawlVietcombankRate()` |
+| `📡 Crawl Historical` | Historical rates via SBV API | `ForexDataService.crawlHistoricalRates()` |
+
+---
+
+## §8. DATA FLOW — Crawl → Domain Service → Calculation → Screen
+
+**Mỗi loại dữ liệu: crawl → được áp dụng trong màn hình qua domain service.**
+
+Pattern: `Crawl Button → {Service}.crawlXxx() → {Service}.calculateYyy() → Consumer Screen`
+
+### §8.1 CFN domain — WACC / DCF / Valuation
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│ Reference Data Manager                          [Import] [Export]│
-├─────────────────────────────────────────────────────────────────┤
-│ TABS: [Rating Tables] [Country ERP] [Industry Beta] [Ratings] │
-│ ────────────────────────────────────────────────────────────────│
-│ Rating Tables ─ Large Manufacturing                              │
-│ ────────────────────────────────────────────────────────────────│
-│ Rating │ ICR Lower │ ICR Upper │ Spread (bps) │ Updated       │
-│ AAA    │ 8.500     │ ∞         │ 40           │ 2026-01       │
-│ AA     │ 6.500     │ 8.500     │ 55           │ 2026-01       │
-│ A+     │ 5.500     │ 6.500     │ 70           │ 2026-01       │
-│ ...    │ ...       │ ...       │ ...          │ ...           │
-│ ────────────────────────────────────────────────────────────────│
-│ [Edit Row] [Add Row] [Delete Row]                               │
-│ ⚠ Changes affect WACC calculations. Verify after import.        │
+│ DAT-001.a: [🔄 Refresh from Damodaran]                         │
+│   → DamodaranService.crawlHistoricalData()                      │
+│     → Updates: ERP, Beta_U, Country CRP                       │
+│       → KnowledgeProvider.getMetric(MTX-RISK-*)                 │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+         ┌───────────────────┴───────────────────┐
+         ▼                                       ▼
+┌─────────────────────┐              ┌─────────────────────┐
+│ CFN-101.a: WACC    │              │ CFN-003.a: DCF     │
+│                    │              │                    │
+│ DamodaranService.  │              │ DamodaranService.  │
+│   .getERP(country)│              │   .getHistorical   │
+│   .getBetaU(ind)  │              │     .getWACC(company)
+│   .getCountryCRP() │              │   → generateDCF(   │
+│                    │              │       projections) │
+│ WACCService.       │              │                    │
+│   .calculateWACC() │              └─────────────────────┘
+│   → MTX-RISK-006  │
+└─────────────────────┘
+```
+
+### §8.2 CFN domain — FX / Currency conversion
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ DAT-103.a: [📡 Crawl SBV Rate]                                │
+│   → ForexDataService.crawlSBVRate()                           │
+│     → Saves: VND/USD = 24,850                                │
+│       → MTX-FX-VND-001 (HistoricalObservation)                │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│ CFN-101.a, CFN-003.a:                                         │
+│   → ForexDataService.getCurrentRate(pair="USD/VND")           │
+│   → ForexDataService.convertCurrency(amountUSD, targetVND)    │
+│     → Used in: WACC inputs, DCF cash flows                    │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### 3.4 Actions
-
-| Action | Description | Endpoint |
-|---|---|---|
-| **Import CSV** | Import reference data from CSV (validate format) | `POST /api/fkb/import-reference` |
-| **Export CSV** | Export current reference data to CSV | `GET /api/fkb/export-reference?type=rating` |
-| **Edit Cell** | Inline edit of reference value (audit logged) | `PATCH /api/fkb/reference/{type}/{key}` |
-| **Reset to Damodaran** | Restore Damodaran default values | `POST /api/fkb/reset-reference/{type}` |
-| **Verify Impact** | Show which WACC/FCFF calculations use this value | `GET /api/fkb/reference-impact/{type}/{key}` |
-
-### 3.5 Component Architecture
-
-```
-src/views/dat/set/
-├── index.vue                    # ReferenceDataManager.vue
-├── ReferenceDataManager.vm.ts
-├── ReferenceDataManager.style.css
-└── components/
-    ├── ReferenceTabBar.vue      # Rating / Country / Industry tabs
-    ├── ReferenceDataTable.vue   # Inline-editable table
-    ├── ImportModal.vue          # CSV import with validation
-    └── ImpactAnalysis.vue       # Show affected calculations
-```
-
----
-
-## §4. SCREEN 3 — DAT-106: Financial Data Crawl Manager
-
-### 4.1 Purpose
-
-Manage and **execute crawlers** that pull financial data from external websites (Vietnam stock prices, VND/USD exchange rates, CPI, interest rates, etc.). This is a **command execution screen** — the "Execute Crawl" button is the primary action.
-
-### 4.2 Data Source
-
-```
-Primary:   User-configured crawler definitions (stored in db)
-Registry:  metric_registry.json (for mapping crawled data to metrics)
-Result:    Crawled data stored in app database, linked to metric IDs
-```
-
-### 4.3 Crawler Definitions (from Step-1 knowledge)
-
-| Crawler ID | Target | Metrics Produced | Frequency |
-|---|---|---|---|
-| CRAWL-EXRATE | SBV, Vietcombank | MTX-FX-VND-001 (VND/USD rate) | Daily |
-| CRAWL-CPI | GSO Vietnam | MTX-MAC-CPI-001 (CPI) | Monthly |
-| CRAWL-INTRATE | SBV, Bloomberg | MTX-MAC-VNINT-001 (Vietnam interest) | Weekly |
-| CRAWL-STOCK | VNDirect, SSI | MTX-MUL-PRICE-VN-001 (stock price) | Daily |
-| CRAWL-BONDS | HNX, VBMA | MTX-RISK-VNGOV-001 (VN gov bond yield) | Daily |
-
-### 4.4 UI Layout
+### §8.3 PFL domain — Portfolio Analytics
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│ Financial Data Crawl Manager                      [⚙ Settings]  │
-├─────────────────────────────────────────────────────────────────┤
-│ ┌─────────────────────────────────────────────────────────┐     │
-│ │ 🚀 Execute Crawl                        [All Sources ▼] │     │
-│ │ ───────────────────────────────────────────────────────│     │
-│ │ Selected: [☑ VND/USD Rate] [☑ Stock Price] [☐ CPI]    │     │
-│ │ [   Run Now   ]  Schedule: [Every day ▼] [⏰ 08:00]   │     │
-│ │ Auto-save to DB: [☑] Auto-verify: [☑]                 │     │
-│ └─────────────────────────────────────────────────────────┘     │
-│                                                                 │
-│ Recent Crawl Runs ─────────────────────────────────────────────│
-│ ID       │ Source          │ Status      │ Records │ Time      │
-│ CRW-042  │ VND/USD Rate   │ ✅ SUCCESS   │ 1       │ 2026-10-14│
-│ CRW-041  │ Stock Price    │ ✅ SUCCESS   │ 30      │ 2026-10-14│
-│ CRW-040  │ CPI            │ ⚠ WARNING   │ 1       │ 2026-10-14│
-│ CRW-039  │ VN Gov Bond    │ ❌ FAILED   │ 0       │ 2026-10-14│
-│                                                                 │
-│ Log Output ────────────────────────────────────────────────────│
-│ 2026-10-14 08:00:01 [INFO] Starting crawl: VND/USD Rate       │
-│ 2026-10-14 08:00:02 [INFO] Fetching https://sbv.gov.vn/...    │
-│ 2026-10-14 08:00:03 [INFO] Parsing HTML...                    │
-│ 2026-10-14 08:00:04 [SUCCESS] Rate: 24,850 VND/USD           │
-│                                                                 │
-│ Crawled Data Preview ──────────────────────────────────────────│
-│ metricId         │ value    │ period  │ effectiveDate │ status│
-│ MTX-FX-VND-001  │ 24850.00 │ FX2026Q4│ 2026-10-14   │ NEW   │
-│ MTX-FX-VND-001  │ 24845.00 │ FX2026Q3│ 2026-10-13   │ HIST  │
-│ MTX-STOCK-VN-001│ 124.50   │ 2026-10 │ 2026-10-14   │ NEW   │
+│ PFL-002.a: [📡 Crawl Portfolio Data]                         │
+│   → PortfolioDataService.crawlPortfolioHoldings()              │
+│     → Saves: stock weights, prices, returns                  │
+│       → HistoricalObservation with metricId = MTX-PFL-*       │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│ PFL-002.a: Portfolio Analytics                                 │
+│   → PortfolioDataService.calculatePortfolioReturn()            │
+│   → PortfolioDataService.calculateSharpeRatio()               │
+│     → MTX-MAC-001 (Sharpe Ratio)                             │
+│   → PortfolioDataService.getOptimalWeights()                  │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.5 Actions
+### §8.4 DAT sub-domain → Domain service → Calculation matrix
 
-| Action | Description | Endpoint |
-|---|---|---|
-| **🚀 Run Now** | Execute selected crawlers immediately | `POST /api/crawl/execute` |
-| **Schedule** | Set cron schedule (daily/weekly/monthly) | `POST /api/crawl/schedule` |
-| **Stop** | Cancel in-progress crawl | `POST /api/crawl/{id}/stop` |
-| **View Log** | Show full crawl log | `GET /api/crawl/{id}/log` |
-| **Verify Data** | Cross-check crawled value vs expected range | `POST /api/crawl/{id}/verify` |
-| **Save to DB** | Persist crawled data as HistoricalObservation | `POST /api/crawl/{id}/save` |
-| **Settings** | Configure crawler URLs, selectors, auth | `GET /api/crawl/config` |
+| Crawl Button | Screen | Crawl Service | Domain Service | Domain Method | Metric Produced | Consumer Screen |
+|---|---|---|---|---|---|---|
+| `🔄 Refresh from Damodaran` | DAT-001.a | `DamodaranService.crawlHistoricalData()` | `DamodaranService` | `.getERP(country)`, `.getBetaU(industry)`, `.getCountryCRP()` | MTX-RISK-002, MTX-RISK-008, MTX-RISK-007 | CFN-101.a, CFN-003.a |
+| `📡 Crawl SBV Rate` | DAT-103.a | `ForexDataService.crawlSBVRate()` | `ForexDataService` | `.getCurrentRate()`, `.convertCurrency()` | MTX-FX-VND-001 | CFN-101.a, CFN-003.a |
+| `📡 Crawl Market Data` | DAT-101.a | `MarketDataService.crawlStockPrices()` | `MarketDataService` | `.getPrice(symbol)`, `.getReturn(symbol, period)` | MTX-MUL-PRICE-VN-001 | CFN-004.a, PFL-002.a |
+| `📡 Crawl Macro Data` | DAT-102.a | `MacroDataService.crawlCPI()` | `MacroDataService` | `.getCPI(period)`, `.getGDPGrowth(period)` | MTX-MAC-CPI-001 | CFN-003.a (inflation adjust) |
+| `📡 Crawl Portfolio Data` | PFL-002.a | `PortfolioDataService.crawlPortfolioHoldings()` | `PortfolioDataService` | `.calculatePortfolioReturn()`, `.calculateSharpeRatio()` | MTX-MAC-001, MTX-MAC-002 | PFL-002.a |
+| `📥 Import CSV` | DAT-001.a | `ReferenceDataService.importReferenceData()` | `ReferenceDataService` | `.getRatingSpread(rating)`, `.getIndustryBeta(industry)` | MTX-RISK-005, MTX-RISK-008 | CFN-101.a (Kd calculation) |
 
-### 4.6 Component Architecture
+### §8.5 Calculation chain example
 
-```
-src/views/dat/crawl/
-├── index.vue                    # FinancialCrawlManager.vue
-├── FinancialCrawlManager.vm.ts
-├── FinancialCrawlManager.style.css
-└── components/
-    ├── CrawlCommandBar.vue      # Execute button, source selector, schedule
-    ├── CrawlRunTable.vue        # Recent runs with status
-    ├── CrawlLogViewer.vue       # Real-time log output
-    ├── CrawlDataPreview.vue     # Preview + save to DB
-    └── CrawlSettingsModal.vue   # Configure crawler definitions
-```
-
----
-
-## §5. DATA SOURCE CLASSIFICATION (Phase 6.6 continuity)
-
-Each screen produces data with a specific DataSourceClass:
-
-| Screen | Data Produced | Class |
-|---|---|---|
-| DAT-104 | Damodaran historical reference | `HISTORICAL_VERIFIED` |
-| DAT-104 (refreshed) | Re-downloaded Damodaran data | `HISTORICAL_VERIFIED` |
-| DAT-105 | Manually imported reference data | `REFERENCE_VERIFIED` or `ASSUMPTION` |
-| DAT-105 (Damodaran default) | Damodaran lookup table | `REFERENCE_VERIFIED` |
-| DAT-106 | Crawled from external website | `UNVERIFIED` until verified |
-| DAT-106 (saved) | Verified crawl result | `HISTORICAL_VERIFIED` |
-
----
-
-## §6. RELATIONSHIP TO EXISTING SCREENS
-
-### Existing screens that consume FKB data:
-
-| Consumer Screen | Uses | How |
-|---|---|---|
-| CFN-101 (WACC) | DAT-105: rating tables | ICR → rating → Kd spread |
-| CFN-101 (WACC) | DAT-105: country ERP | CRP per country |
-| CFN-101 (WACC) | DAT-105: industry beta | β_U per industry |
-| CFN-004 (DCF) | DAT-104: historical ERP | ERP trend over time |
-| CFN-004 (DCF) | DAT-106: VND/USD | Exchange rate for currency conversion |
-| TSX-001 (Multi-period) | DAT-104: historical series | Chart time series |
-| FRM-001 (Formula Library) | All three | Context for formula inputs |
-
-### Navigation structure:
+**CFN-101.a (WACC Calculator):**
 
 ```
-HOM-001 (Dashboard)
-  └── Analytics
-       ├── CFN (Corporate Finance)
-       │    ├── CFN-101 (WACC) ← consumes DAT-105
-       │    ├── CFN-003 (DCF)  ← consumes DAT-104 + DAT-106
-       │    └── CFN-004 (Valuation)
-       └── Data Management
-            ├── DAT-104 (Historical Data Explorer)  ← NEW
-            ├── DAT-105 (Reference Data Manager)    ← NEW  
-            └── DAT-106 (Crawl Manager)           ← NEW
+Input: Company country = "Vietnam", Industry = "Banks"
+         │
+         ▼
+DamodaranService.getCountryCRP("Vietnam")
+         → MTX-RISK-007 = 5.23%
+         │
+         ▼
+DamodaranService.getBetaU("Banks")
+         → MTX-RISK-008 = 0.72
+         │
+         ▼
+DamodaranService.getERP("Vietnam")
+         → MTX-RISK-002 = ERP_mature + CRP = 4.23% + 1.00% = 5.23%
+         │
+         ▼
+ForexDataService.getCurrentRate("USD/VND")
+         → MTX-FX-VND-001 = 24,850
+         │
+         ▼
+ReferenceDataService.getRatingSpread("BBB")
+         → MTX-RISK-005 = pre-tax Kd = 4.18% + 1.11% = 5.29%
+         │
+         ▼
+WACCService.calculateWACC({ beta_U, D/E, Kd, t, ERP })
+         → MTX-RISK-006 = WACC = 9.87%
+         │
+         ▼
+Display in CFN-101.a: WACC = 9.87%
 ```
 
 ---
 
-## §7. QUALITY GATE CHECKLIST
+## §9. QUALITY GATE CHECKLIST
 
-- [ ] DAT-104: Screen spec written with filter/search/chart actions
-- [ ] DAT-104: "Refresh from Damodaran" action documented
-- [ ] DAT-105: Screen spec written with CRUD + audit log
-- [ ] DAT-105: Rating tables / Country ERP / Industry Beta tabs defined
-- [ ] DAT-106: Screen spec written with "Execute Crawl" as primary action
-- [ ] DAT-106: Crawler definitions documented (CRAWL-EXRATE, CRAWL-CPI, etc.)
-- [ ] All three screens have distinct bounded context identity
-- [ ] DataSourceClass mapping documented per screen
-- [ ] Consumer screens identified for each producer screen
+- [ ] Sub-domain hierarchy documented (DAT.HISTORICAL, DAT.REFERENCE, DAT.MARKET, etc.)
+- [ ] Screen → Service mapping defined for all 8 screens
+- [ ] Each crawl button has: screen ID, button label, service name, method name
+- [ ] DAT-001.a extended with Reference Tables sub-tabs (Rating / Country / Industry)
+- [ ] Crawl service pattern: `{ServiceName}.crawl{SubDomain}()` consistently named
+- [ ] Data provenance preserved through crawl (source URL → service → database → screen)
+- [ ] Calculation chain documented: Crawl → Domain Service → Calculation → Consumer Screen
+- [ ] No standalone "Crawl Manager" screen created
 
 ---
 
-## §8. OUT OF SCOPE (per user guidance)
+## §10. OUT OF SCOPE
 
 ```
-❌ No UI implementation in this phase — only specification
-❌ No backend crawler code — only crawler definitions documented
-❌ No database schema — only data source classification
-❌ No real-time crawl execution — "Execute Crawl" is UI spec, not implementation
+❌ No standalone DAT-104/105/106 screens — these were removed
+❌ No separate "Crawl Manager" bounded context
+❌ No UI implementation in this phase
+❌ No backend crawler code — only service method signatures documented
 ```

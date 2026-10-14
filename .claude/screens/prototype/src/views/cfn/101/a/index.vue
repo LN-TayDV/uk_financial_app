@@ -1,145 +1,292 @@
 <template>
-    <screen-template :title="i18n.vi.screenName" screen-id="CFN101A">
-        <div class="cfn101">
-            <!-- Command Bar -->
-            <div class="cmd-bar">
-                <div class="cmd-bar__title">{{ i18n.vi.screenName }}</div>
-                <div class="cmd-bar__right">
-                    <button class="btn btn--outline" @click="refreshData">
-                        <span>&#8635;</span> {{ i18n.vi.refresh }}
-                    </button>
-                    <button class="btn btn--primary" @click="openAddModal">
-                        <span>+</span> {{ i18n.vi.add }}
-                    </button>
-                </div>
-            </div>
+    <screen-template :title="t('screenName')" screen-id="CFN101A">
 
-            <!-- Data Table -->
+        <!-- Locked Banner — GOV-001 — §9 State: LOCKED -->
+        <div v-if="isLocked" class="banner banner--warning">
+            {{ t('CFN101_42') }}
+        </div>
+
+        <!-- Loading -->
+        <div v-if="screenState === 'LOADING'" class="state-loading">
+            {{ t('CFN101_24') }}
+        </div>
+
+        <!-- Error -->
+        <div v-else-if="screenState === 'ERROR'" class="state-error">
+            {{ t('CFN101_46') }}
+        </div>
+
+        <!-- WACC Form — Z-WORK — 3 cards per SPEC §4.3 wireframe -->
+        <div v-else class="cfn101">
+
+            <!-- Card 1: CAPM Parameters -->
             <div class="card">
                 <div class="card__header">
-                    <div class="card__title">Danh sách cấu hình</div>
-                    <div>{{ filteredItems.length }} bản ghi</div>
+                    <h2 class="card__title">{{ t('CFN101_5') }}</h2>
+                    <span class="source-badge source-badge--damodaran">{{ t('CFN101_28') }}</span>
                 </div>
                 <div class="card__body">
-                    <!-- Search -->
-                    <div class="search-bar">
-                        <input
-                            v-model="searchQuery"
-                            :placeholder="i18n.vi.search"
-                            class="search-input"
-                            type="text"
-                            @input="searchItems(searchQuery)"
-                        />
+
+                    <!-- Rf — §36A item #2 -->
+                    <div class="form-group">
+                        <label class="form-label">{{ t('CFN101_8') }}</label>
+                        <div class="input-with-unit">
+                            <input
+                                v-model.number="inputs.laiSuatPhiRuiRo"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                max="30"
+                                class="form-input"
+                                :class="{'form-input--error': getError('laiSuatPhiRuiRo')}"
+                                :readonly="isLocked"
+                                @input="onInputChange('laiSuatPhiRuiRo')"
+                            />
+                            <span class="input-unit">{{ t('CFN101_9') }}</span>
+                        </div>
+                        <span class="form-hint">{{ t('CFN101_10') }}</span>
+                        <span v-if="getError('laiSuatPhiRuiRo')" class="form-error">
+                            {{ getError('laiSuatPhiRuiRo') }}
+                        </span>
                     </div>
 
-                    <!-- Table -->
-                    <table v-if="filteredItems.length > 0" class="data-table">
-                        <thead>
-                        <tr>
-                            <th>Key</th>
-                            <th>Value</th>
-                            <th>Mô tả</th>
-                            <th>Trạng thái</th>
-                            <th></th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr v-for="item in filteredItems" :key="item.id">
-                            <td><code>{{ item.key }}</code></td>
-                            <td>{{ item.value }}</td>
-                            <td>{{ item.description }}</td>
-                            <td>
-                                    <span :class="item.active ? 'badge--active' : 'badge--inactive'" class="badge">
-                                        {{ item.active ? 'Active' : 'Inactive' }}
-                                    </span>
-                            </td>
-                            <td class="actions">
-                                <button class="btn btn--outline btn--sm" @click="openEditModal(item)">{{
-                                        i18n.vi.edit
-                                    }}
-                                </button>
-                                <button class="btn btn--danger btn--sm" @click="deleteItem(item.id)">{{
-                                        i18n.vi.delete
-                                    }}
-                                </button>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
+                    <!-- ERP — §36A item #3 -->
+                    <div class="form-group">
+                        <label class="form-label">{{ t('CFN101_11') }}</label>
+                        <div class="input-with-unit">
+                            <input
+                                v-model.number="inputs.phanBuRuiRo"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                max="20"
+                                class="form-input"
+                                :class="{'form-input--error': getError('phanBuRuiRo')}"
+                                :readonly="isLocked"
+                                @input="onInputChange('phanBuRuiRo')"
+                            />
+                            <span class="input-unit">{{ t('CFN101_9') }}</span>
+                        </div>
+                        <span class="form-hint">{{ t('CFN101_12') }}</span>
+                        <span v-if="getError('phanBuRuiRo')" class="form-error">
+                            {{ getError('phanBuRuiRo') }}
+                        </span>
+                    </div>
 
-                    <!-- Empty State -->
-                    <div v-else class="empty-state">
-                        <p>{{ i18n.vi.noData }}</p>
+                    <!-- Beta — §36A item #4 -->
+                    <div class="form-group">
+                        <label class="form-label">{{ t('CFN101_13') }}</label>
+                        <div class="input-with-unit">
+                            <input
+                                v-model.number="inputs.beta"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                max="5"
+                                class="form-input"
+                                :class="{
+                                    'form-input--error': getError('beta'),
+                                    'form-input--warning': betaWarning,
+                                }"
+                                :readonly="isLocked"
+                                @input="onInputChange('beta')"
+                            />
+                            <span class="input-unit"></span>
+                        </div>
+                        <span class="form-hint">{{ t('CFN101_14') }}</span>
+                        <span v-if="betaWarning" class="form-warning">
+                            {{ t('CFN101_27') }}
+                        </span>
+                        <span v-if="getError('beta')" class="form-error">
+                            {{ getError('beta') }}
+                        </span>
                     </div>
                 </div>
             </div>
 
-            <!-- Modal -->
-            <div v-if="showModal" class="modal-overlay" @click.self="closeModal">
-                <div class="modal">
-                    <div class="modal__header">
-                        <div class="modal__title">{{ modalMode === 'add' ? i18n.vi.add : i18n.vi.edit }}</div>
-                        <button class="btn btn--outline btn--sm" @click="closeModal">&times;</button>
+            <!-- Card 2: Capital Structure & Debt -->
+            <div class="card">
+                <div class="card__header">
+                    <h2 class="card__title">{{ t('CFN101_6') }}</h2>
+                </div>
+                <div class="card__body">
+
+                    <!-- D/V — §36A item #5 -->
+                    <div class="form-group">
+                        <label class="form-label">{{ t('CFN101_15') }}</label>
+                        <div class="input-with-unit">
+                            <input
+                                v-model.number="inputs.tyLeNoVCSH"
+                                type="number"
+                                step="0.1"
+                                min="0"
+                                max="80"
+                                class="form-input"
+                                :class="{'form-input--error': getError('tyLeNoVCSH')}"
+                                :readonly="isLocked"
+                                @input="onInputChange('tyLeNoVCSH')"
+                            />
+                            <span class="input-unit">{{ t('CFN101_9') }}</span>
+                        </div>
+                        <span class="form-hint">{{ t('CFN101_16') }}</span>
+                        <span v-if="getError('tyLeNoVCSH')" class="form-error">
+                            {{ getError('tyLeNoVCSH') }}
+                        </span>
                     </div>
-                    <div v-if="editingItem" class="modal__body">
-                        <div class="form-group">
-                            <label class="form-label">Key *</label>
-                            <input v-model="editingItem.key" class="form-input" type="text"/>
+
+                    <!-- Rd — §36A item #6 -->
+                    <div class="form-group">
+                        <label class="form-label">{{ t('CFN101_17') }}</label>
+                        <div class="input-with-unit">
+                            <input
+                                v-model.number="inputs.chiPhiVayTruocThue"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                max="30"
+                                class="form-input"
+                                :class="{'form-input--error': getError('chiPhiVayTruocThue')}"
+                                :readonly="isLocked"
+                                @input="onInputChange('chiPhiVayTruocThue')"
+                            />
+                            <span class="input-unit">{{ t('CFN101_9') }}</span>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Value *</label>
-                            <input v-model="editingItem.value" class="form-input" type="text"/>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Mô tả</label>
-                            <input v-model="editingItem.description" class="form-input" type="text"/>
-                        </div>
-                        <div class="checkbox-group">
-                            <label class="checkbox-label">
-                                <input v-model="editingItem.active" type="checkbox"/>
-                                Active
-                            </label>
-                        </div>
+                        <span class="form-hint">{{ t('CFN101_18') }}</span>
+                        <span v-if="getError('chiPhiVayTruocThue')" class="form-error">
+                            {{ getError('chiPhiVayTruocThue') }}
+                        </span>
                     </div>
-                    <div class="modal__footer">
-                        <button class="btn btn--outline" @click="closeModal">{{ i18n.vi.cancel }}</button>
-                        <button class="btn btn--primary" @click="saveItem">{{ i18n.vi.save }}</button>
+
+                    <!-- Tax Rate — §36A item #7 — readonly from SYS-102 -->
+                    <div class="form-group">
+                        <label class="form-label">{{ t('CFN101_19') }}</label>
+                        <div class="input-with-unit">
+                            <input
+                                v-model.number="inputs.thueSuatTNDN"
+                                type="number"
+                                step="0.1"
+                                min="0"
+                                max="50"
+                                class="form-input form-input--readonly"
+                                readonly
+                            />
+                            <span class="input-unit">{{ t('CFN101_9') }}</span>
+                        </div>
+                        <span class="form-hint">{{ t('CFN101_20') }}</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Toast -->
-            <div v-if="showToast" :class="'toast--' + toastType" class="toast">{{ toastMessage }}</div>
+            <!-- Card 3: Auto-computed Results — §36A items #12, #13, #14 -->
+            <div class="card card--results">
+                <div class="card__header">
+                    <h2 class="card__title">{{ t('CFN101_7') }}</h2>
+                    <span class="card__subtitle">{{ t('CFN101_41') }}</span>
+                </div>
+                <div class="card__body">
+
+                    <!-- Ke — §36A item #12 -->
+                    <div class="result-row">
+                        <div class="result-row__label">
+                            {{ t('CFN101_21') }}
+                            <span class="formula-tag">{{ t('CFN101_29') }}</span>
+                        </div>
+                        <div class="result-row__value">
+                            {{ computedResults.chiPhiVonCoPhan.toFixed(2) }}{{ t('CFN101_9') }}
+                        </div>
+                    </div>
+
+                    <!-- Kd after tax — §36A item #13 -->
+                    <div class="result-row">
+                        <div class="result-row__label">
+                            {{ t('CFN101_22') }}
+                            <span class="formula-tag">{{ t('CFN101_30') }}</span>
+                        </div>
+                        <div class="result-row__value">
+                            {{ computedResults.chiPhiVaySauThue.toFixed(2) }}{{ t('CFN101_9') }}
+                        </div>
+                    </div>
+
+                    <!-- WACC — §36A item #14 -->
+                    <div class="result-row result-row--primary">
+                        <div class="result-row__label">
+                            {{ t('CFN101_23') }}
+                            <span class="formula-tag">{{ t('CFN101_31') }}</span>
+                        </div>
+                        <div class="result-row__value result-row__value--large">
+                            {{ computedResults.wacc.toFixed(2) }}{{ t('CFN101_9') }}
+                        </div>
+                    </div>
+
+                    <!-- paramHash — §36A item #15 — GOV audit -->
+                    <div class="result-row result-row--meta">
+                        <div class="result-row__label">
+                            {{ t('CFN101_43') }}
+                        </div>
+                        <div class="result-row__value result-row__value--mono">
+                            {{ computedResults.paramHash }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
+
+        <!-- Z-CMD — Sticky bottom command bar per SPEC §4.3 wireframe -->
+        <div class="cmd-bar cmd-bar--sticky">
+            <div class="cmd-bar__left">
+                <button class="btn btn--outline" @click="checkConnections">
+                    {{ t('CFN101_4') }}
+                </button>
+            </div>
+            <div class="cmd-bar__right">
+                <button
+                    class="btn btn--outline"
+                    :disabled="screenState === 'SAVING'"
+                    @click="cancelEdit"
+                >
+                    {{ t('CFN101_3') }}
+                </button>
+                <button
+                    class="btn btn--primary"
+                    :disabled="screenState === 'SAVING' || isLocked"
+                    @click="saveWACC"
+                >
+                    {{ t('CFN101_2') }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div v-if="showToast" :class="'toast--' + toastType" class="toast">
+            {{ toastMessage }}
+        </div>
+
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    closeModal,
-    deleteItem,
-    editingItem,
-    filteredItems,
-    i18n,
+    betaWarning,
+    cancelEdit,
+    checkConnections,
+    computedResults,
+    getError,
+    inputs,
+    isLocked,
     loadData,
-    modalMode,
-    openAddModal,
-    openEditModal,
-    refreshData,
-    saveItem,
-    searchItems,
-    searchQuery,
-    showModal,
+    onInputChange,
+    saveWACC,
+    screenState,
     showToast,
+    t,
     toastMessage,
-    toastType
+    toastType,
 } from './cfn101.vm'
 
-onMounted(() => {
-    loadData()
-})
+import {onMounted} from 'vue'
+onMounted(() => { loadData() })
 </script>
 
 <style scoped src="./cfn101.style.css"></style>

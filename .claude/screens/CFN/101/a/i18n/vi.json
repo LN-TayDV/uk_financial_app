@@ -1,25 +1,72 @@
 {
     "screenId": "CFN-101",
     "screenName": "CFN-101 — Tham số WACC & CAPM",
-    "fields": {
-        "Beta": "Beta"
+
+    "keys": {
+        "CFN101_1": "Tham số WACC & CAPM",
+        "CFN101_2": "Lưu",
+        "CFN101_3": "Hủy",
+        "CFN101_4": "Kiểm tra kết nối",
+        "CFN101_5": "Tham số CAPM",
+        "CFN101_6": "Cơ cấu & Nợ",
+        "CFN101_7": "Kết quả tự động",
+        "CFN101_8": "Rf (Lãi suất phi rủi ro) *",
+        "CFN101_9": "%",
+        "CFN101_10": "Fetched from SET-MKT · Range: 0–30% · manual override allowed",
+        "CFN101_11": "Phần bù rủi ro thị trường (ERP) *",
+        "CFN101_12": "Chênh lệch lợi suất kỳ vọng thị trường và phi rủi ro · Range: 0–20%",
+        "CFN101_13": "Beta (levered) *",
+        "CFN101_14": "⚠ > 3 = rủi ro biến động cao · Range: 0–5",
+        "CFN101_15": "Tỷ lệ nợ/(nợ+vốn chủ) *",
+        "CFN101_16": "Range: 0–80%",
+        "CFN101_17": "Chi phí vay trước thuế (Rd) *",
+        "CFN101_18": "Range: 0–30%",
+        "CFN101_19": "Thuế suất TNDN",
+        "CFN101_20": "Từ SYS-102 (readonly)",
+        "CFN101_21": "Chi phí vốn cổ phần (Ke)",
+        "CFN101_22": "Chi phí vay sau thuế",
+        "CFN101_23": "WACC",
+        "CFN101_24": "Đang tải...",
+        "CFN101_25": "Đã lưu tham số WACC!",
+        "CFN101_26": "Cần điền đầy đủ các trường bắt buộc (*)",
+        "CFN101_27": "⚠ Beta > 3: rủi ro biến động cao",
+        "CFN101_28": "Lấy từ Damodaran",
+        "CFN101_29": "Ke = Rf + β × ERP",
+        "CFN101_30": "Kd(1−T) = Rd × (1 − T)",
+        "CFN101_31": "WACC = E/V×Ke + D/V×Rd×(1−T)",
+        "CFN101_32": "Lấy từ Damodaran",
+        "CFN101_33": "Từ SYS-102",
+        "CFN101_34": "Thủ công",
+        "CFN101_35": "Tính tự động",
+        "CFN101_36": "Rf phải trong khoảng 0–30%",
+        "CFN101_37": "ERP phải trong khoảng 0–20%",
+        "CFN101_38": "Beta phải trong khoảng 0–5",
+        "CFN101_39": "D/V phải trong khoảng 0–80%",
+        "CFN101_40": "Rd phải trong khoảng 0–30%",
+        "CFN101_41": "tự động tính khi thay đổi input",
+        "CFN101_42": "⚠ WACC đã bị khóa bởi GOV-001. Cần reopen GOV để chỉnh sửa.",
+        "CFN101_43": "paramHash (audit)",
+        "CFN101_44": "Cập nhật bởi",
+        "CFN101_45": "Lúc",
+        "CFN101_46": "Đã xảy ra lỗi",
+        "CFN101_47": "Chưa có dữ liệu",
+        "CFN101_48": "Kiểm tra: {n}/{total} tham số có kết nối"
     },
-    "messages": {
-        "loading": "Đang tải...",
-        "error": "Đã xảy ra lỗi",
-        "noData": "Không có dữ liệu",
-        "save": "Lưu",
-        "cancel": "Hủy",
-        "delete": "Xóa",
-        "edit": "Sửa",
-        "add": "Thêm",
-        "export": "Xuất Excel",
-        "refresh": "Làm mới",
-        "search": "Tìm kiếm",
-        "filter": "Lọc",
-        "confirm": "Xác nhận",
-        "success": "Thành công",
-        "required": "Bắt buộc",
-        "invalid": "Không hợp lệ"
+
+    "enum": {
+        "SOURCE_TYPE": {
+            "MANUAL": "Thủ công",
+            "DAMODARAN": "Lấy từ Damodaran",
+            "SYS_SETTING": "Từ SYS-102",
+            "CALCULATED": "Tính tự động"
+        },
+        "WACC_SOURCE": {
+            "Rf": "Lãi suất phi rủi ro",
+            "ERP": "Phần bù rủi ro thị trường",
+            "Beta": "Beta",
+            "DV": "Tỷ lệ nợ",
+            "Rd": "Chi phí vay",
+            "T": "Thuế suất TNDN"
+        }
     }
 }

@@ -1,0 +1,16 @@
+{
+  "name": "@financial-app/cbm-model",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "parity": "python ../../.claude/archive/docs/excel-analysis/runtime/scripts/check_parity_wave0.py",
+    "test:parity": "python ../../.claude/archive/docs/excel-analysis/runtime/scripts/check_parity_wave0.py",
+    "test:gate": "python ../../docs/cbm-research/_regression_close_gate.py"
+  },
+  "description": "CBM Excel → time-series model + engine (Wave 0/1). Not a UI package."
+}
