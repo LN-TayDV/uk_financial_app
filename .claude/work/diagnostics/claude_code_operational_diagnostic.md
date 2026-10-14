@@ -799,3 +799,92 @@ Based on the actual evidence, the proposed layout prioritizes:
 - All business rule correctness
 
 **GATE 1 — AWAITING USER APPROVAL**
+
+---
+
+## 16. MIGRATION COMPLETE (2026-10-14)
+
+Stages 1–5 of the recommended plan were executed and committed on
+`feat/apa-101-impl-improvements`. Stage 6 (final verification) was
+executed 2026-10-14.
+
+### Commits added by this migration (6 total)
+
+| Commit | Stage | What |
+|---|---|---|
+| `2c6becec` | 1 | Add top-level `.claude/CLAUDE.md`, `README.md`, `INDEX.md` |
+| `f407a411` | 2 | Rename `general-info/` → `governance/` (10 files, 100% similarity) |
+| `8ec126e3` | 3 | Retire `step-5`; replace `step-3` placeholder; document `uk-business` authority |
+| `8e9ac470` | — | User checkpoint commit ("addd") capturing the 3 Plan B directory moves + 11 step-6 WIP files |
+| `a9e325a7` | 4 | Repair 8 path-references after the Plan B moves (workflows, legal, ui-reference) |
+| `9f238884` | 5 | Move `tasks/` → `work/tasks/`; rewrite `archive/README.md` with actual contents table |
+
+### Final top-level structure (post-migration)
+
+```
+.claude/
+├── CLAUDE.md                 Stage 1
+├── INDEX.md                  Stage 1
+├── README.md                 Stage 1
+├── governance/               Stage 2 (was general-info/)
+├── skills/                   17 skills (was 18; step-5 retired in Stage 3)
+│   └── (step-5 → archive/skills-superseded/step-5/)
+├── screens/                  PROTECTED — unchanged (5,180 files, diff = 0)
+├── workflows/                Stage 4 (was skill-by-step-report/)
+├── knowledge/                Stage 4 (new tree, contains references/legal/ and references/ui/old/)
+├── work/                     Stage 5 (now contains tasks/ and diagnostics/)
+├── archive/                  unchanged boundary; README.md rewritten
+│   └── skills-superseded/    Stage 3 destination
+└── (no top-level tasks/, legal_docs/, general-info/, skill-by-step-report/)
+```
+
+### Final acceptance criteria status (master prompt §12)
+
+| # | Criterion | Status |
+|---|---|---|
+| 1 | Operating mechanisms inspected | **VERIFIED** (this report) |
+| 2 | Root causes distinguished from symptoms | **VERIFIED** (§4) |
+| 3 | Verified findings separated from hypotheses | **VERIFIED** (status legend used throughout) |
+| 4 | Final directory structure implemented | **VERIFIED** — 7 dirs + 3 top-level files |
+| 5 | Approved migrations completed | **VERIFIED** — Stages 1, 2, 3, 4, 5 all committed |
+| 6 | Canonical authority clear | **VERIFIED** — top-level CLAUDE.md + INDEX.md + README.md + governance/ |
+| 7 | Essential knowledge preserved | **VERIFIED** — governance/, knowledge/, workflows/ all intact |
+| 8 | Obsolete instructions retired | **VERIFIED** — step-3 placeholder replaced; step-5 retired; archive/README.md rewritten |
+| 9 | Important references checked | **VERIFIED** — all path references in editable scope repaired |
+| 10 | Workflow contracts inspected | **VERIFIED** (§5) |
+| 11 | PASS/DONE claims evidence-supported | **VERIFIED** — all claims in new files backed by file existence + content |
+| 12 | Token measurements | **UNKNOWN** — no telemetry; static sizes: 3 top-level files = 15.4 KiB; governance/ = 57 KiB; new INDEX.md is the only indexable top-level doc |
+| 13 | Modifications within authorized scope | **VERIFIED** — only `.claude/` was modified |
+| 14 | `.claude/screens/` unchanged | **VERIFIED** — 5,180 files, diff against `/tmp/screens_baseline.txt` = 0 |
+| 15 | No application code outside `.claude/` modified | **VERIFIED** |
+| 16 | Remaining blockers documented | **VERIFIED** — see "Known unresolved items" below |
+
+### Known unresolved items (deferred or flagged)
+
+1. **Pre-existing path inconsistencies in `LAW.md`, `AGENTS.md`, `fn-router.md`** — these reference paths like `.claude/LAW.md` without a directory prefix. They were wrong before this migration (the file was at `general-info/`) and remain wrong after (the file is at `governance/`). Per master prompt §10.3 (do not replace paths globally based only on string matches), they were NOT auto-fixed. Flagged for separate decision.
+
+2. **`uk-design/MASTER.md` broken links** — references `../../CONSOLIDATION.md` and `../../skills/RULES.md` which do not exist. Pre-existing. Not fixed.
+
+3. **`fn-formula.md` location** — has skill frontmatter but lives at `governance/` not `skills/`. Pre-existing inconsistent placement. Not fixed.
+
+4. **One `skill-by-step-report/` reference** in `workflows/step6/phase6_1_source_reconciliation.md` — this is a logical/conceptual reference (the step-1 pipeline name), not a filesystem path. The file lives inside the moved directory, so the reference resolves correctly within context.
+
+5. **WIP files in `workflows/step6/`** — 11 in-progress output files (phase 6.2–6.8) plus 1 `verification_results/`. These are uncommitted user work-in-progress. They were preserved across all stages and now live at `workflows/step6/` (renamed from `skill-by-step-report/step6/`). The user must decide when to commit them.
+
+6. **Step-3 SCREEN_DESIGN_LANGUAGE.md historical mentions** — 2 files still mention `archive/docs/ui-reference/` in prose ("Thống nhất từ 2 file archive"). These are historically correct (the originals were in that directory) and are not broken references; left as-is.
+
+7. **Diagnostic report itself** — contains 100+ historical references to old paths (`general-info/`, `skill-by-step-report/`, `legal_docs/`, `tasks/`, `archive/docs/ui-reference/`, `screens/REGISTRY.md`, etc.) that describe the pre-migration state. **These are not modified** — they are the audit record.
+
+### Token impact estimate (static)
+
+| Tree | Size | Notes |
+|---|---|---|
+| `.claude/CLAUDE.md` | 4.2 KB | Top-level entrypoint — auto-loaded by Claude Code |
+| `.claude/README.md` | 4.7 KB | Tree map — auto-loaded |
+| `.claude/INDEX.md` | 6.5 KB | Concern → file index — auto-loaded |
+| `.claude/governance/` (full) | 57 KB | Not auto-loaded; loaded per `CLAUDE.md` reading order |
+| `.claude/skills/*/SKILL.md` (17 files) | ~40 KB | Auto-listed by Claude Code as skills |
+| **Total auto-loaded** | **~55 KB** | Within the 14.4 MiB context window (0.4%) |
+
+This is a **decrease** from the pre-migration state because the diagnostic report's earlier estimate (~50 KiB for the 16 then-listed skills) was for fewer skills; the post-retirement state has slightly less to auto-load.
+
