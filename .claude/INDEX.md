@@ -24,17 +24,29 @@
 
 ## 2. Active skills (`.claude/skills/`)
 
-> Claude Code auto-lists every `SKILL.md` in `.claude/skills/`. Only
-> the two below are documented as **active** by `fn-router.md` §1 and
-> `AGENTS.md`. The others exist for legacy step-*/uk-* pipelines; their
-> status is under review.
+> Claude Code auto-lists every `SKILL.md` in `.claude/skills/`. After
+> Batch 1 (commit `1c15163c`) all 15 active skills carry `domain:`
+> and `status:` frontmatter fields. Run
+> [`skills/uk-classify/SKILL.md`](skills/uk-classify/SKILL.md)
+> before any domain-sensitive work.
 
-| Skill | Domain | Auto-load? |
-|---|---|---|
-| [`skills/uk-design/SKILL.md`](skills/uk-design/SKILL.md) | UI/UX, screen architecture, layout, component, responsive, implementation, QA | Yes |
-| [`skills/investment-architecture/SKILL.md`](skills/investment-architecture/SKILL.md) | Domain, entity, data model, formula, analytics, API contract, domain→screen mapping | Yes |
-| `skills/step-1/` … `skills/step-6/` | Sequential Excel → SPEC → Vue pipeline | Yes (legacy — see `workflows/`) |
-| `skills/uk-business/`, `skills/uk-domain/`, `skills/uk-code*/`, `skills/uk-damodaran/`, `skills/uk-doc/`, `skills/uk-research/`, `skills/uk-review/` | uk-* pipeline (Lane A) | Yes (legacy) |
+| Skill | Domain | Status | Auto-load? |
+|---|---|---|---|
+| [`skills/uk-design/SKILL.md`](skills/uk-design/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/investment-architecture/SKILL.md`](skills/investment-architecture/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/uk-classify/SKILL.md`](skills/uk-classify/SKILL.md) | SHARED | ACTIVE | Yes (new — Batch 2) |
+| [`skills/uk-business/SKILL.md`](skills/uk-business/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/uk-review/SKILL.md`](skills/uk-review/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/uk-code/SKILL.md`](skills/uk-code/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/uk-code-domain/SKILL.md`](skills/uk-code-domain/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/uk-code-html/SKILL.md`](skills/uk-code-html/SKILL.md) | SHARED | ACTIVE | Yes (rename pending Batch 4) |
+| [`skills/uk-code-i18n/SKILL.md`](skills/uk-code-i18n/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/uk-doc/SKILL.md`](skills/uk-doc/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/uk-research/SKILL.md`](skills/uk-research/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/uk-damodaran/SKILL.md`](skills/uk-damodaran/SKILL.md) | **INVESTMENT** | ACTIVE | Yes |
+| `skills/step-1/` … `skills/step-3/`, `skills/step-6/` | SHARED | ACTIVE / POINTER / WIP | Yes (legacy Step 1→6 pipeline) |
+| `skills/step-4/SKILL.md` | SHARED | (to be archived in Batch 4) | Yes (legacy) |
+| `skills/uk-domain/SKILL.md` | SHARED | (to be merged in Batch 5) | Yes (legacy) |
 
 ---
 
@@ -99,4 +111,62 @@
 | Report | Status | Scope |
 |---|---|---|
 | [`work/diagnostics/claude_code_operational_diagnostic.md`](work/diagnostics/claude_code_operational_diagnostic.md) | DONE (2026-10-14) | Operating-system migration audit (Stages 1–6 all committed; protected dir verified unchanged) |
-| [`work/diagnostics/vuejs_skill_restructuring_diagnostic.md`](work/diagnostics/vuejs_skill_restructuring_diagnostic.md) | **PHASE I GATE — AWAITING APPROVAL** (2026-10-14) | Skill restructuring diagnostic for Vue.js + Domain A/B separation. Read before approving implementation. |
+| [`work/diagnostics/vuejs_skill_restructuring_diagnostic.md`](work/diagnostics/vuejs_skill_restructuring_diagnostic.md) | DONE (2026-10-14) — implementation in progress | Skill restructuring diagnostic for Vue.js + Domain A/B separation. Batches 1-2 of 5 done. |
+
+---
+
+## 8. Domain classification (`uk-classify`)
+
+> **Run [`skills/uk-classify/SKILL.md`](skills/uk-classify/SKILL.md)
+> before any domain-sensitive execution** (uk-design, uk-code-\*,
+> uk-review). The classifier is the front gate that routes work
+> to the correct domain.
+
+### 8.1 Investment Portfolio Management (Domain A)
+
+| BC | Screens | Evidence |
+|---|---|---|
+| `PFL` (Portfolio) | 2 (001–002) | "Danh mục đầu tư" (portfolio) |
+| `SEC` (Securities) | 3 (001–003) | "Chứng khoán", "Watchlist" |
+| `ORD` (Orders) | 2 (001–002) | "Danh sách lệnh", "Chi tiết lệnh" (trading) |
+
+**Total: 7 screens.** Domain-specific skills: `uk-damodaran` (the
+only skill currently marked `domain: INVESTMENT`).
+
+### 8.2 Corporate Financial Management (Domain B)
+
+| BC | Screens | Evidence |
+|---|---|---|
+| `APA` (Accounts Payable/Receivable) | 5 (001–003, 101, 102) | "Phải thu", "Phải trả", "Đối soát Thu" |
+| `TAX` (Tax) | 2 (001–002) | "Quản lý thuế", "Báo cáo thuế" |
+| `CFN` (Consolidation/Financial) | 6 (001–006) | "DuPont", "Z-Score", "Sức khỏe Tài chính" |
+
+**Total: 13 screens.** No skill currently marked `domain: CORPORATE`
+(gap identified in the diagnostic).
+
+### 8.3 Cross-domain (BCs needing per-screen inspection)
+
+| BC | Screens | Why CHECK |
+|---|---|---|
+| `TSX` (Transactions) | 5 | Trading (investment) vs cash transactions (corporate) — depends on screen |
+| `ACC` (Accounts) | 6 | AR (corporate) vs investment accounts (investment) — depends on screen |
+| `CAS` (Cash) | 5 | Portfolio cash (investment) vs corporate cash (corporate) — depends on screen |
+| `ANL` (Analytics) | 2 | Domain-agnostic label; check actual metric |
+
+**Total: 18 screens.** `uk-classify` returns `CHECK` for these
+BC-level queries; per-screen `SPEC.md` inspection is required.
+
+### 8.4 Shared technical (cross-cutting)
+
+| BC | Screens | Purpose |
+|---|---|---|
+| `DAT` (Date/Period) | 9 | Period selection, date filters |
+| `FRM` (Formula) | 4 | Formula catalog |
+| `SYS` (System) | 7 | System admin |
+| `UID` (User) | 2 | User ID / auth |
+| `GOV` (Governance) | 1 | Governance |
+| `HOM` (Home) | 1 | Dashboard home |
+| `SET` (Settings) | 1 | Settings |
+
+**Total: 25 screens.** `domain: SHARED` skills (12 of 15 active
+skills) cover these.
