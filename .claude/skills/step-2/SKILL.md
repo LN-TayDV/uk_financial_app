@@ -2,13 +2,18 @@
 
 name: step-2
 description: >-
-Domain Design skill — xây dựng Domain SoT cho toàn bộ screen được xác định bởi
-MATRIX.md theo DDD. Trọng tâm: Bounded Context → Domain Concept → Entity/VO/Enum →
-Aggregate → Event → Business Rule → Domain Service → ALGO → Use Case → DTO →
-Screen Item Traceability. STEP-2 KHÔNG thiết kế UI; chỉ tạo domain contract để STEP-3
-dùng làm nguồn duy nhất cho Screen Design.
+  Domain Design skill — xây dựng Domain SoT cho toàn bộ screen được xác định bởi
+  MATRIX.md theo DDD. Trọng tâm: Bounded Context → Domain Concept → Entity/VO/Enum →
+  Aggregate → Event → Business Rule → Domain Service → ALGO → Use Case → DTO →
+  Screen Item Traceability. STEP-2 KHÔNG thiết kế UI; chỉ tạo domain contract để STEP-3
+  dùng làm nguồn duy nhất cho Screen Design.
 version: 3.0
-------------
+domain: SHARED
+status: ACTIVE
+inputs: [semantic knowledge package from step-1, MATRIX.md]
+outputs: [Domain SoT (Bounded Context, Entity/VO/Enum, Aggregate, Event, Business Rule, Domain Service, ALGO, Use Case, DTO, Screen Item Traceability)]
+depends_on: [step-1, uk-business, uk-domain]
+---
 
 # /step-2 — Domain Design v3.0
 

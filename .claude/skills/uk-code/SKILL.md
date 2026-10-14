@@ -5,6 +5,11 @@ description: >-
   + UI layer (Vue component/store/controller/i18n). CHỈ chạy SAU uk-review PASS.
   KHÔNG phát minh code khi domain chưa done. Lệnh: /step-5 — chạy cho toàn bộ 68 màn hình.
 version: 1.0
+domain: SHARED
+status: ACTIVE
+inputs: [PASS audit report, approved SPEC.md, domain artifacts, approved HTML mock]
+outputs: [Vue components, Pinia stores, controllers, i18n bundles, domain code (entity/VO/enum/service/DTO)]
+depends_on: [uk-review, uk-code-domain, uk-code-html, uk-code-i18n]
 ---
 
 # uk-code — Implementation SoT

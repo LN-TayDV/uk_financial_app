@@ -7,6 +7,11 @@ description: >-
   analytics, API contract, hoặc mapping domain→screen. KHÔNG dùng cho UI layout/CSS/
   component/responsive/viewport — các việc đó thuộc `uk-design`.
 version: 2.0
+domain: SHARED
+status: ACTIVE
+inputs: []
+outputs: [Business architecture artifacts (Domain, Business Concept, Entity, Data, Calculation, Analytics, API, Screen Mapping)]
+depends_on: []
 ---
 
 # investment-architecture — Business & Analytics Architecture SoT

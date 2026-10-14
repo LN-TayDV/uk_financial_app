@@ -6,7 +6,12 @@ description: >-
   một hệ thống metric registry, historical data domain, formula registry, verification
   pipeline và provenance tracking có thể tái sử dụng trong Finora.
 version: 1.0
-------------
+domain: SHARED
+status: WIP
+inputs: [Step-1 to Step-5 outputs, Damodaran knowledge package, SPEC.md, Vue prototype]
+outputs: [metric registry, historical data domain, formula registry, verification pipeline, provenance tracking, Vue integration adapter]
+depends_on: [step-1, step-2, step-3, step-4, uk-design]
+---
 
 # /step-6 — Damodaran Knowledge Reconstruction → Analytics Integration
 

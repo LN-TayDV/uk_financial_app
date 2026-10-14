@@ -8,6 +8,11 @@ description: >-
   cập nhật doc catalog, hướng dẫn tải.
 
 version: 1.0
+domain: SHARED
+status: ACTIVE
+inputs: [user research queries, existing doc catalog]
+outputs: [curated doc catalog, financial literature references, Vietnamese accounting guides]
+depends_on: []
 ---
 
 # uk-doc — Documentation Researcher & Curator

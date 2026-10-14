@@ -4,6 +4,11 @@ description: >-
   Review/Audit skill — chạy checklist §36A, §36B, §36D trên SPEC.md.
   Mặc định READ-ONLY. Chỉ sửa khi user yêu cầu. Lệnh: /step-4 — chạy cho toàn bộ 68 màn hình.
 version: 1.0
+domain: SHARED
+status: ACTIVE
+inputs: [SPEC.md, Domain SoT, HTML mock]
+outputs: [audit report (checklist §36A, §36B, §36D), domain traceability matrix]
+depends_on: [uk-business, uk-domain, uk-design]
 ---
 
 # uk-review — Reviewer/Auditor SoT

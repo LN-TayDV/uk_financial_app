@@ -4,6 +4,11 @@ description: >
   Screen design skill — SPEC.md + HTML mock. ĐỌC domain artifacts TRƯỚC.
   KHÔNG phát minh domain meaning. Lệnh: /step-3 — chạy ONE SCREEN AT A TIME.
 version: 2.1
+domain: SHARED
+status: ACTIVE
+inputs: [Domain SoT from uk-business/uk-domain, Bounded Context, Entity, Use Case DTOs]
+outputs: [SPEC.md, HTML mock, screen design artifacts]
+depends_on: [uk-business, uk-domain]
 ---
 
 # uk-design — Screen Design SoT

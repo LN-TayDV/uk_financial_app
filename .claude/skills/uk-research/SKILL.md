@@ -7,6 +7,11 @@ description: >-
   KHÔNG tự phát minh công thức. Chạy TRƯỚC uk-domain.
   Lệnh: /step-1 — chạy cho toàn bộ 68 màn hình cùng lúc.
 version: 1.0
+domain: SHARED
+status: ACTIVE
+inputs: [Excel Damodaran, VAS/Thông tư, academic papers, user research queries]
+outputs: [research notes in archive/docs/]
+depends_on: [uk-doc]
 ---
 
 # uk-research — Research & Document Extraction

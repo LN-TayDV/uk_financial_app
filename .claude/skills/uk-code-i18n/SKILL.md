@@ -8,6 +8,11 @@ description: >-
   Dùng cho /fn-i18n, khi tạo i18n bundle mới, sync giữa vi/en, audit i18n.
 
 version: 1.0
+domain: SHARED
+status: ACTIVE
+inputs: [UC names, enum values, DTO field labels, validation error messages from uk-business; HTML mock from uk-design; Vue code from uk-code-html]
+outputs: [i18n key bundles (vi.json + en.json) per screen]
+depends_on: [uk-business, uk-design, uk-code-html]
 ---
 
 # uk-code-i18n — I18N Bundle Maintainer

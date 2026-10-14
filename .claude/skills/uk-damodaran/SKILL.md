@@ -10,6 +10,11 @@ description: >-
   Đã hoàn thành: EXTRACTION_MATRIX, CONCEPT_CATALOG, DOMAIN_MAP, RELATIONSHIP_GRAPH.
 
 version: 1.0
+domain: INVESTMENT
+status: ACTIVE
+inputs: [41 Damodaran Excel workbooks]
+outputs: [EXTRACTION_MATRIX, CONCEPT_CATALOG, DOMAIN_MAP, RELATIONSHIP_GRAPH in archive/docs/excel/]
+depends_on: [uk-doc, uk-research]
 ---
 
 # uk-damodaran — Damodaran Excel → DDD Domain Model

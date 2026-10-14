@@ -13,6 +13,12 @@ description: >-
   as the authority for "Domain design artifacts" (alongside uk-domain
   per .claude/governance/MEMORY.md). Both skills are kept; defer to
   fn-router.md for ownership decisions in case of conflict.
+version: 2.0
+domain: SHARED
+status: ACTIVE
+inputs: [Damodaran Excel, Vietnamese law corpus, academic papers, user interviews, industry standards]
+outputs: [bounded context, entity/VO/enum, relationship, business rule, use case, request/result DTO]
+depends_on: [uk-doc, uk-research, uk-damodaran]
 
 version: 2.0
 ---

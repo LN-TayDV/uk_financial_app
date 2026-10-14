@@ -2,12 +2,17 @@
 
 name: step-1
 description: >-
-Research & Domain Knowledge Discovery — nghiên cứu nghiệp vụ, tài liệu gốc,
-công thức, business rules, events, concepts và relationships cho toàn bộ
-screens được xác định trong MATRIX.md. Output là evidence-based semantic
-knowledge package làm đầu vào cho DDD Domain Design ở STEP-2.
+  Research & Domain Knowledge Discovery — nghiên cứu nghiệp vụ, tài liệu gốc,
+  công thức, business rules, events, concepts và relationships cho toàn bộ
+  screens được xác định trong MATRIX.md. Output là evidence-based semantic
+  knowledge package làm đầu vào cho DDD Domain Design ở STEP-2.
 version: 4.0
-------------
+domain: SHARED
+status: ACTIVE
+inputs: [Damodaran Excel workbooks, Vietnamese law corpus, academic papers, MATRIX.md]
+outputs: [semantic knowledge package (entities, business rules, formulas, events, concepts, relationships)]
+depends_on: [uk-doc, uk-research]
+---
 
 # /step-1 — RESEARCH & DOMAIN KNOWLEDGE DISCOVERY
 

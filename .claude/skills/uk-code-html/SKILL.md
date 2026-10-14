@@ -8,6 +8,11 @@ description: >-
   mock đã approved.
 
 version: 1.0
+domain: SHARED
+status: ACTIVE
+inputs: [approved HTML mock, domain code from uk-code-domain, PASS audit report]
+outputs: ["Vue 3.4 + TypeScript scaffolding at view/{CTX}/{NNN}/{variant}/index.vue, Pinia store, controller, service binding"]
+depends_on: [uk-design, uk-code-domain, uk-review]
 ---
 
 # uk-code-html — Vue/TS Scaffolding

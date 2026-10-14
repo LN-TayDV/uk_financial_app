@@ -9,6 +9,11 @@ description: >-
   §2 — that material is canonical at uk-design; the body files in this
   directory hold the deep-dive reference and the validator.
 version: 1.0
+domain: SHARED
+status: POINTER
+inputs: [Domain SoT from step-2, uk-design body files]
+outputs: [SPEC.md per screen, validation report from validate-specs.cjs]
+depends_on: [uk-business, uk-domain, uk-design]
 ---
 
 # step-3 — SPEC authoring + validation
