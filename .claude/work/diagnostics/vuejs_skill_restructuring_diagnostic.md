@@ -1,8 +1,13 @@
 # Vue.js Skill Restructuring — Phase I Diagnostic
 
-> **Status:** PHASE I DELIVERABLE (read-only investigation complete).
-> **Gate:** AWAITING USER APPROVAL before any modification (per Phase I §12).
+> **Status:** PHASE I IMPLEMENTATION COMPLETE (Batches 1-5 all committed).
 > **Date:** 2026-10-14
+> **Implementation commits:**
+> - Batch 1: `1c15163c` — add domain/status/inputs/outputs/depends_on to 15 SKILL.md frontmatters
+> - Batch 2: `6af8ede1` — create uk-classify skill (domain classifier)
+> - Batch 3: `c15355e9` — surface domain classification in INDEX.md
+> - Batch 4: `a35716a2` — rename uk-code-{domain,html} → uk-code-vue-{domain,screen}; archive step-4
+> - Batch 5: `29cb876f` — consolidate uk-domain → uk-business; supersede uk-research → step-1
 > **Companion:** `.claude/work/diagnostics/claude_code_operational_diagnostic.md`
 > (operating-system migration; different scope)
 
