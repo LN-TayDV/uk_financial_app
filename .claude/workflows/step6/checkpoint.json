@@ -1,35 +1,40 @@
 {
-    "skillVersion":  "1.0",
-    "lastUpdated":  "2026-10-14T08:22:55Z",
-    "phase":  "6.8",
-    "status":  "IN_PROGRESS",
-    "phaseCompletions":  {
-                             "6.1":  true,
-                             "6.2":  true,
-                             "6.3":  true,
-                             "6.4":  true,
-                             "6.5":  true,
-                             "6.6":  true,
-                             "6.7":  true,
-                             "6.8":  true
-                         },
-    "artifactsFound":  41,
-    "artifactsRead":  23,
-    "metricsRegistered":  6,
-    "formulasRegistered":  3,
-    "historicalObservations":  250,
-    "verificationsRun":  1,
-    "gapsRemaining":  [
-                          "fcffsimpleginzu.xlsx not extracted",
-                          "step-3 SKILL.md is placeholder",
-                          "step-4 audit FAIL (65 P0)",
-                          "4 Damodaran files missing"
-                      ],
-    "blockers":  [
-
-                 ],
-    "nextSteps":  [
-
-                  ],
-    "sourceStateHash":  ""
+    "skillVersion": "1.0",
+    "lastUpdated": "2026-10-14T10:30:00Z",
+    "phase": "6.8",
+    "status": "DONE",
+    "phaseCompletions": {
+        "6.1": true,
+        "6.2": true,
+        "6.3": true,
+        "6.4": true,
+        "6.5": true,
+        "6.6": true,
+        "6.7": true,
+        "6.8": true
+    },
+    "artifactsFound": 37,
+    "artifactsRead": 37,
+    "metricsRegistered": 43,
+    "formulasRegistered": 25,
+    "historicalObservations": 250,
+    "verificationsRun": 1,
+    "gapsRemaining": [
+        "fcffsimpleginzu.xlsx not extracted (730 formulas missing)",
+        "4 Damodaran files missing from corpus (names unknown)",
+        "Verification pipeline ready but blocked by user-input requirement (EBIT, Tax Rate, D&A, NWC, CapEx per company)",
+        "Historical data is snapshot (2026) — no time dimension yet",
+        "Vietnam-specific metrics gap (VND/USD, Vietnam corporate tax)"
+    ],
+    "blockers": [
+        "Most downstream verifications require company-specific financial data (user input) — verification pipeline is ready, execution blocked by input availability"
+    ],
+    "nextSteps": [
+        "Extract fcffsimpleginzu.xlsx from Damodaran website",
+        "Execute Phase 6.5 verification for FCFF/TV/EV chain",
+        "Build Vue KnowledgeProvider (src/services/fkb.ts) from phase6_6_data_access_spec.md",
+        "Add Vietnam-specific metrics via uk-business research",
+        "Fix Step-3 SPEC.md placeholder for TSX data explorer screens"
+    ],
+    "sourceStateHash": "9ea3db97cd7614a5d9da686e79fe04f9236626b4c3f302811c05d99a4233b52b"
 }

@@ -1,349 +1,1696 @@
 [
-    {
-        "metricId":  "MTX-RISK-001",
-        "canonicalName":  "Risk-Free Rate (Rf)",
-        "aliases":  [
-                        "Rf",
-                        "Risk Free Rate"
-                    ],
-        "definition":  "Yield to maturity of 10-year government bond, used as the risk-free rate in CAPM and WACC calculations.",
-        "unit":  "PERCENT",
-        "valueType":  "PERCENT",
-        "dataFrequency":  "ON_DEMAND",
-        "geographicScope":  "GLOBAL",
-        "industryScope":  "ALL",
-        "measuredEntity":  "MARKET",
-        "calculationMethod":  "INPUT",
-        "references":  [
-                           {
-                               "sourceFile":  "wacccalc.json",
-                               "sourceSheet":  "Inputs",
-                               "sourceCell":  "B37",
-                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/capstru.xlsx"
-                           }
-                       ],
-        "verificationStatus":  "VERIFIED",
-        "usageConstraints":  [
-                                 "Currency-specific: must match the currency of the cash flows being discounted. For USD denominated cash flows, use US T-bond yield; for EUR, use German Bund yield, etc."
-                             ],
-        "relatedMetrics":  {
-                               "dependsOn":  [
-
-                                             ],
-                               "dependedOn":  [
-
-                                              ]
-                           },
-        "step1FormulaId":  "",
-        "step2DomainConcept":  "",
-        "evidence":  {
-                         "source":  "Damodaran Excel - wacccalc.xls, capstru.xlsx",
-                         "excerpt":  "Source: wacccalc.xls, capstru.xlsx, all DCF files\nCell: Typically R22 in cost of capital sheets\nDefault: 10-year US Treasury Bond yield (January 2026: ~4.18%)\nFormula: Rf = YTM of 10-year government bond",
-                         "confidence":  "HIGH"
-                     }
+  {
+    "metricId": "MTX-RISK-001",
+    "canonicalName": "Risk-Free Rate (Rf)",
+    "aliases": [
+      "Rf",
+      "Risk Free Rate"
+    ],
+    "definition": "Yield to maturity of 10-year government bond, used as the risk-free rate in CAPM and WACC calculations.",
+    "unit": "PERCENT",
+    "valueType": "PERCENT",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "MARKET",
+    "calculationMethod": "INPUT",
+    "references": [
+      {
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "Inputs",
+        "sourceCell": "B37",
+        "url": "https://pages.stern.nyu.edu/~adamodar/pc/capstru.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Currency-specific: must match the currency of the cash flows being discounted. For USD denominated cash flows, use US T-bond yield; for EUR, use German Bund yield, etc."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": []
     },
-    {
-        "metricId":  "MTX-RISK-002",
-        "canonicalName":  "Equity Risk Premium (ERP)",
-        "aliases":  [
-                        "ERP",
-                        "Equity Risk Premium"
-                    ],
-        "definition":  "The excess return expected from investing in the stock market over the risk-free rate.",
-        "unit":  "PERCENT",
-        "valueType":  "PERCENT",
-        "dataFrequency":  "ON_DEMAND",
-        "geographicScope":  "GLOBAL",
-        "industryScope":  "ALL",
-        "measuredEntity":  "MARKET",
-        "calculationMethod":  "INPUT",
-        "references":  [
-                           {
-                               "sourceFile":  "capstru.json",
-                               "sourceSheet":  "Inputs",
-                               "sourceCell":  "B38",
-                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/capstru.xlsx"
-                           }
-                       ],
-        "verificationStatus":  "VERIFIED",
-        "usageConstraints":  [
-                                 "Can be estimated via historical, implied, survey, or country-adjusted approaches. Country Risk Premium = ERP × Country_Risk_Multiplier or using default spread adjusted by relative stock market volatility."
-                             ],
-        "relatedMetrics":  {
-                               "dependsOn":  [
-
-                                             ],
-                               "dependedOn":  [
-
-                                              ]
-                           },
-        "step1FormulaId":  "",
-        "step2DomainConcept":  "",
-        "evidence":  {
-                         "source":  "Damodaran Excel - wacccalc.xls, capstru.xlsx",
-                         "excerpt":  "Source: wacccalc.xls, capstru.xlsx, all DCF files\nCell: R25 in cost of capital sheets\nDefault: 4.23% (mature market, January 2026)\nFormula Options:\n  a) Historical approach: E(Rm) - Rf from historical returns\n  b) Implied approach (implprem.xls): Solve for ERP such that: Index_Value = Σ(Dividends_t + Growth_t) / (1 + Rf + ERP)^t\n  c) Survey approach: Institutional investor surveys\n  d) Country-adjusted: ERP × Country_Risk_Multiplier",
-                         "confidence":  "HIGH"
-                     }
-    },
-    {
-        "metricId":  "MTX-RISK-003",
-        "canonicalName":  "Beta (β)",
-        "aliases":  [
-                        "Beta",
-                        "β"
-                    ],
-        "definition":  "Measure of stock\u0027s volatility relative to market. β = Cov(Ri, Rm) / Var(Rm), where Ri = stock returns, Rm = market returns.",
-        "unit":  "RATIO",
-        "valueType":  "RATIO",
-        "dataFrequency":  "ON_DEMAND",
-        "geographicScope":  "GLOBAL",
-        "industryScope":  "ALL",
-        "measuredEntity":  "SECURITY",
-        "calculationMethod":  "INPUT",
-        "references":  [
-                           {
-                               "sourceFile":  "risk.json",
-                               "sourceSheet":  "TBD",
-                               "sourceCell":  "TBD",
-                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/risk.xls"
-                           }
-                       ],
-        "verificationStatus":  "VERIFIED",
-        "usageConstraints":  [
-                                 "Can be historical (regression-based), unlevered (removing debt effect), or levered (adding debt effect). Industry-specific betas available from fcffginzu.xlsx."
-                             ],
-        "relatedMetrics":  {
-                               "dependsOn":  [
-
-                                             ],
-                               "dependedOn":  [
-
-                                              ]
-                           },
-        "step1FormulaId":  "",
-        "step2DomainConcept":  "",
-        "evidence":  {
-                         "source":  "Damodaran Excel - levbeta.xls, wacccalc.xls, risk.xls",
-                         "excerpt":  "Source: levbeta.xls, wacccalc.xls, risk.xls\nCell: R2 (levbeta), R20 (wacccalc), computed in risk.xls\nDefinition: Measure of stock\u0027s volatility relative to market\nHistorical Beta (risk.xls):\n  - Regression of stock returns vs market returns\n  - Uses monthly or weekly data over 5+ years\n  - Data: 53 years available (1928-2026, S\u0026P 500)\nUnlevered Beta (βU):\n  βU = βL / (1 + D/E × (1-t))\n  Removes effect of capital structure to get pure business risk\nLevered Beta (βL):\n  βL = βU × (1 + D/E × (1-t))\n  Adjusts for company\u0027s actual capital structure",
-                         "confidence":  "HIGH"
-                     }
-    },
-    {
-        "metricId":  "MTX-RISK-004",
-        "canonicalName":  "Cost of Equity (Ke)",
-        "aliases":  [
-                        "Ke",
-                        "Cost of Equity"
-                    ],
-        "definition":  "Return required by equity investors, calculated via CAPM: Ke = Rf + βL × ERP",
-        "unit":  "PERCENT",
-        "valueType":  "PERCENT",
-        "dataFrequency":  "ON_DEMAND",
-        "geographicScope":  "GLOBAL",
-        "industryScope":  "ALL",
-        "measuredEntity":  "COMPANY",
-        "calculationMethod":  "FORMULA",
-        "references":  [
-                           {
-                               "sourceFile":  "wacccalc.json",
-                               "sourceSheet":  "TBD",
-                               "sourceCell":  "TBD",
-                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/wacccalc.xls"
-                           }
-                       ],
-        "verificationStatus":  "VERIFIED",
-        "usageConstraints":  [
-                                 "Uses levered beta (βL) in CAPM. For multi-business companies, weighted average of business betas by revenue."
-                             ],
-        "relatedMetrics":  {
-                               "dependsOn":  [
-                                                 "MTX-RISK-001",
-                                                 "MTX-RISK-002",
-                                                 "MTX-RISK-003"
-                                             ],
-                               "dependedOn":  [
-
-                                              ]
-                           },
-        "step1FormulaId":  "",
-        "step2DomainConcept":  "",
-        "evidence":  {
-                         "source":  "Damodaran Excel - wacccalc.xls, all DCF files",
-                         "excerpt":  "Source: wacccalc.xls, all DCF files\nFormula: Ke = Rf + βL × ERP\nExample: Rf=4.18%, β=1.02, ERP=4.23%\nKe = 4.18% + 1.02 × 4.23% = 8.5%",
-                         "confidence":  "HIGH"
-                     }
-    },
-    {
-        "metricId":  "MTX-RISK-005",
-        "canonicalName":  "Pre-Tax Cost of Debt (Kd)",
-        "aliases":  [
-                        "Kd",
-                        "Pre-Tax Cost of Debt"
-                    ],
-        "definition":  "Kd = Rf + Default_Spread(Rating) + Country_Spread",
-        "unit":  "PERCENT",
-        "valueType":  "PERCENT",
-        "dataFrequency":  "ON_DEMAND",
-        "geographicScope":  "GLOBAL",
-        "industryScope":  "ALL",
-        "measuredEntity":  "COMPANY",
-        "calculationMethod":  "FORMULA",
-        "references":  [
-                           {
-                               "sourceFile":  "wacccalc.json",
-                               "sourceSheet":  "TBD",
-                               "sourceCell":  "TBD",
-                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/wacccalc.xls"
-                           }
-                       ],
-        "verificationStatus":  "VERIFIED",
-        "usageConstraints":  [
-                                 "Requires determining the company\u0027s synthetic rating via interest coverage ratio (ICR). Default spread lookup from rating table."
-                             ],
-        "relatedMetrics":  {
-                               "dependsOn":  [
-                                                 "MTX-RISK-001"
-                                             ],
-                               "dependedOn":  [
-
-                                              ]
-                           },
-        "step1FormulaId":  "",
-        "step2DomainConcept":  "",
-        "evidence":  {
-                         "source":  "Damodaran Excel - wacccalc.xls, ratings.xls, capstru.xlsx",
-                         "excerpt":  "Source: wacccalc.xls, ratings.xls, capstru.xlsx\nFormula: Kd = Rf + Default_Spread(Rating) + Country_Spread\nRating Lookup (from Synthetic Rating tables):\n  AAA: ICR \u003e8.5, spread=0.004 (40 bps)\n  AA:  ICR \u003e6.5, spread=0.0055 (55 bps)\n  A+:  ICR \u003e5.5, spread=0.007 (70 bps)\n  A:   ICR \u003e4.25,spread=0.0078 (78 bps)\n  A-:  ICR \u003e3.0, spread=0.0089 (89 bps)\n  BBB: ICR \u003e2.5, spread=0.0111 (111 bps)\n  BB+: ICR \u003e2.25,spread=0.0138 (138 bps)\n  BB:  ICR \u003e2.0, spread=0.0184 (184 bps)\n  B+:  ICR \u003e1.75,spread=0.0275 (275 bps)\n  B:   ICR \u003e1.5, spread=0.0321 (321 bps)\n  B-:  ICR \u003e1.25,spread=0.0509 (509 bps)\n  CCC: ICR \u003e0.8, spread=0.0885 (885 bps)\n  D:   ICR ≤0.2, spread=0.19 (1900 bps)\nSynthetic Rating Computation:\n  ICR = EBIT / Interest Expense\n  Example: EBIT=7040, Interest=486 → ICR=14.49 → Rating=AAA\n  Kd = 4.18% + 0.4% + 0.23% (country) = 4.81%",
-                         "confidence":  "HIGH"
-                     }
-    },
-    {
-        "metricId":  "MTX-RISK-006",
-        "canonicalName":  "Weighted Average Cost of Capital (WACC)",
-        "aliases":  [
-                        "WACC",
-                        "Weighted Average Cost of Capital"
-                    ],
-        "definition":  "WACC = We × Ke + Wd × Kd × (1-t)",
-        "unit":  "PERCENT",
-        "valueType":  "PERCENT",
-        "dataFrequency":  "ON_DEMAND",
-        "geographicScope":  "GLOBAL",
-        "industryScope":  "ALL",
-        "measuredEntity":  "COMPANY",
-        "calculationMethod":  "FORMULA",
-        "references":  [
-                           {
-                               "sourceFile":  "wacccalc.json",
-                               "sourceSheet":  "TBD",
-                               "sourceCell":  "TBD",
-                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/wacccalc.xls"
-                           }
-                       ],
-        "verificationStatus":  "VERIFIED",
-        "usageConstraints":  [
-                                 "WACC \u003e Growth Rate (g \u003c WACC for Gordon Growth to work). Use marginal tax rate (not effective rate). Re-estimate WACC for each forecast period if capital structure changes."
-                             ],
-        "relatedMetrics":  {
-                               "dependsOn":  [
-                                                 "MTX-RISK-004",
-                                                 "MTX-RISK-005"
-                                             ],
-                               "dependedOn":  [
-
-                                              ]
-                           },
-        "step1FormulaId":  "",
-        "step2DomainConcept":  "",
-        "evidence":  {
-                         "source":  "Damodaran Excel - wacccalc.xls, fcffginzu.xlsx, all DCF files",
-                         "excerpt":  "Source: wacccalc.xls, fcffginzu.xlsx, all DCF files\nFormula: WACC = We × Ke + Wd × Kd × (1-t)\nCapital Weights:\n  We = MV_Equity / (MV_Equity + MV_Debt + MV_Preferred)\n  Wd = MV_Debt / Total_Capital\n  Wp = MV_Preferred / Total_Capital\n  Constraint: We + Wd + Wp = 1.0\nMarket Value of Equity:\n  MV_Equity = Stock_Price × Shares_Outstanding\nMarket Value of Debt (PV approach):\n  MV_Debt = Σ Interest_t / (1+Kd)^t + Principal / (1+Kd)^n\nExample (wacccalc.xls, Facebook):\n  MV_Equity = 90334.71\n  MV_Debt = 2186.75\n  We = 97.6%, Wd = 2.4%\n  Ke = 10.43%, Kd(1-t) = 2.1%\n  WACC = 97.6%×10.43% + 2.4%×2.1% = 10.23%",
-                         "confidence":  "HIGH"
-                     }
-    },
-    {
-        "usageConstraints":  [
-                                 "Specific to each country; values vary by country and over time."
-                             ],
-        "geographicScope":  "GLOBAL",
-        "dataFrequency":  "ON_DEMAND",
-        "definition":  "The additional risk premium required for investing in a specific country over the mature market equity risk premium, reflecting the country\u0027s default risk and market volatility.",
-        "references":  [
-                           {
-                               "sourceFile":  "reference_data_damodaran.json",
-                               "url":  "https://pages.stern.nyu.edu/~adamodar/",
-                               "sourceCell":  "TBD",
-                               "sourceSheet":  "countries"
-                           }
-                       ],
-        "unit":  "PERCENT",
-        "valueType":  "PERCENT",
-        "relatedMetrics":  {
-                               "dependedOn":  [
-                                                  "MTX-RISK-005"
-                                              ],
-                               "dependsOn":  [
-                                                 "MTX-RISK-002"
-                                             ]
-                           },
-        "step1FormulaId":  "",
-        "calculationMethod":  "INPUT",
-        "measuredEntity":  "COUNTRY",
-        "step2DomainConcept":  "",
-        "aliases":  [
-                        "CRP",
-                        "Country Risk Premium"
-                    ],
-        "evidence":  {
-                         "excerpt":  "Country Risk Premium (CRP) values for each country",
-                         "confidence":  "HIGH",
-                         "source":  "Damodaran Excel - reference_data_damodaran.json"
-                     },
-        "verificationStatus":  "VERIFIED",
-        "canonicalName":  "Country Risk Premium (CRP)",
-        "industryScope":  "ALL",
-        "metricId":  "MTX-RISK-007"
-    },
-    {
-        "usageConstraints":  [
-                                 "Specific to each industry; values are unlevered betas used as starting point for Hamada re-levering."
-                             ],
-        "geographicScope":  "GLOBAL",
-        "dataFrequency":  "ON_DEMAND",
-        "definition":  "The unlevered beta of an industry, representing the business risk of the industry without the effect of debt.",
-        "references":  [
-                           {
-                               "sourceFile":  "reference_data_damodaran.json",
-                               "url":  "https://pages.stern.nyu.edu/~adamodar/",
-                               "sourceCell":  "TBD",
-                               "sourceSheet":  "industries"
-                           }
-                       ],
-        "unit":  "RATIO",
-        "valueType":  "RATIO",
-        "relatedMetrics":  {
-                               "dependedOn":  [
-                                                  "MTX-RISK-003"
-                                              ],
-                               "dependsOn":  [
-
-                                             ]
-                           },
-        "step1FormulaId":  "",
-        "calculationMethod":  "INPUT",
-        "measuredEntity":  "INDUSTRY",
-        "step2DomainConcept":  "",
-        "aliases":  [
-                        "Industry Beta",
-                        "Unlevered Beta"
-                    ],
-        "evidence":  {
-                         "excerpt":  "Industry unlevered beta (β_U) values for each industry",
-                         "confidence":  "HIGH",
-                         "source":  "Damodaran Excel - reference_data_damodaran.json"
-                     },
-        "verificationStatus":  "VERIFIED",
-        "canonicalName":  "Industry Unlevered Beta (β_U)",
-        "industryScope":  "ALL",
-        "metricId":  "MTX-RISK-008"
+    "step1FormulaId": "",
+    "step2DomainConcept": "",
+    "evidence": {
+      "source": "Damodaran Excel - wacccalc.xls, capstru.xlsx",
+      "excerpt": "Source: wacccalc.xls, capstru.xlsx, all DCF files\nCell: Typically R22 in cost of capital sheets\nDefault: 10-year US Treasury Bond yield (January 2026: ~4.18%)\nFormula: Rf = YTM of 10-year government bond",
+      "confidence": "HIGH"
     }
+  },
+  {
+    "metricId": "MTX-RISK-002",
+    "canonicalName": "Equity Risk Premium (ERP)",
+    "aliases": [
+      "ERP",
+      "Equity Risk Premium"
+    ],
+    "definition": "The excess return expected from investing in the stock market over the risk-free rate.",
+    "unit": "PERCENT",
+    "valueType": "PERCENT",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "MARKET",
+    "calculationMethod": "INPUT",
+    "references": [
+      {
+        "sourceFile": "capstru.json",
+        "sourceSheet": "Inputs",
+        "sourceCell": "B38",
+        "url": "https://pages.stern.nyu.edu/~adamodar/pc/capstru.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Can be estimated via historical, implied, survey, or country-adjusted approaches. Country Risk Premium = ERP Ã— Country_Risk_Multiplier or using default spread adjusted by relative stock market volatility."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "",
+    "evidence": {
+      "source": "Damodaran Excel - wacccalc.xls, capstru.xlsx",
+      "excerpt": "Source: wacccalc.xls, capstru.xlsx, all DCF files\nCell: R25 in cost of capital sheets\nDefault: 4.23% (mature market, January 2026)\nFormula Options:\n  a) Historical approach: E(Rm) - Rf from historical returns\n  b) Implied approach (implprem.xls): Solve for ERP such that: Index_Value = Î£(Dividends_t + Growth_t) / (1 + Rf + ERP)^t\n  c) Survey approach: Institutional investor surveys\n  d) Country-adjusted: ERP Ã— Country_Risk_Multiplier",
+      "confidence": "HIGH"
+    }
+  },
+  {
+    "metricId": "MTX-RISK-003",
+    "canonicalName": "Beta (Î²)",
+    "aliases": [
+      "Beta",
+      "Î²"
+    ],
+    "definition": "Measure of stock's volatility relative to market. Î² = Cov(Ri, Rm) / Var(Rm), where Ri = stock returns, Rm = market returns.",
+    "unit": "RATIO",
+    "valueType": "RATIO",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "SECURITY",
+    "calculationMethod": "INPUT",
+    "references": [
+      {
+        "sourceFile": "risk.json",
+        "sourceSheet": "TBD",
+        "sourceCell": "TBD",
+        "url": "https://pages.stern.nyu.edu/~adamodar/pc/risk.xls"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Can be historical (regression-based), unlevered (removing debt effect), or levered (adding debt effect). Industry-specific betas available from fcffginzu.xlsx."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "",
+    "evidence": {
+      "source": "Damodaran Excel - levbeta.xls, wacccalc.xls, risk.xls",
+      "excerpt": "Source: levbeta.xls, wacccalc.xls, risk.xls\nCell: R2 (levbeta), R20 (wacccalc), computed in risk.xls\nDefinition: Measure of stock's volatility relative to market\nHistorical Beta (risk.xls):\n  - Regression of stock returns vs market returns\n  - Uses monthly or weekly data over 5+ years\n  - Data: 53 years available (1928-2026, S&P 500)\nUnlevered Beta (Î²U):\n  Î²U = Î²L / (1 + D/E Ã— (1-t))\n  Removes effect of capital structure to get pure business risk\nLevered Beta (Î²L):\n  Î²L = Î²U Ã— (1 + D/E Ã— (1-t))\n  Adjusts for company's actual capital structure",
+      "confidence": "HIGH"
+    }
+  },
+  {
+    "metricId": "MTX-RISK-004",
+    "canonicalName": "Cost of Equity (Ke)",
+    "aliases": [
+      "Ke",
+      "Cost of Equity"
+    ],
+    "definition": "Return required by equity investors, calculated via CAPM: Ke = Rf + Î²L Ã— ERP",
+    "unit": "PERCENT",
+    "valueType": "PERCENT",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "COMPANY",
+    "calculationMethod": "FORMULA",
+    "references": [
+      {
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "TBD",
+        "sourceCell": "TBD",
+        "url": "https://pages.stern.nyu.edu/~adamodar/pc/wacccalc.xls"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Uses levered beta (Î²L) in CAPM. For multi-business companies, weighted average of business betas by revenue."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-001",
+        "MTX-RISK-002",
+        "MTX-RISK-003"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "",
+    "evidence": {
+      "source": "Damodaran Excel - wacccalc.xls, all DCF files",
+      "excerpt": "Source: wacccalc.xls, all DCF files\nFormula: Ke = Rf + Î²L Ã— ERP\nExample: Rf=4.18%, Î²=1.02, ERP=4.23%\nKe = 4.18% + 1.02 Ã— 4.23% = 8.5%",
+      "confidence": "HIGH"
+    }
+  },
+  {
+    "metricId": "MTX-RISK-005",
+    "canonicalName": "Pre-Tax Cost of Debt (Kd)",
+    "aliases": [
+      "Kd",
+      "Pre-Tax Cost of Debt"
+    ],
+    "definition": "Kd = Rf + Default_Spread(Rating) + Country_Spread",
+    "unit": "PERCENT",
+    "valueType": "PERCENT",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "COMPANY",
+    "calculationMethod": "FORMULA",
+    "references": [
+      {
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "TBD",
+        "sourceCell": "TBD",
+        "url": "https://pages.stern.nyu.edu/~adamodar/pc/wacccalc.xls"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Requires determining the company's synthetic rating via interest coverage ratio (ICR). Default spread lookup from rating table."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-001"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "",
+    "evidence": {
+      "source": "Damodaran Excel - wacccalc.xls, ratings.xls, capstru.xlsx",
+      "excerpt": "Source: wacccalc.xls, ratings.xls, capstru.xlsx\nFormula: Kd = Rf + Default_Spread(Rating) + Country_Spread\nRating Lookup (from Synthetic Rating tables):\n  AAA: ICR >8.5, spread=0.004 (40 bps)\n  AA:  ICR >6.5, spread=0.0055 (55 bps)\n  A+:  ICR >5.5, spread=0.007 (70 bps)\n  A:   ICR >4.25,spread=0.0078 (78 bps)\n  A-:  ICR >3.0, spread=0.0089 (89 bps)\n  BBB: ICR >2.5, spread=0.0111 (111 bps)\n  BB+: ICR >2.25,spread=0.0138 (138 bps)\n  BB:  ICR >2.0, spread=0.0184 (184 bps)\n  B+:  ICR >1.75,spread=0.0275 (275 bps)\n  B:   ICR >1.5, spread=0.0321 (321 bps)\n  B-:  ICR >1.25,spread=0.0509 (509 bps)\n  CCC: ICR >0.8, spread=0.0885 (885 bps)\n  D:   ICR â‰¤0.2, spread=0.19 (1900 bps)\nSynthetic Rating Computation:\n  ICR = EBIT / Interest Expense\n  Example: EBIT=7040, Interest=486 â†’ ICR=14.49 â†’ Rating=AAA\n  Kd = 4.18% + 0.4% + 0.23% (country) = 4.81%",
+      "confidence": "HIGH"
+    }
+  },
+  {
+    "metricId": "MTX-RISK-006",
+    "canonicalName": "Weighted Average Cost of Capital (WACC)",
+    "aliases": [
+      "WACC",
+      "Weighted Average Cost of Capital"
+    ],
+    "definition": "WACC = We Ã— Ke + Wd Ã— Kd Ã— (1-t)",
+    "unit": "PERCENT",
+    "valueType": "PERCENT",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "COMPANY",
+    "calculationMethod": "FORMULA",
+    "references": [
+      {
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "TBD",
+        "sourceCell": "TBD",
+        "url": "https://pages.stern.nyu.edu/~adamodar/pc/wacccalc.xls"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "WACC > Growth Rate (g < WACC for Gordon Growth to work). Use marginal tax rate (not effective rate). Re-estimate WACC for each forecast period if capital structure changes."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-004",
+        "MTX-RISK-005"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "",
+    "evidence": {
+      "source": "Damodaran Excel - wacccalc.xls, fcffginzu.xlsx, all DCF files",
+      "excerpt": "Source: wacccalc.xls, fcffginzu.xlsx, all DCF files\nFormula: WACC = We Ã— Ke + Wd Ã— Kd Ã— (1-t)\nCapital Weights:\n  We = MV_Equity / (MV_Equity + MV_Debt + MV_Preferred)\n  Wd = MV_Debt / Total_Capital\n  Wp = MV_Preferred / Total_Capital\n  Constraint: We + Wd + Wp = 1.0\nMarket Value of Equity:\n  MV_Equity = Stock_Price Ã— Shares_Outstanding\nMarket Value of Debt (PV approach):\n  MV_Debt = Î£ Interest_t / (1+Kd)^t + Principal / (1+Kd)^n\nExample (wacccalc.xls, Facebook):\n  MV_Equity = 90334.71\n  MV_Debt = 2186.75\n  We = 97.6%, Wd = 2.4%\n  Ke = 10.43%, Kd(1-t) = 2.1%\n  WACC = 97.6%Ã—10.43% + 2.4%Ã—2.1% = 10.23%",
+      "confidence": "HIGH"
+    }
+  },
+  {
+    "usageConstraints": [
+      "Specific to each country; values vary by country and over time."
+    ],
+    "geographicScope": "GLOBAL",
+    "dataFrequency": "ON_DEMAND",
+    "definition": "The additional risk premium required for investing in a specific country over the mature market equity risk premium, reflecting the country's default risk and market volatility.",
+    "references": [
+      {
+        "sourceFile": "reference_data_damodaran.json",
+        "url": "https://pages.stern.nyu.edu/~adamodar/",
+        "sourceCell": "TBD",
+        "sourceSheet": "countries"
+      }
+    ],
+    "unit": "PERCENT",
+    "valueType": "PERCENT",
+    "relatedMetrics": {
+      "dependedOn": [
+        "MTX-RISK-005"
+      ],
+      "dependsOn": [
+        "MTX-RISK-002"
+      ]
+    },
+    "step1FormulaId": "",
+    "calculationMethod": "INPUT",
+    "measuredEntity": "COUNTRY",
+    "step2DomainConcept": "",
+    "aliases": [
+      "CRP",
+      "Country Risk Premium"
+    ],
+    "evidence": {
+      "excerpt": "Country Risk Premium (CRP) values for each country",
+      "confidence": "HIGH",
+      "source": "Damodaran Excel - reference_data_damodaran.json"
+    },
+    "verificationStatus": "VERIFIED",
+    "canonicalName": "Country Risk Premium (CRP)",
+    "industryScope": "ALL",
+    "metricId": "MTX-RISK-007"
+  },
+  {
+    "usageConstraints": [
+      "Specific to each industry; values are unlevered betas used as starting point for Hamada re-levering."
+    ],
+    "geographicScope": "GLOBAL",
+    "dataFrequency": "ON_DEMAND",
+    "definition": "The unlevered beta of an industry, representing the business risk of the industry without the effect of debt.",
+    "references": [
+      {
+        "sourceFile": "reference_data_damodaran.json",
+        "url": "https://pages.stern.nyu.edu/~adamodar/",
+        "sourceCell": "TBD",
+        "sourceSheet": "industries"
+      }
+    ],
+    "unit": "RATIO",
+    "valueType": "RATIO",
+    "relatedMetrics": {
+      "dependedOn": [
+        "MTX-RISK-003"
+      ],
+      "dependsOn": []
+    },
+    "step1FormulaId": "",
+    "calculationMethod": "INPUT",
+    "measuredEntity": "INDUSTRY",
+    "step2DomainConcept": "",
+    "aliases": [
+      "Industry Beta",
+      "Unlevered Beta"
+    ],
+    "evidence": {
+      "excerpt": "Industry unlevered beta (Î²_U) values for each industry",
+      "confidence": "HIGH",
+      "source": "Damodaran Excel - reference_data_damodaran.json"
+    },
+    "verificationStatus": "VERIFIED",
+    "canonicalName": "Industry Unlevered Beta (Î²_U)",
+    "industryScope": "ALL",
+    "metricId": "MTX-RISK-008"
+  },
+  {
+    "metricId": "MTX-RISK-009",
+    "canonicalName": "After-Tax Cost of Debt (Kd_AT)",
+    "aliases": [
+      "Kd_AT",
+      "After-Tax Kd",
+      "Cost of Debt after Tax"
+    ],
+    "definition": "After-tax cost of debt = Pre-tax Kd x (1 - marginal tax rate). Interest tax shield reduces effective cost.",
+    "unit": "PERCENT",
+    "valueType": "PERCENT",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: Kd x (1 - t)",
+    "references": [
+      {
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "Cost of Capital worksheet",
+        "sourceCell": "B37,B40",
+        "url": "https://pages.stern.nyu.edu/~adamodar/"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Use marginal tax rate, not effective rate. Tax shield only applies if firm is profitable."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-005"
+      ],
+      "dependedOn": [
+        "MTX-RISK-010"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-RISK"
+  },
+  {
+    "metricId": "MTX-RISK-010",
+    "canonicalName": "Capital Structure Weights (W_e, W_d)",
+    "aliases": [
+      "Weight of Equity",
+      "Weight of Debt",
+      "D/E Ratio",
+      "Capital Weights"
+    ],
+    "definition": "Market-value weights: We = MV_E / (MV_E + MV_D), Wd = MV_D / (MV_E + MV_D). Constraint: We + Wd = 1.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "INPUT: MV_E and MV_D",
+    "references": [
+      {
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "Cost of Capital worksheet",
+        "sourceCell": "B62,B63",
+        "url": "https://pages.stern.nyu.edu/~adamodar/"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Use market values. Book value acceptable when book = market for debt."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-004",
+        "MTX-RISK-009"
+      ],
+      "dependedOn": [
+        "MTX-RISK-006"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-RISK"
+  },
+  {
+    "metricId": "MTX-RISK-011",
+    "canonicalName": "Interest Coverage Ratio (ICR)",
+    "aliases": [
+      "ICR",
+      "EBIT/Interest",
+      "Interest Coverage",
+      "Coverage Ratio"
+    ],
+    "definition": "ICR = EBIT / Interest Expense. Determines synthetic credit rating and cost of debt.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: EBIT / Interest",
+    "references": [
+      {
+        "sourceFile": "capstruo.json",
+        "sourceSheet": "Synthetic Rating",
+        "sourceCell": "varies",
+        "url": "https://pages.stern.nyu.edu/~adamodar/pc/capstru.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "ICR > 8.5 = AAA; ICR < 0.2 = D. Use operating EBIT, not net income."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-012"
+      ],
+      "dependedOn": [
+        "MTX-RISK-015"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-RISK"
+  },
+  {
+    "metricId": "MTX-RISK-012",
+    "canonicalName": "Market Value of Equity (MV_E)",
+    "aliases": [
+      "Market Cap",
+      "Equity Value",
+      "MV Equity",
+      "Market Capitalization"
+    ],
+    "definition": "MV_E = Stock Price x Shares Outstanding. Primary input for capital structure weights.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "DAILY",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "SECURITY",
+    "calculationMethod": "INPUT",
+    "references": [
+      {
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "Cost of Capital worksheet",
+        "sourceCell": "B62",
+        "url": "https://pages.stern.nyu.edu/~adamodar/"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Must match currency of cash flows. Use current market price."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-010",
+        "MTX-RISK-011"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-RISK"
+  },
+  {
+    "metricId": "MTX-CASH-001",
+    "canonicalName": "EBIT (Earnings Before Interest and Taxes)",
+    "aliases": [
+      "EBIT",
+      "Operating Income",
+      "Operating Profit",
+      "Earnings Before Interest"
+    ],
+    "definition": "Operating earnings before interest and taxes. EBIT = Revenue - COGS - Operating Expenses. Or: EBIT = Net Income + Interest + Taxes.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "INPUT or DERIVED",
+    "references": [
+      {
+        "sourceFile": "fcffgen.json",
+        "sourceSheet": "FCFF",
+        "sourceCell": "varies",
+        "url": "Source: all FCFF/FCFE/DCF files"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Use normalized EBIT for cyclical firms. R&D adjustment: add back R&D if capitalized."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": [
+        "MTX-CASH-002",
+        "MTX-CASH-003",
+        "MTX-CASH-004"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-CASH"
+  },
+  {
+    "metricId": "MTX-CASH-002",
+    "canonicalName": "NOPAT (Net Operating Profit After Tax)",
+    "aliases": [
+      "NOPAT",
+      "Net Operating Profit After Tax"
+    ],
+    "definition": "NOPAT = EBIT x (1 - marginal tax rate). After-tax operating income available to all capital providers.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: EBIT x (1 - t)",
+    "references": [
+      {
+        "sourceFile": "fcffgen.json",
+        "sourceSheet": "FCFF",
+        "sourceCell": "varies",
+        "url": "Source: fcffgen.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Use MARGINAL tax rate, not effective rate."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-001"
+      ],
+      "dependedOn": [
+        "MTX-CASH-005"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-CASH"
+  },
+  {
+    "metricId": "MTX-CASH-003",
+    "canonicalName": "Depreciation & Amortization (D&A)",
+    "aliases": [
+      "D&A",
+      "Depreciation",
+      "Amortization",
+      "Non-Cash Charge"
+    ],
+    "definition": "Non-cash charge for asset consumption. Straight-line, DDB, or MACRS depending on asset type.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "INPUT",
+    "references": [
+      {
+        "sourceFile": "fcffgen.json",
+        "sourceSheet": "FCFF",
+        "sourceCell": "varies",
+        "url": "Source: fcffgen.xlsx, financial statements"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Add back in FCFF. R&D amortization included if R&D is capitalized."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": [
+        "MTX-CASH-001",
+        "MTX-CASH-004"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-CASH"
+  },
+  {
+    "metricId": "MTX-CASH-004",
+    "canonicalName": "Capital Expenditures (CapEx)",
+    "aliases": [
+      "CapEx",
+      "Capital Expenditure",
+      "Capital Spending",
+      "Investment"
+    ],
+    "definition": "Cash spent on long-term assets. CapEx = Maintenance CapEx + Growth CapEx.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "INPUT",
+    "references": [
+      {
+        "sourceFile": "fcffgen.json",
+        "sourceSheet": "FCFF",
+        "sourceCell": "varies",
+        "url": "Source: cash flow statement"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "In FCFF: use CapEx including maintenance and growth components."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-003"
+      ],
+      "dependedOn": [
+        "MTX-CASH-005"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-CASH"
+  },
+  {
+    "metricId": "MTX-CASH-005",
+    "canonicalName": "Change in Net Working Capital (delta NWC)",
+    "aliases": [
+      "Delta NWC",
+      "NWC Change",
+      "Working Capital Change"
+    ],
+    "definition": "delta NWC = delta AR + delta Inventory - delta AP. Non-cash working capital change.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: delta(CA - CL)",
+    "references": [
+      {
+        "sourceFile": "fcffgen.json",
+        "sourceSheet": "FCFF",
+        "sourceCell": "varies",
+        "url": "Source: balance sheet"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Exclude cash and short-term debt from WC. Negative delta NWC = cash inflow."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-007",
+        "MTX-CASH-008",
+        "MTX-CASH-009"
+      ],
+      "dependedOn": [
+        "MTX-CASH-006"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-CASH"
+  },
+  {
+    "metricId": "MTX-CASH-006",
+    "canonicalName": "Free Cash Flow to Firm (FCFF)",
+    "aliases": [
+      "FCFF",
+      "Free Cash Flow to Firm",
+      "Unlevered FCF",
+      "Operating Cash Flow"
+    ],
+    "definition": "FCFF = NOPAT + D&A - delta NWC - CapEx. Cash available to all capital providers.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: EBITx(1-t) + D&A - deltaNWC - CapEx",
+    "references": [
+      {
+        "sourceFile": "fcffst.json",
+        "sourceSheet": "FCFF",
+        "sourceCell": "varies",
+        "url": "Source: all FCFF files"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Standard formula. Can also be: FCFF = FCFE + Net Interest x (1-t) + Net Borrowing."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-001",
+        "MTX-CASH-002",
+        "MTX-CASH-003",
+        "MTX-CASH-004",
+        "MTX-CASH-005"
+      ],
+      "dependedOn": [
+        "MTX-VAL-001",
+        "MTX-VAL-002"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-VAL"
+  },
+  {
+    "metricId": "MTX-CASH-007",
+    "canonicalName": "Free Cash Flow to Equity (FCFE)",
+    "aliases": [
+      "FCFE",
+      "Free Cash Flow to Equity",
+      "Levered FCF"
+    ],
+    "definition": "FCFE = FCFF - Net Borrowing + delta Debt. Cash available to equity holders after debt service.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: FCFF - Net Borrowing + delta Debt",
+    "references": [
+      {
+        "sourceFile": "fcfe2st.json",
+        "sourceSheet": "FCFE",
+        "sourceCell": "varies",
+        "url": "Source: fcfe2st.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Use when capital structure is complex. FCFE = FCFF - Interest(1-t) + Net Borrowing."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-006"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-VAL"
+  },
+  {
+    "metricId": "MTX-VAL-001",
+    "canonicalName": "Terminal Value (TV)",
+    "aliases": [
+      "TV",
+      "Terminal Value",
+      "Gordon Growth",
+      "Perpetuity Value"
+    ],
+    "definition": "TV = FCFF_n x (1+g) / (WACC - g). Gordon Growth model for perpetuity at end of forecast period.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: FCFF_n x (1+g) / (WACC - g)",
+    "references": [
+      {
+        "sourceFile": "fcfeginzu.json",
+        "sourceSheet": "Terminal Value",
+        "sourceCell": "varies",
+        "url": "Source: fcfeginzu.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "g < WACC for convergence. TV is the most sensitive input - a 1% change in g has large effect."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-006",
+        "MTX-RISK-006"
+      ],
+      "dependedOn": [
+        "MTX-VAL-002"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-VAL"
+  },
+  {
+    "metricId": "MTX-VAL-002",
+    "canonicalName": "Enterprise Value (EV)",
+    "aliases": [
+      "EV",
+      "Enterprise Value",
+      "Total Firm Value",
+      "DCF Value"
+    ],
+    "definition": "EV = Sum of PV(FCFF) + PV(TV). PV of all future cash flows to firm.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: Sum of PV(FCFF) + PV(TV)",
+    "references": [
+      {
+        "sourceFile": "fcfeginzu.json",
+        "sourceSheet": "Valuation",
+        "sourceCell": "varies",
+        "url": "Source: fcfeginzu.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "EV = MV_E + MV_D - Cash. Cross-check with sum of discounted FCFF."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-006",
+        "MTX-VAL-001",
+        "MTX-RISK-006"
+      ],
+      "dependedOn": [
+        "MTX-VAL-003"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-VAL"
+  },
+  {
+    "metricId": "MTX-VAL-003",
+    "canonicalName": "Equity Value",
+    "aliases": [
+      "Equity Value",
+      "Market Cap",
+      "Shareholders Value"
+    ],
+    "definition": "Equity Value = EV - MV_Debt + MV_Cash. Residual claim for equity holders after debt.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: EV - Net Debt",
+    "references": [
+      {
+        "sourceFile": "fcfeginzu.json",
+        "sourceSheet": "Valuation",
+        "sourceCell": "varies",
+        "url": "Source: fcfeginzu.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Must use market value of debt, not book value. Add back cash and subtract debt."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-VAL-002",
+        "MTX-RISK-012"
+      ],
+      "dependedOn": [
+        "MTX-VAL-004"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-VAL"
+  },
+  {
+    "metricId": "MTX-VAL-004",
+    "canonicalName": "Price per Share (DCF Target)",
+    "aliases": [
+      "Target Price",
+      "Intrinsic Value per Share",
+      "DCF Price",
+      "Fair Value"
+    ],
+    "definition": "Price = Equity Value / Shares Outstanding. Intrinsic stock price from DCF model.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "DAILY",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "SECURITY",
+    "calculationMethod": "FORMULA: Equity Value / Shares",
+    "references": [
+      {
+        "sourceFile": "fcfeginzu.json",
+        "sourceSheet": "Valuation",
+        "sourceCell": "varies",
+        "url": "Source: fcfeginzu.xlsx"
+      }
+    ],
+    "verificationStatus": "DERIVED",
+    "usageConstraints": [
+      "Compare with market price to assess over/undervaluation."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-VAL-003",
+        "MTX-RISK-012"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-VAL"
+  },
+  {
+    "metricId": "MTX-VAL-005",
+    "canonicalName": "Dividend Per Share (DPS)",
+    "aliases": [
+      "DPS",
+      "Dividend per Share",
+      "Annual Dividend"
+    ],
+    "definition": "DPS = EPS x Payout Ratio. Cash dividend distributed per share.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: EPS x Payout Ratio",
+    "references": [
+      {
+        "sourceFile": "ddmst.json",
+        "sourceSheet": "Dividend",
+        "sourceCell": "varies",
+        "url": "Source: ddmst.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "DPS <= EPS for sustainable payout. ROE x Retention = EPS growth."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-VAL-006"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-VAL"
+  },
+  {
+    "metricId": "MTX-VAL-006",
+    "canonicalName": "Gordon Growth Model Price (P_0)",
+    "aliases": [
+      "Gordon Price",
+      "DDM Price",
+      "Dividend Discount Price",
+      "P_0"
+    ],
+    "definition": "P_0 = D_1 / (K_e - g). Intrinsic value of stock under stable dividend growth.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "SECURITY",
+    "calculationMethod": "FORMULA: D_1 / (K_e - g)",
+    "references": [
+      {
+        "sourceFile": "ddmst.json",
+        "sourceSheet": "Valuation",
+        "sourceCell": "B44",
+        "url": "Source: ddmst.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "K_e > g for convergence. Sensitive to growth assumption."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-VAL-005",
+        "MTX-RISK-004"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-VAL"
+  },
+  {
+    "metricId": "MTX-EVA-001",
+    "canonicalName": "EVA (Economic Value Added)",
+    "aliases": [
+      "EVA",
+      "Economic Value Added",
+      "Residual Income",
+      "Economic Profit"
+    ],
+    "definition": "EVA = NOPAT - Capital x WACC. Economic profit after cost of all capital.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: NOPAT - WACC x Capital",
+    "references": [
+      {
+        "sourceFile": "fcffeva.json",
+        "sourceSheet": "EVA",
+        "sourceCell": "varies",
+        "url": "Source: fcffeva.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "EVA > 0: firm creates value. EVA < 0: firm destroys value."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-002",
+        "MTX-RISK-006"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-EVA"
+  },
+  {
+    "metricId": "MTX-EVA-002",
+    "canonicalName": "Spread (ROIC - WACC)",
+    "aliases": [
+      "ROIC Spread",
+      "Value Spread",
+      "Return Spread",
+      "EVA Spread"
+    ],
+    "definition": "Spread = ROIC - WACC. Excess return over cost of capital.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "PERCENT",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: ROIC - WACC",
+    "references": [
+      {
+        "sourceFile": "fcffeva.json",
+        "sourceSheet": "Spread",
+        "sourceCell": "varies",
+        "url": "Source: fcffeva.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Spread > 0 indicates value creation. Key driver of EVA growth."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-EVA-003",
+        "MTX-RISK-006"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-EVA"
+  },
+  {
+    "metricId": "MTX-EVA-003",
+    "canonicalName": "Return on Invested Capital (ROIC)",
+    "aliases": [
+      "ROIC",
+      "Return on Capital",
+      "NOPAT/IC",
+      "Return on Invested Capital"
+    ],
+    "definition": "ROIC = NOPAT / Invested Capital. Return generated per unit of capital invested.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "PERCENT",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: NOPAT / Invested Capital",
+    "references": [
+      {
+        "sourceFile": "fcffeva.json",
+        "sourceSheet": "ROIC",
+        "sourceCell": "varies",
+        "url": "Source: fcffeva.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "ROIC > WACC indicates competitive advantage. Use NOPAT, not net income."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-002"
+      ],
+      "dependedOn": [
+        "MTX-EVA-002"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-EVA"
+  },
+  {
+    "metricId": "MTX-EVA-004",
+    "canonicalName": "Invested Capital (IC)",
+    "aliases": [
+      "IC",
+      "Invested Capital",
+      "Capital Employed",
+      "Total Capital"
+    ],
+    "definition": "IC = Total Debt + Total Equity - Cash. Capital deployed in operations.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "INPUT or FORMULA: D + E - Cash",
+    "references": [
+      {
+        "sourceFile": "fcffeva.json",
+        "sourceSheet": "Invested Capital",
+        "sourceCell": "varies",
+        "url": "Source: fcffeva.xlsx, balance sheet"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Use book values as approximation for invested capital. Operating leases may be included."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-EVA-001",
+        "MTX-EVA-003"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-EVA"
+  },
+  {
+    "metricId": "MTX-CAP-001",
+    "canonicalName": "Debt-to-Equity Ratio (D/E)",
+    "aliases": [
+      "D/E",
+      "Debt/Equity",
+      "Leverage Ratio",
+      "Gearing"
+    ],
+    "definition": "D/E = MV_Debt / MV_Equity. Capital structure leverage measure.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: MV_Debt / MV_Equity",
+    "references": [
+      {
+        "sourceFile": "capstruo.json",
+        "sourceSheet": "Optimal CS",
+        "sourceCell": "varies",
+        "url": "https://pages.stern.nyu.edu/~adamodar/pc/capstru.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Use market values. Industry average D/E varies significantly."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-010",
+        "MTX-RISK-009"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-CAP"
+  },
+  {
+    "metricId": "MTX-CAP-002",
+    "canonicalName": "Hamada Unlevered Beta (beta_U)",
+    "aliases": [
+      "Unlevered Beta",
+      "Asset Beta",
+      "Beta_U",
+      "Business Risk"
+    ],
+    "definition": "beta_U = beta_L / (1 + D/E x (1-t)). Beta stripped of capital structure effect.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: beta_L / (1 + D/E x (1-t))",
+    "references": [
+      {
+        "sourceFile": "capstruo.json",
+        "sourceSheet": "Optimal CS",
+        "sourceCell": "C59",
+        "url": "Source: capstruo.xlsx, wacccalc.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Use for re-levering to target capital structure. Industry-specific beta_U in fcffginzu."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-003",
+        "MTX-CAP-001"
+      ],
+      "dependedOn": [
+        "MTX-CAP-003"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-CAP"
+  },
+  {
+    "metricId": "MTX-CAP-003",
+    "canonicalName": "Hamada Levered Beta (beta_L)",
+    "aliases": [
+      "Levered Beta",
+      "Equity Beta",
+      "Beta_L",
+      "Financial Risk"
+    ],
+    "definition": "beta_L = beta_U x (1 + D/E x (1-t)). Beta adjusted for company's capital structure.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: beta_U x (1 + D/E x (1-t))",
+    "references": [
+      {
+        "sourceFile": "capstruo.json",
+        "sourceSheet": "Optimal CS",
+        "sourceCell": "C59",
+        "url": "Source: capstruo.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Higher D/E -> higher beta_L -> higher K_e. Use market D/E, not book."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CAP-002",
+        "MTX-CAP-001",
+        "MTX-RISK-006"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-CAP"
+  },
+  {
+    "metricId": "MTX-MUL-001",
+    "canonicalName": "P/E Ratio (Price-to-Earnings)",
+    "aliases": [
+      "PE",
+      "P/E",
+      "Price-to-Earnings",
+      "Price Earnings",
+      "Multiple"
+    ],
+    "definition": "PE = Market Cap / EPS. Price relative to earnings per share.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "DAILY",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "SECURITY",
+    "calculationMethod": "FORMULA: Price / EPS",
+    "references": [
+      {
+        "sourceFile": "eqmult.json",
+        "sourceSheet": "PE",
+        "sourceCell": "varies",
+        "url": "Source: eqmult.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "PE = 15 means investors pay $15 per $1 of earnings. High PE = growth expectations."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-MUL-005"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-MUL"
+  },
+  {
+    "metricId": "MTX-MUL-002",
+    "canonicalName": "EV/EBITDA Multiple",
+    "aliases": [
+      "EV/EBITDA",
+      "Enterprise Value Multiple",
+      "EBITDA Multiple"
+    ],
+    "definition": "EV/EBITDA = Enterprise Value / EBITDA. Operating profitability multiple.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "DAILY",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: EV / EBITDA",
+    "references": [
+      {
+        "sourceFile": "eqmult.json",
+        "sourceSheet": "EV/EBITDA",
+        "sourceCell": "varies",
+        "url": "Source: eqmult.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "EV/EBITDA < 8 typically undervalued. Comparable across capital structures."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-VAL-002",
+        "MTX-MUL-003"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-MUL"
+  },
+  {
+    "metricId": "MTX-MUL-003",
+    "canonicalName": "EBITDA",
+    "aliases": [
+      "EBITDA",
+      "Operating EBITDA",
+      "Cash Earnings",
+      "Gross Cash Flow"
+    ],
+    "definition": "EBITDA = EBIT + D&A. Operating earnings before interest, taxes, D&A.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: EBIT + D&A",
+    "references": [
+      {
+        "sourceFile": "eqmult.json",
+        "sourceSheet": "EBITDA",
+        "sourceCell": "varies",
+        "url": "Source: eqmult.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Proxy for operating cash flow. Excludes working capital changes."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-001",
+        "MTX-CASH-003"
+      ],
+      "dependedOn": [
+        "MTX-MUL-002"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-MUL"
+  },
+  {
+    "metricId": "MTX-MUL-004",
+    "canonicalName": "P/B Ratio (Price-to-Book)",
+    "aliases": [
+      "PB",
+      "P/B",
+      "Price-to-Book",
+      "Market/Book",
+      "Book Value"
+    ],
+    "definition": "PB = Market Cap / Book Value of Equity. Price relative to accounting value.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "DAILY",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "SECURITY",
+    "calculationMethod": "FORMULA: Price / Book Value per Share",
+    "references": [
+      {
+        "sourceFile": "eqmult.json",
+        "sourceSheet": "PB",
+        "sourceCell": "varies",
+        "url": "Source: eqmult.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "PB < 1 may indicate undervaluation. High PB indicates intangibles/growth."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-MUL"
+  },
+  {
+    "metricId": "MTX-MUL-005",
+    "canonicalName": "EPS (Earnings Per Share)",
+    "aliases": [
+      "EPS",
+      "Earnings Per Share",
+      "Basic EPS",
+      "Diluted EPS"
+    ],
+    "definition": "EPS = Net Income / Shares Outstanding. Profit allocated per share.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "SECURITY",
+    "calculationMethod": "FORMULA: Net Income / Shares",
+    "references": [
+      {
+        "sourceFile": "ddmst.json",
+        "sourceSheet": "EPS",
+        "sourceCell": "varies",
+        "url": "Source: ddmst.xlsx, income statement"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Diluted EPS accounts for options/convertibles. Use for PE and DPS calculations."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": [
+        "MTX-MUL-001",
+        "MTX-MUL-004"
+      ]
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-MUL"
+  },
+  {
+    "metricId": "MTX-ADJ-001",
+    "canonicalName": "Normalized EBIT",
+    "aliases": [
+      "Normalized EBIT",
+      "Adjusted EBIT",
+      "Cyclical EBIT",
+      "Core EBIT"
+    ],
+    "definition": "Normalized EBIT adjusts for cyclicality: average of 5-year EBIT, or sector margin x Revenue.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "DERIVED: 5yr avg OR sector margin x Revenue",
+    "references": [
+      {
+        "sourceFile": "fcffneg.json",
+        "sourceSheet": "Normalized EBIT",
+        "sourceCell": "varies",
+        "url": "Source: fcffneg.xlsx"
+      }
+    ],
+    "verificationStatus": "PARTIALLY_VERIFIED",
+    "usageConstraints": [
+      "Use for firms with highly cyclical EBIT. Higher of historical avg vs sector margin approach."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-CASH-001"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-ADJ"
+  },
+  {
+    "metricId": "MTX-ADJ-002",
+    "canonicalName": "Normalized Net Income",
+    "aliases": [
+      "Normalized NI",
+      "Adjusted Net Income",
+      "Core Earnings",
+      "Normalized Earnings"
+    ],
+    "definition": "Normalized net income removes one-time items and cyclical effects.",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "VN",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "DERIVED: remove one-time items",
+    "references": [
+      {
+        "sourceFile": "fcffneg.json",
+        "sourceSheet": "Normalized NI",
+        "sourceCell": "varies",
+        "url": "Source: fcffneg.xlsx"
+      }
+    ],
+    "verificationStatus": "PARTIALLY_VERIFIED",
+    "usageConstraints": [
+      "Use for normalized EPS and ROE calculations."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-ADJ"
+  },
+  {
+    "metricId": "MTX-LBO-001",
+    "canonicalName": "LBO Equity IRR",
+    "aliases": [
+      "LBO IRR",
+      "Buyout IRR",
+      "Equity IRR",
+      "Sponsor IRR"
+    ],
+    "definition": "IRR of equity investment in LBO: solve for r where Exit EV - Remaining Debt = Initial Equity.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "PERCENT",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: IRR of equity cash flows",
+    "references": [
+      {
+        "sourceFile": "lboval.json",
+        "sourceSheet": "IRR",
+        "sourceCell": "varies",
+        "url": "Source: lboval.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Target: >15-20% for sponsor to achieve return. Sensitive to exit multiple and hold period."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-LBO"
+  },
+  {
+    "metricId": "MTX-LBO-002",
+    "canonicalName": "Black-Scholes Real Option Value",
+    "aliases": [
+      "BS Value",
+      "Real Option Value",
+      "Expansion Option",
+      "Abandonment Option"
+    ],
+    "definition": "Real option value using Black-Scholes: V = S x N(d1) - K x e^(-rT) x N(d2).",
+    "unit": "USD",
+    "valueType": "CURRENCY",
+    "dataFrequency": "ON_DEMAND",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "FIRM",
+    "calculationMethod": "FORMULA: BS Call Value",
+    "references": [
+      {
+        "sourceFile": "lboval.json",
+        "sourceSheet": "Option Value",
+        "sourceCell": "varies",
+        "url": "Source: lboval.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "d1 = (ln(S/K) + (r+sig^2/2)T) / (sig sqrt(T)). Use for timing, expansion, abandonment options."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-LBO"
+  },
+  {
+    "metricId": "MTX-MAC-001",
+    "canonicalName": "Sharpe Ratio",
+    "aliases": [
+      "Sharpe",
+      "Risk-Adjusted Return",
+      "Sharpe Ratio"
+    ],
+    "definition": "Sharpe = (R_p - R_f) / sigma_p. Risk-adjusted return per unit of total risk.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "PORTFOLIO",
+    "calculationMethod": "FORMULA: (Return - Rf) / StdDev",
+    "references": [
+      {
+        "sourceFile": "macrodur.json",
+        "sourceSheet": "Sharpe Ratio",
+        "sourceCell": "varies",
+        "url": "Source: macrodur.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Sharpe > 1 is good. > 2 is excellent. Negative = worse than risk-free."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [
+        "MTX-RISK-001"
+      ],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-MAC"
+  },
+  {
+    "metricId": "MTX-MAC-002",
+    "canonicalName": "Portfolio Variance",
+    "aliases": [
+      "Portfolio Variance",
+      "Portfolio Risk",
+      "Total Variance",
+      "Sigma^2"
+    ],
+    "definition": "sigma_p^2 = Sum_j Sum_k w_j w_k Cov(R_j, R_k). Total portfolio risk including diversification.",
+    "unit": "DIMENSIONLESS",
+    "valueType": "RATIO",
+    "dataFrequency": "ANNUAL",
+    "geographicScope": "GLOBAL",
+    "industryScope": "ALL",
+    "measuredEntity": "PORTFOLIO",
+    "calculationMethod": "FORMULA: w Prime x Sigma x w",
+    "references": [
+      {
+        "sourceFile": "macrodur.json",
+        "sourceSheet": "Portfolio Variance",
+        "sourceCell": "varies",
+        "url": "Source: macrodur.xlsx"
+      }
+    ],
+    "verificationStatus": "VERIFIED",
+    "usageConstraints": [
+      "Diversification reduces idiosyncratic risk. Market risk (beta) is non-diversifiable."
+    ],
+    "relatedMetrics": {
+      "dependsOn": [],
+      "dependedOn": []
+    },
+    "step1FormulaId": "",
+    "step2DomainConcept": "MTX-MAC"
+  }
 ]

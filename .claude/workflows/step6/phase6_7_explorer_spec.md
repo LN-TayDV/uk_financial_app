@@ -1,174 +1,319 @@
 # Phase 6.7 — Historical Data Explorer Specification
 
-This document specifies the Historical Data Explorer screen for the UK Financial App prototype.
+> **Status:** REDESIGNED 2026-10-14 — per user guidance: "dữ liệu lịch sử xứng đáng có bounded context riêng, màn hình riêng, có button thực thi"
+> **Phase gate:** ✅ Screen architecture defined
 
-## 1. Screen Overview
+---
 
-- **Screen Name**: Historical Data Explorer
-- **Purpose**: Allow users to browse, filter, and visualize historical financial metrics (e.g., Country Risk Premium, Industry Unlevered Beta) sourced from the Damodaran reference data.
-- **Location in App**: Accessible via navigation menu under "Analytics" → "Historical Data Explorer"
-- **Data Source**: 
-  - Primary: `KnowledgeProvider` service (specifically `getHistoricalObservations` method)
-  - Secondary: Metric registry for metric metadata (to display canonical names, units, etc.)
+## §1. DESIGN PRINCIPLE
 
-## 2. Data Requirements
+**User requirement (translated):** "Historical data, setting data, and data from financial website crawls — each deserves its own screen, its own execute button."
 
-The screen requires the following data from the KnowledgeProvider:
+Three data types = three distinct bounded contexts = three dedicated screens:
 
-### 2.1 Metrics
-- List of all metrics (to populate metric filter dropdown)
-- For each metric: `metricId`, `canonicalName`, `unit`, `dataFrequency`
+| Screen | BC | Data Source | Execute Action |
+|---|---|---|---|
+| **Historical Data Explorer** | DAT-HDE | Damodaran reference_data + workbook | "Refresh from Damodaran" |
+| **Reference Data Manager** | DAT-SET | Rating tables, country ERP, industry beta | "Import / Export" |
+| **Financial Crawl Manager** | DAT-CRAWL | Financial websites (VND exchange, stock prices, CPIs) | **"Execute Crawl"** button |
 
-### 2.2 Historical Observations
-- Array of `HistoricalObservation` objects, filterable by:
-  - `metricId` (optional)
-  - `geographicScope` (optional)
-  - `industryScope` (optional)
-  - `period` (optional)
-  - `effectiveDate` range (optional)
-- Each observation includes:
-  - `metricId`
-  - `value` (numeric)
-  - `unit`
-  - `dataFrequency`
-  - `period`
-  - `effectiveDate`
-  - `geographicScope`
-  - `industryScope`
-  - `measuredEntity`
-  - `sourceArtifact`, `sourceSheet`, `sourceCell`
-  - `methodologyVersion`
-  - `verificationStatus`
-  - `provenanceChain`
+These are **NOT** filter panels inside WACC/CFN screens. They are standalone screens with independent purpose.
 
-## 3. UI Components
+---
 
-### 3.1 Filter Panel (Collapsible Sidebar or Top Bar)
-- **Metric Filter**: Dropdown (multi-select optional) populated from metric registry, showing `canonicalName` (with `metricId` as value). Default: all metrics.
-- **Geographic Scope Filter**: Text input (with autocomplete from distinct values in data) or dropdown. Optional.
-- **Industry Scope Filter**: Text input (with autocomplete) or dropdown. Optional.
-- **Period Filter**: Dropdown (e.g., "2026", "2025", etc.) or text input. Optional.
-- **Date Range Filter**: Two date pickers (from/to) for `effectiveDate`. Optional.
-- **Apply Button**: Triggers data reload with selected filters.
-- **Reset Button**: Clears all filters.
+## §2. SCREEN 1 — DAT-HDE: Historical Data Explorer
 
-### 3.2 Data Table
-- Columns:
-  - Metric (canonicalName)
-  - Value (formatted according to unit and dataFrequency)
-  - Unit
-  - Period
-  - Effective Date
-  - Geographic Scope
-  - Industry Scope
-  - Measured Entity
-  - Source (artifact/sheet/cell)
-  - Verification Status (badge: VERIFIED/PENDING/FAILED)
-- Features:
-  - Sortable columns (click header)
-  - Pagination (configurable page size: 10, 25, 50, 100)
-  - Column visibility toggle (users can show/hide columns)
-  - Export to CSV button (exports current filtered data)
-  - Row selection (for potential drill-down, though not required in spec)
+### 2.1 Purpose
 
-### 3.3 Visualization Panel (Optional, for future enhancement)
-- If time permits, a chart area could show:
-  - Time series of a selected metric for a specific geographic/industry scope.
-  - Comparison of multiple metrics.
-- Chart types: Line chart (for temporal data), bar chart (for categorical comparisons).
-- This is marked as optional in this spec; the MVP focuses on the data table.
+Browse, search, and visualize Damodaran reference data (historical financial metrics). This is a **read-only explorer** — the data comes from the Damodaran corpus. The "execute" action is **Refresh from Damodaran** (download updated workbooks).
 
-### 3.4 Loading and Error States
-- Loading spinner while data is being fetched.
-- Error message if data fetch fails.
-- Empty state message when no data matches filters.
+### 2.2 Data Source
 
-## 4. Interactions
+```
+Primary:   phase6_3_historical_data_domain.json (250 observations)
+Secondary: metric_registry.json (43 metrics, for metadata)
+Tertiary:  reference_data_damodaran.json (raw source)
+```
 
-### 4.1 Initial Load
-- On mount, the component:
-  1. Fetches the list of metrics from `knowledgeProvider.getMetrics()`.
-  2. Fetches all historical observations (no filters) via `knowledgeProvider.getHistoricalObservations()`.
-  3. Populates the filter dropdowns with distinct values from the metrics and observations (for geographicScope, industryScope, period).
+### 2.3 UI Layout
 
-### 4.2 Filter Changes
-- When user changes any filter and clicks "Apply":
-  - The component calls `knowledgeProvider.getHistoricalObservations(filters)` where `filters` is an object containing the non-empty filter values.
-  - The table updates with the new data.
-  - The URL query parameters are updated to reflect the current filters (for shareability).
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ [🔄 Refresh from Damodaran]           Last updated: 2026-10-14  │
+│ [📊 Export CSV] [📊 Export JSON]                              │
+├──────────────────────┬──────────────────────────────────────────┤
+│ FILTERS              │ TABLE / CHART                            │
+│ ─────────────────── │ ─────────────────────────────────────────│
+│ 🔍 Search metric    │ Columns:                                │
+│                      │ [Metric] [Value] [Unit] [Period]        │
+│ 📂 Category          │ [Geo Scope] [Industry] [Source]         │
+│   ○ All             │ [Verification] [Last Update]             │
+│   ○ Risk & Cost     │                                          │
+│   ○ Cash Flows      │ ──────────────────────────────────────── │
+│   ○ Valuation       │ Sort: Value ↓ | Period ↑                │
+│   ○ EVA             │                                          │
+│   ○ Multiples       │ Row 1: ERP / Vietnam / 5.23% / 2026... │
+│   ○ LBO & M&A       │ Row 2: ERP / Thailand / 4.87% / 2026... │
+│                      │ Row 3: β_U / Banks / 0.72 / 2026...    │
+│ 🌏 Geographic        │                                          │
+│   [Dropdown]         │ ──────────────────────────────────────── │
+│                      │ [Chart] [Table] [Map]                    │
+│ 🏭 Industry          │ (Chart: bar/line when metric selected) │
+│   [Dropdown]         │                                          │
+│                      │                                          │
+│ 📅 Period            │                                          │
+│   [2026 ▼]          │                                          │
+│                      │                                          │
+│ ✅ Verification      │                                          │
+│   ☑ Verified only   │                                          │
+└──────────────────────┴──────────────────────────────────────────┘
+```
 
-### 4.3 Table Interactions
-- Clicking a column header sorts the table by that column (toggle ascending/descending).
-- Changing page size updates the pagination.
-- Clicking "Export CSV" downloads a CSV of the currently displayed data (respecting pagination? Typically exports all filtered data, not just current page—specify).
-- Hovering over a row highlights it; clicking a row could select it (for future actions).
+### 2.4 Actions
 
-### 4.4 Responsive Design
-- On desktop: filter panel visible alongside table (or in a sidebar that can be collapsed).
-- On mobile: filter panel collapses into a dropdown or modal; table takes full width.
+| Action | Description | Endpoint |
+|---|---|---|
+| **Refresh from Damodaran** | Re-download workbooks from Damodaran website, re-extract, update registry | `POST /api/fkb/refresh-datasource` |
+| Export CSV | Export filtered data to CSV | Client-side |
+| Export JSON | Export filtered data to JSON | Client-side |
+| Click Row | Expand to show full provenance chain | Inline expand |
+| Click "View Formula" | Navigate to FRM-001 with metric pre-selected | Router |
 
-## 5. Implementation Notes
+### 2.5 Component Architecture
 
-### 5.1 Vue.js Composition
-- Use Vue 3 Composition API.
-- Create a composable `useHistoricalDataExplorer` that encapsulates:
-  - State: metrics, observations, filters, loading, error.
-  - Methods: fetchMetrics, fetchObservations, applyFilters, resetFilters, exportCSV.
-- The view component (`HistoricalDataExplorer.vue`) uses this composable.
+```
+src/views/dat/hde/
+├── index.vue                    # HistoricalDataExplorer.vue
+├── HistoricalDataExplorer.vm.ts
+├── HistoricalDataExplorer.style.css
+└── components/
+    ├── FilterPanel.vue          # Left sidebar filters
+    ├── DataTable.vue           # Sortable/paginated table
+    ├── ProvenanceDrawer.vue    # Full provenance chain drawer
+    └── ChartPanel.vue          # Time-series chart (when metric selected)
+```
 
-### 5.2 Data Handling
-- Observations are deep-copied by the KnowledgeProvider to prevent mutation.
-- Format values for display:
-  - PERCENT: show as `x.xx%` (value already in percent? In our data, CRP is in percent, beta is ratio).
-  - RATIO: show as `x.xxxx`.
-  - Follow unit from observation.
-- Date formatting: use `YYYY-MM-DD` for effectiveDate.
+---
 
-### 5.3 Error Handling
-- If `getMetrics` fails, show error and disable metric filter.
-- If `getHistoricalObservations` fails, show error and empty table.
+## §3. SCREEN 2 — DAT-SET: Reference Data Manager
 
-### 5.4 Performance
-- Debounce filter input fields (for text inputs) to avoid excessive calls.
-- Consider caching observations if data is static (it is, for this MVP).
+### 3.1 Purpose
 
-## 6. Acceptance Criteria
+Manage **reference/setting data** — the lookup tables used by financial calculations:
+- Credit rating tables (ICR → rating → spread)
+- Country ERP (154 countries)
+- Industry unlevered betas (96 industries)
+- Rating spread tables (4 firm types)
 
-- [ ] User can filter observations by metric, geographic scope, industry scope, period, and date range.
-- [ ] Table displays all relevant observation fields with proper formatting.
-- [ ] Table is sortable by any column.
-- [ ] User can change page size and navigate pages.
-- [ ] User can export current filtered data to CSV.
-- [ ] Loading and error states are handled appropriately.
-- [ ] The screen is accessible (basic ARIA labels, keyboard navigable).
+This is a **CRUD screen** — view, import, export, and optionally override reference data.
 
-## 7. Open Questions / Future Work
+### 3.2 Data Source
 
-- Should we support saving filter presets?
-- Should we allow drilling down into a specific observation to see provenance details?
-- Should we add visualization (charts) as a secondary tab?
-- How to handle very large datasets (though current data is only 250 observations)?
+```
+Primary:   reference_data_damodaran.json
+Registry:  phase6_3_historical_data_domain.json (for classification)
+```
 
-## 8. References
+### 3.3 UI Layout
 
-- Data source: `reference_data_damodaran.json` (via KnowledgeProvider)
-- Metric registry: `metric_registry.json`
-- Formula registry: `phase6_4_formula_registry.json` (for context, though not directly used in this screen)
-- WACC verification: `VP-WACC-001.json` (example of verified calculation)
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Reference Data Manager                          [Import] [Export]│
+├─────────────────────────────────────────────────────────────────┤
+│ TABS: [Rating Tables] [Country ERP] [Industry Beta] [Ratings] │
+│ ────────────────────────────────────────────────────────────────│
+│ Rating Tables ─ Large Manufacturing                              │
+│ ────────────────────────────────────────────────────────────────│
+│ Rating │ ICR Lower │ ICR Upper │ Spread (bps) │ Updated       │
+│ AAA    │ 8.500     │ ∞         │ 40           │ 2026-01       │
+│ AA     │ 6.500     │ 8.500     │ 55           │ 2026-01       │
+│ A+     │ 5.500     │ 6.500     │ 70           │ 2026-01       │
+│ ...    │ ...       │ ...       │ ...          │ ...           │
+│ ────────────────────────────────────────────────────────────────│
+│ [Edit Row] [Add Row] [Delete Row]                               │
+│ ⚠ Changes affect WACC calculations. Verify after import.        │
+└─────────────────────────────────────────────────────────────────┘
+```
 
-## 9. Implementation Status
+### 3.4 Actions
 
-As of this specification, the following is already implemented:
-- KnowledgeProvider interface and DataSourceClass (`src/types/knowledge.ts`, `src/services/KnowledgeProvider.ts`)
-- Static JSON data copied to `src/assets/data/`
-- Metric registry (8 metrics)
-- Historical domain (250 observations)
-- Formula registry (3 formulas)
-- WACC pilot verification (1 test)
+| Action | Description | Endpoint |
+|---|---|---|
+| **Import CSV** | Import reference data from CSV (validate format) | `POST /api/fkb/import-reference` |
+| **Export CSV** | Export current reference data to CSV | `GET /api/fkb/export-reference?type=rating` |
+| **Edit Cell** | Inline edit of reference value (audit logged) | `PATCH /api/fkb/reference/{type}/{key}` |
+| **Reset to Damodaran** | Restore Damodaran default values | `POST /api/fkb/reset-reference/{type}` |
+| **Verify Impact** | Show which WACC/FCFF calculations use this value | `GET /api/fkb/reference-impact/{type}/{key}` |
 
-What remains for this screen:
-- Create the Vue.js component (`src/views/hde/HistoricalDataExplorer.vue` or similar)
-- Add route to router
-- Potentially add a nav item
+### 3.5 Component Architecture
 
-However, per the task constraints, if we cannot implement due to time or dependencies, we stop at the specification. Given that the data and provider are ready, a developer could implement this screen quickly using the spec.
+```
+src/views/dat/set/
+├── index.vue                    # ReferenceDataManager.vue
+├── ReferenceDataManager.vm.ts
+├── ReferenceDataManager.style.css
+└── components/
+    ├── ReferenceTabBar.vue      # Rating / Country / Industry tabs
+    ├── ReferenceDataTable.vue   # Inline-editable table
+    ├── ImportModal.vue          # CSV import with validation
+    └── ImpactAnalysis.vue       # Show affected calculations
+```
+
+---
+
+## §4. SCREEN 3 — DAT-CRAWL: Financial Data Crawl Manager
+
+### 4.1 Purpose
+
+Manage and **execute crawlers** that pull financial data from external websites (Vietnam stock prices, VND/USD exchange rates, CPI, interest rates, etc.). This is a **command execution screen** — the "Execute Crawl" button is the primary action.
+
+### 4.2 Data Source
+
+```
+Primary:   User-configured crawler definitions (stored in db)
+Registry:  metric_registry.json (for mapping crawled data to metrics)
+Result:    Crawled data stored in app database, linked to metric IDs
+```
+
+### 4.3 Crawler Definitions (from Step-1 knowledge)
+
+| Crawler ID | Target | Metrics Produced | Frequency |
+|---|---|---|---|
+| CRAWL-EXRATE | SBV, Vietcombank | MTX-FX-VND-001 (VND/USD rate) | Daily |
+| CRAWL-CPI | GSO Vietnam | MTX-MAC-CPI-001 (CPI) | Monthly |
+| CRAWL-INTRATE | SBV, Bloomberg | MTX-MAC-VNINT-001 (Vietnam interest) | Weekly |
+| CRAWL-STOCK | VNDirect, SSI | MTX-MUL-PRICE-VN-001 (stock price) | Daily |
+| CRAWL-BONDS | HNX, VBMA | MTX-RISK-VNGOV-001 (VN gov bond yield) | Daily |
+
+### 4.4 UI Layout
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Financial Data Crawl Manager                      [⚙ Settings]  │
+├─────────────────────────────────────────────────────────────────┤
+│ ┌─────────────────────────────────────────────────────────┐     │
+│ │ 🚀 Execute Crawl                        [All Sources ▼] │     │
+│ │ ───────────────────────────────────────────────────────│     │
+│ │ Selected: [☑ VND/USD Rate] [☑ Stock Price] [☐ CPI]    │     │
+│ │ [   Run Now   ]  Schedule: [Every day ▼] [⏰ 08:00]   │     │
+│ │ Auto-save to DB: [☑] Auto-verify: [☑]                 │     │
+│ └─────────────────────────────────────────────────────────┘     │
+│                                                                 │
+│ Recent Crawl Runs ─────────────────────────────────────────────│
+│ ID       │ Source          │ Status      │ Records │ Time      │
+│ CRW-042  │ VND/USD Rate   │ ✅ SUCCESS   │ 1       │ 2026-10-14│
+│ CRW-041  │ Stock Price    │ ✅ SUCCESS   │ 30      │ 2026-10-14│
+│ CRW-040  │ CPI            │ ⚠ WARNING   │ 1       │ 2026-10-14│
+│ CRW-039  │ VN Gov Bond    │ ❌ FAILED   │ 0       │ 2026-10-14│
+│                                                                 │
+│ Log Output ────────────────────────────────────────────────────│
+│ 2026-10-14 08:00:01 [INFO] Starting crawl: VND/USD Rate       │
+│ 2026-10-14 08:00:02 [INFO] Fetching https://sbv.gov.vn/...    │
+│ 2026-10-14 08:00:03 [INFO] Parsing HTML...                    │
+│ 2026-10-14 08:00:04 [SUCCESS] Rate: 24,850 VND/USD           │
+│                                                                 │
+│ Crawled Data Preview ──────────────────────────────────────────│
+│ metricId         │ value    │ period  │ effectiveDate │ status│
+│ MTX-FX-VND-001  │ 24850.00 │ FX2026Q4│ 2026-10-14   │ NEW   │
+│ MTX-FX-VND-001  │ 24845.00 │ FX2026Q3│ 2026-10-13   │ HIST  │
+│ MTX-STOCK-VN-001│ 124.50   │ 2026-10 │ 2026-10-14   │ NEW   │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### 4.5 Actions
+
+| Action | Description | Endpoint |
+|---|---|---|
+| **🚀 Run Now** | Execute selected crawlers immediately | `POST /api/crawl/execute` |
+| **Schedule** | Set cron schedule (daily/weekly/monthly) | `POST /api/crawl/schedule` |
+| **Stop** | Cancel in-progress crawl | `POST /api/crawl/{id}/stop` |
+| **View Log** | Show full crawl log | `GET /api/crawl/{id}/log` |
+| **Verify Data** | Cross-check crawled value vs expected range | `POST /api/crawl/{id}/verify` |
+| **Save to DB** | Persist crawled data as HistoricalObservation | `POST /api/crawl/{id}/save` |
+| **Settings** | Configure crawler URLs, selectors, auth | `GET /api/crawl/config` |
+
+### 4.6 Component Architecture
+
+```
+src/views/dat/crawl/
+├── index.vue                    # FinancialCrawlManager.vue
+├── FinancialCrawlManager.vm.ts
+├── FinancialCrawlManager.style.css
+└── components/
+    ├── CrawlCommandBar.vue      # Execute button, source selector, schedule
+    ├── CrawlRunTable.vue        # Recent runs with status
+    ├── CrawlLogViewer.vue       # Real-time log output
+    ├── CrawlDataPreview.vue     # Preview + save to DB
+    └── CrawlSettingsModal.vue   # Configure crawler definitions
+```
+
+---
+
+## §5. DATA SOURCE CLASSIFICATION (Phase 6.6 continuity)
+
+Each screen produces data with a specific DataSourceClass:
+
+| Screen | Data Produced | Class |
+|---|---|---|
+| DAT-HDE | Damodaran historical reference | `HISTORICAL_VERIFIED` |
+| DAT-HDE (refreshed) | Re-downloaded Damodaran data | `HISTORICAL_VERIFIED` |
+| DAT-SET | Manually imported reference data | `REFERENCE_VERIFIED` or `ASSUMPTION` |
+| DAT-SET (Damodaran default) | Damodaran lookup table | `REFERENCE_VERIFIED` |
+| DAT-CRAWL | Crawled from external website | `UNVERIFIED` until verified |
+| DAT-CRAWL (saved) | Verified crawl result | `HISTORICAL_VERIFIED` |
+
+---
+
+## §6. RELATIONSHIP TO EXISTING SCREENS
+
+### Existing screens that consume FKB data:
+
+| Consumer Screen | Uses | How |
+|---|---|---|
+| CFN-101 (WACC) | DAT-SET: rating tables | ICR → rating → Kd spread |
+| CFN-101 (WACC) | DAT-SET: country ERP | CRP per country |
+| CFN-101 (WACC) | DAT-SET: industry beta | β_U per industry |
+| CFN-004 (DCF) | DAT-HDE: historical ERP | ERP trend over time |
+| CFN-004 (DCF) | DAT-CRAWL: VND/USD | Exchange rate for currency conversion |
+| TSX-001 (Multi-period) | DAT-HDE: historical series | Chart time series |
+| FRM-001 (Formula Library) | All three | Context for formula inputs |
+
+### Navigation structure:
+
+```
+HOM-001 (Dashboard)
+  └── Analytics
+       ├── CFN (Corporate Finance)
+       │    ├── CFN-101 (WACC) ← consumes DAT-SET
+       │    ├── CFN-003 (DCF)  ← consumes DAT-HDE + DAT-CRAWL
+       │    └── CFN-004 (Valuation)
+       └── Data Management
+            ├── DAT-HDE (Historical Data Explorer)  ← NEW
+            ├── DAT-SET (Reference Data Manager)    ← NEW  
+            └── DAT-CRAWL (Crawl Manager)           ← NEW
+```
+
+---
+
+## §7. QUALITY GATE CHECKLIST
+
+- [ ] DAT-HDE: Screen spec written with filter/search/chart actions
+- [ ] DAT-HDE: "Refresh from Damodaran" action documented
+- [ ] DAT-SET: Screen spec written with CRUD + audit log
+- [ ] DAT-SET: Rating tables / Country ERP / Industry Beta tabs defined
+- [ ] DAT-CRAWL: Screen spec written with "Execute Crawl" as primary action
+- [ ] DAT-CRAWL: Crawler definitions documented (CRAWL-EXRATE, CRAWL-CPI, etc.)
+- [ ] All three screens have distinct bounded context identity
+- [ ] DataSourceClass mapping documented per screen
+- [ ] Consumer screens identified for each producer screen
+
+---
+
+## §8. OUT OF SCOPE (per user guidance)
+
+```
+❌ No UI implementation in this phase — only specification
+❌ No backend crawler code — only crawler definitions documented
+❌ No database schema — only data source classification
+❌ No real-time crawl execution — "Execute Crawl" is UI spec, not implementation
+```
