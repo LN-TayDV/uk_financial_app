@@ -91,3 +91,12 @@
 - `work/tasks/PROJECT_CURRENT_STATE.md` — 2026-09-27 snapshot, may be outdated
 - `screens/REGISTRY.md` — self-flags as STALE; runtime SoT is `uk.fn/fn.web/.../programs.json`
 - `knowledge/references/ui/old/SCREEN_DESIGN_LANGUAGE.md` — superseded by `LAW.md`
+
+---
+
+## 7. Diagnostics & reports (audit record)
+
+| Report | Status | Scope |
+|---|---|---|
+| [`work/diagnostics/claude_code_operational_diagnostic.md`](work/diagnostics/claude_code_operational_diagnostic.md) | DONE (2026-10-14) | Operating-system migration audit (Stages 1–6 all committed; protected dir verified unchanged) |
+| [`work/diagnostics/vuejs_skill_restructuring_diagnostic.md`](work/diagnostics/vuejs_skill_restructuring_diagnostic.md) | **PHASE I GATE — AWAITING APPROVAL** (2026-10-14) | Skill restructuring diagnostic for Vue.js + Domain A/B separation. Read before approving implementation. |
