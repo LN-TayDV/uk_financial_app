@@ -12,26 +12,26 @@
 
 | Doc ID | Title | Type | Number | Effective | Status | Location |
 |---|---|---|---|---|---|---|
-| DOC-TNDN-001 | Luật TNDN | Luật | 14/2008/QH12 | 2009-01-01 | SUPERSEDED | legal_docs/ |
-| DOC-TNDN-002 | Luật TNDN sửa đổi | Luật | 32/2014/QH13 | 2015-01-01 | ACTIVE | legal_docs/ |
-| DOC-TNDN-003 | VBHN_2015.pdf (văn bản hợp nhất) | VBHN | VBHN_2015 | 2016-01-01 | **SOURCE USED** | legal_docs/VBHN_2015.pdf |
+| DOC-TNDN-001 | Luật TNDN | Luật | 14/2008/QH12 | 2009-01-01 | SUPERSEDED | knowledge/references/legal/ |
+| DOC-TNDN-002 | Luật TNDN sửa đổi | Luật | 32/2014/QH13 | 2015-01-01 | ACTIVE | knowledge/references/legal/ |
+| DOC-TNDN-003 | VBHN_2015.pdf (văn bản hợp nhất) | VBHN | VBHN_2015 | 2016-01-01 | **SOURCE USED** | knowledge/references/legal/VBHN_2015.pdf |
 | DOC-TNCN-001 | Luật Thuế TNCN | Luật | 67/2014/QH13 | 2015-07-01 | ACTIVE | — |
 | DOC-TNCN-002 | Nghị định 65/2013/NĐ-CP | NĐ | 65/2013/NĐ-CP | 2013-09-15 | ACTIVE | — |
-| DOC-TNCN-003 | Thông tư 111/2013/TT-BTC | TT | 111/2013/TT-BTC | 2014-02-14 | **SOURCE USED** | legal_docs/tt-111_2013_TT-BTC.pdf |
-| DOC-TNCN-004 | Thông tư 151/2014/TT-BTC | TT | 151/2014/TT-BTC | 2014-12-08 | **SOURCE USED** | legal_docs/tt-151_2014_TT-BTC.pdf |
+| DOC-TNCN-003 | Thông tư 111/2013/TT-BTC | TT | 111/2013/TT-BTC | 2014-02-14 | **SOURCE USED** | knowledge/references/legal/tt-111_2013_TT-BTC.pdf |
+| DOC-TNCN-004 | Thông tư 151/2014/TT-BTC | TT | 151/2014/TT-BTC | 2014-12-08 | **SOURCE USED** | knowledge/references/legal/tt-151_2014_TT-BTC.pdf |
 | DOC-TNCN-005 | Nghị định 78/2024/NĐ-CP | NĐ | 78/2024/NĐ-CP | 2024-07 | ACTIVE | — |
 | DOC-VAT-001 | Luật Thuế GTGT | Luật | 26/2013/QH13 | 2014-01-01 | ACTIVE | — |
-| DOC-VAT-002 | Nghị định 91/2014/NĐ-CP | NĐ | 91/2014/NĐ-CP | 2014-08-01 | ACTIVE | legal_docs/ND91_2014.txt |
+| DOC-VAT-002 | Nghị định 91/2014/NĐ-CP | NĐ | 91/2014/NĐ-CP | 2014-08-01 | ACTIVE | knowledge/references/legal/ND91_2014.txt |
 
 ## 1b. Accounting Policy Documents
 
 | Doc ID | Title | Type | Number | Effective | Status | Location |
 |---|---|---|---|---|---|---|
-| DOC-VAS-001 | QĐ 149/2001/QĐ-TTg | QĐ | 149/2001 | 2003-01-01 | ACTIVE (VAS 01-20) | legal_docs/ |
+| DOC-VAS-001 | QĐ 149/2001/QĐ-TTg | QĐ | 149/2001 | 2003-01-01 | ACTIVE (VAS 01-20) | knowledge/references/legal/ |
 | DOC-VAS-002 | QĐ 234/2003/QĐ-TTg | QĐ | 234/2003 | 2004-01-01 | ACTIVE (VAS 21-29) | — |
-| DOC-VAS-003 | Thông tư 133/2016/TT-BTC | TT | 133/2016/TT-BTC | 2017-01-01 | **EXTRACTED** (17,551 lines, 955KB parsed text) | legal_docs/tt-133_2016_TT-BTC_full.pdf + parsed_tt-133_2016.txt |
+| DOC-VAS-003 | Thông tư 133/2016/TT-BTC | TT | 133/2016/TT-BTC | 2017-01-01 | **EXTRACTED** (17,551 lines, 955KB parsed text) | knowledge/references/legal/tt-133_2016_TT-BTC_full.pdf + parsed_tt-133_2016.txt |
 | DOC-VAS-004 | Thông tư 200/2014/TT-BTC | TT | 200/2014/TT-BTC | 2015-02-05 | SUPERSEDED | — |
-| DOC-IFRS-001 | Thông tư 99/2025/TT-BTC (IFRS) | TT | 99/2025/TT-BTC | 2026-01-01 | **EXTRACTED** (74 pages, 130,970 chars) — Công báo 1563+1564/2025 | legal_docs/tt-99_2025_TT-BTC.pdf + parsed_tt-99_2025.txt |
+| DOC-IFRS-001 | Thông tư 99/2025/TT-BTC (IFRS) | TT | 99/2025/TT-BTC | 2026-01-01 | **EXTRACTED** (74 pages, 130,970 chars) — Công báo 1563+1564/2025 | knowledge/references/legal/tt-99_2025_TT-BTC.pdf + parsed_tt-99_2025.txt |
 
 ---
 
@@ -117,7 +117,7 @@
 
 ## 4a. TNCN chứng khoán — TT 111/2013 Điều 11.b.2
 
-**File:** `legal_docs/tt-111_2013_TT-BTC.pdf` + `tt-151_2014_TT-BTC.pdf`
+**File:** `knowledge/references/legal/tt-111_2013_TT-BTC.pdf` + `tt-151_2014_TT-BTC.pdf`
 **OCR pages:** pp.64-65 (L2618-2624, L2686, L2690, L2702)
 
 **Key provisions extracted:**
@@ -142,7 +142,7 @@ Ví dụ 12 (pp.69-70):
 
 ## 4b. TNDN CIT — VBHN_2015.pdf Điều 10, 11, 13
 
-**File:** `legal_docs/VBHN_2015.pdf`
+**File:** `knowledge/references/legal/VBHN_2015.pdf`
 **Extracted text:** VBHN về Luật TNDN (văn bản hợp nhất đến 2016)
 
 **Điều 10 — Thuế suất:**
@@ -160,7 +160,7 @@ Ví dụ 12 (pp.69-70):
 
 ## 4c. Nghị định 91/2014/NĐ-CP — TNDN/VAT/Phúc lợi
 
-**File:** `legal_docs/ND91_2014.txt`
+**File:** `knowledge/references/legal/ND91_2014.txt`
 
 **Điều 1 — Chi phí được trừ:**
 - §4: Chi phúc lợi NLĐ ≤ 1 tháng lương BQ thực tế/năm

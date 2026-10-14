@@ -75,7 +75,7 @@ D-04 Merton Option        1 workbook      6 formulas   0.1%  ⚠️ PARTIAL
 | Domain | BC | Status | Evidence |
 |---|---|---|---|
 | TNDN / CIT | `tax` | ✅ SOUND | VBHN_2015.pdf |
-| Nghị định 91/2014 | `tax` | ✅ SOUND | legal_docs/ND91_2014.txt |
+| Nghị định 91/2014 | `tax` | ✅ SOUND | knowledge/references/legal/ND91_2014.txt |
 | TNCN Securities | `tax` | ✅ SOUND | TT 111/2013 |
 | VAS Accounting | `acc` | ✅ SOUND | TT 133/2016 |
 | IFRS / Consolidated FS | `acc` | ⚠️ GAPS | TT 99/2025 |

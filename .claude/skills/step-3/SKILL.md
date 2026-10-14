@@ -30,7 +30,7 @@ version: 1.0
 - Authoring a new SPEC.md: read `uk-design/SKILL.md` §2 first (canonical),
   then `SCREEN_DESIGN_LANGUAGE.md` for the deep-dive reference
 - Validating a SPEC.md: run `node validate-specs.cjs <path-to-SPEC.md>`
-- Auditing §1–§14 status: see `skill-by-step-report/step3/MATRIX.md`
+- Auditing §1–§14 status: see `workflows/step3/MATRIX.md`
 
 ## Status
 

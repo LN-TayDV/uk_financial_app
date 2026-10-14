@@ -8,8 +8,8 @@
 |---|---|
 | Routing · ownership · precedence | [`fn-router.md`](fn-router.md) §1–§7 |
 | UI SoT | [`LAW.md`](LAW.md) · [`uk-design/SKILL.md`](../skills/uk-design/SKILL.md) |
-| Step 1 knowledge (2026-10-06 v3) | [`step1/STEP1_MASTER.md`](../skill-by-step-report/step1/STEP1_MASTER.md) · [`semantic_formula_catalog_v3.md`](../skill-by-step-report/step1/semantic_formula_catalog_v3.md) · [`re_extract.py`](../archive/docs/excel/extracted_v2/re_extract.py) (37 files · 7,399/8,235 labeled · 89.8% · 2,460 unique labels) |
-| Step 2 domain architecture (2026-10-06) | [`step2/STEP2_DOMAIN_ARCHITECTURE.md`](../skill-by-step-report/step2/STEP2_DOMAIN_ARCHITECTURE.md) (10 sections · 5 domains SOUND · 7 OQs) |
+| Step 1 knowledge (2026-10-06 v3) | [`step1/STEP1_MASTER.md`](../workflows/step1/STEP1_MASTER.md) · [`semantic_formula_catalog_v3.md`](../workflows/step1/semantic_formula_catalog_v3.md) · [`re_extract.py`](../archive/docs/excel/extracted_v2/re_extract.py) (37 files · 7,399/8,235 labeled · 89.8% · 2,460 unique labels) |
+| Step 2 domain architecture (2026-10-06) | [`step2/STEP2_DOMAIN_ARCHITECTURE.md`](../workflows/step2/STEP2_DOMAIN_ARCHITECTURE.md) (10 sections · 5 domains SOUND · 7 OQs) |
 | Business architecture | [`investment-architecture/`](../skills/investment-architecture/SKILL.md) · `ARCHITECTURE.md` §53 = Source Authority |
 | DDD decision (HOW-TO-DECIDE) | [`DDD-DECISION-FRAMEWORK.md`](../archive/docs/ddd/DDD-DECISION-FRAMEWORK.md) R-101→R-112 |
 | Domain design artifacts | [`uk-domain/SKILL.md`](../skills/uk-domain/SKILL.md) (merged from uk-business, 2026-10-04) |

@@ -36,9 +36,9 @@ by Claude Code and imports the project constitution.
 | Use a Skill | [`.claude/skills/`](skills/) — auto-listed by Claude Code |
 | Read a screen design (SPEC, HTML, domain, entity, i18n) | [`.claude/screens/`](screens/) (PROTECTED — reference only) |
 | Find Damodaran Excel workbooks or DDD reference | [`.claude/archive/docs/`](archive/docs/) (reference, not SoT) |
-| Find Vietnamese law corpus (TT 111/2013, ND 91/2014, etc.) | [`.claude/legal_docs/`](legal_docs/) |
+| Find Vietnamese law corpus (TT 111/2013, ND 91/2014, etc.) | [`.claude/knowledge/references/legal/`](knowledge/references/legal/) |
 | See current tasks | [`.claude/tasks/`](tasks/) |
-| See workflow outputs (Step 1–6) | [`.claude/skill-by-step-report/`](skill-by-step-report/) |
+| See workflow outputs (Step 1–6) | [`.claude/workflows/`](workflows/) |
 | See Claude Code operating-system audits | [`.claude/work/diagnostics/`](work/diagnostics/) |
 
 ---
@@ -55,7 +55,7 @@ explicitly when needed):**
 - `.claude/governance/LAW.md` and the rest of the constitution
 - `.claude/screens/**` — design reference
 - `.claude/archive/**` — historical record and reference data
-- `.claude/legal_docs/**` — Vietnamese law corpus
+- `.claude/knowledge/references/legal/**` — Vietnamese law corpus
 
 **Path-scoped (Claude Code has no path-glob auto-attach unlike Cursor's
 `.mdc`):**

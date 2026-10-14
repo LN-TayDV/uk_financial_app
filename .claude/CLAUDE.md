@@ -86,7 +86,7 @@ không?* → không thì **STOP**."
 
 - `.claude/tasks/` — current task descriptions
 - `.claude/work/diagnostics/` — Claude Code operating system audits
-- `.claude/skill-by-step-report/` — Step 1–6 workflow outputs (in-progress
+- `.claude/workflows/` — Step 1–6 workflow outputs (in-progress
   artifacts in `step6/` are uncommitted; treat as WIP)
 
 ---

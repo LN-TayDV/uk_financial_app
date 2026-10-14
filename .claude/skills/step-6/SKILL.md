@@ -96,9 +96,9 @@ Step-6 thực hiện theo 8 phase, mỗi phase có phase output + quality gate.
 | FINANCIAL_CONCEPT_CATALOG.md | `.claude/archive/docs/excel/` | ❌ Phân tích |
 | DDD_DOMAIN_MAP.md | `.claude/archive/docs/excel/` | ❌ Phân tích |
 | CONCEPT_RELATIONSHIP_GRAPH.md | `.claude/archive/docs/excel/` | ❌ Phân tích |
-| reference_data_damodaran.json | `.claude/skill-by-step-report/step1/` | ❌ Data (source = wacccalc.xlsx) |
-| STEP1_COMPUTATION.json | `.claude/skill-by-step-report/step1/` | ❌ Parameter (source = workbook) |
-| semantic_formula_catalog.md | `.claude/skill-by-step-report/step1/` | ❌ Phân tích |
+| reference_data_damodaran.json | `.claude/workflows/step1/` | ❌ Data (source = wacccalc.xlsx) |
+| STEP1_COMPUTATION.json | `.claude/workflows/step1/` | ❌ Parameter (source = workbook) |
+| semantic_formula_catalog.md | `.claude/workflows/step1/` | ❌ Phân tích |
 
 **Rule: không bao giờ coi Markdown tóm tắt thay thế Excel gốc khi cần xác minh công thức hoặc giá trị.**
 
@@ -108,7 +108,7 @@ Step-6 thực hiện theo 8 phase, mỗi phase có phase output + quality gate.
 
 5. **Đối chiếu inventory giữa Step-1 → Step-5.**
 
-**Phase Output:** `.claude/skill-by-step-report/step6/phase6_1_source_reconciliation.md`
+**Phase Output:** `.claude/workflows/step6/phase6_1_source_reconciliation.md`
 
 **Quality Gate:** Tất cả artifact đều có `sourceFile` + `sourceSheet` + `sourceCell` hoặc `SOURCE_GAP`.
 
@@ -142,7 +142,7 @@ Step-6 thực hiện theo 8 phase, mỗi phase có phase output + quality gate.
 
 **Rule: không tạo metric từ nhãn cell. Hai metrics cùng tên nhưng khác định nghĩa → giữ riêng.**
 
-**Phase Output:** `.claude/skill-by-step-report/step6/metric_registry.json` + `metric_registry.md`
+**Phase Output:** `.claude/workflows/step6/metric_registry.json` + `metric_registry.md`
 
 **Quality Gate:** Mỗi metric có `verificationStatus` không phải VERIFIED nếu chưa có evidence.
 
@@ -191,7 +191,7 @@ Step-6 thực hiện theo 8 phase, mỗi phase có phase output + quality gate.
 - User Input Data (input cells)
 - Computed Results (output cells)
 
-**Phase Output:** `.claude/skill-by-step-report/step6/historical_data_domain.json` + `.md`
+**Phase Output:** `.claude/workflows/step6/historical_data_domain.json` + `.md`
 
 **Quality Gate:** Có thể tạo HistoricalObservation từ reference_data_damodaran.json (154 countries, 96 industries, 4 rating tables).
 
@@ -222,7 +222,7 @@ Step-6 thực hiện theo 8 phase, mỗi phase có phase output + quality gate.
 
 **Rule: không chỉ lưu công thức Excel dưới dạng chuỗi. Phải diễn giải ý nghĩa tài chính.**
 
-**Phase Output:** `.claude/skill-by-step-report/step6/formula_registry.json` + `.md`
+**Phase Output:** `.claude/workflows/step6/formula_registry.json` + `.md`
 
 **Quality Gate:** Mỗi công thức có `sourceFile` + `sourceCell` + `financialMeaning`.
 
@@ -255,7 +255,7 @@ Step-6 thực hiện theo 8 phase, mỗi phase có phase output + quality gate.
 | Ratio | ±0.001 | Tỷ lệ tài chính |
 | Boolean | Exact | Logic điều kiện |
 
-**Phase Output:** `.claude/skill-by-step-report/step6/verification_results/` (JSON proof files)
+**Phase Output:** `.claude/workflows/step6/verification_results/` (JSON proof files)
 
 **Quality Gate:** PASS khi max |difference| ≤ tolerance. Không sửa công thức để trùng kết quả.
 
@@ -303,7 +303,7 @@ type DataSourceClass =
   | 'MISSING'                  // Thiếu
 ```
 
-**Phase Output:** `.claude/skill-by-step-report/step6/phase6_6_data_access_spec.md`
+**Phase Output:** `.claude/workflows/step6/phase6_6_data_access_spec.md`
 
 **Quality Gate:** Mỗi data provider có `sourceClass`. Mock phải đánh dấu rõ.
 
@@ -335,7 +335,7 @@ type DataSourceClass =
 
 **Rule: không tạo filter không có trường dữ liệu. Không so sánh chuỗi chỉ vì cùng đơn vị.**
 
-**Phase Output:** `.claude/skill-by-step-report/step6/phase6_7_explorer_spec.md`
+**Phase Output:** `.claude/workflows/step6/phase6_7_explorer_spec.md`
 
 **Quality Gate:** Spec phải liệt kê screens nào được mở rộng vs screens mới. Nếu cần thay đổi prototype ngoài scope, ghi blocker.
 
@@ -371,7 +371,7 @@ Analysis: WACC Calculation
 └── Verification: Phase 6.5 pilot result
 ```
 
-**Phase Output:** `.claude/skill-by-step-report/step6/analysis_integration.json`
+**Phase Output:** `.claude/workflows/step6/analysis_integration.json`
 
 **Quality Gate:** Mỗi analysis có `InputMetrics` → `CalculationMethod` → `ScreenConsumer` trace. Nếu thiếu evidence → `BLOCKED_SOURCE_GAP`.
 
@@ -403,7 +403,7 @@ Analysis Result
 
 ### Artifact Version Tracking
 
-Step-6 tạo file `.claude/skill-by-step-report/step6/artifact_versions.json` ghi:
+Step-6 tạo file `.claude/workflows/step6/artifact_versions.json` ghi:
 
 ```json
 {
@@ -514,7 +514,7 @@ Step-6 CHỈ được:
     ├── formula_record_template.json
     └── verification_result_template.json
 
-.claude/skill-by-step-report/step6/
+.claude/workflows/step6/
 ├── checkpoint.json               (idempotency — trạng thái hiện tại)
 ├── artifact_versions.json        (nguồn artifact version + hash)
 ├── phase6_1_source_reconciliation.md
@@ -603,7 +603,7 @@ Step-6 CHỈ được:
 
 ## §9. CHECKPOINT & IDEMPOTENCY
 
-### Checkpoint file: `.claude/skill-by-step-report/step6/checkpoint.json`
+### Checkpoint file: `.claude/workflows/step6/checkpoint.json`
 
 ```json
 {
@@ -674,14 +674,14 @@ Step-6 PHẢI đọc trước:
 | 8 | `.claude/archive/docs/excel/damodaran/README.md` | Workbook inventory + tiers |
 | 9 | `.claude/archive/docs/excel/extracted_v2/_all.json` | Aggregate extraction metadata |
 | 10 | `.claude/archive/docs/excel/extracted_v2/{workbook}.json` | Per-workbook cell-level extraction |
-| 11 | `.claude/skill-by-step-report/step1/STEP1_MASTER.md` | Master knowledge package |
-| 12 | `.claude/skill-by-step-report/step1/STEP1_COMPUTATION.json` | WACC parameter values |
-| 13 | `.claude/skill-by-step-report/step1/reference_data_damodaran.json` | Reference data (ratings, countries, industries) |
-| 14 | `.claude/skill-by-step-report/step1/reference_data_damodaran.md` | Reference data (markdown) |
-| 15 | `.claude/skill-by-step-report/step2/STEP2_DOMAIN_ARCHITECTURE.md` | Domain architecture |
+| 11 | `.claude/workflows/step1/STEP1_MASTER.md` | Master knowledge package |
+| 12 | `.claude/workflows/step1/STEP1_COMPUTATION.json` | WACC parameter values |
+| 13 | `.claude/workflows/step1/reference_data_damodaran.json` | Reference data (ratings, countries, industries) |
+| 14 | `.claude/workflows/step1/reference_data_damodaran.md` | Reference data (markdown) |
+| 15 | `.claude/workflows/step2/STEP2_DOMAIN_ARCHITECTURE.md` | Domain architecture |
 | 16 | `.claude/screens/MATRIX.md` | Screen registry + uk-review status |
-| 17 | `.claude/skill-by-step-report/step4/step4_audit_report.md` | Audit findings |
-| 18 | `.claude/skill-by-step-report/step5/SESSION_REVIEW_STEP5.md` | HTML stub status |
+| 17 | `.claude/workflows/step4/step4_audit_report.md` | Audit findings |
+| 18 | `.claude/workflows/step5/SESSION_REVIEW_STEP5.md` | HTML stub status |
 | 19 | `.claude/screens/{CTX}/{NNN}/{variant}/SPEC.md` | SPEC files for relevant screens |
 | 20 | `.claude/screens/{CTX}/{NNN}/{variant}/domain/design.md` | Domain design files |
 | 21 | `.claude/screens/prototype/src/types/models.ts` | Vue prototype domain types |

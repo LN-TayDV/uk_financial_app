@@ -33,7 +33,7 @@
 |---|---|---|
 | [`skills/uk-design/SKILL.md`](skills/uk-design/SKILL.md) | UI/UX, screen architecture, layout, component, responsive, implementation, QA | Yes |
 | [`skills/investment-architecture/SKILL.md`](skills/investment-architecture/SKILL.md) | Domain, entity, data model, formula, analytics, API contract, domain→screen mapping | Yes |
-| `skills/step-1/` … `skills/step-6/` | Sequential Excel → SPEC → Vue pipeline | Yes (legacy — see `skill-by-step-report/`) |
+| `skills/step-1/` … `skills/step-6/` | Sequential Excel → SPEC → Vue pipeline | Yes (legacy — see `workflows/`) |
 | `skills/uk-business/`, `skills/uk-domain/`, `skills/uk-code*/`, `skills/uk-damodaran/`, `skills/uk-doc/`, `skills/uk-research/`, `skills/uk-review/` | uk-* pipeline (Lane A) | Yes (legacy) |
 
 ---
@@ -49,9 +49,9 @@
 | [`archive/docs/excel/cbm/`](archive/docs/excel/cbm/) | CBM workbook JSON snapshots | CBM skill input |
 | [`archive/docs/excel/*.md`](archive/docs/excel/) | EXTRACTION_MATRIX, CONCEPT_CATALOG, DDD_DOMAIN_MAP, CONCEPT_RELATIONSHIP_GRAPH, etc. | Step 1 analysis outputs |
 | [`archive/docs/policy/`](archive/docs/policy/) | Policy registry + TT 91/2014 full HTML | Policy reference |
-| [`archive/docs/ui-reference/`](archive/docs/ui-reference/) | Old SCREEN_DESIGN_LANGUAGE files (SUPERSEDED by `LAW.md`) | Historical — do not use as SoT |
+| [`knowledge/references/ui/old/`](knowledge/references/ui/old/) | Old SCREEN_DESIGN_LANGUAGE files (SUPERSEDED by `LAW.md`) | Historical — do not use as SoT |
 | [`archive/docs/ui-excel/`](archive/docs/ui-excel/) | Damodaran Excel catalog and CBM source | Reference |
-| [`legal_docs/`](legal_docs/) | Vietnamese tax law corpus (TT 111/2013, ND 91/2014, TT 133/2016, TT 65/2020, TT 99/2025, QĐ 22/2018, QĐ 75/2009, etc.) | Reference for Vietnamese law questions |
+| [`knowledge/references/legal/`](knowledge/references/legal/) | Vietnamese tax law corpus (TT 111/2013, ND 91/2014, TT 133/2016, TT 65/2020, TT 99/2025, QĐ 22/2018, QĐ 75/2009, etc.) | Reference for Vietnamese law questions |
 | [`archive/history/`](archive/history/) | 13 historical consolidation records | Reference only; explains past decisions |
 
 ---
@@ -60,8 +60,8 @@
 
 | Path | Content | Lifecycle |
 |---|---|---|
-| [`skill-by-step-report/`](skill-by-step-report/) | Step 1–6 pipeline outputs | Active for Step 6; Steps 1–5 outputs are historical |
-| `skill-by-step-report/step6/` | Step 6 phase outputs (6.1 committed; 6.2–6.4 uncommitted) | **WIP** — uncommitted in git, treat as in-progress |
+| [`workflows/`](workflows/) | Step 1–6 pipeline outputs | Active for Step 6; Steps 1–5 outputs are historical |
+| `workflows/step6/` | Step 6 phase outputs (6.1 committed; 6.2–6.4 uncommitted) | **WIP** — uncommitted in git, treat as in-progress |
 | [`tasks/`](tasks/) | Task descriptions, including `PROJECT_CURRENT_STATE.md` (2026-09-27 snapshot) | Active for current tasks |
 | [`work/diagnostics/`](work/diagnostics/) | Claude Code operating-system audits | Active for OS-level audits |
 
@@ -90,4 +90,4 @@
 - `archive/history/CLAUDE.md` and `archive/history/CLAUDE_RULE_SKILL_REGISTRY.md` — historical records, not current
 - `tasks/PROJECT_CURRENT_STATE.md` — 2026-09-27 snapshot, may be outdated
 - `screens/REGISTRY.md` — self-flags as STALE; runtime SoT is `uk.fn/fn.web/.../programs.json`
-- `archive/docs/ui-reference/SCREEN_DESIGN_LANGUAGE.md` — superseded by `LAW.md`
+- `knowledge/references/ui/old/SCREEN_DESIGN_LANGUAGE.md` — superseded by `LAW.md`
