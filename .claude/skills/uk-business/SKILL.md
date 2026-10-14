@@ -9,6 +9,11 @@ description: >-
   interview, industry standard). KHÔNG phát minh domain khi chưa research kỹ.
   Phải chạy TRƯỚC uk-design. Dùng cho /fn-ba, tạo màn mới, nghiệp vụ mới.
 
+  AUTHORITY: .claude/governance/fn-router.md §1 still lists this skill
+  as the authority for "Domain design artifacts" (alongside uk-domain
+  per .claude/governance/MEMORY.md). Both skills are kept; defer to
+  fn-router.md for ownership decisions in case of conflict.
+
 version: 2.0
 ---
 
