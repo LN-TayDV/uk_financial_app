@@ -62,7 +62,7 @@
 |---|---|---|
 | [`workflows/`](workflows/) | Step 1–6 pipeline outputs | Active for Step 6; Steps 1–5 outputs are historical |
 | `workflows/step6/` | Step 6 phase outputs (6.1 committed; 6.2–6.4 uncommitted) | **WIP** — uncommitted in git, treat as in-progress |
-| [`tasks/`](tasks/) | Task descriptions, including `PROJECT_CURRENT_STATE.md` (2026-09-27 snapshot) | Active for current tasks |
+| [`work/tasks/`](work/tasks/) | Task descriptions, including `PROJECT_CURRENT_STATE.md` (2026-09-27 snapshot) | Active for current tasks |
 | [`work/diagnostics/`](work/diagnostics/) | Claude Code operating-system audits | Active for OS-level audits |
 
 ---
@@ -88,6 +88,6 @@
 - `archive/CONSOLIDATION.md` (Round 2, 2026-08-06) — references deleted files (`uk-design/RULES.md`, `uk-design/MAP.md`, `archive/fn-sceen/`)
 - `archive/README.md` — points to nonexistent `archive/fn-sceen/MASTER.md`
 - `archive/history/CLAUDE.md` and `archive/history/CLAUDE_RULE_SKILL_REGISTRY.md` — historical records, not current
-- `tasks/PROJECT_CURRENT_STATE.md` — 2026-09-27 snapshot, may be outdated
+- `work/tasks/PROJECT_CURRENT_STATE.md` — 2026-09-27 snapshot, may be outdated
 - `screens/REGISTRY.md` — self-flags as STALE; runtime SoT is `uk.fn/fn.web/.../programs.json`
 - `knowledge/references/ui/old/SCREEN_DESIGN_LANGUAGE.md` — superseded by `LAW.md`

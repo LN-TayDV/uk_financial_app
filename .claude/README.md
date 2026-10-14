@@ -37,7 +37,7 @@ by Claude Code and imports the project constitution.
 | Read a screen design (SPEC, HTML, domain, entity, i18n) | [`.claude/screens/`](screens/) (PROTECTED — reference only) |
 | Find Damodaran Excel workbooks or DDD reference | [`.claude/archive/docs/`](archive/docs/) (reference, not SoT) |
 | Find Vietnamese law corpus (TT 111/2013, ND 91/2014, etc.) | [`.claude/knowledge/references/legal/`](knowledge/references/legal/) |
-| See current tasks | [`.claude/tasks/`](tasks/) |
+| See current tasks | [`.claude/work/tasks/`](work/tasks/) |
 | See workflow outputs (Step 1–6) | [`.claude/workflows/`](workflows/) |
 | See Claude Code operating-system audits | [`.claude/work/diagnostics/`](work/diagnostics/) |
 

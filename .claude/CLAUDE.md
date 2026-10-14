@@ -84,7 +84,7 @@ không?* → không thì **STOP**."
 
 ## 5. CURRENT WORK & DIAGNOSTICS
 
-- `.claude/tasks/` — current task descriptions
+- `.claude/work/tasks/` — current task descriptions
 - `.claude/work/diagnostics/` — Claude Code operating system audits
 - `.claude/workflows/` — Step 1–6 workflow outputs (in-progress
   artifacts in `step6/` are uncommitted; treat as WIP)
