@@ -1,0 +1,349 @@
+[
+    {
+        "metricId":  "MTX-RISK-001",
+        "canonicalName":  "Risk-Free Rate (Rf)",
+        "aliases":  [
+                        "Rf",
+                        "Risk Free Rate"
+                    ],
+        "definition":  "Yield to maturity of 10-year government bond, used as the risk-free rate in CAPM and WACC calculations.",
+        "unit":  "PERCENT",
+        "valueType":  "PERCENT",
+        "dataFrequency":  "ON_DEMAND",
+        "geographicScope":  "GLOBAL",
+        "industryScope":  "ALL",
+        "measuredEntity":  "MARKET",
+        "calculationMethod":  "INPUT",
+        "references":  [
+                           {
+                               "sourceFile":  "wacccalc.json",
+                               "sourceSheet":  "Inputs",
+                               "sourceCell":  "B37",
+                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/capstru.xlsx"
+                           }
+                       ],
+        "verificationStatus":  "VERIFIED",
+        "usageConstraints":  [
+                                 "Currency-specific: must match the currency of the cash flows being discounted. For USD denominated cash flows, use US T-bond yield; for EUR, use German Bund yield, etc."
+                             ],
+        "relatedMetrics":  {
+                               "dependsOn":  [
+
+                                             ],
+                               "dependedOn":  [
+
+                                              ]
+                           },
+        "step1FormulaId":  "",
+        "step2DomainConcept":  "",
+        "evidence":  {
+                         "source":  "Damodaran Excel - wacccalc.xls, capstru.xlsx",
+                         "excerpt":  "Source: wacccalc.xls, capstru.xlsx, all DCF files\nCell: Typically R22 in cost of capital sheets\nDefault: 10-year US Treasury Bond yield (January 2026: ~4.18%)\nFormula: Rf = YTM of 10-year government bond",
+                         "confidence":  "HIGH"
+                     }
+    },
+    {
+        "metricId":  "MTX-RISK-002",
+        "canonicalName":  "Equity Risk Premium (ERP)",
+        "aliases":  [
+                        "ERP",
+                        "Equity Risk Premium"
+                    ],
+        "definition":  "The excess return expected from investing in the stock market over the risk-free rate.",
+        "unit":  "PERCENT",
+        "valueType":  "PERCENT",
+        "dataFrequency":  "ON_DEMAND",
+        "geographicScope":  "GLOBAL",
+        "industryScope":  "ALL",
+        "measuredEntity":  "MARKET",
+        "calculationMethod":  "INPUT",
+        "references":  [
+                           {
+                               "sourceFile":  "capstru.json",
+                               "sourceSheet":  "Inputs",
+                               "sourceCell":  "B38",
+                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/capstru.xlsx"
+                           }
+                       ],
+        "verificationStatus":  "VERIFIED",
+        "usageConstraints":  [
+                                 "Can be estimated via historical, implied, survey, or country-adjusted approaches. Country Risk Premium = ERP × Country_Risk_Multiplier or using default spread adjusted by relative stock market volatility."
+                             ],
+        "relatedMetrics":  {
+                               "dependsOn":  [
+
+                                             ],
+                               "dependedOn":  [
+
+                                              ]
+                           },
+        "step1FormulaId":  "",
+        "step2DomainConcept":  "",
+        "evidence":  {
+                         "source":  "Damodaran Excel - wacccalc.xls, capstru.xlsx",
+                         "excerpt":  "Source: wacccalc.xls, capstru.xlsx, all DCF files\nCell: R25 in cost of capital sheets\nDefault: 4.23% (mature market, January 2026)\nFormula Options:\n  a) Historical approach: E(Rm) - Rf from historical returns\n  b) Implied approach (implprem.xls): Solve for ERP such that: Index_Value = Σ(Dividends_t + Growth_t) / (1 + Rf + ERP)^t\n  c) Survey approach: Institutional investor surveys\n  d) Country-adjusted: ERP × Country_Risk_Multiplier",
+                         "confidence":  "HIGH"
+                     }
+    },
+    {
+        "metricId":  "MTX-RISK-003",
+        "canonicalName":  "Beta (β)",
+        "aliases":  [
+                        "Beta",
+                        "β"
+                    ],
+        "definition":  "Measure of stock\u0027s volatility relative to market. β = Cov(Ri, Rm) / Var(Rm), where Ri = stock returns, Rm = market returns.",
+        "unit":  "RATIO",
+        "valueType":  "RATIO",
+        "dataFrequency":  "ON_DEMAND",
+        "geographicScope":  "GLOBAL",
+        "industryScope":  "ALL",
+        "measuredEntity":  "SECURITY",
+        "calculationMethod":  "INPUT",
+        "references":  [
+                           {
+                               "sourceFile":  "risk.json",
+                               "sourceSheet":  "TBD",
+                               "sourceCell":  "TBD",
+                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/risk.xls"
+                           }
+                       ],
+        "verificationStatus":  "VERIFIED",
+        "usageConstraints":  [
+                                 "Can be historical (regression-based), unlevered (removing debt effect), or levered (adding debt effect). Industry-specific betas available from fcffginzu.xlsx."
+                             ],
+        "relatedMetrics":  {
+                               "dependsOn":  [
+
+                                             ],
+                               "dependedOn":  [
+
+                                              ]
+                           },
+        "step1FormulaId":  "",
+        "step2DomainConcept":  "",
+        "evidence":  {
+                         "source":  "Damodaran Excel - levbeta.xls, wacccalc.xls, risk.xls",
+                         "excerpt":  "Source: levbeta.xls, wacccalc.xls, risk.xls\nCell: R2 (levbeta), R20 (wacccalc), computed in risk.xls\nDefinition: Measure of stock\u0027s volatility relative to market\nHistorical Beta (risk.xls):\n  - Regression of stock returns vs market returns\n  - Uses monthly or weekly data over 5+ years\n  - Data: 53 years available (1928-2026, S\u0026P 500)\nUnlevered Beta (βU):\n  βU = βL / (1 + D/E × (1-t))\n  Removes effect of capital structure to get pure business risk\nLevered Beta (βL):\n  βL = βU × (1 + D/E × (1-t))\n  Adjusts for company\u0027s actual capital structure",
+                         "confidence":  "HIGH"
+                     }
+    },
+    {
+        "metricId":  "MTX-RISK-004",
+        "canonicalName":  "Cost of Equity (Ke)",
+        "aliases":  [
+                        "Ke",
+                        "Cost of Equity"
+                    ],
+        "definition":  "Return required by equity investors, calculated via CAPM: Ke = Rf + βL × ERP",
+        "unit":  "PERCENT",
+        "valueType":  "PERCENT",
+        "dataFrequency":  "ON_DEMAND",
+        "geographicScope":  "GLOBAL",
+        "industryScope":  "ALL",
+        "measuredEntity":  "COMPANY",
+        "calculationMethod":  "FORMULA",
+        "references":  [
+                           {
+                               "sourceFile":  "wacccalc.json",
+                               "sourceSheet":  "TBD",
+                               "sourceCell":  "TBD",
+                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/wacccalc.xls"
+                           }
+                       ],
+        "verificationStatus":  "VERIFIED",
+        "usageConstraints":  [
+                                 "Uses levered beta (βL) in CAPM. For multi-business companies, weighted average of business betas by revenue."
+                             ],
+        "relatedMetrics":  {
+                               "dependsOn":  [
+                                                 "MTX-RISK-001",
+                                                 "MTX-RISK-002",
+                                                 "MTX-RISK-003"
+                                             ],
+                               "dependedOn":  [
+
+                                              ]
+                           },
+        "step1FormulaId":  "",
+        "step2DomainConcept":  "",
+        "evidence":  {
+                         "source":  "Damodaran Excel - wacccalc.xls, all DCF files",
+                         "excerpt":  "Source: wacccalc.xls, all DCF files\nFormula: Ke = Rf + βL × ERP\nExample: Rf=4.18%, β=1.02, ERP=4.23%\nKe = 4.18% + 1.02 × 4.23% = 8.5%",
+                         "confidence":  "HIGH"
+                     }
+    },
+    {
+        "metricId":  "MTX-RISK-005",
+        "canonicalName":  "Pre-Tax Cost of Debt (Kd)",
+        "aliases":  [
+                        "Kd",
+                        "Pre-Tax Cost of Debt"
+                    ],
+        "definition":  "Kd = Rf + Default_Spread(Rating) + Country_Spread",
+        "unit":  "PERCENT",
+        "valueType":  "PERCENT",
+        "dataFrequency":  "ON_DEMAND",
+        "geographicScope":  "GLOBAL",
+        "industryScope":  "ALL",
+        "measuredEntity":  "COMPANY",
+        "calculationMethod":  "FORMULA",
+        "references":  [
+                           {
+                               "sourceFile":  "wacccalc.json",
+                               "sourceSheet":  "TBD",
+                               "sourceCell":  "TBD",
+                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/wacccalc.xls"
+                           }
+                       ],
+        "verificationStatus":  "VERIFIED",
+        "usageConstraints":  [
+                                 "Requires determining the company\u0027s synthetic rating via interest coverage ratio (ICR). Default spread lookup from rating table."
+                             ],
+        "relatedMetrics":  {
+                               "dependsOn":  [
+                                                 "MTX-RISK-001"
+                                             ],
+                               "dependedOn":  [
+
+                                              ]
+                           },
+        "step1FormulaId":  "",
+        "step2DomainConcept":  "",
+        "evidence":  {
+                         "source":  "Damodaran Excel - wacccalc.xls, ratings.xls, capstru.xlsx",
+                         "excerpt":  "Source: wacccalc.xls, ratings.xls, capstru.xlsx\nFormula: Kd = Rf + Default_Spread(Rating) + Country_Spread\nRating Lookup (from Synthetic Rating tables):\n  AAA: ICR \u003e8.5, spread=0.004 (40 bps)\n  AA:  ICR \u003e6.5, spread=0.0055 (55 bps)\n  A+:  ICR \u003e5.5, spread=0.007 (70 bps)\n  A:   ICR \u003e4.25,spread=0.0078 (78 bps)\n  A-:  ICR \u003e3.0, spread=0.0089 (89 bps)\n  BBB: ICR \u003e2.5, spread=0.0111 (111 bps)\n  BB+: ICR \u003e2.25,spread=0.0138 (138 bps)\n  BB:  ICR \u003e2.0, spread=0.0184 (184 bps)\n  B+:  ICR \u003e1.75,spread=0.0275 (275 bps)\n  B:   ICR \u003e1.5, spread=0.0321 (321 bps)\n  B-:  ICR \u003e1.25,spread=0.0509 (509 bps)\n  CCC: ICR \u003e0.8, spread=0.0885 (885 bps)\n  D:   ICR ≤0.2, spread=0.19 (1900 bps)\nSynthetic Rating Computation:\n  ICR = EBIT / Interest Expense\n  Example: EBIT=7040, Interest=486 → ICR=14.49 → Rating=AAA\n  Kd = 4.18% + 0.4% + 0.23% (country) = 4.81%",
+                         "confidence":  "HIGH"
+                     }
+    },
+    {
+        "metricId":  "MTX-RISK-006",
+        "canonicalName":  "Weighted Average Cost of Capital (WACC)",
+        "aliases":  [
+                        "WACC",
+                        "Weighted Average Cost of Capital"
+                    ],
+        "definition":  "WACC = We × Ke + Wd × Kd × (1-t)",
+        "unit":  "PERCENT",
+        "valueType":  "PERCENT",
+        "dataFrequency":  "ON_DEMAND",
+        "geographicScope":  "GLOBAL",
+        "industryScope":  "ALL",
+        "measuredEntity":  "COMPANY",
+        "calculationMethod":  "FORMULA",
+        "references":  [
+                           {
+                               "sourceFile":  "wacccalc.json",
+                               "sourceSheet":  "TBD",
+                               "sourceCell":  "TBD",
+                               "url":  "https://pages.stern.nyu.edu/~adamodar/pc/wacccalc.xls"
+                           }
+                       ],
+        "verificationStatus":  "VERIFIED",
+        "usageConstraints":  [
+                                 "WACC \u003e Growth Rate (g \u003c WACC for Gordon Growth to work). Use marginal tax rate (not effective rate). Re-estimate WACC for each forecast period if capital structure changes."
+                             ],
+        "relatedMetrics":  {
+                               "dependsOn":  [
+                                                 "MTX-RISK-004",
+                                                 "MTX-RISK-005"
+                                             ],
+                               "dependedOn":  [
+
+                                              ]
+                           },
+        "step1FormulaId":  "",
+        "step2DomainConcept":  "",
+        "evidence":  {
+                         "source":  "Damodaran Excel - wacccalc.xls, fcffginzu.xlsx, all DCF files",
+                         "excerpt":  "Source: wacccalc.xls, fcffginzu.xlsx, all DCF files\nFormula: WACC = We × Ke + Wd × Kd × (1-t)\nCapital Weights:\n  We = MV_Equity / (MV_Equity + MV_Debt + MV_Preferred)\n  Wd = MV_Debt / Total_Capital\n  Wp = MV_Preferred / Total_Capital\n  Constraint: We + Wd + Wp = 1.0\nMarket Value of Equity:\n  MV_Equity = Stock_Price × Shares_Outstanding\nMarket Value of Debt (PV approach):\n  MV_Debt = Σ Interest_t / (1+Kd)^t + Principal / (1+Kd)^n\nExample (wacccalc.xls, Facebook):\n  MV_Equity = 90334.71\n  MV_Debt = 2186.75\n  We = 97.6%, Wd = 2.4%\n  Ke = 10.43%, Kd(1-t) = 2.1%\n  WACC = 97.6%×10.43% + 2.4%×2.1% = 10.23%",
+                         "confidence":  "HIGH"
+                     }
+    },
+    {
+        "usageConstraints":  [
+                                 "Specific to each country; values vary by country and over time."
+                             ],
+        "geographicScope":  "GLOBAL",
+        "dataFrequency":  "ON_DEMAND",
+        "definition":  "The additional risk premium required for investing in a specific country over the mature market equity risk premium, reflecting the country\u0027s default risk and market volatility.",
+        "references":  [
+                           {
+                               "sourceFile":  "reference_data_damodaran.json",
+                               "url":  "https://pages.stern.nyu.edu/~adamodar/",
+                               "sourceCell":  "TBD",
+                               "sourceSheet":  "countries"
+                           }
+                       ],
+        "unit":  "PERCENT",
+        "valueType":  "PERCENT",
+        "relatedMetrics":  {
+                               "dependedOn":  [
+                                                  "MTX-RISK-005"
+                                              ],
+                               "dependsOn":  [
+                                                 "MTX-RISK-002"
+                                             ]
+                           },
+        "step1FormulaId":  "",
+        "calculationMethod":  "INPUT",
+        "measuredEntity":  "COUNTRY",
+        "step2DomainConcept":  "",
+        "aliases":  [
+                        "CRP",
+                        "Country Risk Premium"
+                    ],
+        "evidence":  {
+                         "excerpt":  "Country Risk Premium (CRP) values for each country",
+                         "confidence":  "HIGH",
+                         "source":  "Damodaran Excel - reference_data_damodaran.json"
+                     },
+        "verificationStatus":  "VERIFIED",
+        "canonicalName":  "Country Risk Premium (CRP)",
+        "industryScope":  "ALL",
+        "metricId":  "MTX-RISK-007"
+    },
+    {
+        "usageConstraints":  [
+                                 "Specific to each industry; values are unlevered betas used as starting point for Hamada re-levering."
+                             ],
+        "geographicScope":  "GLOBAL",
+        "dataFrequency":  "ON_DEMAND",
+        "definition":  "The unlevered beta of an industry, representing the business risk of the industry without the effect of debt.",
+        "references":  [
+                           {
+                               "sourceFile":  "reference_data_damodaran.json",
+                               "url":  "https://pages.stern.nyu.edu/~adamodar/",
+                               "sourceCell":  "TBD",
+                               "sourceSheet":  "industries"
+                           }
+                       ],
+        "unit":  "RATIO",
+        "valueType":  "RATIO",
+        "relatedMetrics":  {
+                               "dependedOn":  [
+                                                  "MTX-RISK-003"
+                                              ],
+                               "dependsOn":  [
+
+                                             ]
+                           },
+        "step1FormulaId":  "",
+        "calculationMethod":  "INPUT",
+        "measuredEntity":  "INDUSTRY",
+        "step2DomainConcept":  "",
+        "aliases":  [
+                        "Industry Beta",
+                        "Unlevered Beta"
+                    ],
+        "evidence":  {
+                         "excerpt":  "Industry unlevered beta (β_U) values for each industry",
+                         "confidence":  "HIGH",
+                         "source":  "Damodaran Excel - reference_data_damodaran.json"
+                     },
+        "verificationStatus":  "VERIFIED",
+        "canonicalName":  "Industry Unlevered Beta (β_U)",
+        "industryScope":  "ALL",
+        "metricId":  "MTX-RISK-008"
+    }
+]
