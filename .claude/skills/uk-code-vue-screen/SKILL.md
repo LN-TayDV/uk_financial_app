@@ -1,33 +1,34 @@
 ---
-name: uk-code-html
+name: uk-code-vue-screen
 description: >-
-  Vue/TS scaffolding từ HTML mock đã approved (uk-design) + domain code (uk-code-domain).
-  Tạo view/{CTX}/.../{screen}.vue + store + controller + service binding. KHÔNG sửa
-  domain layer, KHÔNG sửa HTML mock, KHÔNG sửa i18n bundle. Phải chạy SAU khi uk-design
-  HTML mock đã PASS uk-review. Dùng cho /fn-code-html, khi bắt đầu implement màn từ
-  mock đã approved.
+  Vue/TS scaffolding từ SPEC.md + body files đã approved (uk-design) + domain code
+  (uk-code-vue-domain). Tạo view/{CTX}/{NNN}/{variant}/index.vue + Pinia store +
+  controller + service binding. KHÔNG sửa domain layer, KHÔNG sửa SPEC.md, KHÔNG
+  sửa i18n bundle. Phải chạy SAU khi uk-design SPEC đã PASS uk-review. Dùng cho
+  /fn-code-html, khi bắt đầu implement màn từ mock đã approved. (Renamed from
+  uk-code-vue-screen in Batch 4 of the Phase I skill-restructuring plan.)
 
-version: 1.0
+version: 1.1
 domain: SHARED
 status: ACTIVE
-inputs: [approved HTML mock, domain code from uk-code-domain, PASS audit report]
+inputs: [approved SPEC.md + body files, domain code from uk-code-vue-domain, PASS audit report]
 outputs: ["Vue 3.4 + TypeScript scaffolding at view/{CTX}/{NNN}/{variant}/index.vue, Pinia store, controller, service binding"]
-depends_on: [uk-design, uk-code-domain, uk-review]
+depends_on: [uk-design, uk-code-vue-domain, uk-review]
 ---
 
-# uk-code-html — Vue/TS Scaffolding
+# uk-code-vue-screen — Vue/TS Scaffolding
 
 ## 1. PURPOSE
 
-`uk-code-html` scaffolding **UI layer** (Vue component, store, controller, service
-binding) từ artifact đã chốt bởi `uk-design` (HTML mock) + `uk-code-domain`
+`uk-code-vue-screen` scaffolding **UI layer** (Vue component, store, controller, service
+binding) từ artifact đã chốt bởi `uk-design` (HTML mock) + `uk-code-vue-domain`
 (domain code).
 
 Mục tiêu: **HTML mock chạy được trong Vue, với state management + service call + A11y.**
 
 ```
 HTML mock (uk-design, approved)
-  + domain code (uk-code-domain, complete)
+  + domain code (uk-code-vue-domain, complete)
   + i18n bundle (uk-code-i18n, complete)
   ────────────────────────────────────────
   ↓
@@ -56,18 +57,18 @@ Component split rule:
 | Thuộc skill này | Phối hợp |
 |---|---|
 | Vue component (.vue) | `uk-design` (HTML mock structure) |
-| Vuex/Pinia store | `uk-code-domain` (service) + `uk-code-html` (UI state) |
-| Controller / event handler | `uk-design` (interaction) + `uk-code-html` |
-| Service binding (inject) | `uk-code-domain` (service interface) |
+| Vuex/Pinia store | `uk-code-vue-domain` (service) + `uk-code-vue-screen` (UI state) |
+| Controller / event handler | `uk-design` (interaction) + `uk-code-vue-screen` |
+| Service binding (inject) | `uk-code-vue-domain` (service interface) |
 | i18n binding (useI18n) | `uk-code-i18n` (key bundle) |
 | CSS module / scoped | `uk-design` (token usage) |
 | Router / navigation | `uk-design` (screen link) |
 | **HTML mock** | `uk-design` (KHÔNG sửa ở đây) |
-| **Domain code** | `uk-code-domain` (KHÔNG sửa ở đây) |
+| **Domain code** | `uk-code-vue-domain` (KHÔNG sửa ở đây) |
 | **i18n bundle** | `uk-code-i18n` (KHÔNG sửa ở đây) |
 
-`uk-code-html` KHÔNG:
-- Sửa domain layer (phải quay lại uk-code-domain)
+`uk-code-vue-screen` KHÔNG:
+- Sửa domain layer (phải quay lại uk-code-vue-domain)
 - Sửa HTML mock (phải quay lại uk-design)
 - Thêm/sửa i18n (phải quay lại uk-code-i18n)
 - Thêm business rule mới (phải quay lại uk-business)
@@ -83,10 +84,10 @@ USER MESSAGE
   ↓
 uk-design/SKILL.md         ← HTML mock structure (authoritative)
 uk-business/SKILL.md       ← domain meaning
-uk-code-domain/SKILL.md    ← domain code
+uk-code-vue-domain/SKILL.md    ← domain code
 uk-code-i18n/SKILL.md      ← i18n keys
   ↓
-uk-code-html/SKILL.md      ← this file
+uk-code-vue-screen/SKILL.md      ← this file
   ↓
 uk-review/SKILL.md         ← audit
   ↓
@@ -99,12 +100,12 @@ archive
 |---|---|
 | `uk-design` | HTML mock structure, component catalog, interaction pattern |
 | `uk-business` | Domain meaning, DTO contract |
-| `uk-code-domain` | Service interface, repository pattern |
-| `uk-code-html` | Vue component code, store, controller, binding |
+| `uk-code-vue-domain` | Service interface, repository pattern |
+| `uk-code-vue-screen` | Vue component code, store, controller, binding |
 | `uk-code-i18n` | i18n bundle, key ordering |
 | `uk-review` | Audit tất cả |
 
-`uk-code-html` KHÔNG tự ý:
+`uk-code-vue-screen` KHÔNG tự ý:
 - Đổi HTML mock structure
 - Đổi service signature
 - Đổi i18n key
@@ -684,11 +685,11 @@ view/ACC/005/
 
 | File | Owner |
 |---|---|
-| `*.vue` (UI) | uk-code-html |
-| `*.store.ts` | uk-code-html |
-| `composables/*.ts` | uk-code-html |
-| `__test__/*.vue` test | uk-code-html |
-| `domain/**` | uk-code-domain (không sửa) |
+| `*.vue` (UI) | uk-code-vue-screen |
+| `*.store.ts` | uk-code-vue-screen |
+| `composables/*.ts` | uk-code-vue-screen |
+| `__test__/*.vue` test | uk-code-vue-screen |
+| `domain/**` | uk-code-vue-domain (không sửa) |
 | `i18n/*.json` | uk-code-i18n (không sửa) |
 
 ---
@@ -783,7 +784,7 @@ view/ACC/005/
 |---|---|---|
 | PIPE-CH-01 | KHÔNG nhảy step | M |
 | PIPE-CH-02 | KHÔNG sửa HTML mock (quay lại uk-design) | M |
-| PIPE-CH-03 | KHÔNG sửa domain (quay lại uk-code-domain) | M |
+| PIPE-CH-03 | KHÔNG sửa domain (quay lại uk-code-vue-domain) | M |
 | PIPE-CH-04 | KHÔNG sửa i18n (quay lại uk-code-i18n) | M |
 | PIPE-CH-05 | KHÔNG thêm feature không có trong mock | M |
 
@@ -800,7 +801,7 @@ view/ACC/005/
 
 ## 8. HANDOFF CONTRACT
 
-### uk-code-html → uk-review
+### uk-code-vue-screen → uk-review
 
 **Audit cung cấp:**
 - Source code (.vue, .ts)
@@ -865,9 +866,9 @@ Chạy §CH checklist. Mặc định read-only.
 
 ## 11. LESSONS LEARNED
 
-### Bug APA-002 (2026-09-02) — Lessons for uk-code-html
+### Bug APA-002 (2026-09-02) — Lessons for uk-code-vue-screen
 
-| # | Bug | Cách uk-code-html phải bắt |
+| # | Bug | Cách uk-code-vue-screen phải bắt |
 |---|---|---|
 | **L-04** | Duplicate caption | **A11Y-005**: dùng `aria-labelledby` thay duplicate caption |
 | **L-05** | Chart không hiển thị (CDN) | **CHART-005**: lazy-load ECharts + SVG fallback |

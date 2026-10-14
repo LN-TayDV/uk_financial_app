@@ -38,14 +38,14 @@
 | [`skills/uk-business/SKILL.md`](skills/uk-business/SKILL.md) | SHARED | ACTIVE | Yes |
 | [`skills/uk-review/SKILL.md`](skills/uk-review/SKILL.md) | SHARED | ACTIVE | Yes |
 | [`skills/uk-code/SKILL.md`](skills/uk-code/SKILL.md) | SHARED | ACTIVE | Yes |
-| [`skills/uk-code-domain/SKILL.md`](skills/uk-code-domain/SKILL.md) | SHARED | ACTIVE | Yes |
-| [`skills/uk-code-html/SKILL.md`](skills/uk-code-html/SKILL.md) | SHARED | ACTIVE | Yes (rename pending Batch 4) |
+| [`skills/uk-code-vue-domain/SKILL.md`](skills/uk-code-vue-domain/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/uk-code-vue-screen/SKILL.md`](skills/uk-code-vue-screen/SKILL.md) | SHARED | ACTIVE | Yes (rename pending Batch 4) |
 | [`skills/uk-code-i18n/SKILL.md`](skills/uk-code-i18n/SKILL.md) | SHARED | ACTIVE | Yes |
 | [`skills/uk-doc/SKILL.md`](skills/uk-doc/SKILL.md) | SHARED | ACTIVE | Yes |
 | [`skills/uk-research/SKILL.md`](skills/uk-research/SKILL.md) | SHARED | ACTIVE | Yes |
 | [`skills/uk-damodaran/SKILL.md`](skills/uk-damodaran/SKILL.md) | **INVESTMENT** | ACTIVE | Yes |
 | `skills/step-1/` … `skills/step-3/`, `skills/step-6/` | SHARED | ACTIVE / POINTER / WIP | Yes (legacy Step 1→6 pipeline) |
-| `skills/step-4/SKILL.md` | SHARED | (to be archived in Batch 4) | Yes (legacy) |
+| ~~`skills/step-4/`~~ | — | **ARCHIVED 2026-10-14** → `archive/skills-superseded/step-4/` | No (functionality moved to `uk-review`) |
 | `skills/uk-domain/SKILL.md` | SHARED | (to be merged in Batch 5) | Yes (legacy) |
 
 ---
@@ -87,7 +87,7 @@
 | DDD decisions (HOW-TO-DECIDE) | `archive/docs/ddd/DDD-DECISION-FRAMEWORK.md` | — |
 | Investment domain architecture | `investment-architecture` | `skills/investment-architecture/SKILL.md` |
 | Domain design artifacts | `uk-domain` | `skills/uk-domain/SKILL.md` |
-| Implementation (code scaffolding) | `uk-code-domain` / `uk-code-html` / `uk-code-i18n` | `skills/uk-*/SKILL.md` (legacy) |
+| Implementation (code scaffolding) | `uk-code-vue-domain` / `uk-code-vue-screen` / `uk-code-i18n` | `skills/uk-*/SKILL.md` (legacy) |
 | Screen/UI design & implementation | `uk-design` | `skills/uk-design/SKILL.md` |
 | Financial formulas (numbers) | `fn-formula.md` (skill) | `governance/fn-formula.md` |
 | UI law (Lane C) | `LAW.md` | `governance/LAW.md` |

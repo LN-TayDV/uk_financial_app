@@ -1,16 +1,17 @@
 ---
-name: uk-code-domain
+name: uk-code-vue-domain
 description: >-
   Code scaffolding cho domain layer (entity, VO, enum, aggregate, ALGO-XXX, service
   method). Đọc SPEC.md §9 API/DTO + entity/design.md + usecase/UC-*.md từ uk-business,
   output là TypeScript/Vue code ở domain/. KHÔNG đụng UI. Phải chạy SAU khi uk-design
-  HTML mock đã PASS uk-review. Dùng cho /fn-code-domain, khi bắt đầu implement màn mới
-  sau khi HTML mock đã approved.
+  SPEC đã PASS uk-review. Dùng cho /fn-code-domain, khi bắt đầu implement màn mới
+  sau khi SPEC đã approved. (Renamed from uk-code-vue-domain in Batch 4 of the
+  Phase I skill-restructuring plan.)
 
-version: 1.0
+version: 1.1
 domain: SHARED
 status: ACTIVE
-inputs: [SPEC.md §9 API/DTO, entity/design.md, usecase/UC-*.md from uk-business, approved HTML mock, PASS audit report]
+inputs: [SPEC.md §9 API/DTO, entity/design.md, usecase/UC-*.md from uk-business, approved SPEC, PASS audit report]
 outputs: [TypeScript/Vue code in domain/ (entity, VO, enum, aggregate, ALGO-XXX, service method)]
 depends_on: [uk-business, uk-domain, uk-design, uk-review]
 ---
@@ -33,11 +34,11 @@ depends_on: [uk-business, uk-domain, uk-design, uk-review]
 
 ---
 
-# uk-code-domain — Domain Layer Implementer
+# uk-code-vue-domain — Domain Layer Implementer
 
 ## 1. PURPOSE
 
-`uk-code-domain` scaffolding **domain layer** (không phải UI layer) từ artifact đã
+`uk-code-vue-domain` scaffolding **domain layer** (không phải UI layer) từ artifact đã
 chốt bởi `uk-business` + `uk-design`.
 
 Mục tiêu: **mỗi business rule từ `uk-business` đều có implementation testable,
@@ -76,19 +77,19 @@ Mọi service method phải:
 
 | Thuộc skill này | Phối hợp |
 |---|---|
-| Entity/VO/Enum TS types | `uk-business` (design) → `uk-code-domain` (code) |
+| Entity/VO/Enum TS types | `uk-business` (design) → `uk-code-vue-domain` (code) |
 | Aggregate root + boundary | `uk-business` |
-| Service method implementation | `uk-business` (algorithm) → `uk-code-domain` (code) |
+| Service method implementation | `uk-business` (algorithm) → `uk-code-vue-domain` (code) |
 | Domain event types | `uk-business` |
-| ALGO-XXX.md (algorithm file) | `uk-business` (rule) → `uk-code-domain` (pseudo-code) |
-| Repository interface | `uk-code-domain` (define) → backend (impl) |
-| DTO types (request/result) | `uk-business` → `uk-code-domain` |
-| Unit test | `uk-code-domain` |
-| **Vue component · HTML mock · i18n** | `uk-code-html` / `uk-code-i18n` |
+| ALGO-XXX.md (algorithm file) | `uk-business` (rule) → `uk-code-vue-domain` (pseudo-code) |
+| Repository interface | `uk-code-vue-domain` (define) → backend (impl) |
+| DTO types (request/result) | `uk-business` → `uk-code-vue-domain` |
+| Unit test | `uk-code-vue-domain` |
+| **Vue component · HTML mock · i18n** | `uk-code-vue-screen` / `uk-code-i18n` |
 | Visual · A11y | `uk-review` |
 | Backend API · DB schema | backend (không thuộc uk.fn) |
 
-`uk-code-domain` KHÔNG:
+`uk-code-vue-domain` KHÔNG:
 - Viết Vue component (.vue)
 - Viết HTML mock
 - Sửa i18n bundle
@@ -108,9 +109,9 @@ investment-architecture    ← domain truth
 uk-business/SKILL.md       ← entity, rule, UC, DTO (authoritative)
 uk-design/SKILL.md         ← screen mapping (for trace)
   ↓
-uk-code-domain/SKILL.md    ← this file
+uk-code-vue-domain/SKILL.md    ← this file
   ↓
-uk-code-html/SKILL.md      ← Vue/TS code (chỉ gọi từ service)
+uk-code-vue-screen/SKILL.md      ← Vue/TS code (chỉ gọi từ service)
 uk-code-i18n/SKILL.md      ← i18n bundle
   ↓
 archive
@@ -121,12 +122,12 @@ archive
 | Ai quyết | Scope |
 |---|---|
 | `uk-business` | Entity, VO, Enum, Business rule, UC flow, DTO contract |
-| `uk-code-domain` | TypeScript types, service impl, ALGO, repository interface, unit test |
-| `uk-code-html` | Vue component, store, controller, screen init |
+| `uk-code-vue-domain` | TypeScript types, service impl, ALGO, repository interface, unit test |
+| `uk-code-vue-screen` | Vue component, store, controller, screen init |
 | `uk-code-i18n` | i18n bundle (vi/en), key ordering |
 | `uk-review` | Audit tất cả |
 
-`uk-code-domain` KHÔNG tự ý:
+`uk-code-vue-domain` KHÔNG tự ý:
 - Thêm field không có trong DTO
 - Đổi business rule (phải quay lại uk-business)
 - Đổi UC flow (phải quay lại uk-business)
@@ -544,7 +545,7 @@ export interface DescriptionCodeRepository {
 }
 ```
 
-**Note:** Implementation của repository là backend (`fn-data`/PostgreSQL/etc). uk-code-domain chỉ define interface.
+**Note:** Implementation của repository là backend (`fn-data`/PostgreSQL/etc). uk-code-vue-domain chỉ define interface.
 
 ### Step 6: UNIT TEST
 
@@ -672,16 +673,16 @@ view/{CTX}/.../{screen-name}/
 
 | File | Owner | Note |
 |---|---|---|
-| `entity/*.ts` | uk-code-domain | implement entity từ design.md |
-| `vo/*.ts` | uk-code-domain | implement VO, immutable |
-| `enum/*.ts` | uk-code-domain | từ uk-business enum design |
-| `event/*.ts` | uk-code-domain | immutable payload |
-| `dto/*.ts` | uk-code-domain | từ SPEC.md §9 |
-| `error/*.ts` | uk-code-domain | standard error types |
-| `repository/*.ts` | uk-code-domain (interface) → backend (impl) | |
-| `service/Service.ts` | uk-code-domain | |
-| `service/ALGO-*.md` | uk-code-domain | algorithm pseudocode |
-| `service/__test__/*.ts` | uk-code-domain | unit test |
+| `entity/*.ts` | uk-code-vue-domain | implement entity từ design.md |
+| `vo/*.ts` | uk-code-vue-domain | implement VO, immutable |
+| `enum/*.ts` | uk-code-vue-domain | từ uk-business enum design |
+| `event/*.ts` | uk-code-vue-domain | immutable payload |
+| `dto/*.ts` | uk-code-vue-domain | từ SPEC.md §9 |
+| `error/*.ts` | uk-code-vue-domain | standard error types |
+| `repository/*.ts` | uk-code-vue-domain (interface) → backend (impl) | |
+| `service/Service.ts` | uk-code-vue-domain | |
+| `service/ALGO-*.md` | uk-code-vue-domain | algorithm pseudocode |
+| `service/__test__/*.ts` | uk-code-vue-domain | unit test |
 
 ---
 
@@ -788,7 +789,7 @@ view/{CTX}/.../{screen-name}/
 | ID | Rule | Lvl |
 |---|---|---|
 | PIPE-CD-01 | KHÔNG nhảy step | M |
-| PIPE-CD-02 | KHÔNG viết UI (đó là uk-code-html) | M |
+| PIPE-CD-02 | KHÔNG viết UI (đó là uk-code-vue-screen) | M |
 | PIPE-CD-03 | KHÔNG sửa rule (quay lại uk-business) | M |
 | PIPE-CD-04 | KHÔNG sửa DTO (quay lại uk-business/uk-design) | M |
 | PIPE-CD-05 | KHÔNG skip test | M |
@@ -798,15 +799,15 @@ view/{CTX}/.../{screen-name}/
 | ID | Conflict | Resolution |
 |---|---|---|
 | C-CD-01 | DTO field ở SPEC vs entity field | **DTO thắng** cho boundary. Entity có thể có field internal hơn. |
-| C-CD-02 | Validation rule ở uk-business vs uk-code-domain | **uk-business thắng** về rule ID + message. uk-code-domain implement. |
+| C-CD-02 | Validation rule ở uk-business vs uk-code-vue-domain | **uk-business thắng** về rule ID + message. uk-code-vue-domain implement. |
 | C-CD-03 | Mock data ở unit test vs real data | **Mock OK** cho unit test. Integration test phải real. |
-| C-CD-04 | Repository impl ở backend vs interface ở uk-code-domain | **Interface ở uk-code-domain, impl ở backend**. Mock impl cho test. |
+| C-CD-04 | Repository impl ở backend vs interface ở uk-code-vue-domain | **Interface ở uk-code-vue-domain, impl ở backend**. Mock impl cho test. |
 
 ---
 
 ## 8. HANDOFF CONTRACT
 
-### uk-code-domain → uk-code-html
+### uk-code-vue-domain → uk-code-vue-screen
 
 **Artifact đầu ra:**
 
@@ -822,14 +823,14 @@ view/{CTX}/.../{screen-name}/
 - `domain/service/__test__/*.test.ts`
 - `domain/service/__mocks__/*`
 
-**uk-code-html sẽ:**
+**uk-code-vue-screen sẽ:**
 - Tạo Vue component gọi `service.method()` từ store
 - Wire up button → action → service
 - Handle loading/error state
 - Bind DTO → view model
 - Test component (Cypress/Vitest)
 
-### uk-code-domain → uk-review
+### uk-code-vue-domain → uk-review
 
 **Audit cung cấp:**
 - Source code (entity, service, repository, test)
@@ -862,7 +863,7 @@ Step 1 read đủ 4 artifact
   AND §CD-2/3/7/8 đạt baseline
 ```
 
-→ **STOP & chuyển uk-code-html**
+→ **STOP & chuyển uk-code-vue-screen**
 
 ---
 
@@ -893,9 +894,9 @@ Chạy §CD checklist. Mặc định read-only.
 
 ## 11. LESSONS LEARNED
 
-### Bug APA-002 (2026-09-02) — Lessons for uk-code-domain
+### Bug APA-002 (2026-09-02) — Lessons for uk-code-vue-domain
 
-| # | Bug | Cách uk-code-domain phải bắt |
+| # | Bug | Cách uk-code-vue-domain phải bắt |
 |---|---|---|
 | **L-01** | Domain toàn placeholder | **PIPE-CD-01**: không viết code khi domain chưa DONE |
 | **L-08** | Domain toàn `_(Khai báo sau)_` | **AUTH-CD-04**: không thêm field không có trong SPEC |
@@ -914,4 +915,4 @@ Chạy §CD checklist. Mặc định read-only.
 
 ---
 
-**Type safety → Rule safety → Test safety → Handoff to uk-code-html.**
+**Type safety → Rule safety → Test safety → Handoff to uk-code-vue-screen.**

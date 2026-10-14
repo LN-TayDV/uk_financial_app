@@ -10,7 +10,7 @@ domain: SHARED
 status: WIP
 inputs: [Step-1 to Step-5 outputs, Damodaran knowledge package, SPEC.md, Vue prototype]
 outputs: [metric registry, historical data domain, formula registry, verification pipeline, provenance tracking, Vue integration adapter]
-depends_on: [step-1, step-2, step-3, step-4, uk-design]
+depends_on: [step-1, step-2, step-3, uk-design, uk-review]
 ---
 
 # /step-6 — Damodaran Knowledge Reconstruction → Analytics Integration
@@ -672,7 +672,7 @@ Step-6 PHẢI đọc trước:
 | 1 | `.claude/skills/step-1/SKILL.md` | Convention step-1 |
 | 2 | `.claude/skills/step-2/SKILL.md` | Convention step-2 |
 | 3 | `.claude/skills/step-3/SKILL.md` | Convention step-3 (placeholder) |
-| 4 | `.claude/skills/step-4/SKILL.md` | Convention step-4 |
+| 4 | ~~`.claude/skills/step-4/SKILL.md`~~ | Convention step-4 (archived 2026-10-14; functionality moved to `uk-review`) |
 | 5 | `.claude/skills/step-5/SKILL.md` | Convention step-5 |
 | 6 | `.claude/skills/uk-damodaran/SKILL.md` | Damodaran handling context |
 | 7 | `.claude/skills/investment-architecture/ARCHITECTURE.md` §53 | Canonical source authority |

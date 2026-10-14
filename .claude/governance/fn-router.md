@@ -14,7 +14,7 @@ Entry: `.claude/LAW.md` (living UI SoT). Hệ thống có các skill sau, mỗi 
 | **DDD decisions (HOW-TO-DECIDE)** | **`.claude/architecture/ddd/DDD-DECISION-FRAMEWORK.md`** | — | Domain-specific application |
 | Investment domain architecture | `investment-architecture` | `skills/investment-architecture/SKILL.md` | UI layout · CSS · component · viewport |
 | Domain design artifacts | `uk-business` | `skills/uk-business/SKILL.md` | Implementation · UI |
-| Implementation (code scaffolding) | `uk-code-domain` | `skills/uk-code-domain/SKILL.md` | Design decisions · UI |
+| Implementation (code scaffolding) | `uk-code-vue-domain` | `skills/uk-code-vue-domain/SKILL.md` | Design decisions · UI |
 | Screen/UI design & implementation | `uk-design` | `skills/uk-design/SKILL.md` | Entity · data model · formula · analytics |
 | Financial formulas | `fn-formula.md` | `.claude/fn-formula.md` | Domain design · UI |
 

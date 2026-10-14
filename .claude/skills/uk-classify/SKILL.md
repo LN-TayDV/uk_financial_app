@@ -213,7 +213,7 @@ Evidence:
 - Keyword match: "Vue", "filter", "table" — all SHARED technical keywords
 - No investment or corporate keywords detected
 
-Suggested next skill: uk-code-html (Vue scaffolding)
+Suggested next skill: uk-code-vue-screen (Vue scaffolding)
 Required inputs: approved HTML mock, current Pinia store
 ```
 

@@ -9,7 +9,7 @@ domain: SHARED
 status: ACTIVE
 inputs: [PASS audit report, approved SPEC.md, domain artifacts, approved HTML mock]
 outputs: [Vue components, Pinia stores, controllers, i18n bundles, domain code (entity/VO/enum/service/DTO)]
-depends_on: [uk-review, uk-code-domain, uk-code-html, uk-code-i18n]
+depends_on: [uk-review, uk-code-vue-domain, uk-code-vue-screen, uk-code-i18n]
 ---
 
 # uk-code — Implementation SoT

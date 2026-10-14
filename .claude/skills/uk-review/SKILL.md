@@ -2,7 +2,8 @@
 name: uk-review
 description: >-
   Review/Audit skill — chạy checklist §36A, §36B, §36D trên SPEC.md.
-  Mặc định READ-ONLY. Chỉ sửa khi user yêu cầu. Lệnh: /step-4 — chạy cho toàn bộ 68 màn hình.
+  Mặc định READ-ONLY. Chỉ sửa khi user yêu cầu. Lệnh: /fn-review (hoặc /uk-review) — chạy cho toàn bộ 68 màn hình.
+  (Lệnh /step-4 đã được archive 2026-10-14; functionality tích hợp vào uk-review.)
 version: 1.0
 domain: SHARED
 status: ACTIVE
@@ -95,9 +96,12 @@ Gate cuối cùng trước code. Bắt lỗi trước user.
 
 ---
 
-## 4. `/step-4` COMMAND
+## 4. `/fn-review` (hoặc `/uk-review`) COMMAND
 
-Gõ `/step-4` → chạy audit cho **tất cả 68 màn hình**.
+> Lệnh `/step-4` đã được archive 2026-10-14. Functionality giờ tích
+> hợp vào `uk-review` — gõ `/fn-review` hoặc `/uk-review` thay thế.
+
+Gõ `/fn-review` → chạy audit cho **tất cả 68 màn hình**.
 
 **Logic:**
 1. Đọc MATRIX.md — lấy danh sách màn hình chưa done uk-review
@@ -105,7 +109,7 @@ Gõ `/step-4` → chạy audit cho **tất cả 68 màn hình**.
 3. Xuất report: PASS/FAIL, P0/P1/P2 findings
 4. Update MATRIX.md
 
-**ANTI-FABRICATION STEP-4 RULES:**
+**ANTI-FABRICATION RULES (from archived step-4):**
 ```
 ✅ PHẢI: grep thực sự trong file — không "tưởng có"
 ✅ PHẢI: đọc file trước khi claim missing
