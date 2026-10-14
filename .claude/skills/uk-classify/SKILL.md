@@ -15,7 +15,7 @@ domain: SHARED
 status: ACTIVE
 inputs: [screen ID (e.g. PFL-001), BC prefix (e.g. PFL), feature description, task description]
 outputs: [classification result (one of the 6 enum values) with evidence, suggested skills, suggested artifacts]
-depends_on: [uk-business, uk-domain, uk-design]
+depends_on: [uk-business, uk-design]
 ---
 
 # uk-classify — Domain Classifier

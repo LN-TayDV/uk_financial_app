@@ -46,7 +46,8 @@
 | [`skills/uk-damodaran/SKILL.md`](skills/uk-damodaran/SKILL.md) | **INVESTMENT** | ACTIVE | Yes |
 | `skills/step-1/` … `skills/step-3/`, `skills/step-6/` | SHARED | ACTIVE / POINTER / WIP | Yes (legacy Step 1→6 pipeline) |
 | ~~`skills/step-4/`~~ | — | **ARCHIVED 2026-10-14** → `archive/skills-superseded/step-4/` | No (functionality moved to `uk-review`) |
-| `skills/uk-domain/SKILL.md` | SHARED | (to be merged in Batch 5) | Yes (legacy) |
+| ~~`skills/uk-domain/`~~ | — | **SUPERSEDED 2026-10-14** → `archive/skills-superseded/uk-domain/` | No (functionality merged into `uk-business`) |
+| `skills/uk-research/SKILL.md` | SHARED | **SUPERSEDED** by `step-1` (kept as entrypoint name only) | Yes (legacy) |
 
 ---
 
@@ -86,7 +87,7 @@
 | DDD knowledge/reference | `archive/docs/ddd/reference/` | — |
 | DDD decisions (HOW-TO-DECIDE) | `archive/docs/ddd/DDD-DECISION-FRAMEWORK.md` | — |
 | Investment domain architecture | `investment-architecture` | `skills/investment-architecture/SKILL.md` |
-| Domain design artifacts | `uk-domain` | `skills/uk-domain/SKILL.md` |
+| Domain design artifacts | `uk-business` (sole canonical; uk-domain SUPERSEDED 2026-10-14) | `skills/uk-business/SKILL.md` |
 | Implementation (code scaffolding) | `uk-code-vue-domain` / `uk-code-vue-screen` / `uk-code-i18n` | `skills/uk-*/SKILL.md` (legacy) |
 | Screen/UI design & implementation | `uk-design` | `skills/uk-design/SKILL.md` |
 | Financial formulas (numbers) | `fn-formula.md` (skill) | `governance/fn-formula.md` |

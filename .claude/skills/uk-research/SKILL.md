@@ -4,14 +4,21 @@ description: >-
   Research skill — thu thập và extract domain knowledge từ tài liệu gốc.
   Dùng khi gặp khái niệm tài chính mới: đọc source (Excel Damodaran, VAS/Thông tư,
   academic paper), extract business knowledge, output vào archive/docs/.
-  KHÔNG tự phát minh công thức. Chạy TRƯỚC uk-domain.
+  KHÔNG tự phát minh công thức. Chạy TRƯỚC uk-domain (now uk-business).
+
+  SUPERSEDED 2026-10-14: Body content merged into `step-1/SKILL.md`
+  (the canonical /step-1 implementation). `uk-research` is kept as
+  an entrypoint name only; its body now points to `step-1` for the
+  actual workflow. See Batch 5 of the Phase I skill-restructuring
+  plan for the consolidation rationale.
   Lệnh: /step-1 — chạy cho toàn bộ 68 màn hình cùng lúc.
-version: 1.0
+version: 2.0
 domain: SHARED
-status: ACTIVE
+status: SUPERSEDED
+superseded_by: step-1
 inputs: [Excel Damodaran, VAS/Thông tư, academic papers, user research queries]
 outputs: [research notes in archive/docs/]
-depends_on: [uk-doc]
+depends_on: [step-1, uk-doc]
 ---
 
 # uk-research — Research & Document Extraction

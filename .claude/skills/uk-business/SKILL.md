@@ -11,9 +11,13 @@ description: >-
 
   AUTHORITY: .claude/governance/fn-router.md §1 still lists this skill
   as the authority for "Domain design artifacts" (alongside uk-domain
-  per .claude/governance/MEMORY.md). Both skills are kept; defer to
-  fn-router.md for ownership decisions in case of conflict.
-version: 2.0
+  per .claude/governance/MEMORY.md). As of 2026-10-14 (Batch 5 of the
+  Phase I skill-restructuring plan), `uk-domain` has been SUPERSEDED
+  and its functionality consolidated into this skill. `uk-business`
+  is now the SOLE canonical domain design skill. `uk-domain` is
+  preserved at archive/skills-superseded/uk-domain/ for historical
+  reference only.
+version: 3.0
 domain: SHARED
 status: ACTIVE
 inputs: [Damodaran Excel, Vietnamese law corpus, academic papers, user interviews, industry standards]

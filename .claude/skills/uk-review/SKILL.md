@@ -9,7 +9,7 @@ domain: SHARED
 status: ACTIVE
 inputs: [SPEC.md, Domain SoT, HTML mock]
 outputs: [audit report (checklist §36A, §36B, §36D), domain traceability matrix]
-depends_on: [uk-business, uk-domain, uk-design]
+depends_on: [uk-business, uk-design]
 ---
 
 # uk-review — Reviewer/Auditor SoT

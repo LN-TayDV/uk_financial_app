@@ -12,7 +12,7 @@
 | Step 2 domain architecture (2026-10-06) | [`step2/STEP2_DOMAIN_ARCHITECTURE.md`](../workflows/step2/STEP2_DOMAIN_ARCHITECTURE.md) (10 sections · 5 domains SOUND · 7 OQs) |
 | Business architecture | [`investment-architecture/`](../skills/investment-architecture/SKILL.md) · `ARCHITECTURE.md` §53 = Source Authority |
 | DDD decision (HOW-TO-DECIDE) | [`DDD-DECISION-FRAMEWORK.md`](../archive/docs/ddd/DDD-DECISION-FRAMEWORK.md) R-101→R-112 |
-| Domain design artifacts | [`uk-domain/SKILL.md`](../skills/uk-domain/SKILL.md) (merged from uk-business, 2026-10-04) |
+| Domain design artifacts | [`uk-business/SKILL.md`](../skills/uk-business/SKILL.md) (sole canonical; `uk-domain` SUPERSEDED 2026-10-14, archived at `archive/skills-superseded/uk-domain/`) |
 | Financial formulas (số) | `FormulaCatalog` #1–521 · [`fn-formula.md`](fn-formula.md) |
 | Screen registry (runtime) | `uk.fn/fn.web/**/view/_registry/programs.json` |
 | Damodaran deep-read | [`archive/docs/excel/DEEP_DAMODARAN_REPORT.md`](../archive/docs/excel/DEEP_DAMODARAN_REPORT.md) — 23 BCs, 200 formulas, gap list |

@@ -38,10 +38,13 @@ skills. The **active set** per `governance/fn-router.md` §1 and
 | `uk-design` | UI/UX, screen architecture, layout, component, responsive, implementation, QA |
 | `investment-architecture` | Domain, entity, data model, formula, analytics, API contract |
 
-Other skills in `.claude/skills/` (step-1…step-6, uk-business, uk-code*,
-uk-damodaran, uk-doc, uk-domain, uk-research, uk-review) exist for legacy
-workflow pipelines. Their status has not yet been confirmed against the
-active set — see diagnostic report §11.3. Use with caution.
+Other skills in `.claude/skills/` (step-1…step-3, step-6, uk-business,
+uk-classify, uk-code-vue-domain, uk-code-vue-screen, uk-code-i18n,
+uk-damodaran, uk-doc, uk-research, uk-review) exist for the legacy
+workflow pipeline AND the new active set (status confirmed by
+diagnostic + Batches 1-5 of the Phase I skill-restructuring plan).
+See `INDEX.md` §2 for current domain/status columns. Use with care
+if a skill is marked `SUPERSEDED` (uk-research, uk-domain).
 
 ---
 

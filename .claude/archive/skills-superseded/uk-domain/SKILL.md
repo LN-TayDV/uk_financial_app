@@ -1,10 +1,14 @@
 ---
 name: uk-domain
 description: >-
-  Domain design skill — bounded context, entity/VO/enum, business rule, use case,
-  request/result DTO. ĐỌC research output TRƯỚC. KHÔNG phát minh domain khi chưa
-  có source. Chạy SAU uk-research. Lệnh: /step-2 — chạy cho toàn bộ 68 màn hình.
-version: 1.0
+  ~~Domain design skill — SUPERSEDED 2026-10-14 by `uk-business`.~~
+  Functionality merged into `uk-business/SKILL.md`. This skill is
+  preserved for historical reference only. Do not invoke.
+  See `uk-business` for the canonical domain design pipeline.
+version: 2.0
+domain: SHARED
+status: SUPERSEDED
+superseded_by: uk-business
 ---
 
 # uk-domain — Domain Design SoT

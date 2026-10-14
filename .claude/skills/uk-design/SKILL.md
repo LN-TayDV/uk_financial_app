@@ -6,9 +6,9 @@ description: >
 version: 2.1
 domain: SHARED
 status: ACTIVE
-inputs: [Domain SoT from uk-business/uk-domain, Bounded Context, Entity, Use Case DTOs]
+inputs: [Domain SoT from uk-business (sole canonical; uk-domain SUPERSEDED 2026-10-14), Bounded Context, Entity, Use Case DTOs]
 outputs: [SPEC.md, HTML mock, screen design artifacts]
-depends_on: [uk-business, uk-domain]
+depends_on: [uk-business]
 ---
 
 # uk-design — Screen Design SoT

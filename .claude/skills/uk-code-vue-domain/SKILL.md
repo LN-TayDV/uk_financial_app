@@ -13,7 +13,7 @@ domain: SHARED
 status: ACTIVE
 inputs: [SPEC.md §9 API/DTO, entity/design.md, usecase/UC-*.md from uk-business, approved SPEC, PASS audit report]
 outputs: [TypeScript/Vue code in domain/ (entity, VO, enum, aggregate, ALGO-XXX, service method)]
-depends_on: [uk-business, uk-domain, uk-design, uk-review]
+depends_on: [uk-business, uk-design, uk-review]
 ---
 
 > ⚠️ **IMPLEMENTATION ONLY**

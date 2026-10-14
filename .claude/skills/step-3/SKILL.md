@@ -13,7 +13,7 @@ domain: SHARED
 status: POINTER
 inputs: [Domain SoT from step-2, uk-design body files]
 outputs: [SPEC.md per screen, validation report from validate-specs.cjs]
-depends_on: [uk-business, uk-domain, uk-design]
+depends_on: [uk-business, uk-design]
 ---
 
 # step-3 — SPEC authoring + validation

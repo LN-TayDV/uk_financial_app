@@ -12,7 +12,7 @@ domain: SHARED
 status: ACTIVE
 inputs: [semantic knowledge package from step-1, MATRIX.md]
 outputs: [Domain SoT (Bounded Context, Entity/VO/Enum, Aggregate, Event, Business Rule, Domain Service, ALGO, Use Case, DTO, Screen Item Traceability)]
-depends_on: [step-1, uk-business, uk-domain]
+depends_on: [step-1, uk-business]
 ---
 
 # /step-2 — Domain Design v3.0
@@ -1343,7 +1343,7 @@ DO NOT convert DOMAIN_GAP into assumption
 Mỗi screen chỉ được:
 
 ```text
-uk-domain = DONE
+uk-business = DONE
 ```
 
 khi PASS tất cả:
@@ -1526,7 +1526,7 @@ Cho từng screen trong MATRIX:
 26. Write UC files
 27. Write BR files
 28. Write ALGO files
-29. Update MATRIX uk-domain = DONE only if PASS
+29. Update MATRIX uk-business = DONE only if PASS
 ```
 
 ---
@@ -1591,7 +1591,7 @@ Sau đó:
 
 ```text
 MATRIX.md
-uk-domain = DONE
+uk-business = DONE
 ```
 
 ---
