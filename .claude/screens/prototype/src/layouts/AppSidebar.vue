@@ -8,6 +8,12 @@
             </router-link>
         </div>
 
+        <!-- Current Mode Indicator -->
+        <div v-if="!isCollapsed" class="sidebar-mode-indicator" :class="`sidebar-mode-indicator--${modeStore.currentMode.toLowerCase()}`">
+            <span aria-hidden="true" class="mode-icon">{{ modeStore.mode.icon }}</span>
+            <span class="mode-label">{{ modeStore.modeLabel }}</span>
+        </div>
+
         <!-- Navigation Menu -->
         <nav aria-label="Main menu" class="sidebar-nav" role="navigation">
             <ul class="nav-list">
@@ -24,8 +30,8 @@
                     />
                 </li>
 
-                <!-- PORTFOLIO -->
-                <li class="nav-section" v-if="showSection('portfolio')">
+                <!-- INVESTMENT (PFL, SEC, ORD, ANL) -->
+                <li class="nav-section" v-if="isFeatureVisible('portfolio')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_PORTFOLIO') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('portfolio')"
@@ -36,8 +42,7 @@
                     />
                 </li>
 
-                <!-- SECURITIES -->
-                <li class="nav-section" v-if="showSection('securities')">
+                <li class="nav-section" v-if="isFeatureVisible('securities')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_SECURITIES') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('securities')"
@@ -48,8 +53,8 @@
                     />
                 </li>
 
-                <!-- ORDERS -->
-                <li class="nav-section" v-if="showSection('orders')">
+                <!-- ORDERS (Investment) -->
+                <li class="nav-section" v-if="isFeatureVisible('orders')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ORDERS') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('orders')"
@@ -60,8 +65,8 @@
                     />
                 </li>
 
-                <!-- ACCOUNTS -->
-                <li class="nav-section" v-if="showSection('accounts')">
+                <!-- ACCOUNTS (Corporate) -->
+                <li class="nav-section" v-if="isFeatureVisible('accounts')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ACCOUNTS') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('accounts')"
@@ -72,8 +77,8 @@
                     />
                 </li>
 
-                <!-- ANALYTICS -->
-                <li class="nav-section" v-if="showSection('analytics')">
+                <!-- ANALYTICS (Investment) -->
+                <li class="nav-section" v-if="isFeatureVisible('analytics')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ANALYTICS') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('analytics')"
@@ -84,8 +89,8 @@
                     />
                 </li>
 
-                <!-- APPROVAL -->
-                <li class="nav-section" v-if="showSection('approval')">
+                <!-- APPROVAL (Corporate) -->
+                <li class="nav-section" v-if="isFeatureVisible('approval')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_APPROVAL') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('approval')"
@@ -96,8 +101,8 @@
                     />
                 </li>
 
-                <!-- CASH -->
-                <li class="nav-section" v-if="showSection('cash')">
+                <!-- CASH (Corporate) -->
+                <li class="nav-section" v-if="isFeatureVisible('cash')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_CASH') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('cash')"
@@ -108,8 +113,8 @@
                     />
                 </li>
 
-                <!-- CORPFIN -->
-                <li class="nav-section" v-if="showSection('corpfin')">
+                <!-- CORPFIN (Corporate) -->
+                <li class="nav-section" v-if="isFeatureVisible('corpfin')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_CORPFIN') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('corpfin')"
@@ -120,7 +125,7 @@
                     />
                 </li>
 
-                <!-- DATA -->
+                <!-- DATA (Shared) -->
                 <li class="nav-section" v-if="showSection('data')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_DATA') }}</div>
                     <NavItem
@@ -132,7 +137,7 @@
                     />
                 </li>
 
-                <!-- FORMULAS -->
+                <!-- FORMULAS (Shared) -->
                 <li class="nav-section" v-if="showSection('formulas')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_FORMULAS') }}</div>
                     <NavItem
@@ -144,7 +149,7 @@
                     />
                 </li>
 
-                <!-- GOVERNANCE -->
+                <!-- GOVERNANCE (Shared) -->
                 <li class="nav-section" v-if="showSection('governance')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_GOVERNANCE') }}</div>
                     <NavItem
@@ -156,7 +161,7 @@
                     />
                 </li>
 
-                <!-- SETTINGS -->
+                <!-- SETTINGS (Shared) -->
                 <li class="nav-section" v-if="showSection('settings')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_SETTINGS') }}</div>
                     <NavItem
@@ -168,7 +173,7 @@
                     />
                 </li>
 
-                <!-- SYSTEM -->
+                <!-- SYSTEM (Shared) -->
                 <li class="nav-section" v-if="showSection('system')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_SYSTEM') }}</div>
                     <NavItem
@@ -180,8 +185,8 @@
                     />
                 </li>
 
-                <!-- TAX -->
-                <li class="nav-section" v-if="showSection('tax')">
+                <!-- TAX (Corporate) -->
+                <li class="nav-section" v-if="isFeatureVisible('tax')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_TAX') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('tax')"
@@ -192,7 +197,7 @@
                     />
                 </li>
 
-                <!-- TRANSACTIONS -->
+                <!-- TRANSACTIONS (Shared) -->
                 <li class="nav-section" v-if="showSection('transactions')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_TRANSACTIONS') }}</div>
                     <NavItem
@@ -204,7 +209,7 @@
                     />
                 </li>
 
-                <!-- UIDEV (Dev only) -->
+                <!-- UIDEV (Dev only, Shared) -->
                 <li class="nav-section" v-if="showSection('uidev')">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_UIDEV') }}</div>
                     <NavItem
@@ -240,6 +245,7 @@
 <script lang="ts" setup>
 import {ref, computed, defineComponent, h} from 'vue'
 import {useRouter, RouterLink} from 'vue-router'
+import {useBusinessModeStore} from '@/store/businessMode'
 import {useI18n, i18nNav} from '@/composables/useI18n'
 
 const {t} = useI18n()
@@ -338,6 +344,48 @@ function getMainScreens(feature: string) {
     return featureTree[feature] || []
 }
 
+/**
+ * Map sidebar feature → owning business mode.
+ * Sidebar feature names are reused for different subsystems, so
+ * we must explicitly classify per MASTER_ARCHITECTURE_CORRECTION §2.
+ *
+ * - INVESTMENT: portfolio, securities, orders, analytics
+ * - CORPORATE: accounts, approval, cash, corpfin, tax
+ * - SHARED (visible in both modes): home, data, formulas, governance, settings, system, transactions, uidev
+ */
+const FEATURE_OWNER: Record<string, 'INVESTMENT' | 'CORPORATE' | 'SHARED'> = {
+    home: 'SHARED',
+    portfolio: 'INVESTMENT',
+    securities: 'INVESTMENT',
+    orders: 'INVESTMENT',
+    analytics: 'INVESTMENT',
+    accounts: 'CORPORATE',
+    approval: 'CORPORATE',
+    cash: 'CORPORATE',
+    corpfin: 'CORPORATE',
+    tax: 'CORPORATE',
+    data: 'SHARED',
+    formulas: 'SHARED',
+    governance: 'SHARED',
+    settings: 'SHARED',
+    system: 'SHARED',
+    transactions: 'SHARED',
+    uidev: 'SHARED',
+}
+
+const modeStore = useBusinessModeStore()
+
+/**
+ * Returns true if a sidebar feature should be visible in the current mode.
+ * Wraps showSection so a section with no route is still hidden.
+ */
+function isFeatureVisible(feature: string): boolean {
+    if (!showSection(feature)) return false
+    const owner = FEATURE_OWNER[feature]
+    if (!owner || owner === 'SHARED') return true
+    return modeStore.currentMode === owner
+}
+
 // Sub-component for nav items
 const NavItem = defineComponent({
     name: 'NavItem',
@@ -395,6 +443,41 @@ defineExpose({
 .sidebar-brand {
     padding: var(--space-lg);
     border-bottom: 1px solid var(--border);
+}
+
+/* Mode indicator (current business system) */
+.sidebar-mode-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px var(--space-lg);
+    margin: 8px 12px 4px;
+    background: var(--surface-sunken);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.sidebar-mode-indicator--investment {
+    background: linear-gradient(135deg, #e0f2fe, #ddd6fe);
+    border-color: #a78bfa;
+    color: #5b21b6;
+}
+
+.sidebar-mode-indicator--corporate {
+    background: linear-gradient(135deg, #d1fae5, #ccfbf1);
+    border-color: #14b8a6;
+    color: #0f766e;
+}
+
+.sidebar-mode-indicator .mode-icon {
+    font-size: 16px;
+}
+
+.sidebar-mode-indicator .mode-label {
+    flex: 1;
+    line-height: 1.2;
 }
 
 .brand-link {

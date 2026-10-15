@@ -75,8 +75,8 @@
 |---|---|---|
 | [`workflows/`](workflows/) | Step 1–6 pipeline outputs | Active for Step 6; Steps 1–5 outputs are historical |
 | `workflows/step6/` | Step 6 phase outputs (6.1 committed; 6.2–6.4 uncommitted) | **WIP** — uncommitted in git, treat as in-progress |
-| [`work/tasks/`](work/tasks/) | Task descriptions, including `PROJECT_CURRENT_STATE.md` (2026-09-27 snapshot) | Active for current tasks |
-| [`work/diagnostics/`](work/diagnostics/) | Claude Code operating-system audits | Active for OS-level audits |
+| [`work/tasks/`](workflows/work/tasks/) | Task descriptions, including `PROJECT_CURRENT_STATE.md` (2026-09-27 snapshot) | Active for current tasks |
+| [`work/diagnostics/`](workflows/work/diagnostics/) | Claude Code operating-system audits | Active for OS-level audits |
 
 ---
 
@@ -111,8 +111,8 @@
 
 | Report | Status | Scope |
 |---|---|---|
-| [`work/diagnostics/claude_code_operational_diagnostic.md`](work/diagnostics/claude_code_operational_diagnostic.md) | DONE (2026-10-14) | Operating-system migration audit (Stages 1–6 all committed; protected dir verified unchanged) |
-| [`work/diagnostics/vuejs_skill_restructuring_diagnostic.md`](work/diagnostics/vuejs_skill_restructuring_diagnostic.md) | DONE (2026-10-14) — implementation in progress | Skill restructuring diagnostic for Vue.js + Domain A/B separation. Batches 1-2 of 5 done. |
+| [`work/diagnostics/claude_code_operational_diagnostic.md`](workflows/work/diagnostics/claude_code_operational_diagnostic.md) | DONE (2026-10-14) | Operating-system migration audit (Stages 1–6 all committed; protected dir verified unchanged) |
+| [`work/diagnostics/vuejs_skill_restructuring_diagnostic.md`](workflows/work/diagnostics/vuejs_skill_restructuring_diagnostic.md) | DONE (2026-10-14) — implementation in progress | Skill restructuring diagnostic for Vue.js + Domain A/B separation. Batches 1-2 of 5 done. |
 
 ---
 

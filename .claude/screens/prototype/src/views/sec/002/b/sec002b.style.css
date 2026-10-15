@@ -1,1 +1,198 @@
-/* SEC002B - Empty screen, no additional styles needed */
+/* SEC002B — Price Chart Tab (Chart Panel) */
+
+.sec002b {
+    padding: 1rem;
+}
+
+.cmd-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #f9fafb;
+    border-radius: 4px;
+}
+
+.cmd-bar__title {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.cmd-bar__price {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.last-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.change--up { color: #16a34a; font-weight: 600; }
+.change--down { color: #dc2626; font-weight: 600; }
+
+.card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Control bar (Z-SUB) */
+.control-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+}
+
+.control-group {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.control-label {
+    color: #6b7280;
+    font-size: 0.85rem;
+    margin-right: 0.25rem;
+}
+
+.control-btn {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 0.3rem 0.55rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: #374151;
+}
+
+.control-btn--active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.control-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: #374151;
+    cursor: pointer;
+}
+
+/* Chart card */
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem;
+}
+
+.chart-y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    right: 0.5rem;
+    top: 4rem;
+    bottom: 4rem;
+    pointer-events: none;
+}
+
+.chart-canvas {
+    height: 320px;
+    width: 100%;
+    background: linear-gradient(to bottom, #fafafa 0%, #fff 100%);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.volume-overlay {
+    background: #f3f4f6;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #4b5563;
+    text-align: center;
+}
+
+.volume-label {
+    font-weight: 600;
+}
+
+.chart-tooltip {
+    position: relative;
+    background: #1f2937;
+    color: #f9fafb;
+    padding: 0.6rem 0.85rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.chart-tooltip strong {
+    color: #93c5fd;
+    display: block;
+    margin-bottom: 0.35rem;
+}
+
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.tooltip-row span:first-child { color: #9ca3af; }
+
+.chart-meta {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+    flex-wrap: wrap;
+}
+
+.meta-item strong { color: #1f2937; }
+
+.state-loading,
+.state-error,
+.state-empty {
+    padding: 2rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+.state-error { color: #dc2626; }
+
+.btn {
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.9rem;
+    background: #fff;
+}
+
+.btn--primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}

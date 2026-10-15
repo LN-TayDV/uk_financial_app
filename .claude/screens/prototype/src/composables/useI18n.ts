@@ -4,7 +4,7 @@ import {currentLang, setLanguage} from './useLanguage'
 // ============================================================
 // Global Navigation I18N
 // ============================================================
-export const i18nNav = {
+export const i18nNav: Record<string, Record<string, string>> = {
     vi: {
         NAV_HOME: 'Trang chủ',
         NAV_PORTFOLIO: 'Danh mục',
@@ -84,7 +84,11 @@ export const i18nNav = {
         NAV_LANG_EN: 'English',
         NAV_TERMS: 'Điều khoản sử dụng',
         NAV_PRIVACY: 'Chính sách bảo mật',
-    },
+        MODE_INVESTMENT: 'Investment Portfolio',
+        MODE_INVESTMENT_SUB: 'Investment',
+        MODE_CORPORATE: 'Corporate Financial',
+        MODE_CORPORATE_SUB: 'Corporate',
+    } as Record<string, string>,
     en: {
         NAV_HOME: 'Home',
         NAV_PORTFOLIO: 'Portfolio',

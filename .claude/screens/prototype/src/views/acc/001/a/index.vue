@@ -332,8 +332,10 @@
                             <tr
                                 v-for="s in movementsData.statements"
                                 :key="s.id"
-                                :class="{ 'row--breach': s.isBreachDate }"
+                                :class="{ 'row--breach': s.isBreachDate, 'row--clickable': true }"
                                 tabindex="0"
+                                @click="viewStatement(s.id)"
+                                @keydown.enter="viewStatement(s.id)"
                             >
                                 <td>{{ s.date }}</td>
                                 <td><span class="ref-code">{{ s.reference || '—' }}</span></td>
@@ -421,7 +423,8 @@ import {
     sortBy,
     switchTab,
     t,
-    trendData
+    trendData,
+    viewStatement
 } from './acc001.vm'
 
 // Chart title/caption by tab

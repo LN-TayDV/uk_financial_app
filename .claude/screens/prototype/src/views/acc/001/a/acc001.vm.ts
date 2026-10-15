@@ -676,4 +676,42 @@ export function fmtSigned(v: number): string {
     return sign + v.toFixed(1)
 }
 
+// ============================================================
+// NAVIGATION
+// ============================================================
+import {useNavigation} from '@/composables/useNavigation'
+
+/**
+ * Drill into a single cash flow statement row.
+ * Routes to ACC-002 (account detail) with statement id in query.
+ */
+export function viewStatement(statementId: string): void {
+    const {navigateTo} = useNavigation()
+    navigateTo(`/view/acc/002/a?statementId=${encodeURIComponent(statementId)}`)
+}
+
+/**
+ * Open ACC-005 (Account Codes) configuration.
+ */
+export function viewAccountCodes(): void {
+    const {navigateTo} = useNavigation()
+    navigateTo('/view/acc/005/a')
+}
+
+/**
+ * Open ACC-101 (Account Settings) configuration.
+ */
+export function viewAccountSettings(): void {
+    const {navigateTo} = useNavigation()
+    navigateTo('/view/acc/101/a')
+}
+
+/**
+ * Open ACC-003 (Period Close).
+ */
+export function viewPeriodClose(): void {
+    const {navigateTo} = useNavigation()
+    navigateTo('/view/acc/003/a')
+}
+
 

@@ -11,6 +11,9 @@
 
         <!-- Navigation/Search -->
         <div class="header-actions">
+            <!-- Business Mode Selector -->
+            <BusinessModeSelector />
+
             <!-- Search -->
             <div class="search-box" role="search">
                 <input
@@ -83,6 +86,7 @@ import {useAuthStore} from '@/store/auth'
 import {useRouter} from 'vue-router'
 import {useI18n} from '@/composables/useI18n'
 import {useLanguage} from '@/composables/useLanguage'
+import BusinessModeSelector from '@/components/BusinessModeSelector.vue'
 
 const authStore = useAuthStore()
 const router = useRouter()

@@ -1,1 +1,229 @@
-/* TSX002B - Empty screen, no additional styles needed */
+/* TSX002B — Heatmap Variance Tab */
+
+.tsx002b {
+    padding: 1rem;
+}
+
+.cmd-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0.85rem;
+    background: #f9fafb;
+    border-radius: 4px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.control-label {
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.control-input {
+    padding: 0.3rem 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    background: #fff;
+    width: 70px;
+}
+
+.control-suffix {
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.section-header {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.95rem;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+/* Legend */
+.legend-bands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.legend-band {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: #4b5563;
+}
+
+.legend-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    border: 1px solid #d1d5db;
+}
+
+.legend-label {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Variance table */
+.matrix-scroll {
+    overflow-x: auto;
+}
+
+.variance-table {
+    border-collapse: separate;
+    border-spacing: 1px;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.variance-table th,
+.variance-table td {
+    padding: 0.4rem 0.5rem;
+    text-align: left;
+    background: #fff;
+}
+
+.variance-table th {
+    background: #f9fafb;
+    color: #374151;
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.text-right { text-align: right; }
+
+.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fff;
+    min-width: 100px;
+    box-shadow: 1px 0 0 #e5e7eb;
+}
+
+.metric-label {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.variance-cell {
+    cursor: pointer;
+    min-width: 50px;
+    transition: transform 0.1s;
+}
+
+.variance-cell:hover {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+}
+
+.col--first {
+    color: #9ca3af !important;
+    background: #f3f4f6 !important;
+}
+
+.cell-na {
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Drill-down */
+.drilldown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.drilldown-header h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #1f2937;
+}
+
+.info-row {
+    display: flex;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #f3f4f6;
+    gap: 0.75rem;
+}
+
+.info-row:last-child { border-bottom: 0; }
+
+.info-label {
+    flex: 0 0 140px;
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.info-value {
+    flex: 1;
+    color: #1f2937;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Z-FB note */
+.fb-note {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.state-loading,
+.state-error {
+    padding: 2rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+.state-error { color: #dc2626; }
+
+/* Buttons */
+.btn {
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.9rem;
+    background: #fff;
+}
+
+.btn--primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.btn--outline {
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+
+.btn--sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+}

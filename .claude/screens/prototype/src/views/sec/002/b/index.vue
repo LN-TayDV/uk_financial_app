@@ -1,14 +1,213 @@
 <template>
     <screen-template :title="t('SEC002B_1')" screen-id="SEC002B">
-        <div class="card p-6 text-center">
-            <p class="text-muted">{{ t('SEC002B_2') }}</p>
-            <p class="text-sm text-muted mt-2">{{ t('SEC002B_3') }}</p>
+        <div class="sec002b">
+
+            <!-- Z-CMD: Tab context -->
+            <div class="cmd-bar">
+                <span class="cmd-bar__title">{{ t('SEC002B_1') }} — {{ symbol }}</span>
+                <span class="cmd-bar__price">
+                    <span class="last-price">{{ formatPrice(lastPrice) }}</span>
+                    <span :class="priceChange >= 0 ? 'change--up' : 'change--down'">
+                        {{ priceChange >= 0 ? '+' : '' }}{{ formatPrice(priceChange) }}
+                        ({{ priceChangePct >= 0 ? '+' : '' }}{{ priceChangePct.toFixed(2) }}%)
+                    </span>
+                </span>
+            </div>
+
+            <!-- Loading -->
+            <div v-if="screenState === 'LOADING' || screenState === 'TYPE_CHANGING' || screenState === 'PERIOD_CHANGING'" class="state-loading">
+                {{ t('SEC002B_19') }}
+            </div>
+
+            <!-- Error -->
+            <div v-else-if="screenState === 'ERROR'" class="state-error">
+                <p>{{ errorMessage }}</p>
+                <button class="btn btn--primary" @click="retry">{{ t('SEC002B_22') }}</button>
+            </div>
+
+            <!-- Empty -->
+            <div v-else-if="!hasData" class="state-empty">
+                {{ t('SEC002B_20') }}
+            </div>
+
+            <!-- Main content -->
+            <div v-else class="sec002b__content">
+
+                <!-- Z-SUB: Chart type + period + volume toggle -->
+                <div class="control-bar">
+                    <div class="control-group">
+                        <span class="control-label">{{ t('SEC002B_2') }}:</span>
+                        <button
+                            v-for="ct in chartTypeOptions"
+                            :key="ct"
+                            class="control-btn"
+                            :class="{ 'control-btn--active': chartType === ct }"
+                            @click="setChartType(ct)"
+                        >{{ t('SEC002B_' + (ct === 'LINE' ? 3 : ct === 'CANDLE' ? 4 : 5)) }}</button>
+                    </div>
+                    <div class="control-group">
+                        <span class="control-label">{{ t('SEC002B_6') }}:</span>
+                        <button
+                            v-for="p in periodOptions"
+                            :key="p"
+                            class="control-btn"
+                            :class="{ 'control-btn--active': period === p }"
+                            :title="intervals[p]"
+                            @click="setPeriod(p)"
+                        >{{ t('SEC002B_' + (p === '1D' ? 7 : p === '1W' ? 8 : p === '1M' ? 9 : p === '3M' ? 10 : p === '6M' ? 11 : p === '1Y' ? 12 : 13)) }}</button>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-toggle">
+                            <input
+                                type="checkbox"
+                                :checked="showVolume"
+                                @change="toggleVolume"
+                            />
+                            {{ t('SEC002B_14') }}
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Z-WORK: Price chart (visual mock — bars scaled to range) -->
+                <div class="card chart-card">
+                    <div class="chart-y-axis">
+                        <div class="chart-y-label">{{ formatPrice(priceHigh) }}</div>
+                        <div class="chart-y-label">{{ formatPrice(priceLow) }}</div>
+                    </div>
+                    <div class="chart-canvas">
+                        <!-- LINE -->
+                        <svg
+                            v-if="chartType === 'LINE'"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                            class="chart-svg"
+                        >
+                            <polyline
+                                :points="lineSeries.map((p, i) => {
+                                    const x = (i / (lineSeries.length - 1)) * 100
+                                    const y = 100 - ((p.price - priceLow) / (priceHigh - priceLow || 1)) * 100
+                                    return x + ',' + y
+                                }).join(' ')"
+                                stroke="#2563eb"
+                                fill="none"
+                                stroke-width="0.6"
+                            />
+                        </svg>
+                        <!-- CANDLE -->
+                        <svg
+                            v-else-if="chartType === 'CANDLE'"
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                            class="chart-svg"
+                        >
+                            <g v-for="(p, i) in series" :key="p.id">
+                                <line
+                                    :x1="(i / series.length) * 100 + 0.5"
+                                    :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
+                                    :x2="(i / series.length) * 100 + 0.5"
+                                    :y2="100 - ((p.low - priceLow) / (priceHigh - priceLow || 1)) * 100"
+                                    stroke="#6b7280"
+                                    stroke-width="0.2"
+                                />
+                                <rect
+                                    :x="(i / series.length) * 100"
+                                    :y="100 - ((Math.max(p.open, p.close) - priceLow) / (priceHigh - priceLow || 1)) * 100"
+                                    width="1"
+                                    :height="Math.abs((p.close - p.open) / (priceHigh - priceLow || 1)) * 100"
+                                    :fill="p.close >= p.open ? '#16a34a' : '#dc2626'"
+                                />
+                            </g>
+                        </svg>
+                        <!-- BAR -->
+                        <svg
+                            v-else
+                            viewBox="0 0 100 100"
+                            preserveAspectRatio="none"
+                            class="chart-svg"
+                        >
+                            <line
+                                v-for="(p, i) in series"
+                                :key="p.id"
+                                :x1="(i / series.length) * 100 + 0.5"
+                                :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
+                                :x2="(i / series.length) * 100 + 0.5"
+                                :y2="100 - ((p.low - priceLow) / (priceHigh - priceLow || 1)) * 100"
+                                :stroke="p.close >= p.open ? '#16a34a' : '#dc2626'"
+                                stroke-width="0.6"
+                            />
+                        </svg>
+                    </div>
+
+                    <!-- Volume overlay (BR-SEC002B-04) -->
+                    <div v-if="showVolume" class="volume-overlay">
+                        <span class="volume-label">{{ t('SEC002B_15') }}: {{ formatVolume(totalVolume) }}</span>
+                    </div>
+                </div>
+
+                <!-- Tooltip area -->
+                <div v-if="hoveredPoint" class="card chart-tooltip">
+                    <strong>{{ t('SEC002B_16') }}</strong>
+                    <div class="tooltip-row">
+                        <span>Date:</span> <span>{{ hoveredPoint.date }}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span>Open:</span> <span>{{ formatPrice(hoveredPoint.open) }}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span>High:</span> <span>{{ formatPrice(hoveredPoint.high) }}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span>Low:</span> <span>{{ formatPrice(hoveredPoint.low) }}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span>Close:</span> <span>{{ formatPrice(hoveredPoint.close) }}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span>Volume:</span> <span>{{ formatVolume(hoveredPoint.volume) }}</span>
+                    </div>
+                </div>
+
+                <div class="card chart-meta">
+                    <span class="meta-item">{{ t('SEC002B_17') }}: <strong>{{ formatPrice(lastPrice) }}</strong></span>
+                    <span class="meta-item">{{ t('SEC002B_18') }}: scroll/pinch</span>
+                </div>
+            </div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
+import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {t} from './sec002b.vm'
+import {
+    chartType,
+    chartTypeOptions,
+    errorMessage,
+    formatPrice,
+    formatVolume,
+    hasData,
+    intervals,
+    lastPrice,
+    lineSeries,
+    loadData,
+    period,
+    periodOptions,
+    priceChange,
+    priceChangePct,
+    priceHigh,
+    priceLow,
+    retry,
+    screenState,
+    series,
+    setChartType,
+    setPeriod,
+    showVolume,
+    symbol,
+    t,
+    toggleVolume
+} from './sec002b.vm'
+
+onMounted(() => { loadData() })
 </script>
+
 <style scoped src="./sec002b.style.css"></style>
