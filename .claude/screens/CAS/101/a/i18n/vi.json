@@ -1,5 +1,5 @@
 {
-    "screenId": "CAS-101",
+    "screenId": "CAS101",
     "screenName": "CAS-101 — Cấu hình Nguồn dữ liệu Dòng tiền",
     "fields": {
         "TenNganHang": "Ngân hàng",

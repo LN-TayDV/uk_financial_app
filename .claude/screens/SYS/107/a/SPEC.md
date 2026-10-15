@@ -213,3 +213,25 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 - **Use cases:** `domain/usecase/` chứa UC-SYS-010 (ViewLocaleSettings) + UC-SYS-011 (UpdateLocaleSettings) — **stale scope**: mô tả dưới BC "Data Governance — Internationalization" với timezone + personal preferences override; canonical cho màn này là Settings BC, system-wide, MVP-locked fields, không có timezone — UC-SYS107-001..005 theo domain §8.
 - **ALGO index:** domain §10 liệt kê ALGO-SYS107-001..005 — **note:** `domain/service/` hiện chứa ALGO-001_get-scheduled-jobs.md + ALGO-002_trigger-job.md (scheduled jobs — không phải locale settings); ALGO files cho SYS-107 pending step-5.
 - **Formatting engine (domain §9):** Intl.NumberFormat('vi-VN') · Intl.DateTimeFormat('vi-VN') · Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).
+
+---
+
+## §36B Canonical Checklist (§11)
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 2 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC rows present |
+| 4 | §4 SDL Pattern Decision | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
+| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `SYS107_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+**Total: 13 items.**

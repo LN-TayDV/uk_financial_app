@@ -171,3 +171,25 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - **Stale usecase note**: `domain/usecase/` contains only `UC-TAX-005.md` (ViewIncomeClassification) — pre-canonical income-classification concept under BC "Data Governance — Income Classification" that domain does NOT support (no TaxIncome entity, no incomeByType field; Income Summary removed from §4). Canonical UCs: UC-TAX002A-001..004 per domain §8 — **UC files for UC-TAX002A-001..004 do not exist** — pending step-2 backfill.
 - **ALGO index note**: domain §8 TaxReportService defines 4 methods (UC-TAX002A-001..004). No domain/service/ directory exists for TAX-002 — ALGO files pending step-5.
 - **Pattern mismatch note**: SPEC header PATTERN-001 (Report Layout) vs domain §6.1 header PATTERN-006 (Form with Sections) — pending step-2 confirmation (screen is a read-only report viewer, no editable form sections).
+
+---
+
+## §36B Canonical Checklist (§11)
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 0 rows |
+| 2 | §36A DTO Field column filled | FAIL | Missing |
+| 3 | §36A Use Case column filled | PASS | UC rows present |
+| 4 | §4 SDL Pattern Decision | FAIL | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | FAIL | §4 |
+| 8 | §4 Binding Sheet | FAIL | §4 |
+| 9 | TypeScript DTO interfaces present | FAIL | §7 |
+| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
+| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `TAX002_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+**Total: 13 items.**

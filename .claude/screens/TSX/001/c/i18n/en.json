@@ -1,5 +1,5 @@
 {
-    "screenId": "TSX-001/c",
+    "screenId": "TSX001C",
     "screenName": "Export",
     "keys": {
         "TSX001C_1": "File Format",
@@ -16,5 +16,6 @@
         "TSX001C_12": "No data to export",
         "TSX001C_13": "Select at least one column",
         "TSX001C_14": "Export successful"
-    }
+    },
+    "enum": {}
 }

@@ -1,5 +1,5 @@
 {
-    "screenId": "SEC-002",
+    "screenId": "SEC002",
     "screenName": "Security Detail",
     "fields": {
         "symbol": "Symbol",

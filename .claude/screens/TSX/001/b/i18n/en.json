@@ -1,5 +1,5 @@
 {
-    "screenId": "TSX-001/b",
+    "screenId": "TSX001B",
     "screenName": "Multi-Currency",
     "keys": {
         "TSX001B_1": "Multi-Currency",
@@ -18,5 +18,6 @@
         "TSX001B_14": "FX rates may be stale",
         "TSX001B_15": "No FX rate data",
         "TSX001B_16": "Loading FX rates..."
-    }
+    },
+    "enum": {}
 }

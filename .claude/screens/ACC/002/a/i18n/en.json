@@ -1,53 +1,42 @@
 {
-    "screenId": "ACC-002",
+    "screenId": "ACC002A",
     "screenName": "Account Detail",
-    "fields": {
-        "accountNumber": "Account Number",
-        "bankName": "Bank",
-        "accountType": "Account Type",
-        "availableBalance": "Available Balance",
-        "pendingBalance": "Pending Balance",
-        "totalBalance": "Total Balance",
-        "transactions": "Transactions",
-        "amount": "Amount",
-        "fee": "Fee",
-        "netAmount": "Net Amount",
-        "reference": "Reference",
-        "status": "Status"
+    "variant": "a",
+    "format": "numeric_prefix",
+    "generated_by": "step-3 migration 2026-10-15",
+    "totalKeys": 29,
+    "keys": {
+        "ACC002A_1": "Account Detail",
+        "ACC002A_2": "Available Balance",
+        "ACC002A_3": "Pending Balance",
+        "ACC002A_4": "Total Balance",
+        "ACC002A_5": "Account Number",
+        "ACC002A_6": "Bank",
+        "ACC002A_7": "Account Type",
+        "ACC002A_8": "All",
+        "ACC002A_9": "Deposit",
+        "ACC002A_10": "Withdraw",
+        "ACC002A_11": "History",
+        "ACC002A_12": "Back",
+        "ACC002A_13": "Deposit",
+        "ACC002A_14": "Withdraw",
+        "ACC002A_15": "Refresh",
+        "ACC002A_16": "Date",
+        "ACC002A_17": "Type",
+        "ACC002A_18": "Amount",
+        "ACC002A_19": "Fee",
+        "ACC002A_20": "Net",
+        "ACC002A_21": "Status",
+        "ACC002A_22": "Pending",
+        "ACC002A_23": "Completed",
+        "ACC002A_24": "Failed",
+        "ACC002A_25": "No transactions yet",
+        "ACC002A_26": "Failed to load data",
+        "ACC002A_27": "Retry",
+        "ACC002A_28": "Apply",
+        "ACC002A_29": "Clear"
     },
-    "messages": {
-        "back": "Back",
-        "deposit": "Deposit",
-        "withdraw": "Withdraw",
-        "confirmDeposit": "Confirm Deposit",
-        "confirmWithdraw": "Confirm Withdrawal",
-        "cancel": "Cancel",
-        "close": "Close",
-        "loading": "Loading...",
-        "error": "An error occurred",
-        "success": "Success",
-        "copy": "Copy",
-        "copied": "Copied",
-        "noTransactions": "No transactions yet"
-    },
-    "sections": {
-        "balance": "Balance",
-        "accountInfo": "Account Information",
-        "bankInfo": "Linked Bank",
-        "limits": "Limits",
-        "allTransactions": "All Transactions",
-        "depositHistory": "Deposit History",
-        "withdrawHistory": "Withdrawal History",
-        "tradeHistory": "Trade History",
-        "bankTransfer": "Bank Transfer Info"
-    },
-    "tabs": {
-        "all": "All",
-        "deposit": "Deposits",
-        "withdraw": "Withdrawals",
-        "trade": "Trades"
-    },
-    "ENUM": {
+    "enum": {
         "ACCOUNT_TYPE": {
             "PRIMARY": "Primary Account",
             "MARGIN": "Margin Account",
@@ -75,7 +64,7 @@
             "CANCELLED": "Cancelled"
         },
         "PAYMENT_METHOD": {
-            "BASH_TRANSFER": "Bank Transfer",
+            "BANK_TRANSFER": "Bank Transfer",
             "CARD": "ATM Card"
         }
     }

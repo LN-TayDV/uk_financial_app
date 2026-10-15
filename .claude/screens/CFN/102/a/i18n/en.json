@@ -1,28 +1,31 @@
 {
-    "screenId": "CFN-102",
+    "screenId": "CFN102",
     "screenName": "CFN-102",
-    "fields": {
-        "TenNganHangVay": "Ngân hàng cho vay",
-        "ICRToiThieu": "ICR tối thiểu",
-        "NoTrenEBITDAToiDa": "Nợ/EBITDA tối đa",
-        "HeSoThanhToanToiThieu": "Hệ số thanh toán TT"
-    },
-    "messages": {
+    "keys": {
+        "CFN102_1": "Covenant list by lending bank",
+        "CFN102_2": "Lending bank",
+        "CFN102_3": "Minimum ICR",
+        "CFN102_4": "Maximum Debt/EBITDA",
+        "CFN102_5": "Minimum Current Ratio",
+        "CFN102_6": "Warning threshold",
+        "CFN102_7": "Edit",
+        "CFN102_8": "Delete",
+        "CFN102_9": "Add covenant",
+        "CFN102_10": "Save",
+        "CFN102_11": "Cancel",
+        "CFN102_12": "e.g. ≥ 2.0",
+        "CFN102_13": "e.g. ≤ 3.5",
+        "CFN102_14": "e.g. ≥ 1.2",
+        "CFN102_15": "90% → yellow HOME",
         "loading": "Loading...",
         "error": "An error occurred",
         "noData": "No data",
-        "save": "Save",
-        "cancel": "Cancel",
+        "success": "Success",
+        "confirm": "Confirm",
         "delete": "Delete",
         "edit": "Edit",
         "add": "Add",
-        "export": "Export Excel",
-        "refresh": "Refresh",
-        "search": "Search",
-        "filter": "Filter",
-        "confirm": "Confirm",
-        "success": "Success",
-        "required": "Required",
-        "invalid": "Invalid"
-    }
+        "required": "Required"
+    },
+    "enum": {}
 }

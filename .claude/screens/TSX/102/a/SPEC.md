@@ -179,3 +179,25 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - **UC stale note**: usecase/ contains UC-TSX-007.md + UC-TSX-008.md (stale — TSX-001's UC IDs); canonical UCs for this screen are UC-TSX102-001..004 (defined in domain §8 service signatures) — pending step-2 UC file backfill
 - **LINK-PENDING**: old §16 links — parent `09-phan-he-phan-tich-da-ky.md` (does not exist anywhere in .claude) + `../MAIN-DATA-06/` (legacy name — canonical DAT screen ref pending) + `../SET-SYS-01/` (legacy name → SYS-101/a)
 - **Old §15 review notes resolved**: #1 "MaxHistoryQuarters explicit field P1 Sync H-03" → resolved by domain §4 PeriodSpineConfigVO.maxHistoryQuarters (computed) + §5 SystemSpineConfig.effectiveMaxQuarters; #2 "Form layout P0 §4 invented" → resolved by canonical §4.1–4.6 (PATTERN-006, 3 sections)
+
+---
+
+## §36B Canonical Checklist (§11)
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 0 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC rows present |
+| 4 | §4 SDL Pattern Decision | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | FAIL | §7 |
+| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
+| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `TSX102_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+**Total: 13 items.**

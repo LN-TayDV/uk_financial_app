@@ -75,6 +75,7 @@ export const i18n = {
         'CFN101_45': 'Lúc',
         'CFN101_46': 'Đã xảy ra lỗi',
         'CFN101_47': 'Chưa có dữ liệu',
+        'CFN101_48': 'Kiểm tra: {n}/{total} tham số đã kết nối',
         // §5 screenName for <screen-template>
         'screenName': 'CFN-101 — Tham số WACC & CAPM',
     },
@@ -126,6 +127,7 @@ export const i18n = {
         'CFN101_45': 'At',
         'CFN101_46': 'Error occurred',
         'CFN101_47': 'No data',
+        'CFN101_48': 'Check: {n}/{total} parameters connected',
         'screenName': 'CFN-101 — WACC & CAPM Parameters',
     }
 }
@@ -521,11 +523,11 @@ export function onInputChange(field: keyof WACCInputs) {
 export async function saveWACC() {
     validationErrors.value = validate(inputs.value)
     if (validationErrors.value.length > 0) {
-        showToastMsg(i18n.vi.cfn_101_err_required, 'error')
+        showToastMsg(t('CFN101_26'), 'error')
         return
     }
     if (isLocked.value) {
-        showToastMsg(i18n.vi.cfn_101_locked_banner, 'error')
+        showToastMsg(t('CFN101_42'), 'error')
         return
     }
 
@@ -538,12 +540,12 @@ export async function saveWACC() {
         // const cmd: UpdateWACCCommand = { ...inputs.value }
         // await api.put('/settings/cfo/wacc', cmd)
 
-        showToastMsg(i18n.vi.cfn_101_success_save, 'success')
+        showToastMsg(t('CFN101_25'), 'success')
         screenState.value = 'LOADED'
         dirtyFields.value.clear()
     } catch {
         screenState.value = 'ERROR'
-        showToastMsg(i18n.vi.cfn_101_error, 'error')
+        showToastMsg(t('CFN101_46'), 'error')
     }
 }
 
@@ -578,21 +580,21 @@ export function checkConnections() {
 
 export function getSourceLabel(source: ParamSource): string {
     const map: Record<ParamSource, I18nKey> = {
-        MANUAL: 'cfn_101_source_manual',
-        DAMODARAN: 'cfn_101_source_damodaran',
-        SYS_SETTING: 'cfn_101_source_sys',
-        CALCULATED: 'cfn_101_source_calc',
+        MANUAL: 'CFN101_34',
+        DAMODARAN: 'CFN101_28',
+        SYS_SETTING: 'CFN101_33',
+        CALCULATED: 'CFN101_35',
     }
     return t(map[source])
 }
 
 export function getFormulaDisplay(formulaId: string): string {
     const map: Record<string, I18nKey> = {
-        'FM-wacccalc-KE-001': 'cfn_101_formula_ke',
-        'FM-wacccalc-KD-POST-001': 'cfn_101_formula_rds',
-        'FM-wacccalc-WACC-001': 'cfn_101_formula_wacc',
+        'FM-wacccalc-KE-001': 'CFN101_29',
+        'FM-wacccalc-KD-POST-001': 'CFN101_30',
+        'FM-wacccalc-WACC-001': 'CFN101_31',
     }
-    return t(map[formulaId] ?? 'cfn_101_source_calc')
+    return t(map[formulaId] ?? 'CFN101_35')
 }
 
 // ============================================================

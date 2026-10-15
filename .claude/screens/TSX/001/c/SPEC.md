@@ -178,3 +178,25 @@ Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KP
 - **ALGO index note**: ALGO-TSX-001c-001..003 defined INLINE in domain §10 with full pseudocode (Export Job Configuration / Export Execution / Filename Generation); no domain/service/ directory — ALGO files pending step-5
 - **UC gap note**: domain §8 TypeScript signatures (configureExport / triggerExport / checkExportStatus / getDownloadUrl / cancelExport / validateFilename / generateFilename) have NO UC IDs; no usecase/ folder — pending step-2 UC backfill
 - **DOMAIN_GAP note**: domain has NO §6.1 Screen Item Traceability (§6.1 = 20-BR Rule Index) — §36A above is derived from SPEC fields/actions + domain concepts; pending step-2 backfill
+
+---
+
+## §36B Canonical Checklist (§11)
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 1 rows |
+| 2 | §36A DTO Field column filled | FAIL | Missing |
+| 3 | §36A Use Case column filled | FAIL | Missing |
+| 4 | §4 SDL Pattern Decision | FAIL | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | FAIL | §7 |
+| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
+| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `TSX001C_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+**Total: 13 items.**

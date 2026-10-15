@@ -1,7 +1,6 @@
 {
-    "screenId": "CFN-101",
+    "screenId": "CFN101",
     "screenName": "CFN-101 — Tham số WACC & CAPM",
-
     "keys": {
         "CFN101_1": "Tham số WACC & CAPM",
         "CFN101_2": "Lưu",
@@ -52,7 +51,6 @@
         "CFN101_47": "Chưa có dữ liệu",
         "CFN101_48": "Kiểm tra: {n}/{total} tham số có kết nối"
     },
-
     "enum": {
         "SOURCE_TYPE": {
             "MANUAL": "Thủ công",

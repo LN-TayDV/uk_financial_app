@@ -1,28 +1,25 @@
 {
-    "screenId": "DAT-103",
+    "screenId": "DAT103",
     "screenName": "DAT-103",
-    "fields": {
-        "SoNgayStale_BCTC": "Stale BCTC (ngày)",
-        "SoNgayStale_BANK": "Stale NH (ngày)",
-        "SoNgayStale_ARAP": "Stale AR/AP (ngày)",
-        "EmailCanhBao": "Email cảnh báo"
+    "keys": {
+        "DAT103_1": "Stale Thresholds & Alerts",
+        "DAT103_2": "Stale Thresholds by Source",
+        "DAT103_3": "Variance Threshold & Alerts",
+        "DAT103_4": "Stale BCTC (days)",
+        "DAT103_5": "Stale Bank (days)",
+        "DAT103_6": "Stale AR/AP (days)",
+        "DAT103_7": "BCTC–NH Variance (%)",
+        "DAT103_8": "Alert Email",
+        "DAT103_9": "Alert Channels",
+        "DAT103_10": "Save",
+        "DAT103_11": "Cancel",
+        "DAT103_12": "Test Notification",
+        "DAT103_13": "No thresholds configured — using defaults",
+        "DAT103_14": "Invalid email format",
+        "DAT103_15": "Stale days must be ≥ 1",
+        "DAT103_16": "Loading...",
+        "DAT103_17": "Saving...",
+        "DAT103_18": "Sending..."
     },
-    "messages": {
-        "loading": "Loading...",
-        "error": "An error occurred",
-        "noData": "No data",
-        "save": "Save",
-        "cancel": "Cancel",
-        "delete": "Delete",
-        "edit": "Edit",
-        "add": "Add",
-        "export": "Export Excel",
-        "refresh": "Refresh",
-        "search": "Search",
-        "filter": "Filter",
-        "confirm": "Confirm",
-        "success": "Success",
-        "required": "Required",
-        "invalid": "Invalid"
-    }
+    "enum": {}
 }

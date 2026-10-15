@@ -1,42 +1,42 @@
 {
-  "screenId": "SET-001c",
-  "screenName": "Notifications",
-  "fields": {
-    "emailNotifications": "Email Notifications",
-    "pushNotifications": "Push Notifications",
-    "smsNotifications": "SMS Notifications"
-  },
-  "messages": {
-    "save": "Save Changes",
-    "cancel": "Cancel",
-    "restoreDefaults": "Restore Defaults",
-    "loading": "Loading...",
-    "error": "Error occurred",
-    "success": "Updated successfully"
-  },
-  "sections": {
-    "email": "Email",
-    "push": "Push",
-    "sms": "SMS"
-  },
-  "NOTIFICATIONS": {
-    "order": "Order Notifications",
-    "orderDesc": "Receive updates about your orders",
-    "dividend": "Dividend Notifications",
-    "dividendDesc": "Receive notification when dividend is paid",
-    "weeklyReport": "Weekly Reports",
-    "weeklyReportDesc": "Receive weekly summary report",
-    "monthlyReport": "Monthly Reports",
-    "monthlyReportDesc": "Receive detailed monthly report",
-    "promotions": "Promotions",
-    "promotionsDesc": "Receive offers and promotions",
-    "priceAlert": "Price Alerts",
-    "priceAlertDesc": "Receive alerts when price reaches threshold",
-    "news": "Market News",
-    "newsDesc": "Receive market news and updates",
-    "otp": "OTP Notifications",
-    "otpDesc": "Receive verification codes via SMS",
-    "security": "Security Alerts",
-    "securityDesc": "Receive alerts on unusual activity"
-  }
+    "screenId": "SET001C",
+    "screenName": "Notifications",
+    "fields": {
+        "emailNotifications": "Email Notifications",
+        "pushNotifications": "Push Notifications",
+        "smsNotifications": "SMS Notifications"
+    },
+    "messages": {
+        "save": "Save Changes",
+        "cancel": "Cancel",
+        "restoreDefaults": "Restore Defaults",
+        "loading": "Loading...",
+        "error": "Error occurred",
+        "success": "Updated successfully"
+    },
+    "sections": {
+        "email": "Email",
+        "push": "Push",
+        "sms": "SMS"
+    },
+    "NOTIFICATIONS": {
+        "order": "Order Notifications",
+        "orderDesc": "Receive updates about your orders",
+        "dividend": "Dividend Notifications",
+        "dividendDesc": "Receive notification when dividend is paid",
+        "weeklyReport": "Weekly Reports",
+        "weeklyReportDesc": "Receive weekly summary report",
+        "monthlyReport": "Monthly Reports",
+        "monthlyReportDesc": "Receive detailed monthly report",
+        "promotions": "Promotions",
+        "promotionsDesc": "Receive offers and promotions",
+        "priceAlert": "Price Alerts",
+        "priceAlertDesc": "Receive alerts when price reaches threshold",
+        "news": "Market News",
+        "newsDesc": "Receive market news and updates",
+        "otp": "OTP Notifications",
+        "otpDesc": "Receive verification codes via SMS",
+        "security": "Security Alerts",
+        "securityDesc": "Receive alerts on unusual activity"
+    }
 }

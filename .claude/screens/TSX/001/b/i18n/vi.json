@@ -1,5 +1,5 @@
 {
-    "screenId": "TSX-001/b",
+    "screenId": "TSX001B",
     "screenName": "Đa tiền tệ",
     "keys": {
         "TSX001B_1": "Đa tiền tệ",
@@ -18,5 +18,6 @@
         "TSX001B_14": "Cảnh báo: tỷ giá có thể chưa cập nhật",
         "TSX001B_15": "Không có dữ liệu tỷ giá",
         "TSX001B_16": "Đang tải tỷ giá..."
-    }
+    },
+    "enum": {}
 }

@@ -1,5 +1,5 @@
 {
-    "screenId": "SYS-104",
+    "screenId": "SYS104",
     "screenName": "SYS-104 — Phân quyền màn hình",
     "fields": {
         "MaTranQuyen": "Ma trận",

@@ -1,5 +1,5 @@
 {
-    "screenId": "TSX-001/c",
+    "screenId": "TSX001C",
     "screenName": "Xuất",
     "keys": {
         "TSX001C_1": "Định dạng file",
@@ -16,5 +16,6 @@
         "TSX001C_12": "Không có dữ liệu để xuất",
         "TSX001C_13": "Vui lòng chọn ít nhất một cột",
         "TSX001C_14": "Đã xuất thành công"
-    }
+    },
+    "enum": {}
 }

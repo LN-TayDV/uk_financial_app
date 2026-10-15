@@ -1,1 +1,89 @@
-\// Knowledge provider types for Step 6 financial data\n\n// Metric Registry Entry\nexport interface MetricRegistryEntry {\n  metricId: string;\n  canonicalName: string;\n  aliases: string[];\n  definition: string;\n  unit: 'PERCENT' | 'RATIO' | 'CURRENCY' | 'NUMBER';\n  valueType: 'PERCENT' | 'RATIO' | 'CURRENCY' | 'NUMBER';\n  dataFrequency: 'ON_DEMAND' | 'DAILY' | 'MONTHLY' | 'ANNUAL';\n  geographicScope: string;\n  industryScope: string;\n  measuredEntity: string;\n  calculationMethod: 'INPUT' | 'FORMULA';\n  references: Array<{\n    sourceFile: string;\n    sourceSheet: string;\n    sourceCell: string;\n    url?: string;\n  }>;\n  verificationStatus: 'VERIFIED' | 'PENDING' | 'FAILED';\n  usageConstraints?: string[];\n  relatedMetrics: {\n    dependsOn: string[];\n    dependedOn: string[];\n  };\n  step1FormulaId?: string;\n  step2DomainConcept?: string;\n  evidence: {\n    source: string;\n    excerpt: string;\n    confidence: 'HIGH' | 'MEDIUM' | 'LOW';\n  };\n}\n\n// Historical Observation\nexport interface HistoricalObservation {\n  metricId: string;\n  value: number;\n  unit: 'PERCENT' | 'RATIO' | 'CURRENCY' | 'NUMBER';\n  dataFrequency: 'ON_DEMAND' | 'DAILY' | 'MONTHLY' | 'ANNUAL';\n  period: string; // e.g., '2026'\n  effectiveDate: string; // ISO date\n  geographicScope: string;\n  industryScope: string;\n  measuredEntity: string;\n  sourceArtifact: string;\n  sourceSheet: string;\n  sourceCell: string;\n  methodologyVersion: string;\n  verificationStatus: 'VERIFIED' | 'PENDING' | 'FAILED';\n  provenanceChain: string[];\n}\n\n// Formula Registry Entry\nexport interface FormulaRegistryEntry {\n  formulaId: string;\n  sourceFile: string;\n  sourceSheet: string;\n  sourceCell: string;\n  rawFormula: string; // Excel formula string\n  inputs: string[]; // cell references\n  dependsOn: string[]; // metricIds\n  financialMeaning: string;\n  unit: 'PERCENT' | 'RATIO' | 'CURRENCY' | 'NUMBER';\n  applicabilityConditions: string;\n  missingDataHandling: string;\n  expectedOutput: string;\n  verificationStatus: 'VERIFIED' | 'PENDING' | 'FAILED';\n  relatedMetricId: string;\n}\n\n// Knowledge Provider Interface\nexport interface KnowledgeProvider {\n  // Metrics\n  getMetric(id: string): MetricRegistryEntry | undefined;\n  getMetrics(): MetricRegistryEntry[];\n  \n  // Historical Observations\n  getHistoricalObservations(metricId?: string, filters?: Partial<HistoricalObservation>): HistoricalObservation[];\n  \n  // Formulas\n  getFormula(id: string): FormulaRegistryEntry | undefined;\n  getFormulas(): FormulaRegistryEntry[];\n}\n\\n
+// Knowledge provider types for Step 6 financial data
+
+// Metric Registry Entry
+export interface MetricRegistryEntry {
+  metricId: string;
+  canonicalName: string;
+  aliases: string[];
+  definition: string;
+  unit: 'PERCENT' | 'RATIO' | 'CURRENCY' | 'NUMBER';
+  valueType: 'PERCENT' | 'RATIO' | 'CURRENCY' | 'NUMBER';
+  dataFrequency: 'ON_DEMAND' | 'DAILY' | 'MONTHLY' | 'ANNUAL';
+  geographicScope: string;
+  industryScope: string;
+  measuredEntity: string;
+  calculationMethod: 'INPUT' | 'FORMULA';
+  references: Array<{
+    sourceFile: string;
+    sourceSheet: string;
+    sourceCell: string;
+    url?: string;
+  }>;
+  verificationStatus: 'VERIFIED' | 'PENDING' | 'FAILED';
+  usageConstraints?: string[];
+  relatedMetrics: {
+    dependsOn: string[];
+    dependedOn: string[];
+  };
+  step1FormulaId?: string;
+  step2DomainConcept?: string;
+  currentValue?: number | string; // Current value for quick access (resolved from historical observations)
+  evidence: {
+    source: string;
+    excerpt: string;
+    confidence: 'HIGH' | 'MEDIUM' | 'LOW';
+  };
+}
+
+// Historical Observation
+export interface HistoricalObservation {
+  metricId: string;
+  value: number;
+  unit: 'PERCENT' | 'RATIO' | 'CURRENCY' | 'NUMBER';
+  dataFrequency: 'ON_DEMAND' | 'DAILY' | 'MONTHLY' | 'ANNUAL';
+  period: string; // e.g., '2026'
+  effectiveDate: string; // ISO date
+  geographicScope: string;
+  industryScope: string;
+  measuredEntity: string;
+  sourceArtifact: string;
+  sourceSheet: string;
+  sourceCell: string;
+  methodologyVersion: string;
+  verificationStatus: 'VERIFIED' | 'PENDING' | 'FAILED';
+  provenanceChain: string[];
+}
+
+// Formula Registry Entry
+export interface FormulaRegistryEntry {
+  formulaId: string;
+  sourceFile: string;
+  sourceSheet: string;
+  sourceCell: string;
+  rawFormula: string; // Excel formula string
+  inputs: string[]; // cell references
+  dependsOn: string[]; // metricIds
+  financialMeaning: string;
+  unit: 'PERCENT' | 'RATIO' | 'CURRENCY' | 'NUMBER';
+  applicabilityConditions: string;
+  missingDataHandling: string;
+  expectedOutput: string;
+  verificationStatus: 'VERIFIED' | 'PENDING' | 'FAILED';
+  relatedMetricId: string;
+}
+
+// Knowledge Provider Interface
+export interface KnowledgeProvider {
+  // Metrics
+  getMetric(id: string): MetricRegistryEntry | undefined;
+  getMetrics(): MetricRegistryEntry[];
+  
+  // Historical Observations
+  getHistoricalObservations(metricId?: string, filters?: Partial<HistoricalObservation>): HistoricalObservation[];
+  
+  // Formulas
+  getFormula(id: string): FormulaRegistryEntry | undefined;
+  getFormulas(): FormulaRegistryEntry[];
+}
+
+

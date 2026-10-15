@@ -1,30 +1,27 @@
 {
-    "screenId": "DAT-102",
-    "screenName": "DAT-102 — Mapping chỉ tiêu & quy tắc validate",
-    "fields": {
-        "BangMapBCTC": "Bảng map BCTC",
-        "MaNoiBo": "Mã nội bộ",
-        "CotFile": "Cột file",
-        "MaDongTT": "Mã dòng thông tư",
-        "PackFieldRules": "Field theo pack",
-        "ChoPhepTinhWCTuCA_CL": "Tính WC từ CA−CL"
+    "screenId": "DAT102",
+    "screenName": "DAT-102",
+    "keys": {
+        "DAT102_1": "Mapping chỉ tiêu & quy tắc validate",
+        "DAT102_2": "Bảng map BCTC",
+        "DAT102_3": "Quy tắc trường pack",
+        "DAT102_4": "Mã nội bộ",
+        "DAT102_5": "Nhãn",
+        "DAT102_6": "Cột file",
+        "DAT102_7": "Mã dòng TT",
+        "DAT102_8": "Bắt buộc pack",
+        "DAT102_9": "Tính WC từ CA−CL",
+        "DAT102_10": "Nhập map",
+        "DAT102_11": "Lưu",
+        "DAT102_12": "Hủy",
+        "DAT102_13": "Kiểm tra",
+        "DAT102_14": "Chưa có mapping — import có thể lỗi cột",
+        "DAT102_15": "Hai mã trùng cột file",
+        "DAT102_16": "Dữ liệu không khớp quy tắc pack",
+        "DAT102_17": "Mã nội bộ phải duy nhất trong cùng chế độ",
+        "DAT102_18": "Đang tải...",
+        "DAT102_19": "Đang lưu...",
+        "DAT102_20": "Đang kiểm tra..."
     },
-    "messages": {
-        "loading": "Đang tải...",
-        "error": "Đã xảy ra lỗi",
-        "noData": "Không có dữ liệu",
-        "save": "Lưu",
-        "cancel": "Hủy",
-        "delete": "Xóa",
-        "edit": "Sửa",
-        "add": "Thêm",
-        "export": "Xuất Excel",
-        "refresh": "Làm mới",
-        "search": "Tìm kiếm",
-        "filter": "Lọc",
-        "confirm": "Xác nhận",
-        "success": "Thành công",
-        "required": "Bắt buộc",
-        "invalid": "Không hợp lệ"
-    }
+    "enum": {}
 }

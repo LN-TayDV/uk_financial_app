@@ -1,28 +1,25 @@
 {
-    "screenId": "DAT-103",
-    "screenName": "DAT-103 — Ngưỡng stale & cảnh báo thiếu field",
-    "fields": {
-        "SoNgayStale_BCTC": "Stale BCTC (ngày)",
-        "SoNgayStale_BANK": "Stale NH (ngày)",
-        "SoNgayStale_ARAP": "Stale AR/AP (ngày)",
-        "EmailCanhBao": "Email cảnh báo"
+    "screenId": "DAT103",
+    "screenName": "DAT-103",
+    "keys": {
+        "DAT103_1": "Ngưỡng stale & cảnh báo",
+        "DAT103_2": "Ngưỡng stale theo nguồn",
+        "DAT103_3": "Ngưỡng lệch & cảnh báo",
+        "DAT103_4": "Stale BCTC (ngày)",
+        "DAT103_5": "Stale NH (ngày)",
+        "DAT103_6": "Stale AR/AP (ngày)",
+        "DAT103_7": "Lệch BCTC–NH (%)",
+        "DAT103_8": "Email cảnh báo",
+        "DAT103_9": "Kênh cảnh báo",
+        "DAT103_10": "Lưu",
+        "DAT103_11": "Hủy",
+        "DAT103_12": "Gửi email thử",
+        "DAT103_13": "Chưa thiết lập ngưỡng — dùng mặc định",
+        "DAT103_14": "Định dạng email không đúng",
+        "DAT103_15": "Số ngày stale phải ≥ 1",
+        "DAT103_16": "Đang tải...",
+        "DAT103_17": "Đang lưu...",
+        "DAT103_18": "Đang gửi..."
     },
-    "messages": {
-        "loading": "Đang tải...",
-        "error": "Đã xảy ra lỗi",
-        "noData": "Không có dữ liệu",
-        "save": "Lưu",
-        "cancel": "Hủy",
-        "delete": "Xóa",
-        "edit": "Sửa",
-        "add": "Thêm",
-        "export": "Xuất Excel",
-        "refresh": "Làm mới",
-        "search": "Tìm kiếm",
-        "filter": "Lọc",
-        "confirm": "Xác nhận",
-        "success": "Thành công",
-        "required": "Bắt buộc",
-        "invalid": "Không hợp lệ"
-    }
+    "enum": {}
 }

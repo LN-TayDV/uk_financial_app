@@ -1,30 +1,23 @@
 {
-    "screenId": "DAT-006",
+    "screenId": "DAT006",
     "screenName": "DAT-006",
-    "fields": {
-        "NguonBulk": "Loại nguồn",
-        "Grain": "Grain đích",
-        "PreviewMatrix": "Ma trận kỳ×field",
-        "TrangThaiKy": "OK / Thiếu / Trống",
-        "TrungVersion": "Trùng CERT?",
-        "GhiDeNhap": "Ghi đè nháp"
+    "keys": {
+        "DAT006_1": "Source",
+        "DAT006_2": "Target Grain",
+        "DAT006_3": "Spine Range",
+        "DAT006_4": "Download Multi-Period Template",
+        "DAT006_5": "Upload",
+        "DAT006_6": "Preview Matrix",
+        "DAT006_7": "Publish Valid Periods",
+        "DAT006_8": "Publish All OK",
+        "DAT006_9": "Create Period Gaps",
+        "DAT006_10": "Source Type",
+        "DAT006_11": "OK / Missing / Empty",
+        "DAT006_12": "CERT Conflict",
+        "DAT006_13": "Overwrite Draft",
+        "DAT006_14": "File Schema Invalid",
+        "DAT006_15": "All Periods Failed",
+        "DAT006_16": "CERT Blocks Overwrite"
     },
-    "messages": {
-        "loading": "Loading...",
-        "error": "An error occurred",
-        "noData": "No data",
-        "save": "Save",
-        "cancel": "Cancel",
-        "delete": "Delete",
-        "edit": "Edit",
-        "add": "Add",
-        "export": "Export Excel",
-        "refresh": "Refresh",
-        "search": "Search",
-        "filter": "Filter",
-        "confirm": "Confirm",
-        "success": "Success",
-        "required": "Required",
-        "invalid": "Invalid"
-    }
+    "enum": {}
 }

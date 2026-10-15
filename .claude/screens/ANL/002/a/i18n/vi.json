@@ -1,5 +1,5 @@
 {
-    "screenId": "ANL-002",
+    "screenId": "ANL002",
     "screenName": "Cân bằng lại danh mục",
     "keys": {
         "ANL002_1": "Cân bằng lại danh mục",
@@ -51,5 +51,6 @@
         "ANL002_47": "Xong",
         "ANL002_48": "Đang phát triển",
         "ANL002_49": "Đã xảy ra lỗi khi tải dữ liệu rebalance."
-    }
+    },
+    "enum": {}
 }

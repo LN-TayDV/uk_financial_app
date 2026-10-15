@@ -1,5 +1,5 @@
 {
-    "screenId": "ANL-002",
+    "screenId": "ANL002",
     "screenName": "Portfolio Rebalance",
     "keys": {
         "ANL002_1": "Portfolio Rebalance",
@@ -51,5 +51,6 @@
         "ANL002_47": "Done",
         "ANL002_48": "In development",
         "ANL002_49": "An error occurred while loading rebalance data."
-    }
+    },
+    "enum": {}
 }

@@ -1,34 +1,25 @@
 {
-    "screenId": "DAT-004",
-    "screenName": "DAT-004 — Công nợ mở (Phải thu / Phải trả)",
-    "fields": {
-        "invoiceId": "Mã hóa đơn",
-        "DoiTac": "Đối tác (KH/NCC)",
-        "NgayPhatHanh": "Ngày phát hành",
-        "HanThanhToan": "Hạn thanh toán",
-        "SoTienGoc": "Số tiền gốc",
-        "SoTienConNo": "Còn nợ",
-        "QuaHanNgay": "Quá hạn (ngày)",
-        "bucket_id": "Bucket",
-        "Loai": "Phải thu / Phải trả",
-        "asOf": "Ngày snapshot"
+    "screenId": "DAT004",
+    "screenName": "DAT-004",
+    "keys": {
+        "DAT004_1": "Phải thu",
+        "DAT004_2": "Phải trả",
+        "DAT004_3": "Ngày snapshot",
+        "DAT004_4": "Nhập",
+        "DAT004_5": "Xem trước",
+        "DAT004_6": "Publish nháp",
+        "DAT004_7": "Xuất lỗi dòng",
+        "DAT004_8": "Mã hóa đơn",
+        "DAT004_9": "Đối tác (KH/NCC)",
+        "DAT004_10": "Ngày phát hành",
+        "DAT004_11": "Hạn thanh toán",
+        "DAT004_12": "Số tiền gốc",
+        "DAT004_13": "Còn nợ",
+        "DAT004_14": "Quá hạn (ngày)",
+        "DAT004_15": "Tóm tắt",
+        "DAT004_16": "Chưa import",
+        "DAT004_17": "Dòng lỗi",
+        "DAT004_18": "Lỗi thời asOf"
     },
-    "messages": {
-        "loading": "Đang tải...",
-        "error": "Đã xảy ra lỗi",
-        "noData": "Không có dữ liệu",
-        "save": "Lưu",
-        "cancel": "Hủy",
-        "delete": "Xóa",
-        "edit": "Sửa",
-        "add": "Thêm",
-        "export": "Xuất Excel",
-        "refresh": "Làm mới",
-        "search": "Tìm kiếm",
-        "filter": "Lọc",
-        "confirm": "Xác nhận",
-        "success": "Thành công",
-        "required": "Bắt buộc",
-        "invalid": "Không hợp lệ"
-    }
+    "enum": {}
 }

@@ -222,3 +222,25 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 - **Use cases:** `domain/usecase/` chứa UC-SYS-007 (ViewPermissionMatrix) — **stale scope**: mô tả 6 roles (CFO, KTT, QTV, GD, Portfolio Manager, Investor) dưới BC "Data Governance — Access Control"; canonical cho màn này là RoleVO 4 roles (KTT/CFO/GD/QTV) + UC-SYS104-001..005 theo domain §8.
 - **ALGO index:** domain §10 liệt kê ALGO-SYS104-001..005 — **note:** `domain/service/` hiện chứa ALGO-001_get-notification-settings.md + ALGO-002_save-notification-settings.md (thuộc SET-001C Notifications Tab, không phải RBAC); ALGO files cho SYS-104 pending step-5.
 - **Consumer:** Tất cả màn hình — RBAC applied at runtime qua UC-SYS104-004 hasPermission (deny → 403).
+
+---
+
+## §36B Canonical Checklist (§11)
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 2 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC rows present |
+| 4 | §4 SDL Pattern Decision | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
+| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `SYS104_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+**Total: 13 items.**

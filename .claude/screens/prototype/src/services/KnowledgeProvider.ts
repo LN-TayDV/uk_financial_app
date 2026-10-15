@@ -1,1 +1,57 @@
-\import { MetricRegistryEntry, HistoricalObservation, FormulaRegistryEntry, KnowledgeProvider } from '@/types/knowledge';\nimport metricData from '@/assets/data/metric_registry.json' assert { type: 'json' };\nimport historicalData from '@/assets/data/phase6_3_historical_data_domain.json' assert { type: 'json' };\nimport formulaData from '@/assets/data/phase6_4_formula_registry.json' assert { type: 'json' };\n\n// Helper to deep copy (if needed)\nfunction deepClone<T>(obj: T): T {\n  return JSON.parse(JSON.stringify(obj));\n}\n\nexport class DataSourceClass implements KnowledgeProvider {\n  private metrics: MetricRegistryEntry[];\n  private historicalObservations: HistoricalObservation[];\n  private formulas: FormulaRegistryEntry[];\n\n  constructor() {\n    // Cast the imported data to appropriate types\n    this.metrics = metricData as MetricRegistryEntry[];\n    this.historicalObservations = historicalData as HistoricalObservation[];\n    this.formulas = formulaData as FormulaRegistryEntry[];\n  }\n\n  // Metrics\n  getMetric(id: string): MetricRegistryEntry | undefined {\n    return this.metrics.find(m => m.metricId === id);\n  }\n\n  getMetrics(): MetricRegistryEntry[] {\n    return deepClone(this.metrics);\n  }\n\n  // Historical Observations\n  getHistoricalObservations(metricId?: string, filters?: Partial<HistoricalObservation>): HistoricalObservation[] {\n    let result = [...this.historicalObservations];\n    if (metricId) {\n      result = result.filter(obs => obs.metricId === metricId);\n    }\n    if (filters) {\n      for (const [key, value] of Object.entries(filters)) {\n        // @ts-ignore: we assume key exists on HistoricalObservation\n        result = result.filter(obs => obs[key as keyof HistoricalObservation] === value);\n      }\n    }\n    return deepClone(result);\n  }\n\n  // Formulas\n  getFormula(id: string): FormulaRegistryEntry | undefined {\n    return this.formulas.find(f => f.formulaId === id);\n  }\n\n  getFormulas(): FormulaRegistryEntry[] {\n    return deepClone(this.formulas);\n  }\n}\n\\n
+import { MetricRegistryEntry, HistoricalObservation, FormulaRegistryEntry, KnowledgeProvider } from '@/types/knowledge';
+import metricData from '@/assets/data/metric_registry.json' assert { type: 'json' };
+import historicalData from '@/assets/data/phase6_3_historical_data_domain.json' assert { type: 'json' };
+import formulaData from '@/assets/data/phase6_4_formula_registry.json' assert { type: 'json' };
+
+// Helper to deep copy (if needed)
+function deepClone<T>(obj: T): T {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+export class DataSourceClass implements KnowledgeProvider {
+  private metrics: MetricRegistryEntry[];
+  private historicalObservations: HistoricalObservation[];
+  private formulas: FormulaRegistryEntry[];
+
+  constructor() {
+    // Cast the imported data to appropriate types
+    this.metrics = metricData as MetricRegistryEntry[];
+    this.historicalObservations = historicalData as HistoricalObservation[];
+    this.formulas = formulaData as FormulaRegistryEntry[];
+  }
+
+  // Metrics
+  getMetric(id: string): MetricRegistryEntry | undefined {
+    return this.metrics.find(m => m.metricId === id);
+  }
+
+  getMetrics(): MetricRegistryEntry[] {
+    return deepClone(this.metrics);
+  }
+
+  // Historical Observations
+  getHistoricalObservations(metricId?: string, filters?: Partial<HistoricalObservation>): HistoricalObservation[] {
+    let result = [...this.historicalObservations];
+    if (metricId) {
+      result = result.filter(obs => obs.metricId === metricId);
+    }
+    if (filters) {
+      for (const [key, value] of Object.entries(filters)) {
+        // @ts-ignore: we assume key exists on HistoricalObservation
+        result = result.filter(obs => obs[key as keyof HistoricalObservation] === value);
+      }
+    }
+    return deepClone(result);
+  }
+
+  // Formulas
+  getFormula(id: string): FormulaRegistryEntry | undefined {
+    return this.formulas.find(f => f.formulaId === id);
+  }
+
+  getFormulas(): FormulaRegistryEntry[] {
+    return deepClone(this.formulas);
+  }
+}
+
+

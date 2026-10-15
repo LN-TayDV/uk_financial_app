@@ -1,5 +1,5 @@
 {
-    "screenId": "SYS-103",
+    "screenId": "SYS103",
     "screenName": "SYS-103 — Tài khoản ngân hàng (nguồn thanh khoản)",
     "fields": {
         "LinkSetCf01": "Cấu hình chi tiết",

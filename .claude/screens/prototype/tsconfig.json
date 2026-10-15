@@ -12,6 +12,8 @@
         "moduleResolution": "node",
         "allowImportingTsExtensions": true,
         "resolveJsonModule": true,
+        "allowSyntheticDefaultImports": true,
+        "esModuleInterop": true,
         "isolatedModules": true,
         "noEmit": true,
         "jsx": "preserve",

@@ -1,5 +1,5 @@
 {
-    "screenId": "ANL-001",
+    "screenId": "ANL001",
     "screenName": "Phân tích danh mục",
     "keys": {
         "ANL001_1": "Phân tích danh mục",
@@ -57,5 +57,6 @@
         "ANL001_53": "Đang phát triển",
         "ANL001_54": "Kỳ",
         "ANL001_55": "Tên"
-    }
+    },
+    "enum": {}
 }

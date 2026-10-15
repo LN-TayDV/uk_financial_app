@@ -1,5 +1,5 @@
 {
-    "screenId": "TSX-002/b",
+    "screenId": "TSX002B",
     "screenName": "Phân tích Biến động",
     "keys": {
         "TSX002B_1": "Phân tích Biến động",
@@ -17,5 +17,6 @@
         "TSX002B_13": "So với kỳ trước",
         "TSX002B_14": "Tăng",
         "TSX002B_15": "Giảm"
-    }
+    },
+    "enum": {}
 }

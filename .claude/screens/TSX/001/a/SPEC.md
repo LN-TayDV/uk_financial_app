@@ -297,3 +297,25 @@ Z-WORK:
 - **Stale usecase note**: domain/usecase/ contains only UC-TSX-001.md + UC-TSX-002.md; UC-TSX-003..007 files missing; UC-TSX-007 referenced in domain §6.1 #27 but not defined in domain Use Cases section — pending step-2 backfill
 - **Domain inconsistency notes** (flagged for step-2, mirrored as SoT): (1) domain §6.1 #18 brushChart → UC-TSX-004 (export) but interaction is brush-filter belonging to UC-TSX-001 flow step 5; (2) KpiTomTatVO referenced in §6.1 #21 but not defined in domain — entity KPIHeadline VM is the match; (3) domain Ubiquitous Language AnalysisMode lists MTD/SINGLE but entity enum has only RANGE/YTD/QTD/CAGR
 - **Data source** (entity design.md): Metrics from BCTC (B01..B05) + VAS 10/2006-BTC + manual entries; GOV-001 KPI freeze
+
+---
+
+## §36B Canonical Checklist (§11)
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 1 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC rows present |
+| 4 | §4 SDL Pattern Decision | FAIL | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
+| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `TSX001_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+**Total: 13 items.**

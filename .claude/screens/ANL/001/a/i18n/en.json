@@ -1,5 +1,5 @@
 {
-    "screenId": "ANL-001",
+    "screenId": "ANL001",
     "screenName": "Portfolio Analytics",
     "keys": {
         "ANL001_1": "Portfolio Analytics",
@@ -57,5 +57,6 @@
         "ANL001_53": "In development",
         "ANL001_54": "Period",
         "ANL001_55": "Name"
-    }
+    },
+    "enum": {}
 }

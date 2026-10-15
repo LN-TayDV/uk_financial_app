@@ -1,5 +1,5 @@
 {
-    "screenId": "SYS-102",
+    "screenId": "SYS102",
     "screenName": "SYS-102 — Thuế suất mô hình (TNDN / VAT tham chiếu)",
     "fields": {
         "PhuongPhapVAT": "PP VAT",

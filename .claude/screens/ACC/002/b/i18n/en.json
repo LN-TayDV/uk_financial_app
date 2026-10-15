@@ -24,7 +24,16 @@
         "ACC002B_20": "Available Balance",
         "ACC002B_21": "Minimum Deposit",
         "ACC002B_22": "Maximum Deposit",
-        "ACC002B_23": "Validating..."
+        "ACC002B_23": "Validating...",
+        "ACC002B_24": "Destination Account",
+        "ACC002B_25": "Note",
+        "ACC002B_26": "Please use the exact transfer reference for automatic processing.",
+        "ACC002B_27": "Copy",
+        "ACC002B_28": "Balance After Deposit",
+        "ACC002B_29": "Transaction ID",
+        "ACC002B_30": "Date Time",
+        "ACC002B_31": "Bank Transfer",
+        "ACC002B_32": "Card"
     },
     "enum": {
         "PAYMENT_METHOD": {

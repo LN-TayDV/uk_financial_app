@@ -163,3 +163,25 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - **UC stale note**: usecase/ contains UC-TSX-005.md + UC-TSX-006.md (stale — TSX-001's UC IDs); canonical UCs for this screen are UC-TSX101-001..005 (defined in domain §8 service signatures) — pending step-2 UC file backfill
 - **LINK-PENDING**: old §14 links — parent `09-phan-he-phan-tich-da-ky.md` (does not exist anywhere in .claude) + `../MAIN-TS-02/` (legacy name, replaced by TSX-002/a)
 - **Old §11 review notes resolved**: P0 "Form layout §4 invented" → resolved by canonical §4.1–4.6 (PATTERN-006); P1 "UI editor preset (không JSON thô)" → JSON editor dropped, domain §6.1 presetPacksGrid (TABLE) is canonical
+
+---
+
+## §36B Canonical Checklist (§11)
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 0 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC rows present |
+| 4 | §4 SDL Pattern Decision | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
+| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `TSX101_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+**Total: 13 items.**

@@ -1,5 +1,5 @@
 {
-    "screenId": "SEC-002",
+    "screenId": "SEC002",
     "screenName": "Chi tiết chứng khoán",
     "fields": {
         "symbol": "Mã",

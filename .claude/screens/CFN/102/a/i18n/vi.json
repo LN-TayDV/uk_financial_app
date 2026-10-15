@@ -1,28 +1,31 @@
 {
-    "screenId": "CFN-102",
-    "screenName": "CFN-102 — Cam kết Tín dụng (Covenant)",
-    "fields": {
-        "TenNganHangVay": "Ngân hàng cho vay",
-        "ICRToiThieu": "ICR tối thiểu",
-        "NoTrenEBITDAToiDa": "Nợ/EBITDA tối đa",
-        "HeSoThanhToanToiThieu": "Hệ số thanh toán TT"
-    },
-    "messages": {
+    "screenId": "CFN102",
+    "screenName": "CFN-102",
+    "keys": {
+        "CFN102_1": "Danh sách covenant theo NH cho vay",
+        "CFN102_2": "Ngân hàng cho vay",
+        "CFN102_3": "ICR tối thiểu",
+        "CFN102_4": "Nợ/EBITDA tối đa",
+        "CFN102_5": "Hệ số thanh toán TT",
+        "CFN102_6": "Ngưỡng cảnh báo",
+        "CFN102_7": "Sửa",
+        "CFN102_8": "Xóa",
+        "CFN102_9": "Thêm covenant",
+        "CFN102_10": "Lưu",
+        "CFN102_11": "Hủy",
+        "CFN102_12": "VD ≥ 2,0",
+        "CFN102_13": "VD ≤ 3,5",
+        "CFN102_14": "VD ≥ 1,2",
+        "CFN102_15": "90% → vàng HOME",
         "loading": "Đang tải...",
         "error": "Đã xảy ra lỗi",
         "noData": "Không có dữ liệu",
-        "save": "Lưu",
-        "cancel": "Hủy",
+        "success": "Thành công",
+        "confirm": "Xác nhận",
         "delete": "Xóa",
         "edit": "Sửa",
         "add": "Thêm",
-        "export": "Xuất Excel",
-        "refresh": "Làm mới",
-        "search": "Tìm kiếm",
-        "filter": "Lọc",
-        "confirm": "Xác nhận",
-        "success": "Thành công",
-        "required": "Bắt buộc",
-        "invalid": "Không hợp lệ"
-    }
+        "required": "Bắt buộc"
+    },
+    "enum": {}
 }

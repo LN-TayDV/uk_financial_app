@@ -1,5 +1,5 @@
 {
-    "screenId": "TSX-002/b",
+    "screenId": "TSX002B",
     "screenName": "Variance Analysis",
     "keys": {
         "TSX002B_1": "Variance Analysis",
@@ -17,5 +17,6 @@
         "TSX002B_13": "vs. Previous Period",
         "TSX002B_14": "Increase",
         "TSX002B_15": "Decrease"
-    }
+    },
+    "enum": {}
 }

@@ -1,5 +1,5 @@
 {
-    "screenId": "TSX-101",
+    "screenId": "TSX101",
     "screenName": "TSX-101 — Bộ metric yêu thích & dải kỳ mặc định",
     "fields": {
         "DefaultGrain": "Grain mặc định",

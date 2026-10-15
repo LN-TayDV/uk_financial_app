@@ -196,3 +196,25 @@
 - **Consumer:** CF-01 (Dashboard dòng tiền) — dùng `defaultAccountId` làm TK hiển thị mặc định (domain §9 Data Lineage). **Link pending:** CF-01 chưa có SPEC file trong repo (CFN-001 là Phân tích Dupont ROE — không phải CF dashboard).
 - **Use cases:** `domain/usecase/` chứa UC-SYS-005 (ViewBankSettings) + UC-SYS-006 (UpdateBankSettings) — **stale scope**: mô tả bản full bank-configuration CRUD (BC "Data Governance — Bank Configuration", consumer CAS-001) đã được MERGE ra khỏi màn này; canonical UC cho màn hiện tại là UC-SYS103-001..003 theo domain §8.
 - **ALGO index:** domain §10 liệt kê ALGO-SYS103-001..003 — **note:** `domain/service/` hiện chứa ALGO-001_get-user-roles.md + ALGO-002_assign-role.md (thuộc SYS-104 Phân quyền, không phải bank default); ALGO files cho SYS-103 pending step-5.
+
+---
+
+## §36B Canonical Checklist (§11)
+
+| # | Item | Status | Evidence |
+|---|------|--------|---------|
+| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 3 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC rows present |
+| 4 | §4 SDL Pattern Decision | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
+| 7 | §4 Slot Sheet | PASS | §4 |
+| 8 | §4 Binding Sheet | PASS | §4 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
+| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `SYS103_N` |
+| 12 | §14 Liên kết (back links) | PASS | §14 |
+| 13 | §36B checklist itself present | PASS | This section |
+
+**Total: 13 items.**

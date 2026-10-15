@@ -24,7 +24,16 @@
         "ACC002B_20": "Số dư khả dụng",
         "ACC002B_21": "Nạp tối thiểu",
         "ACC002B_22": "Nạp tối đa",
-        "ACC002B_23": "Đang xác thực..."
+        "ACC002B_23": "Đang xác thực...",
+        "ACC002B_24": "Tài khoản nhận",
+        "ACC002B_25": "Lưu ý",
+        "ACC002B_26": "Vui lòng ghi đúng nội dung chuyển khoản để hệ thống tự động xử lý.",
+        "ACC002B_27": "Copy",
+        "ACC002B_28": "Số dư sau nạp",
+        "ACC002B_29": "Mã giao dịch",
+        "ACC002B_30": "Ngày giờ",
+        "ACC002B_31": "Chuyển khoản ngân hàng",
+        "ACC002B_32": "Thẻ"
     },
     "enum": {
         "PAYMENT_METHOD": {
