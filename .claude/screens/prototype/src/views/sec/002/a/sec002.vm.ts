@@ -58,7 +58,8 @@ export const i18n = {
         'SEC002_ARIA_OVERVIEW': 'Tổng quan',
         'SEC002_ARIA_CHART': 'Biểu đồ giá',
         'SEC002_ARIA_STATS': 'Thống kê',
-        'SEC002_ARIA_CORP': 'Hành động công ty'
+        'SEC002_ARIA_CORP': 'Hành động công ty',        'SEC002A_TXT100': '+ đ',
+
     },
     en: {
         'SEC002_1': 'SEC-002 — Security Detail',
@@ -99,7 +100,8 @@ export const i18n = {
         'SEC002_ARIA_OVERVIEW': 'Overview',
         'SEC002_ARIA_CHART': 'Price chart',
         'SEC002_ARIA_STATS': 'Statistics',
-        'SEC002_ARIA_CORP': 'Corporate actions'
+        'SEC002_ARIA_CORP': 'Corporate actions',        'SEC002A_TXT100': '+ add',
+
     }
 }
 

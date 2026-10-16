@@ -77,7 +77,7 @@
                         <tbody>
                         <tr v-for="row in matrixRows" :key="row.packId">
                             <td class="pack-name">{{ row.packName }}</td>
-                            <td v-for="cell in row.cells" :key="cell.sourceId">
+                            <td class="num" v-for="cell in row.cells" :key="cell.sourceId">
                                     <span
                                         :class="'matrix-cell--' + cell.status"
                                         :title="getStatusLabel(cell.status) + ': ' + cell.coveragePct + '%'"

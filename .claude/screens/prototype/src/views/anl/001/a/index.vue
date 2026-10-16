@@ -123,7 +123,7 @@
                                 <td>{{ h.name }}</td>
                                 <td>{{ h.sector }}</td>
                                 <td>{{ h.percentage }}%</td>
-                                <td>{{ fmtMoney(h.value) }}</td>
+                                <td class="num">{{ fmtMoney(h.value) }}</td>
                                 <td :class="h.gainLoss >= 0 ? 'text-success' : 'text-danger'">
                                     {{ h.gainLoss >= 0 ? '+' : '' }}{{ fmtMoney(Math.abs(h.gainLoss)) }}
                                     ({{ h.gainLoss >= 0 ? '+' : '' }}{{ h.gainLossPct.toFixed(1) }}%)
@@ -150,7 +150,7 @@
                             <tr v-for="a in allocations" :key="a.sector">
                                 <td>{{ a.sector }}</td>
                                 <td>{{ a.current.toFixed(1) }}%</td>
-                                <td>{{ a.target.toFixed(1) }}%</td>
+                                <td class="num">{{ a.target.toFixed(1) }}%</td>
                                 <td :class="a.drift > 0 ? 'text-success' : a.drift < 0 ? 'text-danger' : ''">
                                     {{ a.drift > 0 ? '+' : '' }}{{ a.drift.toFixed(1) }}%
                                 </td>

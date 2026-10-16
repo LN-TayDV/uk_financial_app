@@ -96,7 +96,7 @@
             <section class="recent-activity">
                 <div class="section-header">
                     <h2 class="section-title">{{ t('HOM001_117') }}</h2>
-                    <button class="btn btn--outline btn--sm">{{ t('HOM001_118') }}</button>
+                    <button class="btn btn--outline btn--sm" @click="showToastMsg('Xem tất cả hoạt động...', 'success')">{{ t('HOM001_118') }}</button>
                 </div>
                 <div class="activity-list">
                     <article v-for="activity in recentActivities" :key="activity.id" class="activity-item">
@@ -114,7 +114,7 @@
 
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {kpiMetrics, alerts, quickActions, recentActivities, t, loadData} from './hom001.vm'
+import {kpiMetrics, alerts, quickActions, recentActivities, t, loadData, showToastMsg} from './hom001.vm'
 import {onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 

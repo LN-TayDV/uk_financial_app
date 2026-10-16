@@ -93,6 +93,7 @@ export const i18n = {
         'ACC001_PERIOD_Q3': 'Quý 3-2026',
         'ACC001_PERIOD_Q2': 'Quý 2-2026',
         'ACC001_PERIOD_Q1': 'Quý 1-2026',
+        'ACC001_REFRESH': 'Làm mới',
         'TRANSACTION_TYPE.INFLOW': 'Tiền vào',
         'TRANSACTION_TYPE.OUTFLOW': 'Tiền ra',
         'MOVEMENT_STATUS.COMPLETED': 'Hoàn thành',
@@ -177,6 +178,7 @@ export const i18n = {
         'ACC001_PERIOD_Q3': 'Q3-2026',
         'ACC001_PERIOD_Q2': 'Q2-2026',
         'ACC001_PERIOD_Q1': 'Q1-2026',
+        'ACC001_REFRESH': 'Refresh',
         'TRANSACTION_TYPE.INFLOW': 'Inflow',
         'TRANSACTION_TYPE.OUTFLOW': 'Outflow',
         'MOVEMENT_STATUS.COMPLETED': 'Completed',
@@ -662,6 +664,10 @@ export function switchTab(tab: 'list' | 'category' | 'trend') {
 
 export function exportData() {
     alert(t('ACC001_4') + ' — ' + t('ACC001_2') + '\n\nExport format: CSV / XLSX\n\n(ACC-003 modal placeholder)')
+}
+
+export function refreshData() {
+    alert(t('ACC001_REFRESH') + ' — ' + t('ACC001_2') + '\n\n(placeholder: re-fetch CashFlowStatement)')
 }
 
 // ============================================================

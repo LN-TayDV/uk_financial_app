@@ -34,7 +34,7 @@
                                             'leverage': row.pack === 'Leverage'
                                         }" class="pack-tag">{{ row.pack }}</span>
                                 </td>
-                                <td v-for="col in periodColumns" :key="col">
+                                <td class="num" v-for="col in periodColumns" :key="col">
                                     <span class="cell-value">{{ row.periods[col]?.value?.toFixed(1) || '—' }}</span>
                                     <span v-if="row.periods[col]?.change" :class="{
                                             'positive': row.periods[col].change > 0,

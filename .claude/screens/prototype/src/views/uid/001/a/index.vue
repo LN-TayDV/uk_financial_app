@@ -30,7 +30,7 @@
                                 <td><strong>{{ kpi.kpiCode }}</strong></td>
                                 <td>{{ kpi.kpiName }}</td>
                                 <td class="formula-cell">{{ kpi.formulaRef }}</td>
-                                <td>{{ kpi.value.toFixed(2) }}</td>
+                                <td class="num">{{ kpi.value.toFixed(2) }}</td>
                                 <td>{{ kpi.unit }}</td>
                                 <td>{{ kpi.periodId }}</td>
                                 <td><span class="badge badge--ok">{{ kpi.certificationId }}</span></td>

@@ -69,4 +69,19 @@ export function restoreOriginal() {
     hasChanges.value = false
 }
 
+// ============ Handlers (UI calls these) ============
+export function handleSave(): boolean {
+    return onSave()
+}
+
+export function handleCancel() {
+    restoreOriginal()
+}
+
+export function handleOpenDetail() {
+    // Open detail configuration (per SYS103_4 = 'Mở cấu hình chi tiết')
+    // For now, mark hasChanges for demo; in production would navigate to detail page
+    hasChanges.value = true
+}
+
 

@@ -32,5 +32,13 @@ export function t(key: I18nKey): string {
 // ============ State ============
 export const status = ref<'draft' | 'ready'>('draft')
 
+export function exportExcel() {
+    alert(t('SYS107_3') + ' — (placeholder) xuất Excel báo cáo khôi phục')
+}
+
+export function refresh() {
+    alert(t('SYS107_4') + ' — (placeholder) làm mới dữ liệu khôi phục')
+}
+
 
 

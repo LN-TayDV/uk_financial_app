@@ -14,7 +14,7 @@
  */
 
 import {ref, computed} from 'vue'
-import {currentLang} from '@/composables/useLanguage'
+import {currentLang, setLanguage} from '@/composables/useLanguage'
 
 // ============================================================
 // LAYER 1: I18N — vi.json keys (32 keys, pattern ACC002B_{N})
@@ -95,7 +95,10 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(lang: 'vi' | 'en') {
+    // Delegate to shared language store (singleton in useLanguage.ts).
+    setLanguage(lang)
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per domain/design.md §4

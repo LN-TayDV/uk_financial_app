@@ -50,8 +50,8 @@
                             <tbody>
                             <tr v-for="p in periods" :key="p.id">
                                 <td><strong>{{ p.periodName }}</strong></td>
-                                <td>{{ p.txCount }}</td>
-                                <td>{{ p.adjCount }}</td>
+                                <td class="num">{{ p.txCount }}</td>
+                                <td class="num">{{ p.adjCount }}</td>
                                 <td>{{ p.lastUpdated }}</td>
                                 <td>
                                         <span :class="p.locked ? 'badge--ok' : 'badge--warning'" class="badge">
