@@ -1,4 +1,4 @@
-import {currentLang, setLanguage} from '@/composables/useLanguage'
+import {currentLang} from '@/composables/useLanguage'
 
 import {computed, ref} from 'vue'
 
@@ -29,7 +29,7 @@ export const i18n = {
         'ORD001_20': 'Tổng mua',
         'ORD001_21': 'Tổng bán',
         'ORD001_22': 'Đã ghi nhận',
-        'ORD001_23': 'Cần theo dõi',
+        'ORD001_23': 'Cần theo dõi'
     },
     en: {
         'ORD001_1': 'Order List',
@@ -54,7 +54,7 @@ export const i18n = {
         'ORD001_20': 'Total Buy',
         'ORD001_21': 'Total Sell',
         'ORD001_22': 'Recorded',
-        'ORD001_23': 'Needs Attention',
+        'ORD001_23': 'Needs Attention'
     }
 }
 
@@ -64,9 +64,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(lang: 'vi' | 'en') {
-    // Delegate to shared language store (singleton in useLanguage.ts).
-    setLanguage(lang)
+export function setLang(_lang: 'vi' | 'en') {
+    // Language is managed by the shared store in useLanguage.ts
 }
 
 // ============================================================
@@ -75,18 +74,12 @@ export function setLang(lang: 'vi' | 'en') {
 export const loading = ref(false)
 export const statusFilter = ref('')
 
-export const kpis = computed(() => {
-    const isEn = currentLang.value === 'en'
-    const dateRange = isEn ? '10/01 – 10/12/2026' : '01/10 – 12/10/2026'
-    const buyValue = isEn ? '128.5B' : '128,5 tr'
-    const sellValue = isEn ? '64.2B' : '64,2 tr'
-    return [
-        {id: '1', label: t('ORD001_18'), value: '48', icon: '◫', footer: dateRange},
-        {id: '2', label: t('ORD001_19'), value: '3', icon: '◷', footer: t('ORD001_23'), footerClass: 'pill-amber'},
-        {id: '3', label: t('ORD001_20'), value: buyValue, icon: '↗', valueClass: 'positive', footer: t('ORD001_22')},
-        {id: '4', label: t('ORD001_21'), value: sellValue, icon: '↘', footer: t('ORD001_22')}
-    ]
-})
+export const kpis = computed(() => [
+    {id: '1', label: t('ORD001_18'), value: '48', icon: '◫', footer: '01/10 – 12/10/2026'},
+    {id: '2', label: t('ORD001_19'), value: '3', icon: '◷', footer: t('ORD001_23'), footerClass: 'pill-amber'},
+    {id: '3', label: t('ORD001_20'), value: '128,5 tr', icon: '↗', valueClass: 'positive', footer: t('ORD001_22')},
+    {id: '4', label: t('ORD001_21'), value: '64,2 tr', icon: '↘', footer: t('ORD001_22')}
+])
 
 export interface TableColumn {
     key: string
@@ -95,7 +88,7 @@ export interface TableColumn {
     align?: 'left' | 'center' | 'right'
 }
 
-export const columns = computed<TableColumn[]>(() => [
+export const columns: TableColumn[] = [
     {key: 'orderId', label: t('ORD001_9'), width: '140px'},
     {key: 'date', label: t('ORD001_10'), width: '100px'},
     {key: 'ticker', label: t('ORD001_11'), width: '80px'},
@@ -106,11 +99,10 @@ export const columns = computed<TableColumn[]>(() => [
     {key: 'value', label: t('ORD001_16'), align: 'right'},
     {key: 'status', label: t('ORD001_17')},
     {key: 'actions', label: '', width: '80px'}
-])
+]
 
 export interface OrderRecord {
     id: string
-    date: string
     ticker: string
     type: string
     quantity: number
@@ -123,58 +115,53 @@ export interface OrderRecord {
 export const orders = ref<OrderRecord[]>([
     {
         id: 'ORD-2026-048',
-        date: '2026-10-12',
         ticker: 'FPT',
-        type: 'BUY',
+        type: 'Mua',
         quantity: 200,
         price: 135000,
         filledPrice: 135000,
         value: 27000000,
-        status: 'FILLED'
+        status: 'Đã khớp'
     },
     {
         id: 'ORD-2026-047',
-        date: '2026-10-12',
         ticker: 'HPG',
-        type: 'SELL',
+        type: 'Bán',
         quantity: 500,
         price: 27100,
         filledPrice: 27100,
         value: 13550000,
-        status: 'FILLED'
+        status: 'Đã khớp'
     },
     {
         id: 'ORD-2026-046',
-        date: '2026-10-11',
         ticker: 'E1VFVN30',
-        type: 'BUY',
+        type: 'Mua',
         quantity: 1000,
         price: 24000,
         filledPrice: 24000,
         value: 24000000,
-        status: 'FILLED'
+        status: 'Đã khớp'
     },
     {
         id: 'ORD-2026-045',
-        date: '2026-10-11',
         ticker: 'VCB',
-        type: 'BUY',
+        type: 'Mua',
         quantity: 300,
         price: 89000,
         filledPrice: null,
         value: null,
-        status: 'PENDING'
+        status: 'Chờ khớp'
     },
     {
         id: 'ORD-2026-044',
-        date: '2026-10-10',
         ticker: 'VNM',
-        type: 'SELL',
+        type: 'Bán',
         quantity: 300,
         price: 64200,
         filledPrice: 64200,
         value: 19260000,
-        status: 'FILLED'
+        status: 'Đã khớp'
     }
 ])
 
@@ -191,23 +178,10 @@ export function getTickerStyle(ticker: string): Record<string, string> {
 }
 
 export function getStatusClass(status: string): string {
-    if (status === 'FILLED' || status === 'Đã khớp') return 'pill-green'
-    if (status === 'PENDING' || status === 'Chờ khớp') return 'pill-amber'
-    if (status === 'CANCELLED' || status === 'Đã hủy') return 'pill-red'
+    if (status === 'Đã khớp') return 'pill-green'
+    if (status === 'Chờ khớp') return 'pill-amber'
+    if (status === 'Đã hủy') return 'pill-red'
     return 'pill-gray'
-}
-
-export function displayType(type: string): string {
-    if (type === 'BUY') return currentLang.value === 'en' ? 'Buy' : 'Mua'
-    if (type === 'SELL') return currentLang.value === 'en' ? 'Sell' : 'Bán'
-    return type
-}
-
-export function displayStatus(status: string): string {
-    if (status === 'FILLED') return currentLang.value === 'en' ? 'Filled' : 'Đã khớp'
-    if (status === 'PENDING') return currentLang.value === 'en' ? 'Pending' : 'Chờ khớp'
-    if (status === 'CANCELLED') return currentLang.value === 'en' ? 'Cancelled' : 'Đã hủy'
-    return status
 }
 
 export function viewDetail(router: any, row: OrderRecord) {
@@ -215,21 +189,7 @@ export function viewDetail(router: any, row: OrderRecord) {
 }
 
 export function openNewOrder() {
-    return {name: 'ORD002B'}
-}
-
-export function formatDate(iso: string): string {
-    if (!iso) return '—'
-    const d = new Date(iso)
-    if (isNaN(d.getTime())) return iso
-    const bcp47 = currentLang.value === 'en' ? 'en-US' : 'vi-VN'
-    return d.toLocaleDateString(bcp47)
-}
-
-export function fmtNum(value: number | string | null | undefined): string {
-    if (value === null || value === undefined || value === '') return '—'
-    const bcp47 = currentLang.value === 'en' ? 'en-US' : 'vi-VN'
-    return Number(value).toLocaleString(bcp47)
+    console.log('New order')
 }
 
 

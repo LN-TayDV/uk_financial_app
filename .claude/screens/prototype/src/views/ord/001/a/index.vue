@@ -1,5 +1,5 @@
 <template>
-    <screen-template :title="t('ORD001_1')" :subtitle="t('ORD001_3')">
+    <screen-template :title="t('ORD001_1')" screen-id="ORD001A">
         <finora-metrics :columns="4" :metrics="kpis"/>
 
         <finora-table
@@ -21,7 +21,7 @@
                     <option value="filled">{{ t('ORD001_6') }}</option>
                     <option value="cancelled">{{ t('ORD001_7') }}</option>
                 </select>
-                <button class="btn btn-primary" @click="onCreateOrder">＋ {{ t('ORD001_8') }}</button>
+                <button class="btn btn-primary" @click="openNewOrder">＋ {{ t('ORD001_8') }}</button>
             </template>
 
             <template #cell-orderId="{ row }">
@@ -37,27 +37,27 @@
             </template>
 
             <template #cell-quantity="{ value }">
-                <span class="num">{{ fmtNum(value) }}</span>
+                <span class="num">{{ value.toLocaleString('vi-VN') }}</span>
             </template>
 
             <template #cell-price="{ value }">
-                <span class="num">{{ fmtNum(value) }}</span>
+                <span class="num">{{ value?.toLocaleString('vi-VN') || '—' }}</span>
             </template>
 
             <template #cell-filledPrice="{ value }">
-                <span class="num">{{ fmtNum(value) }}</span>
+                <span class="num">{{ value?.toLocaleString('vi-VN') || '—' }}</span>
             </template>
 
             <template #cell-value="{ value }">
-                <span class="num font-semibold">{{ fmtNum(value) }} đ</span>
+                <span class="num font-semibold">{{ value?.toLocaleString('vi-VN') || '—' }} đ</span>
             </template>
 
             <template #cell-status="{ value }">
                 <span :class="getStatusClass(value)" class="pill">{{ value }}</span>
             </template>
 
-            <template #cell-date="{ value }">
-                <span class="text-sm">{{ formatDate(value) }}</span>
+            <template #cell-date>
+                <span class="text-sm">12/10/2026</span>
             </template>
         </finora-table>
     </screen-template>
@@ -70,8 +70,6 @@ import FinoraMetrics from '@/components/ui/FinoraMetrics.vue'
 import FinoraTable from '@/components/ui/FinoraTable.vue'
 import {
     columns,
-    formatDate,
-    fmtNum,
     getStatusClass,
     getTickerStyle,
     kpis,
@@ -87,10 +85,6 @@ const router = useRouter()
 
 function onRowClick(row: any) {
     vmViewDetail(router, row)
-}
-
-function onCreateOrder() {
-    router.push(openNewOrder())
 }
 </script>
 <style scoped src="./ord001.style.css"></style>

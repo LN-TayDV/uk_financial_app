@@ -28,14 +28,7 @@ export const i18n = {
         'UID002_COMPARE_PERIOD': 'Kỳ so sánh',
         'UID002_HORIZON': 'Tầm nhìn',
         'UID002_SCENARIO': 'Kịch bản',
-        'UID002_CERT_ONLY': 'Chỉ kỳ đã chứng thực',        'UID002A_12_QU': '12 Quý',
-        'UID002A_4_QU': '4 Quý',
-        'UID002A_8_QU': '8 Quý',
-        'UID002A_CAGR': 'CAGR',
-        'UID002A_C_U_H_NH_K_PH_N_T_CH': 'Cấu hình Kỳ Phân tích',
-        'UID002A_QTD': 'QTD',
-        'UID002A_YTD': 'YTD',
-
+        'UID002_CERT_ONLY': 'Chỉ kỳ đã chứng thực'
     },
     en: {
         'UID002_TITLE': 'UID-002 — Period Selector',
@@ -62,14 +55,7 @@ export const i18n = {
         'UID002_COMPARE_PERIOD': 'Compare Period',
         'UID002_HORIZON': 'Horizon',
         'UID002_SCENARIO': 'Scenario',
-        'UID002_CERT_ONLY': 'Certified periods only',        'UID002A_12_QU': '12 Quý',
-        'UID002A_4_QU': '4 Quý',
-        'UID002A_8_QU': '8 Quý',
-        'UID002A_CAGR': 'CAGR',
-        'UID002A_C_U_H_NH_K_PH_N_T_CH': 'Cấu hình Kỳ Phân tích',
-        'UID002A_QTD': 'QTD',
-        'UID002A_YTD': 'YTD',
-
+        'UID002_CERT_ONLY': 'Certified periods only'
     }
 }
 export type I18nKey = keyof typeof i18n.vi

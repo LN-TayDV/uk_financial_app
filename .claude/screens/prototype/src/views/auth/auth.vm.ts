@@ -1,4 +1,4 @@
-import {currentLang, setLanguage} from '@/composables/useLanguage'
+import {currentLang} from '@/composables/useLanguage'
 
 import {ref} from 'vue'
 
@@ -38,9 +38,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(lang: 'vi' | 'en') {
-    // Delegate to shared language store (singleton in useLanguage.ts).
-    setLanguage(lang)
+export function setLang(_lang: 'vi' | 'en') {
+    // Language is managed by the shared store in useLanguage.ts
 }
 
 // ============================================================

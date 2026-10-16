@@ -68,7 +68,7 @@ export const i18n = {
         'PFL001_92': 'Xác nhận xóa',
         'PFL001_93': 'Bạn có chắc muốn xóa danh mục',
         'PFL001_94': 'không?',
-        'PFL001_95': 'Hành động này không thể hoàn tác.',
+        'PFL001_95': 'Hành động này không thể hoàn tác.'
     },
     en: {
         'PFL001_1': 'Portfolio List',
@@ -121,7 +121,7 @@ export const i18n = {
         'PFL001_92': 'Confirm Delete',
         'PFL001_93': 'Are you sure you want to delete portfolio',
         'PFL001_94': '?',
-        'PFL001_95': 'This action cannot be undone.',
+        'PFL001_95': 'This action cannot be undone.'
     }
 }
 

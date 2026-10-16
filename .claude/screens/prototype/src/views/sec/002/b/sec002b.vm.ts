@@ -15,7 +15,7 @@
  */
 
 import {computed, ref} from 'vue'
-import {currentLang, setLanguage} from '@/composables/useLanguage'
+import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
 // LAYER 1: I18N — vi.json keys (29 keys, pattern SEC002B_{N})
@@ -50,14 +50,7 @@ export const i18n = {
         'SEC002B_26': '3 tháng, ngày',
         'SEC002B_27': '6 tháng, ngày',
         'SEC002B_28': '1 năm, ngày',
-        'SEC002B_29': 'Toàn bộ lịch sử, tuần',        'SEC002B_SCROLL_PINCH': ': scroll/pinch',
-        'SEC002B_CLOSE': 'Close:',
-        'SEC002B_DATE': 'Date:',
-        'SEC002B_HIGH': 'High:',
-        'SEC002B_LOW': 'Low:',
-        'SEC002B_OPEN': 'Open:',
-        'SEC002B_VOLUME': 'Volume:',
-
+        'SEC002B_29': 'Toàn bộ lịch sử, tuần'
     },
     en: {
         'SEC002B_1': 'Price Chart',
@@ -88,14 +81,7 @@ export const i18n = {
         'SEC002B_26': '3 months, daily',
         'SEC002B_27': '6 months, daily',
         'SEC002B_28': '1 year, daily',
-        'SEC002B_29': 'Full history, weekly',        'SEC002B_SCROLL_PINCH': ': scroll/pinch',
-        'SEC002B_CLOSE': 'Close:',
-        'SEC002B_DATE': 'Date:',
-        'SEC002B_HIGH': 'High:',
-        'SEC002B_LOW': 'Low:',
-        'SEC002B_OPEN': 'Open:',
-        'SEC002B_VOLUME': 'Volume:',
-
+        'SEC002B_29': 'Full history, weekly'
     }
 }
 
@@ -104,10 +90,7 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(lang: 'vi' | 'en') {
-    // Delegate to shared language store (singleton in useLanguage.ts).
-    setLanguage(lang)
-}
+export function setLang(_lang: 'vi' | 'en') {}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES

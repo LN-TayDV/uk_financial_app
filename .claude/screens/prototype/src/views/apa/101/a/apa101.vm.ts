@@ -15,7 +15,7 @@
  */
 
 import {ref, computed} from 'vue'
-import {currentLang, setLanguage} from '@/composables/useLanguage'
+import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
 // LAYER 1: I18N — vi.json keys (53 keys, pattern APA101_{N})
@@ -75,7 +75,6 @@ export const i18n = {
         'APA101_51': 'Đã xóa đối tác',
         'APA101_52': 'Tên đối tác đã tồn tại cho loại này',
         'APA101_53': 'Đang phát triển',
-        'APA101_BACK': '← Quay lại',
     },
     en: {
         'APA101_1': 'Credit Limits & Payment Terms',
@@ -131,7 +130,6 @@ export const i18n = {
         'APA101_51': 'Partner deleted',
         'APA101_52': 'A partner with this name already exists for this type',
         'APA101_53': 'In development',
-        'APA101_BACK': '← Back',
     }
 }
 
@@ -140,10 +138,7 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(lang: 'vi' | 'en') {
-    // Delegate to shared language store (singleton in useLanguage.ts).
-    setLanguage(lang)
-}
+export function setLang(_lang: 'vi' | 'en') {}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per entity/design.md
