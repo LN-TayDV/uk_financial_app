@@ -69,15 +69,15 @@
                             <tbody>
                             <tr>
                                 <td>Doanh thu (Tỷ)</td>
-                                <td class="num" v-for="row in dataRows" :key="row.period">{{ row.revenue }}</td>
+                                <td v-for="row in dataRows" :key="row.period">{{ row.revenue }}</td>
                             </tr>
                             <tr>
                                 <td>Lợi nhuận (Tỷ)</td>
-                                <td class="num" v-for="row in dataRows" :key="row.period">{{ row.profit }}</td>
+                                <td v-for="row in dataRows" :key="row.period">{{ row.profit }}</td>
                             </tr>
                             <tr>
                                 <td>Biên lợi nhuận (%)</td>
-                                <td class="num" v-for="row in dataRows" :key="row.period">{{ row.margin.toFixed(1) }}%</td>
+                                <td v-for="row in dataRows" :key="row.period">{{ row.margin.toFixed(1) }}%</td>
                             </tr>
                             </tbody>
                         </table>

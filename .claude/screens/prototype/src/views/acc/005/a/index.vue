@@ -191,7 +191,7 @@
                                                     {{ statusLabel(item.status) }}
                                                 </span>
                                         </td>
-                                        <td class="num">
+                                        <td>
                                                 <span class="acc005-cell-usage">
                                                     <span class="acc005-sr-only">{{ t('ACC005_35') }}</span>
                                                     {{ item.usageCount }}

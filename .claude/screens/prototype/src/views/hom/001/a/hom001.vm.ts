@@ -139,7 +139,7 @@ export const i18n = {
         'HOM001_131': 'Vòng quay tiền',
         'HOM001_132': '45 ngày',
         'HOM001_133': 'Dòng bảo đảm vay',
-        'HOM001_134': '1.8x'
+        'HOM001_134': '1.8x',
     },
     en: {
         'HOM001_1': 'Financial Decision Center',
@@ -275,7 +275,7 @@ export const i18n = {
         'HOM001_131': 'Cash Conversion Cycle',
         'HOM001_132': '45 days',
         'HOM001_133': 'Debt Service Coverage',
-        'HOM001_134': '1.8x'
+        'HOM001_134': '1.8x',
     }
 }
 

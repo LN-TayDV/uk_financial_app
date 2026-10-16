@@ -108,7 +108,7 @@
                                         <td><strong>{{ row.sector }}</strong></td>
                                         <td style="text-align:right">{{ row.current }}%</td>
                                         <td style="text-align:right">{{ row.target }}%</td>
-                                        <td class="num">
+                                        <td>
                                             <div class="drift-bar">
                                                 <div class="drift-bar__track">
                                                     <div

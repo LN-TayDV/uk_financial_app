@@ -47,6 +47,7 @@ export const i18n = {
         APA001_48: 'Đưa vào CF-02 thu',
         APA001_49: 'Dữ liệu mới',
         APA001_50: 'Cùng kỳ năm ngoái',
+        APA001_OVERDUE_RATIO: 'Tỷ lệ quá hạn',
     },
     en: {
         APA001_1: 'Accounts Receivable & Aging',
@@ -86,6 +87,7 @@ export const i18n = {
         APA001_48: 'Add to CF-02 inflow',
         APA001_49: 'Latest data',
         APA001_50: 'Same period last year',
+        APA001_OVERDUE_RATIO: 'Overdue Ratio',
     },
 }
 

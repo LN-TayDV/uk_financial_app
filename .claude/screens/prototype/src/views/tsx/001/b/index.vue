@@ -80,7 +80,7 @@
                         </thead>
                         <tbody>
                             <tr v-for="kpiId in ['rev', 'roe', 'dso']" :key="kpiId">
-                                <td class="num">
+                                <td>
                                     {{ kpiId === 'rev' ? 'Revenue' : kpiId === 'roe' ? 'ROE' : 'DSO' }}
                                 </td>
                                 <td v-for="target in view.targetCurrencies" :key="target" class="text-right">
@@ -112,12 +112,12 @@
                         </thead>
                         <tbody>
                             <tr v-for="rate in view.rateCache" :key="rate.pair" :class="{ 'row--stale': rate.ageHours > 24 }">
-                                <td class="link-cell num">{{ rate.pair }}</td>
+                                <td class="link-cell">{{ rate.pair }}</td>
                                 <td class="text-right">{{ formatRate(rate.rate) }}</td>
                                 <td class="text-right text-muted">{{ formatRate(rate.bid) }}</td>
                                 <td class="text-right text-muted">{{ formatRate(rate.ask) }}</td>
                                 <td class="text-right text-muted">{{ formatRate(rate.spread) }}</td>
-                                <td class="num">
+                                <td>
                                     <span :class="'source-badge source-' + rate.source">{{ rate.source }}</span>
                                     <span v-if="rate.source === 'cross'" class="cross-rate-badge" title="Cross-rate calculated">⤳</span>
                                 </td>

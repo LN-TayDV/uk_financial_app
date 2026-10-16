@@ -6,7 +6,7 @@
                 <div class="ord002b-modal__header">
                     <h2 class="ord002b-modal__title">{{ t('ORD002B_2') }}</h2>
                     <button :aria-label="t('ORD002B_20')" class="ord002b-modal__close" type="button"
-                            @click="onClose">&times;
+                            @click="closeModal">&times;
                     </button>
                 </div>
 
@@ -184,7 +184,7 @@
 
                 <!-- Footer -->
                 <div class="modal__footer">
-                    <button class="btn btn--outline" type="button" @click="onClose">{{ t('ORD002B_20') }}</button>
+                    <button class="btn btn--outline" type="button" @click="closeModal">{{ t('ORD002B_20') }}</button>
                     <button
                         id="submitBtn"
                         :class="submitClass"
@@ -203,7 +203,6 @@
 </template>
 
 <script lang="ts" setup>
-import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     closeModal,
@@ -234,14 +233,6 @@ import {
     symbolInput,
     t,
 } from './ord002b.vm'
-
-const router = useRouter()
-
-function onClose() {
-    closeModal()
-    // After form reset, return to order list
-    router.push({name: 'ORD001A'})
-}
 </script>
 
 <style scoped src="./ord002b.style.css"></style>

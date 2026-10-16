@@ -60,7 +60,7 @@
                             <td class="cell-mono">v{{ formula.version }}</td>
                             <td class="cell-mono">{{ formula.expression }}</td>
                             <td>{{ formula.inputs.join(', ') }}</td>
-                            <td class="cell-mono num">{{ formula.exampleValue }}</td>
+                            <td class="cell-mono">{{ formula.exampleValue }}</td>
                             <td>
                                 <div style="display: flex; gap: 6px;">
                                     <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;"

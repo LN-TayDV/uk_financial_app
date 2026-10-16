@@ -162,10 +162,10 @@
                             <tbody>
                             <tr v-for="f in fills" :key="f.time">
                                 <td>{{ f.time }}</td>
-                                <td class="num">{{ fmtNum(f.price) }} đ</td>
-                                <td class="num">{{ f.quantity }}</td>
-                                <td class="num">{{ fmtNum(f.total) }} đ</td>
-                                <td class="num">{{ fmtNum(f.fee) }} đ</td>
+                                <td>{{ fmtNum(f.price) }} đ</td>
+                                <td>{{ f.quantity }}</td>
+                                <td>{{ fmtNum(f.total) }} đ</td>
+                                <td>{{ fmtNum(f.fee) }} đ</td>
                             </tr>
                             </tbody>
                         </table>

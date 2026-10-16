@@ -35,7 +35,15 @@ export const i18n = {
         APA002_55: 'Phải trả trong 7 ngày tới',
         APA002_59: 'Tỷ',
     },
-    en: {
+            'APA002A_CK_S_M': 'CK sớm',
+        'APA002A_H_P_NG': 'Hợp đồng',
+        'APA002A_K': 'Kỳ',
+        'APA002A_THAY_I': 'Thay đổi',
+        'APA002A_TR_NG_TH_I': 'Trạng thái',
+        'APA002A_X_C_MINH': 'Xác minh',
+        'APA002A_YOY': 'YoY',
+        'APA002A_O_H_N': 'đáo hạn',
+en: {
         APA002_1: 'Accounts Payable & Aging Schedule',
         APA002_6: 'Total Payable',
         APA002_7: 'Avg Days Payable',
@@ -62,6 +70,14 @@ export const i18n = {
         APA002_53: 'Early discount if paid sooner',
         APA002_55: 'Payables due next 7 days',
         APA002_59: 'bn',
+        'APA002A_CK_S_M': 'CK sớm',
+        'APA002A_H_P_NG': 'Hợp đồng',
+        'APA002A_K': 'Kỳ',
+        'APA002A_THAY_I': 'Thay đổi',
+        'APA002A_TR_NG_TH_I': 'Trạng thái',
+        'APA002A_X_C_MINH': 'Xác minh',
+        'APA002A_YOY': 'YoY',
+        'APA002A_O_H_N': 'đáo hạn',
     },
 }
 

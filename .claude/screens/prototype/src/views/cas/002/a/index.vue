@@ -15,7 +15,7 @@
                     </button>
                     <button class="btn btn--outline" @click="saveVersion">{{ t('CAS002_4') }}</button>
                     <button class="btn btn--warning" @click="lockVersion">{{ t('CAS002_5') }}</button>
-                    <button class="btn btn--outline" @click="showToastMsg('Xuất báo cáo...', 'success')">{{ t('CAS002_6') }}</button>
+                    <button class="btn btn--outline">{{ t('CAS002_6') }}</button>
                 </div>
             </div>
 
@@ -232,7 +232,6 @@ import {
     selectedPeriod,
     selectScenario,
     setActiveTab,
-    showToastMsg,
     showToast,
     t,
     toastMessage,

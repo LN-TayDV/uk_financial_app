@@ -1,4 +1,5 @@
 import {currentLang} from '@/composables/useLanguage'
+import {searchableStocksMock, type SearchableStock} from '@/mocks/securities/searchable'
 
 /**
  * ORD002B ViewModel — Tạo lệnh (Order Create Form)
@@ -20,6 +21,9 @@ export interface Stock {
     price: number
     change: string
 }
+
+// Re-export from mock for backward compatibility
+export type {SearchableStock}
 
 export interface OrderForm {
     side: OrderSide
@@ -117,14 +121,10 @@ export function t(key: I18nKey): string {
 }
 
 // ============ Mock Data ============
-const ALL_STOCKS: Stock[] = [
-    {symbol: 'VNM', name: 'Vinamilk', price: 85000, change: '+0.59%'},
-    {symbol: 'FPT', name: 'FPT Corporation', price: 125000, change: '+1.2%'},
-    {symbol: 'VPB', name: 'VPBank', price: 45000, change: '-0.3%'},
-    {symbol: 'VIC', name: 'Vingroup', price: 42000, change: '+0.5%'},
-    {symbol: 'TCB', name: 'Techcombank', price: 35000, change: '+1.8%'},
-    {symbol: 'CTG', name: 'VietinBank', price: 28000, change: '-0.2%'},
-]
+// Re-use the centralized autocomplete stock list from @/mocks/securities/searchable
+// so the symbol dropdown shows a consistent set of Vietnamese tickers across
+// the prototype. In production this will be replaced by a search API call.
+const ALL_STOCKS: Stock[] = searchableStocksMock
 
 export const PORTFOLIOS = [
     {value: 'PFL-MAIN', label: 'Danh mục chính'},
