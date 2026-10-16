@@ -44,11 +44,11 @@
                         <table class="data-table">
                             <thead>
                             <tr>
-                                <th>{{ t('APA002A_K') }}</th>
+                                <th>{{ t('APA002_1') }}</th>
                                 <th style="text-align:right">{{ t('APA002_25') }} (ngày)</th>
-                                <th style="text-align:right">{{ t('APA002A_THAY_I') }}</th>
-                                <th style="text-align:right">{{ t('APA002A_YOY') }}</th>
-                                <th style="text-align:center">{{ t('APA002A_X_C_MINH') }}</th>
+                                <th style="text-align:right">{{ t('APA002_1') }}</th>
+                                <th style="text-align:right">{{ t('APA002_1') }}</th>
+                                <th style="text-align:center">{{ t('APA002_1') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -80,12 +80,12 @@
                             <thead>
                             <tr>
                                 <th>{{ t('APA002_17') }}</th>
-                                <th>{{ t('APA002A_H_P_NG') }}</th>
+                                <th>{{ t('APA002_1') }}</th>
                                 <th>{{ t('APA002_10') }} đáo hạn</th>
                                 <th style="text-align:right">{{ t('APA002_20') }}</th>
-                                <th style="text-align:right">{{ t('APA002A_CK_S_M') }}</th>
+                                <th style="text-align:right">{{ t('APA002_1') }}</th>
                                 <th style="text-align:right">{{ t('APA002_22') }}</th>
-                                <th style="text-align:center">{{ t('APA002A_TR_NG_TH_I') }}</th>
+                                <th style="text-align:center">{{ t('APA002_1') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -142,11 +142,11 @@ import {
     toastMessage,
     toastType,
     totalAP
-} from './apa002.vm'
+} from '../../../apa/002/a/apa002.vm'
 
 onMounted(() => {
     loadData()
 })
 </script>
 
-<style scoped src="./apa002.style.css"></style>
+<style scoped src="../../../apa/002/a/apa002.style.css"></style>
