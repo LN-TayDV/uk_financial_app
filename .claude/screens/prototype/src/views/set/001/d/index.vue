@@ -239,7 +239,7 @@
                     <section class="section sessions-section">
                         <h3 class="section-title">{{ t('sections.activeSessions') }}</h3>
                          <div v-if="sessions.length === 0" class="empty-state">
-                             <p>Chưa có phiên đăng nhập nào</p>
+                             <p>{{ t('SET001D_CH_A_C_PHI_N_NG_NH_P') }}</p>
                          </div>
                         <div v-else class="sessions-table">
                             <table class="table">

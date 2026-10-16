@@ -48,7 +48,10 @@ export const i18n = {
         'TSX001A_CONFIRM': 'Xác nhận',
         'TSX001A_SUCCESS': 'Thành công',
         'TSX001A_REQUIRED': 'Bắt buộc',
-        'TSX001A_INVALID': 'Không hợp lệ'
+        'TSX001A_INVALID': 'Không hợp lệ',        'TSX001A_BI_N_L_I_NHU_N': 'Biên lợi nhuận (%)',
+        'TSX001A_DOANH_THU_T': 'Doanh thu (Tỷ)',
+        'TSX001A_L_I_NHU_N_T': 'Lợi nhuận (Tỷ)',
+
     },
     en: {
         'TSX001A_1': 'TSX-001 — Multi-Period Workspace',
@@ -95,7 +98,10 @@ export const i18n = {
         'TSX001A_CONFIRM': 'Confirm',
         'TSX001A_SUCCESS': 'Success',
         'TSX001A_REQUIRED': 'Required',
-        'TSX001A_INVALID': 'Invalid'
+        'TSX001A_INVALID': 'Invalid',        'TSX001A_BI_N_L_I_NHU_N': 'Biên lợi nhuận (%)',
+        'TSX001A_DOANH_THU_T': 'Doanh thu (Tỷ)',
+        'TSX001A_L_I_NHU_N_T': 'Lợi nhuận (Tỷ)',
+
     }
 }
 export type I18nKey = keyof typeof i18n.vi

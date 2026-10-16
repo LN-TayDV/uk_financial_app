@@ -1,5 +1,5 @@
 import {ref, computed} from 'vue'
-import {currentLang} from '@/composables/useLanguage'
+import {currentLang, setLanguage} from '@/composables/useLanguage'
 
 // ============================================================
 // LAYER 1: I18N
@@ -291,8 +291,9 @@ export function t(key: string): string {
     return langMap.value(key)
 }
 
-export function setLang(_lang: 'vi' | 'en') {
-    // language is managed by shared store; no-op for backward compat
+export function setLang(lang: 'vi' | 'en') {
+    // Delegate to shared language store (singleton in useLanguage.ts).
+    setLanguage(lang)
 }
 
 // ============================================================

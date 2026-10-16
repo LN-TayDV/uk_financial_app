@@ -3,8 +3,14 @@
         <div class="pfl001">
             <!-- Header -->
             <header class="screen-header">
-                <h1 class="screen-title">{{ t('PFL001_1') }}</h1>
-                <p class="screen-subtitle">{{ t('PFL001_13') }}</p>
+                <div>
+                    <h1 class="screen-title">{{ t('PFL001_1') }}</h1>
+                    <p class="screen-subtitle">{{ t('PFL001_13') }}</p>
+                </div>
+                <div class="screen-header__actions">
+                    <button class="btn btn--outline" @click="exportExcel">{{ t('PFL001_2') }}</button>
+                    <button class="btn btn--primary" @click="openCreateModal">+ {{ t('PFL001_3') }}</button>
+                </div>
             </header>
 
             <!-- KPI Strip -->

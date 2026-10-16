@@ -20,7 +20,7 @@
  */
 
 import {ref, computed} from 'vue'
-import {currentLang} from '@/composables/useLanguage'
+import {currentLang, setLanguage} from '@/composables/useLanguage'
 
 // ============================================================
 // LAYER 1: I18N — vi.json keys (18 keys, pattern DAT004_{N})
@@ -45,6 +45,14 @@ export const i18n = {
         'DAT004_16': 'Chưa import',
         'DAT004_17': 'Dòng lỗi',
         'DAT004_18': 'Lỗi thời asOf',
+        'DAT004A_BUCKET': 'Bucket',
+        'DAT004A_BUCKET_BREAKDOWN': 'Bucket breakdown',
+        'DAT004A_M_INSIGHT': 'Mở  insight →',
+        'DAT004A_S_D_NG': 'Số dòng',
+        'DAT004A_TH_L_I': 'Thử lại',
+        'DAT004A_T_NG': 'Tổng',
+        'DAT004A_D_NG': 'dòng',
+        'DAT004A_L_I_PUBLISH_B_V_HI_U': '🔴  lỗi — Publish bị vô hiệu',
     },
     en: {
         'DAT004_1': 'Accounts Receivable',
@@ -65,6 +73,14 @@ export const i18n = {
         'DAT004_16': 'Not Imported',
         'DAT004_17': 'Error Rows',
         'DAT004_18': 'Stale asOf',
+        'DAT004A_BUCKET': 'Bucket',
+        'DAT004A_BUCKET_BREAKDOWN': 'Bucket breakdown',
+        'DAT004A_M_INSIGHT': 'Mở  insight →',
+        'DAT004A_S_D_NG': 'Số dòng',
+        'DAT004A_TH_L_I': 'Thử lại',
+        'DAT004A_T_NG': 'Tổng',
+        'DAT004A_D_NG': 'dòng',
+        'DAT004A_L_I_PUBLISH_B_V_HI_U': '🔴  lỗi — Publish bị vô hiệu',
     }
 }
 
@@ -73,7 +89,10 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(lang: 'vi' | 'en') {
+    // Delegate to shared language store (singleton in useLanguage.ts).
+    setLanguage(lang)
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per entity/design.md

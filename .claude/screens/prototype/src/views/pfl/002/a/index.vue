@@ -467,7 +467,7 @@
                                             {{ tr.side === 'BUY' ? t('PFL002A_79') : t('PFL002A_80') }}
                                         </span>
                                 </td>
-                                <td>{{ tr.sourceTarget }}</td>
+                                <td class="num">{{ tr.sourceTarget }}</td>
                                 <td :class="tr.amount >= 0 ? 'amount--positive' : 'amount--negative'"
                                     class="cell-right">
                                     {{ tr.amount >= 0 ? '+' : '' }}{{ fmtMoney(tr.amount) }}

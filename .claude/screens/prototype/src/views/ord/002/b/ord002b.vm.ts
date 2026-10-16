@@ -268,8 +268,10 @@ export async function submitOrder(): Promise<void> {
     screenState.value = 'SUCCESS'
 }
 
-export function showSuccess(orderId: string) {
-    alert(`${t('ORD002B_21')} ${orderId}!`)
+export function showSuccess(_orderId: string) {
+    // Visual success state is already driven by screenState === 'SUCCESS'
+    // and rendered in the template. Kept for backward compatibility with
+    // any external caller. No-op to avoid duplicate alerts.
 }
 
 export function showError(msg: string) {
@@ -278,7 +280,10 @@ export function showError(msg: string) {
 }
 
 export function closeModal() {
-    alert(t('ORD002B_20'))
+    // Reset form to clean state so the modal is ready for next use.
+    // Navigation back to ORD001A is handled in the template (requires
+    // router instance from setup context).
+    resetForm()
 }
 
 export function resetForm() {

@@ -23,7 +23,14 @@ export const i18n = {
         'TSX101_INVALID': 'Không hợp lệ',
         'TSX101_DEFAULT_GRAIN': 'Đơn vị thời gian mặc định',
         'TSX101_DEFAULT_HORIZON': 'Tầm nhìn mặc định',
-        'TSX101_OPEN_MODE': 'Chế độ mở'
+        'TSX101_OPEN_MODE': 'Chế độ mở',        'TSX101A_C_U_H_NH_M_C_NH': 'Cấu hình mặc định',
+        'TSX101A_K_CH_A_CH_NG_TH_C_U_': 'Kỳ chưa chứng thực đầu tiên',
+        'TSX101A_K_CH_NG_TH_C_CU_I': 'Kỳ chứng thực cuối',
+        'TSX101A_K_HI_N_T_I': 'Kỳ hiện tại',
+        'TSX101A_N_M': 'Năm',
+        'TSX101A_QU': 'Quý',
+        'TSX101A_TH_NG': 'Tháng',
+
     },
     en: {
         'TSX101_TITLE': 'TSX-101 — Default Metrics & Period Settings',
@@ -45,7 +52,14 @@ export const i18n = {
         'TSX101_INVALID': 'Invalid',
         'TSX101_DEFAULT_GRAIN': 'Default Grain',
         'TSX101_DEFAULT_HORIZON': 'Default Horizon',
-        'TSX101_OPEN_MODE': 'Open Mode'
+        'TSX101_OPEN_MODE': 'Open Mode',        'TSX101A_C_U_H_NH_M_C_NH': 'Cấu hình mặc định',
+        'TSX101A_K_CH_A_CH_NG_TH_C_U_': 'Kỳ chưa chứng thực đầu tiên',
+        'TSX101A_K_CH_NG_TH_C_CU_I': 'Kỳ chứng thực cuối',
+        'TSX101A_K_HI_N_T_I': 'Kỳ hiện tại',
+        'TSX101A_N_M': 'Năm',
+        'TSX101A_QU': 'Quý',
+        'TSX101A_TH_NG': 'Month',
+
     }
 }
 export type I18nKey = keyof typeof i18n.vi

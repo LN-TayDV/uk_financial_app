@@ -10,6 +10,10 @@
                 <span aria-hidden="true">↓</span>
                 <span>{{ t('ACC001_4') }}</span>
             </button>
+            <button class="btn btn--outline" type="button" @click="refreshData()" aria-label="Làm mới dữ liệu">
+                <span aria-hidden="true">↻</span>
+                <span>{{ t('ACC001_REFRESH') }}</span>
+            </button>
         </template>
 
         <div class="acc001">
@@ -347,15 +351,15 @@
                                         </span>
                                 </td>
                                 <td>{{ t('FLOW_CATEGORY.' + s.category) }}</td>
-                                <td><span class="amount--neutral">{{ s.amount.toFixed(1) }} {{ t('ACC001_91') }}</span>
+                                <td class="num"><span class="amount--neutral">{{ s.amount.toFixed(1) }} {{ t('ACC001_91') }}</span>
                                 </td>
-                                <td>
+                                <td class="num">
                                         <span
                                             :class="(s.netAmount ?? 0) >= 0 ? 'amount--positive' : 'amount--negative'">
                                             {{ fmtSigned(s.netAmount ?? 0) }} {{ t('ACC001_91') }}
                                         </span>
                                 </td>
-                                <td>
+                                <td class="num">
                                         <span :class="cumClass(s.cumulative ?? 0)">
                                             <strong>{{ (s.cumulative ?? 0).toFixed(1) }}</strong> {{ t('ACC001_91') }}
                                             <span v-if="s.isBreachDate" :title="t('ACC001_94')"
@@ -419,6 +423,7 @@ import {
     nextPage,
     period,
     prevPage,
+    refreshData,
     SAFETY_THRESHOLD,
     sortBy,
     switchTab,

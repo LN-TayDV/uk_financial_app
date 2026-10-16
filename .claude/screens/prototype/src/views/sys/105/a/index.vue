@@ -9,8 +9,8 @@
                 </div>
                 <div class="screen-actions">
                     <span :class="`sys105-status--${status}`" class="sys105-status">{{ t('SYS105_5') }}</span>
-                    <button class="sys105-btn sys105-btn--outline">{{ t('SYS105_3') }}</button>
-                    <button class="sys105-btn sys105-btn--primary">{{ t('SYS105_4') }}</button>
+                    <button class="sys105-btn sys105-btn--outline" @click="exportExcel">{{ t('SYS105_3') }}</button>
+                    <button class="sys105-btn sys105-btn--primary" @click="refresh">{{ t('SYS105_4') }}</button>
                 </div>
             </header>
 
@@ -56,7 +56,7 @@
 
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {currentPeriod, deadline, status, t} from './sys105.vm'
+import {currentPeriod, deadline, status, t, exportExcel, refresh} from './sys105.vm'
 </script>
 
 <style scoped src="./sys105.style.css"></style>

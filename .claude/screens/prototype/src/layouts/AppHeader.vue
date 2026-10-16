@@ -1,5 +1,7 @@
 <template>
     <header class="header">
+        <!-- Reactive locale tick: forces re-render on language change -->
+        <span v-show="false">{{ _localeTick }}</span>
         <!-- Logo/Brand -->
         <div class="header-brand">
             <router-link class="brand-link" to="/view/hom/001/a">
@@ -90,8 +92,9 @@ import BusinessModeSelector from '@/components/BusinessModeSelector.vue'
 
 const authStore = useAuthStore()
 const router = useRouter()
-const {t} = useI18n()
+const {t, locale} = useI18n()
 const {currentLanguage} = useLanguage()
+const _localeTick = computed(() => locale.value)
 
 const userName = computed(() => authStore.user?.name || t('NAV_PROFILE'))
 const showLangDropdown = ref(false)

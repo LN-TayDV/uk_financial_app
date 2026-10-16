@@ -1,4 +1,4 @@
-import {currentLang} from '@/composables/useLanguage'
+import {currentLang, setLanguage} from '@/composables/useLanguage'
 import {computed, ref} from 'vue'
 
 // ============================================================
@@ -48,6 +48,12 @@ export const i18n = {
         'sections.twoFactorAuth': 'Xác thực hai yếu tố',
         'sections.activeSessions': 'Phiên đăng nhập',
         'sections.dangerZone': 'Vùng nguy hiểm'
+        'SET001D_CH_A_C_PHI_N_NG_NH_P': 'Chưa có phiên đăng nhập nào',
+        'SET001D_KH_NG_TH_THU_H_I_PHI': 'Không thể thu hồi phiên hiện tại',
+        'SET001D_M_X_C_TH_C': 'Mã xác thực',
+        'SET001D_M_T_KH_U_M_I_KH_NG_K': 'Mật khẩu mới không khớp',
+        'SET001D_ANG_G_I': 'Đang gửi...',
+        'SET001D_ANG_I': 'Đang đổi...',
     },
     en: {
         'screenName': 'Security',
@@ -92,6 +98,12 @@ export const i18n = {
         'sections.twoFactorAuth': 'Two-Factor Authentication',
         'sections.activeSessions': 'Active Sessions',
         'sections.dangerZone': 'Danger Zone'
+        'SET001D_CH_A_C_PHI_N_NG_NH_P': 'Chưa có phiên đăng nhập nào',
+        'SET001D_KH_NG_TH_THU_H_I_PHI': 'Không thể thu hồi phiên hiện tại',
+        'SET001D_M_X_C_TH_C': 'Mã xác thực',
+        'SET001D_M_T_KH_U_M_I_KH_NG_K': 'Mật khẩu mới không khớp',
+        'SET001D_ANG_G_I': 'Đang gửi...',
+        'SET001D_ANG_I': 'Đang đổi...',
     }
 }
 
@@ -100,9 +112,9 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {
-    // Language is managed by the shared store in useLanguage.ts
-    // This is kept for backward compatibility
+export function setLang(lang: 'vi' | 'en') {
+    // Delegate to shared language store (singleton in useLanguage.ts).
+    setLanguage(lang)
 }
 
 // ============================================================
@@ -444,8 +456,11 @@ export function onDeleteAccountClick() {
 
 // Placeholder for changing phone number - not implemented in this prototype
 export function onChangePhoneClick() {
-    // This would navigate to a phone change screen in a real implementation
-    console.log('Change phone number clicked')
+    // In a real app, this would open a phone-change flow (OTP verification, etc.).
+    // For this prototype, surface a clear "not implemented" state to the user
+    // rather than silently doing nothing.
+    errorMessage.value = 'Phone change is not implemented in this prototype'
+    state.value = 'ERROR'
 }
 
 // Retry handler

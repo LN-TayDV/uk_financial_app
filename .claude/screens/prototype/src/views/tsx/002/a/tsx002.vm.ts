@@ -33,7 +33,7 @@ export const i18n = {
         'TSX002_CONFIRM': 'Xác nhận',
         'TSX002_SUCCESS': 'Thành công',
         'TSX002_REQUIRED': 'Bắt buộc',
-        'TSX002_INVALID': 'Không hợp lệ'
+        'TSX002_INVALID': 'Không hợp lệ',
     },
     en: {
         'TSX002_1': 'TSX-002 — KPI Matrix',
@@ -65,7 +65,7 @@ export const i18n = {
         'TSX002_CONFIRM': 'Confirm',
         'TSX002_SUCCESS': 'Success',
         'TSX002_REQUIRED': 'Required',
-        'TSX002_INVALID': 'Invalid'
+        'TSX002_INVALID': 'Invalid',
     }
 }
 export type I18nKey = keyof typeof i18n.vi

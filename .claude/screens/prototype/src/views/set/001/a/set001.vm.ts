@@ -73,7 +73,7 @@ export const i18n = {
         'SET001_LANG_VI': 'Tiếng Việt',
         'SET001_LANG_EN': 'English',
         'SET001_THEME': 'Theme',
-        'SET001_TIMEZONE': 'Timezone'
+        'SET001_TIMEZONE': 'Timezone',
     }
 }
 export type I18nKey = keyof typeof i18n.vi

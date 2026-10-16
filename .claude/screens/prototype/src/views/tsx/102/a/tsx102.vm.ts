@@ -25,7 +25,9 @@ export const i18n = {
         'TSX102_MAX_HISTORY_YEARS': 'Số năm lịch sử tối đa',
         'TSX102_FISCAL_YEAR_START': 'Tháng bắt đầu năm tài chính',
         'TSX102_ALLOW_FUTURE': 'Cho phép actual tương lai',
-        'TSX102_SHOW_UNCERTIFIED': 'Hiển thị chưa chứng thực'
+        'TSX102_SHOW_UNCERTIFIED': 'Hiển thị chưa chứng thực',        'TSX102A_C_U_H_NH_PERIOD_SPIN': 'Cấu hình Period Spine',
+        'TSX102A_TH_NG': 'Tháng',
+
     },
     en: {
         'TSX102_TITLE': 'TSX-102 — Period Spine & Horizon Settings',
@@ -49,7 +51,9 @@ export const i18n = {
         'TSX102_MAX_HISTORY_YEARS': 'Max History Years',
         'TSX102_FISCAL_YEAR_START': 'Fiscal Year Start Month',
         'TSX102_ALLOW_FUTURE': 'Allow Future Actual',
-        'TSX102_SHOW_UNCERTIFIED': 'Show Uncertified'
+        'TSX102_SHOW_UNCERTIFIED': 'Show Uncertified',        'TSX102A_C_U_H_NH_PERIOD_SPIN': 'Period Spine Config',
+        'TSX102A_TH_NG': 'Month',
+
     }
 }
 export type I18nKey = keyof typeof i18n.vi

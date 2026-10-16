@@ -29,7 +29,8 @@ export const i18n = {
         'UID001_PERIOD': 'Kỳ',
         'UID001_CERTIFICATION': 'Chứng thực',
         'UID001_AS_OF': 'Ngày',
-        'UID001_PARAM_HASH': 'Hash tham số'
+        'UID001_PARAM_HASH': 'Hash tham số',        'UID001A_DANH_S_CH_CH_TI_U_KP': 'Danh sách Chỉ tiêu KPI',
+
     },
     en: {
         'UID001_TITLE': 'UID-001 — KPI Explanation',
@@ -57,7 +58,8 @@ export const i18n = {
         'UID001_PERIOD': 'Period',
         'UID001_CERTIFICATION': 'Certification',
         'UID001_AS_OF': 'As of',
-        'UID001_PARAM_HASH': 'Param Hash'
+        'UID001_PARAM_HASH': 'Param Hash',        'UID001A_DANH_S_CH_CH_TI_U_KP': 'KPI List',
+
     }
 }
 export type I18nKey = keyof typeof i18n.vi

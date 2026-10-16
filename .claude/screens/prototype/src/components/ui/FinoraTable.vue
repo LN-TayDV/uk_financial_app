@@ -128,7 +128,12 @@
         <!-- Pagination -->
         <div v-if="showPagination && filteredData.length > 0" class="table-footer">
             <div class="pagination-info">
-                Hiển thị {{ paginationStart }} - {{ paginationEnd }} của {{ filteredData.length }}
+                <template v-if="lang === 'en'">
+                    Showing {{ paginationStart }} - {{ paginationEnd }} of {{ filteredData.length }}
+                </template>
+                <template v-else>
+                    Hiển thị {{ paginationStart }} - {{ paginationEnd }} của {{ filteredData.length }}
+                </template>
             </div>
             <div class="pagination-controls">
                 <button :disabled="currentPage === 1" class="btn btn-sm" @click="currentPage--">
@@ -156,6 +161,9 @@
 
 <script lang="ts" setup>
 import {computed, ref, watch} from 'vue'
+import {currentLang} from '@/composables/useLanguage'
+
+const lang = computed(() => currentLang.value)
 
 export interface TableColumn {
     key: string
@@ -335,18 +343,20 @@ function getValueClass(value: any, col: TableColumn): string {
 function formatCell(value: any, col: TableColumn): string {
     if (value === null || value === undefined || value === '') return '—'
 
+    const bcp47 = lang.value === 'en' ? 'en-US' : 'vi-VN'
+
     if (col.format === 'currency') {
-        return Number(value).toLocaleString('vi-VN') + ' ₫'
+        return Number(value).toLocaleString(bcp47) + ' ₫'
     }
     if (col.format === 'percent') {
         const num = Number(value)
         return `${num >= 0 ? '+' : ''}${num.toFixed(2)}%`
     }
     if (col.format === 'date') {
-        return new Date(value).toLocaleDateString('vi-VN')
+        return new Date(value).toLocaleDateString(bcp47)
     }
     if (col.format === 'number') {
-        return Number(value).toLocaleString('vi-VN')
+        return Number(value).toLocaleString(bcp47)
     }
 
     return String(value)

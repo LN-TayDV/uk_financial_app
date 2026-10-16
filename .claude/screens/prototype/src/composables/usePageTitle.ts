@@ -1,6 +1,9 @@
-import {ref} from 'vue'
+import {watch} from 'vue'
+import {currentLang} from './useLanguage'
 
-// Screen title mapping - Vietnamese and English
+// Screen title mapping - Vietnamese and English.
+// This is the single source of truth for the browser tab (document.title) and
+// for any screen that does not pass its own business title to ScreenTemplate.
 const screenTitles: Record<string, {vi: string; en: string}> = {
     // HOM
     'HOM001A': {vi: 'Trung tâm Ra quyết định Tài chính', en: 'Financial Decision Center'},
@@ -113,40 +116,41 @@ const screenTitles: Record<string, {vi: string; en: string}> = {
     'UID002A': {vi: 'Period Selector (Component)', en: 'Period Selector (Component)'},
 }
 
-const currentLocale = ref<'vi' | 'en'>('vi')
-
-export function setLocale(locale: 'vi' | 'en') {
-    currentLocale.value = locale
+/** Public API used by App.vue / main.ts. Kept for backward compatibility. */
+export function setLocale(_locale: 'vi' | 'en') {
+    // No-op: the single source of truth is now useLanguage.ts.
+    // Locale changes go through setLanguage().
 }
 
 export function getScreenTitle(screenId: string): string {
     const title = screenTitles[screenId]
     if (!title) {
-        // Fallback: format screenId nicely
         return screenId.replace(/([A-Z]{3})(\d{3})([A-Z]?)/, '$1-$2$3')
     }
-    return title[currentLocale.value] || title.vi
+    return title[currentLang.value] || title.vi
+}
+
+function applyDocumentTitle(screenId: string | undefined) {
+    if (!screenId || typeof document === 'undefined') return
+    const base = getScreenTitle(screenId)
+    // App brand suffix is part of brand identity, not screen identity.
+    document.title = `${base} · Finora`
 }
 
 export function createPageTitleGuard(router: any) {
+    let lastScreenId: string | undefined
     router.afterEach((to: any) => {
         const screenId = to.meta?.screenId as string | undefined
-        if (screenId) {
-            const title = getScreenTitle(screenId)
-            document.title = title
-        }
+        lastScreenId = screenId
+        applyDocumentTitle(screenId)
     })
+    // Re-apply when language changes — same screen, different title.
+    watch(currentLang, () => applyDocumentTitle(lastScreenId))
 }
 
-// Call this in main.ts after router is installed
 export function initPageTitle(router: any) {
-    // Set initial title
     const currentRoute = router.currentRoute.value
     const screenId = currentRoute?.meta?.screenId as string | undefined
-    if (screenId) {
-        document.title = getScreenTitle(screenId)
-    }
-
-    // Set up navigation guard
+    applyDocumentTitle(screenId)
     createPageTitleGuard(router)
 }

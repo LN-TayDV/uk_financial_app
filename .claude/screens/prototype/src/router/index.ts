@@ -66,6 +66,7 @@ const FRM102A = () => import('@/views/frm/102/a/index.vue')
 
 // GOV - Governance
 const GOV001A = () => import('@/views/gov/001/a/index.vue')
+const GOV002A = () => import('@/views/gov/002/a/index.vue')
 
 // HOM - Home
 const HOM001A = () => import('@/views/hom/001/a/index.vue')
@@ -93,6 +94,9 @@ const SET001A = () => import('@/views/set/001/a/index.vue')
 const SET001B = () => import('@/views/set/001/b/index.vue')
 const SET001C = () => import('@/views/set/001/c/index.vue')
 const SET001D = () => import('@/views/set/001/d/index.vue')
+const SET002A = () => import('@/views/set/002/a/index.vue')
+const SET003A = () => import('@/views/set/003/a/index.vue')
+const SET004A = () => import('@/views/set/004/a/index.vue')
 
 // SYS - System
 const SYS101A = () => import('@/views/sys/101/a/index.vue')
@@ -216,12 +220,16 @@ const routes = [
 
     // GOVERNANCE - Governance
     {path: '/view/gov/001/a', name: 'GOV001A', component: GOV001A, meta: makeMeta('GOV001A', 'governance', {isMainEntry: true})},
+    {path: '/view/gov/002/a', name: 'GOV002A', component: GOV002A, meta: makeMeta('GOV002A', 'governance', {parentScreen: 'GOV001A'})},
 
     // SETTINGS - User Settings
     {path: '/view/set/001/a', name: 'SET001A', component: SET001A, meta: makeMeta('SET001A', 'settings', {isMainEntry: true})},
     {path: '/view/set/001/b', name: 'SET001B', component: SET001B, meta: makeMeta('SET001B', 'settings', {parentScreen: 'SET001A'})},
     {path: '/view/set/001/c', name: 'SET001C', component: SET001C, meta: makeMeta('SET001C', 'settings', {parentScreen: 'SET001A'})},
     {path: '/view/set/001/d', name: 'SET001D', component: SET001D, meta: makeMeta('SET001D', 'settings', {parentScreen: 'SET001A'})},
+    {path: '/view/set/002/a', name: 'SET002A', component: SET002A, meta: makeMeta('SET002A', 'settings', {parentScreen: 'SET001A'})},
+    {path: '/view/set/003/a', name: 'SET003A', component: SET003A, meta: makeMeta('SET003A', 'settings', {parentScreen: 'SET001A'})},
+    {path: '/view/set/004/a', name: 'SET004A', component: SET004A, meta: makeMeta('SET004A', 'settings', {parentScreen: 'SET001A'})},
 
     // SYSTEM - System Configuration
     {path: '/view/sys/101/a', name: 'SYS101A', component: SYS101A, meta: makeMeta('SYS101A', 'system', {isMainEntry: true})},
