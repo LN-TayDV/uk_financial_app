@@ -65,7 +65,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per domain §4/§5
@@ -133,11 +134,56 @@ export class CurrencyViewService {
 
     static freshFxRateCache(): FXRateVO[] {
         return [
-            {pair: 'VND/USD', rate: 0.0000403, bid: 0.0000402, ask: 0.0000404, spread: 0.0000002, source: 'vietcombank', effectiveDate: new Date().toISOString(), ageHours: 1},
-            {pair: 'VND/EUR', rate: 0.0000370, bid: 0.0000369, ask: 0.0000371, spread: 0.0000002, source: 'vietcombank', effectiveDate: new Date().toISOString(), ageHours: 1},
-            {pair: 'USD/EUR', rate: 0.918, bid: 0.917, ask: 0.919, spread: 0.002, source: 'cross', effectiveDate: new Date().toISOString(), ageHours: 2},
-            {pair: 'VND/JPY', rate: 0.0060, bid: 0.0059, ask: 0.0061, spread: 0.0002, source: 'cross', effectiveDate: new Date().toISOString(), ageHours: 2},
-            {pair: 'VND/GBP', rate: 0.0000315, bid: 0.0000314, ask: 0.0000316, spread: 0.0000002, source: 'vietcombank', effectiveDate: new Date(Date.now() - 30 * 3600_000).toISOString(), ageHours: 30}
+            {
+                pair: 'VND/USD',
+                rate: 0.0000403,
+                bid: 0.0000402,
+                ask: 0.0000404,
+                spread: 0.0000002,
+                source: 'vietcombank',
+                effectiveDate: new Date().toISOString(),
+                ageHours: 1
+            },
+            {
+                pair: 'VND/EUR',
+                rate: 0.0000370,
+                bid: 0.0000369,
+                ask: 0.0000371,
+                spread: 0.0000002,
+                source: 'vietcombank',
+                effectiveDate: new Date().toISOString(),
+                ageHours: 1
+            },
+            {
+                pair: 'USD/EUR',
+                rate: 0.918,
+                bid: 0.917,
+                ask: 0.919,
+                spread: 0.002,
+                source: 'cross',
+                effectiveDate: new Date().toISOString(),
+                ageHours: 2
+            },
+            {
+                pair: 'VND/JPY',
+                rate: 0.0060,
+                bid: 0.0059,
+                ask: 0.0061,
+                spread: 0.0002,
+                source: 'cross',
+                effectiveDate: new Date().toISOString(),
+                ageHours: 2
+            },
+            {
+                pair: 'VND/GBP',
+                rate: 0.0000315,
+                bid: 0.0000314,
+                ask: 0.0000316,
+                spread: 0.0000002,
+                source: 'vietcombank',
+                effectiveDate: new Date(Date.now() - 30 * 3600_000).toISOString(),
+                ageHours: 30
+            }
         ]
     }
 
@@ -183,7 +229,7 @@ let lastRefreshTs = 0
 
 const supportedCurrencies = SUPPORTED_CURRENCIES
 
-const displayModes: {value: DisplayMode, label: string}[] = [
+const displayModes: { value: DisplayMode, label: string }[] = [
     {value: 'raw', label: 'TSX001B_5'},
     {value: 'converted', label: 'TSX001B_6'},
     {value: 'percentage', label: 'TSX001B_7'}

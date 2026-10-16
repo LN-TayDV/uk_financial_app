@@ -41,10 +41,10 @@
                             <label class="form-label">{{ t('PFL002B_3') }} *</label>
                             <input
                                 v-model="name"
-                                type="text"
-                                class="form-input"
                                 :class="{ 'form-input--error': nameError }"
+                                class="form-input"
                                 maxlength="255"
+                                type="text"
                                 @input="validateName(); onFieldChange()"
                             />
                             <span v-if="nameError" class="form-error">{{ nameError }}</span>
@@ -62,7 +62,7 @@
                         </div>
 
                         <!-- Currency select (CREATE only — readonly in EDIT) -->
-                        <div class="form-row" v-if="!isEditMode">
+                        <div v-if="!isEditMode" class="form-row">
                             <label class="form-label">{{ t('PFL002B_5') }} *</label>
                             <select v-model="currency" class="form-input" @change="onFieldChange">
                                 <option value="VND">{{ t('PFL002B_8') }}</option>
@@ -92,15 +92,17 @@
                                 <div class="readonly readonly--money">{{ formatVND(cashBalance) }}</div>
                                 <div class="form-actions-inline">
                                     <button
-                                        type="button"
                                         class="btn btn--outline btn--sm"
+                                        type="button"
                                         @click="openDepositDialog"
-                                    >{{ t('PFL002B_17') }}</button>
+                                    >{{ t('PFL002B_17') }}
+                                    </button>
                                     <button
-                                        type="button"
                                         class="btn btn--outline btn--sm"
+                                        type="button"
                                         @click="openWithdrawalDialog"
-                                    >{{ t('PFL002B_18') }}</button>
+                                    >{{ t('PFL002B_18') }}
+                                    </button>
                                 </div>
                             </div>
                         </template>
@@ -117,8 +119,8 @@
                             {{ t('PFL002B_15') }}
                         </button>
                         <button
-                            class="btn btn--primary"
                             :disabled="!canSubmit"
+                            class="btn btn--primary"
                             @click="submit"
                         >
                             {{ screenState === 'SAVING' ? t('PFL002B_33') : submitLabel }}
@@ -138,10 +140,10 @@
                             <label class="form-label">{{ t('PFL002B_21') }} *</label>
                             <input
                                 v-model.number="depositAmount"
-                                type="number"
+                                class="form-input"
                                 min="0"
                                 step="1000"
-                                class="form-input"
+                                type="number"
                             />
                             <span v-if="depositAmount <= 0" class="form-error">{{ t('PFL002B_34') }}</span>
                         </div>
@@ -159,10 +161,11 @@
                             {{ t('PFL002B_15') }}
                         </button>
                         <button
-                            class="btn btn--primary"
                             :disabled="!canConfirmDeposit"
+                            class="btn btn--primary"
                             @click="confirmDeposit"
-                        >{{ t('PFL002B_17') }}</button>
+                        >{{ t('PFL002B_17') }}
+                        </button>
                     </div>
                 </div>
 
@@ -178,10 +181,10 @@
                             <label class="form-label">{{ t('PFL002B_21') }} *</label>
                             <input
                                 v-model.number="withdrawalAmount"
-                                type="number"
+                                class="form-input"
                                 min="0"
                                 step="1000"
-                                class="form-input"
+                                type="number"
                             />
                             <div class="form-hint">
                                 {{ t('PFL002B_35') }}: {{ formatVND(cashBalance) }}
@@ -207,10 +210,11 @@
                             {{ t('PFL002B_15') }}
                         </button>
                         <button
-                            class="btn btn--primary"
                             :disabled="!canConfirmWithdrawal"
+                            class="btn btn--primary"
                             @click="confirmWithdrawal"
-                        >{{ t('PFL002B_18') }}</button>
+                        >{{ t('PFL002B_18') }}
+                        </button>
                     </div>
                 </div>
             </div>
@@ -265,10 +269,16 @@ import {
     withdrawalDialogOpen
 } from './pfl002b.vm'
 
-function openCreate() { openModal('CREATE') }
-function openEdit(id: string) { openModal('EDIT', id) }
+function openCreate() {
+    openModal('CREATE')
+}
 
-onMounted(() => { /* modal opens on demand */ })
+function openEdit(id: string) {
+    openModal('EDIT', id)
+}
+
+onMounted(() => { /* modal opens on demand */
+})
 </script>
 
 <style scoped src="./pfl002b.style.css"></style>

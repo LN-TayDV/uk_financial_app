@@ -63,7 +63,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES
@@ -105,7 +106,7 @@ export interface ThresholdVO {
 export interface VarianceMatrix {
     id: string
     periods: string[]
-    metrics: {id: string, label: string}[]
+    metrics: { id: string, label: string }[]
     varianceCells: VarianceVO[][]
     colorScheme: ColorScheme
     thresholdPct: ThresholdVO
@@ -127,10 +128,30 @@ const DEFAULT_THRESHOLD: ThresholdVO = {
 }
 
 const PALETTES = {
-    'default': {pos: ['#d1fae5', '#6ee7b7', '#34d399', '#10b981', '#059669'], neg: ['#fee2e2', '#fca5a5', '#f87171', '#ef4444', '#dc2626'], neutral: '#f3f4f6', na: '#e5e7eb'},
-    'red-green': {pos: ['#fef3c7', '#fde68a', '#fcd34d', '#fbbf24', '#d97706'], neg: ['#fee2e2', '#fca5a5', '#f87171', '#ef4444', '#dc2626'], neutral: '#f3f4f6', na: '#e5e7eb'},
-    'blue-orange': {pos: ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8', '#1e3a8a'], neg: ['#ffedd5', '#fed7aa', '#fb923c', '#ea580c', '#9a3412'], neutral: '#f3f4f6', na: '#e5e7eb'},
-    'monochrome': {pos: ['#f3f4f6', '#d1d5db', '#9ca3af', '#6b7280', '#374151'], neg: ['#f3f4f6', '#d1d5db', '#9ca3af', '#6b7280', '#374151'], neutral: '#f3f4f6', na: '#e5e7eb'}
+    'default': {
+        pos: ['#d1fae5', '#6ee7b7', '#34d399', '#10b981', '#059669'],
+        neg: ['#fee2e2', '#fca5a5', '#f87171', '#ef4444', '#dc2626'],
+        neutral: '#f3f4f6',
+        na: '#e5e7eb'
+    },
+    'red-green': {
+        pos: ['#fef3c7', '#fde68a', '#fcd34d', '#fbbf24', '#d97706'],
+        neg: ['#fee2e2', '#fca5a5', '#f87171', '#ef4444', '#dc2626'],
+        neutral: '#f3f4f6',
+        na: '#e5e7eb'
+    },
+    'blue-orange': {
+        pos: ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8', '#1e3a8a'],
+        neg: ['#ffedd5', '#fed7aa', '#fb923c', '#ea580c', '#9a3412'],
+        neutral: '#f3f4f6',
+        na: '#e5e7eb'
+    },
+    'monochrome': {
+        pos: ['#f3f4f6', '#d1d5db', '#9ca3af', '#6b7280', '#374151'],
+        neg: ['#f3f4f6', '#d1d5db', '#9ca3af', '#6b7280', '#374151'],
+        neutral: '#f3f4f6',
+        na: '#e5e7eb'
+    }
 } as const
 
 export class VarianceMatrixService {
@@ -138,13 +159,25 @@ export class VarianceMatrixService {
     /**
      * loadVarianceMatrix — client-side from parent TSX-002/a values
      */
-    static loadMatrix(_matrixId: string, periods: string[], metrics: {id: string, label: string}[], values: number[][]): VarianceMatrix {
+    static loadMatrix(_matrixId: string, periods: string[], metrics: {
+        id: string,
+        label: string
+    }[], values: number[][]): VarianceMatrix {
         const varianceCells: VarianceVO[][] = []
         for (let m = 0; m < metrics.length; m++) {
             const row: VarianceVO[] = []
             for (let p = 0; p < periods.length; p++) {
                 if (p === 0) {
-                    row.push({currentValue: values[m][p] || 0, priorValue: 0, absoluteChange: 0, percentageChange: 0, isPositive: false, isNegative: false, isZero: true, isNull: true})
+                    row.push({
+                        currentValue: values[m][p] || 0,
+                        priorValue: 0,
+                        absoluteChange: 0,
+                        percentageChange: 0,
+                        isPositive: false,
+                        isNegative: false,
+                        isZero: true,
+                        isNull: true
+                    })
                     continue
                 }
                 const current = values[m][p] || 0
@@ -172,13 +205,28 @@ export class VarianceMatrixService {
      */
     static computeVariance(currentValue: number, priorValue: number): VarianceVO {
         if (priorValue === 0) {
-            return {currentValue, priorValue, absoluteChange: currentValue, percentageChange: 0, isPositive: currentValue > 0, isNegative: currentValue < 0, isZero: currentValue === 0, isNull: true}
+            return {
+                currentValue,
+                priorValue,
+                absoluteChange: currentValue,
+                percentageChange: 0,
+                isPositive: currentValue > 0,
+                isNegative: currentValue < 0,
+                isZero: currentValue === 0,
+                isNull: true
+            }
         }
         const percentageChange = ((currentValue / priorValue) - 1) * 100
         const absoluteChange = currentValue - priorValue
         return {
-            currentValue, priorValue, absoluteChange, percentageChange: Math.round(percentageChange * 100) / 100,
-            isPositive: percentageChange > 0, isNegative: percentageChange < 0, isZero: percentageChange === 0, isNull: false
+            currentValue,
+            priorValue,
+            absoluteChange,
+            percentageChange: Math.round(percentageChange * 100) / 100,
+            isPositive: percentageChange > 0,
+            isNegative: percentageChange < 0,
+            isZero: percentageChange === 0,
+            isNull: false
         }
     }
 
@@ -186,8 +234,18 @@ export class VarianceMatrixService {
      * calculateVarianceColor — ALGO-TSX-002b-003
      */
     static calculateColor(variance: VarianceVO, threshold: ThresholdVO, colorScheme: ColorScheme): VarianceColorVO {
-        if (variance.isNull) return {hexColor: PALETTES[colorScheme].na, colorCategory: 'na', intensity: 0, thresholdHit: false}
-        if (variance.isZero) return {hexColor: PALETTES[colorScheme].neutral, colorCategory: 'neutral', intensity: 0, thresholdHit: false}
+        if (variance.isNull) return {
+            hexColor: PALETTES[colorScheme].na,
+            colorCategory: 'na',
+            intensity: 0,
+            thresholdHit: false
+        }
+        if (variance.isZero) return {
+            hexColor: PALETTES[colorScheme].neutral,
+            colorCategory: 'neutral',
+            intensity: 0,
+            thresholdHit: false
+        }
         const isPos = variance.isPositive
         const isOverThreshold = isPos ? variance.percentageChange > threshold.upperBound : -variance.percentageChange > -threshold.lowerBound
         const ratio = Math.min(Math.abs(variance.percentageChange) / Math.abs(isPos ? threshold.upperBound : threshold.lowerBound), 1)
@@ -231,7 +289,12 @@ export class VarianceMatrixService {
 const screenState = ref<ScreenState>('INITIAL')
 const matrix = ref<VarianceMatrix | null>(null)
 const errorMessage = ref('')
-const drilldownCell = ref<{metricId: string, periodLabel: string, variance: VarianceVO, color: VarianceColorVO} | null>(null)
+const drilldownCell = ref<{
+    metricId: string,
+    periodLabel: string,
+    variance: VarianceVO,
+    color: VarianceColorVO
+} | null>(null)
 const thresholdInput = ref(5)
 const colorSchemeInput = ref<ColorScheme>('default')
 

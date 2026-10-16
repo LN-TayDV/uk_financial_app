@@ -16,7 +16,7 @@
  * Zone:    Z-CMD (top bar) + Z-WORK (4 sections)
  */
 
-import {ref, computed} from 'vue'
+import {computed, ref} from 'vue'
 import {currentLang, setLanguage} from '@/composables/useLanguage'
 
 // ============================================================
@@ -233,7 +233,16 @@ export class APARSettingsService {
 // LAYER 4: SCREEN STATE — per SPEC §9
 // ============================================================
 
-export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'DIRTY' | 'SAVING' | 'SAVED' | 'ERROR' | 'CONFIRMING' | 'RESETTING'
+export type ScreenState =
+    'INITIAL'
+    | 'LOADING'
+    | 'LOADED'
+    | 'DIRTY'
+    | 'SAVING'
+    | 'SAVED'
+    | 'ERROR'
+    | 'CONFIRMING'
+    | 'RESETTING'
 
 export const screenState = ref<ScreenState>('INITIAL')
 export const settings = ref<APARSettings | null>(null)

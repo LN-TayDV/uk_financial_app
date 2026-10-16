@@ -1,5 +1,3 @@
-
-
 /**
  * Shared language store — singleton that all components and screen viewmodels use.
  *

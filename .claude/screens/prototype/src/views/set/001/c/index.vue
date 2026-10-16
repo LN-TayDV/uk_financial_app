@@ -6,10 +6,11 @@
             <div class="cmd-bar">
                 <span class="cmd-bar__title">{{ t('screenName') }} (Notifications)</span>
                 <button
-                    class="btn btn--outline"
                     :disabled="screenState === 'TOGGLING'"
+                    class="btn btn--outline"
                     @click="restoreDefaults"
-                >{{ t('messages.restoreDefaults') }}</button>
+                >{{ t('messages.restoreDefaults') }}
+                </button>
             </div>
 
             <!-- Loading -->
@@ -45,9 +46,9 @@
                         </div>
                         <label class="toggle-switch">
                             <input
-                                type="checkbox"
                                 :checked="(prefs as any)[key]"
                                 :disabled="isToggleDisabled(key) || screenState === 'TOGGLING'"
+                                type="checkbox"
                                 @change="toggle(key, ($event.target as HTMLInputElement).checked)"
                             />
                             <span class="toggle-slider"></span>
@@ -69,9 +70,9 @@
                         </div>
                         <label class="toggle-switch">
                             <input
-                                type="checkbox"
                                 :checked="(prefs as any)[key]"
                                 :disabled="screenState === 'TOGGLING'"
+                                type="checkbox"
                                 @change="toggle(key, ($event.target as HTMLInputElement).checked)"
                             />
                             <span class="toggle-slider"></span>
@@ -90,15 +91,16 @@
                         <div class="toggle-info">
                             <div class="toggle-label">
                                 {{ notificationLabel(key) }}
-                                <span v-if="isToggleDisabled(key)" class="lock-icon" title="OTP cannot be disabled">🔒</span>
+                                <span v-if="isToggleDisabled(key)" class="lock-icon"
+                                      title="OTP cannot be disabled">🔒</span>
                             </div>
                             <div class="toggle-desc">{{ notificationDesc(key) }}</div>
                         </div>
                         <label class="toggle-switch">
                             <input
-                                type="checkbox"
                                 :checked="(prefs as any)[key]"
                                 :disabled="isToggleDisabled(key) || screenState === 'TOGGLING'"
+                                type="checkbox"
                                 @change="toggle(key, ($event.target as HTMLInputElement).checked)"
                             />
                             <span class="toggle-slider"></span>
@@ -131,7 +133,9 @@ import {
     toggle
 } from './set001c.vm'
 
-onMounted(() => { loadData() })
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./set001c.style.css"></style>

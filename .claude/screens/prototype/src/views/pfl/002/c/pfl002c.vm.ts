@@ -14,7 +14,7 @@
  * State: INITIAL → LOADING → LOADED → SELECTED → SORTING → FILTERING → ERROR
  */
 
-import {computed, ref} from 'vue'
+import {computed, reactive, ref} from 'vue'
 import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
@@ -96,7 +96,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per entity/design.md
@@ -119,6 +120,7 @@ export interface PositionDTO {
     marketValue: number
     unrealizedGain: number
     unrealizedGainPct: number
+    sector?: string
 }
 
 /** PositionSummaryVO — per SPEC §7.3 */
@@ -198,6 +200,22 @@ const sortAsc = ref(true)
 const selectedPositionId = ref<string | null>(null)
 const errorMessage = ref('')
 
+// Interactive action state (replace empty handlers)
+const addPositionModalOpen = ref(false)
+const editPositionModalOpen = ref(false)
+const deleteConfirmOpen = ref(false)
+const positionToDelete = ref<PositionDTO | null>(null)
+const editingPosition = ref<PositionDTO | null>(null)
+const editForm = reactive<Partial<PositionDTO>>({})
+const toast = ref<{ message: string; type: 'success' | 'error' } | null>(null)
+
+function showToast(message: string, type: 'success' | 'error' = 'success') {
+    toast.value = {message, type}
+    setTimeout(() => {
+        toast.value = null
+    }, 4000)
+}
+
 // ============================================================
 // LAYER 5: COMPUTED
 // ============================================================
@@ -221,10 +239,14 @@ const sortedPositions = computed(() => {
     const dir = sortAsc.value ? 1 : -1
     list.sort((a, b) => {
         switch (sortBy.value) {
-            case 'SYMBOL':    return dir * a.securitySymbol.localeCompare(b.securitySymbol)
-            case 'GAIN':      return dir * (a.unrealizedGain - b.unrealizedGain)
-            case 'GAIN_PCT':  return dir * (a.unrealizedGainPct - b.unrealizedGainPct)
-            case 'VALUE':     return dir * (a.marketValue - b.marketValue)
+            case 'SYMBOL':
+                return dir * a.securitySymbol.localeCompare(b.securitySymbol)
+            case 'GAIN':
+                return dir * (a.unrealizedGain - b.unrealizedGain)
+            case 'GAIN_PCT':
+                return dir * (a.unrealizedGainPct - b.unrealizedGainPct)
+            case 'VALUE':
+                return dir * (a.marketValue - b.marketValue)
         }
     })
     return list
@@ -257,7 +279,9 @@ async function loadData(portfolioId: string) {
 function applyFilter() {
     screenState.value = 'FILTERING'
     // refilter is reactive; flip back to LOADED
-    setTimeout(() => { screenState.value = 'LOADED' }, 0)
+    setTimeout(() => {
+        screenState.value = 'LOADED'
+    }, 0)
 }
 
 function setSort(by: SortBy) {
@@ -268,7 +292,9 @@ function setSort(by: SortBy) {
         sortAsc.value = true
     }
     screenState.value = 'SORTING'
-    setTimeout(() => { screenState.value = 'LOADED' }, 0)
+    setTimeout(() => {
+        screenState.value = 'LOADED'
+    }, 0)
 }
 
 function selectPosition(id: string) {
@@ -276,12 +302,97 @@ function selectPosition(id: string) {
     screenState.value = selectedPositionId.value ? 'SELECTED' : 'LOADED'
 }
 
-function editPosition(_id: string) {
-    // UC-PFL002C-007: opens modal in parent context
+function editPosition(id: string) {
+    const pos = positions.value.find(p => p.id === id)
+    if (!pos) return
+    editingPosition.value = pos
+    editForm.securitySymbol = pos.securitySymbol
+    editForm.securityName = pos.securityName
+    editForm.quantity = pos.quantity
+    editForm.averageCost = pos.averageCost
+    editForm.currentPrice = pos.currentPrice
+    editForm.sector = pos.sector
+    editPositionModalOpen.value = true
 }
 
-function deletePosition(_id: string) {
-    // UC-PFL002C-008: confirm + DELETE — done in real impl
+function closeEditPosition() {
+    editPositionModalOpen.value = false
+    editingPosition.value = null
+    editForm.securitySymbol = ''
+    editForm.securityName = ''
+    editForm.quantity = 0
+    editForm.averageCost = 0
+    editForm.currentPrice = 0
+    editForm.sector = ''
+}
+
+function saveEditPosition() {
+    if (!editingPosition.value) return
+    const idx = positions.value.findIndex(p => p.id === editingPosition.value!.id)
+    if (idx === -1) return
+    positions.value[idx] = {
+        ...positions.value[idx],
+        securitySymbol: (editForm.securitySymbol || '').toUpperCase(),
+        securityName: editForm.securityName || '',
+        quantity: editForm.quantity ?? 0,
+        averageCost: editForm.averageCost ?? 0,
+        currentPrice: editForm.currentPrice ?? 0,
+        marketValue: (editForm.quantity ?? 0) * (editForm.currentPrice ?? 0),
+        sector: editForm.sector || ''
+    }
+    closeEditPosition()
+    showToast('Đã cập nhật vị thế', 'success')
+}
+
+function deletePosition(id: string) {
+    const pos = positions.value.find(p => p.id === id)
+    positionToDelete.value = pos || null
+    deleteConfirmOpen.value = true
+}
+
+function closeDeleteConfirm() {
+    deleteConfirmOpen.value = false
+    positionToDelete.value = null
+}
+
+function confirmDeletePosition() {
+    if (positionToDelete.value) {
+        positions.value = positions.value.filter(p => p.id !== positionToDelete.value!.id)
+        showToast('Đã xóa vị thế ' + positionToDelete.value!.securitySymbol, 'success')
+    }
+    closeDeleteConfirm()
+}
+
+function addPosition() {
+    addPositionModalOpen.value = true
+}
+
+function closeAddPositionModal() {
+    addPositionModalOpen.value = false
+}
+
+function saveAddPosition(symbol: string, name: string, quantity: number, avgCost: number, currentPrice: number, sector: string) {
+    if (!symbol?.trim() || !name?.trim() || quantity <= 0) {
+        showToast('Dữ liệu vị thế không hợp lệ', 'error')
+        return
+    }
+    const pos: PositionDTO = {
+        id: 'pos-new-' + Date.now(),
+        securityId: 'sec-new',
+        securitySymbol: symbol.trim().toUpperCase(),
+        securityName: name.trim(),
+        quantity,
+        averageCost: avgCost,
+        costBasis: quantity * avgCost,
+        currentPrice,
+        marketValue: quantity * currentPrice,
+        unrealizedGain: 0,
+        unrealizedGainPct: 0,
+        sector
+    }
+    positions.value = [...positions.value, pos]
+    closeAddPositionModal()
+    showToast('Đã thêm vị thế', 'success')
 }
 
 function retry() {
@@ -290,10 +401,6 @@ function retry() {
     } else {
         screenState.value = 'LOADED'
     }
-}
-
-function addPosition() {
-    // UC-PFL002C-006: open modal in parent context
 }
 
 function formatVND(value: number): string {
@@ -330,6 +437,20 @@ export {
     deletePosition,
     retry,
     addPosition,
+    showToast,
+    addPositionModalOpen,
+    editPositionModalOpen,
+    deleteConfirmOpen,
+    positionToDelete,
+    editingPosition,
+    editForm,
+    toast,
+    closeEditPosition,
+    saveEditPosition,
+    closeDeleteConfirm,
+    confirmDeletePosition,
+    closeAddPositionModal,
+    saveAddPosition,
     formatVND,
     formatPct
 }

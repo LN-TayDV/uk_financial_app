@@ -17,7 +17,7 @@
  * Zone:    Z-CMD (filter) + Z-SUB (KPIs) + Z-WORK (grids + 13W preview)
  */
 
-import {ref, computed} from 'vue'
+import {computed, ref} from 'vue'
 import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
@@ -81,7 +81,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per entity/design.md
@@ -122,10 +123,38 @@ export class ForecastDriverService {
     /** ALGO-DAT005-001: getDrivers (loans) */
     static getLoans(): LoanDriverDTO[] {
         return [
-            {loanId: 'L-001', bankName: 'VCB', dueDate: '2026-07-15', principal: 500_000_000, interest: 12_500_000, status: 'Due'},
-            {loanId: 'L-002', bankName: 'TCB', dueDate: '2026-08-10', principal: 300_000_000, interest: 7_500_000, status: 'Due'},
-            {loanId: 'L-003', bankName: 'ACB', dueDate: '2026-09-05', principal: 200_000_000, interest: 5_000_000, status: 'Due'},
-            {loanId: 'L-004', bankName: 'MBB', dueDate: '2026-06-20', principal: 150_000_000, interest: 3_750_000, status: 'Paid'},
+            {
+                loanId: 'L-001',
+                bankName: 'VCB',
+                dueDate: '2026-07-15',
+                principal: 500_000_000,
+                interest: 12_500_000,
+                status: 'Due'
+            },
+            {
+                loanId: 'L-002',
+                bankName: 'TCB',
+                dueDate: '2026-08-10',
+                principal: 300_000_000,
+                interest: 7_500_000,
+                status: 'Due'
+            },
+            {
+                loanId: 'L-003',
+                bankName: 'ACB',
+                dueDate: '2026-09-05',
+                principal: 200_000_000,
+                interest: 5_000_000,
+                status: 'Due'
+            },
+            {
+                loanId: 'L-004',
+                bankName: 'MBB',
+                dueDate: '2026-06-20',
+                principal: 150_000_000,
+                interest: 3_750_000,
+                status: 'Paid'
+            },
         ]
     }
 
@@ -164,7 +193,15 @@ export class ForecastDriverService {
 // LAYER 4: SCREEN STATE — per SPEC §9
 // ============================================================
 
-export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'EDITING' | 'IMPORTING' | 'PUBLISHING' | 'PREVIEWING' | 'ERROR'
+export type ScreenState =
+    'INITIAL'
+    | 'LOADING'
+    | 'LOADED'
+    | 'EDITING'
+    | 'IMPORTING'
+    | 'PUBLISHING'
+    | 'PREVIEWING'
+    | 'ERROR'
 export type TabType = 'LOAN' | 'RECURRING'
 
 export const screenState = ref<ScreenState>('INITIAL')
@@ -207,7 +244,14 @@ export function setTab(tab: TabType) {
 export function downloadTemplate() {
     // In production: download cf_drivers.json
     const sample = {
-        loans: [{loanId: 'L-NEW', bankName: 'VCB', dueDate: '2026-12-31', principal: 100_000_000, interest: 2_500_000, status: 'Due'}],
+        loans: [{
+            loanId: 'L-NEW',
+            bankName: 'VCB',
+            dueDate: '2026-12-31',
+            principal: 100_000_000,
+            interest: 2_500_000,
+            status: 'Due'
+        }],
         recurring: [{name: 'Chi phí mới', amount: 50_000_000, dayOfMonth: 5, active: true}],
     }
     if (typeof window !== 'undefined') {

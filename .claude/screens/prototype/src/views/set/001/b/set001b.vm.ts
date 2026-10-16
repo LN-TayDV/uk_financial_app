@@ -111,7 +111,8 @@ export function t(key: string): string {
     return langData?.[key] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES
@@ -266,7 +267,9 @@ function save() {
         draft.value = {}
         savedIndicator.value = true
         screenState.value = 'SAVED'
-        setTimeout(() => { savedIndicator.value = false }, 3000)
+        setTimeout(() => {
+            savedIndicator.value = false
+        }, 3000)
     } catch (_e) {
         screenState.value = 'ERROR'
         errorMessage.value = (i18n[currentLang.value].messages.error as string)

@@ -5,7 +5,11 @@ import {currentLang, setLanguage} from '@/composables/useLanguage'
  * ViewModel - Logic & State
  * Data Source: .claude/screens/PFL/001/a/pfl-001.html
  */
-import {ref} from 'vue'
+import {reactive, ref} from 'vue'
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
 
 // ============================================================
 // LAYER 1: I18N
@@ -68,7 +72,15 @@ export const i18n = {
         'PFL001_92': 'Xác nhận xóa',
         'PFL001_93': 'Bạn có chắc muốn xóa danh mục',
         'PFL001_94': 'không?',
-        'PFL001_95': 'Hành động này không thể hoàn tác.'
+        'PFL001_95': 'Hành động này không thể hoàn tác.',
+        // Edit modal
+        'PFL001_96': 'Sửa danh mục',
+        'PFL001_97': 'Đã cập nhật danh mục',
+        'PFL001_98': 'Đã tạo danh mục',
+        'PFL001_99': 'Đã xóa danh mục',
+        // Toast
+        'PFL001_100': 'Thao tác thành công',
+        'PFL001_101': 'Tên danh mục là bắt buộc'
     },
     en: {
         'PFL001_1': 'Portfolio List',
@@ -121,7 +133,13 @@ export const i18n = {
         'PFL001_92': 'Confirm Delete',
         'PFL001_93': 'Are you sure you want to delete portfolio',
         'PFL001_94': '?',
-        'PFL001_95': 'This action cannot be undone.'
+        'PFL001_95': 'This action cannot be undone.',
+        'PFL001_96': 'Edit Portfolio',
+        'PFL001_97': 'Portfolio updated',
+        'PFL001_98': 'Portfolio created',
+        'PFL001_99': 'Portfolio deleted',
+        'PFL001_100': 'Action succeeded',
+        'PFL001_101': 'Portfolio name is required'
     }
 }
 
@@ -141,11 +159,13 @@ export function toggleLang() {
 export interface Portfolio {
     id: string
     name: string
+    description?: string
     value: number
     pl: number
     plPercent: number
     positions: number
     status: 'ACTIVE' | 'INACTIVE'
+    currency: 'VND' | 'USD'
 }
 
 export interface PortfolioSummary {
@@ -165,6 +185,7 @@ const _mockData: Portfolio[] = [
         pl: 15000000,
         plPercent: 11.11,
         positions: 5,
+        currency: 'VND',
         status: 'ACTIVE'
     },
     {
@@ -174,6 +195,7 @@ const _mockData: Portfolio[] = [
         pl: 5000000,
         plPercent: 6.67,
         positions: 3,
+        currency: 'VND',
         status: 'ACTIVE'
     },
     {
@@ -183,6 +205,7 @@ const _mockData: Portfolio[] = [
         pl: -500000,
         plPercent: -2.44,
         positions: 2,
+        currency: 'VND',
         status: 'INACTIVE'
     }
 ]
@@ -261,19 +284,122 @@ export const loading = ref(false)
 export const searchQuery = ref('')
 export const statusFilter = ref('')
 
+export const newPortfolio = reactive<Partial<Portfolio> & { currency: string; status: string }>({
+    name: '',
+    description: '',
+    currency: 'VND',
+    status: 'ACTIVE'
+})
+
+// Edit modal state (PFL-001a opens PFL-002b edit context inline)
+export const editModalOpen = ref(false)
+export const editingPortfolio = ref<Portfolio | null>(null)
+export const editForm = reactive<Partial<Portfolio> & { currency: string; status: string }>({
+    name: '',
+    description: '',
+    currency: 'VND',
+    status: 'ACTIVE'
+})
+
+// Toast
+export const toast = ref<{ message: string; type: 'success' | 'error' } | null>(null)
+
+export function showToast(message: string, type: 'success' | 'error' = 'success') {
+    toast.value = {message, type}
+    setTimeout(() => {
+        toast.value = null
+    }, 4000)
+}
+
 export function exportExcel() {
-    console.log('Export Excel')
-    alert('Xuất Excel - MOCK')
+    const data = getPortfolioList({search: searchQuery.value, status: statusFilter.value})
+    const headers = ['Tên danh mục', 'Giá trị', 'Lãi/Lỗ', '%', 'Vị thế', 'Trạng thái']
+    const rows = data.map(p => [
+        p.name,
+        formatCurrency(p.value),
+        formatCurrency(p.pl),
+        formatPercent(p.plPercent),
+        String(p.positions),
+        p.status
+    ])
+    const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'})
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `danh-muc-dau-tu-${new Date().toISOString().slice(0, 10)}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+    showToast(t('PFL001_98'), 'success')
 }
 
 export function viewPortfolio(portfolio: Portfolio) {
-    // Navigation handled by component (needs setup-context router)
+    // Navigation handled by component via navigateToChild (context: portfolioId)
     console.log('[Mock] View portfolio:', portfolio.id)
 }
 
 export function editPortfolio(portfolio: Portfolio) {
-    console.log('Edit:', portfolio.id)
-    alert('Sửa danh mục - MOCK')
+    editingPortfolio.value = portfolio
+    editForm.name = portfolio.name
+    editForm.description = portfolio.description || ''
+    editForm.currency = portfolio.currency || 'VND'
+    editForm.status = portfolio.status
+    editModalOpen.value = true
+}
+
+export function closeEditModal() {
+    editModalOpen.value = false
+    editingPortfolio.value = null
+    editForm.name = ''
+    editForm.description = ''
+    editForm.currency = 'VND'
+    editForm.status = 'ACTIVE'
+}
+
+export function saveEdit() {
+    if (!editForm.name?.trim()) {
+        showToast(t('PFL001_101'), 'error')
+        return
+    }
+    if (!editingPortfolio.value) return
+    const idx = _mockData.findIndex(p => p.id === editingPortfolio.value!.id)
+    if (idx === -1) return
+    _mockData[idx] = {
+        ..._mockData[idx],
+        name: editForm.name!.trim(),
+        description: editForm.description!,
+        currency: editForm.currency as 'VND' | 'USD',
+        status: editForm.status as 'ACTIVE' | 'INACTIVE'
+    }
+    closeEditModal()
+    showToast(t('PFL001_97'), 'success')
+}
+
+export function createPortfolio() {
+    if (!newPortfolio.name) {
+        showToast(t('PFL001_101'), 'error')
+        return
+    }
+    // Kiểm tra trùng tên (BR-PFL002B-01 spirit: unique per user)
+    const exists = _mockData.some(p => p.name.trim().toLowerCase() === newPortfolio.name!.trim().toLowerCase())
+    if (exists) {
+        showToast('Tên danh mục đã tồn tại', 'error')
+        return
+    }
+    const created: Portfolio = {
+        id: 'pfl-new-' + Date.now(),
+        name: newPortfolio.name!.trim(),
+        description: newPortfolio.description || '',
+        value: 0,
+        pl: 0,
+        plPercent: 0,
+        positions: 0,
+        status: newPortfolio.status as 'ACTIVE' | 'INACTIVE',
+        currency: newPortfolio.currency as 'VND' | 'USD'
+    }
+    _mockData.push(created)
+    closeCreateModal()
+    showToast(t('PFL001_98'), 'success')
 }
 
 export function filterPortfolios() {

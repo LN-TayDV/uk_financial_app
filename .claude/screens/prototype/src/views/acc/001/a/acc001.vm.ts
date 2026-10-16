@@ -14,6 +14,10 @@ import {currentLang} from '@/composables/useLanguage'
  *   ALGO-005: DrillDownResult -> auto-scroll to breach row
  */
 import {computed, ref} from 'vue'
+// ============================================================
+// NAVIGATION
+// ============================================================
+import {useNavigation} from '@/composables/useNavigation'
 
 // ============================================================
 // LAYER 1: I18N
@@ -681,11 +685,6 @@ export function fmtSigned(v: number): string {
     const sign = v >= 0 ? '+' : ''
     return sign + v.toFixed(1)
 }
-
-// ============================================================
-// NAVIGATION
-// ============================================================
-import {useNavigation} from '@/composables/useNavigation'
 
 /**
  * Drill into a single cash flow statement row.

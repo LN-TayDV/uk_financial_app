@@ -103,7 +103,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per entity/design.md (Portfolio AR)
@@ -112,7 +113,17 @@ export function setLang(_lang: 'vi' | 'en') {}
 export type PortfolioStatus = 'ACTIVE' | 'INACTIVE' | 'ARCHIVED'
 export type Currency = 'VND' | 'USD'
 export type Mode = 'CREATE' | 'EDIT'
-export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'DIRTY' | 'SAVING' | 'SAVED' | 'DEPOSITING' | 'WITHDRAWING' | 'CLOSED' | 'ERROR'
+export type ScreenState =
+    'INITIAL'
+    | 'LOADING'
+    | 'LOADED'
+    | 'DIRTY'
+    | 'SAVING'
+    | 'SAVED'
+    | 'DEPOSITING'
+    | 'WITHDRAWING'
+    | 'CLOSED'
+    | 'ERROR'
 
 /** PortfolioEditVO — per domain §4 */
 export interface PortfolioEditVO {
@@ -144,6 +155,7 @@ export interface DepositDTO {
     amount: number
     description?: string
 }
+
 export interface WithdrawalDTO {
     amount: number
     description?: string

@@ -7,10 +7,10 @@
                 <div class="control-group">
                     <span class="control-label">{{ t('TSX002B_2') }}:</span>
                     <input
-                        type="number"
+                        v-model.number="thresholdInput"
                         class="control-input"
                         step="0.5"
-                        v-model.number="thresholdInput"
+                        type="number"
                     />
                     <span class="control-suffix">%</span>
                     <button class="btn btn--primary btn--sm" @click="applyThreshold">
@@ -20,8 +20,8 @@
                 <div class="control-group">
                     <span class="control-label">{{ t('TSX002B_3') }}:</span>
                     <select
-                        class="control-input"
                         :value="colorSchemeInput"
+                        class="control-input"
                         @change="setColorScheme(($event.target as HTMLSelectElement).value as any)"
                     >
                         <option v-for="s in colorSchemeOptions" :key="s" :value="s">{{ s }}</option>
@@ -55,7 +55,7 @@
                             :key="band.label"
                             class="legend-band"
                         >
-                            <span class="legend-swatch" :style="{ background: band.color }"></span>
+                            <span :style="{ background: band.color }" class="legend-swatch"></span>
                             <span class="legend-label">{{ band.label }}</span>
                         </div>
                     </div>
@@ -67,35 +67,36 @@
                     <div class="matrix-scroll">
                         <table class="variance-table">
                             <thead>
-                                <tr>
-                                    <th class="sticky-col">Metric</th>
-                                    <th
-                                        v-for="(p, idx) in matrix.periods"
-                                        :key="p"
-                                        class="text-right"
-                                        :class="{ 'col--first': idx === 0 }"
-                                    >{{ p }}</th>
-                                </tr>
+                            <tr>
+                                <th class="sticky-col">Metric</th>
+                                <th
+                                    v-for="(p, idx) in matrix.periods"
+                                    :key="p"
+                                    :class="{ 'col--first': idx === 0 }"
+                                    class="text-right"
+                                >{{ p }}
+                                </th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="(metric, mIdx) in matrix.metrics" :key="metric.id">
-                                    <td class="sticky-col metric-label">{{ metric.label }}</td>
-                                    <td
-                                        v-for="(v, pIdx) in matrix.varianceCells[mIdx]"
-                                        :key="pIdx"
-                                        class="text-right variance-cell"
-                                        :class="{ 'col--first': pIdx === 0 }"
-                                        :style="{
+                            <tr v-for="(metric, mIdx) in matrix.metrics" :key="metric.id">
+                                <td class="sticky-col metric-label">{{ metric.label }}</td>
+                                <td
+                                    v-for="(v, pIdx) in matrix.varianceCells[mIdx]"
+                                    :key="pIdx"
+                                    :class="{ 'col--first': pIdx === 0 }"
+                                    :style="{
                                             background: (matrix.colorCache[mIdx]?.[pIdx])?.hexColor,
                                             color: (matrix.colorCache[mIdx]?.[pIdx])?.intensity >= 3 ? '#fff' : '#1f2937'
                                         }"
-                                        :title="`${metric.label} ${matrix.periods[pIdx]}: ${formatPct(v.percentageChange)}`"
-                                        @click="drilldown(metric.id, pIdx)"
-                                    >
-                                        <span v-if="v.isNull" class="cell-na">N/A</span>
-                                        <span v-else>{{ formatPct(v.percentageChange) }}</span>
-                                    </td>
-                                </tr>
+                                    :title="`${metric.label} ${matrix.periods[pIdx]}: ${formatPct(v.percentageChange)}`"
+                                    class="text-right variance-cell"
+                                    @click="drilldown(metric.id, pIdx)"
+                                >
+                                    <span v-if="v.isNull" class="cell-na">N/A</span>
+                                    <span v-else>{{ formatPct(v.percentageChange) }}</span>
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -104,7 +105,8 @@
                 <!-- Z-WORK: Drill-down panel -->
                 <div v-if="drilldownCell" class="card drilldown-card">
                     <div class="drilldown-header">
-                        <h3>{{ t('TSX002B_5') }} — {{ drilldownCell.metricId.toUpperCase() }} / {{ drilldownCell.periodLabel }}</h3>
+                        <h3>{{ t('TSX002B_5') }} — {{ drilldownCell.metricId.toUpperCase() }} /
+                            {{ drilldownCell.periodLabel }}</h3>
                         <button class="btn btn--outline btn--sm" @click="closeDrilldown">✕</button>
                     </div>
                     <div class="drilldown-body">
@@ -119,7 +121,9 @@
                         <div class="info-row">
                             <span class="info-label">Absolute change:</span>
                             <span class="info-value">
-                                {{ drilldownCell.variance.absoluteChange > 0 ? '+' : '' }}{{ formatValue(drilldownCell.variance.absoluteChange) }}
+                                {{
+                                    drilldownCell.variance.absoluteChange > 0 ? '+' : ''
+                                }}{{ formatValue(drilldownCell.variance.absoluteChange) }}
                             </span>
                         </div>
                         <div class="info-row">
@@ -166,7 +170,9 @@ import {
     thresholdInput
 } from './tsx002b.vm'
 
-onMounted(() => { loadData() })
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./tsx002b.style.css"></style>

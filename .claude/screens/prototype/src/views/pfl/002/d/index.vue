@@ -6,8 +6,8 @@
             <div class="cmd-bar">
                 <span class="cmd-bar__title">{{ t('PFL002D_1') }} — "Danh mục chính"</span>
                 <button
-                    class="btn btn--outline"
                     :disabled="screenState === 'EXPORTING'"
+                    class="btn btn--outline"
                     @click="exportTransactions('pf-001')"
                 >
                     {{ t('PFL002D_2') }}
@@ -42,14 +42,14 @@
                         <option value="WITHDRAW">{{ t('PFL002D_22') }}</option>
                     </select>
                     <label class="filter-label">{{ t('PFL002D_5') }}:</label>
-                    <input v-model="filter.dateFrom" type="date" class="filter-input" @change="applyFilter('pf-001')" />
+                    <input v-model="filter.dateFrom" class="filter-input" type="date" @change="applyFilter('pf-001')"/>
                     <label class="filter-label">{{ t('PFL002D_6') }}:</label>
-                    <input v-model="filter.dateTo" type="date" class="filter-input" @change="applyFilter('pf-001')" />
+                    <input v-model="filter.dateTo" class="filter-input" type="date" @change="applyFilter('pf-001')"/>
                     <input
                         v-model="filter.search"
-                        type="text"
-                        class="filter-input filter-input--search"
                         :placeholder="t('PFL002D_7')"
+                        class="filter-input filter-input--search"
+                        type="text"
                         @input="applyFilter('pf-001')"
                     />
                     <button class="btn btn--outline btn--sm" @click="clearFilters('pf-001')">
@@ -64,49 +64,49 @@
                     </div>
                     <table v-else class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('PFL002D_8') }}</th>
-                                <th>{{ t('PFL002D_9') }}</th>
-                                <th>{{ t('PFL002D_10') }}</th>
-                                <th class="text-right">{{ t('PFL002D_11') }}</th>
-                                <th class="text-right">{{ t('PFL002D_12') }}</th>
-                                <th class="text-right">{{ t('PFL002D_13') }}</th>
-                                <th class="text-right">{{ t('PFL002D_14') }}</th>
-                                <th class="text-right">{{ t('PFL002D_15') }}</th>
-                                <th>{{ t('PFL002D_16') }}</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('PFL002D_8') }}</th>
+                            <th>{{ t('PFL002D_9') }}</th>
+                            <th>{{ t('PFL002D_10') }}</th>
+                            <th class="text-right">{{ t('PFL002D_11') }}</th>
+                            <th class="text-right">{{ t('PFL002D_12') }}</th>
+                            <th class="text-right">{{ t('PFL002D_13') }}</th>
+                            <th class="text-right">{{ t('PFL002D_14') }}</th>
+                            <th class="text-right">{{ t('PFL002D_15') }}</th>
+                            <th>{{ t('PFL002D_16') }}</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="tx in filteredTransactions" :key="tx.id">
-                                <td>{{ formatDate(tx.executedAt) }}</td>
-                                <td>
+                        <tr v-for="tx in filteredTransactions" :key="tx.id">
+                            <td>{{ formatDate(tx.executedAt) }}</td>
+                            <td>
                                     <span :class="'badge ' + typeBadgeClass(tx.type)">
                                         {{ typeLabel(tx.type) }}
                                     </span>
-                                </td>
-                                <td>
-                                    <a v-if="tx.securitySymbol" class="link-cell" href="#">{{ tx.securitySymbol }}</a>
-                                    <span v-else class="text-muted">—</span>
-                                </td>
-                                <td class="text-right">
-                                    <span v-if="tx.quantity">{{ tx.quantity.toLocaleString() }}</span>
-                                    <span v-else class="text-muted">—</span>
-                                </td>
-                                <td class="text-right">{{ formatVND(tx.executedPrice) }}</td>
-                                <td class="text-right">{{ formatVND(tx.executedValue) }}</td>
-                                <td class="text-right text-muted">{{ formatVND(tx.brokerFee) }}</td>
-                                <td class="text-right" :class="gainColorClass(tx.realizedGain)">
+                            </td>
+                            <td>
+                                <span v-if="tx.securitySymbol" class="link-cell">{{ tx.securitySymbol }}</span>
+                                <span v-else class="text-muted">—</span>
+                            </td>
+                            <td class="text-right">
+                                <span v-if="tx.quantity">{{ tx.quantity.toLocaleString() }}</span>
+                                <span v-else class="text-muted">—</span>
+                            </td>
+                            <td class="text-right">{{ formatVND(tx.executedPrice) }}</td>
+                            <td class="text-right">{{ formatVND(tx.executedValue) }}</td>
+                            <td class="text-right text-muted">{{ formatVND(tx.brokerFee) }}</td>
+                            <td :class="gainColorClass(tx.realizedGain)" class="text-right">
                                     <span v-if="tx.realizedGain !== undefined">
                                         {{ tx.realizedGain > 0 ? '+' : '' }}{{ formatVND(tx.realizedGain) }}
                                     </span>
-                                    <span v-else class="text-muted">—</span>
-                                </td>
-                                <td>
+                                <span v-else class="text-muted">—</span>
+                            </td>
+                            <td>
                                     <span :class="'badge ' + statusBadgeClass(tx.status)">
                                         {{ statusLabel(tx.status) }}
                                     </span>
-                                </td>
-                            </tr>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -138,7 +138,9 @@ import {
     typeLabel
 } from './pfl002d.vm'
 
-onMounted(() => { loadData('pf-001') })
+onMounted(() => {
+    loadData('pf-001')
+})
 </script>
 
 <style scoped src="./pfl002d.style.css"></style>

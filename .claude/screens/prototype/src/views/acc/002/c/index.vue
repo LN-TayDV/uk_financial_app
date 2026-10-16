@@ -5,8 +5,8 @@
             <!-- Trigger button (since this is a modal) -->
             <div class="trigger-bar">
                 <button
-                    class="btn btn--outline"
                     :disabled="screenState === 'LOADING' || !account"
+                    class="btn btn--outline"
                     @click="reopen"
                 >
                     - {{ t('ACC002C_1') }}
@@ -81,7 +81,7 @@
                         <!-- Z-DLG-BODY: Title -->
                         <header class="modal-header">
                             <h2 class="modal-title">{{ t('ACC002C_1') }}</h2>
-                            <button class="modal-close" @click="closeModal" aria-label="Close">✕</button>
+                            <button aria-label="Close" class="modal-close" @click="closeModal">✕</button>
                         </header>
 
                         <!-- Error toast -->
@@ -113,13 +113,13 @@
                             <div class="input-with-prefix">
                                 <span class="input-prefix">đ</span>
                                 <input
-                                    type="number"
-                                    class="form-input"
                                     :class="{ 'form-input--error': fieldError('amount') }"
+                                    :disabled="screenState === 'PROCESSING'"
                                     :min="0"
                                     :step="1000"
                                     :value="request.amount || ''"
-                                    :disabled="screenState === 'PROCESSING'"
+                                    class="form-input"
+                                    type="number"
                                     @input="onAmountInput"
                                 />
                             </div>
@@ -137,9 +137,9 @@
                         <div class="form-row">
                             <label class="form-label form-label--required">{{ t('ACC002C_6') }}</label>
                             <select
-                                class="form-input"
-                                :value="request.bankCode"
                                 :disabled="screenState === 'PROCESSING'"
+                                :value="request.bankCode"
+                                class="form-input"
                                 @change="onBankCodeChange"
                             >
                                 <option value="">{{ t('ACC002C_31') }}</option>
@@ -153,12 +153,12 @@
                         <div class="form-row">
                             <label class="form-label form-label--required">{{ t('ACC002C_7') }}</label>
                             <input
-                                type="text"
-                                class="form-input"
                                 :class="{ 'form-input--error': fieldError('bankAccountNumber') }"
-                                :value="request.bankAccountNumber"
                                 :disabled="screenState === 'PROCESSING'"
+                                :value="request.bankAccountNumber"
+                                class="form-input"
                                 placeholder="9876543210"
+                                type="text"
                                 @input="onBankAccountNumberInput"
                             />
                             <div v-if="fieldError('bankAccountNumber')" class="form-error">
@@ -170,12 +170,12 @@
                         <div class="form-row">
                             <label class="form-label form-label--required">{{ t('ACC002C_8') }}</label>
                             <input
-                                type="text"
-                                class="form-input form-input--wide"
                                 :class="{ 'form-input--error': fieldError('bankAccountName') }"
-                                :value="request.bankAccountName"
                                 :disabled="screenState === 'PROCESSING'"
+                                :value="request.bankAccountName"
+                                class="form-input form-input--wide"
                                 placeholder="Nguyễn Văn A"
+                                type="text"
                                 @input="onBankAccountNameInput"
                             />
                             <div v-if="fieldError('bankAccountName')" class="form-error">
@@ -205,17 +205,17 @@
                         <!-- Z-DLG-CMD: [Hủy] [PRI Xác nhận rút] -->
                         <div class="modal-cmd">
                             <button
-                                type="button"
-                                class="btn btn--outline"
                                 :disabled="screenState === 'PROCESSING'"
+                                class="btn btn--outline"
+                                type="button"
                                 @click="closeModal"
                             >
                                 {{ t('ACC002C_13') }}
                             </button>
                             <button
-                                type="button"
-                                class="btn btn--primary"
                                 :disabled="!isFormValid || screenState === 'PROCESSING'"
+                                class="btn btn--primary"
+                                type="button"
                                 @click="confirmWithdrawal"
                             >
                                 <span v-if="screenState === 'PROCESSING'">{{ t('ACC002C_21') }}</span>
@@ -279,7 +279,9 @@ function reopen() {
     openModal(account.value?.accountId ?? 'acc-001')
 }
 
-onMounted(() => { openModal('acc-001') })
+onMounted(() => {
+    openModal('acc-001')
+})
 </script>
 
 <style scoped src="./acc002c.style.css"></style>

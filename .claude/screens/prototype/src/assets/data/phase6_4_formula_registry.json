@@ -1,73 +1,73 @@
 [
-  {
-    "formulaId": "FM-wacccalc-KE-001",
-    "sourceFile": "wacccalc.json",
-    "sourceSheet": "Cost of Capital worksheet",
-    "sourceCell": "B64",
-    "rawFormula": "=B23+C59*B26",
-    "inputs": [
-      "B23",
-      "C59",
-      "B26"
-    ],
-    "dependsOn": [
-      "MTX-RISK-001",
-      "MTX-RISK-003",
-      "MTX-RISK-002"
-    ],
-    "financialMeaning": "Cost of equity capital",
-    "unit": "PERCENT",
-    "applicabilityConditions": "CAPM assumptions",
-    "missingDataHandling": "If any input missing, cannot compute",
-    "expectedOutput": "Required return on equity",
-    "verificationStatus": "VERIFIED",
-    "relatedMetricId": "MTX-RISK-004"
-  },
-  {
-    "formulaId": "FM-wacccalc-KD-POST-001",
-    "sourceFile": "wacccalc.json",
-    "sourceSheet": "Cost of Capital worksheet",
-    "sourceCell": "C64",
-    "rawFormula": "=B37*(1-B40)",
-    "inputs": [
-      "B37",
-      "B40"
-    ],
-    "dependsOn": [
-      "MTX-RISK-005"
-    ],
-    "financialMeaning": "After‑tax cost of debt",
-    "unit": "PERCENT",
-    "applicabilityConditions": "Assumes interest tax shield",
-    "missingDataHandling": "If pre-tax cost of debt or tax rate missing, cannot compute",
-    "expectedOutput": "After‑tax cost of debt",
-    "verificationStatus": "VERIFIED",
-    "relatedMetricId": "MTX-RISK-005"
-  },
-  {
-    "formulaId": "FM-wacccalc-WACC-001",
-    "sourceFile": "wacccalc.json",
-    "sourceSheet": "Cost of Capital worksheet",
-    "sourceCell": "E64",
-    "rawFormula": "=B63*B64+C63*C64+D63*D64",
-    "inputs": [
-      "B63",
-      "B64",
-      "C63",
-      "C64",
-      "D63",
-      "D64"
-    ],
-    "dependsOn": [
-      "MTX-RISK-004",
-      "MTX-RISK-005"
-    ],
-    "financialMeaning": "Weighted Average Cost of Capital",
-    "unit": "PERCENT",
-    "applicabilityConditions": "Assumes constant capital structure",
-    "missingDataHandling": "If any component missing, cannot compute",
-    "expectedOutput": "Firm's overall cost of capital",
-    "verificationStatus": "VERIFIED",
-    "relatedMetricId": "MTX-RISK-006"
-  }
+    {
+        "formulaId": "FM-wacccalc-KE-001",
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "Cost of Capital worksheet",
+        "sourceCell": "B64",
+        "rawFormula": "=B23+C59*B26",
+        "inputs": [
+            "B23",
+            "C59",
+            "B26"
+        ],
+        "dependsOn": [
+            "MTX-RISK-001",
+            "MTX-RISK-003",
+            "MTX-RISK-002"
+        ],
+        "financialMeaning": "Cost of equity capital",
+        "unit": "PERCENT",
+        "applicabilityConditions": "CAPM assumptions",
+        "missingDataHandling": "If any input missing, cannot compute",
+        "expectedOutput": "Required return on equity",
+        "verificationStatus": "VERIFIED",
+        "relatedMetricId": "MTX-RISK-004"
+    },
+    {
+        "formulaId": "FM-wacccalc-KD-POST-001",
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "Cost of Capital worksheet",
+        "sourceCell": "C64",
+        "rawFormula": "=B37*(1-B40)",
+        "inputs": [
+            "B37",
+            "B40"
+        ],
+        "dependsOn": [
+            "MTX-RISK-005"
+        ],
+        "financialMeaning": "After‑tax cost of debt",
+        "unit": "PERCENT",
+        "applicabilityConditions": "Assumes interest tax shield",
+        "missingDataHandling": "If pre-tax cost of debt or tax rate missing, cannot compute",
+        "expectedOutput": "After‑tax cost of debt",
+        "verificationStatus": "VERIFIED",
+        "relatedMetricId": "MTX-RISK-005"
+    },
+    {
+        "formulaId": "FM-wacccalc-WACC-001",
+        "sourceFile": "wacccalc.json",
+        "sourceSheet": "Cost of Capital worksheet",
+        "sourceCell": "E64",
+        "rawFormula": "=B63*B64+C63*C64+D63*D64",
+        "inputs": [
+            "B63",
+            "B64",
+            "C63",
+            "C64",
+            "D63",
+            "D64"
+        ],
+        "dependsOn": [
+            "MTX-RISK-004",
+            "MTX-RISK-005"
+        ],
+        "financialMeaning": "Weighted Average Cost of Capital",
+        "unit": "PERCENT",
+        "applicabilityConditions": "Assumes constant capital structure",
+        "missingDataHandling": "If any component missing, cannot compute",
+        "expectedOutput": "Firm's overall cost of capital",
+        "verificationStatus": "VERIFIED",
+        "relatedMetricId": "MTX-RISK-006"
+    }
 ]

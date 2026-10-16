@@ -15,7 +15,9 @@
             </div>
 
             <!-- Loading -->
-            <div v-if="screenState === 'LOADING' || screenState === 'TYPE_CHANGING' || screenState === 'PERIOD_CHANGING'" class="state-loading">
+            <div
+                v-if="screenState === 'LOADING' || screenState === 'TYPE_CHANGING' || screenState === 'PERIOD_CHANGING'"
+                class="state-loading">
                 {{ t('SEC002B_19') }}
             </div>
 
@@ -40,27 +42,31 @@
                         <button
                             v-for="ct in chartTypeOptions"
                             :key="ct"
-                            class="control-btn"
                             :class="{ 'control-btn--active': chartType === ct }"
+                            class="control-btn"
                             @click="setChartType(ct)"
-                        >{{ t('SEC002B_' + (ct === 'LINE' ? 3 : ct === 'CANDLE' ? 4 : 5)) }}</button>
+                        >{{ t('SEC002B_' + (ct === 'LINE' ? 3 : ct === 'CANDLE' ? 4 : 5)) }}
+                        </button>
                     </div>
                     <div class="control-group">
                         <span class="control-label">{{ t('SEC002B_6') }}:</span>
                         <button
                             v-for="p in periodOptions"
                             :key="p"
-                            class="control-btn"
                             :class="{ 'control-btn--active': period === p }"
                             :title="intervals[p]"
+                            class="control-btn"
                             @click="setPeriod(p)"
-                        >{{ t('SEC002B_' + (p === '1D' ? 7 : p === '1W' ? 8 : p === '1M' ? 9 : p === '3M' ? 10 : p === '6M' ? 11 : p === '1Y' ? 12 : 13)) }}</button>
+                        >{{
+                                t('SEC002B_' + (p === '1D' ? 7 : p === '1W' ? 8 : p === '1M' ? 9 : p === '3M' ? 10 : p === '6M' ? 11 : p === '1Y' ? 12 : 13))
+                            }}
+                        </button>
                     </div>
                     <div class="control-group">
                         <label class="control-toggle">
                             <input
-                                type="checkbox"
                                 :checked="showVolume"
+                                type="checkbox"
                                 @change="toggleVolume"
                             />
                             {{ t('SEC002B_14') }}
@@ -78,9 +84,9 @@
                         <!-- LINE -->
                         <svg
                             v-if="chartType === 'LINE'"
-                            viewBox="0 0 100 100"
-                            preserveAspectRatio="none"
                             class="chart-svg"
+                            preserveAspectRatio="none"
+                            viewBox="0 0 100 100"
                         >
                             <polyline
                                 :points="lineSeries.map((p, i) => {
@@ -88,59 +94,59 @@
                                     const y = 100 - ((p.price - priceLow) / (priceHigh - priceLow || 1)) * 100
                                     return x + ',' + y
                                 }).join(' ')"
-                                stroke="#2563eb"
                                 fill="none"
+                                stroke="#2563eb"
                                 stroke-width="0.6"
                             />
                         </svg>
                         <!-- CANDLE -->
                         <svg
                             v-else-if="chartType === 'CANDLE'"
-                            viewBox="0 0 100 100"
-                            preserveAspectRatio="none"
                             class="chart-svg"
+                            preserveAspectRatio="none"
+                            viewBox="0 0 100 100"
                         >
                             <g
                                 v-for="(p, i) in series"
                                 :key="p.id"
-                                @mousemove="setHoveredPoint(p)"
                                 @mouseleave="setHoveredPoint(null)"
+                                @mousemove="setHoveredPoint(p)"
                             >
                                 <line
                                     :x1="(i / series.length) * 100 + 0.5"
-                                    :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
                                     :x2="(i / series.length) * 100 + 0.5"
+                                    :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
                                     :y2="100 - ((p.low - priceLow) / (priceHigh - priceLow || 1)) * 100"
                                     stroke="#6b7280"
                                     stroke-width="0.2"
                                 />
                                 <rect
+                                    :fill="p.close >= p.open ? '#16a34a' : '#dc2626'"
+                                    :height="Math.abs((p.close - p.open) / (priceHigh - priceLow || 1)) * 100"
                                     :x="(i / series.length) * 100"
                                     :y="100 - ((Math.max(p.open, p.close) - priceLow) / (priceHigh - priceLow || 1)) * 100"
                                     width="1"
-                                    :height="Math.abs((p.close - p.open) / (priceHigh - priceLow || 1)) * 100"
-                                    :fill="p.close >= p.open ? '#16a34a' : '#dc2626'"
                                 />
                             </g>
                         </svg>
                         <!-- BAR -->
                         <svg
                             v-else
-                            viewBox="0 0 100 100"
-                            preserveAspectRatio="none"
                             class="chart-svg"
+                            preserveAspectRatio="none"
+                            viewBox="0 0 100 100"
                         >
-                                <line
-                                    v-for="(p, i) in series"
-                                    :key="p.id"
-                                    @mousemove="setHoveredPoint(p)"
-                                    @mouseleave="setHoveredPoint(null)"
-                                :x1="(i / series.length) * 100 + 0.5"
-                                :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
-                                :x2="(i / series.length) * 100 + 0.5"
-                                :y2="100 - ((p.low - priceLow) / (priceHigh - priceLow || 1)) * 100"
+                            <line
+                                v-for="(p, i) in series"
+                                :key="p.id"
                                 :stroke="p.close >= p.open ? '#16a34a' : '#dc2626'"
+                                :x1="(i / series.length) * 100 + 0.5"
+                                :x2="(i / series.length) * 100 + 0.5"
+                                :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
+                                :y2="100 - ((p.low - priceLow) / (priceHigh - priceLow || 1)) * 100"
                                 stroke-width="0.6"
+                                @mouseleave="setHoveredPoint(null)"
+                                @mousemove="setHoveredPoint(p)"
                             />
                         </svg>
                     </div>
@@ -217,7 +223,9 @@ import {
     totalVolume
 } from './sec002b.vm'
 
-onMounted(() => { loadData() })
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./sec002b.style.css"></style>

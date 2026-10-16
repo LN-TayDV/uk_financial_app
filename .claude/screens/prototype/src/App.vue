@@ -4,7 +4,10 @@
         <div class="app-main">
             <AppHeader/>
             <main class="app-content">
-                <router-view/>
+                <AppBreadcrumb/>
+                <router-view v-slot="{Component}">
+                    <component :is="Component"/>
+                </router-view>
             </main>
             <AppFooter/>
         </div>
@@ -16,6 +19,7 @@ import {ref} from 'vue'
 import AppSidebar from '@/layouts/AppSidebar.vue'
 import AppHeader from '@/layouts/AppHeader.vue'
 import AppFooter from '@/layouts/AppFooter.vue'
+import AppBreadcrumb from '@/components/ui/AppBreadcrumb.vue'
 
 const sidebarRef = ref<InstanceType<typeof AppSidebar> | null>(null)
 </script>

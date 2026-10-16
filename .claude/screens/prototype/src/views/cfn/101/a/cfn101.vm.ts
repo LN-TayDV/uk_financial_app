@@ -17,9 +17,9 @@
  * Pattern: SDL-G / T2 — Setting Form
  */
 
-import {ref, computed} from 'vue'
+import {computed, ref} from 'vue'
 import {DataSourceClass} from '@/services/KnowledgeProvider'
-import type {MetricRegistryEntry, FormulaRegistryEntry} from '@/types/knowledge'
+import type {FormulaRegistryEntry, MetricRegistryEntry} from '@/types/knowledge'
 
 // ============================================================
 // LAYER 1: I18N — §13 keys from i18n/vi.json
@@ -369,26 +369,6 @@ export class WACCService {
     }
 
     /**
-     * INV-005: Compute SHA-256 hash of sorted WACC inputs
-     * Used for tamper-evident audit trail at CERT time
-     */
-    private static computeParamHash(
-        Rf: number, ERP: number, beta: number,
-        DV: number, Rd: number, T: number
-    ): string {
-        // Sort inputs for deterministic hash
-        const sorted = [Rf, ERP, beta, DV, Rd, T].sort()
-        const data = sorted.join('|')
-        // Simple hash for prototype (production uses SHA-256 via crypto lib)
-        return btoa(data).replace(/[^a-zA-Z0-9]/g, '').substring(0, 16)
-    }
-
-    /** Round to 2 decimal places */
-    private static round2(n: number): number {
-        return Math.round(n * 100) / 100
-    }
-
-    /**
      * ALGO-002: compareWACC
      * Compare company WACC against peers and industry benchmarks
      * Ref: domain/service/ALGO-002_compare-wacc.md
@@ -407,7 +387,7 @@ export class WACCService {
 
         const peers = peerInputs.map(p => this.calculate(p))
             .sort((a, b) => a.wacc - b.wacc)
-            .map((p, idx) => ({ wacc: p.wacc, rank: idx + 1 }))
+            .map((p, idx) => ({wacc: p.wacc, rank: idx + 1}))
 
         const sectorAverage = peers.length > 0
             ? this.round2(peers.reduce((sum, p) => sum + p.wacc, 0) / peers.length)
@@ -419,6 +399,26 @@ export class WACCService {
             sectorAverage,
             industryBenchmark: industryBenchmark ?? null,
         }
+    }
+
+    /**
+     * INV-005: Compute SHA-256 hash of sorted WACC inputs
+     * Used for tamper-evident audit trail at CERT time
+     */
+    private static computeParamHash(
+        Rf: number, ERP: number, beta: number,
+        DV: number, Rd: number, T: number
+    ): string {
+        // Sort inputs for deterministic hash
+        const sorted = [Rf, ERP, beta, DV, Rd, T].sort()
+        const data = sorted.join('|')
+        // Simple hash for prototype (production uses SHA-256 via crypto lib)
+        return btoa(data).replace(/[^a-zA-Z0-9]/g, '').substring(0, 16)
+    }
+
+    /** Round to 2 decimal places */
+    private static round2(n: number): number {
+        return Math.round(n * 100) / 100
     }
 }
 
@@ -469,19 +469,19 @@ export function validate(inputs: WACCInputs): ValidationError[] {
     const errors: ValidationError[] = []
 
     if (inputs.laiSuatPhiRuiRo < 0 || inputs.laiSuatPhiRuiRo > 30) {
-        errors.push({ field: 'laiSuatPhiRuiRo', message: i18n.vi.CFN101_36 })
+        errors.push({field: 'laiSuatPhiRuiRo', message: i18n.vi.CFN101_36})
     }
     if (inputs.phanBuRuiRo < 0 || inputs.phanBuRuiRo > 20) {
-        errors.push({ field: 'phanBuRuiRo', message: i18n.vi.CFN101_37 })
+        errors.push({field: 'phanBuRuiRo', message: i18n.vi.CFN101_37})
     }
     if (inputs.beta < 0 || inputs.beta > 5) {
-        errors.push({ field: 'beta', message: i18n.vi.CFN101_38 })
+        errors.push({field: 'beta', message: i18n.vi.CFN101_38})
     }
     if (inputs.tyLeNoVCSH < 0 || inputs.tyLeNoVCSH > 80) {
-        errors.push({ field: 'tyLeNoVCSH', message: i18n.vi.CFN101_39 })
+        errors.push({field: 'tyLeNoVCSH', message: i18n.vi.CFN101_39})
     }
     if (inputs.chiPhiVayTruocThue < 0 || inputs.chiPhiVayTruocThue > 30) {
-        errors.push({ field: 'chiPhiVayTruocThue', message: i18n.vi.CFN101_40 })
+        errors.push({field: 'chiPhiVayTruocThue', message: i18n.vi.CFN101_40})
     }
 
     return errors
@@ -609,5 +609,7 @@ function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
     toastMessage.value = msg
     toastType.value = type
     showToast.value = true
-    setTimeout(() => { showToast.value = false }, 4000)
+    setTimeout(() => {
+        showToast.value = false
+    }, 4000)
 }

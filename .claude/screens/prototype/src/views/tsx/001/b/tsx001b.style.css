@@ -100,9 +100,18 @@
     letter-spacing: 0.02em;
 }
 
-.text-right { text-align: right; }
-.text-muted { color: #6b7280; }
-.text-warn { color: #d97706; font-weight: 600; }
+.text-right {
+    text-align: right;
+}
+
+.text-muted {
+    color: #6b7280;
+}
+
+.text-warn {
+    color: #d97706;
+    font-weight: 600;
+}
 
 .link-cell {
     color: #2563eb;
@@ -113,8 +122,15 @@
     background: #fffbeb;
 }
 
-.pct--up { color: #16a34a; font-weight: 600; }
-.pct--down { color: #dc2626; font-weight: 600; }
+.pct--up {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.pct--down {
+    color: #dc2626;
+    font-weight: 600;
+}
 
 .source-badge {
     display: inline-block;
@@ -125,9 +141,20 @@
     margin-right: 0.25rem;
 }
 
-.source-vietcombank { background: #dbeafe; color: #1e40af; }
-.source-manual { background: #fef3c7; color: #854d0e; }
-.source-cross { background: #f3e8ff; color: #6b21a8; }
+.source-vietcombank {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.source-manual {
+    background: #fef3c7;
+    color: #854d0e;
+}
+
+.source-cross {
+    background: #f3e8ff;
+    color: #6b21a8;
+}
 
 .cross-rate-badge {
     color: #6b21a8;
@@ -161,7 +188,9 @@
     color: #6b7280;
 }
 
-.state-error { color: #dc2626; }
+.state-error {
+    color: #dc2626;
+}
 
 .btn {
     padding: 0.4rem 0.8rem;

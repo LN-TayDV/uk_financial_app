@@ -4,8 +4,9 @@
             <!-- Header -->
             <header class="screen-header">
                 <div class="screen-header__left">
-                    <h1 class="screen-title">{{ portfolio.name }} — {{ t('PFL002A_1') }}</h1>
-                    <p class="screen-subtitle">{{ t('PFL002A_23') }}: {{ portfolio.name }} · {{ portfolio.currency }}</p>
+                    <h1 class="screen-title">{{ livePortfolio.name }} — {{ t('PFL002A_1') }}</h1>
+                    <p class="screen-subtitle">{{ t('PFL002A_23') }}: {{ livePortfolio.name }} ·
+                        {{ livePortfolio.currency }}</p>
                 </div>
                 <div class="screen-actions">
                     <button class="btn btn--outline" @click="openEditPortfolio()">{{ t('PFL002A_6') }}</button>
@@ -16,16 +17,11 @@
                 </div>
             </header>
 
-            <!-- Breadcrumb & back -->
+            <!-- Back -->
             <div class="header">
                 <div class="header__left">
-                    <nav class="breadcrumb">
-                        <a @click="goBack">{{ t('PFL002A_74') }}</a>
-                        <span> / </span>
-                        <span>{{ t('PFL002A_1') }}</span>
-                    </nav>
                     <div>
-                        <button class="btn--back" @click="goBack">← {{ t('PFL002A_21') }}</button>
+                        <button class="btn--back" @click="() => goBack()">← {{ t('PFL002A_21') }}</button>
                     </div>
                 </div>
             </div>
@@ -52,18 +48,23 @@
                 <section aria-live="polite" class="kpi-strip" role="region">
                     <div class="kpi-card">
                         <div class="kpi-card__label">{{ t('PFL002A_2') }}</div>
-                        <div class="kpi-card__value">{{ fmtMoney(portfolio.totalValue) }} {{ portfolio.currency }}</div>
-                        <div class="kpi-card__detail kpi-card__detail--positive">▲ {{ portfolio.gainPct.toFixed(2) }}%
+                        <div class="kpi-card__value">{{ fmtMoney(livePortfolio.totalValue) }} {{
+                                livePortfolio.currency
+                            }}
+                        </div>
+                        <div class="kpi-card__detail kpi-card__detail--positive">▲ {{
+                                livePortfolio.gainPct.toFixed(2)
+                            }}%
                             {{ t('PFL002A_27').toLowerCase() }}
                         </div>
                     </div>
                     <div class="kpi-card">
                         <div class="kpi-card__label">{{ t('PFL002A_3') }}</div>
-                        <div class="kpi-card__value kpi-card__value--positive">+{{ fmtMoney(portfolio.totalGain) }}
-                            {{ portfolio.currency }}
+                        <div class="kpi-card__value kpi-card__value--positive">+{{ fmtMoney(livePortfolio.totalGain) }}
+                            {{ livePortfolio.currency }}
                         </div>
                         <div class="kpi-card__detail kpi-card__detail--positive">▲ {{
-                                portfolio.gainPct.toFixed(2)
+                                livePortfolio.gainPct.toFixed(2)
                             }}%
                         </div>
                     </div>
@@ -79,9 +80,11 @@
                     </div>
                     <div class="kpi-card">
                         <div class="kpi-card__label">{{ t('PFL002A_26') }}</div>
-                        <div class="kpi-card__value">{{ portfolio.positionCount }}</div>
-                        <div class="kpi-card__detail">{{ portfolio.positionCount }} {{ t('PFL002A_15').toLowerCase() }}
-                            · {{ fmtMoney(portfolio.cashBalance) }} {{ t('PFL002A_58').toLowerCase() }}
+                        <div class="kpi-card__value">{{ livePortfolio.positionCount }}</div>
+                        <div class="kpi-card__detail">{{ livePortfolio.positionCount }} {{
+                                t('PFL002A_15').toLowerCase()
+                            }}
+                            · {{ fmtMoney(livePortfolio.cashBalance) }} {{ t('PFL002A_58').toLowerCase() }}
                         </div>
                     </div>
                 </section>
@@ -205,12 +208,12 @@
                 <div v-if="activeTab === 'positions'">
                     <div class="card">
                         <div class="card__header">
-                            <h2 class="card__title">{{ t('PFL002A_42') }} ({{ positions.length }}
+                            <h2 class="card__title">{{ t('PFL002A_42') }} ({{ livePositions.length }}
                                 {{ t('PFL002A_37').toLowerCase() }})</h2>
                             <button class="btn btn--primary" @click="openAddPosition()">+ {{ t('PFL002A_8') }}</button>
                         </div>
 
-                        <div v-if="positions.length === 0" class="empty-state">
+                        <div v-if="livePositions.length === 0" class="empty-state">
                             <div class="empty-state__title">{{ t('PFL002A_9') }}</div>
                             <button class="btn btn--primary" @click="openAddPosition()">+ {{ t('PFL002A_10') }}</button>
                         </div>
@@ -231,7 +234,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr v-for="pos in positions" :key="pos.symbol">
+                            <tr v-for="pos in livePositions" :key="pos.symbol">
                                 <td>
                                     <strong>{{ pos.symbol }}</strong>
                                     <div style="color: var(--text-light); font-size: 12px;">{{ pos.name }}</div>
@@ -263,7 +266,7 @@
                                 <td class="cell-right">—</td>
                                 <td class="cell-right">—</td>
                                 <td class="cell-right">—</td>
-                                <td class="cell-right">{{ fmtMoney(portfolio.cashBalance) }}</td>
+                                <td class="cell-right">{{ fmtMoney(livePortfolio.cashBalance) }}</td>
                                 <td class="cell-right">{{ cashPct }}%</td>
                                 <td class="cell-right">—</td>
                                 <td class="cell-right">—</td>
@@ -276,10 +279,10 @@
                                 <td class="cell-right"></td>
                                 <td class="cell-right"></td>
                                 <td class="cell-right"></td>
-                                <td class="cell-right">{{ fmtMoney(portfolio.totalValue) }}</td>
+                                <td class="cell-right">{{ fmtMoney(livePortfolio.totalValue) }}</td>
                                 <td class="cell-right">100%</td>
-                                <td class="cell-right amount--positive">+{{ fmtMoney(portfolio.totalGain) }}</td>
-                                <td class="cell-right amount--positive">+{{ portfolio.gainPct.toFixed(2) }}%</td>
+                                <td class="cell-right amount--positive">+{{ fmtMoney(livePortfolio.totalGain) }}</td>
+                                <td class="cell-right amount--positive">+{{ livePortfolio.gainPct.toFixed(2) }}%</td>
                                 <td :class="dayChangePct >= 0 ? 'amount--positive' : 'amount--negative'"
                                     class="cell-right">
                                     {{ dayChangePct >= 0 ? '+' : '' }}{{ dayChangePct.toFixed(2) }}%
@@ -375,7 +378,7 @@
                     <div class="card">
                         <div class="card__header">
                             <h2 class="card__title">{{ t('PFL002A_17') }} — {{ t('PFL002A_49') }}:
-                                {{ fmtMoney(portfolio.totalValue / 10) }}M {{ portfolio.currency }}</h2>
+                                {{ fmtMoney(livePortfolio.totalValue / 10) }}M {{ livePortfolio.currency }}</h2>
                         </div>
                         <div class="card__body">
                             <div class="alloc-list">
@@ -443,13 +446,13 @@
                                 <span class="rebalance-summary__label">{{ t('PFL002A_72') }}</span>
                                 <span class="rebalance-summary__value">{{
                                         fmtMoney(rebalance.net)
-                                    }} {{ portfolio.currency }}</span>
+                                    }} {{ livePortfolio.currency }}</span>
                             </div>
                             <div class="rebalance-summary__item">
                                 <span class="rebalance-summary__label">{{ t('PFL002A_73') }}</span>
                                 <span class="rebalance-summary__value">{{
                                         fmtMoney(rebalance.estFees)
-                                    }} {{ portfolio.currency }}</span>
+                                    }} {{ livePortfolio.currency }}</span>
                             </div>
                         </div>
                         <table class="data-table">
@@ -578,8 +581,9 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, ref} from 'vue'
-import {useRouter} from 'vue-router'
+import {computed, ref, watch} from 'vue'
+import {useRoute} from 'vue-router'
+import {useNavigationContext} from '@/composables/useNavigationContext'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import './pfl002.style.css'
 import {
@@ -587,12 +591,21 @@ import {
     activeTab,
     allocation,
     cashPct,
+    closeAddPositionModal,
+    closeDeleteConfirm,
+    closeEditPortfolio,
+    confirmDeletePortfolio,
+    confirmDeletePosition,
     dayChangePct,
+    deletePosition,
+    editingName,
     error,
     exportExcel,
     exporting,
     fmtMoney,
     formatQuantity,
+    livePortfolio,
+    livePositions,
     loading,
     openAddPosition,
     openClosePosition,
@@ -600,24 +613,36 @@ import {
     openEditPortfolio,
     performance,
     periodDefs,
-    portfolio,
     positionGainPct,
-    positions,
     rebalance,
     rebalancing,
     recentActivity,
     retry,
     runRebalance,
+    saveAddPosition,
+    saveEditPortfolio,
     sectorTargets,
     setPeriod,
     setTab,
+    showToast,
     t,
     tabDefs,
+    toast,
     type Transaction,
-    transactions
+    transactions,
+    updatePortfolio
 } from './pfl002.vm'
 
-const router = useRouter()
+const route = useRoute()
+const {goBack} = useNavigationContext()
+
+// Context nhận từ màn nguồn (PFL-001A) qua hợp đồng ngữ cảnh: portfolioId là tham số bắt buộc.
+const portfolioId = computed(() => String(route.query.portfolioId || ''))
+
+// Log context nhận được (demo hợp đồng ngữ cảnh chạy đúng).
+watch(portfolioId, (pid: string) => {
+    if (pid) console.log('[context] PFL-002A received portfolioId:', pid)
+})
 
 // Transaction filters (local state)
 const filterType = ref('all')
@@ -640,7 +665,48 @@ const excess = computed(() => {
     return performance.value.metrics.totalReturn - benchReturn
 })
 
-function goBack() {
-    router.push({name: 'PFL001A'})
+// Add position form state
+const newPosSymbol = ref('')
+const newPosName = ref('')
+const newPosQty = ref(0)
+const newPosAvgCost = ref(0)
+const newPosPrice = ref(0)
+const newPosSector = ref('')
+
+function handleAddPosition() {
+    saveAddPosition(
+        newPosSymbol.value,
+        newPosName.value,
+        newPosQty.value,
+        newPosAvgCost.value,
+        newPosPrice.value,
+        newPosSector.value
+    )
+    // reset form
+    newPosSymbol.value = ''
+    newPosName.value = ''
+    newPosQty.value = 0
+    newPosAvgCost.value = 0
+    newPosPrice.value = 0
+    newPosSector.value = ''
 }
+
+function handleConfirmDeletePortfolio() {
+    confirmDeletePortfolio()
+    goBack()
+}
+
+// Template-bound refs/functions (invoked in template; read here to satisfy noUnusedLocals)
+void closeAddPositionModal
+void closeDeleteConfirm
+void closeEditPortfolio
+void confirmDeletePosition
+void deletePosition
+void editingName
+void saveEditPortfolio
+void showToast
+void toast
+void updatePortfolio
+void handleAddPosition
+void handleConfirmDeletePortfolio
 </script>

@@ -41,8 +41,8 @@
                 <button
                     v-for="tab in tabs"
                     :key="tab.value"
-                    class="tab"
                     :class="{ 'tab--active': activeTab === tab.value }"
+                    class="tab"
                     @click="setTab(tab.value)"
                 >
                     {{ tab.label }}
@@ -67,9 +67,9 @@
                 <div class="filter-bar">
                     <input
                         v-model="searchQuery"
-                        type="text"
-                        class="filter-input"
                         :placeholder="t('APA003_20')"
+                        class="filter-input"
+                        type="text"
                     />
                     <select v-model="filterStatus" class="filter-input">
                         <option value="ALL">{{ t('APA003_60') }}</option>
@@ -83,32 +83,32 @@
                 </div>
                 <table v-else class="data-table">
                     <thead>
-                        <tr>
-                            <th>{{ t('APA003_11') }}</th>
-                            <th>{{ t('APA003_12') }}</th>
-                            <th>{{ t('APA003_13') }}</th>
-                            <th class="text-right">{{ t('APA003_14') }}</th>
-                            <th>{{ t('APA003_16') }}</th>
-                            <th>{{ t('APA003_17') }}</th>
-                        </tr>
+                    <tr>
+                        <th>{{ t('APA003_11') }}</th>
+                        <th>{{ t('APA003_12') }}</th>
+                        <th>{{ t('APA003_13') }}</th>
+                        <th class="text-right">{{ t('APA003_14') }}</th>
+                        <th>{{ t('APA003_16') }}</th>
+                        <th>{{ t('APA003_17') }}</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="r in filteredReceipts" :key="r.id">
-                            <td>{{ r.receiptNumber }}</td>
-                            <td>{{ r.customerName }}</td>
-                            <td>{{ formatDate(r.receiptDate) }}</td>
-                            <td class="text-right">{{ formatVND(r.totalAmount) }}</td>
-                            <td>
+                    <tr v-for="r in filteredReceipts" :key="r.id">
+                        <td>{{ r.receiptNumber }}</td>
+                        <td>{{ r.customerName }}</td>
+                        <td>{{ formatDate(r.receiptDate) }}</td>
+                        <td class="text-right">{{ formatVND(r.totalAmount) }}</td>
+                        <td>
                                 <span :class="'badge badge--' + receiptStatusColor(r.status)">
                                     {{ r.status === 'OPEN' ? t('APA003_58') : t('APA003_57') }}
                                 </span>
-                            </td>
-                            <td>
-                                <button class="btn btn--outline btn--sm" @click="viewReceiptDetail(r)">
-                                    {{ t('APA003_18') }}
-                                </button>
-                            </td>
-                        </tr>
+                        </td>
+                        <td>
+                            <button class="btn btn--outline btn--sm" @click="viewReceiptDetail(r)">
+                                {{ t('APA003_18') }}
+                            </button>
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -121,21 +121,21 @@
                         <div class="card__title">{{ t('APA003_12') }}</div>
                         <input
                             v-model="searchCustomer"
-                            type="text"
-                            class="filter-input"
                             :placeholder="t('APA003_20')"
+                            class="filter-input"
+                            type="text"
                         />
                         <div class="customer-list">
                             <label
                                 v-for="c in filteredCustomers"
                                 :key="c.customerId"
-                                class="customer-item"
                                 :class="{ 'customer-item--active': selectedCustomerId === c.customerId }"
+                                class="customer-item"
                             >
                                 <input
-                                    type="radio"
-                                    :value="c.customerId"
                                     :checked="selectedCustomerId === c.customerId"
+                                    :value="c.customerId"
+                                    type="radio"
                                     @change="selectCustomer(c.customerId)"
                                 />
                                 <div class="customer-item__main">
@@ -159,26 +159,26 @@
                             <div class="open-items">
                                 <table class="data-table">
                                     <thead>
-                                        <tr>
-                                            <th></th>
-                                            <th>{{ t('APA003_69') }}</th>
-                                            <th>{{ t('APA003_68') }}</th>
-                                            <th class="text-right">{{ t('APA003_70') }}</th>
-                                        </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th>{{ t('APA003_69') }}</th>
+                                        <th>{{ t('APA003_68') }}</th>
+                                        <th class="text-right">{{ t('APA003_70') }}</th>
+                                    </tr>
                                     </thead>
                                     <tbody>
-                                        <tr v-for="item in openItems" :key="item.id">
-                                            <td>
-                                                <input
-                                                    type="checkbox"
-                                                    :checked="selectedInvoiceIds.includes(item.id)"
-                                                    @change="toggleInvoiceSelection(item.id)"
-                                                />
-                                            </td>
-                                            <td>{{ item.invoiceNumber }}</td>
-                                            <td>{{ formatDate(item.dueDate) }}</td>
-                                            <td class="text-right">{{ formatVND(item.openAmount) }}</td>
-                                        </tr>
+                                    <tr v-for="item in openItems" :key="item.id">
+                                        <td>
+                                            <input
+                                                :checked="selectedInvoiceIds.includes(item.id)"
+                                                type="checkbox"
+                                                @change="toggleInvoiceSelection(item.id)"
+                                            />
+                                        </td>
+                                        <td>{{ item.invoiceNumber }}</td>
+                                        <td>{{ formatDate(item.dueDate) }}</td>
+                                        <td class="text-right">{{ formatVND(item.openAmount) }}</td>
+                                    </tr>
                                     </tbody>
                                 </table>
                                 <div v-if="openItems.length === 0" class="empty-state">
@@ -193,8 +193,8 @@
                                     {{ t('APA003_29') }}
                                 </button>
                                 <button
-                                    class="btn btn--primary"
                                     :disabled="selectedInvoiceIds.length === 0"
+                                    class="btn btn--primary"
                                     @click="applySelected"
                                 >
                                     {{ t('APA003_30') }}
@@ -212,36 +212,36 @@
                 </div>
                 <table v-else class="data-table">
                     <thead>
-                        <tr>
-                            <th>{{ t('APA003_12') }}</th>
-                            <th class="text-right">{{ t('APA003_33') }}</th>
-                            <th class="text-right">{{ t('APA003_34') }}</th>
-                            <th class="text-right">{{ t('APA003_35') }}</th>
-                            <th>{{ t('APA003_36') }}</th>
-                            <th>{{ t('APA003_17') }}</th>
-                        </tr>
+                    <tr>
+                        <th>{{ t('APA003_12') }}</th>
+                        <th class="text-right">{{ t('APA003_33') }}</th>
+                        <th class="text-right">{{ t('APA003_34') }}</th>
+                        <th class="text-right">{{ t('APA003_35') }}</th>
+                        <th>{{ t('APA003_36') }}</th>
+                        <th>{{ t('APA003_17') }}</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="c in customers" :key="c.customerId">
-                            <td>{{ c.customerName }}</td>
-                            <td class="text-right">{{ formatVND(c.totalOpenAmount) }}</td>
-                            <td class="text-right">{{ formatVND(c.creditLimit) }}</td>
-                            <td class="text-right">{{ c.utilizationPct }}%</td>
-                            <td>
+                    <tr v-for="c in customers" :key="c.customerId">
+                        <td>{{ c.customerName }}</td>
+                        <td class="text-right">{{ formatVND(c.totalOpenAmount) }}</td>
+                        <td class="text-right">{{ formatVND(c.creditLimit) }}</td>
+                        <td class="text-right">{{ c.utilizationPct }}%</td>
+                        <td>
                                 <span :class="'badge badge--' + customerWarningColor(c.warningStatus)">
                                     {{
                                         c.warningStatus === 'OVER' ? t('APA003_76')
-                                        : c.warningStatus === 'NEAR' ? t('APA003_75')
-                                        : t('APA003_74')
+                                            : c.warningStatus === 'NEAR' ? t('APA003_75')
+                                                : t('APA003_74')
                                     }}
                                 </span>
-                            </td>
-                            <td>
-                                <button class="btn btn--primary btn--sm" @click="recordForCustomer(c.customerId)">
-                                    {{ t('APA003_37') }}
-                                </button>
-                            </td>
-                        </tr>
+                        </td>
+                        <td>
+                            <button class="btn btn--primary btn--sm" @click="recordForCustomer(c.customerId)">
+                                {{ t('APA003_37') }}
+                            </button>
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -250,9 +250,11 @@
             <div v-if="modalOpen" class="modal-overlay" @click.self="closeModal">
                 <div class="modal">
                     <div class="modal__title">
-                        {{ modalMode === 'CREATE' ? t('APA003_42')
-                            : modalMode === 'EDIT' ? t('APA003_44')
-                            : t('APA003_43') }}
+                        {{
+                            modalMode === 'CREATE' ? t('APA003_42')
+                                : modalMode === 'EDIT' ? t('APA003_44')
+                                    : t('APA003_43')
+                        }}
                     </div>
 
                     <div class="modal__body">
@@ -268,7 +270,7 @@
                             </div>
                             <div class="form-field">
                                 <label>{{ t('APA003_21') }} *</label>
-                                <input v-model="receiptForm.receiptDate" type="date" class="filter-input" />
+                                <input v-model="receiptForm.receiptDate" class="filter-input" type="date"/>
                             </div>
                             <div class="form-field">
                                 <label>{{ t('APA003_22') }} *</label>
@@ -283,13 +285,13 @@
                                 <label>{{ t('APA003_14') }} *</label>
                                 <input
                                     v-model.number="receiptForm.totalAmount"
-                                    type="number"
                                     class="filter-input"
+                                    type="number"
                                 />
                             </div>
                             <div class="form-field form-field--full">
                                 <label>{{ t('APA003_23') }}</label>
-                                <input v-model="receiptForm.reference" type="text" class="filter-input" />
+                                <input v-model="receiptForm.reference" class="filter-input" type="text"/>
                             </div>
                             <div class="form-field form-field--full">
                                 <label>{{ t('APA003_24') }}</label>
@@ -312,8 +314,8 @@
                         </button>
                         <button
                             v-if="modalMode !== 'VIEW'"
-                            class="btn btn--primary"
                             :disabled="!receiptForm.customerId || receiptForm.totalAmount <= 0"
+                            class="btn btn--primary"
                             @click="saveReceipt"
                         >
                             {{ t('APA003_40') }}
@@ -334,10 +336,11 @@ import {
     cashPosition,
     closeModal,
     customers,
+    customerWarningColor,
     editingReceipt,
-    filterStatus,
     filteredCustomers,
     filteredReceipts,
+    filterStatus,
     formatDate,
     formatVND,
     loadData,
@@ -360,7 +363,6 @@ import {
     selectedCustomerId,
     selectedInvoiceIds,
     setTab,
-    customerWarningColor,
     t,
     toggleInvoiceSelection,
     viewReceiptDetail,
@@ -374,7 +376,9 @@ const tabs = [
     {value: 'CUSTOMERS' as const, label: 'Danh sách KH nợ'},
 ]
 
-onMounted(() => { loadData() })
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./apa003.style.css"></style>

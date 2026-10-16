@@ -89,7 +89,9 @@
     border-color: #2563eb;
 }
 
-.radio-chip input { display: none; }
+.radio-chip input {
+    display: none;
+}
 
 .checkbox-group {
     display: flex;
@@ -190,9 +192,18 @@
     flex-wrap: wrap;
 }
 
-.file-icon { font-size: 1.1rem; }
-.file-name { font-weight: 600; }
-.file-meta { color: #6b7280; font-size: 0.85rem; }
+.file-icon {
+    font-size: 1.1rem;
+}
+
+.file-name {
+    font-weight: 600;
+}
+
+.file-meta {
+    color: #6b7280;
+    font-size: 0.85rem;
+}
 
 .completion-actions {
     display: flex;
@@ -208,7 +219,9 @@
     border-radius: 6px;
 }
 
-.state-error { color: #dc2626; }
+.state-error {
+    color: #dc2626;
+}
 
 /* Buttons */
 .btn {

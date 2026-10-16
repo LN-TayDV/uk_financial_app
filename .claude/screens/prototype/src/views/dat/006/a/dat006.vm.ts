@@ -18,7 +18,7 @@
  * Zone:    Z-CMD (filter) + Z-WORK (matrix preview + history)
  */
 
-import {ref, computed} from 'vue'
+import {computed, ref} from 'vue'
 import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
@@ -68,7 +68,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per entity/design.md
@@ -139,16 +140,24 @@ export class BulkImportService {
     static getHistory(): BulkHistoryDTO[] {
         return [
             {
-                batchId: 'b-001', sourceType: 'BCTC',
+                batchId: 'b-001',
+                sourceType: 'BCTC',
                 importedAt: '2026-09-15T10:00:00Z',
-                totalRows: 8, okRows: 8, errorRows: 0,
-                status: 'SUCCESS', periodsImported: ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4'],
+                totalRows: 8,
+                okRows: 8,
+                errorRows: 0,
+                status: 'SUCCESS',
+                periodsImported: ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4'],
             },
             {
-                batchId: 'b-002', sourceType: 'NH',
+                batchId: 'b-002',
+                sourceType: 'NH',
                 importedAt: '2026-09-10T14:00:00Z',
-                totalRows: 12, okRows: 12, errorRows: 0,
-                status: 'SUCCESS', periodsImported: ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2', '2026-Q3', '2026-Q4'],
+                totalRows: 12,
+                okRows: 12,
+                errorRows: 0,
+                status: 'SUCCESS',
+                periodsImported: ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2', '2026-Q3', '2026-Q4'],
             },
             {
                 batchId: 'b-003', sourceType: 'AR',
@@ -193,7 +202,7 @@ export class BulkImportService {
     }
 
     /** Sample preview matrix (period × field) */
-    static getPreviewMatrix(): {periods: string[]; fieldMatrix: {field: string; values: string[]}[]} {
+    static getPreviewMatrix(): { periods: string[]; fieldMatrix: { field: string; values: string[] }[] } {
         const periods = ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4']
         const fields = ['DT', 'LNST', 'TS', 'VCSH']
         return {

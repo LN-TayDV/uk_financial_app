@@ -41,7 +41,7 @@ Thiết kế SPEC.md đầy đủ + HTML mock cho **một màn hình tại một
 ```
 §1  Mục đích
 §2  User story
-§3  Điều kiện vào / Deep-link
+§3  Điều kiện vào / Deep-link — BA LOẠI QUAN HỆ: phân cấp (parent), điều hướng (entry point), ngữ cảnh (context contract)
 §4  Layout (wireframe) — ASCII, zones, glyphs, slot sheet, binding sheet, ALGO mapping
 §5  Trường & control (field list)
 §6  Hành động (action list)
@@ -52,10 +52,32 @@ Thiết kế SPEC.md đầy đủ + HTML mock cho **một màn hình tại một
 §11 §36B Canonical Checklist (HOM-001 quality)
 §12 Damodaran BC Mapping
 §13 I18N keys
-§14 Liên kết (related screens)
+§14 Liên kết (related screens) — phân biệt parent/hierarchy, cross-link, context contract
 ```
 
 **KHÔNG tự tạo cấu trúc 14 sections mới. Phải đúng thứ tự và tên section trên.**
+
+### §3 ĐIỀU KIỆN VÀO / DEEP-LINK — Navigation model (MANDATORY)
+
+Mỗi SPEC phải khai báo rõ ba loại quan hệ, mô hình hóa riêng, dù có thể liên kết trong cấu hình thống nhất:
+
+| Loại quan hệ | Nội dung khai báo trong §3 |
+|--------------|---------------------------|
+| **Phân cấp (Hierarchy)** | `Parent`: screen ID cha (nếu là màn con). Hỗ trợ lồng nhau nhiều cấp (A → B → C → …). Màn gốc/điểm vào cấp chính để trống. |
+| **Điều hướng (Navigation)** | Từ màn hình, button, link, tab hoặc hành động nào người dùng mở màn này. Một màn có thể có nhiều entry point. Không được mặc định mọi entry point là cha–con. |
+| **Ngữ cảnh (Context)** | Hợp đồng ngữ cảnh: `inherits` (context kế thừa từ màn nguồn), `requiredParams` (tham số bắt buộc), `restoreOnBack` (trạng thái khôi phục khi quay về). Không truyền toàn bộ state của màn cha một cách máy móc. |
+
+Quy tắc: màn hình con ở bất kỳ độ sâu nào phải được truy cập thông qua button, link, tab, bảng dữ liệu hoặc thao tác nghiệp vụ trên màn hình cha — KHÔNG được xuất hiện trực tiếp trên thanh điều hướng chính chỉ vì có route/SPEC/component/router.
+
+### §14 LIÊN KẾT (RELATED SCREENS) — MANDATORY
+
+Phân biệt rõ ba loại liên kết, KHÔNG được hiểu nhầm liên kết chéo nghiệp vụ thành quan hệ phân cấp:
+
+- **Parent (hierarchy)**: screen ID cha trong cây phân cấp (màn này là con của ai). Có tối đa 1 cha.
+- **Cross-link (liên kết chéo)**: liên kết đến màn nghiệp vụ khác KHÔNG phải cha–con (ví dụ: màn chính A liên kết đến màn chính A2). Không tự biến đích thành con của nguồn.
+- **Context contract**: dữ liệu/ngữ cảnh truyền giữa màn nguồn và màn đích (inherits, requiredParams, restoreOnBack).
+
+Mỗi liên kết phải kèm bằng chứng: SPEC của màn nguồn đề cập hành động mở màn này, hoặc domain/luồng nghiệp vụ. Nếu không có bằng chứng → đánh dấu `Cần review` và không tự suy đoán.
 
 ### §4 SUBSECTIONS (MANDATORY — 7 subsections)
 
@@ -103,6 +125,8 @@ Mỗi screen item phải có 1 row trong §36A table:
 [ ] I18N keys use screen prefix (CTX-NNN_KEY)
 [ ] Layout wireframe present (§4)
 [ ] API endpoints present with DTO references (§7)
+[ ] §3 Entry declares hierarchy/navigation/context relationships + context contract
+[ ] §14 Links distinguish parent/hierarchy, cross-link, context contract (no cross-link mistaken as hierarchy)
 ```
 
 **§11 §36B MUST use checklist format (`- [x] item` or `- [ ] item`) for validator detection.**
@@ -130,20 +154,25 @@ Mỗi screen item phải có 1 row trong §36A table:
 
 3. DESIGN / FIX (max 2 revision rounds per session)
    Round 1 (Core structure): §1–§7
-     - §1 Purpose, §2 User Story, §3 Entry/Deep-link
-     - §4 Layout: §4.1–4.7 (Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions, ALGO Mapping)
-     - §5 Fields: field list with control type, required, width semantic
-     - §6 Actions: action list with glyph, enablement rule, use case ref
-     - §7 API/DTO: TypeScript interfaces matching domain design
+      - §1 Purpose, §2 User Story, §3 Entry/Deep-link
+        + Khai báo ba loại quan hệ: phân cấp (parent), điều hướng (entry point), ngữ cảnh (context contract).
+        + Màn con phải có `Parent` và `contextContract`; màn chính cấp đầu để `isMainEntry: true`.
+      - §4 Layout: §4.1–4.7 (Pattern Decision, Zone Allocation, Wireframe, Slot Sheet, Binding Sheet, Exceptions, ALGO Mapping)
+      - §5 Fields: field list with control type, required, width semantic
+      - §6 Actions: action list with glyph, enablement rule, use case ref
+        + Mỗi action phải có Action Contract: actionId, label (i18n key), actionType, sourceScreen, target, visibilityCondition, enabledCondition, inputContext, expectedResult, errorState, evidence.
+        + actionType ∈ {navigate, open-modal, open-dialog, open-drawer, open-picker, tab-switch, filter, search, sort, submit, cancel, confirm-delete, export, refresh, record-action}.
+        + Nếu chưa có bằng chứng domain/SPEC → ghi `UNVERIFIED` hoặc `DOMAIN_GAP`, không tự suy đoán.
+      - §7 API/DTO: TypeScript interfaces matching domain design
    
    Round 2 (Compliance & polish): §8–§14
-     - §8 Empty/Error states
-     - §9 State Machine: states + transitions + diagram (≥3 states incl. INITIAL/LOADING/LOADED/ERROR)
-     - §10 §36A: reference to domain/design.md §6.1 (NO inline table)
-     - §11 §36B: 13-row canonical checklist in `- [x]` format
-     - §12 Damodaran BC Mapping
-     - §13 I18N keys: JSON key:value format with screen prefix (CTXNNN_N), vi/en parity
-     - §14 Links: related screens with relative paths
+      - §8 Empty/Error states
+      - §9 State Machine: states + transitions + diagram (≥3 states incl. INITIAL/LOADING/LOADED/ERROR)
+      - §10 §36A: reference to domain/design.md §6.1 (NO inline table)
+      - §11 §36B: 13-row canonical checklist in `- [x]` format
+      - §12 Damodaran BC Mapping
+      - §13 I18N keys: JSON key:value format with screen prefix (CTXNNN_N), vi/en parity
+      - §14 Links: related screens — phân biệt parent/hierarchy, cross-link, context contract. KHÔNG hiểu nhầm liên kết chéo thành phân cấp.
    
    STOP after Round 2 even if incomplete → save specific blockers in checkpoint → move to next screen
 
@@ -240,6 +269,7 @@ Checks:
 ### Semantic Review (LLM-based, requires context)
 - Only runs AFTER automated PASS
 - Checks: traceability quality, i18n convention (CAS002_19 style), wireframe SDL compliance, ALGO mapping correctness
+- **Interaction audit: every button/action in §6 must have an Action Contract with handler wired to runtime; no empty handler, no `console.log`/`alert` MOCK without real behavior, no navigate to non-existent route, no missing required context params.**
 - Max 1 round per screen
 - Findings → blockers in checkpoint
 
@@ -299,12 +329,19 @@ Example (CAS-002A):
 ❌ KHÔNG: thay đổi API endpoint mà không có source
 ❌ KHÔNG: tạo state machine không có trong spec
 ❌ KHÔNG: hardcode text — dùng i18n placeholder
+✅ PHẢI: §3 khai báo ba loại quan hệ (phân cấp, điều hướng, ngữ cảnh) + context contract
+✅ PHẢI: §14 phân biệt parent/hierarchy, cross-link, context contract
+❌ KHÔNG: hiểu nhầm liên kết chéo nghiệp vụ thành quan hệ phân cấp cha–con
+❌ KHÔNG: đưa màn con lên menu chính chỉ vì có route/SPEC/component/router
 ❌ KHÔNG: chạy tất cả 68 màn hình trong một lượt
 ❌ KHÔNG: đọc lại toàn bộ SDL sau mỗi thay đổi nhỏ
 ❌ KHÔNG: đọc lại toàn bộ SPEC.md sau mỗi thay đổi nhỏ
 ❌ KHÔNG: đánh dấu DONE chỉ vì SPEC đã được tạo — phải validate nội dung
 ❌ KHÔNG: tự tạo §36A table — phải reference domain/design.md §6.1
 ❌ KHÔNG: §4 chỉ có wireframe — phải có 7 subsections
+❌ KHÔNG: để nút có giao diện nhưng click không có phản ứng / handler rỗng / chỉ `console.log`/`alert` MOCK
+❌ KHÔNG: điều hướng đến route không tồn tại hoặc thiếu tham số bắt buộc theo context contract
+❌ KHÔNG: đánh dấu DONE chỉ vì SPEC đã tạo — phải validate action contract có handler thực tế
 ```
 
 ---

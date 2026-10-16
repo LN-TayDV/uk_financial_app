@@ -9,8 +9,8 @@
                         <button
                             v-for="tab in tabs"
                             :key="tab.value"
-                            class="tab"
                             :class="{ 'tab--active': activeTab === tab.value }"
+                            class="tab"
                             @click="setTab(tab.value)"
                         >
                             {{ tab.label }}
@@ -18,7 +18,7 @@
                     </div>
                     <div class="date-field">
                         <label>{{ t('DAT004_3') }}:</label>
-                        <input v-model="asOfDate" type="date" class="filter-input" />
+                        <input v-model="asOfDate" class="filter-input" type="date"/>
                     </div>
                 </div>
                 <div class="cmd-bar__right">
@@ -29,8 +29,8 @@
                         {{ t('DAT004_5') }}
                     </button>
                     <button
-                        class="btn btn--primary"
                         :disabled="hasErrors || screenState === 'PUBLISHING'"
+                        class="btn btn--primary"
                         @click="publishDraft"
                     >
                         {{ screenState === 'PUBLISHING' ? '...' : t('DAT004_6') }}
@@ -65,9 +65,9 @@
                         <div class="kpi__label">Số dòng</div>
                         <div class="kpi__value">{{ summary?.itemCount ?? '—' }}</div>
                     </div>
-                    <div class="kpi" :class="{ 'kpi--alert': hasErrors }">
+                    <div :class="{ 'kpi--alert': hasErrors }" class="kpi">
                         <div class="kpi__label">{{ t('DAT004_17') }}</div>
-                        <div class="kpi__value" :class="{ 'kpi__value--red': hasErrors }">
+                        <div :class="{ 'kpi__value--red': hasErrors }" class="kpi__value">
                             {{ validationErrors.length }}
                         </div>
                     </div>
@@ -96,39 +96,39 @@
                 <div class="card work-card">
                     <table class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('DAT004_8') }}</th>
-                                <th>{{ t('DAT004_9') }}</th>
-                                <th>{{ t('DAT004_10') }}</th>
-                                <th>{{ t('DAT004_11') }}</th>
-                                <th class="text-right">{{ t('DAT004_12') }}</th>
-                                <th class="text-right">{{ t('DAT004_13') }}</th>
-                                <th class="text-right">{{ t('DAT004_14') }}</th>
-                                <th>Bucket</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('DAT004_8') }}</th>
+                            <th>{{ t('DAT004_9') }}</th>
+                            <th>{{ t('DAT004_10') }}</th>
+                            <th>{{ t('DAT004_11') }}</th>
+                            <th class="text-right">{{ t('DAT004_12') }}</th>
+                            <th class="text-right">{{ t('DAT004_13') }}</th>
+                            <th class="text-right">{{ t('DAT004_14') }}</th>
+                            <th>Bucket</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr
-                                v-for="item in openItems"
-                                :key="item.openItemId"
-                            >
-                                <td><code>{{ item.openItemId }}</code></td>
-                                <td>{{ item.tenDoiTuong }}</td>
-                                <td>{{ formatDate(item.hanTra) }}</td>
-                                <td>{{ formatDate(item.hanTra) }}</td>
-                                <td class="text-right">{{ formatVND(item.soTienConNo) }}</td>
-                                <td class="text-right">{{ formatVND(item.soTienConNo) }}</td>
-                                <td class="text-right">
+                        <tr
+                            v-for="item in openItems"
+                            :key="item.openItemId"
+                        >
+                            <td><code>{{ item.openItemId }}</code></td>
+                            <td>{{ item.tenDoiTuong }}</td>
+                            <td>{{ formatDate(item.hanTra) }}</td>
+                            <td>{{ formatDate(item.hanTra) }}</td>
+                            <td class="text-right">{{ formatVND(item.soTienConNo) }}</td>
+                            <td class="text-right">{{ formatVND(item.soTienConNo) }}</td>
+                            <td class="text-right">
                                     <span :class="'tag tag--' + earTagColor(item.earTag)">
                                         {{ item.soNgayQuaHan }}
                                     </span>
-                                </td>
-                                <td>
+                            </td>
+                            <td>
                                     <span :class="'badge badge--' + earTagColor(item.earTag)">
                                         {{ bucketLabel(item.bucket) }}
                                     </span>
-                                </td>
-                            </tr>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
 
@@ -162,8 +162,8 @@ import {
     hasErrors,
     importFile,
     loadData,
-    openItems,
     openAPARInsight,
+    openItems,
     preview,
     publishDraft,
     retry,
@@ -181,7 +181,9 @@ const tabs = [
     {value: 'AP' as const, label: 'Phải trả'},
 ]
 
-onMounted(() => { loadData() })
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./dat004.style.css"></style>

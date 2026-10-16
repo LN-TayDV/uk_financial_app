@@ -90,7 +90,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES
@@ -224,7 +225,9 @@ function setChartType(type: ChartType) {
     if (chartType.value === type) return
     screenState.value = 'TYPE_CHANGING'
     chartType.value = type
-    setTimeout(() => { screenState.value = 'LOADED' }, 0)
+    setTimeout(() => {
+        screenState.value = 'LOADED'
+    }, 0)
 }
 
 function setPeriod(p: Period) {

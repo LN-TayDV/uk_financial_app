@@ -14,17 +14,17 @@
         <!-- Navigation/Search -->
         <div class="header-actions">
             <!-- Business Mode Selector -->
-            <BusinessModeSelector />
+            <BusinessModeSelector/>
 
             <!-- Search -->
             <div class="search-box" role="search">
                 <input
-                    class="search-input"
-                    :placeholder="t('NAV_SEARCH')"
-                    type="text"
                     :aria-label="t('NAV_SEARCH_LABEL')"
+                    :placeholder="t('NAV_SEARCH')"
+                    class="search-input"
+                    type="text"
                 />
-                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg aria-hidden="true" class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path d="M21 21l-4.35-4.35M10.5 10.5a6 6 0 1012 0-6 6 0 00-12 0z" stroke-linecap="round"
                           stroke-linejoin="round" stroke-width="2"/>
                 </svg>
@@ -33,46 +33,59 @@
             <!-- Language Switcher -->
             <div class="dropdown">
                 <button
+                    aria-expanded="false"
+                    aria-haspopup="true"
                     class="btn btn--outline btn--sm dropdown-toggle"
                     @click="showLangDropdown = !showLangDropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
                 >
-        <span>{{ currentLanguage }}</span>
-                    <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <span>{{ currentLanguage }}</span>
+                    <svg aria-hidden="true" class="dropdown-arrow" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
                         <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                     </svg>
                 </button>
                 <div v-if="showLangDropdown" class="dropdown-menu" role="menu">
-                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('vi')">{{ t('NAV_LANG_VI') }}</button>
-                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('en')">{{ t('NAV_LANG_EN') }}</button>
+                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('vi')">{{
+                            t('NAV_LANG_VI')
+                        }}
+                    </button>
+                    <button class="dropdown-item" role="menuitem" @click="changeLanguage('en')">{{
+                            t('NAV_LANG_EN')
+                        }}
+                    </button>
                 </div>
             </div>
 
             <!-- User Menu -->
             <div class="dropdown">
                 <button
+                    aria-expanded="false"
+                    aria-haspopup="true"
                     class="btn btn--outline btn--sm dropdown-toggle"
                     @click="showUserDropdown = !showUserDropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
                 >
                     <span class="user-name">{{ userName }}</span>
-                    <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg aria-hidden="true" class="dropdown-arrow" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
                         <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                     </svg>
                 </button>
                 <div v-if="showUserDropdown" class="dropdown-menu dropdown-menu--user" role="menu">
                     <div class="dropdown-item" role="menuitem">
-                        <svg class="dropdown-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                        <svg aria-hidden="true" class="dropdown-item-icon" fill="none" stroke="currentColor"
+                             viewBox="0 0 24 24">
+                            <path
+                                d="M12 8c0 .684.31 1.256.789 1.544M6.642 12.083a9 9 0 1111.718-2.083m-8.389.458a3 3 0 102.658 4.016M4.5 12a9 9 0 1118-0m-1.359-6.564a3 3 0 104.778-2.496"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
                         </svg>
                         {{ t('NAV_PROFILE') }}
                     </div>
                     <hr class="dropdown-divider"/>
                     <div class="dropdown-item dropdown-item--danger" role="menuitem" @click="logout">
-                        <svg class="dropdown-item-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M9 7.5V4.5m0 0l3-3m-3 3l3 3M7.5 9l7.5-7.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                        <svg aria-hidden="true" class="dropdown-item-icon" fill="none" stroke="currentColor"
+                             viewBox="0 0 24 24">
+                            <path d="M9 7.5V4.5m0 0l3-3m-3 3l3 3M7.5 9l7.5-7.5" stroke-linecap="round"
+                                  stroke-linejoin="round" stroke-width="2"/>
                         </svg>
                         {{ t('NAV_LOGOUT') }}
                     </div>
@@ -83,7 +96,7 @@
 </template>
 
 <script lang="ts" setup>
-import {ref, onMounted, computed} from 'vue'
+import {computed, onMounted, ref} from 'vue'
 import {useAuthStore} from '@/store/auth'
 import {useRouter} from 'vue-router'
 import {useI18n} from '@/composables/useI18n'

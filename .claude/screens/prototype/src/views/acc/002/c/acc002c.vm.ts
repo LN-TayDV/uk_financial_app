@@ -14,7 +14,7 @@
  * Zone: Z-DLG-BODY + Z-DLG-CMD
  */
 
-import {ref, computed} from 'vue'
+import {computed, ref} from 'vue'
 import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
@@ -96,7 +96,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per domain/design.md §4

@@ -91,7 +91,8 @@ export function t(key: string): string {
     return langData?.[key] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES
@@ -174,7 +175,7 @@ const errorMessage = ref('')
 // LAYER 5: COMPUTED
 // ============================================================
 
-const modeOptions: {value: CompareMode, label: string}[] = [
+const modeOptions: { value: CompareMode, label: string }[] = [
     {value: 'COMPARE_2', label: 'So 2 kỳ'},
     {value: 'YOY', label: 'YoY'},
     {value: 'TTM', label: 'TTM'},

@@ -33,13 +33,13 @@
                         <div class="input-with-unit">
                             <input
                                 v-model.number="inputs.laiSuatPhiRuiRo"
-                                type="number"
-                                step="0.01"
-                                min="0"
-                                max="30"
-                                class="form-input"
                                 :class="{'form-input--error': getError('laiSuatPhiRuiRo')}"
                                 :readonly="isLocked"
+                                class="form-input"
+                                max="30"
+                                min="0"
+                                step="0.01"
+                                type="number"
                                 @input="onInputChange('laiSuatPhiRuiRo')"
                             />
                             <span class="input-unit">{{ t('CFN101_9') }}</span>
@@ -56,13 +56,13 @@
                         <div class="input-with-unit">
                             <input
                                 v-model.number="inputs.phanBuRuiRo"
-                                type="number"
-                                step="0.01"
-                                min="0"
-                                max="20"
-                                class="form-input"
                                 :class="{'form-input--error': getError('phanBuRuiRo')}"
                                 :readonly="isLocked"
+                                class="form-input"
+                                max="20"
+                                min="0"
+                                step="0.01"
+                                type="number"
                                 @input="onInputChange('phanBuRuiRo')"
                             />
                             <span class="input-unit">{{ t('CFN101_9') }}</span>
@@ -79,16 +79,16 @@
                         <div class="input-with-unit">
                             <input
                                 v-model.number="inputs.beta"
-                                type="number"
-                                step="0.01"
-                                min="0"
-                                max="5"
-                                class="form-input"
                                 :class="{
                                     'form-input--error': getError('beta'),
                                     'form-input--warning': betaWarning,
                                 }"
                                 :readonly="isLocked"
+                                class="form-input"
+                                max="5"
+                                min="0"
+                                step="0.01"
+                                type="number"
                                 @input="onInputChange('beta')"
                             />
                             <span class="input-unit"></span>
@@ -117,13 +117,13 @@
                         <div class="input-with-unit">
                             <input
                                 v-model.number="inputs.tyLeNoVCSH"
-                                type="number"
-                                step="0.1"
-                                min="0"
-                                max="80"
-                                class="form-input"
                                 :class="{'form-input--error': getError('tyLeNoVCSH')}"
                                 :readonly="isLocked"
+                                class="form-input"
+                                max="80"
+                                min="0"
+                                step="0.1"
+                                type="number"
                                 @input="onInputChange('tyLeNoVCSH')"
                             />
                             <span class="input-unit">{{ t('CFN101_9') }}</span>
@@ -140,13 +140,13 @@
                         <div class="input-with-unit">
                             <input
                                 v-model.number="inputs.chiPhiVayTruocThue"
-                                type="number"
-                                step="0.01"
-                                min="0"
-                                max="30"
-                                class="form-input"
                                 :class="{'form-input--error': getError('chiPhiVayTruocThue')}"
                                 :readonly="isLocked"
+                                class="form-input"
+                                max="30"
+                                min="0"
+                                step="0.01"
+                                type="number"
                                 @input="onInputChange('chiPhiVayTruocThue')"
                             />
                             <span class="input-unit">{{ t('CFN101_9') }}</span>
@@ -163,12 +163,12 @@
                         <div class="input-with-unit">
                             <input
                                 v-model.number="inputs.thueSuatTNDN"
-                                type="number"
-                                step="0.1"
-                                min="0"
-                                max="50"
                                 class="form-input form-input--readonly"
+                                max="50"
+                                min="0"
                                 readonly
+                                step="0.1"
+                                type="number"
                             />
                             <span class="input-unit">{{ t('CFN101_9') }}</span>
                         </div>
@@ -241,15 +241,15 @@
             </div>
             <div class="cmd-bar__right">
                 <button
-                    class="btn btn--outline"
                     :disabled="screenState === 'SAVING'"
+                    class="btn btn--outline"
                     @click="cancelEdit"
                 >
                     {{ t('CFN101_3') }}
                 </button>
                 <button
-                    class="btn btn--primary"
                     :disabled="screenState === 'SAVING' || isLocked"
+                    class="btn btn--primary"
                     @click="saveWACC"
                 >
                     {{ t('CFN101_2') }}
@@ -286,7 +286,10 @@ import {
 } from './cfn101.vm'
 
 import {onMounted} from 'vue'
-onMounted(() => { loadData() })
+
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./cfn101.style.css"></style>

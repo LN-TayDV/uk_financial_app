@@ -19,7 +19,7 @@
  * Zone:    Z-CMD (filter) + Z-SUB (KPIs) + Z-WORK (grid)
  */
 
-import {ref, computed} from 'vue'
+import {computed, ref} from 'vue'
 import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
@@ -73,7 +73,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per entity/design.md
@@ -186,7 +187,7 @@ export class ARAPService {
     /** ALGO-DAT004-006: getSummaryByBucket */
     static getSummary(type: 'AR' | 'AP'): ARAPSummaryDTO {
         const items = this.getOpenItems(type)
-        const buckets = new Map<string, {count: number; total: number}>()
+        const buckets = new Map<string, { count: number; total: number }>()
         for (const item of items) {
             const cur = buckets.get(item.bucket) ?? {count: 0, total: 0}
             cur.count += 1

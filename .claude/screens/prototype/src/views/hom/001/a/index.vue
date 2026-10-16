@@ -8,7 +8,7 @@
             </header>
 
             <!-- Metrics Cards -->
-            <section class="kpi-strip" aria-live="polite" role="region" aria-label="Financial KPIs">
+            <section aria-label="Financial KPIs" aria-live="polite" class="kpi-strip" role="region">
                 <div
                     v-for="kpi in kpiMetrics"
                     :key="kpi.id"
@@ -19,9 +19,10 @@
                         <p :class="['kpi-value', kpi.valueClass || '']">{{ kpi.value }}</p>
                         <p v-if="kpi.footerKey" class="kpi-trend kpi-trend--positive">{{ t(kpi.footerKey) }}</p>
                     </div>
-                    <div class="kpi-icon" :class="getKpiIconClass(kpi.id)">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M9 12l2 2 4-4M7 8h14M7 16h14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                    <div :class="getKpiIconClass(kpi.id)" class="kpi-icon">
+                        <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4M7 8h14M7 16h14" stroke-linecap="round" stroke-linejoin="round"
+                                  stroke-width="2"/>
                         </svg>
                     </div>
                 </div>
@@ -33,7 +34,7 @@
                 <div class="alerts-list">
                     <div v-for="alert in alerts" :key="alert.id" :class="['alert', `alert--${alert.type}`]">
                         <div class="alert-icon">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path v-if="alert.type === 'warning'"
                                       d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                                       stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
@@ -57,7 +58,8 @@
                                     :key="idx"
                                     :class="['btn', `btn--${action.variant}`, 'btn--sm']"
                                     @click="action.nav ? navigateTo(action.nav) : () => {}"
-                                >{{ t(action.labelKey) }}</button>
+                                >{{ t(action.labelKey) }}
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -74,7 +76,7 @@
                         :class="['action-card', `action-card--${action.buttonVariant}`]"
                     >
                         <div class="action-header">
-                            <div class="action-icon" :class="`action-icon--${action.buttonVariant}`">
+                            <div :class="`action-icon--${action.buttonVariant}`" class="action-icon">
                                 <span class="action-emoji">{{ action.icon }}</span>
                             </div>
                             <div>
@@ -86,7 +88,8 @@
                             <button
                                 :class="['btn', `btn--${action.buttonVariant}`, 'btn--block']"
                                 @click="navigateTo(action.navPath)"
-                            >{{ t(action.buttonLabelKey) }}</button>
+                            >{{ t(action.buttonLabelKey) }}
+                            </button>
                         </div>
                     </article>
                 </div>
@@ -100,7 +103,9 @@
                 </div>
                 <div class="activity-list">
                     <article v-for="activity in recentActivities" :key="activity.id" class="activity-item">
-                        <div class="activity-time" :class="`activity-time--${getTimeColorClass(activity.icon)}`">{{ activity.time }}</div>
+                        <div :class="`activity-time--${getTimeColorClass(activity.icon)}`" class="activity-time">
+                            {{ activity.time }}
+                        </div>
                         <div class="activity-content">
                             <p class="activity-title">{{ t(activity.titleKey) }}</p>
                             <p class="activity-desc">{{ t(activity.descKey) }}</p>
@@ -114,7 +119,7 @@
 
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {kpiMetrics, alerts, quickActions, recentActivities, t, loadData} from './hom001.vm'
+import {alerts, kpiMetrics, loadData, quickActions, recentActivities, t} from './hom001.vm'
 import {onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 

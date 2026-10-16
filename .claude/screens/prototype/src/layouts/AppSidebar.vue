@@ -11,7 +11,8 @@
         </div>
 
         <!-- Current Mode Indicator -->
-        <div v-if="!isCollapsed" class="sidebar-mode-indicator" :class="`sidebar-mode-indicator--${modeStore.currentMode.toLowerCase()}`">
+        <div v-if="!isCollapsed" :class="`sidebar-mode-indicator--${modeStore.currentMode.toLowerCase()}`"
+             class="sidebar-mode-indicator">
             <span aria-hidden="true" class="mode-icon">{{ modeStore.mode.icon }}</span>
             <span class="mode-label">{{ modeStore.modeLabel }}</span>
         </div>
@@ -19,224 +20,207 @@
         <!-- Navigation Menu -->
         <nav aria-label="Main menu" class="sidebar-nav" role="navigation">
             <ul class="nav-list">
-                
+
                 <!-- HOME -->
-                <li class="nav-section" v-if="showSection('home')">
+                <li v-if="showSection('home')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_HOME') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('home')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- INVESTMENT (PFL, SEC, ORD, ANL) -->
-                <li class="nav-section" v-if="isFeatureVisible('portfolio')">
+                <li v-if="isFeatureVisible('portfolio')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_PORTFOLIO') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('portfolio')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
-                <li class="nav-section" v-if="isFeatureVisible('securities')">
+                <li v-if="isFeatureVisible('securities')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_SECURITIES') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('securities')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- ORDERS (Investment) -->
-                <li class="nav-section" v-if="isFeatureVisible('orders')">
+                <li v-if="isFeatureVisible('orders')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ORDERS') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('orders')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- ACCOUNTS (Corporate) -->
-                <li class="nav-section" v-if="isFeatureVisible('accounts')">
+                <li v-if="isFeatureVisible('accounts')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ACCOUNTS') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('accounts')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- ANALYTICS (Investment) -->
-                <li class="nav-section" v-if="isFeatureVisible('analytics')">
+                <li v-if="isFeatureVisible('analytics')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ANALYTICS') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('analytics')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- APPROVAL (Corporate) -->
-                <li class="nav-section" v-if="isFeatureVisible('approval')">
+                <li v-if="isFeatureVisible('approval')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_APPROVAL') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('approval')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- CASH (Corporate) -->
-                <li class="nav-section" v-if="isFeatureVisible('cash')">
+                <li v-if="isFeatureVisible('cash')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_CASH') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('cash')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- CORPFIN (Corporate) -->
-                <li class="nav-section" v-if="isFeatureVisible('corpfin')">
+                <li v-if="isFeatureVisible('corpfin')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_CORPFIN') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('corpfin')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- DATA (Shared) -->
-                <li class="nav-section" v-if="showSection('data')">
+                <li v-if="showSection('data')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_DATA') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('data')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- FORMULAS (Shared) -->
-                <li class="nav-section" v-if="showSection('formulas')">
+                <li v-if="showSection('formulas')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_FORMULAS') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('formulas')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- GOVERNANCE (Shared) -->
-                <li class="nav-section" v-if="showSection('governance')">
+                <li v-if="showSection('governance')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_GOVERNANCE') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('governance')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- SETTINGS (Shared) -->
-                <li class="nav-section" v-if="showSection('settings')">
+                <li v-if="showSection('settings')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_SETTINGS') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('settings')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- SYSTEM (Shared) -->
-                <li class="nav-section" v-if="showSection('system')">
+                <li v-if="showSection('system')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_SYSTEM') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('system')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- TAX (Corporate) -->
-                <li class="nav-section" v-if="isFeatureVisible('tax')">
+                <li v-if="isFeatureVisible('tax')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_TAX') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('tax')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- TRANSACTIONS (Shared) -->
-                <li class="nav-section" v-if="showSection('transactions')">
+                <li v-if="showSection('transactions')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_TRANSACTIONS') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('transactions')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
 
                 <!-- UIDEV (Dev only, Shared) -->
-                <li class="nav-section" v-if="showSection('uidev')">
+                <li v-if="showSection('uidev')" class="nav-section">
                     <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_UIDEV') }}</div>
                     <NavItem
                         v-for="screen in getMainScreens('uidev')"
                         :key="screen.id"
-                        :to="screen.path"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
-                        :is-child="screen.isChild"
+                        :to="screen.path"
                     />
                 </li>
             </ul>
@@ -250,10 +234,12 @@
             @click="toggleCollapse"
         >
             <span aria-hidden="true" class="toggle-icon">
-                <svg v-if="isCollapsed" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20">
+                <svg v-if="isCollapsed" fill="none" height="20" stroke="currentColor" stroke-width="2"
+                     viewBox="0 0 24 24" width="20">
                     <path d="M9 18l6-6-6-6"/>
                 </svg>
-                <svg v-else fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20">
+                <svg v-else fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                     width="20">
                     <path d="M15 18l-6-6 6-6"/>
                 </svg>
             </span>
@@ -262,10 +248,10 @@
 </template>
 
 <script lang="ts" setup>
-import {ref, computed, defineComponent, h} from 'vue'
-import {useRouter, RouterLink} from 'vue-router'
+import {computed, defineComponent, h, ref} from 'vue'
+import {RouterLink, useRouter} from 'vue-router'
 import {useBusinessModeStore} from '@/store/businessMode'
-import {useI18n, i18nNav} from '@/composables/useI18n'
+import {i18nNav, useI18n} from '@/composables/useI18n'
 
 const {t, locale} = useI18n()
 // Touch `locale` in the template so Vue tracks it as a reactive dep for the
@@ -277,121 +263,91 @@ const isCollapsed = ref(false)
 // Feature tree structure - matches FEATURE_TREE.md sidebar mapping
 // isChild = true => rendered as nested sub-item under its parent mainEntry
 type NavKey = keyof typeof i18nNav.vi
-type NavEntry = {id: string; path: string; icon: string; titleKey: NavKey; isChild?: boolean}
+type NavEntry = { id: string; path: string; icon: string; titleKey: NavKey; isMainEntry?: boolean }
+
+/**
+ * Thanh điều hướng chính CHỈ chứa các điểm vào nghiệp vụ cấp chính (`isMainEntry: true`).
+ * Màn hình con (có `parentScreen` / `isMainEntry: false`) KHÔNG được xuất hiện ở đây;
+ * chúng được truy cập thông qua button, link, tab, bảng dữ liệu hoặc thao tác nghiệp vụ
+ * trên màn hình cha.
+ *
+ * Danh sách main entry khớp với `router/index.ts` meta `isMainEntry: true`.
+ */
 const featureTree: Record<string, NavEntry[]> = {
     home: [
-        {id: 'HOM001A', path: '/view/hom/001/a', icon: '🏠', titleKey: 'NAV_HOME'},
+        {id: 'HOM001A', path: '/view/hom/001/a', icon: '🏠', titleKey: 'NAV_HOME', isMainEntry: true},
     ],
     portfolio: [
-        {id: 'PFL001A', path: '/view/pfl/001/a', icon: '📁', titleKey: 'NAV_PFL_LIST'},
-        {id: 'PFL002A', path: '/view/pfl/002/a', icon: '▸', titleKey: 'NAV_PFL_DETAIL', isChild: true},
-        {id: 'PFL002B', path: '/view/pfl/002/b', icon: '▸', titleKey: 'NAV_PFL_PERF', isChild: true},
-        {id: 'PFL002C', path: '/view/pfl/002/c', icon: '▸', titleKey: 'NAV_PFL_POSITIONS', isChild: true},
-        {id: 'PFL002D', path: '/view/pfl/002/d', icon: '▸', titleKey: 'NAV_PFL_HOLDINGS', isChild: true},
+        {id: 'PFL001A', path: '/view/pfl/001/a', icon: '📁', titleKey: 'NAV_PFL_LIST', isMainEntry: true},
     ],
     securities: [
-        {id: 'SEC001A', path: '/view/sec/001/a', icon: '📈', titleKey: 'NAV_SEC_SEARCH'},
-        {id: 'SEC002A', path: '/view/sec/002/a', icon: '▸', titleKey: 'NAV_SEC_DETAIL', isChild: true},
-        {id: 'SEC002B', path: '/view/sec/002/b', icon: '▸', titleKey: 'NAV_SEC_CHART', isChild: true},
-        {id: 'SEC003A', path: '/view/sec/003/a', icon: '⭐', titleKey: 'NAV_SEC_WATCHLIST'},
+        {id: 'SEC001A', path: '/view/sec/001/a', icon: '📈', titleKey: 'NAV_SEC_SEARCH', isMainEntry: true},
+        {id: 'SEC003A', path: '/view/sec/003/a', icon: '⭐', titleKey: 'NAV_SEC_WATCHLIST', isMainEntry: true},
     ],
     orders: [
-        {id: 'ORD001A', path: '/view/ord/001/a', icon: '📋', titleKey: 'NAV_ORD_LIST'},
-        {id: 'ORD002A', path: '/view/ord/002/a', icon: '▸', titleKey: 'NAV_ORD_DETAIL', isChild: true},
-        {id: 'ORD002B', path: '/view/ord/002/b', icon: '▸', titleKey: 'NAV_ORD_ENTRY', isChild: true},
+        {id: 'ORD001A', path: '/view/ord/001/a', icon: '📋', titleKey: 'NAV_ORD_LIST', isMainEntry: true},
     ],
     accounts: [
-        {id: 'ACC001A', path: '/view/acc/001/a', icon: '💰', titleKey: 'NAV_ACC_CASH'},
-        {id: 'ACC002A', path: '/view/acc/002/a', icon: '▸', titleKey: 'NAV_ACC_TXN', isChild: true},
-        {id: 'ACC002B', path: '/view/acc/002/b', icon: '▸', titleKey: 'NAV_ACC_RECON', isChild: true},
-        {id: 'ACC002C', path: '/view/acc/002/c', icon: '▸', titleKey: 'NAV_ACC_BALANCE', isChild: true},
-        {id: 'ACC003A', path: '/view/acc/003/a', icon: '▸', titleKey: 'NAV_ACC_STMT', isChild: true},
-        {id: 'ACC102A', path: '/view/acc/102/a', icon: '▸', titleKey: 'NAV_ACC_RULES', isChild: true},
-        {id: 'ACC005A', path: '/view/acc/005/a', icon: '📋', titleKey: 'NAV_ACC_CODES'},
-        {id: 'ACC101A', path: '/view/acc/101/a', icon: '⚙️', titleKey: 'NAV_ACC_SETTINGS'},
+        {id: 'ACC001A', path: '/view/acc/001/a', icon: '💰', titleKey: 'NAV_ACC_CASH', isMainEntry: true},
+        {id: 'ACC005A', path: '/view/acc/005/a', icon: '📋', titleKey: 'NAV_ACC_CODES', isMainEntry: true},
+        {id: 'ACC101A', path: '/view/acc/101/a', icon: '⚙️', titleKey: 'NAV_ACC_SETTINGS', isMainEntry: true},
     ],
     analytics: [
-        {id: 'ANL001A', path: '/view/anl/001/a', icon: '📊', titleKey: 'NAV_ANL_PORTFOLIO'},
-        {id: 'ANL002A', path: '/view/anl/002/a', icon: '▸', titleKey: 'NAV_ANL_RISK', isChild: true},
+        {id: 'ANL001A', path: '/view/anl/001/a', icon: '📊', titleKey: 'NAV_ANL_PORTFOLIO', isMainEntry: true},
     ],
     approval: [
-        {id: 'APA001A', path: '/view/apa/001/a', icon: '📥', titleKey: 'NAV_APA_AR'},
-        {id: 'APA003A', path: '/view/apa/003/a', icon: '▸', titleKey: 'NAV_APA_AR_DETAIL', isChild: true},
-        {id: 'APA002A', path: '/view/apa/002/a', icon: '📤', titleKey: 'NAV_APA_AP'},
-        {id: 'APA101A', path: '/view/apa/101/a', icon: '📝', titleKey: 'NAV_APA_LIMITS'},
-        {id: 'APA102A', path: '/view/apa/102/a', icon: '▸', titleKey: 'NAV_APA_RECON', isChild: true},
+        {id: 'APA001A', path: '/view/apa/001/a', icon: '📥', titleKey: 'NAV_APA_AR', isMainEntry: true},
+        {id: 'APA002A', path: '/view/apa/002/a', icon: '📤', titleKey: 'NAV_APA_AP', isMainEntry: true},
+        {id: 'APA101A', path: '/view/apa/101/a', icon: '📝', titleKey: 'NAV_APA_LIMITS', isMainEntry: true},
+        {id: 'APA102A', path: '/view/apa/102/a', icon: '📄', titleKey: 'NAV_APA_RECON', isMainEntry: true},
     ],
     cash: [
-        {id: 'CAS001A', path: '/view/cas/001/a', icon: '💵', titleKey: 'NAV_CAS_DASHBOARD'},
-        {id: 'CAS002A', path: '/view/cas/002/a', icon: '▸', titleKey: 'NAV_CASH_FLOW', isChild: true},
-        {id: 'CAS102A', path: '/view/cas/102/a', icon: '▸', titleKey: 'NAV_CFN_FORECAST', isChild: true},
-        {id: 'CAS003A', path: '/view/cas/003/a', icon: '▸', titleKey: 'NAV_CAS_RECON', isChild: true},
-        {id: 'CAS101A', path: '/view/cas/101/a', icon: '⚙️', titleKey: 'NAV_CAS_CONFIG'},
+        {id: 'CAS001A', path: '/view/cas/001/a', icon: '💵', titleKey: 'NAV_CAS_DASHBOARD', isMainEntry: true},
+        {id: 'CAS101A', path: '/view/cas/101/a', icon: '⚙️', titleKey: 'NAV_CAS_CONFIG', isMainEntry: true},
     ],
     corpfin: [
-        {id: 'CFN001A', path: '/view/cfn/001/a', icon: '📐', titleKey: 'NAV_CFN_DUPONT'},
-        {id: 'CFN002A', path: '/view/cfn/002/a', icon: '📉', titleKey: 'NAV_CFN_ZSCORE'},
-        {id: 'CFN003A', path: '/view/cfn/003/a', icon: '💡', titleKey: 'NAV_CFN_APPRAISAL'},
-        {id: 'CFN004A', path: '/view/cfn/004/a', icon: '🎯', titleKey: 'NAV_CFN_COMMAND'},
-        {id: 'CFN101A', path: '/view/cfn/101/a', icon: '⚙️', titleKey: 'NAV_CFN_WACC'},
-        {id: 'CFN102A', path: '/view/cfn/102/a', icon: '▸', titleKey: 'NAV_CFN_GROWTH', isChild: true},
+        {id: 'CFN001A', path: '/view/cfn/001/a', icon: '📐', titleKey: 'NAV_CFN_DUPONT', isMainEntry: true},
+        {id: 'CFN002A', path: '/view/cfn/002/a', icon: '📉', titleKey: 'NAV_CFN_ZSCORE', isMainEntry: true},
+        {id: 'CFN003A', path: '/view/cfn/003/a', icon: '💡', titleKey: 'NAV_CFN_APPRAISAL', isMainEntry: true},
+        {id: 'CFN004A', path: '/view/cfn/004/a', icon: '🎯', titleKey: 'NAV_CFN_COMMAND', isMainEntry: true},
+        {id: 'CFN101A', path: '/view/cfn/101/a', icon: '⚙️', titleKey: 'NAV_CFN_WACC', isMainEntry: true},
+        {id: 'CFN102A', path: '/view/cfn/102/a', icon: '📈', titleKey: 'NAV_CFN_GROWTH', isMainEntry: true},
     ],
     data: [
-        {id: 'DAT001A', path: '/view/dat/001/a', icon: '📊', titleKey: 'NAV_DAT_READINESS'},
-        {id: 'DAT002A', path: '/view/dat/002/a', icon: '▸', titleKey: 'NAV_DAT_IMPORT', isChild: true},
-        {id: 'DAT003A', path: '/view/dat/003/a', icon: '▸', titleKey: 'NAV_DAT_VALIDATE', isChild: true},
-        {id: 'DAT004A', path: '/view/dat/004/a', icon: '▸', titleKey: 'NAV_DAT_RECONCILE', isChild: true},
-        {id: 'DAT005A', path: '/view/dat/005/a', icon: '▸', titleKey: 'NAV_DAT_AUDIT', isChild: true},
-        {id: 'DAT006A', path: '/view/dat/006/a', icon: '▸', titleKey: 'NAV_DAT_PERIOD', isChild: true},
-        {id: 'DAT101A', path: '/view/dat/101/a', icon: '🔗', titleKey: 'NAV_DAT_SOURCES'},
-        {id: 'DAT102A', path: '/view/dat/102/a', icon: '📐', titleKey: 'NAV_DAT_MAPPING'},
-        {id: 'DAT103A', path: '/view/dat/103/a', icon: '⏰', titleKey: 'NAV_DAT_STALE'},
+        {id: 'DAT001A', path: '/view/dat/001/a', icon: '📊', titleKey: 'NAV_DAT_READINESS', isMainEntry: true},
+        {id: 'DAT101A', path: '/view/dat/101/a', icon: '🔗', titleKey: 'NAV_DAT_SOURCES', isMainEntry: true},
+        {id: 'DAT102A', path: '/view/dat/102/a', icon: '📐', titleKey: 'NAV_DAT_MAPPING', isMainEntry: true},
+        {id: 'DAT103A', path: '/view/dat/103/a', icon: '⏰', titleKey: 'NAV_DAT_STALE', isMainEntry: true},
     ],
     formulas: [
-        {id: 'FRM001A', path: '/view/frm/001/a', icon: '📚', titleKey: 'NAV_FRM_LIBRARY'},
-        {id: 'FRM002A', path: '/view/frm/002/a', icon: '▸', titleKey: 'NAV_FRM_EDIT', isChild: true},
-        {id: 'FRM101A', path: '/view/frm/101/a', icon: '🔧', titleKey: 'NAV_FRM_VARIABLES'},
-        {id: 'FRM102A', path: '/view/frm/102/a', icon: '▸', titleKey: 'NAV_FRM_VAR_EDIT', isChild: true},
+        {id: 'FRM001A', path: '/view/frm/001/a', icon: '📚', titleKey: 'NAV_FRM_LIBRARY', isMainEntry: true},
+        {id: 'FRM101A', path: '/view/frm/101/a', icon: '🔧', titleKey: 'NAV_FRM_VARIABLES', isMainEntry: true},
     ],
     governance: [
-        {id: 'GOV001A', path: '/view/gov/001/a', icon: '🏛️', titleKey: 'NAV_GOV_CLOSE'},
-        {id: 'GOV002A', path: '/view/gov/002/a', icon: '▸', titleKey: 'NAV_GOV_CONSOL', isChild: true},
+        {id: 'GOV001A', path: '/view/gov/001/a', icon: '🏛️', titleKey: 'NAV_GOV_CLOSE', isMainEntry: true},
     ],
     settings: [
-        {id: 'SET001A', path: '/view/set/001/a', icon: '⚙️', titleKey: 'NAV_SET_GENERAL'},
-        {id: 'SET001B', path: '/view/set/001/b', icon: '▸', titleKey: 'NAV_SET_PROFILE', isChild: true},
-        {id: 'SET001C', path: '/view/set/001/c', icon: '▸', titleKey: 'NAV_SET_NOTIF', isChild: true},
-        {id: 'SET001D', path: '/view/set/001/d', icon: '▸', titleKey: 'NAV_SET_SECURITY', isChild: true},
-        {id: 'SET002A', path: '/view/set/002/a', icon: '▸', titleKey: 'NAV_SET_SYSTEM', isChild: true},
-        {id: 'SET003A', path: '/view/set/003/a', icon: '▸', titleKey: 'NAV_SET_DISPLAY', isChild: true},
-        {id: 'SET004A', path: '/view/set/004/a', icon: '▸', titleKey: 'NAV_SET_API', isChild: true},
+        {id: 'SET001A', path: '/view/set/001/a', icon: '⚙️', titleKey: 'NAV_SET_GENERAL', isMainEntry: true},
     ],
     system: [
-        {id: 'SYS101A', path: '/view/sys/101/a', icon: '🏢', titleKey: 'NAV_SYS_COMPANY'},
-        {id: 'SYS102A', path: '/view/sys/102/a', icon: '▸', titleKey: 'NAV_SYS_USERS', isChild: true},
-        {id: 'SYS103A', path: '/view/sys/103/a', icon: '🏦', titleKey: 'NAV_SYS_BANKS'},
-        {id: 'SYS104A', path: '/view/sys/104/a', icon: '🔐', titleKey: 'NAV_SYS_PERMS'},
-        {id: 'SYS105A', path: '/view/sys/105/a', icon: '📅', titleKey: 'NAV_SYS_PERIODS'},
-        {id: 'SYS106A', path: '/view/sys/106/a', icon: '🌐', titleKey: 'NAV_SYS_LOCALE'},
-        {id: 'SYS107A', path: '/view/sys/107/a', icon: '▸', titleKey: 'NAV_SYS_AUDIT', isChild: true},
+        {id: 'SYS101A', path: '/view/sys/101/a', icon: '🏢', titleKey: 'NAV_SYS_COMPANY', isMainEntry: true},
+        {id: 'SYS102A', path: '/view/sys/102/a', icon: '👥', titleKey: 'NAV_SYS_USERS', isMainEntry: true},
+        {id: 'SYS103A', path: '/view/sys/103/a', icon: '🏦', titleKey: 'NAV_SYS_BANKS', isMainEntry: true},
+        {id: 'SYS104A', path: '/view/sys/104/a', icon: '🔐', titleKey: 'NAV_SYS_PERMS', isMainEntry: true},
+        {id: 'SYS105A', path: '/view/sys/105/a', icon: '📅', titleKey: 'NAV_SYS_PERIODS', isMainEntry: true},
+        {id: 'SYS106A', path: '/view/sys/106/a', icon: '🌐', titleKey: 'NAV_SYS_LOCALE', isMainEntry: true},
+        {id: 'SYS107A', path: '/view/sys/107/a', icon: '📋', titleKey: 'NAV_SYS_AUDIT', isMainEntry: true},
     ],
     tax: [
-        {id: 'TAX001A', path: '/view/tax/001/a', icon: '🧾', titleKey: 'NAV_TAX_MGMT'},
-        {id: 'TAX002A', path: '/view/tax/002/a', icon: '▸', titleKey: 'NAV_TAX_DECL', isChild: true},
+        {id: 'TAX001A', path: '/view/tax/001/a', icon: '🧾', titleKey: 'NAV_TAX_MGMT', isMainEntry: true},
     ],
     transactions: [
-        {id: 'TSX001A', path: '/view/tsx/001/a', icon: '💱', titleKey: 'NAV_TSX_WORKSPACE'},
-        {id: 'TSX001B', path: '/view/tsx/001/b', icon: '▸', titleKey: 'NAV_TSX_FX', isChild: true},
-        {id: 'TSX001C', path: '/view/tsx/001/c', icon: '▸', titleKey: 'NAV_TSX_MATCH', isChild: true},
-        {id: 'TSX002A', path: '/view/tsx/002/a', icon: '▸', titleKey: 'NAV_TSX_RECON', isChild: true},
-        {id: 'TSX002B', path: '/view/tsx/002/b', icon: '▸', titleKey: 'NAV_TSX_RULES', isChild: true},
-        {id: 'TSX003A', path: '/view/tsx/003/a', icon: '▸', titleKey: 'NAV_TSX_AUDIT', isChild: true},
-        {id: 'TSX101A', path: '/view/tsx/101/a', icon: '⭐', titleKey: 'NAV_TSX_FAVORITES'},
-        {id: 'TSX102A', path: '/view/tsx/102/a', icon: '📅', titleKey: 'NAV_TSX_PERIODS'},
+        {id: 'TSX001A', path: '/view/tsx/001/a', icon: '💱', titleKey: 'NAV_TSX_WORKSPACE', isMainEntry: true},
+        {id: 'TSX101A', path: '/view/tsx/101/a', icon: '⭐', titleKey: 'NAV_TSX_FAVORITES', isMainEntry: true},
+        {id: 'TSX102A', path: '/view/tsx/102/a', icon: '📅', titleKey: 'NAV_TSX_PERIODS', isMainEntry: true},
     ],
     uidev: [
-        {id: 'UID001A', path: '/view/uid/001/a', icon: '🎨', titleKey: 'NAV_UID_KPI'},
-        {id: 'UID002A', path: '/view/uid/002/a', icon: '🧩', titleKey: 'NAV_UID_PERIOD'},
+        {id: 'UID001A', path: '/view/uid/001/a', icon: '🎨', titleKey: 'NAV_UID_KPI', isMainEntry: true},
     ],
 }
 
@@ -407,6 +363,7 @@ function showSection(feature: string): boolean {
 }
 
 function getMainScreens(feature: string) {
+    // featureTree chỉ chứa các điểm vào cấp chính (isMainEntry: true).
     return featureTree[feature] || []
 }
 
@@ -459,7 +416,6 @@ const NavItem = defineComponent({
         to: {type: String, required: true},
         icon: {type: String, required: true},
         label: {type: String, required: true},
-        isChild: {type: Boolean, default: false},
     },
     setup(props) {
         const isActive = computed(() => {
@@ -468,7 +424,7 @@ const NavItem = defineComponent({
         })
         return () => h(RouterLink, {
             to: props.to,
-            class: ['nav-item', { active: isActive.value, 'nav-item--child': props.isChild }],
+            class: ['nav-item', {active: isActive.value}],
             exactActiveClass: 'active',
             title: props.label
         }, {
@@ -619,26 +575,6 @@ defineExpose({
 
 .nav-item.active .nav-icon {
     opacity: 1;
-}
-
-/* Nested sub-item (parent-screen drill-down) */
-.nav-item--child {
-    padding-left: calc(var(--space-lg) + 16px);
-    font-size: var(--font-size-xs, 12px);
-    color: var(--text-muted);
-}
-
-.nav-item--child .nav-icon {
-    font-size: var(--font-size-sm, 14px);
-    opacity: 0.7;
-}
-
-.nav-item--child.active {
-    color: white;
-}
-
-.nav-item--child:hover {
-    color: var(--text);
 }
 
 .nav-icon {

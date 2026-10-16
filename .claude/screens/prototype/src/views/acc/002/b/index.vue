@@ -5,8 +5,8 @@
             <!-- Trigger button (since this is a modal) -->
             <div class="trigger-bar">
                 <button
-                    class="btn btn--primary"
                     :disabled="screenState === 'LOADING' || !account"
+                    class="btn btn--primary"
                     @click="reopen"
                 >
                     + {{ t('ACC002B_1') }}
@@ -67,7 +67,7 @@
                         <!-- Z-DLG-BODY: Title -->
                         <header class="modal-header">
                             <h2 class="modal-title">{{ t('ACC002B_1') }}</h2>
-                            <button class="modal-close" @click="closeModal" aria-label="Close">✕</button>
+                            <button aria-label="Close" class="modal-close" @click="closeModal">✕</button>
                         </header>
 
                         <!-- Error toast -->
@@ -97,13 +97,13 @@
                             <div class="input-with-prefix">
                                 <span class="input-prefix">đ</span>
                                 <input
-                                    type="number"
-                                    class="form-input"
                                     :class="{ 'form-input--error': fieldError('amount') }"
+                                    :disabled="screenState === 'PROCESSING'"
                                     :min="0"
                                     :step="1000"
                                     :value="request.amount || ''"
-                                    :disabled="screenState === 'PROCESSING'"
+                                    class="form-input"
+                                    type="number"
                                     @input="onAmountInput"
                                 />
                             </div>
@@ -120,10 +120,10 @@
                         <div class="form-row">
                             <label class="form-label form-label--required">{{ t('ACC002B_5') }}</label>
                             <select
-                                class="form-input"
                                 :class="{ 'form-input--error': fieldError('paymentMethod') }"
-                                :value="request.paymentMethod"
                                 :disabled="screenState === 'PROCESSING'"
+                                :value="request.paymentMethod"
+                                class="form-input"
                                 @change="onPaymentMethodChange"
                             >
                                 <option value="BANK_TRANSFER">{{ t('ACC002B_31') }}</option>
@@ -140,8 +140,8 @@
                             <div class="copyable">
                                 <code class="form-display mono">{{ request.reference }}</code>
                                 <button
-                                    type="button"
                                     class="btn btn--outline btn--sm"
+                                    type="button"
                                     @click="onCopyReference"
                                 >
                                     {{ t('ACC002B_27') }}
@@ -156,8 +156,8 @@
                                 <span class="info-row__label">{{ t('ACC002B_8') }}:</span>
                                 <span class="info-row__value">{{ account.bankName }}</span>
                                 <button
-                                    type="button"
                                     class="btn btn--outline btn--sm"
+                                    type="button"
                                     @click="onCopyBankName"
                                 >
                                     {{ t('ACC002B_27') }}
@@ -167,8 +167,8 @@
                                 <span class="info-row__label">{{ t('ACC002B_9') }}:</span>
                                 <span class="info-row__value mono">{{ account.accountNumber }}</span>
                                 <button
-                                    type="button"
                                     class="btn btn--outline btn--sm"
+                                    type="button"
                                     @click="onCopyAccountNumber"
                                 >
                                     {{ t('ACC002B_27') }}
@@ -178,8 +178,8 @@
                                 <span class="info-row__label">{{ t('ACC002B_10') }}:</span>
                                 <span class="info-row__value mono">{{ request.reference }}</span>
                                 <button
-                                    type="button"
                                     class="btn btn--outline btn--sm"
+                                    type="button"
                                     @click="onCopyReference"
                                 >
                                     {{ t('ACC002B_27') }}
@@ -196,17 +196,17 @@
                         <!-- Z-DLG-CMD: [Hủy] [PRI Xác nhận nạp] -->
                         <div class="modal-cmd">
                             <button
-                                type="button"
-                                class="btn btn--outline"
                                 :disabled="screenState === 'PROCESSING'"
+                                class="btn btn--outline"
+                                type="button"
                                 @click="closeModal"
                             >
                                 {{ t('ACC002B_12') }}
                             </button>
                             <button
-                                type="button"
-                                class="btn btn--primary"
                                 :disabled="!isFormValid || screenState === 'PROCESSING'"
+                                class="btn btn--primary"
+                                type="button"
                                 @click="confirmDeposit"
                             >
                                 <span v-if="screenState === 'PROCESSING'">{{ t('ACC002B_18') }}</span>
@@ -273,7 +273,9 @@ function reopen() {
     openModal(account.value?.accountId ?? 'acc-001')
 }
 
-onMounted(() => { openModal('acc-001') })
+onMounted(() => {
+    openModal('acc-001')
+})
 </script>
 
 <style scoped src="./acc002b.style.css"></style>

@@ -61,7 +61,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES
@@ -202,14 +203,14 @@ const fileBlob = ref<Blob | null>(null)
 // LAYER 5: COMPUTED
 // ============================================================
 
-const formatOptions: {value: ExportFormat, label: string}[] = [
+const formatOptions: { value: ExportFormat, label: string }[] = [
     {value: 'EXCEL', label: 'Excel (.xlsx)'},
     {value: 'CSV', label: 'CSV (.csv)'},
     {value: 'PDF', label: 'PDF (.pdf)'},
     {value: 'JSON', label: 'JSON (.json)'}
 ]
 
-const periodOptions: {value: PeriodType, label: string}[] = [
+const periodOptions: { value: PeriodType, label: string }[] = [
     {value: 'all', label: 'Tất cả'},
     {value: 'daily', label: 'Ngày'},
     {value: 'weekly', label: 'Tuần'},
@@ -319,7 +320,12 @@ async function startExport() {
         job.value = result
         // Build mock blob
         const ext = result.format.toLowerCase()
-        const mime = {excel: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', csv: 'text/csv', pdf: 'application/pdf', json: 'application/json'}[ext] || 'application/octet-stream'
+        const mime = {
+            excel: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            csv: 'text/csv',
+            pdf: 'application/pdf',
+            json: 'application/json'
+        }[ext] || 'application/octet-stream'
         fileBlob.value = new Blob(['mock data'], {type: mime})
         screenState.value = 'COMPLETED'
     } catch (_e) {

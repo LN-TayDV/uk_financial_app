@@ -1,4 +1,4 @@
-import {ref, computed} from 'vue'
+import {computed, ref} from 'vue'
 import {currentLang, setLanguage} from '@/composables/useLanguage'
 
 // ============================================================
@@ -324,10 +324,38 @@ export interface KpiMetric {
 }
 
 export const kpiMetrics = ref<KpiMetric[]>([
-    {id: '1', labelKey: 'HOM001_96', value: '1,250,000,000 VND', icon: '◫', footerKey: 'HOM001_97', valueClass: 'kpi-value'},
-    {id: '2', labelKey: 'HOM001_98', value: '+12.5%', icon: '◷', footerKey: 'HOM001_99', valueClass: 'kpi-value--success'},
-    {id: '3', labelKey: 'HOM001_100', value: 'Trung bình', icon: '⚠', footerKey: 'HOM001_102', valueClass: 'kpi-value--warning'},
-    {id: '4', labelKey: 'HOM001_103', value: '85,000,000 VND', icon: '💰', footerKey: 'HOM001_104', valueClass: 'kpi-value'}
+    {
+        id: '1',
+        labelKey: 'HOM001_96',
+        value: '1,250,000,000 VND',
+        icon: '◫',
+        footerKey: 'HOM001_97',
+        valueClass: 'kpi-value'
+    },
+    {
+        id: '2',
+        labelKey: 'HOM001_98',
+        value: '+12.5%',
+        icon: '◷',
+        footerKey: 'HOM001_99',
+        valueClass: 'kpi-value--success'
+    },
+    {
+        id: '3',
+        labelKey: 'HOM001_100',
+        value: 'Trung bình',
+        icon: '⚠',
+        footerKey: 'HOM001_102',
+        valueClass: 'kpi-value--warning'
+    },
+    {
+        id: '4',
+        labelKey: 'HOM001_103',
+        value: '85,000,000 VND',
+        icon: '💰',
+        footerKey: 'HOM001_104',
+        valueClass: 'kpi-value'
+    }
 ])
 
 export interface AlertItem {
@@ -346,7 +374,11 @@ export const alerts = ref<AlertItem[]>([
         titleKey: 'HOM001_62',
         messageKey: 'HOM001_63',
         sourceKey: 'HOM001_64',
-        actions: [{labelKey: 'HOM001_69', variant: 'secondary'}, {labelKey: 'HOM001_105', variant: 'primary', nav: '/view/cfn/002/a'}]
+        actions: [{labelKey: 'HOM001_69', variant: 'secondary'}, {
+            labelKey: 'HOM001_105',
+            variant: 'primary',
+            nav: '/view/cfn/002/a'
+        }]
     },
     {
         id: '2',

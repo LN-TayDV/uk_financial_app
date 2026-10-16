@@ -468,6 +468,15 @@ try {
     throw e;
 }
 
+try {
+    require('./verify-navigation-tree.cjs');
+} catch (e) {
+    if (e && typeof e === 'object' && 'status' in e) {
+        process.exit(e.status);
+    }
+    throw e;
+}
+
 if (errors.length) {
     console.error('[verify-architecture] FAILED');
     errors.forEach((e) => console.error(`  ✗ ${e}`));

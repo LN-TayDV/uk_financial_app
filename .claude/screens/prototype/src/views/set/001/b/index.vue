@@ -7,17 +7,18 @@
                 <span class="cmd-bar__title">{{ t('screenName') }} (Profile)</span>
                 <div class="cmd-bar__actions">
                     <button
-                        class="btn btn--primary"
                         :disabled="!canSave || !isDirty"
+                        class="btn btn--primary"
                         @click="save"
                     >
                         {{ screenState === 'SAVING' ? t('messages.loading') : t('messages.save') }}
                     </button>
                     <button
-                        class="btn btn--outline"
                         :disabled="!isDirty"
+                        class="btn btn--outline"
                         @click="cancel"
-                    >{{ t('messages.cancel') }}</button>
+                    >{{ t('messages.cancel') }}
+                    </button>
                 </div>
             </div>
 
@@ -47,8 +48,8 @@
                         <div class="avatar-display">
                             <img
                                 v-if="profile.avatarUrl"
-                                :src="profile.avatarUrl"
                                 :alt="profile.fullName"
+                                :src="profile.avatarUrl"
                                 class="avatar-img"
                             />
                             <div v-else class="avatar-placeholder">
@@ -63,7 +64,8 @@
                                 v-if="profile.avatarUrl"
                                 class="btn btn--outline"
                                 @click="removeAvatar"
-                            >{{ t('messages.removeAvatar') }}</button>
+                            >{{ t('messages.removeAvatar') }}
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -74,10 +76,10 @@
                     <div class="form-row">
                         <label class="form-label">{{ t('fields.fullName') }} *</label>
                         <input
-                            type="text"
-                            class="form-input"
                             :class="{ 'form-input--error': fullNameError }"
                             :value="getField('fullName') || ''"
+                            class="form-input"
+                            type="text"
                             @input="setField('fullName', ($event.target as HTMLInputElement).value)"
                         />
                         <span v-if="fullNameError" class="form-error">{{ fullNameError }}</span>
@@ -86,9 +88,9 @@
                         <label class="form-label">{{ t('fields.phone') }}</label>
                         <div class="phone-input-wrap">
                             <input
-                                type="tel"
-                                class="form-input"
                                 :value="getField('phone') || ''"
+                                class="form-input"
+                                type="tel"
                                 @input="setField('phone', ($event.target as HTMLInputElement).value)"
                             />
                             <span v-if="profile.phoneVerified" class="badge badge--verified">✓</span>
@@ -97,9 +99,9 @@
                     <div class="form-row">
                         <label class="form-label">{{ t('fields.dateOfBirth') }}</label>
                         <input
-                            type="date"
-                            class="form-input"
                             :value="getField('dateOfBirth') || ''"
+                            class="form-input"
+                            type="date"
                             @input="setField('dateOfBirth', ($event.target as HTMLInputElement).value)"
                         />
                     </div>
@@ -111,9 +113,9 @@
                     <div class="form-row">
                         <label class="form-label">{{ t('fields.address') }}</label>
                         <textarea
+                            :value="getField('address') || ''"
                             class="form-input form-input--area"
                             rows="2"
-                            :value="getField('address') || ''"
                             @input="setField('address', ($event.target as HTMLTextAreaElement).value)"
                         ></textarea>
                     </div>
@@ -176,7 +178,9 @@ import {
     t
 } from './set001b.vm'
 
-onMounted(() => { loadData() })
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./set001b.style.css"></style>

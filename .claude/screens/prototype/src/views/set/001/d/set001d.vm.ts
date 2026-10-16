@@ -269,33 +269,33 @@ export function loadSecuritySettings() {
         twoFactor.value = ALGO_GET_SECURITY_SETTINGS()
         loadingSecurity.value = false
         // If both security and sessions are loaded, set state to LOADED
-         if (!loadingSessions.value) {
-             state.value = 'LOADED'
-         }
-     } catch (e) {
-         loadingSessions.value = false
-         errorMessage.value = 'Failed to load sessions'
-         state.value = 'ERROR'
-     }
- }
+        if (!loadingSessions.value) {
+            state.value = 'LOADED'
+        }
+    } catch (e) {
+        loadingSessions.value = false
+        errorMessage.value = 'Failed to load sessions'
+        state.value = 'ERROR'
+    }
+}
 
 
 export function loadSessions() {
-     loadingSessions.value = true
-     try {
-         // In real app: call API via ALGO_GET_SESSIONS
-         sessions.value = ALGO_GET_SESSIONS()
-         loadingSessions.value = false
-         // If both security and sessions are loaded, set state to LOADED
-         if (!loadingSecurity.value) {
-             state.value = 'LOADED'
-         }
-     } catch (e) {
-         loadingSessions.value = false
-         errorMessage.value = 'Failed to load sessions'
-         state.value = 'ERROR'
-     }
- }
+    loadingSessions.value = true
+    try {
+        // In real app: call API via ALGO_GET_SESSIONS
+        sessions.value = ALGO_GET_SESSIONS()
+        loadingSessions.value = false
+        // If both security and sessions are loaded, set state to LOADED
+        if (!loadingSecurity.value) {
+            state.value = 'LOADED'
+        }
+    } catch (e) {
+        loadingSessions.value = false
+        errorMessage.value = 'Failed to load sessions'
+        state.value = 'ERROR'
+    }
+}
 
 
 // Password change handlers
@@ -329,7 +329,7 @@ export function onChangePasswordClick() {
     ALGO_CHANGE_PASSWORD(password.value)
     // Mock success
     setTimeout(() => {
-        password.value = { currentPassword: '', newPassword: '', confirmPassword: '' }
+        password.value = {currentPassword: '', newPassword: '', confirmPassword: ''}
         state.value = 'PASSWORD_CHANGED'
         successMessage.value = 'Password changed successfully'
         // After showing success, reset to LOADED after a short delay
@@ -466,7 +466,7 @@ export const isDisabling2Fa = computed(() => state.value === 'DISABLING_2FA')
 export const isRevokingSession = computed(() => state.value === 'REVOKING_SESSION')
 export const hasError = computed(() => state.value === 'ERROR')
 
-export const passwordMismatch = computed(() => 
+export const passwordMismatch = computed(() =>
     password.value.newPassword !== password.value.confirmPassword &&
     password.value.newPassword !== '' &&
     password.value.confirmPassword !== ''
@@ -502,19 +502,19 @@ export const otpExpired = computed(() => {
     return false
 })
 
-export const canChangePassword = computed(() => 
+export const canChangePassword = computed(() =>
     !passwordMismatch.value && !weakPassword.value && !passwordReused.value && !currentPasswordWrong.value
 )
 
-export const canSendOtp = computed(() => 
+export const canSendOtp = computed(() =>
     !!twoFactor.value.phone && twoFactor.value.phone.length > 0
 )
 
-export const canVerifyOtp = computed(() => 
+export const canVerifyOtp = computed(() =>
     otp.value.length === 6 && /^\d+$/.test(otp.value) && !otpInvalid.value && !otpExpired.value
 )
 
-export const canDisable2Fa = computed(() => 
+export const canDisable2Fa = computed(() =>
     twoFactor.value.enabled && !!password.value.currentPassword && password.value.currentPassword.length > 0
 )
 
@@ -522,10 +522,10 @@ export const canDisable2Fa = computed(() =>
 // FORMATTERS (if needed)
 // ============================================================
 export function formatDate(dateString: string): string {
-    const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: '2-digit', year: '2-digit' }
+    const options: Intl.DateTimeFormatOptions = {day: '2-digit', month: '2-digit', year: '2-digit'}
     return new Date(dateString).toLocaleDateString('vi-VN', options)
 }
 
 export function formatTime(dateString: string): string {
-    return new Date(dateString).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+    return new Date(dateString).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'})
 }

@@ -19,16 +19,16 @@
                         <label>{{ t('DAT006_2') }}:</label>
                         <div class="radio-group">
                             <label v-for="g in grains" :key="g" class="radio-item">
-                                <input v-model="grain" type="radio" :value="g" /> {{ g }}
+                                <input v-model="grain" :value="g" type="radio"/> {{ g }}
                             </label>
                         </div>
                     </div>
                     <div class="field">
                         <label>{{ t('DAT006_3') }}:</label>
                         <div class="range-inputs">
-                            <input v-model="fromPeriod" type="text" class="filter-input" placeholder="Từ kỳ" />
+                            <input v-model="fromPeriod" class="filter-input" placeholder="Từ kỳ" type="text"/>
                             <span>→</span>
-                            <input v-model="toPeriod" type="text" class="filter-input" placeholder="Đến kỳ" />
+                            <input v-model="toPeriod" class="filter-input" placeholder="Đến kỳ" type="text"/>
                         </div>
                     </div>
                 </div>
@@ -77,34 +77,35 @@
                 </div>
 
                 <!-- Z-WORK — Preview matrix -->
-                <div v-if="(screenState === 'PREVIEW_RESULT' || screenState === 'PUBLISHING') && previewMatrix" class="card matrix-card">
+                <div v-if="(screenState === 'PREVIEW_RESULT' || screenState === 'PUBLISHING') && previewMatrix"
+                     class="card matrix-card">
                     <div class="card__title">Preview ma trận kỳ × field</div>
                     <table class="data-table matrix-table">
                         <thead>
-                            <tr>
-                                <th>Kỳ</th>
-                                <th v-for="p in previewMatrix.periods" :key="p" class="text-right">
-                                    {{ p }}
-                                </th>
-                            </tr>
+                        <tr>
+                            <th>Kỳ</th>
+                            <th v-for="p in previewMatrix.periods" :key="p" class="text-right">
+                                {{ p }}
+                            </th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="row in previewMatrix.fieldMatrix" :key="row.field">
-                                <td><strong>{{ row.field }}</strong></td>
-                                <td
-                                    v-for="(v, idx) in row.values"
-                                    :key="idx"
-                                    class="text-right"
-                                    :class="{ 'matrix-cell--empty': v === '—' }"
-                                >
-                                    {{ v }}
-                                </td>
-                            </tr>
+                        <tr v-for="row in previewMatrix.fieldMatrix" :key="row.field">
+                            <td><strong>{{ row.field }}</strong></td>
+                            <td
+                                v-for="(v, idx) in row.values"
+                                :key="idx"
+                                :class="{ 'matrix-cell--empty': v === '—' }"
+                                class="text-right"
+                            >
+                                {{ v }}
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                     <div class="matrix-actions">
                         <label class="checkbox-field">
-                            <input v-model="overwriteDraft" type="checkbox" />
+                            <input v-model="overwriteDraft" type="checkbox"/>
                             <span>{{ t('DAT006_13') }}</span>
                         </label>
                         <button class="btn btn--primary" @click="publishAll">
@@ -121,38 +122,38 @@
                     <div class="card__title">Lịch sử Import</div>
                     <table class="data-table">
                         <thead>
-                            <tr>
-                                <th>Batch ID</th>
-                                <th>{{ t('DAT006_10') }}</th>
-                                <th>Thời gian</th>
-                                <th class="text-right">Rows</th>
-                                <th class="text-right">Lỗi</th>
-                                <th>Trạng thái</th>
-                                <th>Hành động</th>
-                            </tr>
+                        <tr>
+                            <th>Batch ID</th>
+                            <th>{{ t('DAT006_10') }}</th>
+                            <th>Thời gian</th>
+                            <th class="text-right">Rows</th>
+                            <th class="text-right">Lỗi</th>
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="b in history" :key="b.batchId">
-                                <td><code>{{ b.batchId }}</code></td>
-                                <td>{{ b.sourceType }}</td>
-                                <td>{{ formatDate(b.importedAt) }}</td>
-                                <td class="text-right">{{ b.okRows }} / {{ b.totalRows }}</td>
-                                <td class="text-right">
+                        <tr v-for="b in history" :key="b.batchId">
+                            <td><code>{{ b.batchId }}</code></td>
+                            <td>{{ b.sourceType }}</td>
+                            <td>{{ formatDate(b.importedAt) }}</td>
+                            <td class="text-right">{{ b.okRows }} / {{ b.totalRows }}</td>
+                            <td class="text-right">
                                     <span :class="b.errorRows > 0 ? 'text-red' : 'text-muted'">
                                         {{ b.errorRows }}
                                     </span>
-                                </td>
-                                <td>
+                            </td>
+                            <td>
                                     <span :class="'badge badge--' + batchStatusColor(b.status)">
                                         {{ batchStatusIcon(b.status) }} {{ b.status }}
                                     </span>
-                                </td>
-                                <td>
-                                    <button class="btn btn--outline btn--sm" @click="selectBatch(b)">
-                                        Chi tiết
-                                    </button>
-                                </td>
-                            </tr>
+                            </td>
+                            <td>
+                                <button class="btn btn--outline btn--sm" @click="selectBatch(b)">
+                                    Chi tiết
+                                </button>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -164,30 +165,30 @@
                     </div>
                     <table class="data-table">
                         <thead>
-                            <tr>
-                                <th>Row</th>
-                                <th>Kỳ</th>
-                                <th>{{ t('DAT006_11') }}</th>
-                                <th>Error</th>
-                            </tr>
+                        <tr>
+                            <th>Row</th>
+                            <th>Kỳ</th>
+                            <th>{{ t('DAT006_11') }}</th>
+                            <th>Error</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="row in selectedBatch.rows" :key="row.row">
-                                <td>{{ row.row }}</td>
-                                <td><code>{{ row.ky }}</code></td>
-                                <td>
+                        <tr v-for="row in selectedBatch.rows" :key="row.row">
+                            <td>{{ row.row }}</td>
+                            <td><code>{{ row.ky }}</code></td>
+                            <td>
                                     <span :class="'badge badge--' + statusColor(row.status)">
                                         {{ statusIcon(row.status) }} {{ row.status }}
                                     </span>
-                                </td>
-                                <td class="error-cell">{{ row.error || '—' }}</td>
-                            </tr>
+                            </td>
+                            <td class="error-cell">{{ row.error || '—' }}</td>
+                        </tr>
                         </tbody>
                     </table>
                     <div class="detail-actions">
                         <button
-                            class="btn btn--primary"
                             :disabled="!selectedBatch.rows.some(r => r.status === 'OK')"
+                            class="btn btn--primary"
                             @click="publishPartial"
                         >
                             {{ t('DAT006_7') }}
@@ -208,6 +209,7 @@ import {
     createGap,
     downloadTemplate,
     formatDate,
+    fromPeriod,
     grain,
     grains,
     history,
@@ -225,7 +227,6 @@ import {
     statusColor,
     statusIcon,
     t,
-    fromPeriod,
     toPeriod,
     totalErrorRows,
     totalOkRows,
@@ -235,7 +236,9 @@ import {
 
 import {onMounted} from 'vue'
 
-onMounted(() => { loadData() })
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./dat006.style.css"></style>

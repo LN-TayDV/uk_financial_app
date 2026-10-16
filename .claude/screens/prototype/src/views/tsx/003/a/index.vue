@@ -12,16 +12,24 @@
                 </button>
                 <div class="cmd-bar__divider"></div>
                 <span class="cmd-label">Pack:</span>
-                <select class="cmd-select" v-model="mode">
+                <select v-model="mode" class="cmd-select">
                     <option v-for="m in modeOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
                 </select>
                 <span class="cmd-label">Kỳ A:</span>
-                <select class="cmd-select" :value="periodA" @change="setPeriodA(($event.target as HTMLSelectElement).value)">
-                    <option v-for="p in ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2']" :key="p" :value="p">{{ p }}</option>
+                <select :value="periodA" class="cmd-select"
+                        @change="setPeriodA(($event.target as HTMLSelectElement).value)">
+                    <option
+                        v-for="p in ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2']"
+                        :key="p" :value="p">{{ p }}
+                    </option>
                 </select>
                 <span class="cmd-label">Kỳ B:</span>
-                <select class="cmd-select" :value="periodB" @change="setPeriodB(($event.target as HTMLSelectElement).value)">
-                    <option v-for="p in ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2']" :key="p" :value="p">{{ p }}</option>
+                <select :value="periodB" class="cmd-select"
+                        @change="setPeriodB(($event.target as HTMLSelectElement).value)">
+                    <option
+                        v-for="p in ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2']"
+                        :key="p" :value="p">{{ p }}
+                    </option>
                 </select>
             </div>
 
@@ -50,42 +58,44 @@
                     <div class="matrix-scroll">
                         <table class="data-table">
                             <thead>
-                                <tr>
-                                    <th>Chỉ tiêu</th>
-                                    <th class="text-right">{{ periodA }}</th>
-                                    <th class="text-right">{{ periodB }}</th>
-                                    <th class="text-right">Δ</th>
-                                    <th class="text-right">Δ%</th>
-                                    <th class="text-right" v-if="mode === 'CAGR'">CAGR 3Y</th>
-                                    <th class="text-right" v-if="mode === 'TTM'">TTM</th>
-                                    <th>Trạng thái</th>
-                                </tr>
+                            <tr>
+                                <th>Chỉ tiêu</th>
+                                <th class="text-right">{{ periodA }}</th>
+                                <th class="text-right">{{ periodB }}</th>
+                                <th class="text-right">Δ</th>
+                                <th class="text-right">Δ%</th>
+                                <th v-if="mode === 'CAGR'" class="text-right">CAGR 3Y</th>
+                                <th v-if="mode === 'TTM'" class="text-right">TTM</th>
+                                <th>Trạng thái</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="r in results" :key="r.metricId">
-                                    <td class="link-cell">{{ r.metricLabel }}</td>
-                                    <td class="text-right">{{ formatValue(r.valueA) }}</td>
-                                    <td class="text-right">{{ formatValue(r.valueB) }}</td>
-                                    <td class="text-right" :class="deltaColor(r.delta)">
-                                        {{ r.delta > 0 ? '+' : '' }}{{ formatValue(r.delta) }}
-                                    </td>
-                                    <td class="text-right" :class="deltaColor(r.deltaPct)">
-                                        {{ formatPct(r.deltaPct) }}
-                                    </td>
-                                    <td class="text-right" v-if="mode === 'CAGR'">
-                                        <span v-if="r.cagr !== undefined" :class="deltaColor(r.cagr)">{{ formatPct(r.cagr) }}</span>
-                                        <span v-else class="text-muted">—</span>
-                                    </td>
-                                    <td class="text-right" v-if="mode === 'TTM'">
-                                        <span v-if="r.ttm !== undefined">{{ formatValue(r.ttm) }}</span>
-                                        <span v-else class="text-muted">—</span>
-                                    </td>
-                                    <td>
+                            <tr v-for="r in results" :key="r.metricId">
+                                <td class="link-cell">{{ r.metricLabel }}</td>
+                                <td class="text-right">{{ formatValue(r.valueA) }}</td>
+                                <td class="text-right">{{ formatValue(r.valueB) }}</td>
+                                <td :class="deltaColor(r.delta)" class="text-right">
+                                    {{ r.delta > 0 ? '+' : '' }}{{ formatValue(r.delta) }}
+                                </td>
+                                <td :class="deltaColor(r.deltaPct)" class="text-right">
+                                    {{ formatPct(r.deltaPct) }}
+                                </td>
+                                <td v-if="mode === 'CAGR'" class="text-right">
+                                    <span v-if="r.cagr !== undefined" :class="deltaColor(r.cagr)">{{
+                                            formatPct(r.cagr)
+                                        }}</span>
+                                    <span v-else class="text-muted">—</span>
+                                </td>
+                                <td v-if="mode === 'TTM'" class="text-right">
+                                    <span v-if="r.ttm !== undefined">{{ formatValue(r.ttm) }}</span>
+                                    <span v-else class="text-muted">—</span>
+                                </td>
+                                <td>
                                         <span :class="badgeClass(r.delta)">
                                             {{ badgeText(r.delta) }}
                                         </span>
-                                    </td>
-                                </tr>
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -133,7 +143,9 @@ import {
     t
 } from './tsx003a.vm'
 
-onMounted(() => { loadData() })
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./tsx003a.style.css"></style>

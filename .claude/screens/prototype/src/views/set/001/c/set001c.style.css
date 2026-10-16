@@ -49,9 +49,13 @@
     gap: 1rem;
 }
 
-.toggle-row:last-child { border-bottom: 0; }
+.toggle-row:last-child {
+    border-bottom: 0;
+}
 
-.toggle-info { flex: 1; }
+.toggle-info {
+    flex: 1;
+}
 
 .toggle-label {
     font-size: 0.95rem;
@@ -142,7 +146,9 @@
     color: #6b7280;
 }
 
-.state-error { color: #dc2626; }
+.state-error {
+    color: #dc2626;
+}
 
 /* Buttons */
 .btn {

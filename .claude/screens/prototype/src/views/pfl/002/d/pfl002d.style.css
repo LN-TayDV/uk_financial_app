@@ -76,8 +76,13 @@
     letter-spacing: 0.02em;
 }
 
-.text-right { text-align: right; }
-.text-muted { color: #6b7280; }
+.text-right {
+    text-align: right;
+}
+
+.text-muted {
+    color: #6b7280;
+}
 
 .link-cell {
     color: #2563eb;
@@ -86,11 +91,23 @@
     text-decoration: none;
 }
 
-.link-cell:hover { text-decoration: underline; }
+.link-cell:hover {
+    text-decoration: underline;
+}
 
-.gain--positive { color: #16a34a; font-weight: 600; }
-.gain--negative { color: #dc2626; font-weight: 600; }
-.gain--neutral  { color: #6b7280; }
+.gain--positive {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.gain--negative {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.gain--neutral {
+    color: #6b7280;
+}
 
 /* Badges */
 .badge {
@@ -102,17 +119,55 @@
     line-height: 1.4;
 }
 
-.badge--buy      { background: #dbeafe; color: #1e40af; }
-.badge--sell     { background: #fee2e2; color: #991b1b; }
-.badge--dividend { background: #dcfce7; color: #166534; }
-.badge--fee      { background: #fef3c7; color: #854d0e; }
-.badge--deposit  { background: #e0f2fe; color: #075985; }
-.badge--withdraw { background: #f3e8ff; color: #6b21a8; }
+.badge--buy {
+    background: #dbeafe;
+    color: #1e40af;
+}
 
-.badge--pending   { background: #fef3c7; color: #854d0e; }
-.badge--completed { background: #dcfce7; color: #166534; }
-.badge--failed    { background: #fee2e2; color: #991b1b; }
-.badge--cancelled { background: #f3f4f6; color: #4b5563; }
+.badge--sell {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge--dividend {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge--fee {
+    background: #fef3c7;
+    color: #854d0e;
+}
+
+.badge--deposit {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.badge--withdraw {
+    background: #f3e8ff;
+    color: #6b21a8;
+}
+
+.badge--pending {
+    background: #fef3c7;
+    color: #854d0e;
+}
+
+.badge--completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge--failed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge--cancelled {
+    background: #f3f4f6;
+    color: #4b5563;
+}
 
 .empty-state {
     text-align: center;
@@ -127,7 +182,9 @@
     color: #6b7280;
 }
 
-.state-error { color: #dc2626; }
+.state-error {
+    color: #dc2626;
+}
 
 /* Buttons */
 .btn {

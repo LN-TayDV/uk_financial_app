@@ -306,58 +306,175 @@ textarea:focus {
 }
 
 // Additional spacing utilities (px-N, py-N, ml-N, etc.)
-.px-1 { padding-left: 4px; padding-right: 4px; }
-.px-2 { padding-left: 8px; padding-right: 8px; }
-.px-3 { padding-left: 12px; padding-right: 12px; }
-.px-4 { padding-left: 16px; padding-right: 16px; }
-.py-1 { padding-top: 4px; padding-bottom: 4px; }
-.py-2 { padding-top: 8px; padding-bottom: 8px; }
-.ml-1 { margin-left: 4px; }
-.ml-2 { margin-left: 8px; }
+.px-1 {
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.px-2 {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.px-3 {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.px-4 {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.py-1 {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.py-2 {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.ml-1 {
+    margin-left: 4px;
+}
+
+.ml-2 {
+    margin-left: 8px;
+}
 
 // Layout utilities
-.relative { position: relative; }
-.absolute { position: absolute; }
-.flex-1 { flex: 1 1 0%; }
-.overflow-x-auto { overflow-x: auto; }
-.whitespace-nowrap { white-space: nowrap; }
-.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.right-0 { right: 0; }
-.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
-.w-4 { width: 1rem; }
-.h-4 { height: 1rem; }
-.w-48 { width: 12rem; }
-.space-x-1 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.25rem; }
+.relative {
+    position: relative;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.flex-1 {
+    flex: 1 1 0%;
+}
+
+.overflow-x-auto {
+    overflow-x: auto;
+}
+
+.whitespace-nowrap {
+    white-space: nowrap;
+}
+
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.right-0 {
+    right: 0;
+}
+
+.inset-0 {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.w-4 {
+    width: 1rem;
+}
+
+.h-4 {
+    height: 1rem;
+}
+
+.w-48 {
+    width: 12rem;
+}
+
+.space-x-1 > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0.25rem;
+}
 
 // Z-index utilities
-.z-10 { z-index: 10; }
-.z-20 { z-index: 20; }
+.z-10 {
+    z-index: 10;
+}
+
+.z-20 {
+    z-index: 20;
+}
 
 // Border utilities
-.border-b { border-bottom-width: 1px; }
-.border { border-width: 1px; }
-.border-neutral-200 { border-color: var(--neutral-200); }
-.border-card { border-color: var(--card-bg); }
+.border-b {
+    border-bottom-width: 1px;
+}
+
+.border {
+    border-width: 1px;
+}
+
+.border-neutral-200 {
+    border-color: var(--neutral-200);
+}
+
+.border-card {
+    border-color: var(--card-bg);
+}
 
 // Background utilities
-.bg-card { background-color: var(--card-bg); }
-.bg-neutral-50 { background-color: var(--neutral-50); }
-.bg-neutral-100 { background-color: var(--neutral-100); }
+.bg-card {
+    background-color: var(--card-bg);
+}
+
+.bg-neutral-50 {
+    background-color: var(--neutral-50);
+}
+
+.bg-neutral-100 {
+    background-color: var(--neutral-100);
+}
 
 // Text color utilities
-.text-neutral-300 { color: var(--neutral-300); }
-.text-neutral-400 { color: var(--neutral-400); }
-.text-neutral-500 { color: var(--neutral-500); }
-.text-primary { color: var(--primary); }
+.text-neutral-300 {
+    color: var(--neutral-300);
+}
+
+.text-neutral-400 {
+    color: var(--neutral-400);
+}
+
+.text-neutral-500 {
+    color: var(--neutral-500);
+}
+
+.text-primary {
+    color: var(--primary);
+}
 
 // Hover utilities
-.hover\:bg-neutral-50:hover { background-color: var(--neutral-50); }
-.hover\:bg-neutral-100:hover { background-color: var(--neutral-100); }
-.hover\:text-primary:hover { color: var(--primary); }
+.hover\:bg-neutral-50:hover {
+    background-color: var(--neutral-50);
+}
+
+.hover\:bg-neutral-100:hover {
+    background-color: var(--neutral-100);
+}
+
+.hover\:text-primary:hover {
+    color: var(--primary);
+}
 
 // Border radius utilities
-.rounded-md { border-radius: var(--radius-sm); }
-.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-md {
+    border-radius: var(--radius-sm);
+}
+
+.rounded-lg {
+    border-radius: var(--radius-lg);
+}
 
 // ============ Components ============
 
@@ -596,10 +713,10 @@ textarea:focus {
 // Smooth transitions for interactive elements
 button, a, input, select, textarea, .clickable {
     transition: background-color 0.15s ease,
-                border-color 0.15s ease,
-                color 0.15s ease,
-                box-shadow 0.15s ease,
-                transform 0.15s ease;
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
 
 // Focus-visible outline (keyboard navigation only)

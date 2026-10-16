@@ -96,7 +96,8 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES
@@ -226,41 +227,61 @@ const filteredTransactions = computed(() => {
 
 function typeBadgeClass(type: TransactionType): string {
     switch (type) {
-        case 'BUY': return 'badge--buy'
-        case 'SELL': return 'badge--sell'
-        case 'DIVIDEND': return 'badge--dividend'
-        case 'FEE': return 'badge--fee'
-        case 'DEPOSIT': return 'badge--deposit'
-        case 'WITHDRAW': return 'badge--withdraw'
+        case 'BUY':
+            return 'badge--buy'
+        case 'SELL':
+            return 'badge--sell'
+        case 'DIVIDEND':
+            return 'badge--dividend'
+        case 'FEE':
+            return 'badge--fee'
+        case 'DEPOSIT':
+            return 'badge--deposit'
+        case 'WITHDRAW':
+            return 'badge--withdraw'
     }
 }
 
 function typeLabel(type: TransactionType): string {
     switch (type) {
-        case 'BUY': return t('PFL002D_17')
-        case 'SELL': return t('PFL002D_18')
-        case 'DIVIDEND': return t('PFL002D_19')
-        case 'FEE': return t('PFL002D_20')
-        case 'DEPOSIT': return t('PFL002D_21')
-        case 'WITHDRAW': return t('PFL002D_22')
+        case 'BUY':
+            return t('PFL002D_17')
+        case 'SELL':
+            return t('PFL002D_18')
+        case 'DIVIDEND':
+            return t('PFL002D_19')
+        case 'FEE':
+            return t('PFL002D_20')
+        case 'DEPOSIT':
+            return t('PFL002D_21')
+        case 'WITHDRAW':
+            return t('PFL002D_22')
     }
 }
 
 function statusBadgeClass(status: TransactionStatus): string {
     switch (status) {
-        case 'PENDING': return 'badge--pending'
-        case 'COMPLETED': return 'badge--completed'
-        case 'FAILED': return 'badge--failed'
-        case 'CANCELLED': return 'badge--cancelled'
+        case 'PENDING':
+            return 'badge--pending'
+        case 'COMPLETED':
+            return 'badge--completed'
+        case 'FAILED':
+            return 'badge--failed'
+        case 'CANCELLED':
+            return 'badge--cancelled'
     }
 }
 
 function statusLabel(status: TransactionStatus): string {
     switch (status) {
-        case 'PENDING': return t('PFL002D_23')
-        case 'COMPLETED': return t('PFL002D_24')
-        case 'FAILED': return t('PFL002D_25')
-        case 'CANCELLED': return t('PFL002D_26')
+        case 'PENDING':
+            return t('PFL002D_23')
+        case 'COMPLETED':
+            return t('PFL002D_24')
+        case 'FAILED':
+            return t('PFL002D_25')
+        case 'CANCELLED':
+            return t('PFL002D_26')
     }
 }
 

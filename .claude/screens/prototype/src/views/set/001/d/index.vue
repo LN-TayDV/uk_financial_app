@@ -1,7 +1,7 @@
 <template>
     <screen-template :title="t('screenName')" screen-id="SET001D">
         <!-- We don't use the actions slot for this screen -->
-        
+
         <!-- Main content -->
         <div class="set001d">
             <!-- Show loading skeleton if state is LOADING -->
@@ -25,7 +25,7 @@
             <!-- Show error if state is ERROR -->
             <div v-else-if="hasError" class="error-state">
                 <div class="error-message">{{ errorMessage || t('messages.error') }}</div>
-                <button v-if="!isLoading" @click="onRetryClick" class="btn btn--outline">
+                <button v-if="!isLoading" class="btn btn--outline" @click="onRetryClick">
                     {{ t('messages.cancel') }}
                 </button>
             </div>
@@ -53,13 +53,13 @@
                             </label>
                             <input
                                 id="current-password"
-                                type="password"
                                 v-model="password.currentPassword"
-                                @input="onCurrentPasswordChange"
+                                :class="{ 'is-invalid': currentPasswordWrong }"
                                 :disabled="isChangingPassword || isDisabling2Fa || isRevokingSession"
                                 class="form-input"
-                                :class="{ 'is-invalid': currentPasswordWrong }"
                                 placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+                                type="password"
+                                @input="onCurrentPasswordChange"
                             >
                             <div v-if="currentPasswordWrong" class="invalid-feedback">
                                 {{ t('messages.wrongCurrentPwd') }}
@@ -72,13 +72,13 @@
                             </label>
                             <input
                                 id="new-password"
-                                type="password"
                                 v-model="password.newPassword"
-                                @input="onNewPasswordChange"
+                                :class="{ 'is-invalid': weakPassword || passwordReused }"
                                 :disabled="isChangingPassword || isDisabling2Fa || isRevokingSession"
                                 class="form-input"
-                                :class="{ 'is-invalid': weakPassword || passwordReused }"
                                 placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+                                type="password"
+                                @input="onNewPasswordChange"
                             >
                             <div v-if="weakPassword" class="invalid-feedback">
                                 {{ t('messages.passwordHint') }}
@@ -94,17 +94,17 @@
                             </label>
                             <input
                                 id="confirm-password"
-                                type="password"
                                 v-model="password.confirmPassword"
-                                @input="onConfirmPasswordChange"
+                                :class="{ 'is-invalid': passwordMismatch }"
                                 :disabled="isChangingPassword || isDisabling2Fa || isRevokingSession"
                                 class="form-input"
-                                :class="{ 'is-invalid': passwordMismatch }"
                                 placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+                                type="password"
+                                @input="onConfirmPasswordChange"
                             >
-                             <div v-if="passwordMismatch" class="invalid-feedback">
-                                 Mật khẩu mới không khớp
-                             </div>
+                            <div v-if="passwordMismatch" class="invalid-feedback">
+                                Mật khẩu mới không khớp
+                            </div>
                         </div>
 
                         <div class="form-actions">
@@ -117,9 +117,9 @@
                             </button>
                             <button
                                 v-else
-                                @click="onChangePasswordClick"
                                 :disabled="!canChangePassword || isLoading || isChangingPassword || isDisabling2Fa || isRevokingSession"
                                 class="btn btn--primary"
+                                @click="onChangePasswordClick"
                             >
                                 {{ t('messages.changePassword') }}
                             </button>
@@ -132,11 +132,11 @@
                         <div class="form-group">
                             <div class="form-check">
                                 <input
-                                    type="checkbox"
                                     v-model="twoFactor.enabled"
-                                    @change="onTwoFactorToggle"
                                     :disabled="isLoading || isEnabling2Fa || isDisabling2Fa || isRevokingSession"
                                     class="form-check-input"
+                                    type="checkbox"
+                                    @change="onTwoFactorToggle"
                                 >
                                 <label class="form-check-label">
                                     {{ t('fields.twoFactor') }}
@@ -146,41 +146,42 @@
 
                         <div v-if="twoFactor.enabled" class="twofactor-details">
                             <div class="form-group">
-            <label class="form-label">
-                {{ t('fields.twoFactor') }}: 
-                <span class="status-badge">
-                    {{ twoFactor.enabled 
-                        ? t('messages.2FAEnabled') + ' — ' + twoFactor.method 
-                        : t('messages.2FADisabled') 
-                    }}
+                                <label class="form-label">
+                                    {{ t('fields.twoFactor') }}:
+                                    <span class="status-badge">
+                    {{
+                                            twoFactor.enabled
+                                                ? t('messages.2FAEnabled') + ' — ' + twoFactor.method
+                                                : t('messages.2FADisabled')
+                                        }}
                 </span>
-            </label>
+                                </label>
                             </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="twofactor-phone">
-                        {{ twoFactor.method }}:
-                    </label>
-                    <div class="input-group">
-                        <span class="input-group-text">{{ twoFactor.phone ? twoFactor.phone : '—' }}</span>
-                    </div>
-                </div>
+                            <div class="form-group">
+                                <label class="form-label" for="twofactor-phone">
+                                    {{ twoFactor.method }}:
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">{{ twoFactor.phone ? twoFactor.phone : '—' }}</span>
+                                </div>
+                            </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="otp-input">
-                        Mã xác thực
-                    </label>
-                    <input
-                        id="otp-input"
-                        type="text"
-                        v-model="otp"
-                        @input="onOtpInput"
-                        :disabled="!isEnabling2Fa || isLoading"
-                        maxlength="6"
-                        class="form-input otp-input"
-                        :class="{ 'is-invalid': otpInvalid || otpExpired }"
-                        placeholder="_ _ _ _ _ _"
-                    >
+                            <div class="form-group">
+                                <label class="form-label" for="otp-input">
+                                    Mã xác thực
+                                </label>
+                                <input
+                                    id="otp-input"
+                                    v-model="otp"
+                                    :class="{ 'is-invalid': otpInvalid || otpExpired }"
+                                    :disabled="!isEnabling2Fa || isLoading"
+                                    class="form-input otp-input"
+                                    maxlength="6"
+                                    placeholder="_ _ _ _ _ _"
+                                    type="text"
+                                    @input="onOtpInput"
+                                >
                                 <div v-if="otpInvalid" class="invalid-feedback">
                                     {{ t('messages.otpInvalid') }}
                                 </div>
@@ -199,17 +200,17 @@
                                 </button>
                                 <button
                                     v-else
-                                    @click="onSendOtpClick"
                                     :disabled="!canSendOtp || isLoading || isEnabling2Fa"
                                     class="btn btn--action"
+                                    @click="onSendOtpClick"
                                 >
                                     {{ t('messages.enable2FA') }}
                                 </button>
                                 <button
                                     v-if="isEnabling2Fa"
-                                    @click="onVerifyOtpClick"
                                     :disabled="!canVerifyOtp || isLoading || isEnabling2Fa"
                                     class="btn btn--primary"
+                                    @click="onVerifyOtpClick"
                                 >
                                     {{ t('messages.verifyOtp') }}
                                 </button>
@@ -217,17 +218,17 @@
 
                             <div class="form-actions mt-3">
                                 <button
-                                    @click="onDisable2FaClick"
                                     :disabled="!canDisable2Fa || isLoading || isDisabling2Fa"
                                     class="btn btn--danger"
+                                    @click="onDisable2FaClick"
                                 >
                                     {{ t('messages.disable2FA') }}
                                 </button>
                                 <!-- Button for changing phone number - not implemented in this prototype -->
                                 <button
-                                    @click="onChangePhoneClick"
                                     :disabled="true"
                                     class="btn btn--outline"
+                                    @click="onChangePhoneClick"
                                 >
                                     {{ t('messages.changePhone') }}
                                 </button>
@@ -238,64 +239,66 @@
                     <!-- Sessions Section -->
                     <section class="section sessions-section">
                         <h3 class="section-title">{{ t('sections.activeSessions') }}</h3>
-                         <div v-if="sessions.length === 0" class="empty-state">
-                             <p>Chưa có phiên đăng nhập nào</p>
-                         </div>
+                        <div v-if="sessions.length === 0" class="empty-state">
+                            <p>Chưa có phiên đăng nhập nào</p>
+                        </div>
                         <div v-else class="sessions-table">
                             <table class="table">
                                 <thead>
-                                    <tr>
-                                        <th>{{ t('fields.device') }}</th>
-                                        <th>{{ t('fields.browser') }}</th>
-                                        <th>{{ t('fields.ip') }}</th>
-                                        <th>{{ t('fields.lastActive') }}</th>
-                                        <th class="text-end"></th>
-                                    </tr>
+                                <tr>
+                                    <th>{{ t('fields.device') }}</th>
+                                    <th>{{ t('fields.browser') }}</th>
+                                    <th>{{ t('fields.ip') }}</th>
+                                    <th>{{ t('fields.lastActive') }}</th>
+                                    <th class="text-end"></th>
+                                </tr>
                                 </thead>
                                 <tbody>
-                                    <tr
-                                        v-for="session in sessions"
-                                        :key="session.id"
-                                        class="session-row"
-                                    >
-                                        <td>{{ session.device }}</td>
-                                        <td>{{ session.browser }}</td>
-                                        <td>{{ session.ipAddress }}</td>
-                                        <td>
-                                            <span class="session-badge"
-                                                :class="{ 'current': session.isCurrent }"
+                                <tr
+                                    v-for="session in sessions"
+                                    :key="session.id"
+                                    class="session-row"
+                                >
+                                    <td>{{ session.device }}</td>
+                                    <td>{{ session.browser }}</td>
+                                    <td>{{ session.ipAddress }}</td>
+                                    <td>
+                                            <span :class="{ 'current': session.isCurrent }"
+                                                  class="session-badge"
                                             >
-                                                {{ session.isCurrent ? t('messages.currentSession') : formatTime(session.lastActiveAt) }}
+                                                {{
+                                                    session.isCurrent ? t('messages.currentSession') : formatTime(session.lastActiveAt)
+                                                }}
                                             </span>
-                                            <span class="session-date">
+                                        <span class="session-date">
                                                 {{ formatDate(session.lastActiveAt) }}
                                             </span>
-                                        </td>
-                                        <td class="text-end">
-                                            <button
-                                                v-if="!session.isCurrent"
-                                                @click="onRevokeSessionClick(session.id)"
-                                                :disabled="isLoading || isRevokingSession"
-                                                class="btn btn--sm btn--outline"
-                                            >
-                                                {{ t('messages.revokeSession') }}
-                                            </button>
-                                             <button
-                                                 v-if="session.isCurrent"
-                                                 class="btn btn--sm btn--outline"
-                                                 disabled
-                                             >
-                                                 Không thể thu hồi phiên hiện tại
-                                             </button>
-                                        </td>
-                                    </tr>
+                                    </td>
+                                    <td class="text-end">
+                                        <button
+                                            v-if="!session.isCurrent"
+                                            :disabled="isLoading || isRevokingSession"
+                                            class="btn btn--sm btn--outline"
+                                            @click="onRevokeSessionClick(session.id)"
+                                        >
+                                            {{ t('messages.revokeSession') }}
+                                        </button>
+                                        <button
+                                            v-if="session.isCurrent"
+                                            class="btn btn--sm btn--outline"
+                                            disabled
+                                        >
+                                            Không thể thu hồi phiên hiện tại
+                                        </button>
+                                    </td>
+                                </tr>
                                 </tbody>
                             </table>
                             <div class="table-actions mt-3">
                                 <button
-                                    @click="onRevokeAllSessionsClick"
                                     :disabled="sessions.length <= 1 || isLoading || isRevokingSession"
                                     class="btn btn--danger"
+                                    @click="onRevokeAllSessionsClick"
                                 >
                                     {{ t('messages.revokeAll') }}
                                 </button>
@@ -308,9 +311,9 @@
                         <h3 class="section-title">{{ t('sections.dangerZone') }}</h3>
                         <div class="form-group">
                             <button
-                                @click="onDeleteAccountClick"
                                 :disabled="isLoading"
                                 class="btn btn--danger"
+                                @click="onDeleteAccountClick"
                             >
                                 {{ t('messages.deleteAccount') }}
                             </button>
@@ -325,56 +328,52 @@
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    t,
-    // State and refs
-    state,
-    password,
-    twoFactor,
-    otp,
-    sessions,
-    errorMessage,
-    successMessage,
-    loadingSecurity,
-    loadingSessions,
-    // Computed
-    isLoading,
-    isLoaded,
-    isPasswordDirty,
-    isChangingPassword,
-    isPasswordChanged,
-    isEnabling2Fa,
-    isDisabling2Fa,
-    isRevokingSession,
-    hasError,
-    passwordMismatch,
-    weakPassword,
-    passwordReused,
-    currentPasswordWrong,
-    otpInvalid,
-    otpExpired,
     canChangePassword,
+    canDisable2Fa,
     canSendOtp,
     canVerifyOtp,
-    canDisable2Fa,
-    // Methods
-    initialize,
-    onCurrentPasswordChange,
-    onNewPasswordChange,
-    onConfirmPasswordChange,
-    onChangePasswordClick,
-    onTwoFactorToggle,
-    onSendOtpClick,
-    onOtpInput,
-    onVerifyOtpClick,
-    onDisable2FaClick,
-    onRevokeSessionClick,
-    onRevokeAllSessionsClick,
-    onDeleteAccountClick,
-    onChangePhoneClick,
-    onRetryClick,
-    // Formatters
+    currentPasswordWrong,
+    errorMessage,
     formatDate,
-    formatTime
+    formatTime,
+    hasError,
+    initialize,
+    isChangingPassword,
+    isDisabling2Fa,
+    isEnabling2Fa,
+    isLoaded,
+    isLoading,
+    isPasswordChanged,
+    isPasswordDirty,
+    isRevokingSession,
+    loadingSecurity,
+    loadingSessions,
+    onChangePasswordClick,
+    onChangePhoneClick,
+    onConfirmPasswordChange,
+    onCurrentPasswordChange,
+    onDeleteAccountClick,
+    onDisable2FaClick,
+    onNewPasswordChange,
+    onOtpInput,
+    onRetryClick,
+    onRevokeAllSessionsClick,
+    onRevokeSessionClick,
+    onSendOtpClick,
+    onTwoFactorToggle,
+    onVerifyOtpClick,
+    otp,
+    otpExpired,
+    otpInvalid,
+    password,
+    passwordMismatch,
+    passwordReused,
+    sessions,
+    state,
+    successMessage,
+    t,
+    twoFactor,
+    weakPassword
 } from './set001d.vm'
 
 // Use all imported items from './set001d.vm' to avoid "unused variable" warnings

@@ -111,7 +111,10 @@ export const i18n = {
         'PFL002A_89': 'Beta',
         'PFL002A_90': 'Sharpe',
         'PFL002A_91': 'Sụt giảm tối đa',
-        'PFL002A_92': 'Hiệu suất'
+        'PFL002A_92': 'Hiệu suất',
+        'PFL002A_93': 'Xác nhận xóa danh mục',
+        'PFL002A_94': 'không?',
+        'PFL002A_95': 'Bạn có chắc muốn xóa danh mục'
     },
     en: {
         'PFL002A_1': 'Portfolio Detail',
@@ -205,7 +208,10 @@ export const i18n = {
         'PFL002A_89': 'Beta',
         'PFL002A_90': 'Sharpe',
         'PFL002A_91': 'Max Drawdown',
-        'PFL002A_92': 'Performance'
+        'PFL002A_92': 'Performance',
+        'PFL002A_93': 'Confirm Delete Portfolio',
+        'PFL002A_94': '?',
+        'PFL002A_95': 'Are you sure you want to delete portfolio'
     }
 }
 
@@ -215,6 +221,21 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
+export type PortfolioStatus = 'ACTIVE' | 'INACTIVE' | 'ARCHIVED'
+export type Currency = 'VND' | 'USD'
+export type Mode = 'CREATE' | 'EDIT'
+export type ScreenState =
+    'INITIAL'
+    | 'LOADING'
+    | 'LOADED'
+    | 'DIRTY'
+    | 'SAVING'
+    | 'SAVED'
+    | 'DEPOSITING'
+    | 'WITHDRAWING'
+    | 'CLOSED'
+    | 'ERROR'
+
 // ============================================================
 // LAYER 2: DOMAIN DATA SOURCE (MOCK)
 // ============================================================
@@ -222,6 +243,7 @@ export interface PortfolioDetail {
     id: string
     name: string
     currency: string
+    status: PortfolioStatus
     totalValue: number
     totalCost: number
     totalGain: number
@@ -322,7 +344,8 @@ const DomainDataSource = {
         ytdProfit: 11370000000,
         ytdPct: 8.2,
         cashBalance: 57150000000,
-        positionCount: 5
+        positionCount: 5,
+        status: 'ACTIVE'
     } as PortfolioDetail,
     positions: [
         {
@@ -474,6 +497,25 @@ export const allocation = computed<AllocationItem[]>(() => DomainDataSource.allo
 export const sectorTargets = computed<SectorTarget[]>(() => DomainDataSource.sectorTargets)
 export const rebalance = computed<RebalanceData>(() => DomainDataSource.rebalance)
 
+// Mutable working copies for interactive actions (edit/delete/add position)
+const _portfolio = ref<PortfolioDetail>(DomainDataSource.portfolio)
+const _positions = ref<Position[]>([...DomainDataSource.positions])
+
+export const livePortfolio = computed<PortfolioDetail>(() => _portfolio.value)
+export const livePositions = computed<Position[]>(() => _positions.value)
+
+export function updatePortfolio(patch: Partial<PortfolioDetail>) {
+    _portfolio.value = {..._portfolio.value, ...patch}
+}
+
+export function addPosition(pos: Position) {
+    _positions.value = [..._positions.value, pos]
+}
+
+export function deletePosition(symbol: string) {
+    _positions.value = _positions.value.filter(p => p.symbol !== symbol)
+}
+
 // ============================================================
 // LAYER 3: SCREEN STATE & ACTIONS
 // ============================================================
@@ -538,20 +580,100 @@ export function runRebalance() {
     }, 900)
 }
 
-export function openAddPosition() {
-    console.log('[Mock] Add position modal')
-}
+// ============================================================
+// INTERACTIVE ACTIONS (replacing MOCK handlers)
+// ============================================================
+export const editModalOpen = ref(false)
+export const deleteConfirmOpen = ref(false)
+export const addPositionModalOpen = ref(false)
+export const positionToDelete = ref<Position | null>(null)
+export const editingName = ref('')
+export const toast = ref<{ message: string; type: 'success' | 'error' } | null>(null)
 
-export function openClosePosition(pos: Position) {
-    console.log('[Mock] Close position:', pos.symbol)
+export function showToast(message: string, type: 'success' | 'error' = 'success') {
+    toast.value = {message, type}
+    setTimeout(() => {
+        toast.value = null
+    }, 4000)
 }
 
 export function openEditPortfolio() {
-    console.log('[Mock] Edit portfolio')
+    editingName.value = livePortfolio.value.name
+    editModalOpen.value = true
+}
+
+export function closeEditPortfolio() {
+    editModalOpen.value = false
+    editingName.value = ''
+}
+
+export function saveEditPortfolio() {
+    if (!editingName.value.trim()) {
+        showToast('Tên danh mục là bắt buộc', 'error')
+        return
+    }
+    updatePortfolio({name: editingName.value.trim()})
+    closeEditPortfolio()
+    showToast(t('PFL002A_29'), 'success')
 }
 
 export function openDeletePortfolio() {
-    console.log('[Mock] Delete portfolio confirm')
+    deleteConfirmOpen.value = true
+}
+
+export function closeDeleteConfirm() {
+    deleteConfirmOpen.value = false
+    positionToDelete.value = null
+}
+
+export function confirmDeletePortfolio() {
+    updatePortfolio({status: 'INACTIVE'})
+    closeDeleteConfirm()
+    showToast(t('PFL002A_27'), 'success')
+}
+
+export function openAddPosition() {
+    addPositionModalOpen.value = true
+}
+
+export function closeAddPositionModal() {
+    addPositionModalOpen.value = false
+}
+
+export function saveAddPosition(symbol: string, name: string, quantity: number, avgCost: number, currentPrice: number, sector: string) {
+    if (!symbol?.trim() || !name?.trim() || quantity <= 0) {
+        showToast('Dữ liệu vị thế không hợp lệ', 'error')
+        return
+    }
+    const pos: Position = {
+        symbol: symbol.trim().toUpperCase(),
+        name: name.trim(),
+        quantity,
+        avgCost,
+        currentPrice,
+        marketValue: quantity * currentPrice,
+        unrealizedGain: 0,
+        weight: 0,
+        dayPct: 0,
+        sector
+    }
+    addPosition(pos)
+    closeAddPositionModal()
+    showToast('Đã thêm vị thế', 'success')
+}
+
+// openClosePosition now means DELETE position (per SPEC §6 action on record)
+export function openClosePosition(pos: Position) {
+    positionToDelete.value = pos
+    deleteConfirmOpen.value = true
+}
+
+export function confirmDeletePosition() {
+    if (positionToDelete.value) {
+        deletePosition(positionToDelete.value.symbol)
+        showToast('Đã xóa vị thế ' + positionToDelete.value.symbol, 'success')
+    }
+    closeDeleteConfirm()
 }
 
 // ============================================================

@@ -110,7 +110,9 @@
     white-space: nowrap;
 }
 
-.text-right { text-align: right; }
+.text-right {
+    text-align: right;
+}
 
 .sticky-col {
     position: sticky;
@@ -168,7 +170,9 @@
     gap: 0.75rem;
 }
 
-.info-row:last-child { border-bottom: 0; }
+.info-row:last-child {
+    border-bottom: 0;
+}
 
 .info-label {
     flex: 0 0 140px;
@@ -200,7 +204,9 @@
     color: #6b7280;
 }
 
-.state-error { color: #dc2626; }
+.state-error {
+    color: #dc2626;
+}
 
 /* Buttons */
 .btn {

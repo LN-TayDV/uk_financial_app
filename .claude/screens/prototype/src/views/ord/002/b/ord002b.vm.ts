@@ -1,5 +1,5 @@
 import {currentLang} from '@/composables/useLanguage'
-import {searchableStocksMock, type SearchableStock} from '@/mocks/securities/searchable'
+import {type SearchableStock, searchableStocksMock} from '@/mocks/securities/searchable'
 
 /**
  * ORD002B ViewModel — Tạo lệnh (Order Create Form)

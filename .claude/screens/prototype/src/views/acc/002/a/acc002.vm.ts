@@ -15,7 +15,7 @@
  * Zone: Z-CMD + Z-SUB + Z-WORK + Z-AUX
  */
 
-import {ref, computed} from 'vue'
+import {computed, ref} from 'vue'
 import {currentLang, setLanguage} from '@/composables/useLanguage'
 
 // ============================================================
@@ -342,7 +342,7 @@ export function setTab(tab: Tab) {
 
 export function applyFilter() {
     // re-trigger computed via filter change
-    filter.value = { ...filter.value }
+    filter.value = {...filter.value}
 }
 
 export function clearFilter() {

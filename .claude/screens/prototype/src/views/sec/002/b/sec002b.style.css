@@ -31,8 +31,15 @@
     color: #1f2937;
 }
 
-.change--up { color: #16a34a; font-weight: 600; }
-.change--down { color: #dc2626; font-weight: 600; }
+.change--up {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.change--down {
+    color: #dc2626;
+    font-weight: 600;
+}
 
 .card {
     background: #fff;
@@ -160,7 +167,9 @@
     gap: 0.5rem;
 }
 
-.tooltip-row span:first-child { color: #9ca3af; }
+.tooltip-row span:first-child {
+    color: #9ca3af;
+}
 
 .chart-meta {
     display: flex;
@@ -170,7 +179,9 @@
     flex-wrap: wrap;
 }
 
-.meta-item strong { color: #1f2937; }
+.meta-item strong {
+    color: #1f2937;
+}
 
 .state-loading,
 .state-error,
@@ -180,7 +191,9 @@
     color: #6b7280;
 }
 
-.state-error { color: #dc2626; }
+.state-error {
+    color: #dc2626;
+}
 
 .btn {
     padding: 0.4rem 0.8rem;

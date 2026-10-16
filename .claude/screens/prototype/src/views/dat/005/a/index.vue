@@ -9,8 +9,8 @@
                         <button
                             v-for="tab in tabs"
                             :key="tab.value"
-                            class="tab"
                             :class="{ 'tab--active': activeTab === tab.value }"
+                            class="tab"
                             @click="setTab(tab.value)"
                         >
                             {{ tab.label }}
@@ -67,31 +67,31 @@
                     </div>
                     <table v-else class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('DAT005_7') }}</th>
-                                <th>{{ t('DAT005_8') }}</th>
-                                <th>{{ t('DAT005_9') }}</th>
-                                <th class="text-right">{{ t('DAT005_10') }}</th>
-                                <th class="text-right">{{ t('DAT005_11') }}</th>
-                                <th>{{ t('DAT005_12') }}</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('DAT005_7') }}</th>
+                            <th>{{ t('DAT005_8') }}</th>
+                            <th>{{ t('DAT005_9') }}</th>
+                            <th class="text-right">{{ t('DAT005_10') }}</th>
+                            <th class="text-right">{{ t('DAT005_11') }}</th>
+                            <th>{{ t('DAT005_12') }}</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="loan in loans" :key="loan.loanId">
-                                <td><code>{{ loan.loanId }}</code></td>
-                                <td>{{ loan.bankName }}</td>
-                                <td>{{ formatDate(loan.dueDate) }}</td>
-                                <td class="text-right">{{ formatVND(loan.principal) }}</td>
-                                <td class="text-right">{{ formatVND(loan.interest) }}</td>
-                                <td>
-                                    <button
-                                        :class="'badge badge--' + statusColor(loan.status) + ' badge--clickable'"
-                                        @click="toggleLoanPaid(loan)"
-                                    >
-                                        {{ loan.status }}
-                                    </button>
-                                </td>
-                            </tr>
+                        <tr v-for="loan in loans" :key="loan.loanId">
+                            <td><code>{{ loan.loanId }}</code></td>
+                            <td>{{ loan.bankName }}</td>
+                            <td>{{ formatDate(loan.dueDate) }}</td>
+                            <td class="text-right">{{ formatVND(loan.principal) }}</td>
+                            <td class="text-right">{{ formatVND(loan.interest) }}</td>
+                            <td>
+                                <button
+                                    :class="'badge badge--' + statusColor(loan.status) + ' badge--clickable'"
+                                    @click="toggleLoanPaid(loan)"
+                                >
+                                    {{ loan.status }}
+                                </button>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -102,29 +102,29 @@
                     </div>
                     <table v-else class="data-table">
                         <thead>
-                            <tr>
-                                <th>{{ t('DAT005_13') }}</th>
-                                <th class="text-right">{{ t('DAT005_14') }}</th>
-                                <th class="text-right">{{ t('DAT005_15') }}</th>
-                                <th>{{ t('DAT005_17') }}</th>
-                                <th>{{ t('DAT005_16') }}</th>
-                            </tr>
+                        <tr>
+                            <th>{{ t('DAT005_13') }}</th>
+                            <th class="text-right">{{ t('DAT005_14') }}</th>
+                            <th class="text-right">{{ t('DAT005_15') }}</th>
+                            <th>{{ t('DAT005_17') }}</th>
+                            <th>{{ t('DAT005_16') }}</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="item in recurring" :key="item.name">
-                                <td>{{ item.name }}</td>
-                                <td class="text-right">{{ formatVND(item.amount) }}</td>
-                                <td class="text-right">{{ item.dayOfMonth }}</td>
-                                <td>VND</td>
-                                <td>
-                                    <button
-                                        :class="'badge badge--' + activeColor(item.active) + ' badge--clickable'"
-                                        @click="toggleRecurringActive(item)"
-                                    >
-                                        {{ item.active ? 'BẬT' : 'TẮT' }}
-                                    </button>
-                                </td>
-                            </tr>
+                        <tr v-for="item in recurring" :key="item.name">
+                            <td>{{ item.name }}</td>
+                            <td class="text-right">{{ formatVND(item.amount) }}</td>
+                            <td class="text-right">{{ item.dayOfMonth }}</td>
+                            <td>VND</td>
+                            <td>
+                                <button
+                                    :class="'badge badge--' + activeColor(item.active) + ' badge--clickable'"
+                                    @click="toggleRecurringActive(item)"
+                                >
+                                    {{ item.active ? 'BẬT' : 'TẮT' }}
+                                </button>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -139,12 +139,14 @@
                             class="bar-col"
                         >
                             <div
-                                class="bar"
                                 :style="{ height: ((w.totalChiChan / maxBarHeight) * 160) + 'px' }"
                                 :title="formatVND(w.totalChiChan)"
+                                class="bar"
                             >
-                                <div class="bar__seg bar__seg--vay" :style="{height: ((w.tuVay / w.totalChiChan) * 100) + '%'}"></div>
-                                <div class="bar__seg bar__seg--rec" :style="{height: ((w.tuDinhKy / w.totalChiChan) * 100) + '%'}"></div>
+                                <div :style="{height: ((w.tuVay / w.totalChiChan) * 100) + '%'}"
+                                     class="bar__seg bar__seg--vay"></div>
+                                <div :style="{height: ((w.tuDinhKy / w.totalChiChan) * 100) + '%'}"
+                                     class="bar__seg bar__seg--rec"></div>
                             </div>
                             <div class="bar-label">{{ w.week.split(' ')[0] }}</div>
                         </div>
@@ -170,15 +172,15 @@
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
+    activeColor,
     activeTab,
     addRow,
-    activeColor,
     downloadTemplate,
     formatDate,
     formatVND,
     importFile,
-    loans,
     loadData,
+    loans,
     maxBarHeight,
     preview13w,
     publishDraft,
@@ -200,7 +202,9 @@ const tabs = [
     {value: 'RECURRING' as const, label: 'Chi định kỳ'},
 ]
 
-onMounted(() => { loadData() })
+onMounted(() => {
+    loadData()
+})
 </script>
 
 <style scoped src="./dat005.style.css"></style>

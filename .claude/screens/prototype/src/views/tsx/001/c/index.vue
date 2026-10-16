@@ -3,7 +3,7 @@
         <div class="tsx001c">
 
             <!-- Z-CMD: Configuration form -->
-            <div class="card form-card" v-if="job && screenState !== 'COMPLETED'">
+            <div v-if="job && screenState !== 'COMPLETED'" class="card form-card">
                 <!-- Format radios -->
                 <div class="form-row">
                     <label class="form-label">{{ t('TSX001C_1') }}:</label>
@@ -11,13 +11,13 @@
                         <label
                             v-for="f in formatOptions"
                             :key="f.value"
-                            class="radio-chip"
                             :class="{ 'radio-chip--active': job.format === f.value }"
+                            class="radio-chip"
                         >
                             <input
-                                type="radio"
-                                :value="f.value"
                                 :checked="job.format === f.value"
+                                :value="f.value"
+                                type="radio"
                                 @change="setFormat(f.value)"
                             />
                             {{ f.label }}
@@ -30,26 +30,26 @@
                     <div class="form-group">
                         <label class="form-label">{{ t('TSX001C_2') }}:</label>
                         <input
-                            type="date"
-                            class="form-input"
                             :value="job.range.startDate || ''"
+                            class="form-input"
+                            type="date"
                             @change="setRange('startDate', ($event.target as HTMLInputElement).value)"
                         />
                     </div>
                     <div class="form-group">
                         <label class="form-label">{{ t('TSX001C_3') }}:</label>
                         <input
-                            type="date"
-                            class="form-input"
                             :value="job.range.endDate || ''"
+                            class="form-input"
+                            type="date"
                             @change="setRange('endDate', ($event.target as HTMLInputElement).value)"
                         />
                     </div>
                     <div class="form-group">
                         <label class="form-label">Loại kỳ:</label>
                         <select
-                            class="form-input"
                             :value="job.range.periodType"
+                            class="form-input"
                             @change="setPeriodType(($event.target as HTMLSelectElement).value as any)"
                         >
                             <option v-for="p in periodOptions" :key="p.value" :value="p.value">{{ p.label }}</option>
@@ -61,19 +61,20 @@
                 <div class="form-row">
                     <label class="form-label">{{ t('TSX001C_4') }} ({{ visibleColumnCount }}):</label>
                     <div class="checkbox-group">
-                        <label class="checkbox-chip" @click.prevent="toggleAllColumns(visibleColumnCount !== job.columns.length)">
-                            <input type="checkbox" :checked="visibleColumnCount === job.columns.length" />
+                        <label class="checkbox-chip"
+                               @click.prevent="toggleAllColumns(visibleColumnCount !== job.columns.length)">
+                            <input :checked="visibleColumnCount === job.columns.length" type="checkbox"/>
                             Chọn tất cả
                         </label>
                         <label
                             v-for="col in job.columns"
                             :key="col.columnId"
-                            class="checkbox-chip"
                             :class="{ 'checkbox-chip--active': col.visible }"
+                            class="checkbox-chip"
                         >
                             <input
-                                type="checkbox"
                                 :checked="col.visible"
+                                type="checkbox"
                                 @change="toggleColumn(col.columnId)"
                             />
                             {{ col.label }}
@@ -85,10 +86,10 @@
                 <div class="form-row">
                     <label class="form-label">{{ t('TSX001C_5') }}:</label>
                     <input
-                        type="text"
-                        class="form-input"
                         :value="job.filename"
+                        class="form-input"
                         maxlength="128"
+                        type="text"
                         @input="setFilename(($event.target as HTMLInputElement).value)"
                     />
                     <span class="form-hint">Pattern: {prefix}_{metric}_{date}.{ext}</span>
@@ -105,20 +106,21 @@
                         {{ t('TSX001C_8') }} {{ job.progress }}%
                     </div>
                     <div class="progress-bar__track">
-                        <div class="progress-bar__fill" :style="{ width: job.progress + '%' }"></div>
+                        <div :style="{ width: job.progress + '%' }" class="progress-bar__fill"></div>
                     </div>
                 </div>
 
                 <!-- Commands -->
                 <div class="dlg__cmd">
                     <button
-                        class="btn btn--outline"
                         :disabled="screenState === 'EXPORTING'"
+                        class="btn btn--outline"
                         @click="cancelExport"
-                    >{{ t('TSX001C_7') }}</button>
+                    >{{ t('TSX001C_7') }}
+                    </button>
                     <button
-                        class="btn btn--primary"
                         :disabled="!canExport"
+                        class="btn btn--primary"
                         @click="startExport"
                     >
                         {{ screenState === 'EXPORTING' ? t('TSX001C_8') : t('TSX001C_6') }}
@@ -136,7 +138,9 @@
                     <div class="completion-file">
                         <span class="file-icon">📄</span>
                         <span class="file-name">{{ job.filename }}</span>
-                        <span class="file-meta">— {{ job.rowCount }} bản ghi — {{ formatSize(job.fileSize || 0) }} — Hết hạn: {{ formatExpiry(job.expiresAt!) }}</span>
+                        <span class="file-meta">— {{ job.rowCount }} bản ghi — {{ formatSize(job.fileSize || 0) }} — Hết hạn: {{
+                                formatExpiry(job.expiresAt!)
+                            }}</span>
                     </div>
                     <div class="completion-actions">
                         <button class="btn btn--primary" @click="downloadFile">{{ t('TSX001C_10') }}</button>
@@ -164,8 +168,8 @@
 import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    canExport,
     cancelExport,
+    canExport,
     closeCompletion,
     downloadFile,
     formatExpiry,
@@ -188,7 +192,9 @@ import {
     visibleColumnCount
 } from './tsx001c.vm'
 
-onMounted(() => { initJob() })
+onMounted(() => {
+    initJob()
+})
 </script>
 
 <style scoped src="./tsx001c.style.css"></style>

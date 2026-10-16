@@ -125,7 +125,8 @@ export function t(key: string): string {
     return langData?.[key] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {}
+export function setLang(_lang: 'vi' | 'en') {
+}
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES
@@ -253,11 +254,17 @@ const notificationLabel = (key: string): string => {
 
 const notificationDesc = (key: string): string => {
     const map: Record<string, string> = {
-        emailOrder: 'orderDesc', emailDividend: 'dividendDesc',
-        emailWeeklyReport: 'weeklyReportDesc', emailMonthlyReport: 'monthlyReportDesc', emailPromotions: 'promotionsDesc',
-        pushOrder: 'orderDesc', pushDividend: 'dividendDesc',
-        pushPriceAlert: 'priceAlertDesc', pushNews: 'newsDesc',
-        smsOtp: 'otpDesc', smsSecurity: 'securityDesc'
+        emailOrder: 'orderDesc',
+        emailDividend: 'dividendDesc',
+        emailWeeklyReport: 'weeklyReportDesc',
+        emailMonthlyReport: 'monthlyReportDesc',
+        emailPromotions: 'promotionsDesc',
+        pushOrder: 'orderDesc',
+        pushDividend: 'dividendDesc',
+        pushPriceAlert: 'priceAlertDesc',
+        pushNews: 'newsDesc',
+        smsOtp: 'otpDesc',
+        smsSecurity: 'securityDesc'
     }
     const descKey = map[key]
     if (!descKey) return ''
@@ -294,7 +301,9 @@ async function toggle(key: keyof Omit<NotificationPreferencesDTO, 'userId' | 'up
         prefs.value = updated
         lastToggledKey.value = key
         screenState.value = 'LOADED'
-        setTimeout(() => { lastToggledKey.value = null }, 1500)
+        setTimeout(() => {
+            lastToggledKey.value = null
+        }, 1500)
     } catch (_e) {
         screenState.value = 'ERROR'
         errorMessage.value = (i18n[currentLang.value].messages.error as string)
@@ -308,7 +317,9 @@ async function restoreDefaults() {
         prefs.value = updated
         lastToggledKey.value = 'defaults'
         screenState.value = 'LOADED'
-        setTimeout(() => { lastToggledKey.value = null }, 1500)
+        setTimeout(() => {
+            lastToggledKey.value = null
+        }, 1500)
     } catch (_e) {
         screenState.value = 'ERROR'
         errorMessage.value = (i18n[currentLang.value].messages.error as string)

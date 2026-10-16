@@ -8,7 +8,7 @@
  *  - Easy stubbing in tests
  */
 
-import {useRouter, useRoute} from 'vue-router'
+import {useRoute, useRouter} from 'vue-router'
 
 export function useNavigation() {
     const router = useRouter()

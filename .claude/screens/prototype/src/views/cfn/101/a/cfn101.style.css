@@ -31,6 +31,7 @@
     font-size: 13px;
     font-weight: 500;
 }
+
 .cfn101 .banner--warning {
     background: #fef3c7;
     border: 1px solid #f59e0b;
@@ -45,7 +46,10 @@
     color: var(--cfn-text-muted);
     font-size: 14px;
 }
-.cfn101 .state-error { color: var(--cfn-danger); }
+
+.cfn101 .state-error {
+    color: var(--cfn-danger);
+}
 
 /* ---- Cards ---- */
 .cfn101 .card {
@@ -119,19 +123,23 @@
     transition: border-color 0.15s;
     width: 160px;
 }
+
 .cfn101 .form-input:focus {
     outline: none;
     border-color: var(--cfn-primary);
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
+
 .cfn101 .form-input--readonly {
     background: #f1f5f9;
     color: var(--cfn-text-muted);
     cursor: not-allowed;
 }
+
 .cfn101 .form-input--error {
     border-color: var(--cfn-danger);
 }
+
 .cfn101 .form-input--warning {
     border-color: var(--cfn-warning);
     background: #fffbeb;
@@ -168,7 +176,10 @@
     padding: 10px 0;
     border-bottom: 1px solid var(--cfn-border);
 }
-.cfn101 .result-row:last-child { border-bottom: none; }
+
+.cfn101 .result-row:last-child {
+    border-bottom: none;
+}
 
 .cfn101 .result-row__label {
     font-size: 13px;
@@ -230,10 +241,12 @@
     padding: 2px 6px;
     border-radius: 10px;
 }
+
 .cfn101 .source-badge--damodaran {
     color: #065f46;
     background: #d1fae5;
 }
+
 .cfn101 .source-badge--sys {
     color: #1e40af;
     background: #dbeafe;
@@ -277,22 +290,27 @@
     font-family: inherit;
     white-space: nowrap;
 }
+
 .cfn101 .btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
 .cfn101 .btn--primary {
     background: var(--cfn-primary);
     color: #fff;
 }
+
 .cfn101 .btn--primary:hover:not(:disabled) {
     background: #1d4ed8;
 }
+
 .cfn101 .btn--outline {
     background: transparent;
     border-color: var(--cfn-border);
     color: var(--cfn-text);
 }
+
 .cfn101 .btn--outline:hover:not(:disabled) {
     background: #f1f5f9;
 }
@@ -310,10 +328,22 @@
     color: #fff;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
-.cfn101 .toast--success { background: var(--cfn-success); }
-.cfn101 .toast--error   { background: var(--cfn-danger); }
+
+.cfn101 .toast--success {
+    background: var(--cfn-success);
+}
+
+.cfn101 .toast--error {
+    background: var(--cfn-danger);
+}
 
 @keyframes slideIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

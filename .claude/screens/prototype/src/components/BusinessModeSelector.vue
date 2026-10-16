@@ -6,13 +6,13 @@
 <template>
     <div class="mode-selector">
         <button
-            class="mode-btn"
-            :class="{ 'mode-btn--active': store.currentMode === 'INVESTMENT' }"
             :aria-pressed="store.currentMode === 'INVESTMENT'"
+            :class="{ 'mode-btn--active': store.currentMode === 'INVESTMENT' }"
+            class="mode-btn"
             type="button"
             @click="switchTo('INVESTMENT')"
         >
-            <span class="mode-btn__icon" aria-hidden="true">📈</span>
+            <span aria-hidden="true" class="mode-btn__icon">📈</span>
             <span class="mode-btn__label">
         <span class="mode-btn__title">{{ t('MODE_INVESTMENT') }}</span>
                 <span class="mode-btn__sub">{{ t('MODE_INVESTMENT_SUB') }}</span>
@@ -20,13 +20,13 @@
         </button>
 
         <button
-            class="mode-btn"
-            :class="{ 'mode-btn--active': store.currentMode === 'CORPORATE' }"
             :aria-pressed="store.currentMode === 'CORPORATE'"
+            :class="{ 'mode-btn--active': store.currentMode === 'CORPORATE' }"
+            class="mode-btn"
             type="button"
             @click="switchTo('CORPORATE')"
         >
-            <span class="mode-btn__icon" aria-hidden="true">🏢</span>
+            <span aria-hidden="true" class="mode-btn__icon">🏢</span>
             <span class="mode-btn__label">
         <span class="mode-btn__title">{{ t('MODE_CORPORATE') }}</span>
                 <span class="mode-btn__sub">{{ t('MODE_CORPORATE_SUB') }}</span>
@@ -36,7 +36,7 @@
 </template>
 
 <script lang="ts" setup>
-import {useBusinessModeStore, type BusinessMode} from '@/store/businessMode'
+import {type BusinessMode, useBusinessModeStore} from '@/store/businessMode'
 import {useI18n} from '@/composables/useI18n'
 
 const store = useBusinessModeStore()

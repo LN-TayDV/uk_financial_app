@@ -4,7 +4,7 @@ import {currentLang} from './useLanguage'
 // Screen title mapping - Vietnamese and English.
 // This is the single source of truth for the browser tab (document.title) and
 // for any screen that does not pass its own business title to ScreenTemplate.
-const screenTitles: Record<string, {vi: string; en: string}> = {
+const screenTitles: Record<string, { vi: string; en: string }> = {
     // HOM
     'HOM001A': {vi: 'Trung tâm Ra quyết định Tài chính', en: 'Financial Decision Center'},
 
