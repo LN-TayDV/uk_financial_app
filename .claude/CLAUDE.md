@@ -35,16 +35,30 @@ skills. The **active set** per `governance/fn-router.md` §1 and
 
 | Skill | Use when |
 |---|---|
+| `kilo-run` | **Entry point chính**. Tự sửa prototype liên tục cho đến khi đạt chuẩn tài chính. |
 | `uk-design` | UI/UX, screen architecture, layout, component, responsive, implementation, QA |
-| `investment-architecture` | Domain, entity, data model, formula, analytics, API contract |
+| `uk-business` | Domain, entity, data model, formula, analytics, API contract, business analyst SoT |
+| `uk-review` | Audit, review, verification, regression, checklist §36A/B/D |
 
-Other skills in `.claude/skills/` (step-1…step-3, step-6, uk-business,
-uk-classify, uk-code-vue-domain, uk-code-vue-screen, uk-code-i18n,
-uk-damodaran, uk-doc, uk-research, uk-review) exist for the legacy
-workflow pipeline AND the new active set (status confirmed by
-diagnostic + Batches 1-5 of the Phase I skill-restructuring plan).
-See `INDEX.md` §2 for current domain/status columns. Use with care
-if a skill is marked `SUPERSEDED` (uk-research, uk-domain).
+Các skill hỗ trợ (theo nhóm chức năng):
+
+**Research & Domain:**
+- `step-1` — Research & Domain Knowledge Discovery
+- `uk-damodaran` — Phân tích Damodaran Excel → DDD domain model
+- `uk-doc` — Documentation researcher & curator
+
+**SPEC & Screen Design:**
+- `step-2` — Domain Design (Source of Truth)
+- `step-3` — SPEC.md authoring + validation
+
+**Code & Implementation:**
+- `uk-code` — Vue/TS domain layer + screen scaffolding
+- `uk-code-i18n` — i18n bundle (vi.json + en.json) maintenance
+
+**Utility:**
+- `uk-classify` — Phân loại screen, feature, task
+
+Archived skills (`.claude/archive/skills/`): `investment-architecture`, `step-6`, `uk-code-vue-domain`, `uk-code-vue-screen`, `uk-research` — đã được hợp nhất vào các skill ở trên.
 
 ---
 

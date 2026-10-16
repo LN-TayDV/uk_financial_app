@@ -32,22 +32,23 @@
 
 | Skill | Domain | Status | Auto-load? |
 |---|---|---|---|
+| [`skills/kilo-run/SKILL.md`](skills/kilo-run/SKILL.md) | SHARED | ACTIVE | Yes (**entry point chính**) |
 | [`skills/uk-design/SKILL.md`](skills/uk-design/SKILL.md) | SHARED | ACTIVE | Yes |
-| [`skills/investment-architecture/SKILL.md`](skills/investment-architecture/SKILL.md) | SHARED | ACTIVE | Yes |
+| [`skills/investment-architecture/SKILL.md`](skills/investment-architecture/SKILL.md) | SHARED | ACTIVE | Yes (Lane A authority — business architecture) |
 | [`skills/uk-classify/SKILL.md`](skills/uk-classify/SKILL.md) | SHARED | ACTIVE | Yes (new — Batch 2) |
 | [`skills/uk-business/SKILL.md`](skills/uk-business/SKILL.md) | SHARED | ACTIVE | Yes |
 | [`skills/uk-review/SKILL.md`](skills/uk-review/SKILL.md) | SHARED | ACTIVE | Yes |
-| [`skills/uk-code/SKILL.md`](skills/uk-code/SKILL.md) | SHARED | ACTIVE | Yes |
-| [`skills/uk-code-vue-domain/SKILL.md`](skills/uk-code-vue-domain/SKILL.md) | SHARED | ACTIVE | Yes |
-| [`skills/uk-code-vue-screen/SKILL.md`](skills/uk-code-vue-screen/SKILL.md) | SHARED | ACTIVE | Yes (rename pending Batch 4) |
+| [`skills/uk-code/SKILL.md`](skills/uk-code/SKILL.md) | SHARED | ACTIVE | Yes (absorbs uk-code-vue-domain + uk-code-vue-screen) |
 | [`skills/uk-code-i18n/SKILL.md`](skills/uk-code-i18n/SKILL.md) | SHARED | ACTIVE | Yes |
 | [`skills/uk-doc/SKILL.md`](skills/uk-doc/SKILL.md) | SHARED | ACTIVE | Yes |
-| [`skills/uk-research/SKILL.md`](skills/uk-research/SKILL.md) | SHARED | ACTIVE | Yes |
 | [`skills/uk-damodaran/SKILL.md`](skills/uk-damodaran/SKILL.md) | **INVESTMENT** | ACTIVE | Yes |
-| `skills/step-1/` … `skills/step-3/`, `skills/step-6/` | SHARED | ACTIVE / POINTER / WIP | Yes (legacy Step 1→6 pipeline) |
+| `skills/step-1/` … `skills/step-3/` | SHARED | ACTIVE | Yes (legacy Step 1→3 pipeline) |
+| ~~`skills/uk-code-vue-domain/`~~ | — | **ARCHIVED 2026-10-15** → `archive/skills/uk-code-vue-domain/` | No (merged into `uk-code`) |
+| ~~`skills/uk-code-vue-screen/`~~ | — | **ARCHIVED 2026-10-15** → `archive/skills/uk-code-vue-screen/` | No (merged into `uk-code`) |
+| ~~`skills/uk-research/`~~ | — | **ARCHIVED 2026-10-15** → `archive/skills/uk-research/` | No (functionality merged into `step-1`) |
+| ~~`skills/step-6/`~~ | — | **ARCHIVED 2026-10-15** → `archive/skills/step-6/` | No (functionality moved to `uk-review`) |
 | ~~`skills/step-4/`~~ | — | **ARCHIVED 2026-10-14** → `archive/skills-superseded/step-4/` | No (functionality moved to `uk-review`) |
 | ~~`skills/uk-domain/`~~ | — | **SUPERSEDED 2026-10-14** → `archive/skills-superseded/uk-domain/` | No (functionality merged into `uk-business`) |
-| `skills/uk-research/SKILL.md` | SHARED | **SUPERSEDED** by `step-1` (kept as entrypoint name only) | Yes (legacy) |
 
 ---
 
@@ -86,10 +87,11 @@
 |---|---|---|
 | DDD knowledge/reference | `archive/docs/ddd/reference/` | — |
 | DDD decisions (HOW-TO-DECIDE) | `archive/docs/ddd/DDD-DECISION-FRAMEWORK.md` | — |
-| Investment domain architecture | `investment-architecture` | `skills/investment-architecture/SKILL.md` |
+| Investment domain architecture | `investment-architecture` (Lane A authority) | `skills/investment-architecture/SKILL.md` |
 | Domain design artifacts | `uk-business` (sole canonical; uk-domain SUPERSEDED 2026-10-14) | `skills/uk-business/SKILL.md` |
-| Implementation (code scaffolding) | `uk-code-vue-domain` / `uk-code-vue-screen` / `uk-code-i18n` | `skills/uk-*/SKILL.md` (legacy) |
+| Implementation (code scaffolding) | `uk-code` / `uk-code-i18n` | `skills/uk-code/SKILL.md` (uk-code-vue-* merged 2026-10-15) |
 | Screen/UI design & implementation | `uk-design` | `skills/uk-design/SKILL.md` |
+| Continuous improvement orchestrator | `kilo-run` | `skills/kilo-run/SKILL.md` |
 | Financial formulas (numbers) | `fn-formula.md` (skill) | `governance/fn-formula.md` |
 | UI law (Lane C) | `LAW.md` | `governance/LAW.md` |
 | UI rules (outside LAW) | `uk-design/RULES.md` (does not exist; superseded by `LAW.md` per `LAW.md` §1) | — |

@@ -228,7 +228,6 @@ import {
     closeModal,
     confirmDeposit,
     copyToClipboard,
-    _errors,
     fieldError,
     formatDateTime,
     formatVND,

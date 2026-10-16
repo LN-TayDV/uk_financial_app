@@ -38,11 +38,9 @@
 <script lang="ts" setup>
 import {useBusinessModeStore, type BusinessMode} from '@/store/businessMode'
 import {useI18n} from '@/composables/useI18n'
-import {useLanguage} from '@/composables/useLanguage'
 
 const store = useBusinessModeStore()
 const {t} = useI18n()
-const {currentLanguage} = useLanguage()
 
 function switchTo(mode: BusinessMode) {
     store.setMode(mode)

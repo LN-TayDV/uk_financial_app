@@ -719,7 +719,7 @@ class PeriodReconciliationDTO:
 | `damodaran-research-plan.md` (Vòng 0) | ✅ |
 | `damodaran-research-evidence.md` (Vòng 2) | ✅ |
 | SPEC.md §9 API/DTO (pending — needs screen mapping) | ⬜ |
-| Bảng Service Algorithm Index (uk-code-vue-domain sẽ điền) | ⬜ |
+| Bảng Service Algorithm Index (uk-code sẽ điền) | ⬜ |
 | Bảng UC Index | ✅ (5 UCs: UC-DAMO-001 → 005) |
 
 ### Handoff Message

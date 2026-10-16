@@ -77,7 +77,7 @@
                 </div>
 
                 <!-- Z-WORK — Preview matrix -->
-                <div v-if="screenState === 'PREVIEW_RESULT' && previewMatrix" class="card matrix-card">
+                <div v-if="(screenState === 'PREVIEW_RESULT' || screenState === 'PUBLISHING') && previewMatrix" class="card matrix-card">
                     <div class="card__title">Preview ma trận kỳ × field</div>
                     <table class="data-table matrix-table">
                         <thead>

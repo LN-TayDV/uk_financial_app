@@ -641,6 +641,6 @@ const excess = computed(() => {
 })
 
 function goBack() {
-    router.push({name: 'PFL001'})
+    router.push({name: 'PFL001A'})
 }
 </script>

@@ -242,7 +242,6 @@ import {
     openAddForm,
     openEditForm,
     partnerForm,
-    _partners,
     partnerTypeColor,
     partnerTypeLabel,
     retry,

@@ -150,7 +150,6 @@ import {
     isStale,
     loadData,
     refreshRates,
-    _retry,
     screenState,
     setBaseCurrency,
     setDisplayMode,

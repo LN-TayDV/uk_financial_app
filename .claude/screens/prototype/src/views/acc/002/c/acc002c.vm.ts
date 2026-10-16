@@ -178,7 +178,6 @@ export const BANK_LIST = [
 // ============================================================
 
 /** Minimum and maximum withdrawal per design.md (INV-WIT-001/002/003) */
-const ____________________________________________________MIN_WITHDRAW = 10_000
 
 /**
  * WithdrawService — implements ALGO-003, ALGO-006, ALGO-007

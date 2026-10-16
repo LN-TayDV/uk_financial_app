@@ -237,7 +237,6 @@ import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     askReset,
     bucketLabel,
-    _bucketsValid,
     canSave,
     cancel,
     cancelReset,
@@ -252,7 +251,6 @@ import {
     loadData,
     onFieldChange,
     recipientsArray,
-    _recipientsValid,
     retry,
     save,
     screenState,

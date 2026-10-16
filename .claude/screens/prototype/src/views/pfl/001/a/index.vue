@@ -221,7 +221,7 @@ function filterPortfolios() {
 }
 
 function viewPortfolio(p: Portfolio) {
-    router.push({name: 'PFL002', query: {id: p.id}})
+    router.push({name: 'PFL002A', query: {id: p.id}})
 }
 
 function exportExcel() {

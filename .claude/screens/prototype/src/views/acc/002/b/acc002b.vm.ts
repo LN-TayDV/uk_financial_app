@@ -153,7 +153,6 @@ export interface ValidationError {
 // ============================================================
 
 /** Minimum and maximum deposit per design.md (INV-DEP-001/002) */
-const ____________________________________________________MIN_DEPOSIT = 10_000
 const MAX_DAILY_DEPOSIT = 500_000_000
 
 /**

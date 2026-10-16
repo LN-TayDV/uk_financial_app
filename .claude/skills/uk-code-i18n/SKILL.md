@@ -3,16 +3,16 @@ name: uk-code-i18n
 description: >-
   I18N bundle (vi.json + en.json) maintenance cho mọi màn hình uk.fn. Đọc UC names,
   enum values, DTO field labels, validation error messages từ uk-business, output
-  là i18n key bundle khớp với HTML mock (uk-design) + Vue code (uk-code-vue-screen). Đảm bảo
+  là i18n key bundle khớp với HTML mock (uk-design) + Vue code (uk-code). Đảm bảo
   §36D i18n compliance: no dev shorthand, vi/en keys khớp nhau, value user-facing.
   Dùng cho /fn-i18n, khi tạo i18n bundle mới, sync giữa vi/en, audit i18n.
 
 version: 1.0
 domain: SHARED
 status: ACTIVE
-inputs: [UC names, enum values, DTO field labels, validation error messages from uk-business; HTML mock from uk-design; Vue code from uk-code-vue-screen]
+inputs: [UC names, enum values, DTO field labels, validation error messages from uk-business; HTML mock from uk-design; Vue code from uk-code]
 outputs: [i18n key bundles (vi.json + en.json) per screen]
-depends_on: [uk-business, uk-design, uk-code-vue-screen]
+depends_on: [uk-business, uk-design, uk-code]
 ---
 
 # uk-code-i18n — I18N Bundle Maintainer
@@ -56,7 +56,7 @@ Mọi giá trị i18n phải là ngôn ngữ người dùng cuối hiểu đư�
 | Validation error messages | `uk-business` (V-{CTX}-NNN) + `uk-design` (form UX) |
 | **Thêm business rule** | `uk-business` (KHÔNG ở đây) |
 | **Sửa UC/HTML** | `uk-business` / `uk-design` (KHÔNG ở đây) |
-| **Vue/TS code** | `uk-code-vue-screen` (KHÔNG ở đây) |
+| **Vue/TS code** | `uk-code` (KHÔNG ở đây) |
 
 `uk-code-i18n` KHÔNG:
 - Thêm business rule mới
@@ -96,7 +96,7 @@ archive
 | `uk-business` | UC name (user-facing), enum label, DTO field name, validation message |
 | `uk-design` | UI text, layout order, i18n key naming convention |
 | `uk-code-i18n` | Bundle structure, key ordering, sync vi/en, plural form |
-| `uk-code-vue-screen` | `t('KEY')` usage, runtime resolution |
+| `uk-code` | `t('KEY')` usage, runtime resolution |
 | `uk-review` | §36D audit (no dev shorthand, sync) |
 
 ---
@@ -659,11 +659,11 @@ t('COMMON_SAVE')
 - Wrap text trong HTML với `data-i18n="KEY"` hoặc gọi `i18n.getText('KEY')`
 - Đảm bảo mọi text đều có key
 
-### uk-code-i18n → uk-code-vue-screen
+### uk-code-i18n → uk-code
 
 **Output:** i18n bundle đã approved, sync.
 
-**uk-code-vue-screen sẽ:**
+**uk-code sẽ:**
 - Import vi.json + en.json vào main.ts
 - Setup `createI18n` với locale + fallback
 - Dùng `useI18n()` trong component
@@ -693,7 +693,7 @@ Step 1 read đủ 4 artifact
   STEP 6 §36D audit pass
 ```
 
-→ **STOP & chuyển uk-design/uk-code-vue-screen**
+→ **STOP & chuyển uk-design/uk-code**
 
 ---
 

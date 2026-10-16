@@ -100,7 +100,12 @@
                             preserveAspectRatio="none"
                             class="chart-svg"
                         >
-                            <g v-for="(p, i) in series" :key="p.id">
+                            <g
+                                v-for="(p, i) in series"
+                                :key="p.id"
+                                @mousemove="setHoveredPoint(p)"
+                                @mouseleave="setHoveredPoint(null)"
+                            >
                                 <line
                                     :x1="(i / series.length) * 100 + 0.5"
                                     :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
@@ -125,9 +130,11 @@
                             preserveAspectRatio="none"
                             class="chart-svg"
                         >
-                            <line
-                                v-for="(p, i) in series"
-                                :key="p.id"
+                                <line
+                                    v-for="(p, i) in series"
+                                    :key="p.id"
+                                    @mousemove="setHoveredPoint(p)"
+                                    @mouseleave="setHoveredPoint(null)"
                                 :x1="(i / series.length) * 100 + 0.5"
                                 :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
                                 :x2="(i / series.length) * 100 + 0.5"
@@ -186,6 +193,7 @@ import {
     formatPrice,
     formatVolume,
     hasData,
+    hoveredPoint,
     intervals,
     lastPrice,
     lineSeries,
@@ -200,11 +208,13 @@ import {
     screenState,
     series,
     setChartType,
+    setHoveredPoint,
     setPeriod,
     showVolume,
     symbol,
     t,
-    toggleVolume
+    toggleVolume,
+    totalVolume
 } from './sec002b.vm'
 
 onMounted(() => { loadData() })

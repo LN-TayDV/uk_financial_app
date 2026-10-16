@@ -107,7 +107,11 @@ export const i18n = {
         'DAT002_42': 'Confirm',
         'DAT002_43': 'Success',
         'DAT002_44': 'Required',
-        'DAT002_45': 'Invalid'
+        'DAT002_45': 'Invalid',
+        'DAT002_46': 'Import in progress...',
+        'DAT002_47': 'Draft published successfully',
+        'DAT002_IMPORT_MSG': 'Import in progress...',
+        'DAT002_PUBLISH_MSG': 'Draft published successfully'
     }
 }
 

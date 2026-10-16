@@ -193,7 +193,7 @@ const router = useRouter()
 
 // '/acc/account' in the HTML mock -> Account management screen (ACC002)
 function goBack() {
-    router.push({name: 'ACC002'})
+    router.push({name: 'ACC002A'})
 }
 </script>
 

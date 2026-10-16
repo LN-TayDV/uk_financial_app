@@ -160,6 +160,11 @@ export interface APARSettings {
     updatedBy: string
 }
 
+/** Form-only notification settings: recipients is a comma-separated string for input display */
+export interface FormNotificationSettings extends Omit<NotificationSettings, 'recipients'> {
+    recipients: string
+}
+
 // ============================================================
 // LAYER 3: DOMAIN SERVICE — per ALGO-APA-015 to ALGO-APA-019
 // ============================================================
@@ -227,11 +232,11 @@ export const settings = ref<APARSettings | null>(null)
 // Editable form state
 export const formStale = ref<StaleThresholds>({freshMaxDays: 1, warningMaxDays: 2, staleMaxDays: 5})
 export const formBuckets = ref<AgingBucketDefinition[]>([])
-export const formNotifications = ref<NotificationSettings>({
+export const formNotifications = ref<FormNotificationSettings>({
     emailOnBreach: false,
     recipients: '',
     dashboardBadge: true,
-} as NotificationSettings & { recipients: string | string[] })
+})
 export const formDefaults = ref<DefaultParameters>({defaultCreditLimit: 0, defaultPaymentDays: 30})
 
 export const formErrors = ref<Record<string, string>>({})
@@ -253,12 +258,8 @@ export const bucketsValid = computed((): boolean => {
 })
 
 export const recipientsArray = computed((): string[] => {
-    if (Array.isArray(formNotifications.value.recipients)) {
-        return formNotifications.value.recipients
-    }
-    return (formNotifications.value.recipients as unknown as string)
-        .split(/[,;\s]+/)
-        .filter((e: string) => e.length > 0)
+    const recipients = formNotifications.value.recipients
+    return recipients.split(/[,;\s]+/).filter((e: string) => e.length > 0)
 })
 
 export const recipientsValid = computed((): boolean => {

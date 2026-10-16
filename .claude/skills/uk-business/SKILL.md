@@ -22,7 +22,7 @@ domain: SHARED
 status: ACTIVE
 inputs: [Damodaran Excel, Vietnamese law corpus, academic papers, user interviews, industry standards]
 outputs: [bounded context, entity/VO/enum, relationship, business rule, use case, request/result DTO]
-depends_on: [uk-doc, uk-research, uk-damodaran]
+depends_on: [uk-doc, uk-damodaran]
 
 version: 2.0
 ---
@@ -64,7 +64,7 @@ service call) · precondition · postcondition · side effects.
 | Domain event | `uk-business` |
 | Calculation / formula | `fn-formula` (tham chiếu) |
 | **UI item, layout, button, screen** | `uk-design` (chuyển tiếp) |
-| Vue/TS implementation | `uk-code-vue-domain` / `uk-code-vue-screen` |
+| Vue/TS implementation | `uk-code` (merged from `uk-code-vue-domain` + `uk-code-vue-screen` 2026-10-15) |
 | Audit & lint | `uk-review` |
 
 `uk-business` KHÔNG tự quyết:
@@ -846,7 +846,7 @@ Khi Step 1–5 xong, chuyển giao cho `uk-design`:
 - [ ] `entity/design.md` có đầy đủ entity/VO/enum
 - [ ] `domain/design.md` có §1 BC · §2 audit · §3 BR/INV · §4 UC · §5 DTO
 - [ ] SPEC.md §9 API/DTO section có đầy đủ
-- [ ] Bảng Service Algorithm Index placeholder (uk-code-vue-domain sẽ điền)
+- [ ] Bảng Service Algorithm Index placeholder (uk-code sẽ điền)
 - [ ] Bảng UC Index trong `domain/design.md §4`
 
 **Handoff message format:**
@@ -970,7 +970,7 @@ FAIL khi:
 │   ├── entity/
 │   │   └── design.md        ← Entity, VO, Enum
 │   ├── service/
-│   │   └── ALGO-XXX.md      ← (uk-code-vue-domain sẽ viết)
+│   │   └── ALGO-XXX.md      ← (uk-code sẽ viết)
 │   └── usecase/
 │       ├── UC-101.md
 │       └── UC-102.md
@@ -987,7 +987,7 @@ FAIL khi:
 | `domain/design.md` | uk-business | uk-business + uk-review (audit only) |
 | `domain/entity/design.md` | uk-business | uk-business |
 | `domain/usecase/UC-XXX.md` | uk-business | uk-business |
-| `domain/service/ALGO-XXX.md` | uk-code-vue-domain | uk-code-vue-domain + uk-business |
+| `domain/service/ALGO-XXX.md` | uk-code | uk-code + uk-business |
 | `i18n/*.json` | uk-code-i18n | uk-code-i18n + uk-review (audit) |
 | `*.html` | uk-design | uk-design + uk-review (audit) |
 | `SPEC.md` | uk-business (draft) → uk-design (final) | joint |
@@ -1211,15 +1211,15 @@ publish trước DB commit (dùng Outbox) · expose private event ra ngoài BC.
 - SPEC.md §12 visual
 - `{ctx-nnn}.html`
 
-### uk-business → uk-code-vue-domain
+### uk-business → uk-code
 
-**Artifact đầu vào cho uk-code-vue-domain:**
+**Artifact đầu vào cho uk-code:**
 - `entity/design.md`
 - `domain/design.md §3` (rules)
 - `domain/usecase/UC-*.md`
 - SPEC.md §9 API/DTO
 
-**uk-code-vue-domain sẽ tạo:**
+**uk-code sẽ tạo:**
 - TypeScript entity/VO/enum types
 - `domain/service/ALGO-XXX.md` (algorithm pseudocode)
 - Domain event types

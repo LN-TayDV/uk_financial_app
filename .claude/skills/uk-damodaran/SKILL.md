@@ -14,7 +14,7 @@ domain: INVESTMENT
 status: ACTIVE
 inputs: [41 Damodaran Excel workbooks]
 outputs: [EXTRACTION_MATRIX, CONCEPT_CATALOG, DOMAIN_MAP, RELATIONSHIP_GRAPH in archive/docs/excel/]
-depends_on: [uk-doc, uk-research]
+depends_on: [uk-doc]
 ---
 
 # uk-damodaran — Damodaran Excel → DDD Domain Model

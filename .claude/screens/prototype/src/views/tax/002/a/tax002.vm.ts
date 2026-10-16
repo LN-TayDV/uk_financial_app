@@ -76,7 +76,28 @@ export const i18n = {
         'TAX002_20': 'Net Income',
         'TAX002_21': 'Securities Gain',
         'TAX002_22': 'Cash Dividend',
-        'TAX002_23': 'Total'
+        'TAX002_23': 'Total',
+        'TAX002_24': 'Security Lot Details',
+        'TAX002_25': 'Code',
+        'TAX002_26': 'Buy Date',
+        'TAX002_27': 'Buy Price',
+        'TAX002_28': 'Sell Date',
+        'TAX002_29': 'Sell Price',
+        'TAX002_30': 'Gain/Loss',
+        'TAX002_31': 'Tax',
+        'TAX002_32': 'Status',
+        'TAX002_33': 'Paid',
+        'TAX002_34': 'Tax Exempt',
+        'TAX002_35': 'Dividend',
+        'TAX002_36': 'Payment Date',
+        'TAX002_37': 'Shares',
+        'TAX002_38': 'Dividend/Share',
+        'TAX002_39': 'Total Dividend',
+        'TAX002_40': 'Tax',
+        'TAX002_41': 'Net Received',
+        'TAX002_42': 'Loading...',
+        'TAX002_43': 'Error occurred',
+        'TAX002_44': 'No data'
     }
 }
 

@@ -112,7 +112,7 @@ export function setLang(_lang: 'vi' | 'en') {}
 export type PortfolioStatus = 'ACTIVE' | 'INACTIVE' | 'ARCHIVED'
 export type Currency = 'VND' | 'USD'
 export type Mode = 'CREATE' | 'EDIT'
-export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'DIRTY' | 'SAVING' | 'SAVED' | 'DEPOSITING' | 'WITHDRAWING' | 'ERROR'
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'DIRTY' | 'SAVING' | 'SAVED' | 'DEPOSITING' | 'WITHDRAWING' | 'CLOSED' | 'ERROR'
 
 /** PortfolioEditVO — per domain §4 */
 export interface PortfolioEditVO {

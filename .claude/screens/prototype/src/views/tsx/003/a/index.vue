@@ -119,10 +119,8 @@ import {
     exportExcel,
     formatPct,
     formatValue,
-    _grainOptions,
     hasResults,
     loadData,
-    _metricIds,
     mode,
     modeOptions,
     periodA,
@@ -130,7 +128,6 @@ import {
     results,
     retry,
     screenState,
-    _setMode,
     setPeriodA,
     setPeriodB,
     t

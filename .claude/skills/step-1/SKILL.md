@@ -11,7 +11,7 @@ domain: SHARED
 status: ACTIVE
 inputs: [Damodaran Excel workbooks, Vietnamese law corpus, academic papers, MATRIX.md]
 outputs: [semantic knowledge package (entities, business rules, formulas, events, concepts, relationships)]
-depends_on: [uk-doc, uk-research]
+depends_on: [uk-doc]
 ---
 
 # /step-1 — RESEARCH & DOMAIN KNOWLEDGE DISCOVERY

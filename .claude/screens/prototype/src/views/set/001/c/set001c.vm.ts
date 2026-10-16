@@ -17,7 +17,7 @@
  * per the existing vi.json — preserved as-is to match the actual i18n SoT.
  */
 
-import {_computed, ref} from 'vue'
+import {ref} from 'vue'
 import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================

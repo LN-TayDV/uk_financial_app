@@ -444,7 +444,7 @@ export class ReceiptService {
     }
 
     /** ALGO-APA-009: autoMatch (FIFO by due date) */
-    static autoMatch(receiptId: string, customerId: string): AutoMatchResult[] {
+    static autoMatch(_receiptId: string, customerId: string): AutoMatchResult[] {
         const openItems = this.getOpenItems(customerId)
         return openItems.map(item => ({
             invoiceId: item.id,

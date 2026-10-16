@@ -181,6 +181,6 @@ import './sec002.style.css'
 const router = useRouter()
 
 function goBack() {
-    router.push({name: 'SEC001'})
+    router.push({name: 'SEC001A'})
 }
 </script>
