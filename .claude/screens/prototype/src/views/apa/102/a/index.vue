@@ -1,124 +1,131 @@
 <template>
-    <screen-template :title="t('APA002_1')" screen-id="APA002A">
-        <div class="apa002">
-            <div class="container">
+    <screen-template :title="t('APA102_1')" screen-id="APA102A">
+        <div class="apa102">
+            <div class="apa102__content">
                 <!-- Command Bar -->
                 <header class="cmd-bar">
-                    <h1 class="cmd-bar__title">{{ t('APA002_1') }}</h1>
+                    <h1 class="cmd-bar__title">{{ t('APA102_1') }}</h1>
                     <div class="cmd-bar__right">
-                        <button class="btn btn--outline" @click="onRefresh">🔄 {{ t('APA002_50') }}</button>
-                        <button class="btn btn--outline" @click="onExport">📥 {{ t('APA002_31') }}</button>
+                        <button class="btn btn--outline" @click="goBack">← {{ t('APA102_BACK') }}</button>
+                        <button class="btn btn--primary" @click="save" :disabled="!canSave">{{ t('APA102_2') }}</button>
+                        <button class="btn btn--outline" @click="askReset">{{ t('APA102_4') }}</button>
+                        <button class="btn btn--outline" @click="cancel">{{ t('APA102_3') }}</button>
                     </div>
                 </header>
 
-                <!-- KPI Strip -->
-                <div class="kpi-strip">
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_6') }}</div>
-                        <div class="kpi-card__value">{{ fmtMoney(totalAP) }}</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_7') }}</div>
-                        <div class="kpi-card__value">{{ avgDPO }} {{ t('APA002_10') }}</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_8') }}</div>
-                        <div class="kpi-card__value" style="color:var(--uk-app-success)">{{
-                                fmtMoney(earlyPaySavings)
-                            }}
+                <!-- Section 1: Stale Thresholds -->
+                <section class="section-card">
+                    <h2 class="section-card__title">{{ t('APA102_5') }}</h2>
+                    <div class="form-grid form-grid--3">
+                        <div class="form-field">
+                            <label>{{ t('APA102_6') }} *</label>
+                            <input v-model.number="formStale.freshMaxDays" class="filter-input" type="number" @change="onFieldChange"/>
+                            <span v-if="formErrors.freshMaxDays" class="error-text">{{ formErrors.freshMaxDays }}</span>
+                            <span class="hint-text">{{ t('APA102_10') }}</span>
+                        </div>
+                        <div class="form-field">
+                            <label>{{ t('APA102_7') }} *</label>
+                            <input v-model.number="formStale.warningMaxDays" class="filter-input" type="number" @change="onFieldChange"/>
+                            <span v-if="formErrors.warningMaxDays" class="error-text">{{ formErrors.warningMaxDays }}</span>
+                        </div>
+                        <div class="form-field">
+                            <label>{{ t('APA102_8') }} *</label>
+                            <input v-model.number="formStale.staleMaxDays" class="filter-input" type="number" @change="onFieldChange"/>
+                            <span v-if="formErrors.staleMaxDays" class="error-text">{{ formErrors.staleMaxDays }}</span>
                         </div>
                     </div>
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_55') }}</div>
-                        <div class="kpi-card__value" style="color:var(--uk-app-warning)">{{
-                                fmtMoney(dueIn7Days)
-                            }}
-                        </div>
-                    </div>
-                </div>
+                    <div v-if="formErrors.thresholds" class="order-warning">{{ formErrors.thresholds }}</div>
+                </section>
 
-                <!-- DPO Trend Table -->
-                <div class="card">
-                    <div class="card__header"><h2 class="card__title">{{ t('APA002_30') }}</h2></div>
-                    <div class="card__body">
-                        <table class="data-table">
+                <!-- Section 2: Aging Buckets -->
+                <section class="section-card">
+                    <h2 class="section-card__title">{{ t('APA102_11') }}</h2>
+                    <div class="data-table">
+                        <table>
                             <thead>
-                            <tr>
-                                <th>{{ t('APA002_1') }}</th>
-                                <th style="text-align:right">{{ t('APA002_25') }} (ngày)</th>
-                                <th style="text-align:right">{{ t('APA002_1') }}</th>
-                                <th style="text-align:right">{{ t('APA002_1') }}</th>
-                                <th style="text-align:center">{{ t('APA002_1') }}</th>
-                            </tr>
+                                <tr>
+                                    <th>Bucket ID</th>
+                                    <th>{{ t('APA102_LABEL') }}</th>
+                                    <th class="text-right">{{ t('APA102_17') }}</th>
+                                    <th class="text-right">{{ t('APA102_18') }}</th>
+                                </tr>
                             </thead>
                             <tbody>
-                            <tr v-for="row in bucketRows" :key="row.period">
-                                <td>{{ row.period }}</td>
-                                <td style="text-align:right;font-weight:600">{{ row.dpo }}</td>
-                                <td :style="{ color: row.change < 0 ? 'var(--uk-app-success)' : 'var(--uk-app-danger)' }"
-                                    style="text-align:right">
-                                    {{ row.change > 0 ? '+' : '' }}{{ row.change }}
-                                </td>
-                                <td :style="{ color: row.yoy < 0 ? 'var(--uk-app-success)' : 'var(--uk-app-danger)' }"
-                                    style="text-align:right">
-                                    {{ row.yoy > 0 ? '+' : '' }}{{ row.yoy }}%
-                                </td>
-                                <td style="text-align:center"><span v-if="row.verified" class="badge badge--ok">✓</span>
-                                </td>
-                            </tr>
+                                <tr v-for="b in formBuckets" :key="b.bucketId">
+                                    <td>{{ b.bucketId }}</td>
+                                    <td>{{ b.label }}</td>
+                                    <td class="text-right">
+                                        <input v-model.number="b.minDays" class="filter-input--inline" type="number" :disabled="isBucketReadOnly(b.bucketId)" @change="onFieldChange"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <input v-model.number="b.maxDays" class="filter-input--inline" type="number" :disabled="isBucketReadOnly(b.bucketId)" @change="onFieldChange"/>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
-                </div>
+                    <div class="readonly-cell">{{ t('APA102_19') }}</div>
+                    <div class="readonly-cell">{{ t('APA102_20') }}</div>
+                </section>
 
-                <!-- Payment Schedule Table -->
-                <div class="card">
-                    <div class="card__header"><h2 class="card__title">{{ t('APA002_47') }} — {{ t('APA002_55') }}</h2>
+                <!-- Section 3: Notifications -->
+                <section class="section-card">
+                    <h2 class="section-card__title">{{ t('APA102_21') }}</h2>
+                    <div class="form-grid form-grid--2">
+                        <div class="form-field">
+                            <label>{{ t('APA102_22') }}</label>
+                            <div class="toggle-field" @click="formNotifications.dashboardBadge = !formNotifications.dashboardBadge; onFieldChange()">
+                                <input type="checkbox" :checked="formNotifications.dashboardBadge" style="width:auto"/>
+                                {{ formNotifications.dashboardBadge ? 'Bật' : 'Tắt' }}
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label>{{ t('APA102_23') }}</label>
+                            <div class="toggle-field" @click="formNotifications.emailOnBreach = !formNotifications.emailOnBreach; onFieldChange()">
+                                <input type="checkbox" :checked="formNotifications.emailOnBreach" style="width:auto"/>
+                                {{ formNotifications.emailOnBreach ? 'Bật' : 'Tắt' }}
+                            </div>
+                        </div>
                     </div>
-                    <div class="card__body">
-                        <table class="data-table">
-                            <thead>
-                            <tr>
-                                <th>{{ t('APA002_17') }}</th>
-                                <th>{{ t('APA002_1') }}</th>
-                                <th>{{ t('APA002_10') }} đáo hạn</th>
-                                <th style="text-align:right">{{ t('APA002_20') }}</th>
-                                <th style="text-align:right">{{ t('APA002_1') }}</th>
-                                <th style="text-align:right">{{ t('APA002_22') }}</th>
-                                <th style="text-align:center">{{ t('APA002_1') }}</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr v-for="row in supplierRows" :key="row.contract">
-                                <td>{{ row.supplier }}</td>
-                                <td>{{ row.contract }}</td>
-                                <td>{{ row.dueDate }}</td>
-                                <td style="text-align:right">{{ fmtMoney(row.amount) }}</td>
-                                <td style="text-align:right">{{ row.discountPct }}%</td>
-                                <td style="text-align:right">{{
-                                        row.discountPct > 0 ? fmtMoney(row.savings) : '-'
-                                    }}
-                                </td>
-                                <td style="text-align:center">
-                                        <span :class="{
-                                            'badge--ok': row.status === 'current',
-                                            'badge--warning': row.status === 'due-soon',
-                                            'badge--danger': row.status === 'overdue'
-                                        }" class="badge">
-                                            {{
-                                                row.status === 'current' ? 'Trong hạn' : row.status === 'due-soon' ? 'Sắp đến hạn' : 'Quá hạn'
-                                            }}
-                                        </span>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
+                    <div class="form-field form-field--full">
+                        <label>{{ t('APA102_24') }}{{ formNotifications.emailOnBreach ? ' *' : '' }}</label>
+                        <input v-model="formNotifications.recipients" class="filter-input" type="text" @change="onFieldChange" placeholder="cfo@company.vn, accountant@company.vn"/>
+                        <span v-if="formErrors.recipients" class="error-text">{{ formErrors.recipients }}</span>
+                    </div>
+                </section>
+
+                <!-- Section 4: Default Values -->
+                <section class="section-card">
+                    <h2 class="section-card__title">{{ t('APA102_26') }}</h2>
+                    <div class="form-grid form-grid--2">
+                        <div class="form-field">
+                            <label>{{ t('APA102_27') }} *</label>
+                            <input v-model.number="formDefaults.defaultCreditLimit" class="filter-input" type="number" @change="onFieldChange"/>
+                            <span v-if="formErrors.defaultCreditLimit" class="error-text">{{ formErrors.defaultCreditLimit }}</span>
+                        </div>
+                        <div class="form-field">
+                            <label>{{ t('APA102_28') }} *</label>
+                            <input v-model.number="formDefaults.defaultPaymentDays" class="filter-input" type="number" @change="onFieldChange"/>
+                            <span v-if="formErrors.defaultPaymentDays" class="error-text">{{ formErrors.defaultPaymentDays }}</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Toast -->
+                <div v-if="showSuccessToast" class="toast toast--success">{{ t('APA102_31') }}</div>
+                <div v-if="screenState === 'ERROR'" class="toast toast--error">{{ t('APA102_33') }}</div>
+
+                <!-- Reset Confirm Modal -->
+                <div v-if="showResetConfirm" class="modal-overlay" @click.self="cancelReset">
+                    <div class="modal">
+                        <div class="modal__title">{{ t('APA102_4') }}</div>
+                        <div class="modal__body">{{ t('APA102_34') }}</div>
+                        <div class="modal__actions">
+                            <button class="btn btn--outline" @click="cancelReset">{{ t('APA102_3') }}</button>
+                            <button class="btn btn--danger" @click="confirmReset">{{ t('APA102_4') }}</button>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div v-if="showToast" :class="'toast--' + toastType" aria-live="polite" class="toast" role="status">
-                {{ toastMessage }}
             </div>
         </div>
     </screen-template>
@@ -127,26 +134,32 @@
 <script lang="ts" setup>
 import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import './apa102.style.css'
 import {
-    avgDPO,
-    bucketRows,
-    dueIn7Days,
-    earlyPaySavings,
-    fmtMoney,
+    canSave,
+    cancel,
+    cancelReset,
+    confirmReset,
+    formErrors,
+    formStale,
+    formBuckets,
+    formNotifications,
+    formDefaults,
+    isBucketReadOnly,
+    bucketLabel,
     loadData,
-    onExport,
-    onRefresh,
-    showToast,
-    supplierRows,
+    save,
+    screenState,
+    showResetConfirm,
+    showSuccessToast,
     t,
-    toastMessage,
-    toastType,
-    totalAP
-} from '../../../apa/002/a/apa002.vm'
+    goBack,
+    askReset,
+    retry,
+    onFieldChange,
+} from './apa102.vm'
 
 onMounted(() => {
     loadData()
 })
 </script>
-
-<style scoped src="../../../apa/002/a/apa002.style.css"></style>
