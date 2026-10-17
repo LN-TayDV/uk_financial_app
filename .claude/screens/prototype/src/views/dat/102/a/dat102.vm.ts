@@ -112,15 +112,15 @@ export async function loadData() {
 }
 
 export function addMapping() {
-    console.log('[Mock] Add mapping')
+
 }
 
 export function editMapping(row: MappingRow) {
-    console.log('[Mock] Edit mapping:', row.id)
+    void row
 }
 
 export function deleteMapping(row: MappingRow) {
-    console.log('[Mock] Delete mapping:', row.id)
+    void row
 }
 
 

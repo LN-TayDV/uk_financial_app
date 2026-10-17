@@ -227,3 +227,188 @@
     padding: 0.25rem 0.5rem;
     font-size: 0.8rem;
 }
+
+/* ============================================================
+   Layout standard: Action Toolbar → Filter Toolbar → Data Table + Detail
+   Per MASTER §18-19 (T05)
+   ============================================================ */
+
+.pfl002c__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.pfl002c__toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.pfl002c__toolbar-right {
+    display: flex;
+    gap: 8px;
+}
+
+.pfl002c__btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #111827;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pfl002c__btn--primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.pfl002c__btn:hover {
+    background: #f3f4f6;
+}
+
+.pfl002c__btn--primary:hover {
+    background: #1d4ed8;
+}
+
+.pfl002c__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.pfl002c__filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #374151;
+}
+
+.pfl002c__filter input,
+.pfl002c__filter select {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    min-width: 140px;
+    background: #fff;
+}
+
+.pfl002c__search {
+    flex: 1 1 200px;
+}
+
+.pfl002c__main {
+    display: flex;
+    gap: 16px;
+}
+
+.pfl002c__table-wrap {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.pfl002c__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pfl002c__table th,
+.pfl002c__table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+}
+
+.pfl002c__table th {
+    background: #f9fafb;
+    color: #374151;
+    font-weight: 600;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.pfl002c__table tr {
+    cursor: pointer;
+}
+
+.pfl002c__table tr:hover {
+    background: #f9fafb;
+}
+
+.pfl002c__table tr.row--selected {
+    background: #eff6ff;
+}
+
+.pfl002c__detail {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    position: sticky;
+    top: 16px;
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.pfl002c__detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.pfl002c__detail-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.pfl002c__detail-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px 12px;
+    font-size: 13px;
+}
+
+.pfl002c__detail-label {
+    color: #6b7280;
+}
+
+.pfl002c__detail-value {
+    color: #111827;
+    word-break: break-word;
+}
+
+@media (max-width: 1024px) {
+    .pfl002c__main {
+        flex-direction: column;
+    }
+    .pfl002c__detail {
+        width: 100%;
+        position: static;
+    }
+}

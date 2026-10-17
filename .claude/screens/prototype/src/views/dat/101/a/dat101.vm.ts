@@ -127,20 +127,20 @@ export async function loadData() {
 }
 
 export function addConnection() {
-    console.log('[Mock] Add connection')
+
 }
 
 export function editConnection(conn: SourceConnection) {
     selectedConnection.value = conn
-    console.log('[Mock] Edit connection:', conn.id)
+    void conn
 }
 
 export function deleteConnection(conn: SourceConnection) {
-    console.log('[Mock] Delete connection:', conn.id)
+    void conn
 }
 
 export function testConnection(conn: SourceConnection) {
-    console.log('[Mock] Test connection:', conn.id)
+    void conn
 }
 
 export function toggleConnection(conn: SourceConnection) {

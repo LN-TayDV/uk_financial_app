@@ -56,6 +56,7 @@ export const i18n = {
         'PFL001_50': 'Xem',
         'PFL001_51': 'Sửa',
         'PFL001_52': 'Xóa',
+        'PFL001_53': 'Thao tác hàng loạt',
         'PFL001_60': 'Ngừng',
         // Create modal
         'PFL001_70': 'Tạo danh mục mới',
@@ -119,6 +120,7 @@ export const i18n = {
         'PFL001_50': 'View',
         'PFL001_51': 'Edit',
         'PFL001_52': 'Delete',
+        'PFL001_53': 'Bulk Action',
         'PFL001_60': 'Inactive',
         'PFL001_70': 'Create New Portfolio',
         'PFL001_71': 'Portfolio Name',

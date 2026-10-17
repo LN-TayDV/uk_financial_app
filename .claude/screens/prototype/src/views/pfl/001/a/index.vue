@@ -1,16 +1,42 @@
 <template>
-    <screen-template>
+    <screen-template :title="t('PFL001_1')" screen-id="PFL001A">
         <div class="pfl001">
             <!-- Toast -->
             <div v-if="toast" :class="'toast--' + toast.type" class="toast">{{ toast.message }}</div>
 
-            <!-- Header -->
-            <header class="screen-header">
-                <h1 class="screen-title">{{ t('PFL001_1') }}</h1>
-                <p class="screen-subtitle">{{ t('PFL001_13') }}</p>
-            </header>
+            <!-- Action Toolbar -->
+            <div class="pfl001__toolbar">
+                <div class="pfl001__toolbar-left">
+                    <strong>{{ t('PFL001_1') }}</strong>
+                    <span aria-hidden="true">|</span>
+                    <span>{{ t('PFL001_18') }}: {{ filteredPortfolios.length }}</span>
+                </div>
+                <div class="pfl001__toolbar-right">
+                    <button
+                        class="pfl001__btn pfl001__btn--primary"
+                        type="button"
+                        @click="openCreateModal()"
+                    >
+                        {{ t('PFL001_3') }}
+                    </button>
+                    <button
+                        class="pfl001__btn"
+                        type="button"
+                        @click="exportExcel()"
+                    >
+                        {{ t('PFL001_2') }}
+                    </button>
+                    <button
+                        class="pfl001__btn"
+                        type="button"
+                        @click="onBulkAction()"
+                    >
+                        {{ t('PFL001_53') }}
+                    </button>
+                </div>
+            </div>
 
-            <!-- KPI Strip -->
+            <!-- KPI Strip (giữ nguyên) -->
             <section aria-live="polite" class="kpi-strip" role="region">
                 <div class="kpi-card">
                     <div class="kpi-card__label">{{ t('PFL001_10') }}</div>
@@ -41,78 +67,125 @@
                 </div>
             </section>
 
-            <!-- Search & Filter -->
-            <div class="search-bar" role="search">
-                <input
-                    v-model="searchQuery"
-                    :placeholder="t('PFL001_27')"
-                    class="search-input"
-                    type="search"
-                    @input="filterPortfolios"
-                />
-                <select v-model="statusFilter" class="filter-select" @change="filterPortfolios">
-                    <option value="">{{ t('PFL001_29') }}</option>
-                    <option value="ACTIVE">{{ t('PFL001_30') }}</option>
-                    <option value="INACTIVE">{{ t('PFL001_31') }}</option>
-                </select>
+            <!-- Filter Toolbar -->
+            <div class="pfl001__filters" role="search">
+                <div class="pfl001__filter pfl001__search">
+                    <input
+                        v-model="searchQuery"
+                        :placeholder="t('PFL001_27')"
+                        type="search"
+                        aria-label="Tìm kiếm danh mục"
+                    />
+                </div>
+                <div class="pfl001__filter">
+                    <label for="pfl001-status">{{ t('PFL001_28') }}</label>
+                    <select id="pfl001-status" v-model="statusFilter">
+                        <option value="">{{ t('PFL001_29') }}</option>
+                        <option value="ACTIVE">{{ t('PFL001_30') }}</option>
+                        <option value="INACTIVE">{{ t('PFL001_31') }}</option>
+                    </select>
+                </div>
             </div>
 
-            <!-- Portfolio Table -->
-            <section class="table-container" role="region">
-                <div class="table-header">
-                    <h2 class="table-title">{{ t('PFL001_32') }}</h2>
-                    <span class="table-subtitle">{{ filteredPortfolios.length }} {{
-                            t('PFL001_33').split(' ')[1]
-                        }}</span>
-                </div>
-                <div class="data-table-wrap">
-                    <table class="data-table" role="grid">
+            <!-- Main split: table + detail panel -->
+            <div class="pfl001__main">
+                <!-- Data Table -->
+                <div class="pfl001__table-wrap" role="region" aria-label="Danh sách danh mục">
+                    <table class="pfl001__table" role="grid">
                         <thead>
-                        <tr>
-                            <th scope="col">{{ t('PFL001_40') }}</th>
-                            <th class="cell-right" scope="col">{{ t('PFL001_41') }}</th>
-                            <th class="cell-right" scope="col">{{ t('PFL001_42') }}</th>
-                            <th class="cell-right" scope="col">{{ t('PFL001_43') }}</th>
-                            <th class="cell-right" scope="col">{{ t('PFL001_44') }}</th>
-                            <th class="cell-center" scope="col">{{ t('PFL001_45') }}</th>
-                            <th class="cell-center" scope="col">{{ t('PFL001_46') }}</th>
-                        </tr>
+                            <tr>
+                                <th scope="col">{{ t('PFL001_40') }}</th>
+                                <th class="cell-right" scope="col">{{ t('PFL001_41') }}</th>
+                                <th class="cell-right" scope="col">{{ t('PFL001_42') }}</th>
+                                <th class="cell-right" scope="col">{{ t('PFL001_43') }}</th>
+                                <th class="cell-right" scope="col">{{ t('PFL001_44') }}</th>
+                                <th class="cell-center" scope="col">{{ t('PFL001_45') }}</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr
-                            v-for="p in filteredPortfolios"
-                            :key="p.id"
-                            @click="viewPortfolio(p)"
-                        >
-                            <td><strong class="symbol">{{ p.name }}</strong></td>
-                            <td class="cell-right">{{ formatCurrency(p.value) }}</td>
-                            <td :class="p.pl >= 0 ? 'gain--positive' : 'gain--negative'" class="cell-right">
-                                {{ p.pl >= 0 ? '+' : '' }}{{ formatCurrency(p.pl) }}
-                            </td>
-                            <td :class="p.plPercent >= 0 ? 'gain--positive' : 'gain--negative'" class="cell-right">
-                                {{ formatPercent(p.plPercent) }}
-                            </td>
-                            <td class="cell-right">{{ p.positions }}</td>
-                            <td class="cell-center">
-                                <span :class="p.status === 'ACTIVE' ? 'badge--active' : 'badge--inactive'"
-                                      class="badge">
-                                    {{ p.status === 'ACTIVE' ? t('PFL001_30') : t('PFL001_60') }}
-                                </span>
-                            </td>
-                            <td class="cell-center">
-                                <button class="action-btn" @click.stop="viewPortfolio(p)">{{ t('PFL001_50') }}</button>
-                                <button class="action-btn" @click.stop="editPortfolio(p)">{{ t('PFL001_51') }}</button>
-                                <button class="action-btn action-btn--danger" @click.stop="confirmDelete(p)">
-                                    {{ t('PFL001_52') }}
-                                </button>
-                            </td>
-                        </tr>
+                            <tr
+                                v-for="p in filteredPortfolios"
+                                :key="p.id"
+                                :class="{ 'is-selected': selectedPortfolioId === p.id }"
+                                @click="openDetail(p.id)"
+                            >
+                                <td><strong class="symbol">{{ p.name }}</strong></td>
+                                <td class="cell-right">{{ formatCurrency(p.value) }}</td>
+                                <td :class="p.pl >= 0 ? 'gain--positive' : 'gain--negative'" class="cell-right">
+                                    {{ p.pl >= 0 ? '+' : '' }}{{ formatCurrency(p.pl) }}
+                                </td>
+                                <td :class="p.plPercent >= 0 ? 'gain--positive' : 'gain--negative'" class="cell-right">
+                                    {{ formatPercent(p.plPercent) }}
+                                </td>
+                                <td class="cell-right">{{ p.positions }}</td>
+                                <td class="cell-center">
+                                    <span :class="p.status === 'ACTIVE' ? 'badge--active' : 'badge--inactive'" class="badge">
+                                        {{ p.status === 'ACTIVE' ? t('PFL001_30') : t('PFL001_60') }}
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr v-if="filteredPortfolios.length === 0">
+                                <td colspan="6" class="pfl001__empty">{{ t('PFL001_30') }} — không có danh mục khớp</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
-            </section>
 
-            <!-- Create Modal -->
+                <!-- Detail Panel -->
+                <aside v-if="selectedPortfolio" class="pfl001__detail" aria-label="Chi tiết danh mục">
+                    <div class="pfl001__detail-header">
+                        <h3 class="pfl001__detail-title">{{ selectedPortfolio.name }}</h3>
+                        <button
+                            class="pfl001__btn"
+                            type="button"
+                            @click="closeDetail"
+                        >
+                            {{ t('PFL001_90') }}
+                        </button>
+                    </div>
+
+                    <div class="pfl001__detail-grid">
+                        <div class="pfl001__detail-label">{{ t('PFL001_41') }}</div>
+                        <div class="pfl001__detail-value">{{ formatCurrency(selectedPortfolio.value) }}</div>
+
+                        <div class="pfl001__detail-label">{{ t('PFL001_42') }}</div>
+                        <div class="pfl001__detail-value">{{ formatCurrency(selectedPortfolio.pl) }}</div>
+
+                        <div class="pfl001__detail-label">{{ t('PFL001_43') }}</div>
+                        <div class="pfl001__detail-value">{{ formatPercent(selectedPortfolio.plPercent) }}</div>
+
+                        <div class="pfl001__detail-label">{{ t('PFL001_44') }}</div>
+                        <div class="pfl001__detail-value">{{ selectedPortfolio.positions }}</div>
+
+                        <div class="pfl001__detail-label">{{ t('PFL001_45') }}</div>
+                        <div class="pfl001__detail-value">
+                            {{ selectedPortfolio.status === 'ACTIVE' ? t('PFL001_30') : t('PFL001_60') }}
+                        </div>
+
+                        <div class="pfl001__detail-label">{{ t('PFL001_75') }}</div>
+                        <div class="pfl001__detail-value">{{ selectedPortfolio.currency }}</div>
+                    </div>
+
+                    <div style="margin-top: 12px; display: flex; gap: 8px;">
+                        <button
+                            class="pfl001__btn pfl001__btn--primary"
+                            type="button"
+                            @click="editPortfolio(selectedPortfolio)"
+                        >
+                            {{ t('PFL001_51') }}
+                        </button>
+                        <button
+                            class="pfl001__btn"
+                            type="button"
+                            @click="confirmDelete(selectedPortfolio)"
+                        >
+                            {{ t('PFL001_52') }}
+                        </button>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Create Modal (giữ nguyên) -->
             <div :class="{ active: showCreateModal }" class="modal-overlay" @click.self="closeCreateModal">
                 <div class="modal">
                     <div class="modal__header">
@@ -152,7 +225,7 @@
                 </div>
             </div>
 
-            <!-- Delete Confirm Modal -->
+            <!-- Delete Confirm Modal (giữ nguyên) -->
             <div :class="{ active: showDeleteModal }" class="modal-overlay modal--danger"
                  @click.self="closeDeleteModal">
                 <div class="modal">
@@ -172,7 +245,7 @@
                 </div>
             </div>
 
-            <!-- Edit Modal (PFL-002b edit context) -->
+            <!-- Edit Modal (giữ nguyên) -->
             <div :class="{ active: editModalOpen }" class="modal-overlay" @click.self="closeEditModal">
                 <div class="modal">
                     <div class="modal__header">
@@ -250,7 +323,7 @@ import {
 } from './pfl001.vm'
 
 const route = useRoute()
-const {navigateToChild, updateCurrentParams} = useNavigationContext()
+const {updateCurrentParams} = useNavigationContext()
 
 // Khôi phục filter từ query khi quay lại từ màn con (giữ trạng thái của màn cha).
 watch(
@@ -276,24 +349,37 @@ const filteredPortfolios = computed<Portfolio[]>(() => {
     })
 })
 
+// Detail panel state (layout standard: click row → detail panel)
+const selectedPortfolioId = ref<string | null>(null)
+
+const selectedPortfolio = computed<Portfolio | undefined>(() => {
+    if (!selectedPortfolioId.value) return undefined
+    return filteredPortfolios.value.find(p => p.id === selectedPortfolioId.value)
+})
+
 // Giữ trạng thái filter vào navigation stack để khôi phục khi quay lại từ màn con.
 watch([searchQuery, statusFilter], () => {
     updateCurrentParams({search: searchQuery.value, status: statusFilter.value})
 })
 
-// Actions
 function filterPortfolios() {
     // Filter is reactive, no action needed
 }
 
-function viewPortfolio(p: Portfolio) {
-    // Lưu filter hiện tại trước khi rời màn, sau đó truyền context portfolioId sang màn chi tiết.
-    updateCurrentParams({search: searchQuery.value, status: statusFilter.value})
-    navigateToChild('PFL002A', {portfolioId: p.id})
+function openDetail(id: string): void {
+    selectedPortfolioId.value = id
+}
+
+function closeDetail(): void {
+    selectedPortfolioId.value = null
 }
 
 function deletePortfolioAction() {
     deletePortfolio()
+}
+
+function onBulkAction(): void {
+    showToast('Chức năng thao tác hàng loạt sẽ được triển khai.', 'success')
 }
 
 // Export for template access
@@ -314,7 +400,8 @@ defineExpose({
     createPortfolio,
     filterPortfolios,
     exportExcel,
-    viewPortfolio,
+    openDetail,
+    closeDetail,
     editPortfolio,
     showToast,
     toast,

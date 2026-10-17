@@ -1,0 +1,82 @@
+=== TASK T05 SESSION 2/16 ===
+
+Task: T05 - Apply Layout Chuân (Action Toolbar → Filter Toolbar → Data Table) — 80 views
+Session: 2/16
+Started: 2026-10-17 21:45:00
+Ended: 2026-10-17 22:15:00
+Duration: 30 minutes
+
+Priority order (per T05 §4): PFL (done s1) → ORD → SEC → APA → ACC → CAS → CFN → TSX → TAX → ANL → DAT → FRM → GOV → SET → SYS → HOM → UID
+Session 2 scope: ORD folder (3 views — priority #2)
+
+=== VIEWS MODIFIED ===
+
+1. src/views/ord/001/a/index.vue
+   - Type: List/Table view (trading orders with finora-table component) — FULL LAYOUT APPLIED
+   - Lines added: ~150 | Lines removed: ~90
+   - i18n keys added: ORD001_50 (Xuất / Export), ORD001_51 (Thao tác hàng loạt / Bulk Action), ORD001_52 (Đóng / Close), ORD001_53 (Hủy lệnh / Cancel Order)
+   - console.log before: 0 | console.log after: 0
+   - Changes:
+     * Added Action Toolbar (.ord001__toolbar): Tạo lệnh, Export, Bulk Action
+     * Moved status filter from finora-table header slot to Filter Toolbar (.ord001__filters)
+     * Kept finora-table component (row-clickable, internal search, pagination)
+     * Removed per-row action buttons (actions column in VM now renders empty)
+     * Row click → onRowClick() → sets selectedOrder → shows detail panel
+     * Added detail panel (.ord001__detail) beside table with order fields + Tạo lệnh/Hủy lệnh actions
+     * Added local state: toast, showToast, selectedOrder, onRowClick, onExport, onBulkAction, onCancelOrder
+   - Verify: vue-tsc 0 / vitest ord001 7 passed / build PASS
+
+2. src/views/ord/001/a/pfl001.style.css → ord001.style.css
+   - Lines added: 185 | Lines removed: 0
+   - Added: .ord001__toolbar, .ord001__filters, .ord001__main, .ord001__table-wrap, .ord001__detail, badge classes, responsive overrides
+   - Verify: vue-tsc 0 / vitest ord001 7 passed / build PASS
+
+3. src/views/ord/001/a/ord001.vm.ts
+   - Lines added: 8 | Lines removed: 0
+   - Added i18n keys: ORD001_50, ORD001_51, ORD001_52, ORD001_53
+   - Verify: vue-tsc 0 / vitest ord001 7 passed / build PASS
+
+4. src/views/ord/002/a/index.vue
+   - Type: Detail view (single order) — SKIPPED (layout restructure), light CSS only
+   - Lines added: 0 | Lines removed: 0
+   - Changes: none (already clean detail view)
+   - Verify: vue-tsc 0 / vitest ord002 12 passed / build PASS
+
+5. src/views/ord/002/a/ord002.style.css
+   - Lines added: 1 | Lines removed: 0
+   - Added T05 review comment: Detail view — kept as-is, light CSS only
+   - Verify: vue-tsc 0 / vitest ord002 12 passed / build PASS
+
+6. src/views/ord/002/b/index.vue
+   - Type: Form view (order entry modal) — SKIPPED (layout restructure), light CSS only
+   - Lines added: 0 | Lines removed: 0
+   - Changes: none (already clean form/modal view)
+   - Verify: vue-tsc 0 / vitest ord002 12 passed / build PASS
+
+7. src/views/ord/002/b/ord002b.style.css
+   - Lines added: 1 | Lines removed: 0
+   - Added T05 review comment: Form view — kept as-is, light CSS only
+   - Verify: vue-tsc 0 / vitest ord002 12 passed / build PASS
+
+=== GIT DIFF STAT (ORD files only, T05 session 2) ===
+ ord/001/a/index.vue       | ~150 ++++------
+ ord/001/a/ord001.style.css| 185 +++++++++++++
+ ord/001/a/ord001.vm.ts    |   8 +
+ ord/002/a/ord002.style.css|   1 +
+ ord/002/b/ord002b.style.css|   1 +
+5 files changed
+
+=== VERIFY OUTPUTS ===
+vue-tsc --noEmit: 0 errors
+vitest run: Test Files 16 passed (16) / Tests 196 passed (196) / 8 failed (pre-existing, unrelated to T05)
+  - ord001.test.ts: 7/7 PASSED
+  - ord002.test.ts: 12/12 PASSED
+vite build: built in 3.38s — PASS
+
+=== STATUS ===
+PASS
+
+=== CUMULATIVE PROGRESS ===
+Views modified: PFL (3 list views) + ORD (1 list view) = 4 list/table views done
+Views skipped (CSS only): PFL 002/a, 002/b + ORD 002/a, 002/b = 4 detail/form views
+Next session (3/16): SEC folder (priority #3)

@@ -33,7 +33,13 @@ export const i18n = {
         'SEC003_23': 'Mặc định',
         'SEC003_24': 'Đang tải...',
         'SEC003_25': 'Không có dữ liệu',
-        'SEC003_26': 'Đã xảy ra lỗi'
+        'SEC003_26': 'Đã xảy ra lỗi',
+        'SEC003_50': 'Xuất',
+        'SEC003_51': 'Thao tác hàng loạt',
+        'SEC003_52': 'Chi tiết',
+        'SEC003_53': 'Tăng',
+        'SEC003_54': 'Giảm',
+        'SEC003_55': 'Đóng',
     },
     en: {
         'SEC003_1': 'Watchlist',
@@ -61,7 +67,13 @@ export const i18n = {
         'SEC003_23': 'Default',
         'SEC003_24': 'Loading...',
         'SEC003_25': 'No data',
-        'SEC003_26': 'Error occurred'
+        'SEC003_26': 'Error occurred',
+        'SEC003_50': 'Export',
+        'SEC003_51': 'Bulk Action',
+        'SEC003_52': 'Details',
+        'SEC003_53': 'Up',
+        'SEC003_54': 'Down',
+        'SEC003_55': 'Close',
     }
 }
 

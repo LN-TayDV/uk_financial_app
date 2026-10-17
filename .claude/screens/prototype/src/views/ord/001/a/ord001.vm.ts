@@ -30,6 +30,10 @@ export const i18n = {
         'ORD001_21': 'Tổng bán',
         'ORD001_22': 'Đã ghi nhận',
         'ORD001_23': 'Cần theo dõi',
+        'ORD001_50': 'Xuất',
+        'ORD001_51': 'Thao tác hàng loạt',
+        'ORD001_52': 'Đóng',
+        'ORD001_53': 'Hủy lệnh',
     },
     en: {
         'ORD001_1': 'Order List',
@@ -55,6 +59,10 @@ export const i18n = {
         'ORD001_21': 'Total Sell',
         'ORD001_22': 'Recorded',
         'ORD001_23': 'Needs Attention',
+        'ORD001_50': 'Export',
+        'ORD001_51': 'Bulk Action',
+        'ORD001_52': 'Close',
+        'ORD001_53': 'Cancel Order',
     }
 }
 

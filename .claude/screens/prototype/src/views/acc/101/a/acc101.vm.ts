@@ -277,7 +277,7 @@ export function save() {
         saving.value = false
         if (result.success) {
             original = data
-            console.log('[Mock] Settings saved:', result.updatedAt)
+
             toastVisible.value = true
             setTimeout(() => {
                 toastVisible.value = false

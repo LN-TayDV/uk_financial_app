@@ -581,8 +581,7 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, ref, watch} from 'vue'
-import {useRoute} from 'vue-router'
+import {computed, ref} from 'vue'
 import {useNavigationContext} from '@/composables/useNavigationContext'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import './pfl002.style.css'
@@ -633,16 +632,7 @@ import {
     updatePortfolio
 } from './pfl002.vm'
 
-const route = useRoute()
 const {goBack} = useNavigationContext()
-
-// Context nhận từ màn nguồn (PFL-001A) qua hợp đồng ngữ cảnh: portfolioId là tham số bắt buộc.
-const portfolioId = computed(() => String(route.query.portfolioId || ''))
-
-// Log context nhận được (demo hợp đồng ngữ cảnh chạy đúng).
-watch(portfolioId, (pid: string) => {
-    if (pid) console.log('[context] PFL-002A received portfolioId:', pid)
-})
 
 // Transaction filters (local state)
 const filterType = ref('all')

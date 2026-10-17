@@ -1,0 +1,11 @@
+Files scanned: 80
+Files with console.log: 0
+Files modified: 0
+console.log removed: 0
+console.warn kept: 0
+console.error kept: 1 (auth/auth.vm.ts:58)
+alert() (kept, business): 19 files
+prompt() (kept, business): 3 files
+vue-tsc: pre-existing 1 error (pfl/002/a useRoute) not from T02
+vitest: 196 passed, 8 failed (pre-existing)
+

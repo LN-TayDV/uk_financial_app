@@ -53,7 +53,9 @@ export const i18n = {
         'PFL002D_29': 'Xuất file thất bại. Thử lại?',
         'PFL002D_30': 'Đang tải...',
         'PFL002D_31': 'đ',
-        'PFL002D_32': 'Thử lại'
+        'PFL002D_32': 'Thử lại',
+        'PFL002D_54': 'Đóng',
+        'PFL002D_55': 'Thao tác hàng loạt',
     },
     en: {
         'PFL002D_1': 'Transactions',
@@ -87,7 +89,9 @@ export const i18n = {
         'PFL002D_29': 'Export failed. Retry?',
         'PFL002D_30': 'Loading...',
         'PFL002D_31': 'VND',
-        'PFL002D_32': 'Retry'
+        'PFL002D_32': 'Retry',
+        'PFL002D_54': 'Close',
+        'PFL002D_55': 'Bulk Action',
     }
 }
 

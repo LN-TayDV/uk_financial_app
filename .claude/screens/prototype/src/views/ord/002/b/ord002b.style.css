@@ -1,6 +1,7 @@
 /**
  * ORD002B Styles — Tạo lệnh
  * Screen Type: S3 — Form/Modal
+ * T05 §2: Form view — kept as-is, light CSS only (no Action→Filter→Table restructure).
  */
 .ord002b {
     --uk-app-primary: #2563eb;

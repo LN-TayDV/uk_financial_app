@@ -37,7 +37,13 @@ export const i18n = {
         'SEC001_27': 'Không có kết quả',
         'SEC001_28': 'Đã xảy ra lỗi',
         'SEC001_29': 'Thêm vào watchlist',
-        'SEC001_30': 'Xóa khỏi watchlist'
+        'SEC001_30': 'Xóa khỏi watchlist',
+        'SEC001_50': 'Xuất',
+        'SEC001_51': 'Thao tác hàng loạt',
+        'SEC001_52': 'Chi tiết',
+        'SEC001_53': 'Tăng',
+        'SEC001_54': 'Giảm',
+        'SEC001_55': 'Đóng',
     },
     en: {
         'SEC001_1': 'SEC-001 — Securities Search',
@@ -69,7 +75,13 @@ export const i18n = {
         'SEC001_27': 'No results',
         'SEC001_28': 'Error occurred',
         'SEC001_29': 'Add to watchlist',
-        'SEC001_30': 'Remove from watchlist'
+        'SEC001_30': 'Remove from watchlist',
+        'SEC001_50': 'Export',
+        'SEC001_51': 'Bulk Action',
+        'SEC001_52': 'Details',
+        'SEC001_53': 'Up',
+        'SEC001_54': 'Down',
+        'SEC001_55': 'Close',
     }
 }
 

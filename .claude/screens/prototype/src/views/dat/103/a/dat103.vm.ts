@@ -107,19 +107,19 @@ export async function loadData() {
 }
 
 export function addThreshold() {
-    console.log('[Mock] Add threshold')
+
 }
 
 export function editThreshold(threshold: StaleThreshold) {
-    console.log('[Mock] Edit threshold:', threshold.id)
+    void threshold
 }
 
 export function deleteThreshold(threshold: StaleThreshold) {
-    console.log('[Mock] Delete threshold:', threshold.id)
+    void threshold
 }
 
 export function saveThresholds() {
-    console.log('[Mock] Save thresholds')
+
 }
 
 

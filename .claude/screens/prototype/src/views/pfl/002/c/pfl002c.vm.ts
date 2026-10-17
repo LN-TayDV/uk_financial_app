@@ -55,6 +55,9 @@ export const i18n = {
         'PFL002C_31': 'đ',
         'PFL002C_32': 'Thử lại',
         'PFL002C_33': 'Sửa vị thế',
+        'PFL002C_54': 'Đóng',
+        'PFL002C_55': 'Xuất CSV',
+        'PFL002C_56': 'Thao tác hàng loạt',
     },
     en: {
         'PFL002C_1': 'Positions',
@@ -90,6 +93,9 @@ export const i18n = {
         'PFL002C_31': 'VND',
         'PFL002C_32': 'Retry',
         'PFL002C_33': 'Edit Position',
+        'PFL002C_54': 'Close',
+        'PFL002C_55': 'Export CSV',
+        'PFL002C_56': 'Bulk Action',
     }
 }
 

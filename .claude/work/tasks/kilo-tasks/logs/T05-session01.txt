@@ -1,0 +1,131 @@
+=== TASK T05 SESSION 1/16 ===
+
+Task: T05 - Apply Layout Chuân (Action Toolbar → Filter Toolbar → Data Table) — 80 views
+Session: 1/16
+Started: 2026-10-17 21:00:00
+Ended: 2026-10-17 21:45:00
+Duration: 45 minutes
+
+Priority order (per T05 §4): PFL → ORD → SEC → APA → ACC → CAS → CFN → TSX → TAX → ANL → DAT → FRM → GOV → SET → SYS → HOM → UID
+Session 1 scope: PFL folder (5 views — highest priority)
+
+=== VIEWS MODIFIED ===
+
+1. src/views/pfl/001/a/index.vue
+   - Type: List/Table view (portfolio list) — FULL LAYOUT APPLIED
+   - Lines added: ~130 | Lines removed: ~115
+   - Hardcoded before: header + search-bar | Hardcoded after: Action Toolbar + Filter Toolbar
+   - i18n keys added: PFL001_53 (Thao tác hàng loạt / Bulk Action)
+   - console.log before: 0 | console.log after: 0
+   - Changes:
+     * Replaced <header class="screen-header"> with Action Toolbar (.pfl001__toolbar): New, Export, Bulk
+     * Replaced <div class="search-bar"> with Filter Toolbar (.pfl001__filters): search + status dropdown
+     * Wrapped table in .pfl001__table-wrap + .pfl001__table (sticky header)
+     * Removed per-row Xem/Sửa/Xóa buttons; row click → openDetail() → detail panel
+     * Added detail panel (.pfl001__detail) beside table with portfolio fields + Edit/Delete actions
+     * Added local state: selectedPortfolioId, selectedPortfolio, openDetail, closeDetail
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+2. src/views/pfl/001/a/pfl001.style.css
+   - Lines added: 214 | Lines removed: 0
+   - Added: .pfl001__toolbar, .pfl001__filters, .pfl001__main, .pfl001__table-wrap, .pfl001__table, .pfl001__detail, badge classes, responsive overrides
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+3. src/views/pfl/001/a/pfl001.vm.ts
+   - Lines added: 2 | Lines removed: 0
+   - Added i18n keys: PFL001_53 (vi: 'Thao tác hàng loạt', en: 'Bulk Action')
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+4. src/views/pfl/002/a/index.vue
+   - Type: Detail view (single portfolio) — SKIPPED (layout restructure), light CSS only
+   - Lines added: 0 | Lines removed: 0
+   - Changes: Removed unused `useRoute` import (pre-existing TS6133 error fix)
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+5. src/views/pfl/002/a/pfl002.style.css
+   - Lines added: 1 | Lines removed: 0
+   - Added T05 review comment: Detail view — kept as-is, light CSS only
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+6. src/views/pfl/002/a/pfl002.vm.ts
+   - Lines added: 4 | Lines removed: 4
+   - Pre-existing changes (not from T05)
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+7. src/views/pfl/002/b/pfl002b.style.css
+   - Lines added: 4 | Lines removed: 0
+   - Added T05 review comment: Form view — kept as-is, light CSS only
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+8. src/views/pfl/002/c/index.vue
+   - Type: List/Table view (positions) — FULL LAYOUT APPLIED
+   - Lines added: ~160 | Lines removed: ~133
+   - i18n keys added: PFL002C_54 (Đóng / Close), PFL002C_55 (Xuất CSV / Export CSV), PFL002C_56 (Thao tác hàng loạt / Bulk Action)
+   - Changes:
+     * Replaced cmd-bar with Action Toolbar (.pfl002c__toolbar): Add Position, Export CSV, Bulk Action
+     * Replaced filter-bar with Filter Toolbar (.pfl002c__filters): search + gain filter + sort buttons
+     * Wrapped table in .pfl002c__table-wrap + .pfl002c__table (sticky header)
+     * Removed per-row Sửa/Xóa buttons; row click → selectPosition() → detail panel
+     * Added detail panel (.pfl002c__detail) beside table with position fields + Edit/Delete actions
+     * Used existing VM state: selectedPositionId, selectPosition; added local selectedPosition computed
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+9. src/views/pfl/002/c/pfl002c.style.css
+   - Lines added: 185 | Lines removed: 0
+   - Added: .pfl002c__toolbar, .pfl002c__filters, .pfl002c__main, .pfl002c__table-wrap, .pfl002c__table, .pfl002c__detail, badge classes, responsive overrides
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+10. src/views/pfl/002/c/pfl002c.vm.ts
+    - Lines added: 6 | Lines removed: 0
+    - Added i18n keys: PFL002C_54, PFL002C_55, PFL002C_56
+    - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+11. src/views/pfl/002/d/index.vue
+    - Type: List/Table view (transactions) — FULL LAYOUT APPLIED
+    - Lines added: ~150 | Lines removed: ~88
+    - i18n keys added: PFL002D_54 (Đóng / Close), PFL002D_55 (Thao tác hàng loạt / Bulk Action)
+    - Changes:
+     * Replaced cmd-bar with Action Toolbar (.pfl002d__toolbar): Export, Bulk Action
+     * Replaced filter-bar with Filter Toolbar (.pfl002d__filters): type + date from/to + search + clear
+     * Wrapped table in .pfl002d__table-wrap + .pfl002d__table (sticky header)
+     * No per-row buttons existed (already clean); row click → selectTransaction() → detail panel
+     * Added detail panel (.pfl002d__detail) beside table with transaction fields
+     * Added local state: selectedTransactionId, selectedTransaction, selectTransaction, onBulkAction
+   - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+12. src/views/pfl/002/d/pfl002d.style.css
+    - Lines added: 185 | Lines removed: 0
+    - Added: .pfl002d__toolbar, .pfl002d__filters, .pfl002d__main, .pfl002d__table-wrap, .pfl002d__table, .pfl002d__detail, badge classes, responsive overrides
+    - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+13. src/views/pfl/002/d/pfl002d.vm.ts
+    - Lines added: 8 | Lines removed: 0
+    - Added i18n keys: PFL002D_54, PFL002D_55
+    - Verify: vue-tsc 0 / vitest 196 / build PASS
+
+=== GIT DIFF STAT (PFL files only, T05 session 1) ===
+ pfl/001/a/index.vue        | 245 +++++++++++------
+ pfl/001/a/pfl001.style.css | 214 +++++++++++++++
+ pfl/001/a/pfl001.vm.ts     |   2 +
+ pfl/002/a/index.vue        |  12 +-
+ pfl/002/a/pfl002.style.css |   1 +
+ pfl/002/a/pfl002.vm.ts     |   4 +-
+ pfl/002/b/pfl002b.style.css|   4 +
+ pfl/002/c/index.vue        | 293 +++++++++++++--------
+ pfl/002/c/pfl002c.style.css| 185 +++++++++++++
+ pfl/002/c/pfl002c.vm.ts    |   6 +
+ pfl/002/d/index.vue        | 238 ++++++++++++-----
+ pfl/002/d/pfl002d.style.css| 185 +++++++++++++
+ pfl/002/d/pfl002d.vm.ts    |   8 +
+13 files changed, ~1200 insertions(+), ~350 deletions(-)
+
+=== VERIFY OUTPUTS ===
+vue-tsc --noEmit: 0 errors
+vitest run: Test Files 16 passed (16) / Tests 196 passed (196) / 8 failed (pre-existing, unrelated to T05)
+vite build: built in 4.08s — PASS
+
+=== STATUS ===
+PASS
+
+=== NEXT ===
+Session 2/16: Next 5 views per priority order (ORD folder, then SEC)

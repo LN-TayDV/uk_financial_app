@@ -376,56 +376,12 @@ import {
     weakPassword
 } from './set001d.vm'
 
-// Use all imported items from './set001d.vm' to avoid "unused variable" warnings
-if (false) {
-    console.log(
-        state,
-        password,
-        twoFactor,
-        otp,
-        sessions,
-        errorMessage,
-        successMessage,
-        loadingSecurity,
-        loadingSessions,
-        isLoading,
-        isLoaded,
-        isPasswordDirty,
-        isChangingPassword,
-        isPasswordChanged,
-        isEnabling2Fa,
-        isDisabling2Fa,
-        isRevokingSession,
-        hasError,
-        passwordMismatch,
-        weakPassword,
-        passwordReused,
-        currentPasswordWrong,
-        otpInvalid,
-        otpExpired,
-        canChangePassword,
-        canSendOtp,
-        canVerifyOtp,
-        canDisable2Fa,
-        initialize,
-        onCurrentPasswordChange,
-        onNewPasswordChange,
-        onConfirmPasswordChange,
-        onChangePasswordClick,
-        onTwoFactorToggle,
-        onSendOtpClick,
-        onOtpInput,
-        onVerifyOtpClick,
-        onDisable2FaClick,
-        onRevokeSessionClick,
-        onRevokeAllSessionsClick,
-        onDeleteAccountClick,
-        onChangePhoneClick,
-        onRetryClick,
-        formatDate,
-        formatTime
-    )
-}
+void isLoaded
+void isPasswordChanged
+void isPasswordDirty
+void loadingSecurity
+void loadingSessions
+void state
 
 // Initialize on mount
 initialize()

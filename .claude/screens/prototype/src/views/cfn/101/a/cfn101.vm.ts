@@ -570,7 +570,7 @@ export function checkConnections() {
         }
     })
     const okCount = checks.filter(c => c.hasMetric || c.source === 'MANUAL').length
-    console.log('[CFN-101] Connection check:', checks)
+
     showToastMsg(`Kiểm tra: ${okCount}/${checks.length} tham số có kết nối`, 'success')
 }
 

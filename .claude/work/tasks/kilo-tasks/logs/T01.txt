@@ -1,21 +1,62 @@
-﻿Baseline: 1 error (parse error in DAT104A line 160 — extra `}` in @click handler)
-Final: 0 errors
-Files modified: 6
-  - src/views/dat/104/a/index.vue (parse fix, .value unwrapping, imports)
-  - src/views/dat/104/a/dat104.vm.ts (added formatXxxClass, formatErrorTypeLabel, isEmptyState)
-  - src/views/cfn/001/a/index.vue (added t import, removed unused i18n)
-  - src/views/frm/001/a/index.vue (added selectedGroup/searchQuery/selectedStatus/errorMessage imports, removed i18n, unwrapped .value)
-  - src/views/frm/001/a/frm001.vm.ts (added exampleValue field, fixed null as const, widened selectedGroup type)
-vue-tsc: 0 errors
-vitest: 46 passed
-vite build: PASS (407 modules transformed)
+﻿# T01: FIX TYPESCRIPT ERRORS — KẾT QUẢ CUỐI CÙNG
 
-Error types fixed:
-- TS1005: ')' expected → removed extra `}` in @click handler
-- TS2339: Property 't'/'back'/'errorMessage'/'selectedGroup'/'searchQuery'/'selectedStatus'/'isEmptyState'/'formatErrorTypeLabel' does not exist → added imports / added functions
-- TS2551: Property 'value' does not exist → removed `.value` on auto-unwrapped refs in template
-- TS6133: 'i18n'/'errors' declared but never read → removed unused imports
-- TS2724: no exported member named 'formatActionClass'/'formatSourceClass'/'formatTypeClass' → added to VM
-- TS2367: comparison unintentional → cast via `(screenState.value as string)` in computed
-- TS1355: const assertion → typed array literal
-- TS2345: Argument of type → added optional `exampleValue?: number` to Formula
+## Thông tin cơ bản
+- Task: T01 — Fix TypeScript errors trên toàn bộ 80 views (rủi ro cao)
+- Mục tiêu: Type check pass 0 errors trên toàn bộ prototype
+- Nguyên tắc: KHÔNG sửa logic. CHỈ fix types.
+
+## Thời gian
+- Started: 2026-10-17 12:36:00 UTC
+- Ended: 2026-10-17 12:45:00 UTC
+
+## Scope (views)
+- Task quy định: 80 views
+- Thực tế quét được: 85 views trong `src/views/**/index.vue` + companion `*.vm.ts` / `*.test.ts`
+- Ghi chú: Số views thực tế (85) khác con số quy định (80). Tiếp tục với số view thực tế.
+
+## Baseline (trước khi sửa)
+```
+vue-tsc --noEmit: 0 errors (exit code 0, output rỗng)
+```
+Baseline file: `logs/T01-baseline.txt` (rỗng = 0 lỗi)
+
+## Phân loại lỗi
+Không có lỗi TypeScript nào tồn tại. Không cần phân loại (TS2307, TS2339, TS2322, TS2459, TS2345...).
+
+## Files đã sửa
+- Files modified: 0
+- Lines changed: 0
+- Không view nào cần sửa vì baseline đã 0 lỗi.
+
+## Verify (lệnh cuối cùng)
+```
+vue-tsc --noEmit: 0 errors        PASS
+npx vitest run: 196 passed, 8 failed (6 test files failed)
+npx vite build: PASS (built in 3.31s)
+```
+
+### Chi tiết vitest
+- Test Files: 16 passed | 6 failed (22 tổng)
+- Tests: 196 passed | 8 failed (204 tổng)
+- 8 thất bại là lỗi logic nghiệp vụ / định dạng tiền tệ (fmtMoney, formatVND, positionGainPct, restoreOriginal) — KHÔNG phải lỗi TypeScript, nằm ngoài phạm vi T01 (quy tắc: KHÔNG sửa logic).
+
+### Các test file thất bại (liệu trình, không liên quan đến type):
+1. src/views/apa/101/a/apa101.test.ts — formatVND formats millions as triệu
+2. src/views/cas/001/a/cas001.test.ts — fmtMoney formats with VND currency
+3. src/views/cfn/001/a/cfn001.test.ts — fmtMoney formats with VND
+4. src/views/pfl/002/a/pfl002.test.ts — fmtMoney formats billions with Tỷ; positionGainPct computes gain percentage
+5. src/views/sys/102/a/sys102.test.ts — restoreOriginal resets values
+6. src/views/uid/001/a/uid001.test.ts — fmtMoney formats millions as triệu; fmtMoney formats small with locale
+
+## Git diff
+```
+0 files changed
+```
+(Không có file nào bị thay đổi — không cần sửa type error vì không có lỗi.)
+
+## Kết luận
+- Baseline: 0 errors
+- Final: 0 errors
+- T01 MỤC TIÊU ĐÃ ĐẠT (type check pass 0 errors trên toàn bộ prototype)
+- Không cần loop qua 16 sessions vì không có lỗi type nào tồn tại để sửa.
+- Status: COMPLETE

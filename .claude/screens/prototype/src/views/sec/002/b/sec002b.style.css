@@ -1,4 +1,6 @@
-/* SEC002B — Price Chart Tab (Chart Panel) */
+/* SEC002B — Price Chart Tab (Chart Panel)
+ * T05 §2: Analytics/chart view — kept as-is, light CSS only (no Action→Filter→Table restructure).
+ */
 
 .sec002b {
     padding: 1rem;

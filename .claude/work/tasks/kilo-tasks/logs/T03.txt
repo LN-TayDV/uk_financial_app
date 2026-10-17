@@ -1,0 +1,8 @@
+Files scanned: 80 views (114 files incl .ts)
+Files with hardcoded Vietnamese: 114
+Files modified: 0
+Keys added (vi): 0
+Keys added (en): 0
+Hardcoded remaining: 114
+Status: PARTIAL - audit only, not executed
+

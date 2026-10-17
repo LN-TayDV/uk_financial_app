@@ -1,31 +1,44 @@
 <template>
     <screen-template :title="t('PFL002C_1')" screen-id="PFL002C">
         <div class="pfl002c">
+            <!-- Toast -->
+            <div v-if="toast" :class="'toast--' + toast.type" class="toast">{{ toast.message }}</div>
 
-            <!-- Z-CMD: Tab context + add button -->
-            <div class="cmd-bar">
-                <span class="cmd-bar__title">{{ t('PFL002C_1') }} — "Danh mục chính"</span>
-                <button class="btn btn--primary" @click="addPosition">
-                    + {{ t('PFL002C_2') }}
-                </button>
+            <!-- Action Toolbar -->
+            <div class="pfl002c__toolbar">
+                <div class="pfl002c__toolbar-left">
+                    <strong>{{ t('PFL002C_1') }}</strong>
+                    <span aria-hidden="true">|</span>
+                    <span>{{ t('PFL002C_24') }}: {{ sortedPositions.length }}</span>
+                </div>
+                <div class="pfl002c__toolbar-right">
+                    <button
+                        class="pfl002c__btn pfl002c__btn--primary"
+                        type="button"
+                        @click="addPosition"
+                    >
+                        + {{ t('PFL002C_2') }}
+                    </button>
+                    <button
+                        class="pfl002c__btn"
+                        type="button"
+                        @click="onExport"
+                    >
+                        {{ t('PFL002C_55') }}
+                    </button>
+                    <button
+                        class="pfl002c__btn"
+                        type="button"
+                        @click="onBulkAction"
+                    >
+                        {{ t('PFL002C_56') }}
+                    </button>
+                </div>
             </div>
 
-            <!-- Loading -->
-            <div v-if="screenState === 'LOADING'" class="state-loading">
-                {{ t('PFL002C_28') }} {{ t('PFL002C_29') }}
-            </div>
-
-            <!-- Error -->
-            <div v-else-if="screenState === 'ERROR'" class="state-error">
-                <p>{{ errorMessage }}</p>
-                <button class="btn btn--primary" @click="retry">{{ t('PFL002C_32') }}</button>
-            </div>
-
-            <!-- Main content -->
-            <div v-else class="pfl002c__content">
-
-                <!-- Z-AUX: filter + sort toolbar -->
-                <div class="filter-bar">
+            <!-- Filter Toolbar -->
+            <div class="pfl002c__filters" role="search">
+                <div class="pfl002c__filter pfl002c__search">
                     <input
                         v-model="filterSymbol"
                         :placeholder="t('PFL002C_3')"
@@ -33,115 +46,171 @@
                         type="text"
                         @input="applyFilter"
                     />
-                    <select v-model="filterGain" class="filter-input" @change="applyFilter">
+                </div>
+                <div class="pfl002c__filter">
+                    <label for="pfl002c-gain">{{ t('PFL002C_4') }}</label>
+                    <select id="pfl002c-gain" v-model="filterGain" class="filter-input" @change="applyFilter">
                         <option value="ALL">{{ t('PFL002C_5') }}</option>
                         <option value="GAIN">{{ t('PFL002C_6') }}</option>
                         <option value="LOSS">{{ t('PFL002C_7') }}</option>
                     </select>
+                </div>
+                <div class="pfl002c__filter">
                     <span class="filter-label">{{ t('PFL002C_4') }}:</span>
                     <button class="filter-sort-btn" @click="setSort('SYMBOL')">{{ t('PFL002C_8') }}</button>
                     <button class="filter-sort-btn" @click="setSort('GAIN')">{{ t('PFL002C_15') }}</button>
                     <button class="filter-sort-btn" @click="setSort('GAIN_PCT')">{{ t('PFL002C_16') }}</button>
                     <button class="filter-sort-btn" @click="setSort('VALUE')">{{ t('PFL002C_14') }}</button>
                 </div>
+            </div>
 
-                <!-- Z-WORK: positions table -->
-                <div class="card work-card">
+            <!-- Main split: table + detail panel -->
+            <div class="pfl002c__main">
+                <!-- Data Table -->
+                <div class="pfl002c__table-wrap" role="region" aria-label="Danh sách vị thế">
                     <div v-if="sortedPositions.length === 0" class="empty-state">
                         {{ t('PFL002C_25') }}
                         <button class="btn btn--outline btn--sm" @click="addPosition">
                             {{ t('PFL002C_26') }}
                         </button>
                     </div>
-                    <table v-else class="data-table">
+                    <table v-else class="pfl002c__table data-table">
                         <thead>
-                        <tr>
-                            <th>{{ t('PFL002C_8') }}</th>
-                            <th>{{ t('PFL002C_9') }}</th>
-                            <th class="text-right">{{ t('PFL002C_10') }}</th>
-                            <th class="text-right">{{ t('PFL002C_11') }}</th>
-                            <th class="text-right">{{ t('PFL002C_12') }}</th>
-                            <th class="text-right">{{ t('PFL002C_13') }}</th>
-                            <th class="text-right">{{ t('PFL002C_14') }}</th>
-                            <th class="text-right">{{ t('PFL002C_15') }}</th>
-                            <th class="text-right">{{ t('PFL002C_16') }}</th>
-                            <th>{{ t('PFL002C_30') }}</th>
-                        </tr>
+                            <tr>
+                                <th>{{ t('PFL002C_8') }}</th>
+                                <th>{{ t('PFL002C_9') }}</th>
+                                <th class="text-right">{{ t('PFL002C_10') }}</th>
+                                <th class="text-right">{{ t('PFL002C_11') }}</th>
+                                <th class="text-right">{{ t('PFL002C_12') }}</th>
+                                <th class="text-right">{{ t('PFL002C_13') }}</th>
+                                <th class="text-right">{{ t('PFL002C_14') }}</th>
+                                <th class="text-right">{{ t('PFL002C_15') }}</th>
+                                <th class="text-right">{{ t('PFL002C_16') }}</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr
-                            v-for="p in sortedPositions"
-                            :key="p.id"
-                            :class="{ 'row--selected': selectedPositionId === p.id }"
-                            @click="selectPosition(p.id)"
-                        >
-                            <td class="link-cell">{{ p.securitySymbol }}</td>
-                            <td>{{ p.securityName }}</td>
-                            <td class="text-right">{{ p.quantity.toLocaleString() }}</td>
-                            <td class="text-right">{{ formatVND(p.averageCost) }}</td>
-                            <td class="text-right">{{ formatVND(p.costBasis) }}</td>
-                            <td class="text-right">
-                                {{ formatVND(p.currentPrice) }}
-                                <span :title="t('PFL002C_29')" class="price-loading">⟳</span>
-                            </td>
-                            <td class="text-right">{{ formatVND(p.marketValue) }}</td>
-                            <td :class="gainColorClass(p.unrealizedGain)" class="text-right">
-                                {{ p.unrealizedGain > 0 ? '+' : '' }}{{ formatVND(p.unrealizedGain) }}
-                            </td>
-                            <td :class="gainColorClass(p.unrealizedGain)" class="text-right">
-                                {{ formatPct(p.unrealizedGainPct) }}
-                            </td>
-                            <td>
-                                <button class="btn btn--outline btn--sm" @click.stop="editPosition(p.id)">
-                                    {{ t('PFL002C_17') }}
-                                </button>
-                                <button class="btn btn--outline btn--sm" @click.stop="deletePosition(p.id)">
-                                    {{ t('PFL002C_18') }}
-                                </button>
-                            </td>
-                        </tr>
+                            <tr
+                                v-for="p in sortedPositions"
+                                :key="p.id"
+                                :class="{ 'row--selected': selectedPositionId === p.id }"
+                                @click="selectPosition(p.id)"
+                            >
+                                <td class="link-cell">{{ p.securitySymbol }}</td>
+                                <td>{{ p.securityName }}</td>
+                                <td class="text-right">{{ p.quantity.toLocaleString() }}</td>
+                                <td class="text-right">{{ formatVND(p.averageCost) }}</td>
+                                <td class="text-right">{{ formatVND(p.costBasis) }}</td>
+                                <td class="text-right">
+                                    {{ formatVND(p.currentPrice) }}
+                                    <span :title="t('PFL002C_29')" class="price-loading">⟳</span>
+                                </td>
+                                <td class="text-right">{{ formatVND(p.marketValue) }}</td>
+                                <td :class="gainColorClass(p.unrealizedGain)" class="text-right">
+                                    {{ p.unrealizedGain > 0 ? '+' : '' }}{{ formatVND(p.unrealizedGain) }}
+                                </td>
+                                <td :class="gainColorClass(p.unrealizedGainPct)" class="text-right">
+                                    {{ formatPct(p.unrealizedGainPct) }}
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- Z-WORK: summary bar (PositionSummaryVO) -->
-                <div v-if="summary" class="card summary-bar">
-                    <h4 class="summary-bar__title">{{ t('PFL002C_19') }}</h4>
-                    <div class="summary-bar__kpis">
-                        <div class="kpi">
-                            <div class="kpi__label">{{ t('PFL002C_20') }}</div>
-                            <div class="kpi__value">{{ formatVND(summary.totalMarketValue) }}</div>
+                <!-- Detail Panel -->
+                <aside v-if="selectedPosition" class="pfl002c__detail" aria-label="Chi tiết vị thế">
+                    <div class="pfl002c__detail-header">
+                        <h3 class="pfl002c__detail-title">{{ selectedPosition.securityName }}</h3>
+                        <button
+                            class="pfl002c__btn"
+                            type="button"
+                            @click="selectedPositionId = null"
+                        >
+                            {{ t('PFL002C_54') }}
+                        </button>
+                    </div>
+
+                    <div class="pfl002c__detail-grid">
+                        <div class="pfl002c__detail-label">{{ t('PFL002C_8') }}</div>
+                        <div class="pfl002c__detail-value">{{ selectedPosition.securitySymbol }}</div>
+
+                        <div class="pfl002c__detail-label">{{ t('PFL002C_9') }}</div>
+                        <div class="pfl002c__detail-value">{{ selectedPosition.securityName }}</div>
+
+                        <div class="pfl002c__detail-label">{{ t('PFL002C_10') }}</div>
+                        <div class="pfl002c__detail-value">{{ selectedPosition.quantity.toLocaleString() }}</div>
+
+                        <div class="pfl002c__detail-label">{{ t('PFL002C_11') }}</div>
+                        <div class="pfl002c__detail-value">{{ formatVND(selectedPosition.averageCost) }}</div>
+
+                        <div class="pfl002c__detail-label">{{ t('PFL002C_12') }}</div>
+                        <div class="pfl002c__detail-value">{{ formatVND(selectedPosition.costBasis) }}</div>
+
+                        <div class="pfl002c__detail-label">{{ t('PFL002C_13') }}</div>
+                        <div class="pfl002c__detail-value">{{ formatVND(selectedPosition.currentPrice) }}</div>
+
+                        <div class="pfl002c__detail-label">{{ t('PFL002C_14') }}</div>
+                        <div class="pfl002c__detail-value">{{ formatVND(selectedPosition.marketValue) }}</div>
+
+                        <div class="pfl002c__detail-label">{{ t('PFL002C_15') }}</div>
+                        <div class="pfl002c__detail-value">
+                            {{ selectedPosition.unrealizedGain > 0 ? '+' : '' }}{{ formatVND(selectedPosition.unrealizedGain) }}
                         </div>
-                        <div class="kpi">
-                            <div class="kpi__label">{{ t('PFL002C_21') }}</div>
-                            <div class="kpi__value">{{ formatVND(summary.totalCostBasis) }}</div>
+
+                        <div class="pfl002c__detail-label">{{ t('PFL002C_16') }}</div>
+                        <div class="pfl002c__detail-value">{{ formatPct(selectedPosition.unrealizedGainPct) }}</div>
+                    </div>
+
+                    <div style="margin-top: 12px; display: flex; gap: 8px;">
+                        <button
+                            class="pfl002c__btn pfl002c__btn--primary"
+                            type="button"
+                            @click="editPosition(selectedPosition.id)"
+                        >
+                            {{ t('PFL002C_17') }}
+                        </button>
+                        <button
+                            class="pfl002c__btn"
+                            type="button"
+                            @click="deletePosition(selectedPosition.id)"
+                        >
+                            {{ t('PFL002C_18') }}
+                        </button>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Summary bar (giữ nguyên) -->
+            <div v-if="summary" class="card summary-bar">
+                <h4 class="summary-bar__title">{{ t('PFL002C_19') }}</h4>
+                <div class="summary-bar__kpis">
+                    <div class="kpi">
+                        <div class="kpi__label">{{ t('PFL002C_20') }}</div>
+                        <div class="kpi__value">{{ formatVND(summary.totalMarketValue) }}</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi__label">{{ t('PFL002C_21') }}</div>
+                        <div class="kpi__value">{{ formatVND(summary.totalCostBasis) }}</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi__label">{{ t('PFL002C_22') }}</div>
+                        <div :class="gainColorClass(summary.totalUnrealizedGain)" class="kpi__value">
+                            {{
+                                summary.totalUnrealizedGain > 0 ? '+' : ''
+                            }}{{ formatVND(summary.totalUnrealizedGain) }}
                         </div>
-                        <div class="kpi">
-                            <div class="kpi__label">{{ t('PFL002C_22') }}</div>
-                            <div :class="gainColorClass(summary.totalUnrealizedGain)" class="kpi__value">
-                                {{
-                                    summary.totalUnrealizedGain > 0 ? '+' : ''
-                                }}{{ formatVND(summary.totalUnrealizedGain) }}
-                            </div>
-                        </div>
-                        <div class="kpi">
-                            <div class="kpi__label">{{ t('PFL002C_23') }}</div>
-                            <div :class="gainColorClass(summary.totalUnrealizedGain)" class="kpi__value">
-                                {{ formatPct(summary.totalUnrealizedGainPct) }}
-                            </div>
-                        </div>
-                        <div class="kpi">
-                            <div class="kpi__label">{{ t('PFL002C_24') }}</div>
-                            <div class="kpi__value">{{ summary.positionCount }}</div>
-                        </div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi__label">{{ t('PFL002C_23') }}</div>
+                        <div class="kpi__value">{{ formatPct(summary.totalUnrealizedGainPct) }}</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi__label">{{ t('PFL002C_24') }}</div>
+                        <div class="kpi__value">{{ summary.positionCount }}</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Toast -->
-            <div v-if="toast" :class="'toast--' + toast.type" class="toast">{{ toast.message }}</div>
-
-            <!-- Add Position Modal -->
+            <!-- Add Position Modal (giữ nguyên) -->
             <div v-if="addPositionModalOpen" class="modal-overlay" @click.self="closeAddPositionModal">
                 <div class="modal">
                     <div class="modal__header">
@@ -181,7 +250,7 @@
                 </div>
             </div>
 
-            <!-- Edit Position Modal -->
+            <!-- Edit Position Modal (giữ nguyên) -->
             <div v-if="editPositionModalOpen" class="modal-overlay" @click.self="closeEditPosition">
                 <div class="modal">
                     <div class="modal__header">
@@ -221,7 +290,7 @@
                 </div>
             </div>
 
-            <!-- Delete Position Confirm Modal -->
+            <!-- Delete Position Confirm Modal (giữ nguyên) -->
             <div v-if="deleteConfirmOpen && positionToDelete" class="modal-overlay modal--danger"
                  @click.self="closeDeleteConfirm">
                 <div class="modal">
@@ -243,7 +312,7 @@
 </template>
 
 <script lang="ts" setup>
-import {onMounted, ref} from 'vue'
+import {computed, onMounted, ref} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     addPosition,
@@ -258,18 +327,16 @@ import {
     editForm,
     editPosition,
     editPositionModalOpen,
-    errorMessage,
     filterGain,
     filterSymbol,
     formatPct,
     formatVND,
     gainColorClass,
     loadData,
+    positions,
     positionToDelete,
-    retry,
     saveAddPosition,
     saveEditPosition,
-    screenState,
     selectedPositionId,
     selectPosition,
     setSort,
@@ -284,6 +351,9 @@ onMounted(() => {
     loadData('pf-001')
 })
 
+// Detail panel selection (layout standard: click row → detail panel)
+const selectedPosition = computed(() => positions.value.find(p => p.id === selectedPositionId.value))
+
 // Add position form state
 const newPosSymbol = ref('')
 const newPosName = ref('')
@@ -294,12 +364,21 @@ const newPosSector = ref('')
 
 function handleAddPosition() {
     saveAddPosition(newPosSymbol.value, newPosName.value, newPosQty.value, newPosAvgCost.value, newPosPrice.value, newPosSector.value)
+    // reset form
     newPosSymbol.value = ''
     newPosName.value = ''
     newPosQty.value = 0
     newPosAvgCost.value = 0
     newPosPrice.value = 0
     newPosSector.value = ''
+}
+
+function onExport(): void {
+    showToast('Chức năng xuất CSV sẽ được triển khai.', 'success')
+}
+
+function onBulkAction(): void {
+    showToast('Chức năng thao tác hàng loạt sẽ được triển khai.', 'success')
 }
 
 // Template-bound refs (read to satisfy noUnusedLocals; invoked in template)

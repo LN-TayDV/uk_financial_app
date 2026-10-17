@@ -567,7 +567,7 @@ export function exportExcel() {
     exporting.value = true
     setTimeout(() => {
         exporting.value = false
-        console.log('[Mock] Export Excel: PFL-002_positions.xlsx')
+
     }, 500)
 }
 
@@ -576,7 +576,7 @@ export function runRebalance() {
     rebalancing.value = true
     setTimeout(() => {
         rebalancing.value = false
-        console.log('[Mock] Run rebalance done')
+
     }, 900)
 }
 

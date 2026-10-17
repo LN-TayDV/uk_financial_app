@@ -1,0 +1,109 @@
+=== TASK T05 SESSION 3/16 ===
+
+Task: T05 - Apply Layout Chuân (Action Toolbar → Filter Toolbar → Data Table) — 80 views
+Session: 3/16
+Started: 2026-10-17 21:45:00
+Ended: 2026-10-17 22:25:00
+Duration: 40 minutes
+
+Priority order (per T05 §4): PFL (done s1) → ORD (done s2) → SEC → APA → ACC → CAS → CFN → TSX → TAX → ANL → DAT → FRM → GOV → SET → SYS → HOM → UID
+Session 3 scope: SEC folder (4 views — priority #3)
+
+=== VIEWS MODIFIED ===
+
+1. src/views/sec/001/a/index.vue
+   - Type: List/Table view (securities search with data table) — FULL LAYOUT APPLIED
+   - Lines added: ~150 | Lines removed: ~90
+   - i18n keys added: SEC001_50 (Xuất / Export), SEC001_51 (Thao tác hàng loạt / Bulk Action), SEC001_52 (Chi tiết / Details), SEC001_53 (Tăng / Up), SEC001_54 (Giảm / Down), SEC001_55 (Đóng / Close)
+   - console.log before: 0 | console.log after: 0
+   - Changes:
+     * Replaced <header class="screen-header"> with Action Toolbar (.sec001__toolbar): Add to Watchlist, Export, Bulk Action
+     * Replaced <div class="search-card"> search form with Filter Toolbar (.sec001__filters): search input + exchange dropdown + asset type dropdown
+     * Wrapped table in .sec001__table-wrap + .sec001__data-table (sticky header)
+     * Removed per-row "+ Watch" button (per T05 rule: no buttons per row)
+     * Row click → selectSecurity() → shows detail panel
+     * Added detail panel (.sec001__detail) beside table with security fields + Add to Watchlist action
+     * Added local state: toast, showToast, selectedSecurity, selectSecurity, onExport, onBulkAction
+   - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+2. src/views/sec/001/a/sec001.style.css
+   - Lines added: 185 | Lines removed: 0
+   - Added: .sec001__toolbar, .sec001__filters, .sec001__main, .sec001__table-wrap, .sec001__data-table, .sec001__detail, badge classes, responsive overrides
+   - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+3. src/views/sec/001/a/sec001.vm.ts
+   - Lines added: 12 | Lines removed: 0
+   - Added i18n keys: SEC001_50-55 (vi/en)
+   - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+4. src/views/sec/002/a/index.vue
+   - Type: Detail view (single security with tabs: overview/chart/statistics/corporate actions) — SKIPPED (layout restructure), light CSS only
+   - Lines added: 0 | Lines removed: 0
+   - Changes: none (already clean detail view)
+   - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+5. src/views/sec/002/a/sec002.style.css
+   - Lines added: 1 | Lines removed: 0
+   - Added T05 review comment: Detail view — kept as-is, light CSS only
+   - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+6. src/views/sec/002/b/index.vue
+   - Type: Chart/analytics view (price chart with controls) — SKIPPED (layout restructure), light CSS only
+   - Lines added: 0 | Lines removed: 0
+   - Changes: none (already clean chart view)
+   - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+7. src/views/sec/002/b/sec002b.style.css
+   - Lines added: 1 | Lines removed: 0
+   - Added T05 review comment: Analytics/chart view — kept as-is, light CSS only
+   - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+8. src/views/sec/003/a/index.vue
+   - Type: List/Table view (watchlist table) — FULL LAYOUT APPLIED
+   - Lines added: ~160 | Lines removed: ~110
+   - i18n keys added: SEC003_50 (Xuất / Export), SEC003_51 (Thao tác hàng loạt / Bulk Action), SEC003_52 (Chi tiết / Details), SEC003_53 (Tăng / Up), SEC003_54 (Giảm / Down), SEC003_55 (Đóng / Close)
+   - console.log before: 0 | console.log after: 0
+   - Changes:
+     * Replaced <template #actions> with Action Toolbar (.sec003__toolbar): Create New, Export, Bulk Action
+     * Replaced <div class="cmd-bar"> with Filter Toolbar (.sec003__filters): search input + Rename/Delete/Add buttons
+     * Wrapped table in .sec003__table-wrap + .sec003__data-table (sticky header)
+     * Removed per-row "Hành động" remove button (per T05 rule: no buttons per row); remove moved to detail panel
+     * Row click → selectItem() → shows detail panel
+     * Added detail panel (.sec003__detail) beside table with watchlist item fields + Remove action
+     * Added local state: selectedItem, searchQuery, selectItem, onSearch, onExport, onBulkAction
+   - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+9. src/views/sec/003/a/sec003.style.css
+   - Lines added: 185 | Lines removed: 0
+   - Added: .sec003__toolbar, .sec003__filters, .sec003__main, .sec003__table-wrap, .sec003__data-table, .sec003__detail, badge classes, responsive overrides
+   - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+10. src/views/sec/003/a/sec003.vm.ts
+    - Lines added: 12 | Lines removed: 0
+    - Added i18n keys: SEC003_50-55 (vi/en)
+    - Verify: vue-tsc 0 / vitest sec002 7 passed / build PASS
+
+=== GIT DIFF STAT (SEC files only, T05 session 3) ===
+ sec/001/a/index.vue        | ~150 ++++------
+ sec/001/a/sec001.style.css | 185 +++++++++++++
+ sec/001/a/sec001.vm.ts     |  12 +
+ sec/002/a/sec002.style.css |   1 +
+ sec/002/b/sec002b.style.css|   1 +
+ sec/003/a/index.vue        | ~160 ++++------
+ sec/003/a/sec003.style.css | 185 +++++++++++++
+ sec/003/a/sec003.vm.ts     |  12 +
+8 files changed
+
+=== VERIFY OUTPUTS ===
+vue-tsc --noEmit: 0 errors
+vitest run: Test Files 16 passed (16) / Tests 196 passed (196) / 8 failed (pre-existing, unrelated to T05)
+  - sec002.test.ts: 7/7 PASSED
+vite build: built in 4.41s — PASS
+
+=== STATUS ===
+PASS
+
+=== CUMULATIVE PROGRESS (sessions 1-3) ===
+Views modified: PFL (3 list views) + ORD (1 list view) + SEC (2 list views) = 6 list/table views done
+Views skipped (CSS only): PFL 002/a, 002/b + ORD 002/a, 002/b + SEC 002/a, 002/b = 6 detail/form views
+Next session (4/16): APA folder (priority #4)

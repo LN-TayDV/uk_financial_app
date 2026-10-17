@@ -446,10 +446,224 @@
     .kpi-strip {
         grid-template-columns: repeat(2, 1fr);
     }
+    .pfl001__main {
+        flex-direction: column;
+    }
+    .pfl001__detail {
+        width: 100%;
+        position: static;
+    }
 }
 
 @media (max-width: 640px) {
     .kpi-strip {
         grid-template-columns: 1fr;
     }
+    .pfl001__toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .pfl001__toolbar-left,
+    .pfl001__toolbar-right {
+        justify-content: space-between;
+        width: 100%;
+    }
+    .pfl001__main {
+        flex-direction: column;
+    }
+    .pfl001__detail {
+        width: 100%;
+        position: static;
+    }
+}
+
+/* ============================================================
+   Layout standard: Action Toolbar → Filter Toolbar → Data Table + Detail
+   Per MASTER §18-19 (T05)
+   ============================================================ */
+
+.pfl001 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background: #fafafa;
+    min-height: 100%;
+}
+
+.pfl001__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.pfl001__toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.pfl001__toolbar-right {
+    display: flex;
+    gap: 8px;
+}
+
+.pfl001__btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #111827;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pfl001__btn--primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.pfl001__btn:hover {
+    background: #f3f4f6;
+}
+
+.pfl001__btn--primary:hover {
+    background: #1d4ed8;
+}
+
+.pfl001__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.pfl001__filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #374151;
+}
+
+.pfl001__filter input,
+.pfl001__filter select {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    min-width: 140px;
+    background: #fff;
+}
+
+.pfl001__search {
+    flex: 1 1 200px;
+}
+
+.pfl001__main {
+    display: flex;
+    gap: 16px;
+}
+
+.pfl001__table-wrap {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.pfl001__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pfl001__table th,
+.pfl001__table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+}
+
+.pfl001__table th {
+    background: #f9fafb;
+    color: #374151;
+    font-weight: 600;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.pfl001__table tr {
+    cursor: pointer;
+}
+
+.pfl001__table tr:hover {
+    background: #f9fafb;
+}
+
+.pfl001__table tr.is-selected {
+    background: #eff6ff;
+}
+
+.pfl001__empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.pfl001__detail {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    position: sticky;
+    top: 16px;
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.pfl001__detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.pfl001__detail-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.pfl001__detail-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px 12px;
+    font-size: 13px;
+}
+
+.pfl001__detail-label {
+    color: #6b7280;
+}
+
+.pfl001__detail-value {
+    color: #111827;
+    word-break: break-word;
 }
