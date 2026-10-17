@@ -149,7 +149,22 @@ export async function runTest(tc: TestCase) {
 }
 
 export function addTestCase() {
-    console.log('[Mock] Add test case')
+    const formulaCode = prompt('Mã công thức:', '')
+    if (!formulaCode) return
+    const formulaName = prompt('Tên công thức:', '')
+    if (!formulaName) return
+    const expected = parseFloat(prompt('Giá trị kỳ vọng:', '0') || '0')
+    if (isNaN(expected)) return
+    testCases.value.push({
+        id: String(testCases.value.length + 1),
+        formulaCode,
+        formulaName,
+        inputValues: {},
+        expected,
+        actual: null,
+        status: 'pending'
+    })
+    alert('Đã thêm test case cho ' + formulaCode)
 }
 
 

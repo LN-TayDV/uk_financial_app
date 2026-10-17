@@ -307,18 +307,29 @@ export async function handleImport() {
     importing.value = true
     await new Promise(r => setTimeout(r, 1000))
     importing.value = false
-    console.log('[Mock] Import completed')
+    alert('Import đã hoàn tất')
 }
 
 export async function handlePublish() {
     publishing.value = true
     await new Promise(r => setTimeout(r, 800))
     publishing.value = false
-    console.log('[Mock] Publish draft completed')
+    alert('Publish nháp thành công')
 }
 
 export function exportExcel() {
-    console.log('[Mock] Export Excel')
+    const data = getCurrentData()
+    const headers = ['Mã', 'Nhãn', 'Giá trị', 'Đơn vị', 'Pack']
+    const rows = data.map(r => [r.code, r.label, String(r.value), r.unit, r.pack])
+    const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'})
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `bctc-${selectedPeriod.value.id}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+    alert('Xuất Excel thành công')
 }
 
 export function refresh() {
@@ -326,7 +337,8 @@ export function refresh() {
 }
 
 export function search() {
-    console.log('[Mock] Search:', searchQuery.value)
+    // Search is handled via searchQuery reactive ref; filtering done in template
+    loadData()
 }
 
 // Formatters

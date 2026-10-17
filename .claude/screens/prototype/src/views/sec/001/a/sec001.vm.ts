@@ -197,6 +197,7 @@ export const loading = ref(false)
 export const searchQuery = ref('')
 export const exchange = ref('')
 export const assetType = ref('')
+export const watchlist = ref<Security[]>([])
 
 export const results = computed(() => {
     return allSecurities.value.filter(sec => {
@@ -214,11 +215,16 @@ export async function loadData() {
 }
 
 export function search() {
-    console.log('[Mock] Search:', searchQuery.value, exchange.value, assetType.value)
+    loadData()
 }
 
 export function addToWatchlist(row: Security) {
-    console.log('[Mock] Add to watchlist:', row.ticker)
+    if (watchlist.value.some(s => s.ticker === row.ticker)) {
+        alert(row.ticker + ' đã có trong watchlist')
+        return
+    }
+    watchlist.value.push(row)
+    alert('Đã thêm ' + row.ticker + ' vào watchlist')
 }
 
 export function formatCurrency(v: number): string {

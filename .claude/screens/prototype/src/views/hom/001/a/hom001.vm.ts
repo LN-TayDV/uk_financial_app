@@ -475,3 +475,11 @@ export async function loadData() {
     screenState.value = 'LOADED'
 }
 
+export function dismissAlert(alertId: string) {
+    const idx = alerts.value.findIndex(a => a.id === alertId)
+    if (idx !== -1) alerts.value.splice(idx, 1)
+    if (alerts.value.length === 0) {
+        showToastMsg(t('HOM001_80'), 'success')
+    }
+}
+

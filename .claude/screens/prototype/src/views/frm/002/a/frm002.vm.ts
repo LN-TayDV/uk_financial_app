@@ -137,19 +137,32 @@ export function insertVariable(code: string) {
 export function checkSyntax() {
     // Simple syntax check - in real app would validate expression
     syntaxValid.value = formData.value.expression.length > 0 && !formData.value.expression.includes('{{')
-    console.log('[Mock] Syntax check:', syntaxValid.value ? 'Valid' : 'Invalid')
+    alert(syntaxValid.value ? t('FRM002_37') : t('FRM002_38'))
 }
 
 export function saveDraft() {
-    console.log('[Mock] Save draft:', formData.value)
+    if (!formData.value.name) {
+        alert(t('FRM002_34'))
+        return
+    }
+    alert('Đã lưu nháp: ' + formData.value.name)
 }
 
 export function saveAndActivate() {
-    console.log('[Mock] Save and activate:', formData.value)
+    if (!formData.value.name) {
+        alert(t('FRM002_34'))
+        return
+    }
+    formData.value.status = 'active'
+    alert(t('FRM002_36'))
 }
 
 export function testRun() {
-    console.log('[Mock] Test run:', formData.value.expression)
+    if (!formData.value.expression) {
+        alert(t('FRM002_35'))
+        return
+    }
+    alert('Chạy thử biểu thức: ' + formData.value.expression)
 }
 
 

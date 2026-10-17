@@ -1,5 +1,6 @@
 import {currentLang} from '@/composables/useLanguage'
 import {computed, ref} from 'vue'
+import {useNavigation} from '@/composables/useNavigation'
 
 /**
  * ORD002 — Chi tiết lệnh (Order Detail)
@@ -195,10 +196,13 @@ const DomainDataSource = {
     }
 }
 
-const currentOrderId = 'ORD-001'
+export const currentOrderId = 'ORD-001'
 
 export const order = computed<OrderDetail>(() => DomainDataSource.getOrderDetail(currentOrderId))
 export const fills = computed<Fill[]>(() => DomainDataSource.getFillHistory(currentOrderId))
+
+// Mutable order status (allows cancelOrder to transition status)
+export const orderStatus = ref<OrderStatus>(order.value.status)
 
 // ============================================================
 // LAYER 3: SCREEN STATE & ACTIONS
@@ -212,11 +216,14 @@ export function switchTab(tabId: TabId) {
 }
 
 export function newOrder() {
-    console.log('[Mock] New order modal')
+    const {navigateTo} = useNavigation()
+    navigateTo('/view/ord/002/b')
 }
 
 export function cancelOrder() {
-    console.log('[Mock] Cancel order confirm:', order.value.orderId)
+    if (orderStatus.value === 'CANCELLED') return
+    orderStatus.value = 'CANCELLED'
+    alert('Đã hủy lệnh ' + order.value.orderId)
 }
 
 // ============================================================
@@ -237,7 +244,7 @@ export const orderTypeText = computed<string>(() =>
 )
 
 export const statusText = computed<string>(() => {
-    const s = order.value.status
+    const s = orderStatus.value
     if (s === 'PARTIAL') return t('ORD002_37')
     if (s === 'FILLED') return t('ORD002_38')
     if (s === 'PENDING') return t('ORD002_39')
@@ -245,7 +252,7 @@ export const statusText = computed<string>(() => {
 })
 
 export const statusBadgeClass = computed<string>(() => {
-    const s = order.value.status
+    const s = orderStatus.value
     if (s === 'FILLED') return 'badge--filled'
     if (s === 'CANCELLED') return 'badge--cancelled'
     return 'badge--pending'

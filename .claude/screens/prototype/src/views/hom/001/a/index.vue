@@ -57,7 +57,7 @@
                                     v-for="(action, idx) in alert.actions"
                                     :key="idx"
                                     :class="['btn', `btn--${action.variant}`, 'btn--sm']"
-                                    @click="action.nav ? navigateTo(action.nav) : () => {}"
+                                    @click="action.nav ? navigateTo(action.nav) : () => dismissAlert(alert.id)"
                                 >{{ t(action.labelKey) }}
                                 </button>
                             </div>
@@ -119,7 +119,7 @@
 
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {alerts, kpiMetrics, loadData, quickActions, recentActivities, t} from './hom001.vm'
+import {alerts, dismissAlert, kpiMetrics, loadData, quickActions, recentActivities, t} from './hom001.vm'
 import {onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 

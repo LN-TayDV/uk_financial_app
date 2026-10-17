@@ -182,15 +182,38 @@ export function setTab(tab: 'accounts' | 'transactions' | 'history') {
 }
 
 export function importCSV() {
-    console.log('[Mock] Import CSV')
+    const input = document.createElement('input')
+    input.type = 'file'
+    input.accept = '.csv'
+    input.onchange = (e: any) => {
+        const file = e.target.files?.[0]
+        if (!file) return
+        const reader = new FileReader()
+        reader.onload = () => {
+            const text = reader.result as string
+            const lines = text.split('\n').filter(l => l.trim())
+            if (lines.length < 2) {
+                alert('File CSV trống hoặc không hợp lệ')
+                return
+            }
+            alert(`Đã import ${lines.length - 1} dòng từ ${file.name}`)
+            loadData()
+        }
+        reader.readAsText(file)
+    }
+    input.click()
 }
 
 export function refreshBankFeed() {
-    console.log('[Mock] Refresh bank feed')
+    loading.value = true
+    setTimeout(() => {
+        loading.value = false
+        alert('Đã làm mới feed ngân hàng')
+    }, 500)
 }
 
 export function publishDraft() {
-    console.log('[Mock] Publish draft')
+    alert('Đã publish nháp tiền mặt & sao kê')
 }
 
 export function fmtMoney(v: number): string {

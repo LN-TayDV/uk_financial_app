@@ -189,15 +189,44 @@ export function setTab(tab: 'lots' | 'wash' | 'harvest') {
 }
 
 export function exportExcel() {
-    console.log('[Mock] Export tax report')
+    const data = taxLots.value
+    const headers = ['Mã', 'Số lượng', 'Ngày mua', 'Giá mua', 'Sàn', 'Lãi/Lỗ', 'Kỳ hạn', 'Wash Sale', 'Trạng thái']
+    const rows = data.map(l => [
+        l.symbol,
+        String(l.quantity),
+        l.buyDate,
+        String(l.buyPrice),
+        l.market,
+        String(l.gainLoss),
+        l.term,
+        l.wash ? 'Có' : 'Không',
+        l.status
+    ])
+    const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'})
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `bao-cao-thue-${new Date().toISOString().slice(0, 10)}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+    alert('Xuất báo cáo thuế thành công')
 }
 
 export function createReport() {
-    console.log('[Mock] Create tax report')
+    const pending = taxLots.value.filter(l => l.status === 'pending').length
+    const completed = taxLots.value.filter(l => l.status === 'completed').length
+    alert(`Báo cáo thuế:\n- Tổng lots: ${taxLots.value.length}\n- Chưa xử lý: ${pending}\n- Đã xử lý: ${completed}\n- Tổng thuế phải nộp: ${fmtMoney(totalTaxPayable.value)}`)
 }
 
 export function harvest() {
-    console.log('[Mock] Tax lot harvesting')
+    const harvestable = taxLots.value.filter(l => l.status === 'pending' && l.gainLoss < 0)
+    if (harvestable.length === 0) {
+        alert('Không có lot nào để harvest (tax-loss harvesting)')
+        return
+    }
+    alert(`Đã harvest ${harvestable.length} lot:\n${harvestable.map(l => l.symbol).join(', ')}`)
+    loadData()
 }
 
 export const totalTaxPayable = ref(3450000)

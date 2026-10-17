@@ -1,4 +1,5 @@
 import {currentLang} from '@/composables/useLanguage'
+import {useNavigation} from '@/composables/useNavigation'
 
 /**
  * SEC002 — Chi tiết chứng khoán (Security Detail)
@@ -247,15 +248,17 @@ export function setPeriod(periodId: string) {
 
 export function toggleWatchlist() {
     inWatchlist.value = !inWatchlist.value
-    console.log('[Mock]', inWatchlist.value ? t('SEC002_30') : t('SEC002_31'))
+    alert(inWatchlist.value ? t('SEC002_30') : t('SEC002_31'))
 }
 
 export function buy() {
-    console.log('[Mock] Buy order:', DomainDataSource.security.symbol)
+    const {navigateTo} = useNavigation()
+    navigateTo('/view/ord/002/b')
 }
 
 export function sell() {
-    console.log('[Mock] Sell order:', DomainDataSource.security.symbol)
+    const {navigateTo} = useNavigation()
+    navigateTo('/view/ord/002/b')
 }
 
 // ============================================================

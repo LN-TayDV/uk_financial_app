@@ -1,152 +1,186 @@
 <template>
-    <screen-template :title="t('APA002_1')" screen-id="APA002A">
-        <div class="apa002">
-            <div class="container">
-                <!-- Command Bar -->
-                <header class="cmd-bar">
-                    <h1 class="cmd-bar__title">{{ t('APA002_1') }}</h1>
-                    <div class="cmd-bar__right">
-                        <button class="btn btn--outline" @click="onRefresh">🔄 {{ t('APA002_50') }}</button>
-                        <button class="btn btn--outline" @click="onExport">📥 {{ t('APA002_31') }}</button>
-                    </div>
-                </header>
-
-                <!-- KPI Strip -->
-                <div class="kpi-strip">
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_6') }}</div>
-                        <div class="kpi-card__value">{{ fmtMoney(totalAP) }}</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_7') }}</div>
-                        <div class="kpi-card__value">{{ avgDPO }} {{ t('APA002_10') }}</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_8') }}</div>
-                        <div class="kpi-card__value" style="color:var(--uk-app-success)">{{
-                                fmtMoney(earlyPaySavings)
-                            }}
-                        </div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_55') }}</div>
-                        <div class="kpi-card__value" style="color:var(--uk-app-warning)">{{
-                                fmtMoney(dueIn7Days)
-                            }}
-                        </div>
-                    </div>
-                </div>
-
-                <!-- DPO Trend Table -->
-                <div class="card">
-                    <div class="card__header"><h2 class="card__title">{{ t('APA002_30') }}</h2></div>
-                    <div class="card__body">
-                        <table class="data-table">
-                            <thead>
-                            <tr>
-                                <th>{{ t('APA002_1') }}</th>
-                                <th style="text-align:right">{{ t('APA002_25') }} (ngày)</th>
-                                <th style="text-align:right">{{ t('APA002_1') }}</th>
-                                <th style="text-align:right">{{ t('APA002_1') }}</th>
-                                <th style="text-align:center">{{ t('APA002_1') }}</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr v-for="row in bucketRows" :key="row.period">
-                                <td>{{ row.period }}</td>
-                                <td style="text-align:right;font-weight:600">{{ row.dpo }}</td>
-                                <td :style="{ color: row.change < 0 ? 'var(--uk-app-success)' : 'var(--uk-app-danger)' }"
-                                    style="text-align:right">
-                                    {{ row.change > 0 ? '+' : '' }}{{ row.change }}
-                                </td>
-                                <td :style="{ color: row.yoy < 0 ? 'var(--uk-app-success)' : 'var(--uk-app-danger)' }"
-                                    style="text-align:right">
-                                    {{ row.yoy > 0 ? '+' : '' }}{{ row.yoy }}%
-                                </td>
-                                <td style="text-align:center"><span v-if="row.verified" class="badge badge--ok">✓</span>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Payment Schedule Table -->
-                <div class="card">
-                    <div class="card__header"><h2 class="card__title">{{ t('APA002_47') }} — {{ t('APA002_55') }}</h2>
-                    </div>
-                    <div class="card__body">
-                        <table class="data-table">
-                            <thead>
-                            <tr>
-                                <th>{{ t('APA002_17') }}</th>
-                                <th>{{ t('APA002_1') }}</th>
-                                <th>{{ t('APA002_10') }} đáo hạn</th>
-                                <th style="text-align:right">{{ t('APA002_20') }}</th>
-                                <th style="text-align:right">{{ t('APA002_1') }}</th>
-                                <th style="text-align:right">{{ t('APA002_22') }}</th>
-                                <th style="text-align:center">{{ t('APA002_1') }}</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr v-for="row in supplierRows" :key="row.contract">
-                                <td>{{ row.supplier }}</td>
-                                <td>{{ row.contract }}</td>
-                                <td>{{ row.dueDate }}</td>
-                                <td style="text-align:right">{{ fmtMoney(row.amount) }}</td>
-                                <td style="text-align:right">{{ row.discountPct }}%</td>
-                                <td style="text-align:right">{{
-                                        row.discountPct > 0 ? fmtMoney(row.savings) : '-'
-                                    }}
-                                </td>
-                                <td style="text-align:center">
-                                        <span :class="{
-                                            'badge--ok': row.status === 'current',
-                                            'badge--warning': row.status === 'due-soon',
-                                            'badge--danger': row.status === 'overdue'
-                                        }" class="badge">
-                                            {{
-                                                row.status === 'current' ? 'Trong hạn' : row.status === 'due-soon' ? 'Sắp đến hạn' : 'Quá hạn'
-                                            }}
-                                        </span>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
+    <screen-template :title="t('ACC102_1')" screen-id="ACC102A">
+        <div class="acc102">
+            <!-- Page Header -->
+            <div class="section-header">
+                <div>
+                    <h1 class="section-header__title">{{ t('ACC102_1') }}</h1>
+                    <nav class="breadcrumb">
+                        <a href="#" @click.prevent>{{ t('ACC102_34') }}</a>
+                        <span>/</span>
+                        <a href="#" @click.prevent>{{ t('ACC102_35') }}</a>
+                        <span>/</span>
+                        <span>{{ t('ACC102_1') }}</span>
+                    </nav>
                 </div>
             </div>
 
-            <div v-if="showToast" :class="'toast--' + toastType" aria-live="polite" class="toast" role="status">
-                {{ toastMessage }}
+            <!-- Z-CMD -->
+            <div class="cmd-bar">
+                <button class="btn btn--outline" @click="goBack">
+                    <span>←</span>
+                    {{ t('ACC102_33') }}
+                </button>
+            </div>
+
+            <!-- Error State -->
+            <div v-if="error" class="detail-card">
+                <div class="error-state">
+                    <div class="error-state__icon">⚠</div>
+                    <div class="error-state__message">{{ t('ACC102_31') }}</div>
+                    <button class="btn btn--outline" @click="retry">{{ t('ACC102_RETRY') }}</button>
+                </div>
+            </div>
+
+            <!-- Detail Card -->
+            <div v-else class="detail-card">
+                <!-- Card Header -->
+                <div class="card-header">
+                    <span class="card-title">{{ tx.transactionId }}</span>
+                    <div class="badges">
+                        <span :class="['badge', typeBadgeClass]">{{ typeText }}</span>
+                        <span :class="['badge', statusBadgeClass]">{{ statusText }}</span>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body">
+                    <!-- Amount Section -->
+                    <div class="detail-section">
+                        <div class="amount-card">
+                            <div class="amount-value" :class="{ 'amount-value--negative': sign === '-' }">{{ sign }}{{ fmtNum(tx.amount) }}</div>
+                            <div class="amount-label">{{ t('ACC102_16') }}</div>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_17') }}</span>
+                            <span class="detail-value">{{ fmtMoney(tx.fee) }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_18') }}</span>
+                            <span class="detail-value" :class="sign === '+' ? 'detail-value--positive' : ''">{{ sign }}{{ fmtMoney(tx.netAmount) }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Identity Section -->
+                    <div class="detail-section">
+                        <div class="section-title">{{ t('ACC102_36') }}</div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_2') }}</span>
+                            <span class="detail-value detail-value--mono">{{ tx.transactionId }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_3') }}</span>
+                            <span class="detail-value detail-value--mono">{{ tx.reference }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_15') }}</span>
+                            <span class="detail-value">{{ tx.accountNumber }} ({{ tx.accountId }})</span>
+                        </div>
+                    </div>
+
+                    <!-- Balance Section -->
+                    <div class="detail-section">
+                        <div class="section-title">{{ t('ACC102_37') }}</div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_19') }}</span>
+                            <span class="detail-value">{{ fmtMoney(tx.balanceBefore) }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_16') }}</span>
+                            <span class="detail-value detail-value--positive">+{{ fmtMoney(tx.amount) }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_20') }}</span>
+                            <span class="detail-value">{{ fmtMoney(tx.balanceAfter) }}</span>
+                        </div>
+                        <div class="balance-check" v-if="reconciled">
+                            <span class="balance-check__icon">✓</span>
+                            <span class="balance-check__text">{{ t('ACC102_21') }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Bank Section -->
+                    <div class="detail-section">
+                        <div class="section-title">{{ t('ACC102_22') }}</div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_24') }}</span>
+                            <span class="detail-value">{{ tx.bankName }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_38') }}</span>
+                            <span class="detail-value detail-value--mono">{{ tx.bankCode }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_23') }}</span>
+                            <span class="detail-value detail-value--mono">{{ tx.bankTransactionId }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">{{ t('ACC102_27') }}</span>
+                            <span class="detail-value">{{ paymentMethodText }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Section -->
+                    <div class="detail-section">
+                        <div class="section-title">{{ t('ACC102_29') }}</div>
+                        <div class="timeline">
+                            <div
+                                v-for="step in timelineSteps"
+                                :key="step.labelKey"
+                                class="timeline-item"
+                            >
+                                <div
+                                    :class="['timeline-dot', { 'timeline-dot--done': step.done, 'timeline-dot--current': step.current }]"
+                                ></div>
+                                <div class="timeline-label">{{ t(step.labelKey) }}</div>
+                                <div class="timeline-time">{{ step.time }}</div>
+                            </div>
+                        </div>
+                        <div class="detail-row" style="margin-top: 12px;">
+                            <span class="detail-label">{{ t('ACC102_30') }}</span>
+                            <span class="detail-value">{{ durationText }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Description Section -->
+                    <div class="detail-section">
+                        <div class="section-title">{{ t('ACC102_28') }}</div>
+                        <div class="detail-row">
+                            <span class="detail-value" style="text-align:left">{{ tx.description }}</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import {onMounted} from 'vue'
+import {useNavigation} from '@/composables/useNavigation'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    avgDPO,
-    bucketRows,
-    dueIn7Days,
-    earlyPaySavings,
+    durationText,
+    error,
     fmtMoney,
-    loadData,
-    onExport,
-    onRefresh,
-    showToast,
-    supplierRows,
+    fmtNum,
+    paymentMethodText,
+    reconciled,
+    retry,
+    sign,
+    statusBadgeClass,
+    statusText,
     t,
-    toastMessage,
-    toastType,
-    totalAP
-} from '../../../apa/002/a/apa002.vm'
+    timelineSteps,
+    tx,
+    typeBadgeClass,
+    typeText
+} from './acc102.vm'
 
-onMounted(() => {
-    loadData()
-})
+const {navigateTo} = useNavigation()
+
+function goBack() {
+    navigateTo('/view/acc/002/a')
+}
 </script>
 
-<style scoped src="../../../apa/002/a/apa002.style.css"></style>
+<style scoped src="./acc102.style.css"></style>

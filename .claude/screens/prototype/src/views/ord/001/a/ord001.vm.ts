@@ -211,11 +211,11 @@ export function displayStatus(status: string): string {
 }
 
 export function viewDetail(router: any, row: OrderRecord) {
-    router.push({name: 'ORD002A', params: {id: row.id}})
+    router.push({name: 'ORD002A', query: {id: row.id}})
 }
 
-export function openNewOrder() {
-    return {name: 'ORD002B'}
+export function openNewOrder(router: any) {
+    router.push({name: 'ORD002B'})
 }
 
 export function formatDate(iso: string): string {

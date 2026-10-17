@@ -83,3 +83,4 @@ build.gradle*
 uk.vue/src/main/webapp/.tools/tmp/
 
 /.claude/screens/prototype/dist/
+/.claude/screens/prototype/.claude/

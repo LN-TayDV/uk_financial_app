@@ -198,14 +198,12 @@ export function ALGO_GET_SESSIONS(): SessionDTO[] {
     return getMockSessions()
 }
 
-export function ALGO_CHANGE_PASSWORD(dto: ChangePasswordDTO): void {
-    // Mock implementation: just reset the form and show success
-    // In reality, this would call an API
-    console.log('Change password called with:', dto)
+export function ALGO_CHANGE_PASSWORD(_dto: ChangePasswordDTO): void {
+    // Mock implementation: domain-layer placeholder, UI flow handled by onChangePasswordClick
 }
 
-export function ALGO_SEND_OTP(dto: OtpRequestDTO): void {
-    console.log('Send OTP called with:', dto)
+export function ALGO_SEND_OTP(_dto: OtpRequestDTO): void {
+    // Mock implementation: domain-layer placeholder, UI flow handled by onSendOtpClick
 }
 
 export function ALGO_VERIFY_AND_ENABLE_2FA(_dto: VerifyOTPRequestDTO): TwoFactorSettingsDTO {
@@ -215,16 +213,16 @@ export function ALGO_VERIFY_AND_ENABLE_2FA(_dto: VerifyOTPRequestDTO): TwoFactor
     return settings
 }
 
-export function ALGO_DISABLE_2FA(currentPassword: string): void {
-    console.log('Disable 2FA called with password:', currentPassword)
+export function ALGO_DISABLE_2FA(_currentPassword: string): void {
+    // Mock implementation: domain-layer placeholder, UI flow handled by onDisable2FaClick
 }
 
-export function ALGO_REVOKE_SESSION(sessionId: string): void {
-    console.log('Revoke session called with id:', sessionId)
+export function ALGO_REVOKE_SESSION(_sessionId: string): void {
+    // Mock implementation: domain-layer placeholder, UI flow handled by onRevokeSessionClick
 }
 
-export function ALGO_REVOKE_ALL_SESSIONS(exceptSessionId: string): void {
-    console.log('Revoke all sessions except:', exceptSessionId)
+export function ALGO_REVOKE_ALL_SESSIONS(_exceptSessionId: string): void {
+    // Mock implementation: domain-layer placeholder, UI flow handled by onRevokeAllSessionsClick
 }
 
 // ============================================================
@@ -445,7 +443,7 @@ export function onDeleteAccountClick() {
 // Placeholder for changing phone number - not implemented in this prototype
 export function onChangePhoneClick() {
     // This would navigate to a phone change screen in a real implementation
-    console.log('Change phone number clicked')
+    alert('Chức năng thay đổi số điện thoại chưa được triển khai trong phiên bản nguyên mẫu')
 }
 
 // Retry handler

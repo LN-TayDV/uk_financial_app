@@ -144,28 +144,38 @@ export async function loadData() {
 }
 
 export function refreshMatrix() {
-    console.log('[Mock] Refresh matrix')
     loadData()
 }
 
 export function openSource() {
-    console.log('[Mock] Open source')
+    activeTab.value = 'matrix'
+    loadData()
 }
 
 export function loadHistory() {
-    console.log('[Mock] Load history')
+    activeTab.value = 'history'
+    loadData()
 }
 
 export function publishDraft() {
-    console.log('[Mock] Publish draft summary')
+    loadData()
+    alert('Đã publish nháp tổng hợp')
 }
 
 export function lockPeriodCount() {
-    console.log('[Mock] Lock period count')
+    loadData()
+    alert('Đã chốt số kỳ')
 }
 
 export function downloadTemplate() {
-    console.log('[Mock] Download template')
+    const csv = 'packId,sourceId,status,coveragePct\n'
+    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'})
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'dat001-template.csv'
+    a.click()
+    URL.revokeObjectURL(url)
 }
 
 export function setTab(tab: 'matrix' | 'history') {

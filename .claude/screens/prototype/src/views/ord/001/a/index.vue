@@ -21,7 +21,7 @@
                     <option value="filled">{{ t('ORD001_6') }}</option>
                     <option value="cancelled">{{ t('ORD001_7') }}</option>
                 </select>
-                <button class="btn btn-primary" @click="openNewOrder">＋ {{ t('ORD001_8') }}</button>
+                <button class="btn btn-primary" @click="openNewOrder(router)">＋ {{ t('ORD001_8') }}</button>
             </template>
 
             <template #cell-orderId="{ row }">

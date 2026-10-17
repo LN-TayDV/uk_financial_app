@@ -1,115 +1,128 @@
 <template>
-    <screen-template :title="t('APA002_1')" screen-id="APA002A">
-        <div class="apa002">
-            <div class="container">
-                <!-- Command Bar -->
-                <header class="cmd-bar">
-                    <h1 class="cmd-bar__title">{{ t('APA002_1') }}</h1>
-                    <div class="cmd-bar__right">
-                        <button class="btn btn--outline" @click="onRefresh">🔄 {{ t('APA002_50') }}</button>
-                        <button class="btn btn--outline" @click="onExport">📥 {{ t('APA002_31') }}</button>
-                    </div>
-                </header>
+    <screen-template :title="t('ACC002A_1')" screen-id="ACC002A">
+        <div class="acc002">
+            <!-- Header -->
+            <header class="screen-header">
+                <div class="screen-header__left">
+                    <button class="btn btn--outline" @click="goBack">← {{ t('ACC002A_12') }}</button>
+                    <h1 class="screen-title">{{ account?.accountNumber }}</h1>
+                </div>
+                <div class="screen-header__actions">
+                    <button class="btn btn--success" @click="deposit">+ {{ t('ACC002A_9') }}</button>
+                    <button class="btn btn--danger" @click="withdraw">- {{ t('ACC002A_10') }}</button>
+                </div>
+            </header>
 
-                <!-- KPI Strip -->
-                <div class="kpi-strip">
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_6') }}</div>
-                        <div class="kpi-card__value">{{ fmtMoney(totalAP) }}</div>
+            <!-- Balance Card -->
+            <section class="balance-card" v-if="account">
+                <div class="balance-card__label">{{ t('ACC002A_4') }}</div>
+                <div class="balance-card__value">{{ formatVND(account.totalBalance) }}</div>
+                <div class="balance-card__detail">
+                    <div class="balance-card__item">
+                        <div class="balance-card__item-label">{{ t('ACC002A_2') }}</div>
+                        <div class="balance-card__item-value">{{ formatVND(account.availableBalance) }}</div>
                     </div>
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_7') }}</div>
-                        <div class="kpi-card__value">{{ avgDPO }} {{ t('APA002_10') }}</div>
+                    <div class="balance-card__item">
+                        <div class="balance-card__item-label">{{ t('ACC002A_3') }}</div>
+                        <div class="balance-card__item-value">{{ formatVND(account.pendingBalance) }}</div>
                     </div>
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_8') }}</div>
-                        <div class="kpi-card__value" style="color:var(--uk-app-success)">{{
-                                fmtMoney(earlyPaySavings)
-                            }}
-                        </div>
+                </div>
+            </section>
+
+            <!-- Info Grid -->
+            <div class="info-grid" v-if="account">
+                <div class="info-card">
+                    <div class="info-card__title">{{ t('ACC002A_5') }}</div>
+                    <div class="info-row">
+                        <span class="info-row__label">{{ t('ACC002A_5') }}</span>
+                        <span class="info-row__value">{{ account.accountNumber }}</span>
                     </div>
-                    <div class="kpi-card">
-                        <div class="kpi-card__label">{{ t('APA002_55') }}</div>
-                        <div class="kpi-card__value" style="color:var(--uk-app-warning)">{{
-                                fmtMoney(dueIn7Days)
-                            }}
-                        </div>
+                    <div class="info-row">
+                        <span class="info-row__label">{{ t('ACC002A_7') }}</span>
+                        <span class="info-row__value">{{ account.type }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-row__label">Ngân hàng</span>
+                        <span class="info-row__value">{{ account.bankName }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-row__label">Chi nhánh</span>
+                        <span class="info-row__value">{{ account.bankBranch }}</span>
                     </div>
                 </div>
 
-                <!-- DPO Trend Table -->
-                <div class="card">
-                    <div class="card__header"><h2 class="card__title">{{ t('APA002_30') }}</h2></div>
-                    <div class="card__body">
-                        <table class="data-table">
-                            <thead>
-                            <tr>
-                                <th>{{ t('APA002_1') }}</th>
-                                <th style="text-align:right">{{ t('APA002_25') }} (ngày)</th>
-                                <th style="text-align:right">{{ t('APA002_1') }}</th>
-                                <th style="text-align:right">{{ t('APA002_1') }}</th>
-                                <th style="text-align:center">{{ t('APA002_1') }}</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr v-for="row in bucketRows" :key="row.period">
-                                <td>{{ row.period }}</td>
-                                <td style="text-align:right;font-weight:600">{{ row.dpo }}</td>
-                                <td :style="{ color: row.change < 0 ? 'var(--uk-app-success)' : 'var(--uk-app-danger)' }"
-                                    style="text-align:right">
-                                    {{ row.change > 0 ? '+' : '' }}{{ row.change }}
-                                </td>
-                                <td :style="{ color: row.yoy < 0 ? 'var(--uk-app-success)' : 'var(--uk-app-danger)' }"
-                                    style="text-align:right">
-                                    {{ row.yoy > 0 ? '+' : '' }}{{ row.yoy }}%
-                                </td>
-                                <td style="text-align:center"><span v-if="row.verified" class="badge badge--ok">✓</span>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
+                <div class="info-card">
+                    <div class="info-card__title">Ngân hàng liên kết</div>
+                    <div class="info-row">
+                        <span class="info-row__label">Ngân hàng</span>
+                        <span class="info-row__value">{{ account.bankName }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-row__label">Chi nhánh</span>
+                        <span class="info-row__value">{{ account.bankBranch }}</span>
                     </div>
                 </div>
 
-                <!-- Payment Schedule Table -->
-                <div class="card">
-                    <div class="card__header"><h2 class="card__title">{{ t('APA002_47') }} — {{ t('APA002_55') }}</h2>
+                <div class="info-card">
+                    <div class="info-card__title">Hạn mức</div>
+                    <div class="info-row">
+                        <span class="info-row__label">Nạp tối đa/ngày</span>
+                        <span class="info-row__value">{{ formatVND(account.dailyDepositLimit) }}</span>
                     </div>
-                    <div class="card__body">
+                    <div class="info-row">
+                        <span class="info-row__label">Rút tối đa/ngày</span>
+                        <span class="info-row__value">{{ formatVND(account.dailyWithdrawLimit) }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button
+                    v-for="tab in tabs"
+                    :key="tab.id"
+                    :class="{ active: activeTab === tab.id }"
+                    class="tab"
+                    @click="setTab(tab.id as Tab)"
+                >{{ t(tab.labelKey) }}</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content" :class="{ active: activeTab === 'ALL' }" id="tab-all">
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">{{ t('ACC002A_8') }}</h2>
+                    </div>
+                    <div class="card__body" style="padding: 0;">
                         <table class="data-table">
                             <thead>
                             <tr>
-                                <th>{{ t('APA002_17') }}</th>
-                                <th>{{ t('APA002_1') }}</th>
-                                <th>{{ t('APA002_10') }} đáo hạn</th>
-                                <th style="text-align:right">{{ t('APA002_20') }}</th>
-                                <th style="text-align:right">{{ t('APA002_1') }}</th>
-                                <th style="text-align:right">{{ t('APA002_22') }}</th>
-                                <th style="text-align:center">{{ t('APA002_1') }}</th>
+                                <th>{{ t('ACC002A_16') }}</th>
+                                <th>{{ t('ACC002A_17') }}</th>
+                                <th>{{ t('ACC002A_18') }}</th>
+                                <th>{{ t('ACC002A_19') }}</th>
+                                <th>{{ t('ACC002A_20') }}</th>
+                                <th>{{ t('ACC002A_21') }}</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <tr v-for="row in supplierRows" :key="row.contract">
-                                <td>{{ row.supplier }}</td>
-                                <td>{{ row.contract }}</td>
-                                <td>{{ row.dueDate }}</td>
-                                <td style="text-align:right">{{ fmtMoney(row.amount) }}</td>
-                                <td style="text-align:right">{{ row.discountPct }}%</td>
-                                <td style="text-align:right">{{
-                                        row.discountPct > 0 ? fmtMoney(row.savings) : '-'
-                                    }}
+                            <tr
+                                v-for="tx in filteredTransactions"
+                                :key="tx.id"
+                            >
+                                <td>{{ formatDate(tx.createdAt) }}</td>
+                                <td>{{ tx.type }}</td>
+                                <td :class="['amount', tx.type === 'DEPOSIT' ? 'amount--positive' : 'amount--negative']">
+                                    {{ (tx.type === 'DEPOSIT' || tx.type === 'DIVIDEND' || tx.type === 'INTEREST') ? '+' : '-' }}{{ formatVND(tx.amount) }}
                                 </td>
-                                <td style="text-align:center">
-                                        <span :class="{
-                                            'badge--ok': row.status === 'current',
-                                            'badge--warning': row.status === 'due-soon',
-                                            'badge--danger': row.status === 'overdue'
-                                        }" class="badge">
-                                            {{
-                                                row.status === 'current' ? 'Trong hạn' : row.status === 'due-soon' ? 'Sắp đến hạn' : 'Quá hạn'
-                                            }}
-                                        </span>
-                                </td>
+                                <td>{{ formatVND(tx.fee) }}</td>
+                                <td>{{ formatVND(tx.netAmount) }}</td>
+                                <td><span :class="{
+                                    'badge--completed': tx.status === 'COMPLETED',
+                                    'badge--pending': tx.status === 'PENDING',
+                                    'badge--processing': tx.status === 'PROCESSING',
+                                    'badge--failed': tx.status === 'FAILED'
+                                }" class="badge">{{ tx.status }}</span></td>
                             </tr>
                             </tbody>
                         </table>
@@ -117,36 +130,129 @@
                 </div>
             </div>
 
-            <div v-if="showToast" :class="'toast--' + toastType" aria-live="polite" class="toast" role="status">
-                {{ toastMessage }}
+            <div class="tab-content" v-if="activeTab === 'DEPOSIT'" id="tab-deposit">
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">{{ t('ACC002A_9') }}</h2>
+                    </div>
+                    <div class="card__body" style="padding: 0;">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th>{{ t('ACC002A_16') }}</th>
+                                <th>{{ t('ACC002A_18') }}</th>
+                                <th>Phương thức</th>
+                                <th>{{ t('ACC002A_21') }}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="tx in filteredTransactions.filter(t => t.type === 'DEPOSIT')" :key="tx.id">
+
+                                <td>{{ formatDate(tx.createdAt) }}</td>
+                                <td class="amount--positive">+{{ formatVND(tx.amount) }}</td>
+                                <td>{{ tx.paymentMethod || '—' }}</td>
+                                <td><span class="badge badge--completed">{{ tx.status }}</span></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" v-if="activeTab === 'WITHDRAW'" id="tab-withdraw">
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">{{ t('ACC002A_10') }}</h2>
+                    </div>
+                    <div class="card__body" style="padding: 0;">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th>{{ t('ACC002A_16') }}</th>
+                                <th>{{ t('ACC002A_18') }}</th>
+                                <th>Ngân hàng</th>
+                                <th>{{ t('ACC002A_21') }}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="tx in filteredTransactions.filter(t => t.type === 'WITHDRAW')" :key="tx.id">
+                                <td>{{ formatDate(tx.createdAt) }}</td>
+                                <td class="amount--negative">-{{ formatVND(tx.amount) }}</td>
+                                <td>{{ (account && account.bankName) || '—' }}</td>
+                                <td><span :class="{'badge--completed': tx.status === 'COMPLETED', 'badge--pending': tx.status !== 'COMPLETED'}" class="badge">{{ tx.status }}</span></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" v-if="activeTab === 'HISTORY'" id="tab-history">
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">Lịch sử</h2>
+                    </div>
+                    <div class="card__body" style="padding: 0;">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th>{{ t('ACC002A_16') }}</th>
+                                <th>{{ t('ACC002A_17') }}</th>
+                                <th>{{ t('ACC002A_18') }}</th>
+                                <th>{{ t('ACC002A_21') }}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="tx in filteredTransactions.filter(t => t.status === 'COMPLETED')" :key="tx.id">
+                                <td>{{ formatDate(tx.createdAt) }}</td>
+                                <td>{{ tx.type }}</td>
+                                <td :class="['amount', tx.type === 'DEPOSIT' ? 'amount--positive' : 'amount--negative']">
+                                    {{ (tx.type === 'DEPOSIT' || tx.type === 'DIVIDEND' || tx.type === 'INTEREST') ? '+' : '-' }}{{ formatVND(tx.amount) }}
+                                </td>
+                                <td><span class="badge badge--completed">{{ tx.status }}</span></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div v-if="screenState === 'ERROR'" class="state-error">
+                <div class="state-error__icon">⚠</div>
+                <div class="state-error__message">{{ t('ACC002A_26') }}</div>
+                <button class="btn btn--outline" @click="retry">{{ t('ACC002A_27') }}</button>
             </div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    avgDPO,
-    bucketRows,
-    dueIn7Days,
-    earlyPaySavings,
-    fmtMoney,
+    account,
+    activeTab,
+    deposit,
+    filteredTransactions,
+    formatDate,
+    formatVND,
+    goBack,
     loadData,
-    onExport,
-    onRefresh,
-    showToast,
-    supplierRows,
+    retry,
+    screenState,
+    setTab,
     t,
-    toastMessage,
-    toastType,
-    totalAP
-} from '../../../apa/002/a/apa002.vm'
+    withdraw,
+    type Tab
+} from './acc002.vm'
 
-onMounted(() => {
-    loadData()
-})
+const tabs = [
+    {id: 'ALL', labelKey: 'ACC002A_8'},
+    {id: 'DEPOSIT', labelKey: 'ACC002A_9'},
+    {id: 'WITHDRAW', labelKey: 'ACC002A_10'},
+    {id: 'HISTORY', labelKey: 'ACC002A_11'}
+]
+
+loadData('acc-001')
 </script>
 
-<style scoped src="../../../apa/002/a/apa002.style.css"></style>
+<style scoped src="./acc002.style.css"></style>

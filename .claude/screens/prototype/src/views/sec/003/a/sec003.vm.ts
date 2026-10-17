@@ -124,23 +124,55 @@ export function selectWatchlist(wl: Watchlist) {
 }
 
 export function createWatchlist() {
-    console.log('[Mock] Create watchlist')
+    const name = prompt('Nhập tên watchlist:', 'Watchlist mới')
+    if (!name) return
+    const id = String(Date.now())
+    watchlists.value.push({
+        id,
+        name,
+        isDefault: false,
+        items: []
+    })
 }
 
 export function renameWatchlist(wl: Watchlist) {
-    console.log('[Mock] Rename watchlist:', wl.id)
+    const name = prompt('Đổi tên watchlist:', wl.name)
+    if (!name) return
+    wl.name = name
 }
 
 export function deleteWatchlist(wl: Watchlist) {
-    console.log('[Mock] Delete watchlist:', wl.id)
+    if (!confirm('Bạn có chắc muốn xóa watchlist "' + wl.name + '"?')) return
+    const idx = watchlists.value.findIndex(w => w.id === wl.id)
+    if (idx !== -1) watchlists.value.splice(idx, 1)
+    if (selectedWatchlist.value?.id === wl.id) {
+        selectedWatchlist.value = watchlists.value.length > 0 ? watchlists.value[0] : null
+    }
 }
 
 export function addSecurity(ticker: string) {
-    console.log('[Mock] Add security:', ticker)
+    if (!selectedWatchlist.value) return
+    if (selectedWatchlist.value.items.some(i => i.ticker === ticker)) {
+        alert(ticker + ' đã có trong watchlist')
+        return
+    }
+    if (selectedWatchlist.value.items.length >= 50) {
+        alert('Đã đạt giới hạn 50 chứng khoán')
+        return
+    }
+    selectedWatchlist.value.items.push({
+        ticker,
+        name: ticker,
+        price: 0,
+        change: 0,
+        changePct: 0
+    })
 }
 
 export function removeSecurity(ticker: string) {
-    console.log('[Mock] Remove security:', ticker)
+    if (!selectedWatchlist.value) return
+    const idx = selectedWatchlist.value.items.findIndex(i => i.ticker === ticker)
+    if (idx !== -1) selectedWatchlist.value.items.splice(idx, 1)
 }
 
 export function fmtMoney(v: number): string {

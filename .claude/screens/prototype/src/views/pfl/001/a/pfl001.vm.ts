@@ -1,4 +1,5 @@
 import {currentLang, setLanguage} from '@/composables/useLanguage'
+import {useNavigationContext} from '@/composables/useNavigationContext'
 
 /**
  * PFL001 - Danh sách danh mục đầu tư
@@ -334,8 +335,8 @@ export function exportExcel() {
 }
 
 export function viewPortfolio(portfolio: Portfolio) {
-    // Navigation handled by component via navigateToChild (context: portfolioId)
-    console.log('[Mock] View portfolio:', portfolio.id)
+    const {navigateToChild} = useNavigationContext()
+    navigateToChild('PFL002A', {portfolioId: portfolio.id})
 }
 
 export function editPortfolio(portfolio: Portfolio) {

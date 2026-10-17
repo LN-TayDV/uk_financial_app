@@ -1,0 +1,263 @@
+/* DAT-200 — Metrics Explorer
+ * Layout: Action Toolbar → Filter Toolbar → Data Table + Detail Panel
+ * Per MASTER §16 + §17.  */
+
+.dat200 {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background: #fafafa;
+    min-height: 100%;
+}
+
+.dat200__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.dat200__toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.dat200__toolbar-right {
+    display: flex;
+    gap: 8px;
+}
+
+.dat200__btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #111827;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.dat200__btn--primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+.dat200__btn:hover {
+    background: #f3f4f6;
+}
+
+.dat200__btn--primary:hover {
+    background: #1d4ed8;
+}
+
+.dat200__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.dat200__filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #374151;
+}
+
+.dat200__filter input,
+.dat200__filter select {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    min-width: 140px;
+    background: #fff;
+}
+
+.dat200__search {
+    flex: 1 1 200px;
+}
+
+.dat200__table-wrap {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.dat200__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.dat200__table th,
+.dat200__table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+}
+
+.dat200__table th {
+    background: #f9fafb;
+    color: #374151;
+    font-weight: 600;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.dat200__table tr {
+    cursor: pointer;
+}
+
+.dat200__table tr:hover {
+    background: #f9fafb;
+}
+
+.dat200__table tr.is-selected {
+    background: #eff6ff;
+}
+
+.dat200__metric-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #1f2937;
+}
+
+.dat200__badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.dat200__badge--verified {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.dat200__badge--pending {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.dat200__badge--failed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.dat200__badge--unknown {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.dat200__empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.dat200__detail {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    position: sticky;
+    top: 16px;
+}
+
+.dat200__detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.dat200__detail-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.dat200__detail-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 8px 12px;
+    font-size: 13px;
+}
+
+.dat200__detail-label {
+    color: #6b7280;
+}
+
+.dat200__detail-value {
+    color: #111827;
+    word-break: break-word;
+}
+
+.dat200__relation {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.dat200__relation h4 {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 600;
+    margin: 0 0 6px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.dat200__relation ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.dat200__relation li {
+    background: #f3f4f6;
+    color: #1f2937;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+}
+
+.dat200__copy {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    color: #4b5563;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.dat200__copy:hover {
+    background: #f3f4f6;
+}

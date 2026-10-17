@@ -183,11 +183,31 @@ export function selectYear(year: string) {
 }
 
 export function exportExcel() {
-    console.log('[Mock] Export tax report to Excel')
+    const data = lotDetails.value
+    const headers = ['Mã', 'Ngày mua', 'Giá mua', 'Ngày bán', 'Giá bán', 'Lãi/Lỗ', 'Thuế', 'Trạng thái']
+    const rows = data.map(l => [
+        l.symbol,
+        l.buyDate,
+        String(l.buyPrice),
+        l.sellDate,
+        String(l.sellPrice),
+        String(l.gainLoss),
+        String(l.tax),
+        l.status
+    ])
+    const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
+    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'})
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `bao-cao-thue-${selectedYear.value}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+    alert('Xuất Excel báo cáo thuế thành công')
 }
 
 export function exportPDF() {
-    console.log('[Mock] Export tax report to PDF')
+    alert('Xuất PDF báo cáo thuế năm ' + selectedYear.value + ' (chức năng export PDF sẽ được triển khai trong phiên bản đầy đủ)')
 }
 
 export function fmtMoney(v: number): string {

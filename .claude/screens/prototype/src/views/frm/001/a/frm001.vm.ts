@@ -189,15 +189,43 @@ export async function loadData() {
 }
 
 export function addFormula() {
-    console.log('[Mock] Add formula')
+    const code = prompt('Nhập mã công thức:', '')
+    if (!code) return
+    const name = prompt('Tên công thức:', '')
+    if (!name) return
+    const expression = prompt('Biểu thức:', '')
+    if (!expression) return
+    const newId = String(formulas.value.length + 1)
+    formulas.value.push({
+        id: newId,
+        code,
+        name,
+        group: selectedGroup.value || 'Khả năng sinh lời',
+        status: 'draft',
+        version: '1.0',
+        expression,
+        inputs: [],
+        exampleValue: 0
+    })
+    alert('Đã thêm công thức ' + code)
 }
 
 export function editFormula(formula: Formula) {
-    console.log('[Mock] Edit formula:', formula.id)
+    const name = prompt('Sửa tên công thức:', formula.name)
+    if (!name) return
+    const expression = prompt('Sửa biểu thức:', formula.expression)
+    if (!expression) return
+    formula.name = name
+    formula.expression = expression
+    formula.status = 'draft'
+    alert('Đã sửa công thức ' + formula.code)
 }
 
 export function deleteFormula(formula: Formula) {
-    console.log('[Mock] Delete formula:', formula.id)
+    if (!confirm('Xóa công thức ' + formula.code + '?')) return
+    const idx = formulas.value.findIndex(f => f.id === formula.id)
+    if (idx !== -1) formulas.value.splice(idx, 1)
+    alert('Đã xóa công thức ' + formula.code)
 }
 
 

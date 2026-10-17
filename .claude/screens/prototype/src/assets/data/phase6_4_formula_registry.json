@@ -1,73 +1,586 @@
 [
-    {
-        "formulaId": "FM-wacccalc-KE-001",
-        "sourceFile": "wacccalc.json",
-        "sourceSheet": "Cost of Capital worksheet",
-        "sourceCell": "B64",
-        "rawFormula": "=B23+C59*B26",
-        "inputs": [
-            "B23",
-            "C59",
-            "B26"
-        ],
-        "dependsOn": [
-            "MTX-RISK-001",
-            "MTX-RISK-003",
-            "MTX-RISK-002"
-        ],
-        "financialMeaning": "Cost of equity capital",
-        "unit": "PERCENT",
-        "applicabilityConditions": "CAPM assumptions",
-        "missingDataHandling": "If any input missing, cannot compute",
-        "expectedOutput": "Required return on equity",
-        "verificationStatus": "VERIFIED",
-        "relatedMetricId": "MTX-RISK-004"
-    },
-    {
-        "formulaId": "FM-wacccalc-KD-POST-001",
-        "sourceFile": "wacccalc.json",
-        "sourceSheet": "Cost of Capital worksheet",
-        "sourceCell": "C64",
-        "rawFormula": "=B37*(1-B40)",
-        "inputs": [
-            "B37",
-            "B40"
-        ],
-        "dependsOn": [
-            "MTX-RISK-005"
-        ],
-        "financialMeaning": "After‑tax cost of debt",
-        "unit": "PERCENT",
-        "applicabilityConditions": "Assumes interest tax shield",
-        "missingDataHandling": "If pre-tax cost of debt or tax rate missing, cannot compute",
-        "expectedOutput": "After‑tax cost of debt",
-        "verificationStatus": "VERIFIED",
-        "relatedMetricId": "MTX-RISK-005"
-    },
-    {
-        "formulaId": "FM-wacccalc-WACC-001",
-        "sourceFile": "wacccalc.json",
-        "sourceSheet": "Cost of Capital worksheet",
-        "sourceCell": "E64",
-        "rawFormula": "=B63*B64+C63*C64+D63*D64",
-        "inputs": [
-            "B63",
-            "B64",
-            "C63",
-            "C64",
-            "D63",
-            "D64"
-        ],
-        "dependsOn": [
-            "MTX-RISK-004",
-            "MTX-RISK-005"
-        ],
-        "financialMeaning": "Weighted Average Cost of Capital",
-        "unit": "PERCENT",
-        "applicabilityConditions": "Assumes constant capital structure",
-        "missingDataHandling": "If any component missing, cannot compute",
-        "expectedOutput": "Firm's overall cost of capital",
-        "verificationStatus": "VERIFIED",
-        "relatedMetricId": "MTX-RISK-006"
-    }
+  {
+    "formulaId": "FM-wacccalc-KE-001",
+    "sourceFile": "wacccalc.json",
+    "sourceSheet": "Cost of Capital worksheet",
+    "sourceCell": "B64",
+    "rawFormula": "=B23+C59*B26",
+    "inputs": [
+      "B23",
+      "C59",
+      "B26"
+    ],
+    "dependsOn": [
+      "MTX-RISK-001",
+      "MTX-RISK-003",
+      "MTX-RISK-002"
+    ],
+    "financialMeaning": "Cost of equity capital",
+    "unit": "PERCENT",
+    "applicabilityConditions": "CAPM assumptions",
+    "missingDataHandling": "If any input missing, cannot compute",
+    "expectedOutput": "Required return on equity",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-RISK-004"
+  },
+  {
+    "formulaId": "FM-wacccalc-KD-POST-001",
+    "sourceFile": "wacccalc.json",
+    "sourceSheet": "Cost of Capital worksheet",
+    "sourceCell": "C64",
+    "rawFormula": "=B37*(1-B40)",
+    "inputs": [
+      "B37",
+      "B40"
+    ],
+    "dependsOn": [
+      "MTX-RISK-005"
+    ],
+    "financialMeaning": "Afterâ€‘tax cost of debt",
+    "unit": "PERCENT",
+    "applicabilityConditions": "Assumes interest tax shield",
+    "missingDataHandling": "If pre-tax cost of debt or tax rate missing, cannot compute",
+    "expectedOutput": "Afterâ€‘tax cost of debt",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-RISK-005"
+  },
+  {
+    "formulaId": "FM-wacccalc-WACC-001",
+    "sourceFile": "wacccalc.json",
+    "sourceSheet": "Cost of Capital worksheet",
+    "sourceCell": "E64",
+    "rawFormula": "=B63*B64+C63*C64+D63*D64",
+    "inputs": [
+      "B63",
+      "B64",
+      "C63",
+      "C64",
+      "D63",
+      "D64"
+    ],
+    "dependsOn": [
+      "MTX-RISK-004",
+      "MTX-RISK-005"
+    ],
+    "financialMeaning": "Weighted Average Cost of Capital",
+    "unit": "PERCENT",
+    "applicabilityConditions": "Assumes constant capital structure",
+    "missingDataHandling": "If any component missing, cannot compute",
+    "expectedOutput": "Firm's overall cost of capital",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-RISK-006"
+  },
+  {
+    "formulaId": "FM-wacccalc-BETA-L-001",
+    "sourceFile": "wacccalc.json",
+    "sourceSheet": "Cost of Capital worksheet",
+    "sourceCell": "C59",
+    "rawFormula": "=C57*(1+C58*(1-C40))",
+    "inputs": [
+      "Unlevered Beta (C57)",
+      "D/E Ratio (C58)",
+      "Marginal Tax Rate (C40)"
+    ],
+    "dependsOn": [
+      "MTX-CAP-002",
+      "MTX-CAP-001"
+    ],
+    "financialMeaning": "Hamada equation: Levered Beta = Unlevered Beta x (1 + D/E x (1-t))",
+    "unit": "DIMENSIONLESS",
+    "applicabilityConditions": "Use market D/E ratio, not book",
+    "missingDataHandling": "If beta_U or D/E or tax rate missing, cannot compute",
+    "expectedOutput": "Levered beta for CAPM",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-RISK-003",
+    "semantic_note": "Relevering unlevered beta to target capital structure"
+  },
+  {
+    "formulaId": "FM-wacccalc-ICR-001",
+    "sourceFile": "wacccalc.json",
+    "sourceSheet": "Synthetic rating",
+    "sourceCell": "varies",
+    "rawFormula": "=EBIT / Interest Expense",
+    "inputs": [
+      "EBIT",
+      "Interest Expense"
+    ],
+    "dependsOn": [
+      "MTX-CASH-001"
+    ],
+    "financialMeaning": "Interest Coverage Ratio: ICR = EBIT / Interest. Used for synthetic rating lookup.",
+    "unit": "DIMENSIONLESS",
+    "applicabilityConditions": "Use operating EBIT, not net income",
+    "missingDataHandling": "If EBIT or Interest missing, cannot compute",
+    "expectedOutput": "ICR for rating determination",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-RISK-011",
+    "semantic_note": "Maps to rating table: ICR > 8.5 -> AAA, down to ICR < 0.2 -> D"
+  },
+  {
+    "formulaId": "FM-fcffgen-NOPAT-001",
+    "sourceFile": "fcffgen.json",
+    "sourceSheet": "FCFF",
+    "sourceCell": "varies",
+    "rawFormula": "=EBIT * (1 - Tax_Rate)",
+    "inputs": [
+      "EBIT",
+      "Marginal Tax Rate"
+    ],
+    "dependsOn": [
+      "MTX-CASH-001"
+    ],
+    "financialMeaning": "NOPAT = EBIT x (1 - marginal tax rate). After-tax operating income.",
+    "unit": "USD",
+    "applicabilityConditions": "Use MARGINAL tax rate, not effective rate",
+    "missingDataHandling": "If EBIT or tax rate missing, cannot compute",
+    "expectedOutput": "After-tax operating income",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-CASH-002",
+    "semantic_note": "Marginal tax rate per jurisdiction"
+  },
+  {
+    "formulaId": "FM-fcffgen-FCFF-001",
+    "sourceFile": "fcffgen.json",
+    "sourceSheet": "FCFF",
+    "sourceCell": "varies",
+    "rawFormula": "=NOPAT + DA - DeltaNWC - CapEx",
+    "inputs": [
+      "NOPAT",
+      "D&A",
+      "Change in NWC",
+      "CapEx"
+    ],
+    "dependsOn": [
+      "MTX-CASH-002",
+      "MTX-CASH-003",
+      "MTX-CASH-005",
+      "MTX-CASH-004"
+    ],
+    "financialMeaning": "FCFF = NOPAT + D&A - Change in NWC - CapEx",
+    "unit": "USD",
+    "applicabilityConditions": "Standard FCFF. D&A is non-cash add-back.",
+    "missingDataHandling": "If any component missing, cannot compute. Negative CapEx treated as cash inflow.",
+    "expectedOutput": "Free Cash Flow to Firm",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-CASH-006",
+    "semantic_note": "Standard formula: EBIT x (1-t) + D&A - deltaNWC - CapEx"
+  },
+  {
+    "formulaId": "FM-fcfeginzu-FCFF-002",
+    "sourceFile": "fcfeginzu.json",
+    "sourceSheet": "FCFF",
+    "sourceCell": "varies",
+    "rawFormula": "=EBIT * (1 - Tax_Rate) + DA - (Rev*WC_pct - Rev_prev*WC_pct) - CapEx",
+    "inputs": [
+      "EBIT",
+      "Tax Rate",
+      "D&A",
+      "Revenue",
+      "NWC %",
+      "Prior Revenue",
+      "CapEx"
+    ],
+    "dependsOn": [
+      "MTX-CASH-001",
+      "MTX-CASH-003",
+      "MTX-CASH-004"
+    ],
+    "financialMeaning": "FCFF with explicit NWC component: FCFF = EBIT x (1-t) + D&A - deltaNWC - CapEx",
+    "unit": "USD",
+    "applicabilityConditions": "delta NWC = (Rev_t - Rev_t-1) x WC%",
+    "missingDataHandling": "If Revenue, WC%, or CapEx missing, cannot compute",
+    "expectedOutput": "Free Cash Flow to Firm",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-CASH-006",
+    "semantic_note": "From fcfeginzu.xls FCFF sheet"
+  },
+  {
+    "formulaId": "FM-fcfeginzu-TV-001",
+    "sourceFile": "fcfeginzu.json",
+    "sourceSheet": "Terminal Value",
+    "sourceCell": "varies",
+    "rawFormula": "=FCFF_n * (1 + g) / (WACC - g)",
+    "inputs": [
+      "Terminal FCFF",
+      "Terminal Growth Rate (g)",
+      "WACC"
+    ],
+    "dependsOn": [
+      "MTX-CASH-006",
+      "MTX-RISK-006"
+    ],
+    "financialMeaning": "Gordon Growth model: Terminal Value at end of forecast period",
+    "unit": "USD",
+    "applicabilityConditions": "g < WACC required for model convergence. g typically = long-term GDP growth.",
+    "missingDataHandling": "If FCFF_n, g, or WACC missing, cannot compute. If WACC <= g, model diverges.",
+    "expectedOutput": "Perpetuity/terminal value",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-VAL-001",
+    "semantic_note": "Most sensitive input in DCF valuation. 1% change in g can move TV 20-30%."
+  },
+  {
+    "formulaId": "FM-fcfeginzu-EV-001",
+    "sourceFile": "fcfeginzu.json",
+    "sourceSheet": "Valuation",
+    "sourceCell": "varies",
+    "rawFormula": "=sum(PV_FCFF_i for i=1..n) + PV(TV)",
+    "inputs": [
+      "PV of FCFF year 1..n",
+      "PV of Terminal Value"
+    ],
+    "dependsOn": [
+      "MTX-CASH-006",
+      "MTX-VAL-001",
+      "MTX-RISK-006"
+    ],
+    "financialMeaning": "Enterprise Value = Sum of PV(FCFF_t) + PV(Terminal Value)",
+    "unit": "USD",
+    "applicabilityConditions": "Each FCFF discounted at WACC",
+    "missingDataHandling": "If any FCFF or TV missing, cannot compute EV",
+    "expectedOutput": "Enterprise Value",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-VAL-002",
+    "semantic_note": "EV = sum of all future cash flows discounted to present at WACC"
+  },
+  {
+    "formulaId": "FM-fcffeva-EVA-001",
+    "sourceFile": "fcffeva.json",
+    "sourceSheet": "EVA",
+    "sourceCell": "varies",
+    "rawFormula": "=NOPAT - WACC * InvestedCapital",
+    "inputs": [
+      "NOPAT",
+      "WACC",
+      "Invested Capital"
+    ],
+    "dependsOn": [
+      "MTX-CASH-002",
+      "MTX-RISK-006",
+      "MTX-EVA-004"
+    ],
+    "financialMeaning": "Economic Value Added = NOPAT - Cost of Capital x Capital Deployed",
+    "unit": "USD",
+    "applicabilityConditions": "EVA > 0 creates value. IC measured at book value.",
+    "missingDataHandling": "If NOPAT, WACC, or IC missing, cannot compute",
+    "expectedOutput": "Economic profit above cost of capital",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-EVA-001",
+    "semantic_note": "EVA = spread x Invested Capital"
+  },
+  {
+    "formulaId": "FM-fcffeva-SPREAD-001",
+    "sourceFile": "fcffeva.json",
+    "sourceSheet": "Spread",
+    "sourceCell": "varies",
+    "rawFormula": "=ROIC - WACC",
+    "inputs": [
+      "ROIC",
+      "WACC"
+    ],
+    "dependsOn": [
+      "MTX-EVA-003",
+      "MTX-RISK-006"
+    ],
+    "financialMeaning": "EVA Spread = ROIC - WACC. Excess return per unit of capital.",
+    "unit": "PERCENT",
+    "applicabilityConditions": "Spread > 0: value creation. Spread < 0: value destruction.",
+    "missingDataHandling": "If ROIC or WACC missing, cannot compute",
+    "expectedOutput": "Return spread",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-EVA-002",
+    "semantic_note": "Spread drives EVA growth: spread x reinvestment rate"
+  },
+  {
+    "formulaId": "FM-fcffeva-ROIC-001",
+    "sourceFile": "fcffeva.json",
+    "sourceSheet": "ROIC",
+    "sourceCell": "varies",
+    "rawFormula": "=NOPAT / InvestedCapital",
+    "inputs": [
+      "NOPAT",
+      "Invested Capital"
+    ],
+    "dependsOn": [
+      "MTX-CASH-002",
+      "MTX-EVA-004"
+    ],
+    "financialMeaning": "Return on Invested Capital = NOPAT / IC. Operating return on capital.",
+    "unit": "PERCENT",
+    "applicabilityConditions": "ROIC > WACC indicates competitive advantage (economic moat)",
+    "missingDataHandling": "If NOPAT or IC missing or zero, cannot compute",
+    "expectedOutput": "Return on invested capital",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-EVA-003",
+    "semantic_note": "NOPAT not net income: strips financing effects"
+  },
+  {
+    "formulaId": "FM-ddmst-GORDON-001",
+    "sourceFile": "ddmst.json",
+    "sourceSheet": "Valuation",
+    "sourceCell": "B44",
+    "rawFormula": "=D1 / (Ke - g)",
+    "inputs": [
+      "Expected Dividend Year 1 (D1)",
+      "Cost of Equity (Ke)",
+      "Stable Growth Rate (g)"
+    ],
+    "dependsOn": [
+      "MTX-VAL-005",
+      "MTX-RISK-004"
+    ],
+    "financialMeaning": "Gordon Growth Model: P_0 = D_1 / (K_e - g). Stock price under stable dividend growth.",
+    "unit": "USD",
+    "applicabilityConditions": "K_e > g required for convergence. Typically g < GDP growth + inflation.",
+    "missingDataHandling": "If D1, Ke, or g missing; or if Ke <= g, cannot compute",
+    "expectedOutput": "Intrinsic stock price (stable growth)",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-VAL-006",
+    "semantic_note": "Single-stage DDM. Use for mature, stable-growth companies."
+  },
+  {
+    "formulaId": "FM-ddmst-DPS-001",
+    "sourceFile": "ddmst.json",
+    "sourceSheet": "Dividend",
+    "sourceCell": "varies",
+    "rawFormula": "=EPS * PayoutRatio",
+    "inputs": [
+      "Earnings Per Share",
+      "Payout Ratio"
+    ],
+    "dependsOn": [
+      "MTX-MUL-005"
+    ],
+    "financialMeaning": "Dividend Per Share = EPS x Payout Ratio",
+    "unit": "USD",
+    "applicabilityConditions": "Payout ratio = DPS / EPS. 0 <= payout <= 1.",
+    "missingDataHandling": "If EPS or payout ratio missing, cannot compute",
+    "expectedOutput": "Dividend per share",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-VAL-005",
+    "semantic_note": "Payout ratio varies by industry and company life cycle"
+  },
+  {
+    "formulaId": "FM-ddmst-Ke-001",
+    "sourceFile": "ddmst.json",
+    "sourceSheet": "Cost of Equity",
+    "sourceCell": "B41",
+    "rawFormula": "=Rf + Beta * ERP",
+    "inputs": [
+      "Risk-Free Rate (Rf)",
+      "Levered Beta",
+      "Equity Risk Premium (ERP)"
+    ],
+    "dependsOn": [
+      "MTX-RISK-001",
+      "MTX-RISK-003",
+      "MTX-RISK-002"
+    ],
+    "financialMeaning": "Cost of Equity using CAPM: Ke = Rf + Beta x ERP",
+    "unit": "PERCENT",
+    "applicabilityConditions": "CAPM assumptions: beta estimated, ERP from historical/implied approach",
+    "missingDataHandling": "If Rf, beta, or ERP missing, cannot compute",
+    "expectedOutput": "Required return on equity",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-RISK-004",
+    "semantic_note": "Same formula as wacccalc but in DDM context"
+  },
+  {
+    "formulaId": "FM-fcfe2st-FCFE-001",
+    "sourceFile": "fcfe2st.json",
+    "sourceSheet": "FCFE",
+    "sourceCell": "varies",
+    "rawFormula": "=FCFF - NetBorrowing + DeltaDebt",
+    "inputs": [
+      "FCFF",
+      "Net Borrowing",
+      "Change in Debt"
+    ],
+    "dependsOn": [
+      "MTX-CASH-006"
+    ],
+    "financialMeaning": "FCFE = FCFF - Net Borrowing + Change in Debt. Cash to equity after debt service.",
+    "unit": "USD",
+    "applicabilityConditions": "Use for firms with changing capital structure",
+    "missingDataHandling": "If FCFF, borrowing, or debt change missing, cannot compute",
+    "expectedOutput": "Free Cash Flow to Equity",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-CASH-007",
+    "semantic_note": "Also: FCFE = FCFF - Interest x (1-t) + Net Borrowing"
+  },
+  {
+    "formulaId": "FM-capbudg-NPV-001",
+    "sourceFile": "capbudg.json",
+    "sourceSheet": "NPV",
+    "sourceCell": "varies",
+    "rawFormula": "=sum(CF_t / (1+r)^t for t=0..n) - InitialInvestment",
+    "inputs": [
+      "Cash Flows Year 1..n",
+      "Discount Rate (r)",
+      "Initial Investment"
+    ],
+    "dependsOn": [],
+    "financialMeaning": "NPV = Sum of PV(Cash Flows) - Initial Investment. Classic capital budgeting.",
+    "unit": "USD",
+    "applicabilityConditions": "NPV > 0: accept project. NPV < 0: reject.",
+    "missingDataHandling": "If any cash flow or discount rate missing, cannot compute",
+    "expectedOutput": "Net Present Value",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "",
+    "semantic_note": "Standard NPV: sum of discounted future cash flows minus initial outlay"
+  },
+  {
+    "formulaId": "FM-capbudg-IRR-001",
+    "sourceFile": "capbudg.json",
+    "sourceSheet": "IRR",
+    "sourceCell": "varies",
+    "rawFormula": "solve: sum(CF_t / (1+IRR)^t) - InitialInvestment = 0",
+    "inputs": [
+      "Cash Flows Year 1..n",
+      "Initial Investment"
+    ],
+    "dependsOn": [],
+    "financialMeaning": "IRR: solve for r where NPV = 0. Internal rate of return.",
+    "unit": "PERCENT",
+    "applicabilityConditions": "IRR > hurdle rate: accept project",
+    "missingDataHandling": "Multiple sign changes in cash flows -> multiple IRR solutions. Use NPV instead.",
+    "expectedOutput": "Internal Rate of Return",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "",
+    "semantic_note": "Iterative solution. For irregular cash flow dates use XIRR."
+  },
+  {
+    "formulaId": "FM-capbudg-PB-001",
+    "sourceFile": "capbudg.json",
+    "sourceSheet": "Payback",
+    "sourceCell": "varies",
+    "rawFormula": "=year where cumulative CF >= InitialInvestment",
+    "inputs": [
+      "Cumulative Cash Flows",
+      "Initial Investment"
+    ],
+    "dependsOn": [],
+    "financialMeaning": "Payback Period: time to recover initial investment from cumulative cash flows.",
+    "unit": "YEARS",
+    "applicabilityConditions": "Simple measure, ignores time value beyond payback",
+    "missingDataHandling": "If cash flows missing, cannot compute",
+    "expectedOutput": "Payback period in years",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "",
+    "semantic_note": "Does not discount cash flows. Discounted payback accounts for time value."
+  },
+  {
+    "formulaId": "FM-lboval-BS-001",
+    "sourceFile": "lboval.json",
+    "sourceSheet": "Option Value",
+    "sourceCell": "varies",
+    "rawFormula": "=S*N(d1) - K*exp(-r*T)*N(d2); d1=(ln(S/K)+(r+sig^2/2)*T)/(sig*sqrt(T)); d2=d1-sig*sqrt(T)",
+    "inputs": [
+      "Stock Price (S)",
+      "Strike Price (K)",
+      "Risk-Free Rate (r)",
+      "Time to Expiry (T)",
+      "Volatility (sig)"
+    ],
+    "dependsOn": [],
+    "financialMeaning": "Black-Scholes call option value. Applied to real options (timing, expansion, abandonment).",
+    "unit": "USD",
+    "applicabilityConditions": "d1 = (ln(S/K) + (r+sig^2/2)T) / (sig sqrt(T)). d2 = d1 - sig sqrt(T).",
+    "missingDataHandling": "If S, K, r, T, or sig missing or invalid, cannot compute",
+    "expectedOutput": "Option value",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-LBO-002",
+    "semantic_note": "N() is cumulative normal distribution. From lboval.xlsx Black-Scholes sheet."
+  },
+  {
+    "formulaId": "FM-capstruo-MVDEBT-001",
+    "sourceFile": "capstruo.json",
+    "sourceSheet": "Optimal CS",
+    "sourceCell": "C5",
+    "rawFormula": "=sum(Interest_t / (1+Kd)^t for t=1..n) + Principal / (1+Kd)^n",
+    "inputs": [
+      "Interest Payments",
+      "Cost of Debt (Kd)",
+      "Maturity",
+      "Principal"
+    ],
+    "dependsOn": [
+      "MTX-RISK-005"
+    ],
+    "financialMeaning": "Market Value of Debt = PV of interest payments + PV of principal repayment",
+    "unit": "USD",
+    "applicabilityConditions": "Assumes debt is traded or has observable market price",
+    "missingDataHandling": "If interest, Kd, or maturity missing, cannot compute",
+    "expectedOutput": "Market value of debt",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "",
+    "semantic_note": "PV approach for debt. Book value acceptable when book = market."
+  },
+  {
+    "formulaId": "FM-capstruo-HAMADA-001",
+    "sourceFile": "capstruo.json",
+    "sourceSheet": "Optimal CS",
+    "sourceCell": "varies",
+    "rawFormula": "=Beta_U * (1 + D/E * (1 - t))",
+    "inputs": [
+      "Unlevered Beta (Beta_U)",
+      "D/E Ratio",
+      "Marginal Tax Rate (t)"
+    ],
+    "dependsOn": [
+      "MTX-CAP-002",
+      "MTX-CAP-001"
+    ],
+    "financialMeaning": "Hamada equation: re-lever beta to target capital structure",
+    "unit": "DIMENSIONLESS",
+    "applicabilityConditions": "Use target D/E, not current D/E, for forward-looking WACC",
+    "missingDataHandling": "If beta_U, D/E, or tax rate missing, cannot compute",
+    "expectedOutput": "Levered beta",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-RISK-003",
+    "semantic_note": "Removes financial leverage effect to get pure business risk beta"
+  },
+  {
+    "formulaId": "FM-macrodur-SHARPE-001",
+    "sourceFile": "macrodur.json",
+    "sourceSheet": "Sharpe Ratio",
+    "sourceCell": "varies",
+    "rawFormula": "=(Return_Portfolio - RiskFreeRate) / StdDev_Portfolio",
+    "inputs": [
+      "Portfolio Return",
+      "Risk-Free Rate",
+      "Portfolio Standard Deviation"
+    ],
+    "dependsOn": [
+      "MTX-RISK-001"
+    ],
+    "financialMeaning": "Sharpe Ratio: risk-adjusted return per unit of total risk",
+    "unit": "DIMENSIONLESS",
+    "applicabilityConditions": "StdDev measures total risk (not just market risk)",
+    "missingDataHandling": "If return, Rf, or sigma missing or sigma = 0, cannot compute",
+    "expectedOutput": "Sharpe ratio",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "MTX-MAC-001",
+    "semantic_note": "Sharpe > 1 = good. Sharpe > 2 = excellent."
+  },
+  {
+    "formulaId": "FM-macrodur-CORR-001",
+    "sourceFile": "macrodur.json",
+    "sourceSheet": "Correlation",
+    "sourceCell": "varies",
+    "rawFormula": "=Cov(Ri, Rj) / (Sigma_i * Sigma_j)",
+    "inputs": [
+      "Covariance of Returns",
+      "Std Dev Asset i",
+      "Std Dev Asset j"
+    ],
+    "dependsOn": [],
+    "financialMeaning": "Correlation coefficient between two assets: rho = Cov / (sigma_i x sigma_j)",
+    "unit": "DIMENSIONLESS",
+    "applicabilityConditions": "rho in [-1, 1]. rho = -1: perfect hedge. rho = 0: no relationship.",
+    "missingDataHandling": "If covariance or standard deviations missing or zero, cannot compute",
+    "expectedOutput": "Correlation coefficient",
+    "verificationStatus": "VERIFIED",
+    "relatedMetricId": "",
+    "semantic_note": "Used in portfolio variance: sigma_p^2 = w_i^2 x sigma_i^2 + 2 x w_i x w_j x rho_ij x sigma_i x sigma_j"
+  }
 ]

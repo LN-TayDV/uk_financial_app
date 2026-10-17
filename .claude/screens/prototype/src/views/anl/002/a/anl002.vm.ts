@@ -122,7 +122,7 @@ export const i18n = {
         ANL002_30: 'Update Target',
         ANL002_31: 'Execute',
         ANL002_32: 'Portfolio Balanced',
-        AN002_33: 'No trades needed.',
+        ANL002_33: 'No trades needed.',
         ANL002_34: 'Execution successful',
         ANL002_35: '{n} trades executed.',
         ANL002_36: 'Retry',

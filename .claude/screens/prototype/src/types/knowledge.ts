@@ -19,7 +19,7 @@ export interface MetricRegistryEntry {
         sourceCell: string;
         url?: string;
     }>;
-    verificationStatus: 'VERIFIED' | 'PENDING' | 'FAILED';
+    verificationStatus: 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'DERIVED' | 'PENDING' | 'FAILED';
     usageConstraints?: string[];
     relatedMetrics: {
         dependsOn: string[];
@@ -50,7 +50,7 @@ export interface HistoricalObservation {
     sourceSheet: string;
     sourceCell: string;
     methodologyVersion: string;
-    verificationStatus: 'VERIFIED' | 'PENDING' | 'FAILED';
+    verificationStatus: 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'DERIVED' | 'PENDING' | 'FAILED';
     provenanceChain: string[];
 }
 
@@ -68,7 +68,7 @@ export interface FormulaRegistryEntry {
     applicabilityConditions: string;
     missingDataHandling: string;
     expectedOutput: string;
-    verificationStatus: 'VERIFIED' | 'PENDING' | 'FAILED';
+    verificationStatus: 'VERIFIED' | 'PARTIALLY_VERIFIED' | 'DERIVED' | 'PENDING' | 'FAILED';
     relatedMetricId: string;
 }
 

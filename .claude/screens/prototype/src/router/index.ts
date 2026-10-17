@@ -59,6 +59,9 @@ const DAT006A = () => import('@/views/dat/006/a/index.vue')
 const DAT101A = () => import('@/views/dat/101/a/index.vue')
 const DAT102A = () => import('@/views/dat/102/a/index.vue')
 const DAT103A = () => import('@/views/dat/103/a/index.vue')
+const DAT200A = () => import('@/views/dat/200/a/index.vue')
+const DAT201A = () => import('@/views/dat/201/a/index.vue')
+const DAT202A = () => import('@/views/dat/202/a/index.vue')
 
 // FRM - Forms
 const FRM001A = () => import('@/views/frm/001/a/index.vue')
@@ -452,6 +455,24 @@ const routes = [
         name: 'DAT103A',
         component: DAT103A,
         meta: makeMeta('DAT103A', 'data', {isMainEntry: true})
+    },
+    {
+        path: '/view/dat/200/a',
+        name: 'DAT200A',
+        component: DAT200A,
+        meta: makeMeta('DAT200A', 'data', {parentScreen: 'DAT001A', titleKey: 'FKB Metrics'})
+    },
+    {
+        path: '/view/dat/201/a',
+        name: 'DAT201A',
+        component: DAT201A,
+        meta: makeMeta('DAT201A', 'data', {parentScreen: 'DAT001A', titleKey: 'FKB Reference'})
+    },
+    {
+        path: '/view/dat/202/a',
+        name: 'DAT202A',
+        component: DAT202A,
+        meta: makeMeta('DAT202A', 'data', {parentScreen: 'DAT001A', titleKey: 'FKB Formulas'})
     },
 
     // FORMULAS - Formula Library

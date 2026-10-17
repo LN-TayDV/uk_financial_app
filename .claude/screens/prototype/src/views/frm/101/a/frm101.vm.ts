@@ -143,15 +143,34 @@ export async function loadData() {
 }
 
 export function addVariable() {
-    console.log('[Mock] Add variable')
+    const code = prompt('Mã biến:', '')
+    if (!code) return
+    const name = prompt('Tên hiển thị:', '')
+    if (!name) return
+    variables.value.push({
+        id: String(variables.value.length + 1),
+        code,
+        displayName: name,
+        type: 'number',
+        source: '',
+        bctcIndicator: '',
+        description: ''
+    })
+    alert('Đã thêm biến ' + code)
 }
 
 export function editVariable(v: SystemVariable) {
-    console.log('[Mock] Edit variable:', v.id)
+    const name = prompt('Sửa tên hiển thị:', v.displayName)
+    if (!name) return
+    v.displayName = name
+    alert('Đã sửa biến ' + v.code)
 }
 
 export function deleteVariable(v: SystemVariable) {
-    console.log('[Mock] Delete variable:', v.id)
+    if (!confirm('Xóa biến ' + v.code + '?')) return
+    const idx = variables.value.findIndex(x => x.id === v.id)
+    if (idx !== -1) variables.value.splice(idx, 1)
+    alert('Đã xóa biến ' + v.code)
 }
 
 
