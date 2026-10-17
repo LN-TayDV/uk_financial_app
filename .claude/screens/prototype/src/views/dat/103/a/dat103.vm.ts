@@ -30,7 +30,17 @@ export const i18n = {
         'DAT103_20': 'Xác nhận',
         'DAT103_21': 'Thành công',
         'DAT103_22': 'Bắt buộc',
-        'DAT103_23': 'Không hợp lệ'
+        'DAT103_23': 'Không hợp lệ',
+        'DAT103_24': 'Loại dữ liệu',
+        'DAT103_25': 'Số ngày Stale',
+        'DAT103_26': 'Hành động',
+        'DAT103_27_TRANSACTION': 'Giao dịch',
+        'DAT103_27_POSITION': 'Vị thế',
+        'DAT103_27_ORDER': 'Đơn hàng',
+        'DAT103_27_ACCOUNT': 'Tài khoản',
+        'DAT103_27_METRIC': 'Chỉ tiêu',
+        'DAT103_27_REFERENCE': 'Tham chiếu',
+        'DAT103_28': 'ngày',
     },
     en: {
         'DAT103_1': 'DAT-103 — Stale Thresholds & Missing Field Alerts',
@@ -55,7 +65,17 @@ export const i18n = {
         'DAT103_20': 'Confirm',
         'DAT103_21': 'Success',
         'DAT103_22': 'Required',
-        'DAT103_23': 'Invalid'
+        'DAT103_23': 'Invalid',
+        'DAT103_24': 'Data Type',
+        'DAT103_25': 'Stale Days',
+        'DAT103_26': 'Actions',
+        'DAT103_27_TRANSACTION': 'Transaction',
+        'DAT103_27_POSITION': 'Position',
+        'DAT103_27_ORDER': 'Order',
+        'DAT103_27_ACCOUNT': 'Account',
+        'DAT103_27_METRIC': 'Metric',
+        'DAT103_27_REFERENCE': 'Reference',
+        'DAT103_28': 'days',
     }
 }
 

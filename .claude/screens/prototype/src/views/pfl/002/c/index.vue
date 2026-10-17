@@ -185,7 +185,7 @@
             <div v-if="editPositionModalOpen" class="modal-overlay" @click.self="closeEditPosition">
                 <div class="modal">
                     <div class="modal__header">
-                        <h2 class="modal__title">Sửa vị thế</h2>
+                        <h2 class="modal__title">{{ t('PFL002C_33') }}</h2>
                         <button class="modal__close" @click="closeEditPosition">&times;</button>
                     </div>
                     <div class="modal__body">

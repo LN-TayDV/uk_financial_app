@@ -11,19 +11,17 @@
                 </header>
 
                 <div class="card">
-                    <div class="card__header"><h2 class="card__title">Trạng thái Hợp nhất theo Đơn vị</h2></div>
+                    <div class="card__header"><h2 class="card__title">{{ t('GOV002_SCREEN_NAME') }}</h2></div>
                     <div class="card__body">
                         <table class="data-table">
                             <thead>
                             <tr>
                                 <th>{{ t('GOV002_UNIT') }}</th>
-                                <th>Mã</th>
-                                <th>Kỳ</th>
+                                <th>{{ t('GOV002_CODE') }}</th>
+                                <th>{{ t('GOV002_PERIOD') }}</th>
                                 <th>{{ t('GOV002_STATUS') }}</th>
-
-
                                 <th>{{ t('GOV002_PROGRESS') }}</th>
-                                <th>Cập nhật cuối</th>
+                                <th>{{ t('GOV002_LAST_UPDATED') }}</th>
                             </tr>
                             </thead>
                             <tbody>

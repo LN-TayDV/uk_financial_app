@@ -20,6 +20,8 @@ export const i18n = {
         edit: 'Sửa',
         add: 'Thêm mới',
         export: 'Xuất Excel',
+        mode_Standard: 'Tiêu chuẩn',
+        mode_Detailed: 'Chi tiết',
         refresh: 'Làm mới',
         search: 'Tìm kiếm',
         filter: 'Lọc',
@@ -27,6 +29,12 @@ export const i18n = {
         success: 'Thành công',
         required: 'Bắt buộc',
         invalid: 'Không hợp lệ',
+        kpi_ROE: 'ROE',
+        kpi_ROA: 'ROA',
+        kpi_ProfitMargin: 'Biên Lợi nhuận',
+        tab_Chart: 'Biểu đồ Dupont',
+        tab_Table: 'Bảng số liệu',
+        tab_Formula: 'Công thức',
     },
     en: {
         screenId: 'CFN-001',
@@ -45,6 +53,8 @@ export const i18n = {
         edit: 'Edit',
         add: 'Add new',
         export: 'Export Excel',
+        mode_Standard: 'Standard',
+        mode_Detailed: 'Detailed',
         refresh: 'Refresh',
         search: 'Search',
         filter: 'Filter',
@@ -52,6 +62,12 @@ export const i18n = {
         success: 'Success',
         required: 'Required',
         invalid: 'Invalid',
+        kpi_ROE: 'ROE',
+        kpi_ROA: 'ROA',
+        kpi_ProfitMargin: 'Profit Margin',
+        tab_Chart: 'Dupont Chart',
+        tab_Table: 'Data Table',
+        tab_Formula: 'Formula',
     }
 }
 

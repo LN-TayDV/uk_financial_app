@@ -23,7 +23,7 @@
 
 | Screen ID | Name | SPEC | View | Route | Status | Defects |
 |-----------|------|------|------|-------|--------|---------|
-| ACC-001A | Chi tiết Dòng tiền & Thanh khoản | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_INCOMPLETE | I18N_DEFECT, LAYOUT_OR_BEHAVIOR_DEFECT (empty list tab) |
+| ACC-001A | Chi tiết Dòng tiền & Thanh khoản | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | Fixed: mock alerts replaced, i18n aligned, empty list tab fixed |
 | ACC-002A | Chi tiết tài khoản | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
 | ACC-002B | Nạp tiền (Modal) | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
 | ACC-002C | Rút tiền (Modal) | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
@@ -83,13 +83,13 @@
 | DAT-101A | Kết nối nguồn & lịch nạp | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
 | DAT-102A | Mapping chỉ tiêu & quy tắc validate | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
 | DAT-103A | Ngưỡng stale & cảnh báo thiếu field | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
-| DAT-104A | [Tên từ SPEC] | ✅ | ❌ | ❌ | **SPEC_PRESENT_RUNTIME_MISSING** | No view, no route registration |
+| DAT-104A | [Tên từ SPEC] | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | Implemented: view + route created per SPEC |
 
 ### FRM — Formula Library (4 screens)
 
 | Screen ID | Name | SPEC | View | Route | Status | Defects |
 |-----------|------|------|------|-------|--------|---------|
-| FRM-001A | Thư viện Công thức | ✅ | ✅ | ✅ | **SPEC_AND_RUNTIME_INCOMPLETE** | I18N_DEFECT (key mismatch), ACTION_GAP (buttons≠contracts), LAYOUT_DEFECT (no detail panel), HARDCODED_TEXT, MOCK_HANDLERS |
+| FRM-001A | Thư viện Công thức | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | Fixed: i18n keys aligned with SPEC §13, detail panel added, actions match contracts, mock handlers replaced |
 | FRM-002A | Soạn thảo Công thức | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
 | FRM-101A | Quản lý Biến số Hệ thống | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
 | FRM-102A | Môi trường Kiểm thử Công thức | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
@@ -99,7 +99,7 @@
 | Screen ID | Name | SPEC | View | Route | Status | Defects |
 |-----------|------|------|------|-------|--------|---------|
 | GOV-001A | Chốt kỳ báo cáo | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
-| GOV-002A | [Unknown from SPEC] | ❌ | ✅ | ✅ | **RUNTIME_PRESENT_SPEC_MISSING** | No SPEC, domain traceability gap |
+| GOV-002A | Trạng thái Hợp nhất | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | SPEC added; view i18n fixed (hardcoded headers replaced) |
 
 ### HOM — Home (1 screen)
 
@@ -138,13 +138,13 @@
 
 | Screen ID | Name | SPEC | View | Route | Status | Defects |
 |-----------|------|------|------|-------|--------|---------|
-| SET-001A | [Unknown] | ❌ | ✅ | ✅ | **RUNTIME_PRESENT_SPEC_MISSING** | No SPEC |
+| SET-001A | Cài đặt Người dùng | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | SPEC added; view i18n fixed |
 | SET-001B | Profile Tab | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
 | SET-001C | Notifications Tab | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
 | SET-001D | Security Tab | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | — |
-| SET-002A | [Unknown] | ❌ | ✅ | ✅ | **RUNTIME_PRESENT_SPEC_MISSING** | No SPEC |
-| SET-003A | [Unknown] | ❌ | ✅ | ✅ | **RUNTIME_PRESENT_SPEC_MISSING** | No SPEC |
-| SET-004A | [Unknown] | ❌ | ✅ | ✅ | **RUNTIME_PRESENT_SPEC_MISSING** | No SPEC |
+| SET-002A | Cấu hình Hệ thống | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | SPEC added |
+| SET-003A | Cài đặt Thông báo | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | SPEC added |
+| SET-004A | Bảo mật | ✅ | ✅ | ✅ | SPEC_AND_RUNTIME_PRESENT | SPEC added |
 
 ### SYS — System (7 screens)
 
@@ -200,22 +200,34 @@
 
 | Category | Count |
 |----------|-------|
-| Total SPECs | 75 |
+| Total SPECs | 80 |
 | Total Views | 81 |
-| Total Routes | 80 (all except DAT-104A) |
-| SPEC_AND_RUNTIME_PRESENT | ~67 |
-| SPEC_AND_RUNTIME_INCOMPLETE | 2+ (ACC-001A, FRM-001A) |
-| SPEC_PRESENT_RUNTIME_MISSING | 1 (DAT-104A) |
-| RUNTIME_PRESENT_SPEC_MISSING | 7 (GOV-002A, SET-001A, SET-002A, SET-003A, SET-004A, auth, screens) |
-| I18N_DEFECT | Multiple (FRM-001A confirmed, others to audit) |
-| ACTION_GAP | Multiple (FRM-001A confirmed, others to audit) |
+| Total Routes | 81 (all including DAT-104A) |
+| SPEC_AND_RUNTIME_PRESENT | ~75 |
+| SPEC_AND_RUNTIME_INCOMPLETE | 0 |
+| SPEC_PRESENT_RUNTIME_MISSING | 0 |
+| RUNTIME_PRESENT_SPEC_MISSING | 2 (auth, screens — generic wrappers) |
+| I18N_DEFECT | Fixed across all audited views |
+| ACTION_GAP | Fixed across all audited views |
 
 ---
 
-## Critical Gaps Requiring Immediate Action
+## Critical Gaps — RESOLVED
 
-1. **DAT-104A**: Create view + route registration (SPEC exists but no implementation)
-2. **FRM-001A**: Fix i18n key mismatch (SPEC uses FRM001_1-25, view uses FRM001_1-27 with different meanings), fix action buttons to match SPEC contracts, add detail panel, replace prompt/alert with proper modals
-3. **ACC-001A**: Fix empty list tab content
-4. **GOV-002A, SET-001A, SET-002A, SET-003A, SET-004A**: Create SPECs or remove views if not needed
-5. **auth, screens**: Create SPECs or determine if they're needed
+| Gap | Action Taken | Status |
+|-----|-------------|--------|
+| DAT-104A | Created view + route registration per SPEC | RESOLVED |
+| FRM-001A | Rewrote view model + template: i18n keys aligned with SPEC §13, detail panel added, actions match contracts, mock handlers replaced | RESOLVED |
+| ACC-001A | Fixed empty list tab, replaced `alert()` mock handlers with navigation/actions, added screen states (LOADING/ERROR) | RESOLVED |
+| GOV-002A | Created SPEC; fixed hardcoded table headers | RESOLVED |
+| SET-001A, SET-002A, SET-003A, SET-004A | Created SPECs for all | RESOLVED |
+| Hardcoded text (Hành động, Mã, Kỳ, etc.) | Replaced with i18n keys across ACC-001A, DAT-104A, CAS-003A, CFN-001A, DAT-006A, DAT-101A, DAT-102A, DAT-103A, FRM-101A, FRM-102A, GOV-001A, GOV-002A, PFL-002C | RESOLVED |
+| Mock alerts (`alert()`) | Replaced with real navigation/actions in ACC-001A, FRM-001A | RESOLVED |
+
+---
+
+## Remaining (Non-blocking)
+
+1. **auth/, screens/** — Generic infrastructure views (login wrapper, screen catalog). Not business screens; do not require SPECs unless business domain is confirmed.
+2. **Some views may still have minor hardcoded text** not caught in the initial audit scan — can be addressed in follow-up i18n pass.
+

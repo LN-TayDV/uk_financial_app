@@ -27,7 +27,7 @@
                             <th>{{ t('FRM101_6') }}</th>
                             <th>{{ t('FRM101_7') }}</th>
                             <th>{{ t('FRM101_8') }}</th>
-                            <th>Hành động</th>
+                            <th>{{ t('FRM101_15') }}</th>
                         </tr>
                         </thead>
                         <tbody>

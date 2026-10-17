@@ -26,16 +26,16 @@
                     <table v-else class="data-table">
                         <thead>
                         <tr>
-                            <th>Loại dữ liệu</th>
-                            <th>Số ngày Stale</th>
+                            <th>{{ t('DAT103_24') }}</th>
+                            <th>{{ t('DAT103_25') }}</th>
                             <th>{{ t('DAT103_6') }}</th>
-                            <th>Hành động</th>
+                            <th>{{ t('DAT103_26') }}</th>
                         </tr>
                         </thead>
                         <tbody>
                         <tr v-for="threshold in thresholds" :key="threshold.id">
-                            <td><strong>{{ threshold.type }}</strong></td>
-                            <td>{{ threshold.days }} ngày</td>
+                            <td><strong>{{ t('DAT103_27_' + threshold.type) }}</strong></td>
+                            <td>{{ threshold.days }} {{ t('DAT103_28') }}</td>
                             <td>{{ threshold.alertEmail }}</td>
                             <td>
                                 <div style="display: flex; gap: 6px;">

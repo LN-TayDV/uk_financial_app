@@ -22,8 +22,11 @@ export const i18n = {
         'GOV002_REQUIRED': 'Bắt buộc',
         'GOV002_INVALID': 'Không hợp lệ',
         'GOV002_UNIT': 'Đơn vị',
+        'GOV002_CODE': 'Mã',
+        'GOV002_PERIOD': 'Kỳ',
         'GOV002_STATUS': 'Trạng thái',
         'GOV002_PROGRESS': 'Tiến độ',
+        'GOV002_LAST_UPDATED': 'Cập nhật cuối',
         'GOV002_DONE': 'Hoàn thành',
         'GOV002_PENDING': 'Đang chờ',
         'GOV002_PROCESSING': 'Đang xử lý'
@@ -47,8 +50,11 @@ export const i18n = {
         'GOV002_REQUIRED': 'Required',
         'GOV002_INVALID': 'Invalid',
         'GOV002_UNIT': 'Unit',
+        'GOV002_CODE': 'Code',
+        'GOV002_PERIOD': 'Period',
         'GOV002_STATUS': 'Status',
         'GOV002_PROGRESS': 'Progress',
+        'GOV002_LAST_UPDATED': 'Last Updated',
         'GOV002_DONE': 'Completed',
         'GOV002_PENDING': 'Pending',
         'GOV002_PROCESSING': 'Processing'

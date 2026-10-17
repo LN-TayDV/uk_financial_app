@@ -30,7 +30,7 @@
                             <th>{{ t('DAT102_6') }}</th>
                             <th>{{ t('DAT102_7') }}</th>
                             <th>{{ t('DAT102_8') }}</th>
-                            <th>Hành động</th>
+                            <th>{{ t('DAT102_16') }}</th>
                         </tr>
                         </thead>
                         <tbody>

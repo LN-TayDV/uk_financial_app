@@ -53,7 +53,8 @@ export const i18n = {
         'PFL002C_29': 'Đang cập nhật giá...',
         'PFL002C_30': 'Hành động',
         'PFL002C_31': 'đ',
-        'PFL002C_32': 'Thử lại'
+        'PFL002C_32': 'Thử lại',
+        'PFL002C_33': 'Sửa vị thế',
     },
     en: {
         'PFL002C_1': 'Positions',
@@ -87,7 +88,8 @@ export const i18n = {
         'PFL002C_29': 'Updating prices...',
         'PFL002C_30': 'Action',
         'PFL002C_31': 'VND',
-        'PFL002C_32': 'Retry'
+        'PFL002C_32': 'Retry',
+        'PFL002C_33': 'Edit Position',
     }
 }
 

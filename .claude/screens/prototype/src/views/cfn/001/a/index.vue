@@ -1,42 +1,42 @@
 <template>
-    <screen-template :title="i18n.vi.screenName" screen-id="CFN001A">
+    <screen-template :title="t('screenName')" screen-id="CFN001A">
         <div class="cfn001">
             <!-- Command Bar -->
             <div class="cmd-bar">
-                <div class="cmd-bar__title">{{ i18n.vi.screenName }}</div>
+                <div class="cmd-bar__title">{{ t('screenName') }}</div>
                 <div class="cmd-bar__right">
                     <select v-model="analysisMode" class="select">
-                        <option value="standard">{{ i18n.vi.fields_AnalysisMode }}: Tiêu chuẩn</option>
-                        <option value="detailed">{{ i18n.vi.fields_AnalysisMode }}: Chi tiết</option>
+                        <option value="standard">{{ t('fields_AnalysisMode') }}: {{ t('mode_Standard') }}</option>
+                        <option value="detailed">{{ t('fields_AnalysisMode') }}: {{ t('mode_Detailed') }}</option>
                     </select>
                     <label class="checkbox-label">
                         <input v-model="onlyCertified" type="checkbox"/>
-                        {{ i18n.vi.fields_OnlyCertified }}
+                        {{ t('fields_OnlyCertified') }}
                     </label>
-                    <button class="btn btn--outline" @click="exportExcel">{{ i18n.vi.export }}</button>
+                    <button class="btn btn--outline" @click="exportExcel">{{ t('export') }}</button>
                 </div>
             </div>
 
             <!-- KPI Strip -->
             <div class="kpi-strip">
                 <div class="kpi-card kpi-card--success">
-                    <div class="kpi-card__label">ROE</div>
+                    <div class="kpi-card__label">{{ t('kpi_ROE') }}</div>
                     <div class="kpi-card__value">{{ fmtPct(kpiData.roe) }}</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-card__label">ROA</div>
+                    <div class="kpi-card__label">{{ t('kpi_ROA') }}</div>
                     <div class="kpi-card__value">{{ fmtPct(kpiData.roa) }}</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-card__label">Biên Lợi nhuận</div>
+                    <div class="kpi-card__label">{{ t('kpi_ProfitMargin') }}</div>
                     <div class="kpi-card__value">{{ fmtPct(kpiData.profitMargin) }}</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-card__label">{{ i18n.vi.fields_VongQuayTaiSan }}</div>
+                    <div class="kpi-card__label">{{ t('fields_VongQuayTaiSan') }}</div>
                     <div class="kpi-card__value">{{ kpiData.assetTurnover.toFixed(2) }}x</div>
                 </div>
                 <div class="kpi-card">
-                    <div class="kpi-card__label">{{ i18n.vi.fields_HeSoDonBay }}</div>
+                    <div class="kpi-card__label">{{ t('fields_HeSoDonBay') }}</div>
                     <div class="kpi-card__value">{{ kpiData.financialLeverage.toFixed(2) }}x</div>
                 </div>
             </div>
@@ -46,14 +46,11 @@
                 <div class="card__header">
                     <div class="tabs">
                         <button :class="{ 'tab--active': activeTab === 'chart' }" class="tab"
-                                @click="setActiveTab('chart')">Biểu đồ Dupont
-                        </button>
+                                @click="setActiveTab('chart')">{{ t('tab_Chart') }}</button>
                         <button :class="{ 'tab--active': activeTab === 'table' }" class="tab"
-                                @click="setActiveTab('table')">Bảng số liệu
-                        </button>
+                                @click="setActiveTab('table')">{{ t('tab_Table') }}</button>
                         <button :class="{ 'tab--active': activeTab === 'formula' }" class="tab"
-                                @click="setActiveTab('formula')">Công thức
-                        </button>
+                                @click="setActiveTab('formula')">{{ t('tab_Formula') }}</button>
                     </div>
                 </div>
                 <div class="card__body">

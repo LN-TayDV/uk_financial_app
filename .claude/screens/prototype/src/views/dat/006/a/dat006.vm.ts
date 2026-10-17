@@ -42,6 +42,8 @@ export const i18n = {
         'DAT006_14': 'File sai schema',
         'DAT006_15': 'Toàn bộ kỳ lỗi',
         'DAT006_16': 'CERT chặn ghi đè',
+        'DAT006_17': 'Chi tiết',
+        'DAT006_18': 'Chi tiết kỳ',
     },
     en: {
         'DAT006_1': 'Source',
@@ -60,6 +62,8 @@ export const i18n = {
         'DAT006_14': 'File Schema Invalid',
         'DAT006_15': 'All Periods Failed',
         'DAT006_16': 'CERT Blocks Overwrite',
+        'DAT006_17': 'Detail',
+        'DAT006_18': 'Period Detail',
     }
 }
 

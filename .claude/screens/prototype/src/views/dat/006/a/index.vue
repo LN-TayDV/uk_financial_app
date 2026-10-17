@@ -150,7 +150,7 @@
                             </td>
                             <td>
                                 <button class="btn btn--outline btn--sm" @click="selectBatch(b)">
-                                    Chi tiết
+                                    {{ t('DAT006_17') }}
                                 </button>
                             </td>
                         </tr>
@@ -161,7 +161,7 @@
                 <!-- Batch detail -->
                 <div v-if="selectedBatch" class="card detail-card">
                     <div class="card__title">
-                        Batch {{ selectedBatch.batchId }} — Chi tiết kỳ
+                        Batch {{ selectedBatch.batchId }} — {{ t('DAT006_18') }}
                     </div>
                     <table class="data-table">
                         <thead>

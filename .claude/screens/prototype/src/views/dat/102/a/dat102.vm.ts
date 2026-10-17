@@ -31,7 +31,8 @@ export const i18n = {
         'DAT102_21': 'Xác nhận',
         'DAT102_22': 'Thành công',
         'DAT102_23': 'Bắt buộc',
-        'DAT102_24': 'Không hợp lệ'
+        'DAT102_24': 'Không hợp lệ',
+        'DAT102_25': 'Hành động',
     },
     en: {
         'DAT102_1': 'DAT-102 — Indicator Mapping & Validation Rules',
@@ -57,7 +58,8 @@ export const i18n = {
         'DAT102_21': 'Confirm',
         'DAT102_22': 'Success',
         'DAT102_23': 'Required',
-        'DAT102_24': 'Invalid'
+        'DAT102_24': 'Invalid',
+        'DAT102_25': 'Actions',
     }
 }
 

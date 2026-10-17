@@ -31,7 +31,7 @@
                             <th class="cell-right">{{ t('FRM102_6') }}</th>
                             <th class="cell-right">{{ t('FRM102_4') }}</th>
                             <th>{{ t('FRM102_5') }}</th>
-                            <th>Hành động</th>
+                            <th>{{ t('FRM102_15') }}</th>
                         </tr>
                         </thead>
                         <tbody>

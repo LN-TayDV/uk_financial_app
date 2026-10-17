@@ -27,6 +27,8 @@ export const i18n = {
         'GOV001_27': 'Đang tải',
         'GOV001_28': 'Đang xử lý',
         'GOV001_30': 'CERT',
+        'GOV001_31': 'Trạng thái',
+        'GOV001_32': 'Hành động',
         'GOV001_LOADING': 'Đang tải...',
         'GOV001_ERROR': 'Đã xảy ra lỗi',
         'GOV001_NO_DATA': 'Không có dữ liệu',
@@ -83,7 +85,9 @@ export const i18n = {
         'GOV001_CONFIRM': 'Confirm',
         'GOV001_SUCCESS': 'Success',
         'GOV001_REQUIRED': 'Required',
-        'GOV001_INVALID': 'Invalid'
+        'GOV001_INVALID': 'Invalid',
+        'GOV001_31': 'Status',
+        'GOV001_32': 'Actions',
     }
 }
 export type I18nKey = keyof typeof i18n.vi

@@ -42,9 +42,9 @@
                                 <th>{{ t('GOV001_11') }}</th>
                                 <th>{{ t('GOV001_12') }}</th>
                                 <th>{{ t('GOV001_13') }}</th>
-                                <th>Trạng thái</th>
+                                <th>{{ t('GOV001_31') }}</th>
                                 <th>{{ t('GOV001_30') }}</th>
-                                <th>Hành động</th>
+                                <th>{{ t('GOV001_32') }}</th>
                             </tr>
                             </thead>
                             <tbody>

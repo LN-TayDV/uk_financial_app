@@ -31,7 +31,8 @@ export const i18n = {
         'FRM101_21': 'Xác nhận',
         'FRM101_22': 'Thành công',
         'FRM101_23': 'Bắt buộc',
-        'FRM101_24': 'Không hợp lệ'
+        'FRM101_24': 'Không hợp lệ',
+        'FRM101_25': 'Hành động',
     },
     en: {
         'FRM101_1': 'FRM-101 — System Variables Management',
@@ -57,7 +58,8 @@ export const i18n = {
         'FRM101_21': 'Confirm',
         'FRM101_22': 'Success',
         'FRM101_23': 'Required',
-        'FRM101_24': 'Invalid'
+        'FRM101_24': 'Invalid',
+        'FRM101_25': 'Actions',
     }
 }
 

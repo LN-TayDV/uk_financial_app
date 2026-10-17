@@ -30,8 +30,8 @@
                             <th>{{ t('DAT101_4') }}</th>
                             <th>{{ t('DAT101_5') }}</th>
                             <th>{{ t('DAT101_25') }}</th>
-                            <th>Last Sync</th>
-                            <th>Hành động</th>
+                            <th>{{ t('DAT101_26') }}</th>
+                            <th>{{ t('DAT101_27') }}</th>
                         </tr>
                         </thead>
                         <tbody>

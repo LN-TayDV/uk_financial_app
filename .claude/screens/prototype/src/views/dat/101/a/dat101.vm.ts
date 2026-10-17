@@ -32,7 +32,9 @@ export const i18n = {
         'DAT101_22': 'Kết nối',
         'DAT101_23': 'Ngắt kết nối',
         'DAT101_24': 'Test',
-        'DAT101_25': 'Trạng thái'
+        'DAT101_25': 'Trạng thái',
+        'DAT101_26': 'Lần đồng bộ cuối',
+        'DAT101_27': 'Hành động',
     },
     en: {
         'DAT101_1': 'DAT-101 — Source Connection & Load Schedule',
@@ -59,7 +61,9 @@ export const i18n = {
         'DAT101_22': 'Connect',
         'DAT101_23': 'Disconnect',
         'DAT101_24': 'Test',
-        'DAT101_25': 'Status'
+        'DAT101_25': 'Status',
+        'DAT101_26': 'Last Sync',
+        'DAT101_27': 'Actions',
     }
 }
 

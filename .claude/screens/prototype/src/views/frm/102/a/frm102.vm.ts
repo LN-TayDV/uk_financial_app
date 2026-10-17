@@ -29,7 +29,8 @@ export const i18n = {
         'FRM102_19': 'Xác nhận',
         'FRM102_20': 'Thành công',
         'FRM102_21': 'Bắt buộc',
-        'FRM102_22': 'Không hợp lệ'
+        'FRM102_22': 'Không hợp lệ',
+        'FRM102_23': 'Hành động',
     },
     en: {
         'FRM102_1': 'FRM-102 — Formula Test Environment',
@@ -53,7 +54,8 @@ export const i18n = {
         'FRM102_19': 'Confirm',
         'FRM102_20': 'Success',
         'FRM102_21': 'Required',
-        'FRM102_22': 'Invalid'
+        'FRM102_22': 'Invalid',
+        'FRM102_23': 'Actions',
     }
 }
 

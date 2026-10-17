@@ -33,6 +33,12 @@ export const i18n = {
         CAS003_27: 'Đang tải',
         CAS003_28: 'Thử lại',
         CAS003_29: 'Đóng',
+        CAS003_40: 'Lưu chuyển tiền từ hoạt động kinh doanh',
+        CAS003_41: 'Lưu chuyển tiền thuần từ hoạt động kinh doanh',
+        CAS003_42: 'Lưu chuyển tiền từ hoạt động đầu tư',
+        CAS003_43: 'Lưu chuyển tiền thuần từ hoạt động đầu tư',
+        CAS003_44: 'Lưu chuyển tiền từ hoạt động tài chính',
+        CAS003_45: 'Lưu chuyển tiền thuần từ hoạt động tài chính',
     },
     en: {
         CAS003_1: 'Anchor Period / Submit Period',
@@ -64,6 +70,12 @@ export const i18n = {
         CAS003_27: 'Loading',
         CAS003_28: 'Retry',
         CAS003_29: 'Close',
+        CAS003_40: 'Cash flow from operating activities',
+        CAS003_41: 'Net cash flow from operating activities',
+        CAS003_42: 'Cash flow from investing activities',
+        CAS003_43: 'Net cash flow from investing activities',
+        CAS003_44: 'Cash flow from financing activities',
+        CAS003_45: 'Net cash flow from financing activities',
     }
 }
 
