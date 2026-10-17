@@ -1,5 +1,16 @@
 <template>
     <screen-template :title="t('ACC001_1')" screen-id="ACC001A">
+        <template #actions>
+            <button class="btn btn--outline" @click="exportData">
+                <span aria-hidden="true">⬇</span>
+                {{ t('ACC001_4') }}
+            </button>
+            <button class="btn btn--outline" @click="refreshData">
+                <span aria-hidden="true">🔄</span>
+                {{ t('ACC001_REFRESH') }}
+            </button>
+        </template>
+
         <div class="acc001">
             <!-- Page Header -->
             <div class="section-header">
@@ -23,20 +34,8 @@
                 </div>
             </div>
 
-            <!-- Function Area -->
-            <div class="section-actions">
-                <button class="btn btn--outline" @click="exportData">
-                    <span aria-hidden="true">⬇</span>
-                    {{ t('ACC001_4') }}
-                </button>
-                <button class="btn btn--outline" @click="refreshData">
-                    <span aria-hidden="true">🔄</span>
-                    {{ t('ACC001_REFRESH') }}
-                </button>
-            </div>
-
             <!-- KPI Strip -->
-            <div class="kpi-strip" v-if="movementsData">
+            <div class="kpi-strip" v-if="movementsData && screenState !== 'LOADING'">
                 <div class="kpi-card kpi-card--positive">
                     <div class="kpi-card__label">{{ t('ACC001_5') }}</div>
                     <div class="kpi-card__value">{{ fmtNum(movementsData.totalInflow.value) }} <span class="kpi-card__unit">{{ t('ACC001_91') }}</span></div>
@@ -59,8 +58,19 @@
                 </div>
             </div>
 
-            <!-- Tab + Chart Area -->
-            <div class="chart-section">
+            <!-- Loading state -->
+            <div v-if="screenState === 'LOADING'" class="state-loading">
+                {{ t('ACC001_37') }}
+            </div>
+
+            <!-- Error state -->
+            <div v-if="screenState === 'ERROR'" class="state-error">
+                <div class="error-banner">{{ errorMessage || t('ACC001_38') }}</div>
+                <button class="btn btn--primary" @click="refreshData">{{ t('ACC001_39') }}</button>
+            </div>
+
+            <!-- Tab + Content Area -->
+            <div v-if="screenState === 'LOADED' || screenState === 'SELECTED'" class="chart-section">
                 <div class="chart-header">
                     <div>
                         <div class="chart-title">{{ t('ACC001_10') }}</div>
@@ -80,6 +90,109 @@
                 <!-- List Tab -->
                 <div class="tab-content" v-if="activeTab === 'list'">
                     <div class="chart-caption">{{ t('ACC001_12_caption_table') }}</div>
+
+                    <!-- Filter bar -->
+                    <div class="filter-bar">
+                        <div class="filter-group">
+                            <label class="filter-label">{{ t('ACC001_13') }}</label>
+                            <select v-model="filterCategory" class="filter-select">
+                                <option value="">{{ t('ACC001_8') }}</option>
+                                <option value="OPERATING">{{ t('ACC001_57') }}</option>
+                                <option value="INVESTING">{{ t('ACC001_58') }}</option>
+                                <option value="FINANCING">{{ t('ACC001_59') }}</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">{{ t('ACC001_14') }}</label>
+                            <select v-model="filterStatus" class="filter-select">
+                                <option value="">{{ t('ACC001_8') }}</option>
+                                <option value="COMPLETED">{{ t('ACC001_47') }}</option>
+                                <option value="PENDING">{{ t('ACC001_48') }}</option>
+                                <option value="BREACH">{{ t('ACC001_44') }}</option>
+                                <option value="FAILED">{{ t('ACC001_49') }}</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">{{ t('ACC001_15') }}</label>
+                            <select v-model="filterType" class="filter-select">
+                                <option value="">{{ t('ACC001_8') }}</option>
+                                <option value="INFLOW">{{ t('ACC001_24') }}</option>
+                                <option value="OUTFLOW">{{ t('ACC001_25') }}</option>
+                            </select>
+                        </div>
+                        <div class="filter-group actions">
+                            <button class="btn btn--outline" @click="applyFilters">{{ t('ACC001_29') }}</button>
+                            <button class="btn btn--outline" @click="clearFilters">{{ t('ACC001_30') }}</button>
+                        </div>
+                    </div>
+
+                    <!-- Empty state -->
+                    <div v-if="movementsData.statements.length === 0" class="empty-state">
+                        {{ t('ACC001_36') }}
+                    </div>
+
+                    <!-- Data table -->
+                    <div v-else class="data-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th @click="sortBy('date')" class="sortable">{{ t('ACC001_17') }}</th>
+                                <th>{{ t('ACC001_95') }}</th>
+                                <th @click="sortBy('type')" class="sortable">{{ t('ACC001_15') }}</th>
+                                <th>{{ t('ACC001_13') }}</th>
+                                <th @click="sortBy('amount')" class="sortable">{{ t('ACC001_18') }}</th>
+                                <th @click="sortBy('netAmount')" class="sortable">{{ t('ACC001_96') }}</th>
+                                <th @click="sortBy('cumulative')" class="sortable">{{ t('ACC001_97') }}</th>
+                                <th>{{ t('ACC001_14') }}</th>
+                                <th>{{ t('ACC001_52') }}</th>
+                                <th class="col-actions">{{ t('ACC001_100') }}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr
+                                v-for="stmt in movementsData.statements"
+                                :key="stmt.id"
+                                :class="{ 'row--breach': stmt.isBreachDate }"
+                                @click="viewStatement(stmt.id)"
+                            >
+                                <td>{{ stmt.date }}</td>
+                                <td class="ref-code">{{ stmt.reference }}</td>
+                                <td><span :class="stmt.type === 'INFLOW' ? 'type-badge--inflow' : 'type-badge--outflow'" class="type-badge">{{ t('TRANSACTION_TYPE.' + stmt.type) }}</span></td>
+                                <td>{{ t('FLOW_CATEGORY.' + stmt.category) }}</td>
+                                <td class="amount">{{ stmt.type === 'INFLOW' ? '+' : '-' }}{{ fmtNum(stmt.amount) }}</td>
+                                <td class="amount">{{ stmt.netAmount !== undefined ? (stmt.netAmount >= 0 ? '+' : '') + fmtNum(stmt.netAmount) : '—' }}</td>
+                                <td class="amount cum">{{ stmt.cumulative !== undefined ? (stmt.cumulative >= 0 ? '+' : '') + fmtNum(stmt.cumulative) : '—' }}<span v-if="stmt.isBreachDate" class="breach-mark">⚠</span></td>
+                                <td><span :class="{
+                                    'badge--completed': stmt.status === 'COMPLETED',
+                                    'badge--pending': stmt.status === 'PENDING',
+                                    'badge--breach': stmt.status === 'BREACH',
+                                    'badge--failed': stmt.status === 'FAILED'
+                                }" class="badge">{{ t('MOVEMENT_STATUS.' + stmt.status) }}</span></td>
+                                <td>{{ stmt.description }}</td>
+                                <td class="cell-actions">
+                                    <button class="btn btn--outline btn--sm" @click.stop="viewStatement(stmt.id)">{{ t('ACC001_14') }}</button>
+                                    <button class="btn btn--danger btn--sm" @click.stop="() => {}">{{ t('ACC001_44') }}</button>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination-bar" v-if="movementsData && movementsData.statements.length > 0">
+                        <div class="pagination-info">
+                            <span>{{ t('ACC001_35') }}</span>
+                            <strong>{{ movementsData.pagination.total }}</strong>
+                            <span>{{ t('ACC001_90') }}</span>
+                        </div>
+                        <div class="pagination-nav">
+                            <button class="page-btn" :disabled="currentPage === 1" @click="prevPage">‹</button>
+                            <span>{{ currentPage }}</span>
+                            <span>/</span>
+                            <span>{{ movementsData.pagination.totalPages }}</span>
+                            <button class="page-btn" :disabled="currentPage >= movementsData.pagination.totalPages" @click="nextPage">›</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Category Tab -->
@@ -140,100 +253,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Filter + Table -->
-            <div class="table-section">
-                <div class="filter-bar">
-                    <div class="filter-group">
-                        <label class="filter-label">{{ t('ACC001_13') }}</label>
-                        <select v-model="filterCategory" class="filter-select">
-                            <option value="">{{ t('ACC001_8') }}</option>
-                            <option value="OPERATING">{{ t('ACC001_57') }}</option>
-                            <option value="INVESTING">{{ t('ACC001_58') }}</option>
-                            <option value="FINANCING">{{ t('ACC001_59') }}</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">{{ t('ACC001_14') }}</label>
-                        <select v-model="filterStatus" class="filter-select">
-                            <option value="">{{ t('ACC001_8') }}</option>
-                            <option value="COMPLETED">{{ t('ACC001_47') }}</option>
-                            <option value="PENDING">{{ t('ACC001_48') }}</option>
-                            <option value="BREACH">{{ t('ACC001_44') }}</option>
-                            <option value="FAILED">{{ t('ACC001_49') }}</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">{{ t('ACC001_15') }}</label>
-                        <select v-model="filterType" class="filter-select">
-                            <option value="">{{ t('ACC001_8') }}</option>
-                            <option value="INFLOW">{{ t('ACC001_24') }}</option>
-                            <option value="OUTFLOW">{{ t('ACC001_25') }}</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <button class="btn btn--outline" @click="applyFilters">{{ t('ACC001_29') }}</button>
-                        <button class="btn btn--outline" @click="clearFilters">{{ t('ACC001_30') }}</button>
-                    </div>
-                </div>
-
-                <div class="data-table-wrap">
-                    <table class="data-table">
-                        <thead>
-                        <tr>
-                            <th @click="sortBy('date')" class="sortable">{{ t('ACC001_17') }}</th>
-                            <th>{{ t('ACC001_95') }}</th>
-                            <th @click="sortBy('type')" class="sortable">{{ t('ACC001_15') }}</th>
-                            <th>{{ t('ACC001_13') }}</th>
-                            <th @click="sortBy('amount')" class="sortable">{{ t('ACC001_18') }}</th>
-                            <th @click="sortBy('netAmount')" class="sortable">{{ t('ACC001_96') }}</th>
-                            <th @click="sortBy('cumulative')" class="sortable">{{ t('ACC001_97') }}</th>
-                            <th>{{ t('ACC001_14') }}</th>
-                            <th>{{ t('ACC001_52') }}</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr
-                            v-for="stmt in movementsData.statements"
-                            :key="stmt.id"
-                            :class="{ 'row--breach': stmt.isBreachDate }"
-                            @click="viewStatement(stmt.id)"
-                        >
-                            <td>{{ stmt.date }}</td>
-                            <td class="ref-code">{{ stmt.reference }}</td>
-                            <td><span :class="stmt.type === 'INFLOW' ? 'type-badge--inflow' : 'type-badge--outflow'" class="type-badge">{{ t('TRANSACTION_TYPE.' + stmt.type) }}</span></td>
-                            <td>{{ t('FLOW_CATEGORY.' + stmt.category) }}</td>
-                            <td class="amount">{{ stmt.type === 'INFLOW' ? '+' : '-' }}{{ fmtNum(stmt.amount) }}</td>
-                            <td class="amount">{{ stmt.netAmount !== undefined ? (stmt.netAmount >= 0 ? '+' : '') + fmtNum(stmt.netAmount) : '—' }}</td>
-                            <td class="amount cum">{{ stmt.cumulative !== undefined ? (stmt.cumulative >= 0 ? '+' : '') + fmtNum(stmt.cumulative) : '—' }}<span v-if="stmt.isBreachDate" class="breach-mark">⚠</span></td>
-                            <td><span :class="{
-                                'badge--completed': stmt.status === 'COMPLETED',
-                                'badge--pending': stmt.status === 'PENDING',
-                                'badge--breach': stmt.status === 'BREACH',
-                                'badge--failed': stmt.status === 'FAILED'
-                            }" class="badge">{{ t('MOVEMENT_STATUS.' + stmt.status) }}</span></td>
-                            <td>{{ stmt.description }}</td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Pagination -->
-                <div class="pagination-bar" v-if="movementsData">
-                    <div class="pagination-info">
-                        <span>{{ t('ACC001_35') }}</span>
-                        <strong>{{ movementsData.pagination.total }}</strong>
-                        <span>{{ t('ACC001_90') }}</span>
-                    </div>
-                    <div class="pagination-nav">
-                        <button class="page-btn" :disabled="currentPage === 1" @click="prevPage">‹</button>
-                        <span>{{ currentPage }}</span>
-                        <span>/</span>
-                        <span>{{ movementsData.pagination.totalPages }}</span>
-                        <button class="page-btn" :disabled="currentPage >= movementsData.pagination.totalPages" @click="nextPage">›</button>
-                    </div>
-                </div>
-            </div>
         </div>
     </screen-template>
 </template>
@@ -246,6 +265,7 @@ import {
     clearFilters,
     categoryData,
     currentPage,
+    errorMessage,
     exportData,
     filterCategory,
     filterStatus,
@@ -256,6 +276,7 @@ import {
     period,
     prevPage,
     refreshData,
+    screenState,
     sortBy,
     switchTab,
     trendData,

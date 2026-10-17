@@ -94,6 +94,7 @@ export const i18n = {
         'ACC001_97': 'Cân đối tích lũy',
         'ACC001_98': 'Ngày',
         'ACC001_99': 'Xóa ngày',
+        'ACC001_100': 'Hành động',
         'ACC001_PERIOD_Q3': 'Quý 3-2026',
         'ACC001_PERIOD_Q2': 'Quý 2-2026',
         'ACC001_PERIOD_Q1': 'Quý 1-2026',
@@ -179,6 +180,7 @@ export const i18n = {
         'ACC001_97': 'Cumulative Balance',
         'ACC001_98': 'Date',
         'ACC001_99': 'Clear date',
+        'ACC001_100': 'Actions',
         'ACC001_PERIOD_Q3': 'Q3-2026',
         'ACC001_PERIOD_Q2': 'Q2-2026',
         'ACC001_PERIOD_Q1': 'Q1-2026',
@@ -594,8 +596,13 @@ export function getTrendAnalysis(): TrendAnalysis {
 // LAYER 4: SCREEN STATE & ACTIONS
 // ============================================================
 export const loading = ref(false)
+export const screenState = ref<'LOADING' | 'LOADED' | 'ERROR' | 'SELECTED'>('LOADING')
+export const errorMessage = ref<string | null>(null)
 export const activeTab = ref<'list' | 'category' | 'trend'>('list')
 export const period = ref('ACC001_PERIOD_Q3')
+
+// Initialize screen state to LOADED (data is computed synchronously)
+screenState.value = 'LOADED'
 
 // Filter state
 export const filterCategory = ref('')
@@ -667,11 +674,20 @@ export function switchTab(tab: 'list' | 'category' | 'trend') {
 }
 
 export function exportData() {
-    alert(t('ACC001_4') + ' — ' + t('ACC001_2') + '\n\nExport format: CSV / XLSX\n\n(ACC-003 modal placeholder)')
+    // Per SPEC §6: [Xuất Excel] → Open ACC-003 modal (export)
+    // Trigger navigation to ACC-003 export modal
+    const {navigateTo} = useNavigation()
+    navigateTo('/view/acc/003/a')
 }
 
 export function refreshData() {
-    alert(t('ACC001_REFRESH') + ' — ' + t('ACC001_2') + '\n\n(placeholder: re-fetch CashFlowStatement)')
+    screenState.value = 'LOADING'
+    errorMessage.value = null
+    // Re-fetch CashFlowStatement data (reactive via movementsData computed)
+    // Simulate async reload
+    setTimeout(() => {
+        screenState.value = 'LOADED'
+    }, 300)
 }
 
 // ============================================================

@@ -59,6 +59,7 @@ const DAT006A = () => import('@/views/dat/006/a/index.vue')
 const DAT101A = () => import('@/views/dat/101/a/index.vue')
 const DAT102A = () => import('@/views/dat/102/a/index.vue')
 const DAT103A = () => import('@/views/dat/103/a/index.vue')
+const DAT104A = () => import('@/views/dat/104/a/index.vue')
 const DAT200A = () => import('@/views/dat/200/a/index.vue')
 const DAT201A = () => import('@/views/dat/201/a/index.vue')
 const DAT202A = () => import('@/views/dat/202/a/index.vue')
@@ -455,6 +456,12 @@ const routes = [
         name: 'DAT103A',
         component: DAT103A,
         meta: makeMeta('DAT103A', 'data', {isMainEntry: true})
+    },
+    {
+        path: '/view/dat/104/a',
+        name: 'DAT104A',
+        component: DAT104A,
+        meta: makeMeta('DAT104A', 'data', {parentScreen: 'DAT006A'})
     },
     {
         path: '/view/dat/200/a',

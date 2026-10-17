@@ -510,7 +510,42 @@
     cursor: not-allowed;
 }
 
-/* State: Empty / Error */
+/* State: Empty / Error / Loading */
+.acc001 .state-loading,
+.acc001 .state-empty,
+.acc001 .state-error {
+    padding: var(--space-2xl) var(--space-lg);
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.acc001 .state-error .error-banner {
+    background: var(--danger-bg);
+    color: var(--danger);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: var(--font-size-sm);
+}
+
+.acc001 .empty-state {
+    padding: var(--space-2xl) var(--space-lg);
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.acc001 .cell-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.acc001 .btn--sm {
+    padding: 4px 10px;
+    font-size: var(--font-size-xs);
+    height: auto;
+}
+
+/* State: Empty / Error (existing) */
 .acc001 .state-empty {
     padding: var(--space-2xl) var(--space-lg);
     text-align: center;

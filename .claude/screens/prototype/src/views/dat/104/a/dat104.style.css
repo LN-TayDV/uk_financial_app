@@ -1,0 +1,327 @@
+/*
+ * DAT-104A — Historical Data Validation
+ * Styles
+ */
+.dat104 {
+    --primary: #2563eb;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --info: #2563eb;
+    --info-bg: #dbeafe;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-light: #64748b;
+}
+
+.dat104 .z-cmd {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.dat104 .z-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 16px 12px 16px;
+    margin-bottom: 12px;
+}
+
+.dat104 .summary-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dat104 .summary-card {
+    flex: 0 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    min-width: 150px;
+}
+
+.dat104 .summary-card__label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.dat104 .summary-card__value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.dat104 .summary-card__value--error { color: var(--danger); }
+.dat104 .summary-card__value--warn { color: var(--warning); }
+.dat104 .summary-card__value--ok { color: var(--success); }
+
+.dat104 .filter-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.dat104 .filter-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--card-bg);
+}
+
+.dat104 .z-work {
+    display: flex;
+    gap: 16px;
+    padding: 0 16px 16px 16px;
+}
+
+.dat104 .error-list {
+    flex: 2;
+    min-width: 0;
+}
+
+.dat104 .grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.dat104 .grid-table th,
+.dat104 .grid-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    text-align: left;
+}
+
+.dat104 .grid-table th {
+    background: #f8fafc;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.dat104 .grid-table tbody tr {
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.dat104 .grid-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.dat104 .grid-table tbody tr.row--selected {
+    background: #dbeafe;
+}
+
+.dat104 .grid-table tbody tr.row--processed {
+    opacity: 0.7;
+}
+
+.dat104 .grid-table tbody tr.row--error {
+    border-left: 3px solid var(--danger);
+}
+
+.dat104 .cell-checkbox input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.dat104 .cell-stt {
+    font-family: 'Noto Sans Mono', monospace;
+    font-weight: 600;
+    color: var(--text-light);
+    width: 40px;
+}
+
+.dat104 .cell-code {
+    font-family: 'Noto Sans Mono', monospace;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.dat104 .cell-mono {
+    font-family: 'Noto Sans Mono', monospace;
+    font-size: 12px;
+}
+
+.dat104 .badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dat104 .sev--error { background: var(--danger-bg); color: var(--danger); }
+.dat104 .sev--warning { background: var(--warning-bg); color: var(--warning); }
+.dat104 .sev--info { background: var(--info-bg); color: var(--info); }
+
+.dat104 .col-actions {
+    text-align: center;
+}
+
+/* Detail panel */
+.dat104 .detail-panel {
+    flex: 1;
+    min-width: 340px;
+    max-width: 460px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dat104 .detail-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dat104 .detail-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+}
+
+.dat104 .detail-body {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.dat104 .detail-section {
+    margin-bottom: 16px;
+}
+
+.dat104 .detail-section__label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.dat104 .detail-value {
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 6px;
+    word-break: break-word;
+}
+
+.dat104 .detail-json {
+    font-family: 'Noto Sans Mono', monospace;
+    font-size: 11px;
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px dashed var(--border);
+    overflow-x: auto;
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
+.dat104 .detail-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.dat104 .correction-inline {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+.dat104 .completed-banner {
+    padding: 16px;
+    background: var(--success-bg);
+    color: var(--success);
+    border-radius: 8px;
+    margin-top: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.dat104 .empty-state {
+    text-align: center;
+    padding: 64px 20px;
+    color: var(--text-light);
+}
+
+.dat104 .state-loading,
+.dat104 .state-error {
+    text-align: center;
+    padding: 64px 20px;
+    color: var(--text-light);
+}
+
+.dat104 .state-error .error-banner {
+    background: var(--danger-bg);
+    color: var(--danger);
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.dat104 .btn--active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.dat104 .btn--sm {
+    padding: 4px 10px;
+    font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dat104 .z-work {
+        flex-direction: column;
+    }
+    .dat104 .detail-panel {
+        max-width: none;
+        min-width: auto;
+    }
+    .dat104 .summary-strip {
+        flex-direction: column;
+    }
+}

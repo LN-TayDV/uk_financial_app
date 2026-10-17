@@ -94,9 +94,7 @@
                     <div v-if="activeReportTab === 'statement'">
                         <!-- Group I -->
                         <div class="group-section">
-                            <div class="group-title">{{ t('CAS003_13') }}: Lưu chuyển tiền từ hoạt động kinh doanh
-                                ({{ t('CAS003_18') }})
-                            </div>
+                            <div class="group-title">{{ t('CAS003_13') }}: {{ t('CAS003_40') }} ({{ t('CAS003_18') }})</div>
                             <table class="data-table">
                                 <thead>
                                 <tr>
@@ -118,7 +116,7 @@
                                     </td>
                                 </tr>
                                 <tr class="subtotal">
-                                    <td>Lưu chuyển tiền thuần từ HĐKD</td>
+                                    <td>{{ t('CAS003_41') }}</td>
                                     <td class="num positive">{{ fmtMoney(cashFlowData.groupI.totalCurrent) }}</td>
                                     <td v-if="dualAnchor" class="num positive">
                                         {{ fmtMoney(cashFlowData.groupI.totalPrevious) }}
@@ -130,7 +128,7 @@
 
                         <!-- Group II -->
                         <div class="group-section">
-                            <div class="group-title">{{ t('CAS003_14') }}: Lưu chuyển tiền từ hoạt động đầu tư</div>
+                            <div class="group-title">{{ t('CAS003_14') }}: {{ t('CAS003_42') }}</div>
                             <table class="data-table">
                                 <thead>
                                 <tr>
@@ -152,7 +150,7 @@
                                     </td>
                                 </tr>
                                 <tr class="subtotal">
-                                    <td>Lưu chuyển tiền thuần từ HĐĐT</td>
+                                    <td>{{ t('CAS003_43') }}</td>
                                     <td :class="cashFlowData.groupII.totalCurrent >= 0 ? 'positive' : 'negative'"
                                         class="num">
                                         {{ fmtMoney(cashFlowData.groupII.totalCurrent) }}
@@ -169,7 +167,7 @@
 
                         <!-- Group III -->
                         <div class="group-section">
-                            <div class="group-title">{{ t('CAS003_15') }}: Lưu chuyển tiền từ hoạt động tài chính</div>
+                            <div class="group-title">{{ t('CAS003_15') }}: {{ t('CAS003_44') }}</div>
                             <table class="data-table">
                                 <thead>
                                 <tr>
@@ -191,7 +189,7 @@
                                     </td>
                                 </tr>
                                 <tr class="subtotal">
-                                    <td>Lưu chuyển tiền thuần từ HĐTC</td>
+                                    <td>{{ t('CAS003_45') }}</td>
                                     <td :class="cashFlowData.groupIII.totalCurrent >= 0 ? 'positive' : 'negative'"
                                         class="num">
                                         {{ fmtMoney(cashFlowData.groupIII.totalCurrent) }}
