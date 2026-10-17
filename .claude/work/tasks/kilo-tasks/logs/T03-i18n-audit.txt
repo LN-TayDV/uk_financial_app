@@ -1,0 +1,50 @@
+﻿=== TOTAL HARD-CODED STRINGS IN TEMPLATE ===
+Total occurrences: 29
+Top files:
+  src/views/dat/001/a/index.vue: 7
+  src/views/dat/005/a/index.vue: 4
+  src/views/apa/003/a/index.vue: 3
+  src/views/dat/004/a/index.vue: 2
+  src/views/frm/102/a/index.vue: 2
+  src/views/dat/104/a/index.vue: 1
+  src/views/sys/102/a/index.vue: 1
+  src/views/sys/105/a/index.vue: 1
+  src/views/sys/104/a/index.vue: 1
+  src/views/sys/103/a/index.vue: 1
+  src/views/dat/002/a/index.vue: 1
+  src/views/apa/102/a/index.vue: 1
+  src/views/apa/101/a/index.vue: 1
+  src/views/dat/102/a/index.vue: 1
+  src/views/dat/006/a/index.vue: 1
+  src/views/apa/002/a/index.vue: 1
+
+=== VIETNAMESE STRINGS NOT VIA t() ===
+src/views/apa/002/a/index.vue:109: 'Trong hạn'
+src/views/apa/003/a/index.vue:374: 'Phiếu thu'
+src/views/apa/003/a/index.vue:375: 'Đối soát'
+src/views/apa/003/a/index.vue:376: 'Danh sách KH nợ'
+src/views/apa/101/a/index.vue:109: 'Trong hạn'
+src/views/apa/102/a/index.vue:109: 'Trong hạn'
+src/views/dat/001/a/index.vue:161: 'Nạp dữ liệu B01-CDKT từ Excel'
+src/views/dat/001/a/index.vue:162: 'Nạp Bank Feed Vietcombank'
+src/views/dat/001/a/index.vue:163: 'Chốt số Q1 2026'
+src/views/dat/001/a/index.vue:164: 'Cảnh báo: B03-LCTT stale'
+src/views/dat/001/a/index.vue:169: 'Bổ sung dữ liệu B03-LCTT tháng 6'
+src/views/dat/001/a/index.vue:170: 'Kiểm tra Bank Feed BID'
+src/views/dat/001/a/index.vue:171: 'Cập nhật tỷ giá cuối kỳ'
+src/views/dat/002/a/index.vue:97: 'TỔNG'
+src/views/dat/004/a/index.vue:180: 'Phải thu'
+src/views/dat/004/a/index.vue:181: 'Phải trả'
+src/views/dat/005/a/index.vue:2: 'Drivers dự báo'
+src/views/dat/005/a/index.vue:124: 'BẬT'
+src/views/dat/005/a/index.vue:201: 'Lịch vay'
+src/views/dat/005/a/index.vue:202: 'Chi định kỳ'
+src/views/dat/006/a/index.vue:2: 'Nạp lịch sử đa kỳ'
+src/views/dat/102/a/index.vue:42: 'Có'
+src/views/dat/104/a/index.vue:25: 'Lỗi API'
+src/views/frm/102/a/index.vue:6: 'Đang chạy...'
+src/views/frm/102/a/index.vue:16: 'Đang chạy...'
+src/views/sys/102/a/index.vue:73: 'Bạn có thay đổi chưa lưu. Hủy bỏ?'
+src/views/sys/103/a/index.vue:65: 'Bạn có thay đổi chưa lưu. Hủy bỏ?'
+src/views/sys/104/a/index.vue:76: 'Bạn có thay đổi chưa lưu. Hủy bỏ?'
+src/views/sys/105/a/index.vue:24: 'Có BCTC / Thiếu / Stale'

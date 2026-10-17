@@ -1,0 +1,6 @@
+﻿vue-tsc errors: 1
+Copied metric_registry.json: 8 → 43
+Copied phase6_4_formula_registry.json: 3 → 25
+vue-tsc errors: 1
+Backup: src/assets/data/*.bak
+src/views/dat/104/a/index.vue(160,101): error TS1005: ')' expected.

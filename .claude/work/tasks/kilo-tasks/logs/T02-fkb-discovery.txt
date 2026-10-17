@@ -1,0 +1,37 @@
+﻿=== FKB DATA FILES ===
+metric_registry.json : 14536 bytes
+phase6_3_historical_data_domain.json : 148974 bytes
+phase6_4_formula_registry.json : 1221 bytes
+
+=== ENTRY COUNTS ===
+metric_registry: 34 entries
+phase6_3_historical: 205 entries
+phase6_4_formula: 52 entries
+
+=== DOMAINS (9 expected) ===
+ADJ, CAP, CASH, EVA, LBO, MAC, MUL, RISK, VAL
+Count: 9
+
+=== VERIFICATION STATUSES ===
+Metric: DERIVED, PARTIALLY_VERIFIED, UNVERIFIED, VERIFIED
+Obs: UNVERIFIED, VERIFIED
+Formula: PARTIALLY_VERIFIED, UNVERIFIED, VERIFIED
+
+=== VIEW COUNT BY FOLDER ===
+ACC : 8
+ORD : 3
+PFL : 5
+SEC : 4
+APA : 5
+CAS : 5
+CFN : 6
+TAX : 2
+TSX : 8
+ANL : 2
+DAT : 13
+FRM : 4
+GOV : 2
+SET : 7
+SYS : 7
+HOM : 1
+UID : 2

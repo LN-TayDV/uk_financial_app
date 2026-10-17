@@ -1,0 +1,3 @@
+﻿TSC errors: 1
+Vitest: 4 passed (46)
+Build: FAIL: [vite:vue] src/views/dat/104/a/index.vue (160:70): Error parsing JavaScript expression

@@ -1,0 +1,34 @@
+﻿=== COUNTS ===
+console.log:   17
+console.warn:   3
+console.error:  2
+alert(:         38
+prompt(:        8
+confirm(:       14
+
+=== TOP 20 FILES BY console.log ===
+1 src/views/pfl/002/a/index.vue
+4 src/views/dat/103/a/dat103.vm.ts
+1 src/views/set/001/d/index.vue
+2 src/views/pfl/002/a/pfl002.vm.ts
+1 src/views/cfn/101/a/cfn101.vm.ts
+1 src/views/acc/101/a/acc101.vm.ts
+3 src/views/dat/102/a/dat102.vm.ts
+4 src/views/dat/101/a/dat101.vm.ts
+
+=== TOP 5 FILES BY alert() ===
+1 src/views/ord/002/a/ord002.vm.ts
+2 src/views/sec/001/a/sec001.vm.ts
+1 src/views/hom/001/a/hom001.vm.ts
+1 src/views/hom/001/a/index.vue
+1 src/views/sec/002/a/sec002.vm.ts
+
+=== PROMPT() USAGE ===
+src/views/frm/101/a/frm101.vm.ts:148: const code = prompt('Mã biến:', '')
+src/views/frm/101/a/frm101.vm.ts:150: const name = prompt('Tên hiển thị:', '')
+src/views/frm/101/a/frm101.vm.ts:165: const name = prompt('Sửa tên hiển thị:', v.displayName)
+src/views/frm/102/a/frm102.vm.ts:154: const formulaCode = prompt('Mã công thức:', '')
+src/views/frm/102/a/frm102.vm.ts:156: const formulaName = prompt('Tên công thức:', '')
+src/views/frm/102/a/frm102.vm.ts:158: const expected = parseFloat(prompt('Giá trị kỳ vọng:', '0') || '0')
+src/views/sec/003/a/sec003.vm.ts:127: const name = prompt('Nhập tên watchlist:', 'Watchlist mới')
+src/views/sec/003/a/sec003.vm.ts:139: const name = prompt('Đổi tên watchlist:', wl.name)
