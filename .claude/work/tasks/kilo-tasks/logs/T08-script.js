@@ -1,4 +1,5 @@
-const obs = require('../../screens/prototype/src/assets/data/phase6_3_historical_data_domain.json');
+const path = require('path');
+const obs = require(path.join('C:/Users/PC/Documents/AI_project/uk_financial_app/.claude/screens/prototype/src/assets/data/phase6_3_historical_data_domain.json'));
 
 const bySource = {};
 const byMetric = {};
