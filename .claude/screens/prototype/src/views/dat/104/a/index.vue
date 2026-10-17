@@ -10,13 +10,13 @@
             <!-- Z-CMD: Bulk actions -->
             <div class="z-cmd">
                 <button class="btn btn--outline" @click="toggleSelectAll"
-                        :disabled="filteredErrors.value.length === 0"
+                        :disabled="filteredErrors.length === 0"
                         :class="{'btn--active': allSelected}">
                     {{ allSelected ? t('DAT104_6') : t('DAT104_5') }}
                 </button>
-                <button class="btn btn--outline" @click="bulkAccept" :disabled="selectedErrors.value.length === 0">{{ t('DAT104_12') }}</button>
-                <button class="btn btn--outline" @click="bulkCorrect" :disabled="selectedErrors.value.length === 0">{{ t('DAT104_13') }}</button>
-                <button class="btn btn--outline" @click="bulkSkip" :disabled="selectedErrors.value.length === 0">{{ t('DAT104_14') }}</button>
+                <button class="btn btn--outline" @click="bulkAccept" :disabled="selectedErrors.length === 0">{{ t('DAT104_12') }}</button>
+                <button class="btn btn--outline" @click="bulkCorrect" :disabled="selectedErrors.length === 0">{{ t('DAT104_13') }}</button>
+                <button class="btn btn--outline" @click="bulkSkip" :disabled="selectedErrors.length === 0">{{ t('DAT104_14') }}</button>
             </div>
 
             <!-- Loading / Error -->
@@ -109,7 +109,7 @@
                         </tr>
                         </tbody>
                     </table>
-                    <div v-if="filteredErrors.value.length === 0" class="empty-state">
+                    <div v-if="filteredErrors.length === 0" class="empty-state">
                         {{ t('DAT104_43') }}
                     </div>
                 </div>
@@ -177,7 +177,7 @@
                 </div>
             </div>
 
-            <div v-else-if="screenState === 'EMPTY' || (screenState === 'LOADED' && errors.value.length === 0)" class="empty-state">
+            <div v-else-if="isEmptyState" class="empty-state">
                 {{ t('DAT104_46') }}
             </div>
         </div>
@@ -193,11 +193,12 @@ import {
     bulkAccept,
     bulkCorrect,
     bulkSkip,
+    back,
     closeDetail,
     correctError,
     detailError,
     correctionValue,
-    errors,
+    errorMessage,
     exportExcel,
     filterSeverity,
     filterSource,
@@ -205,13 +206,14 @@ import {
     filteredErrors,
     formatActionClass,
     formatActionLabel,
-    formatSeverityClass,
+    formatErrorTypeLabel,
     formatSeverityLabel,
     formatSourceClass,
     formatSourceLabel,
     formatTypeClass,
     formatTypeLabel,
     invalidRecords,
+    isEmptyState,
     loadData,
     openDetail,
     processingErrorId,

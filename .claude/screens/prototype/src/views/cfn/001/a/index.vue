@@ -134,7 +134,6 @@ import {
     exportExcel,
     fmtMoney,
     fmtPct,
-    i18n,
     kpiData,
     loadData,
     metricsTable,
@@ -142,7 +141,8 @@ import {
     setActiveTab,
     showToast,
     toastMessage,
-    toastType
+    toastType,
+    t,
 } from './cfn001.vm'
 
 onMounted(() => {

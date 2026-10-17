@@ -89,6 +89,7 @@ export interface Formula {
     bienSo: string[]
     moTa: string
     viDuSo?: string
+    exampleValue?: number
     phienBan: string
     trangThai: FormulaStatus
     damodaranRef?: string
@@ -124,7 +125,7 @@ export const filteredFormulas = computed(() => {
 })
 export const loading = ref(false)
 export const searchQuery = ref('')
-export const selectedGroup = ref<'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM' | 'ALL'>('ALL')
+export const selectedGroup = ref<string>('ALL')
 export const selectedStatus = ref<FormulaStatus | 'ALL'>('ALL')
 export const selectedFormula = ref<Formula | null>(null)
 export const errorMessage = ref<string | null>(null)
@@ -133,8 +134,8 @@ export const evaluateResult = ref<number | null>(null)
 export const dependencyGraph = ref<string[]>([])
 
 // Tab labels mapped to theLoai enum values
-export const TABS = [
-    {id: 'ALL', labelKey: 'FRM001_2', theLoai: null as const},
+export const TABS: Array<{id: string; labelKey: string; theLoai: string | null}> = [
+    {id: 'ALL', labelKey: 'FRM001_2', theLoai: null},
     {id: 'RATIO', labelKey: 'FRM001_3', theLoai: 'RATIO'},
     {id: 'GROWTH', labelKey: 'FRM001_5', theLoai: 'GROWTH'},
     {id: 'LEVERAGE', labelKey: 'FRM001_4', theLoai: 'LEVERAGE'},

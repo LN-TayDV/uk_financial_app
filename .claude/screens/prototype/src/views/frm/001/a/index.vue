@@ -18,7 +18,7 @@
                     <button
                         v-for="tab in TABS"
                         :key="tab.id"
-                        :class="{ 'tab--active': selectedGroup.value === tab.id }"
+                        :class="{ 'tab--active': selectedGroup === tab.id }"
                         class="tab"
                         @click="selectedGroup = tab.id"
                     >{{ t(tab.labelKey) }}</button>
@@ -146,17 +146,20 @@ import {
     filteredFormulas,
     formatStatusBadgeClass,
     formatStatusLabel,
-    i18n,
     loadData,
     refreshData,
     selectFormula,
     selectedFormula,
+    selectedGroup,
+    searchQuery,
+    selectedStatus,
     screenState,
     TABS,
     t,
     viewDependencyGraph,
     cloneFormula,
     evaluatingFormulaId,
+    errorMessage,
 } from './frm001.vm'
 import {onMounted} from 'vue'
 

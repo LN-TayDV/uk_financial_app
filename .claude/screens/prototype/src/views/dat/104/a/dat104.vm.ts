@@ -193,6 +193,8 @@ export const validRecords = computed(() => errors.value.filter(e => e.actionTake
 export const invalidRecords = computed(() => errors.value.filter(e => !e.actionTaken).length)
 export const allSelected = computed(() => selectedErrors.value.length > 0 && selectedErrors.value.length === filteredErrors.value.length && filteredErrors.value.length > 0)
 
+export const isEmptyState = computed(() => (screenState.value as string) === 'EMPTY' || (screenState.value === 'LOADED' && errors.value.length === 0))
+
 // ============================================================
 // Data loading (mock SSOT — replace with API per SPEC §7)
 // ============================================================
@@ -501,4 +503,21 @@ export function formatActionLabel(a?: ValidationAction): string {
         RULE_APPLIED: 'Áp dụng quy tắc',
     }
     return m[a]
+}
+
+export function formatActionClass(a?: ValidationAction): string {
+    if (!a) return 'action--none'
+    return 'action--' + a.toLowerCase()
+}
+
+export function formatSourceClass(src: SourceSystem): string {
+    return 'src--' + src.toLowerCase()
+}
+
+export function formatTypeClass(t: DataType): string {
+    return 'type--' + t.toLowerCase()
+}
+
+export function formatErrorTypeLabel(desc: string): string {
+    return desc
 }

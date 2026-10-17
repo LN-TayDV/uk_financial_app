@@ -1,3 +1,21 @@
-﻿TSC errors: 1
-Vitest: 4 passed (46)
-Build: FAIL: [vite:vue] src/views/dat/104/a/index.vue (160:70): Error parsing JavaScript expression
+﻿Baseline: 1 error (parse error in DAT104A line 160 — extra `}` in @click handler)
+Final: 0 errors
+Files modified: 6
+  - src/views/dat/104/a/index.vue (parse fix, .value unwrapping, imports)
+  - src/views/dat/104/a/dat104.vm.ts (added formatXxxClass, formatErrorTypeLabel, isEmptyState)
+  - src/views/cfn/001/a/index.vue (added t import, removed unused i18n)
+  - src/views/frm/001/a/index.vue (added selectedGroup/searchQuery/selectedStatus/errorMessage imports, removed i18n, unwrapped .value)
+  - src/views/frm/001/a/frm001.vm.ts (added exampleValue field, fixed null as const, widened selectedGroup type)
+vue-tsc: 0 errors
+vitest: 46 passed
+vite build: PASS (407 modules transformed)
+
+Error types fixed:
+- TS1005: ')' expected → removed extra `}` in @click handler
+- TS2339: Property 't'/'back'/'errorMessage'/'selectedGroup'/'searchQuery'/'selectedStatus'/'isEmptyState'/'formatErrorTypeLabel' does not exist → added imports / added functions
+- TS2551: Property 'value' does not exist → removed `.value` on auto-unwrapped refs in template
+- TS6133: 'i18n'/'errors' declared but never read → removed unused imports
+- TS2724: no exported member named 'formatActionClass'/'formatSourceClass'/'formatTypeClass' → added to VM
+- TS2367: comparison unintentional → cast via `(screenState.value as string)` in computed
+- TS1355: const assertion → typed array literal
+- TS2345: Argument of type → added optional `exampleValue?: number` to Formula
