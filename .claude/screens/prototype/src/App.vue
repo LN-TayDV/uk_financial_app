@@ -11,17 +11,27 @@
             </main>
             <AppFooter/>
         </div>
+        <ModalHost ref="modalHostRef"/>
     </div>
 </template>
 
 <script lang="ts" setup>
-import {ref} from 'vue'
+import {ref, onMounted} from 'vue'
 import AppSidebar from '@/layouts/AppSidebar.vue'
 import AppHeader from '@/layouts/AppHeader.vue'
 import AppFooter from '@/layouts/AppFooter.vue'
 import AppBreadcrumb from '@/components/ui/AppBreadcrumb.vue'
+import ModalHost from '@/components/ui/ModalHost.vue'
+import {provideModalHost, type ModalHostInstance} from '@/composables/useModalHost'
 
 const sidebarRef = ref<InstanceType<typeof AppSidebar> | null>(null)
+const modalHostRef = ref<InstanceType<typeof ModalHost> | null>(null)
+
+onMounted(() => {
+    if (modalHostRef.value) {
+        provideModalHost(modalHostRef.value as ModalHostInstance)
+    }
+})
 </script>
 
 <style lang="scss">

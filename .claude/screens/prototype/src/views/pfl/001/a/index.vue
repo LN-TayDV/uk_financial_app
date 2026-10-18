@@ -4,45 +4,51 @@
             <!-- Toast -->
             <div v-if="toast" :class="'toast--' + toast.type" class="toast">{{ toast.message }}</div>
 
-            <!-- Action Toolbar -->
+            <!-- Z-CMD: Action Toolbar -->
             <div class="pfl001__toolbar">
                 <div class="pfl001__toolbar-left">
                     <strong>{{ t('PFL001_1') }}</strong>
                     <span aria-hidden="true">|</span>
-                    <span>{{ t('PFL001_18') }}: {{ filteredPortfolios.length }}</span>
+                    <span>{{ t('PFL001_18') }}: {{ totalFilteredCount }}</span>
                 </div>
                 <div class="pfl001__toolbar-right">
                     <button
                         class="pfl001__btn pfl001__btn--primary"
                         type="button"
-                        @click="openCreateModal()"
+                        @click="openCreatePortfolioModal"
                     >
                         {{ t('PFL001_3') }}
                     </button>
                     <button
                         class="pfl001__btn"
                         type="button"
-                        @click="exportExcel()"
+                        @click="exportExcel"
                     >
                         {{ t('PFL001_2') }}
                     </button>
                     <button
                         class="pfl001__btn"
                         type="button"
-                        @click="onBulkAction()"
+                        @click="refreshData"
+                    >
+                        {{ t('PFL001_4') }}
+                    </button>
+                    <button
+                        class="pfl001__btn"
+                        type="button"
+                        @click="onBulkAction"
                     >
                         {{ t('PFL001_53') }}
                     </button>
                 </div>
             </div>
 
-            <!-- KPI Strip (giữ nguyên) -->
+            <!-- Z-SUB: KPI Strip -->
             <section aria-live="polite" class="kpi-strip" role="region">
                 <div class="kpi-card">
                     <div class="kpi-card__label">{{ t('PFL001_10') }}</div>
                     <div class="kpi-card__value">{{ formatAUM(summary.totalAUM) }}</div>
                     <div class="kpi-card__change kpi-card__change--positive">{{ t('PFL001_12') }}</div>
-                    <div class="kpi-card__subtitle">{{ t('PFL001_13') }}</div>
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-card__label">{{ t('PFL001_14') }}</div>
@@ -51,23 +57,20 @@
                         {{ summary.totalPL >= 0 ? '+' : '' }}{{ formatCurrency(summary.totalPL) }}
                     </div>
                     <div class="kpi-card__change kpi-card__change--positive">{{ t('PFL001_16') }}</div>
-                    <div class="kpi-card__subtitle">{{ t('PFL001_17') }}</div>
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-card__label">{{ t('PFL001_18') }}</div>
                     <div class="kpi-card__value">{{ summary.portfolioCount }}</div>
                     <div class="kpi-card__change kpi-card__change--positive">{{ t('PFL001_20') }}</div>
-                    <div class="kpi-card__subtitle">{{ t('PFL001_21') }}</div>
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-card__label">{{ t('PFL001_22') }}</div>
                     <div class="kpi-card__value">{{ summary.pendingOrders }}</div>
                     <div class="kpi-card__change kpi-card__change--positive">{{ t('PFL001_24') }}</div>
-                    <div class="kpi-card__subtitle">{{ t('PFL001_25') }}</div>
                 </div>
             </section>
 
-            <!-- Filter Toolbar -->
+            <!-- Z-AUX: Filter Toolbar -->
             <div class="pfl001__filters" role="search">
                 <div class="pfl001__filter pfl001__search">
                     <input
@@ -85,12 +88,36 @@
                         <option value="INACTIVE">{{ t('PFL001_31') }}</option>
                     </select>
                 </div>
+                <div class="pfl001__filter">
+                    <label for="pfl001-currency">{{ t('PFL001_61') }}</label>
+                    <select id="pfl001-currency" v-model="currencyFilter">
+                        <option value="">{{ t('PFL001_62') }}</option>
+                        <option value="VND">{{ t('PFL001_63') }}</option>
+                        <option value="USD">{{ t('PFL001_64') }}</option>
+                    </select>
+                </div>
             </div>
 
-            <!-- Main split: table + detail panel -->
+            <!-- Z-WORK: Main Data Table -->
             <div class="pfl001__main">
+                <!-- Loading Skeleton -->
+                <div v-if="loading" class="pfl001__loading">
+                    <div class="skeleton-kpi-row">
+                        <div v-for="i in 4" :key="i" class="skeleton-kpi"></div>
+                    </div>
+                    <div class="skeleton-table">
+                        <div v-for="i in 5" :key="i" class="skeleton-row"></div>
+                    </div>
+                </div>
+
+                <!-- Error State -->
+                <div v-else-if="error" class="pfl001__error">
+                    <p>{{ t('PFL001_70') }}</p>
+                    <button class="btn btn--outline" @click="retryLoad">{{ t('PFL001_71') }}</button>
+                </div>
+
                 <!-- Data Table -->
-                <div class="pfl001__table-wrap" role="region" aria-label="Danh sách danh mục">
+                <div v-else class="pfl001__table-wrap" role="region" aria-label="Danh sách danh mục">
                     <table class="pfl001__table" role="grid">
                         <thead>
                             <tr>
@@ -99,12 +126,13 @@
                                 <th class="cell-right" scope="col">{{ t('PFL001_42') }}</th>
                                 <th class="cell-right" scope="col">{{ t('PFL001_43') }}</th>
                                 <th class="cell-right" scope="col">{{ t('PFL001_44') }}</th>
-                                <th class="cell-center" scope="col">{{ t('PFL001_45') }}</th>
+                                <th class="cell-right" scope="col">{{ t('PFL001_45') }}</th>
+                                <th class="cell-center" scope="col">{{ t('PFL001_46') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr
-                                v-for="p in filteredPortfolios"
+                                v-for="p in paginatedPortfolios"
                                 :key="p.id"
                                 @click="openPortfolioDetail(p.id)"
                             >
@@ -116,62 +144,41 @@
                                 <td :class="p.plPercent >= 0 ? 'gain--positive' : 'gain--negative'" class="cell-right">
                                     {{ formatPercent(p.plPercent) }}
                                 </td>
-                                <td class="cell-right">{{ p.positions }}</td>
+                                <td class="cell-right">{{ p.pendingOrders }}</td>
+                                <td class="cell-right">
+                                    <span :class="p.allocationPercent < 40 ? 'allocation--low' : ''">
+                                        {{ formatAllocation(p.allocationPercent) }}
+                                    </span>
+                                </td>
                                 <td class="cell-center">
                                     <span :class="p.status === 'ACTIVE' ? 'badge--active' : 'badge--inactive'" class="badge">
                                         {{ p.status === 'ACTIVE' ? t('PFL001_30') : t('PFL001_60') }}
                                     </span>
                                 </td>
                             </tr>
-                            <tr v-if="filteredPortfolios.length === 0">
-                                <td colspan="6" class="pfl001__empty">{{ t('PFL001_30') }} — không có danh mục khớp</td>
+                            <tr v-if="paginatedPortfolios.length === 0">
+                                <td colspan="7" class="pfl001__empty">
+                                    {{ t('PFL001_67') }}
+                                    <button class="btn btn--primary btn--sm" @click="openCreatePortfolioModal">
+                                        {{ t('PFL001_68') }}
+                                    </button>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
-                </div>
-            </div>
 
-            <!-- Create Modal (giữ nguyên) -->
-            <div :class="{ active: showCreateModal }" class="modal-overlay" @click.self="closeCreateModal">
-                <div class="modal">
-                    <div class="modal__header">
-                        <h2 class="modal__title">{{ t('PFL001_70') }}</h2>
-                        <button class="modal__close" @click="closeCreateModal">&times;</button>
-                    </div>
-                    <div class="modal__body">
-                        <div class="form-group">
-                            <label class="form-label required">{{ t('PFL001_71') }}</label>
-                            <input v-model="newPortfolio.name" :placeholder="t('PFL001_72')" class="form-input"
-                                   type="text"/>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">{{ t('PFL001_73') }}</label>
-                            <textarea v-model="newPortfolio.description" :placeholder="t('PFL001_74')"
-                                      class="form-textarea"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label required">{{ t('PFL001_75') }}</label>
-                            <select v-model="newPortfolio.currency" class="form-select">
-                                <option value="VND">{{ t('PFL001_76') }}</option>
-                                <option value="USD">{{ t('PFL001_77') }}</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">{{ t('PFL001_80') }}</label>
-                            <select v-model="newPortfolio.status" class="form-select">
-                                <option value="ACTIVE">{{ t('PFL001_30') }}</option>
-                                <option value="INACTIVE">{{ t('PFL001_31') }}</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="modal__footer">
-                        <button class="btn btn--outline" @click="closeCreateModal">{{ t('PFL001_90') }}</button>
-                        <button class="btn btn--primary" @click="createPortfolio">{{ t('PFL001_91') }}</button>
+                    <!-- Pagination -->
+                    <div v-if="totalPages > 1" class="pfl001__pagination">
+                        <button class="btn btn--outline btn--sm" @click="prevPage" :disabled="currentPage <= 1">‹</button>
+                        <span class="pagination-info">
+                            {{ t('PFL001_65') }} {{ currentPage }} {{ t('PFL001_66') }} {{ totalPages }}
+                        </span>
+                        <button class="btn btn--outline btn--sm" @click="nextPage" :disabled="currentPage >= totalPages">›</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Delete Confirm Modal (giữ nguyên) -->
+            <!-- Delete Confirm Modal -->
             <div :class="{ active: showDeleteModal }" class="modal-overlay modal--danger"
                  @click.self="closeDeleteModal">
                 <div class="modal">
@@ -185,46 +192,8 @@
                         <p class="modal-warning">{{ t('PFL001_95') }}</p>
                     </div>
                     <div class="modal__footer">
-                        <button class="btn btn--outline" @click="closeDeleteModal">{{ t('PFL001_90') }}</button>
+                        <button class="btn btn--outline" @click="closeDeleteModal">{{ t('PFL001_81') }}</button>
                         <button class="btn btn--danger" @click="deletePortfolioAction">{{ t('PFL001_52') }}</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Edit Modal (giữ nguyên) -->
-            <div :class="{ active: editModalOpen }" class="modal-overlay" @click.self="closeEditModal">
-                <div class="modal">
-                    <div class="modal__header">
-                        <h2 class="modal__title">{{ t('PFL001_96') }}</h2>
-                        <button class="modal__close" @click="closeEditModal">&times;</button>
-                    </div>
-                    <div class="modal__body">
-                        <div class="form-group">
-                            <label class="form-label required">{{ t('PFL001_71') }}</label>
-                            <input v-model="editForm.name" class="form-input" type="text"/>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">{{ t('PFL001_73') }}</label>
-                            <textarea v-model="editForm.description" class="form-textarea"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">{{ t('PFL001_75') }}</label>
-                            <select v-model="editForm.currency" class="form-select" disabled>
-                                <option value="VND">{{ t('PFL001_76') }}</option>
-                                <option value="USD">{{ t('PFL001_77') }}</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">{{ t('PFL001_80') }}</label>
-                            <select v-model="editForm.status" class="form-select">
-                                <option value="ACTIVE">{{ t('PFL001_30') }}</option>
-                                <option value="INACTIVE">{{ t('PFL001_31') }}</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="modal__footer">
-                        <button class="btn btn--outline" @click="closeEditModal">{{ t('PFL001_90') }}</button>
-                        <button class="btn btn--primary" @click="saveEdit">{{ t('PFL001_91') }}</button>
                     </div>
                 </div>
             </div>
@@ -236,40 +205,40 @@
 import {computed, ref, watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useNavigationContext} from '@/composables/useNavigationContext'
+import {useModalHost} from '@/composables/useModalHost'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import Pfl002bModal from '@/views/pfl/002/b/index.vue'
 import './pfl001.style.css'
 import {
-    closeCreateModal,
     closeDeleteModal,
-    closeEditModal,
-    confirmDelete,
-    createPortfolio,
     deletePortfolio,
     deleteTarget,
-    editForm,
-    editingPortfolio,
-    editModalOpen,
-    editPortfolio,
     exportExcel,
     formatAUM,
+    formatAllocation,
     formatCurrency,
     formatPercent,
-    getPortfolioList,
     getPortfolioSummary,
-    newPortfolio,
-    openCreateModal,
-    type Portfolio,
-    type PortfolioSummary,
-    saveEdit,
-    showCreateModal,
+    loading,
+    error,
     showDeleteModal,
     showToast,
     t,
-    toast
+    toast,
+    currentPage,
+    totalPages,
+    paginatedPortfolios,
+    nextPage,
+    prevPage,
+    goToPage,
+    refreshData,
+    retryLoad,
+    totalFilteredCount
 } from './pfl001.vm'
 
 const route = useRoute()
 const {navigateToChild, updateCurrentParams} = useNavigationContext()
+const modalHost = useModalHost()
 
 // Khôi phục filter từ query khi quay lại từ màn con (giữ trạng thái của màn cha).
 watch(
@@ -277,6 +246,7 @@ watch(
     (q) => {
         if (q.search !== undefined) searchQuery.value = String(q.search)
         if (q.status !== undefined) statusFilter.value = String(q.status)
+        if (q.currency !== undefined) currencyFilter.value = String(q.currency)
     },
     {immediate: true},
 )
@@ -284,25 +254,15 @@ watch(
 // State
 const searchQuery = ref('')
 const statusFilter = ref('')
+const currencyFilter = ref('')
 
 // Computed
-const summary = computed<PortfolioSummary>(() => getPortfolioSummary())
-
-const filteredPortfolios = computed<Portfolio[]>(() => {
-    return getPortfolioList({
-        search: searchQuery.value,
-        status: statusFilter.value
-    })
-})
+const summary = computed(() => getPortfolioSummary())
 
 // Giữ trạng thái filter vào navigation stack để khôi phục khi quay lại từ màn con.
-watch([searchQuery, statusFilter], () => {
-    updateCurrentParams({search: searchQuery.value, status: statusFilter.value})
+watch([searchQuery, statusFilter, currencyFilter], () => {
+    updateCurrentParams({search: searchQuery.value, status: statusFilter.value, currency: currencyFilter.value})
 })
-
-function filterPortfolios() {
-    // Filter is reactive, no action needed
-}
 
 function openPortfolioDetail(id: string): void {
     navigateToChild('PFL002A', {portfolioId: id})
@@ -316,36 +276,77 @@ function onBulkAction(): void {
     showToast('Chức năng thao tác hàng loạt sẽ được triển khai.', 'success')
 }
 
+async function openCreatePortfolioModal() {
+    try {
+        await modalHost.openModal(
+            Pfl002bModal,
+            {mode: 'CREATE'},
+            {
+                saved: () => {
+                    showToast(t('PFL001_98'), 'success')
+                },
+                close: () => {
+                    // Modal closed without saving
+                }
+            },
+            'createPortfolio'
+        )
+    } catch (error) {
+        console.error('Failed to open create portfolio modal:', error)
+    }
+}
+
+async function openEditPortfolioModal(portfolio: { id: string; name: string }) {
+    try {
+        await modalHost.openModal(
+            Pfl002bModal,
+            {mode: 'EDIT', portfolioId: portfolio.id},
+            {
+                saved: () => {
+                    showToast(t('PFL001_97'), 'success')
+                },
+                close: () => {
+                    // Modal closed without saving
+                }
+            },
+            'editPortfolio'
+        )
+    } catch (error) {
+        console.error('Failed to open edit portfolio modal:', error)
+    }
+}
+
 // Export for template access
 defineExpose({
     searchQuery,
     statusFilter,
+    currencyFilter,
     summary,
-    filteredPortfolios,
-    newPortfolio,
-    showCreateModal,
+    loading,
+    error,
+    currentPage,
+    totalPages,
+    paginatedPortfolios,
+    totalFilteredCount,
     showDeleteModal,
     deleteTarget,
-    openCreateModal,
-    closeCreateModal,
-    confirmDelete,
     closeDeleteModal,
     deletePortfolio: deletePortfolioAction,
-    createPortfolio,
-    filterPortfolios,
     exportExcel,
     openPortfolioDetail,
-    editPortfolio,
     showToast,
     toast,
-    editModalOpen,
-    editingPortfolio,
-    editForm,
-    saveEdit,
-    closeEditModal,
+    openCreatePortfolioModal,
+    openEditPortfolioModal,
     formatCurrency,
     formatPercent,
+    formatAllocation,
     formatAUM,
-    t
+    t,
+    nextPage,
+    prevPage,
+    goToPage,
+    refreshData,
+    retryLoad
 })
 </script>

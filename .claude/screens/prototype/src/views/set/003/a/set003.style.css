@@ -19,101 +19,112 @@
     padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 20px;
 }
 
+/* Z-CMD: Title bar */
 .set003 .cmd-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 12px 16px;
+    padding: 16px 20px;
     background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
     border-radius: var(--uk-app-radius-lg);
     box-shadow: var(--uk-app-shadow-sm);
+}
+
+.set003 .cmd-bar__left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .set003 .cmd-bar__title {
     font-size: 20px;
     font-weight: 700;
+    color: var(--uk-app-text);
+}
+
+.set003 .cmd-bar__subtitle {
+    font-size: 13px;
+    color: var(--uk-app-text-muted);
 }
 
 .set003 .cmd-bar__right {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
 
-.set003 .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 36px;
-    padding: 0 16px;
-    border-radius: var(--uk-app-radius-sm);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    border: none;
-    transition: all 0.15s;
-    font-family: inherit;
+/* Z-WORK: Main form area */
+.set003 .work-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.set003 .btn--primary {
-    background: var(--uk-app-primary);
-    color: #fff;
-}
-
-.set003 .btn--primary:hover {
-    background: #1d4ed8;
-}
-
-.set003 .btn--outline {
-    background: transparent;
-    border: 1px solid var(--uk-app-border);
-    color: var(--uk-app-text);
-}
-
-.set003 .btn--outline:hover {
-    background: #f8fafc;
-}
-
-.set003 .card {
+.set003 .section {
     background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
     border-radius: var(--uk-app-radius-lg);
     box-shadow: var(--uk-app-shadow-sm);
     overflow: hidden;
 }
 
-.set003 .card__header {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--uk-app-border);
+.set003 .section__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
     background: #f8fafc;
+    border-bottom: 1px solid var(--uk-app-border);
 }
 
-.set003 .card__title {
+.set003 .section__icon {
+    font-size: 18px;
+}
+
+.set003 .section__title {
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--uk-app-text);
+    margin: 0;
 }
 
-.set003 .card__body {
-    padding: 16px;
+.set003 .section__desc {
+    font-size: 12px;
+    color: var(--uk-app-text-muted);
+    margin: 0;
+}
+
+.set003 .section__body {
+    padding: 20px;
+}
+
+.set003 .toggle-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.set003 .toggle-grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
 .set003 .toggle-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--uk-app-border);
-}
-
-.set003 .toggle-row:last-child {
-    border-bottom: none;
+    padding: 12px 16px;
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-sm);
+    background: var(--uk-app-surface);
 }
 
 .set003 .toggle-label {
     font-size: 13px;
     font-weight: 500;
+    color: var(--uk-app-text);
 }
 
 .set003 .toggle {
@@ -157,6 +168,71 @@
     transform: translateX(24px);
 }
 
+/* Z-ACTION: Action area at bottom */
+.set003 .action-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: var(--uk-app-shadow-sm);
+    margin-top: 8px;
+}
+
+.set003 .action-area__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.set003 .action-hint {
+    font-size: 13px;
+    color: var(--uk-app-text-muted);
+}
+
+.set003 .action-area__right {
+    display: flex;
+    gap: 10px;
+}
+
+/* Buttons */
+.set003 .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--uk-app-radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+
+.set003 .btn--primary {
+    background: var(--uk-app-primary);
+    color: #fff;
+}
+
+.set003 .btn--primary:hover {
+    background: #1d4ed8;
+}
+
+.set003 .btn--outline {
+    background: transparent;
+    border: 1px solid var(--uk-app-border);
+    color: var(--uk-app-text);
+}
+
+.set003 .btn--outline:hover {
+    background: #f8fafc;
+}
+
+/* Toast */
 .set003 .toast {
     position: fixed;
     top: 20px;

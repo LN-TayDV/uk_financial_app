@@ -96,7 +96,7 @@ export const i18n = {
         'PFL002A_73': 'Phí ước tính',
         'PFL002A_74': 'Danh mục chính',
         'PFL002A_75': 'Đơn vị',
-        'PFL002A_76': 'tỷ',
+        'PFL002A_76': 'Tỷ',
         'PFL002A_77': 'triệu',
         'PFL002A_78': 'nghìn',
         'PFL002A_79': 'Mua',
@@ -665,11 +665,6 @@ export function showToast(message: string, type: 'success' | 'error' = 'success'
     setTimeout(() => {
         toast.value = null
     }, 4000)
-}
-
-export function openEditPortfolio() {
-    editingName.value = livePortfolio.value.name
-    editModalOpen.value = true
 }
 
 export function closeEditPortfolio() {

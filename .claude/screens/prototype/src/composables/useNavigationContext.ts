@@ -60,13 +60,23 @@ export function setNavigationRoutes(routes: any[]): void {
     resetScreenTreeCache()
 }
 
-/** Lấy router instance (tránh import cycle). */
+/** Lấy router instance (tránh import cycle; dùng cached instance từ setup). */
 function getRouter() {
-    return useRouter()
+    if (cachedRouter) return cachedRouter
+    try {
+        return useRouter()
+    } catch {
+        return null
+    }
 }
 
 function getRoute() {
-    return useRoute()
+    if (cachedRoute) return cachedRoute
+    try {
+        return useRoute()
+    } catch {
+        return null
+    }
 }
 
 /** Entry hiện tại (màn đang xem). */
@@ -74,6 +84,12 @@ const currentEntry = computed<NavigationEntry | null>(() => {
     if (state.stack.length === 0) return null
     return state.stack[state.stack.length - 1]
 })
+
+// Cached router/route instances (lưu trữ khi useNavigationContext được gọi trong setup).
+// navigateToChild/goBack có thể được gọi từ event handler (ngoài setup),
+// tại nơi useRouter()/useRoute() không còn khả dụng.
+let cachedRouter: any = null
+let cachedRoute: any = null
 
 /** Breadcrumb: gốc → màn hiện tại, lấy từ cây phân cấp. */
 const breadcrumb = computed(() => {
@@ -192,7 +208,7 @@ export function navigateToChild(
     }
     router
         .push({name: target.name as string, query})
-        .catch((err) => {
+        .catch((err: any) => {
             if (err?.name !== 'NavigationDuplicated') {
                 console.warn('[nav]', err)
             }
@@ -261,6 +277,11 @@ export function requiresContext(screenId: string): boolean {
 }
 
 export function useNavigationContext() {
+    // Cache router/route từ ngữ cảnh setup để navigateToChild/goBack
+    // có thể gọi từ event handler (ngoài setup) mà vẫn có router instance.
+    cachedRouter = useRouter()
+    cachedRoute = useRoute()
+
     return {
         // State
         stack: computed(() => state.stack),

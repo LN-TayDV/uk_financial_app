@@ -121,7 +121,7 @@ export function showToastMsg(msg: string, type: 'success' | 'error' = 'success')
 }
 
 export function fmtMoney(n: number) {
-    return new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND', minimumFractionDigits: 0}).format(n)
+    return new Intl.NumberFormat('vi-VN').format(n) + ' VND'
 }
 
 export function fmtPct(n: number) {

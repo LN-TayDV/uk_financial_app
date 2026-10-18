@@ -46,14 +46,18 @@ export function t(key: I18nKey): string {
 }
 
 // ============ State ============
-export const taxRate = ref(20)
-export const vatMethod = ref('deduction')
-export const vatPeriod = ref('monthly')
+const INITIAL_TAX_RATE = 20
+const INITIAL_VAT_METHOD = 'deduction'
+const INITIAL_VAT_PERIOD = 'monthly'
+
+export const taxRate = ref(INITIAL_TAX_RATE)
+export const vatMethod = ref(INITIAL_VAT_METHOD)
+export const vatPeriod = ref(INITIAL_VAT_PERIOD)
 export const hasChanges = ref(false)
 export const originalData = reactive({
-    taxRate: 20,
-    vatMethod: 'deduction',
-    vatPeriod: 'monthly',
+    taxRate: INITIAL_TAX_RATE,
+    vatMethod: INITIAL_VAT_METHOD,
+    vatPeriod: INITIAL_VAT_PERIOD,
 })
 
 // ============ Actions ============
@@ -70,9 +74,9 @@ export function onSave(): boolean {
 }
 
 export function restoreOriginal() {
-    taxRate.value = originalData.taxRate
-    vatMethod.value = originalData.vatMethod
-    vatPeriod.value = originalData.vatPeriod
+    taxRate.value = INITIAL_TAX_RATE
+    vatMethod.value = INITIAL_VAT_METHOD
+    vatPeriod.value = INITIAL_VAT_PERIOD
     hasChanges.value = false
 }
 

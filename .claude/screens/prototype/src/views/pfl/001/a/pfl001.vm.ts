@@ -6,11 +6,7 @@ import {useNavigationContext} from '@/composables/useNavigationContext'
  * ViewModel - Logic & State
  * Data Source: .claude/screens/PFL/001/a/pfl-001.html
  */
-import {reactive, ref} from 'vue'
-
-// ============================================================
-// LAYER 1: I18N
-// ============================================================
+import {computed, ref} from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -21,11 +17,14 @@ export const i18n = {
         'PFL001_1': 'Danh mục đầu tư',
         'PFL001_2': 'Xuất Excel',
         'PFL001_3': '+ Tạo mới',
+        'PFL001_4': 'Làm mới',
         // KPIs
         'PFL001_10': 'Tổng giá trị',
+        'PFL001_11': '250.000.000 đ',
         'PFL001_12': '▲ 8.46% từ chi phí',
         'PFL001_13': 'Tất cả danh mục · 2 hoạt động',
         'PFL001_14': 'Tổng lãi/lỗ',
+        'PFL001_15': '+19.500.000 đ',
         'PFL001_16': '▲ 8.46%',
         'PFL001_17': 'Từ 3 danh mục',
         'PFL001_18': 'Số danh mục',
@@ -50,26 +49,41 @@ export const i18n = {
         'PFL001_41': 'Giá trị (đ)',
         'PFL001_42': 'Lãi/Lỗ (đ)',
         'PFL001_43': '%',
-        'PFL001_44': 'Vị thế',
-        'PFL001_45': 'Trạng thái',
-        'PFL001_46': 'Hành động',
+        'PFL001_44': 'Lệnh chờ',
+        'PFL001_45': 'Cấp phân thinh',
+        'PFL001_46': 'Trạng thái',
         'PFL001_50': 'Xem',
         'PFL001_51': 'Sửa',
         'PFL001_52': 'Xóa',
         'PFL001_53': 'Thao tác hàng loạt',
         'PFL001_60': 'Ngừng',
+        // Currency filter
+        'PFL001_61': 'Lọc theo tiền tệ',
+        'PFL001_62': 'Tất cả tiền tệ',
+        'PFL001_63': 'Việt Nam Đồng (VND)',
+        'PFL001_64': 'US Dollar (USD)',
+        // Pagination
+        'PFL001_65': 'Trang',
+        'PFL001_66': 'của',
+        // Empty state
+        'PFL001_67': 'Chưa có danh mục nào',
+        'PFL001_68': 'Tạo danh mục đầu tiên',
+        // Loading/Error
+        'PFL001_69': 'Đang tải...',
+        'PFL001_70': 'Không thể tải danh sách danh mục',
+        'PFL001_71': 'Thử lại',
         // Create modal
-        'PFL001_70': 'Tạo danh mục mới',
-        'PFL001_71': 'Tên danh mục',
-        'PFL001_72': 'VD: Danh mục chính',
-        'PFL001_73': 'Mô tả',
-        'PFL001_74': 'Mô tả chiến lược đầu tư danh mục...',
-        'PFL001_75': 'Tiền tệ',
-        'PFL001_76': 'Việt Nam Đồng (VND)',
-        'PFL001_77': 'US Dollar (USD)',
+        'PFL001_72': 'Tạo danh mục mới',
+        'PFL001_73': 'Tên danh mục',
+        'PFL001_74': 'VD: Danh mục chính',
+        'PFL001_75': 'Mô tả',
+        'PFL001_76': 'Mô tả chiến lược đầu tư danh mục...',
+        'PFL001_77': 'Tiền tệ',
+        'PFL001_78': 'Việt Nam Đồng (VND)',
+        'PFL001_79': 'US Dollar (USD)',
         'PFL001_80': 'Trạng thái',
-        'PFL001_90': 'Hủy',
-        'PFL001_91': 'Tạo',
+        'PFL001_81': 'Hủy',
+        'PFL001_82': 'Tạo',
         // Delete modal
         'PFL001_92': 'Xác nhận xóa',
         'PFL001_93': 'Bạn có chắc muốn xóa danh mục',
@@ -88,10 +102,13 @@ export const i18n = {
         'PFL001_1': 'Portfolio List',
         'PFL001_2': 'Export Excel',
         'PFL001_3': '+ New',
+        'PFL001_4': 'Refresh',
         'PFL001_10': 'Total AUM',
+        'PFL001_11': '250,000,000 VND',
         'PFL001_12': '▲ 8.46% from cost',
         'PFL001_13': 'All portfolios · 2 active',
         'PFL001_14': 'Total P/L',
+        'PFL001_15': '+19,500,000 VND',
         'PFL001_16': '▲ 8.46%',
         'PFL001_17': 'From 3 portfolios',
         'PFL001_18': 'Portfolio Count',
@@ -114,25 +131,36 @@ export const i18n = {
         'PFL001_41': 'Value (VND)',
         'PFL001_42': 'P/L (VND)',
         'PFL001_43': '%',
-        'PFL001_44': 'Positions',
-        'PFL001_45': 'Status',
-        'PFL001_46': 'Actions',
+        'PFL001_44': 'Pending Orders',
+        'PFL001_45': 'Allocation %',
+        'PFL001_46': 'Status',
         'PFL001_50': 'View',
         'PFL001_51': 'Edit',
         'PFL001_52': 'Delete',
         'PFL001_53': 'Bulk Action',
         'PFL001_60': 'Inactive',
-        'PFL001_70': 'Create New Portfolio',
-        'PFL001_71': 'Portfolio Name',
-        'PFL001_72': 'e.g., Main Portfolio',
-        'PFL001_73': 'Description',
-        'PFL001_74': 'Describe investment strategy...',
-        'PFL001_75': 'Currency',
-        'PFL001_76': 'Vietnamese Dong (VND)',
-        'PFL001_77': 'US Dollar (USD)',
+        'PFL001_61': 'Filter by currency',
+        'PFL001_62': 'All currencies',
+        'PFL001_63': 'Vietnamese Dong (VND)',
+        'PFL001_64': 'US Dollar (USD)',
+        'PFL001_65': 'Page',
+        'PFL001_66': 'of',
+        'PFL001_67': 'No portfolios yet',
+        'PFL001_68': 'Create first portfolio',
+        'PFL001_69': 'Loading...',
+        'PFL001_70': 'Failed to load portfolios',
+        'PFL001_71': 'Retry',
+        'PFL001_72': 'Create New Portfolio',
+        'PFL001_73': 'Portfolio Name',
+        'PFL001_74': 'e.g., Main Portfolio',
+        'PFL001_75': 'Description',
+        'PFL001_76': 'Describe investment strategy...',
+        'PFL001_77': 'Currency',
+        'PFL001_78': 'Vietnamese Dong (VND)',
+        'PFL001_79': 'US Dollar (USD)',
         'PFL001_80': 'Status',
-        'PFL001_90': 'Cancel',
-        'PFL001_91': 'Create',
+        'PFL001_81': 'Cancel',
+        'PFL001_82': 'Create',
         'PFL001_92': 'Confirm Delete',
         'PFL001_93': 'Are you sure you want to delete portfolio',
         'PFL001_94': '?',
@@ -167,6 +195,8 @@ export interface Portfolio {
     pl: number
     plPercent: number
     positions: number
+    pendingOrders: number
+    allocationPercent: number
     status: 'ACTIVE' | 'INACTIVE'
     currency: 'VND' | 'USD'
 }
@@ -188,6 +218,8 @@ const _mockData: Portfolio[] = [
         pl: 15000000,
         plPercent: 11.11,
         positions: 5,
+        pendingOrders: 3,
+        allocationPercent: 52.3,
         currency: 'VND',
         status: 'ACTIVE'
     },
@@ -198,6 +230,8 @@ const _mockData: Portfolio[] = [
         pl: 5000000,
         plPercent: 6.67,
         positions: 3,
+        pendingOrders: 1,
+        allocationPercent: 38.2,
         currency: 'VND',
         status: 'ACTIVE'
     },
@@ -208,12 +242,14 @@ const _mockData: Portfolio[] = [
         pl: -500000,
         plPercent: -2.44,
         positions: 2,
+        pendingOrders: 0,
+        allocationPercent: 9.5,
         currency: 'VND',
         status: 'INACTIVE'
     }
 ]
 
-export function getPortfolioList(query?: { search?: string; status?: string }): Portfolio[] {
+export function getPortfolioList(query?: { search?: string; status?: string; currency?: string }): Portfolio[] {
     let data = [..._mockData]
 
     if (query?.search?.trim()) {
@@ -223,6 +259,10 @@ export function getPortfolioList(query?: { search?: string; status?: string }): 
 
     if (query?.status && query.status.length > 0) {
         data = data.filter(r => r.status === query.status)
+    }
+
+    if (query?.currency && query.currency.length > 0) {
+        data = data.filter(r => r.currency === query.currency)
     }
 
     return data
@@ -241,24 +281,15 @@ export function getPortfolioSummary(): PortfolioSummary {
         portfolioCount: data.length,
         activeCount,
         inactiveCount,
-        pendingOrders: 2
+        pendingOrders: data.reduce((sum, p) => sum + p.pendingOrders, 0)
     }
 }
 
 // ============================================================
-// LAYER 3: Dialog Service
+// LAYER 3: Dialog Service (Delete modal only - Create/Edit use PFL-002b modal via ModalHost)
 // ============================================================
-export const showCreateModal = ref(false)
 export const showDeleteModal = ref(false)
 export const deleteTarget = ref<Portfolio | null>(null)
-
-export function openCreateModal() {
-    showCreateModal.value = true
-}
-
-export function closeCreateModal() {
-    showCreateModal.value = false
-}
 
 export function confirmDelete(portfolio: Portfolio) {
     deleteTarget.value = portfolio
@@ -286,23 +317,11 @@ export function deletePortfolio() {
 export const loading = ref(false)
 export const searchQuery = ref('')
 export const statusFilter = ref('')
+export const currencyFilter = ref('')
+export const currentPage = ref(1)
+export const pageSize = 10
 
-export const newPortfolio = reactive<Partial<Portfolio> & { currency: string; status: string }>({
-    name: '',
-    description: '',
-    currency: 'VND',
-    status: 'ACTIVE'
-})
-
-// Edit modal state (PFL-001a opens PFL-002b edit context inline)
-export const editModalOpen = ref(false)
-export const editingPortfolio = ref<Portfolio | null>(null)
-export const editForm = reactive<Partial<Portfolio> & { currency: string; status: string }>({
-    name: '',
-    description: '',
-    currency: 'VND',
-    status: 'ACTIVE'
-})
+export const error = ref<string | null>(null)
 
 // Toast
 export const toast = ref<{ message: string; type: 'success' | 'error' } | null>(null)
@@ -315,14 +334,15 @@ export function showToast(message: string, type: 'success' | 'error' = 'success'
 }
 
 export function exportExcel() {
-    const data = getPortfolioList({search: searchQuery.value, status: statusFilter.value})
-    const headers = ['Tên danh mục', 'Giá trị', 'Lãi/Lỗ', '%', 'Vị thế', 'Trạng thái']
+    const data = getPortfolioList({search: searchQuery.value, status: statusFilter.value, currency: currencyFilter.value})
+    const headers = ['Tên danh mục', 'Giá trị', 'Lãi/Lỗ', '%', 'Lệnh chờ', 'Cấp phân thinh', 'Trạng thái']
     const rows = data.map(p => [
         p.name,
         formatCurrency(p.value),
         formatCurrency(p.pl),
         formatPercent(p.plPercent),
-        String(p.positions),
+        String(p.pendingOrders),
+        p.allocationPercent.toFixed(1) + '%',
         p.status
     ])
     const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
@@ -336,77 +356,56 @@ export function exportExcel() {
     showToast(t('PFL001_98'), 'success')
 }
 
+export function refreshData() {
+    loading.value = true
+    error.value = null
+    // Simulate API call
+    setTimeout(() => {
+        loading.value = false
+        showToast('Đã làm mới dữ liệu', 'success')
+    }, 500)
+}
+
 export function viewPortfolio(portfolio: Portfolio) {
     const {navigateToChild} = useNavigationContext()
     navigateToChild('PFL002A', {portfolioId: portfolio.id})
 }
 
-export function editPortfolio(portfolio: Portfolio) {
-    editingPortfolio.value = portfolio
-    editForm.name = portfolio.name
-    editForm.description = portfolio.description || ''
-    editForm.currency = portfolio.currency || 'VND'
-    editForm.status = portfolio.status
-    editModalOpen.value = true
+export function retryLoad() {
+    error.value = null
+    // Trigger reload
+    refreshData()
 }
 
-export function closeEditModal() {
-    editModalOpen.value = false
-    editingPortfolio.value = null
-    editForm.name = ''
-    editForm.description = ''
-    editForm.currency = 'VND'
-    editForm.status = 'ACTIVE'
+// Total filtered count (for toolbar display)
+export const totalFilteredCount = computed(() => {
+    return getPortfolioList({search: searchQuery.value, status: statusFilter.value, currency: currencyFilter.value}).length
+})
+
+// Pagination
+export const totalPages = computed(() => {
+    const data = getPortfolioList({search: searchQuery.value, status: statusFilter.value, currency: currencyFilter.value})
+    return Math.ceil(data.length / pageSize) || 1
+})
+
+export const paginatedPortfolios = computed(() => {
+    const data = getPortfolioList({search: searchQuery.value, status: statusFilter.value, currency: currencyFilter.value})
+    const start = (currentPage.value - 1) * pageSize
+    return data.slice(start, start + pageSize)
+})
+
+export function goToPage(page: number) {
+    if (page >= 1 && page <= totalPages.value) {
+        currentPage.value = page
+    }
 }
 
-export function saveEdit() {
-    if (!editForm.name?.trim()) {
-        showToast(t('PFL001_101'), 'error')
-        return
-    }
-    if (!editingPortfolio.value) return
-    const idx = _mockData.findIndex(p => p.id === editingPortfolio.value!.id)
-    if (idx === -1) return
-    _mockData[idx] = {
-        ..._mockData[idx],
-        name: editForm.name!.trim(),
-        description: editForm.description!,
-        currency: editForm.currency as 'VND' | 'USD',
-        status: editForm.status as 'ACTIVE' | 'INACTIVE'
-    }
-    closeEditModal()
-    showToast(t('PFL001_97'), 'success')
+export function nextPage() {
+    goToPage(currentPage.value + 1)
 }
 
-export function createPortfolio() {
-    if (!newPortfolio.name) {
-        showToast(t('PFL001_101'), 'error')
-        return
-    }
-    // Kiểm tra trùng tên (BR-PFL002B-01 spirit: unique per user)
-    const exists = _mockData.some(p => p.name.trim().toLowerCase() === newPortfolio.name!.trim().toLowerCase())
-    if (exists) {
-        showToast('Tên danh mục đã tồn tại', 'error')
-        return
-    }
-    const created: Portfolio = {
-        id: 'pfl-new-' + Date.now(),
-        name: newPortfolio.name!.trim(),
-        description: newPortfolio.description || '',
-        value: 0,
-        pl: 0,
-        plPercent: 0,
-        positions: 0,
-        status: newPortfolio.status as 'ACTIVE' | 'INACTIVE',
-        currency: newPortfolio.currency as 'VND' | 'USD'
-    }
-    _mockData.push(created)
-    closeCreateModal()
-    showToast(t('PFL001_98'), 'success')
-}
-
-export function filterPortfolios() {
-    // Filter is reactive, no action needed
+export function prevPage() {
+    goToPage(currentPage.value - 1)
 }
 
 // Format helpers
@@ -427,6 +426,10 @@ export function formatAUM(value: number): string {
         return `${(value / 1000000).toFixed(0)} triệu`
     }
     return value.toLocaleString('vi-VN')
+}
+
+export function formatAllocation(value: number): string {
+    return value.toFixed(1) + '%'
 }
 
 

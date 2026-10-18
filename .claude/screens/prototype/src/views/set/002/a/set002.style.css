@@ -19,30 +19,169 @@
     padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 20px;
 }
 
+/* Z-CMD: Title bar */
 .set002 .cmd-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 12px 16px;
+    padding: 16px 20px;
     background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
     border-radius: var(--uk-app-radius-lg);
     box-shadow: var(--uk-app-shadow-sm);
+}
+
+.set002 .cmd-bar__left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .set002 .cmd-bar__title {
     font-size: 20px;
     font-weight: 700;
+    color: var(--uk-app-text);
+}
+
+.set002 .cmd-bar__subtitle {
+    font-size: 13px;
+    color: var(--uk-app-text-muted);
 }
 
 .set002 .cmd-bar__right {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
 
+/* Z-WORK: Main form area */
+.set002 .work-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.set002 .section {
+    background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: var(--uk-app-shadow-sm);
+    overflow: hidden;
+}
+
+.set002 .section__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--uk-app-border);
+}
+
+.set002 .section__icon {
+    font-size: 18px;
+}
+
+.set002 .section__title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--uk-app-text);
+    margin: 0;
+}
+
+.set002 .section__desc {
+    font-size: 12px;
+    color: var(--uk-app-text-muted);
+    margin: 0;
+}
+
+.set002 .form-grid {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+}
+
+.set002 .form-grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.set002 .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.set002 .form-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--uk-app-text);
+}
+
+.set002 .required {
+    color: var(--uk-app-danger);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.set002 .form-hint {
+    font-size: 11px;
+    color: var(--uk-app-text-muted);
+    margin-top: 2px;
+}
+
+.set002 .form-input,
+.set002 .form-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-sm);
+    font-size: 13px;
+    background: var(--uk-app-surface);
+}
+
+.set002 .form-input:focus,
+.set002 .form-select:focus {
+    outline: none;
+    border-color: var(--uk-app-primary);
+    ring: 1px solid var(--uk-app-primary);
+}
+
+/* Z-ACTION: Action area at bottom */
+.set002 .action-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: var(--uk-app-shadow-sm);
+    margin-top: 8px;
+}
+
+.set002 .action-area__left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.set002 .action-hint {
+    font-size: 13px;
+    color: var(--uk-app-text-muted);
+}
+
+.set002 .action-area__right {
+    display: flex;
+    gap: 10px;
+}
+
+/* Buttons */
 .set002 .btn {
     display: inline-flex;
     align-items: center;
@@ -77,48 +216,7 @@
     background: #f8fafc;
 }
 
-.set002 .card {
-    background: var(--uk-app-surface);
-    border-radius: var(--uk-app-radius-lg);
-    box-shadow: var(--uk-app-shadow-sm);
-    overflow: hidden;
-}
-
-.set002 .card__header {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--uk-app-border);
-    background: #f8fafc;
-}
-
-.set002 .card__title {
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.set002 .card__body {
-    padding: 16px;
-}
-
-.set002 .form-group {
-    margin-bottom: 16px;
-}
-
-.set002 .form-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 6px;
-    color: var(--uk-app-text);
-}
-
-.set002 .form-input, .set002 .form-select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--uk-app-border);
-    border-radius: var(--uk-app-radius-sm);
-    font-size: 13px;
-}
-
+/* Toast */
 .set002 .toast {
     position: fixed;
     top: 20px;

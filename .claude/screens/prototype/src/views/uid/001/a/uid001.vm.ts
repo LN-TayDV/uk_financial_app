@@ -82,8 +82,8 @@ export function showToastMsg(msg: string, type: 'success' | 'error' = 'success')
 
 export function fmtMoney(n: number) {
     if (Math.abs(n) >= 1e9) return `${(n / 1e9).toFixed(1)} Tỷ`
-    if (Math.abs(n) >= 1e6) return `${(n / 1e6).toFixed(0)} M`
-    return new Intl.NumberFormat('vi-VN').format(n)
+    if (Math.abs(n) >= 1e6) return `${(n / 1e6).toFixed(0)} triệu`
+    return new Intl.NumberFormat('vi-VN').format(n) + ' đ'
 }
 
 export interface KpiRecord {

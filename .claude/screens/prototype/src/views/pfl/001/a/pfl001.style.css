@@ -217,6 +217,11 @@
     font-weight: 600;
 }
 
+.allocation--low {
+    color: var(--danger);
+    font-weight: 600;
+}
+
 .badge {
     padding: 4px 10px;
     border-radius: 999px;
@@ -279,6 +284,12 @@
     gap: 6px;
     background: var(--card-bg);
     color: var(--text-secondary);
+}
+
+.btn--sm {
+    height: 28px;
+    padding: 0 12px;
+    font-size: var(--font-size-sm);
 }
 
 .btn--primary {
@@ -441,9 +452,83 @@
     min-height: 80px;
 }
 
+/* Loading Skeleton */
+.pfl001__loading {
+    padding: var(--space-xl);
+}
+
+.skeleton-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.skeleton-kpi {
+    height: 100px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(90deg, var(--surface-sunken) 25%, var(--border) 50%, var(--surface-sunken) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-pulse 1.5s infinite;
+}
+
+.skeleton-table {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.skeleton-row {
+    height: 48px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, var(--surface-sunken) 25%, var(--border) 50%, var(--surface-sunken) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-pulse 1.5s infinite;
+}
+
+@keyframes skeleton-pulse {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Error State */
+.pfl001__error {
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    color: var(--danger);
+}
+
+.pfl001__error p {
+    margin-bottom: var(--space-md);
+    font-size: var(--font-size-base);
+}
+
+/* Pagination */
+.pfl001__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border-top: 1px solid var(--border);
+}
+
+.pagination-info {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
     .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .skeleton-kpi-row {
         grid-template-columns: repeat(2, 1fr);
     }
     .pfl001__main {
@@ -457,6 +542,9 @@
 
 @media (max-width: 640px) {
     .kpi-strip {
+        grid-template-columns: 1fr;
+    }
+    .skeleton-kpi-row {
         grid-template-columns: 1fr;
     }
     .pfl001__toolbar {

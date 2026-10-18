@@ -21,7 +21,7 @@ describe('PFL002a VM — Portfolio Detail', () => {
     })
 
     it('positionGainPct computes gain percentage', () => {
-        const pos = {symbol: 'VCB', quantity: 1000, avgCost: 50000, currentPrice: 57500, unrealizedGain: 7500000000} as any
+        const pos = {symbol: 'VCB', quantity: 1000, avgCost: 50000, currentPrice: 57500, unrealizedGain: 7500000} as any
         const pct = vm.positionGainPct(pos)
         expect(pct).toBeCloseTo(15, 0)
     })

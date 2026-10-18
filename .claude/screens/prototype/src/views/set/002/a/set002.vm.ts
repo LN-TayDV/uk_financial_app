@@ -26,7 +26,9 @@ export const i18n = {
         'SET002_FISCAL_YEAR': 'Năm tài chính',
         'SET002_BASE_CURRENCY': 'Đồng tiền cơ sở',
         'SET002_DECIMAL_PLACES': 'Số thập phân',
-        'SET002_DATE_FORMAT': 'Định dạng ngày'
+        'SET002_DATE_FORMAT': 'Định dạng ngày',
+        'SET002_SECTION_GENERAL': 'Thông tin chung',
+        'SET002_SECTION_FORMAT': 'Quy tắc định dạng'
     },
     en: {
         'SET002_TITLE': 'SET-002 — System Settings',
@@ -51,7 +53,9 @@ export const i18n = {
         'SET002_FISCAL_YEAR': 'Fiscal Year',
         'SET002_BASE_CURRENCY': 'Base Currency',
         'SET002_DECIMAL_PLACES': 'Decimal Places',
-        'SET002_DATE_FORMAT': 'Date Format'
+        'SET002_DATE_FORMAT': 'Date Format',
+        'SET002_SECTION_GENERAL': 'General Information',
+        'SET002_SECTION_FORMAT': 'Format Rules'
     }
 }
 export type I18nKey = keyof typeof i18n.vi
