@@ -67,7 +67,6 @@
         "ACC001_95": "Mã chứng từ",
         "ACC001_96": "Số tiền ròng",
         "ACC001_97": "Cân đối tích lũy",
-        "ACC001_CAT_TITLE": "Phân bổ theo danh mục",
         "ACC001_CAT_CAPTION": "So sánh tiền vào / tiền ra theo 3 nhóm — kỳ Q3-2026",
         "ACC001_TREND_TITLE": "Biểu đồ xu hướng tích lũy",
         "ACC001_TREND_CAPTION": "Vị trí thanh khoản theo thời gian — kỳ Q3-2026",
@@ -103,7 +102,8 @@
         "ACC001_ARIA_RETRY": "Thử lại",
         "ACC001_36": "Chưa có giao dịch nào trong kỳ này",
         "ACC001_98": "Ngày",
-        "ACC001_99": "Xóa ngày"
+        "ACC001_99": "Xóa ngày",
+        "ACC001_100": "Phân bổ theo danh mục"
     },
     "enum": {
         "TRANSACTION_TYPE": {

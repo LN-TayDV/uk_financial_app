@@ -136,8 +136,8 @@ function getValueClass(metric: MetricItem): string {
     border-radius: 8px;
     display: grid;
     place-items: center;
-    background: #f0f3fa;
-    color: #54627c;
+background: var(--color-finance-neutral);
+color: var(--text-nav);
     font-size: 14px;
 }
 

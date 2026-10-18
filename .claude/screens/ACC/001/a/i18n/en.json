@@ -67,7 +67,6 @@
         "ACC001_95": "Reference",
         "ACC001_96": "Net Amount",
         "ACC001_97": "Cumulative Balance",
-        "ACC001_CAT_TITLE": "Allocation by Category",
         "ACC001_CAT_CAPTION": "Compare inflow / outflow across 3 groups — period Q3-2026",
         "ACC001_TREND_TITLE": "Cumulative Trend Chart",
         "ACC001_TREND_CAPTION": "Liquidity position over time — period Q3-2026",
@@ -103,7 +102,8 @@
         "ACC001_ARIA_RETRY": "Retry",
         "ACC001_36": "No transactions in this period",
         "ACC001_98": "Date",
-        "ACC001_99": "Clear date"
+        "ACC001_99": "Clear date",
+        "ACC001_100": "Allocation by Category"
     },
     "enum": {
         "TRANSACTION_TYPE": {

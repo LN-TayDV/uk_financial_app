@@ -138,6 +138,13 @@ export function navigateToChild(
     const router = getRouter()
     const route = getRoute()
 
+    // useRouter()/useRoute() chỉ hoạt động trong ngữ cảnh setup của một component.
+    // Gọi từ ngoài setup (ví dụ handler gắn trực tiếp ở module-level) sẽ không có router.
+    if (!router) {
+        console.warn('[nav] router không khả dụng (ngoài ngữ cảnh setup component); hủy điều hướng', screenId)
+        return
+    }
+
     const tree = buildScreenTree(routesCache)
     const target = tree.find((n) => n.screenId === screenId)
     if (!target) {
@@ -154,7 +161,7 @@ export function navigateToChild(
         const parent = parentChain.length > 0 ? parentChain[parentChain.length - 1] : undefined
         if (parent) {
             state.programmatic = true
-            router.push({name: parent, query: {...route.query}}).catch(() => {
+            router.push({name: parent, query: route ? {...route.query} : {}}).catch(() => {
             })
         }
         return
@@ -180,7 +187,7 @@ export function navigateToChild(
 
     // Navigate: ghi params vào query để trạng thái có thể restore khi quay lại
     const query: Record<string, string> = {
-        ...(route.query as unknown as Record<string, string>),
+        ...(route ? (route.query as unknown as Record<string, string>) : {}),
         ...params,
     }
     router
@@ -200,6 +207,12 @@ export function navigateToChild(
  */
 export function goBack(fallbackName = 'HOM001A'): void {
     const router = getRouter()
+
+    // useRouter() chỉ hoạt động trong ngữ cảnh setup của một component.
+    if (!router) {
+        console.warn('[nav] router không khả dụng (ngoài ngữ cảnh setup component); hủy goBack')
+        return
+    }
 
     // Pop entry hiện tại (màn đang xem)
     if (state.stack.length > 0) {

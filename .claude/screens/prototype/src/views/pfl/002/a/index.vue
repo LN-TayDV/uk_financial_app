@@ -6,7 +6,7 @@
                 <div class="screen-header__left">
                     <h1 class="screen-title">{{ livePortfolio.name }} — {{ t('PFL002A_1') }}</h1>
                     <p class="screen-subtitle">{{ t('PFL002A_23') }}: {{ livePortfolio.name }} ·
-                        {{ livePortfolio.currency }}</p>
+                        {{ livePortfolio.currency }} · {{ t('PFL002A_CTX') }}: {{ portfolioId }}</p>
                 </div>
                 <div class="screen-actions">
                     <button class="btn btn--outline" @click="openEditPortfolio()">{{ t('PFL002A_6') }}</button>
@@ -36,6 +36,12 @@
                 </div>
                 <div class="skeleton-line skeleton-card"></div>
             </template>
+
+            <!-- Not found state (portfolioId không khớp bất kỳ danh mục mock nào) -->
+            <div v-else-if="notFound" class="error-state" role="alert">
+                <p class="error-state__message">{{ t('PFL002A_96') }}: {{ portfolioId }}</p>
+                <button class="btn btn--outline" @click="goBack()">{{ t('PFL002A_21') }}</button>
+            </div>
 
             <!-- Error state -->
             <div v-else-if="error" class="error-state" role="alert">
@@ -328,7 +334,7 @@
                                 </div>
                             </div>
 
-                            <div v-if="transactions.length === 0" class="empty-state">
+                            <div v-if="recentActivity.length === 0" class="empty-state">
                                 <div class="empty-state__title">{{ t('PFL002A_11') }}</div>
                             </div>
 
@@ -581,7 +587,8 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, ref} from 'vue'
+import {computed, ref, watch} from 'vue'
+import {useRoute} from 'vue-router'
 import {useNavigationContext} from '@/composables/useNavigationContext'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import './pfl002.style.css'
@@ -598,14 +605,15 @@ import {
     dayChangePct,
     deletePosition,
     editingName,
-    error,
     exportExcel,
     exporting,
     fmtMoney,
     formatQuantity,
+    initPortfolioData,
     livePortfolio,
     livePositions,
     loading,
+    notFound,
     openAddPosition,
     openClosePosition,
     openDeletePortfolio,
@@ -627,12 +635,28 @@ import {
     t,
     tabDefs,
     toast,
-    type Transaction,
     transactions,
+    type Transaction,
+    error,
     updatePortfolio
 } from './pfl002.vm'
 
 const {goBack} = useNavigationContext()
+
+const route = useRoute()
+const portfolioId = computed(() => {
+    const raw = route.query.portfolioId
+    const id = Array.isArray(raw) ? raw[0] : raw
+    return id ? String(id) : ''
+})
+
+// Khởi tạo dữ liệu danh mục theo portfolioId từ route query (PFL-001A → PFL-002A).
+initPortfolioData(portfolioId.value)
+
+// Khi portfolioId thay đổi (quay lại màn con với ID khác), tải lại dữ liệu tương ứng.
+watch(portfolioId, (newId) => {
+    initPortfolioData(newId)
+})
 
 // Transaction filters (local state)
 const filterType = ref('all')
@@ -641,7 +665,7 @@ const filterFrom = ref('')
 const filterTo = ref('')
 
 const filteredTransactions = computed<Transaction[]>(() => {
-    return transactions.value.filter(tx => {
+    return transactions.value.filter((tx: Transaction) => {
         if (filterType.value !== 'all' && tx.type !== filterType.value) return false
         if (filterSecurity.value.trim() && !tx.symbol.toLowerCase().includes(filterSecurity.value.trim().toLowerCase())) return false
         return true

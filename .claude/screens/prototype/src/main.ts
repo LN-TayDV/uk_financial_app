@@ -4,6 +4,9 @@ import App from './App.vue'
 import router from './router'
 import {initPageTitle} from '@/composables/usePageTitle'
 
+// Import design tokens (canonical color / spacing / radius / shadow / typography)
+import '@/assets/css/tokens.css'
+
 // Import global styles
 import '@/assets/styles/global.scss'
 

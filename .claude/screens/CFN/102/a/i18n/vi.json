@@ -17,15 +17,15 @@
         "CFN102_13": "VD ≤ 3,5",
         "CFN102_14": "VD ≥ 1,2",
         "CFN102_15": "90% → vàng HOME",
-        "loading": "Đang tải...",
-        "error": "Đã xảy ra lỗi",
-        "noData": "Không có dữ liệu",
-        "success": "Thành công",
-        "confirm": "Xác nhận",
-        "delete": "Xóa",
-        "edit": "Sửa",
-        "add": "Thêm",
-        "required": "Bắt buộc"
+        "CFN102_LOADING": "Đang tải...",
+        "CFN102_ERROR": "Đã xảy ra lỗi",
+        "CFN102_NODATA": "Không có dữ liệu",
+        "CFN102_SUCCESS": "Thành công",
+        "CFN102_CONFIRM": "Xác nhận",
+        "CFN102_DELETE": "Xóa",
+        "CFN102_EDIT": "Sửa",
+        "CFN102_ADD": "Thêm",
+        "CFN102_REQUIRED": "Bắt buộc"
     },
     "enum": {}
 }

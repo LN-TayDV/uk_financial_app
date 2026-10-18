@@ -131,7 +131,7 @@
                     <div class="dat202__detail-label">{{ t('DAT202_21') }}</div>
                     <div class="dat202__detail-value">
                         <code v-for="i in selectedFormula.inputs" :key="i"
-                            style="margin-right: 6px; background:#f3f4f6; padding: 2px 6px; border-radius: 4px;">
+                            style="margin-right: 6px; background:var(--color-gray-100); padding: 2px 6px; border-radius: 4px;">
                             {{ i }}
                         </code>
                     </div>
@@ -154,7 +154,7 @@
 
                     <div class="dat202__detail-label">{{ t('DAT202_23') }}</div>
                     <div class="dat202__detail-value">
-                        <code v-if="relatedMetric" style="background:#f3f4f6; padding: 2px 6px; border-radius: 4px;">
+                        <code v-if="relatedMetric" style="background:var(--color-gray-100); padding: 2px 6px; border-radius: 4px;">
                             {{ relatedMetric.metricId }} — {{ relatedMetric.canonicalName }}
                         </code>
                         <span v-else>—</span>

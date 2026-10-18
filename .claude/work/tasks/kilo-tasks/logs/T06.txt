@@ -4,3 +4,54 @@ Copied phase6_4_formula_registry.json: 3 → 25
 vue-tsc errors: 1
 Backup: src/assets/data/*.bak
 src/views/dat/104/a/index.vue(160,101): error TS1005: ')' expected.
+
+=== SESSION 05 — APA RUNTIME + ROUTE + NAVIGATION FIXES ===
+
+1. FIXED: APA001 runtime crash (searchQuery not defined)
+   - File: src/views/apa/001/a/index.vue — removed unused imports (computed, ref, closeEditModal, getInvoiceList, getInvoiceSummary, openSource)
+   - File: src/views/apa/001/a/apa001.vm.ts — added missing import {currentLang, setLanguage} from '@/composables/useLanguage'
+   - File: src/views/apa/001/a/apa001.vm.ts — fixed t() function to use Record<string,string> cast instead of keyof typeof
+
+2. FIXED: APA002 i18n keys out of vi block
+   - File: src/views/apa/002/a/apa002.vm.ts — moved APA002A_* keys into vi object
+
+3. FIXED: APA002 template reference to non-existent invoiceId
+   - File: src/views/apa/002/a/index.vue — changed selectedRow.invoiceId → selectedRow.contract
+
+4. FIXED: APA003 selectedReceiptId not declared
+   - File: src/views/apa/003/a/index.vue — added const selectedReceiptId = ref<string>('')
+
+5. FIXED: APA101 Partner interface missing utilizationPct
+   - File: src/views/apa/101/a/apa101.vm.ts — added utilizationPct: number to Partner interface and all mock data
+
+6. FIXED: APA101 Tab type not exported
+   - File: src/views/apa/101/a/apa101.vm.ts — re-added export type Tab = 'CREDIT_LIMITS' | 'AGING_STANDARD'
+
+7. FIXED: APA101 savePartner missing utilizationPct on new partner
+   - File: src/views/apa/101/a/apa101.vm.ts — added utilizationPct: 0 to newPartner object
+
+8. FIXED: APA101 invalid button disabled comparison
+   - File: src/views/apa/101/a/index.vue — changed :disabled="screenState === 'FORM_SUBMITTING'" to :disabled="screenState !== 'FORM_OPEN'"
+
+9. FIXED: DAT001 duplicate function declarations
+   - File: src/views/dat/001/a/dat001.vm.ts — removed duplicate goTo* functions
+
+10. FIXED: DAT001 missing imports for goTo* functions
+    - File: src/views/dat/001/a/index.vue — added goToMetrics, goToReference, goToFormulas, goToDataSources, goToDataMapping, goToStaleData, goToHistoryImport to imports
+
+11. FIXED: APA102 unused imports (bucketLabel, retry)
+    - File: src/views/apa/102/a/index.vue — removed bucketLabel and retry from imports
+
+12. FIXED: Vite build errors (extra '>' in script tags, orphaned HTML after </template>)
+    - File: src/views/apa/101/a/index.vue — removed extra '>' from <script lang="ts" setup>
+    - File: src/views/dat/001/a/index.vue — moved orphaned HTML cards inside <template>, removed duplicate content after </style>
+
+FINAL STATE:
+- vue-tsc errors: 0
+- vite build: SUCCESS
+- APA routes: APA001A, APA002A, APA003A, APA101A, APA102A all registered in router/index.ts
+- APA main entries (isMainEntry: true): APA001A, APA002A, APA101A, APA102A
+- APA child (parentScreen: APA001A): APA003A
+- Sidebar: APPROVAL section renders APA main entries via getMainScreens('approval')
+- FKB integration: KnowledgeProvider.ts + metric_registry.json + phase6_4_formula_registry.json intact
+- DAT001 quick links to DAT200A/DAT201A/DAT202A/DAT101A/DAT102A/DAT103A/DAT006A/DAT002A functional

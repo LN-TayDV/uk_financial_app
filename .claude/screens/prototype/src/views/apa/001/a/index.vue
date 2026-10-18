@@ -223,20 +223,21 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, ref, watch} from 'vue'
+import {watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useNavigationContext} from '@/composables/useNavigationContext'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import './apa001.style.css'
 import {
     bucketLabel,
+    bucketFilter,
     closeCreateModal,
     closeDeleteModal,
-    closeEditModal,
     confirmDelete,
     createInvoice,
     deleteInvoice,
     deleteTarget,
+    dsoTrend,
     editForm,
     editingInvoice,
     editInvoice,
@@ -245,17 +246,16 @@ import {
     filterOverdue,
     filteredInvoices,
     formatCurrency,
-    getInvoiceList,
-    getInvoiceSummary,
     newInvoice,
     openCreateModal,
     openDetail,
-    openSource,
     selectedInvoice,
     selectedInvoiceId,
+    searchQuery,
     showCreateModal,
     showDeleteModal,
     showEditModal,
+    summary,
     showToast,
     toast,
     t,

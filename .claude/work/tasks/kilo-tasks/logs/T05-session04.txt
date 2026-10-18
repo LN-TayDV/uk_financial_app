@@ -1,0 +1,25 @@
+T05 Session 4/16 — APA folder layout fix (runtime error resolution)
+Date: 2026-10-17
+
+PROBLEM
+- Vue Router runtime error: SyntaxError — module '/src/views/apa/002/a/apa002.vm.ts' does not provide an export named 'onDPOExplain' (at index.vue:222:5)
+- Same would occur for onFeedCashFlow (index.vue:27) and onOpenDataSource (index.vue:41)
+- Root cause: index.vue imports and uses these functions but apa002.vm.ts never exported them
+
+FIX (file: src/views/apa/002/a/apa002.vm.ts)
+1. Added missing exports:
+   - onDPOExplain() — shows toast with APA002_49 / APA002_30
+   - onFeedCashFlow() — shows toast with APA002_32
+   - onOpenDataSource() — shows toast with APA002_34
+2. Added missing i18n keys (vi + en) used in index.vue templates but absent from i18n object:
+   APA002_4, APA002_13, APA002_14, APA002_15, APA002_16, APA002_18, APA002_21,
+   APA002_24, APA002_26, APA002_27, APA002_28, APA002_32, APA002_34, APA002_48,
+   APA002_51, APA002_54, APA002_61, APA002_63, APA002_64
+
+VERIFICATION
+- npx vue-tsc --noEmit: apa/002/a i18n key errors resolved. Remaining errors are pre-existing in apa/001/a (editModalOpen, summary, searchQuery, etc.), apa/003/a (selectedReceiptId), apa/101/a (utilizationPct), apa/102/a (unused vars) — none introduced by this fix.
+- npx vite build: Build proceeds past apa/002/a cleanly; fails only on pre-existing apa/001/a editModalOpen missing export (Session 4 work, not this fix).
+- All index.vue imports from './apa002.vm' now have matching exports: avgDPO, bucketRows, dueIn7Days, earlyPaySavings, fmtMoney, loadData, onExport, onFeedCashFlow, onOpenDataSource, onDPOExplain, showToast, showToastMsg, supplierRows, t, toastMessage, toastType, totalAP.
+
+NEXT
+- Session 5/16: ACC folder layout per T05 priority order

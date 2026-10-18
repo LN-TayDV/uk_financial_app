@@ -106,7 +106,7 @@ export const i18n = {
         ACC005_93: 'Trang sau',
         ACC005_94: 'Số dòng mỗi trang',
         ACC005_95: 'Không có trang nào',
-        ACC005_A1: 'Mã phải gồm đúng 4 chữ số',
+        ACC005_96: 'Mã phải gồm đúng 4 chữ số',
         ACC005_A2: 'Mã này đã có trong danh mục',
         ACC005_A3: 'Tên mô tả không được để trống',
         ACC005_A4: 'Tên mô tả không được vượt quá 120 ký tự',
@@ -182,7 +182,7 @@ export const i18n = {
         ACC005_93: 'Next page',
         ACC005_94: 'Rows per page',
         ACC005_95: 'No pages',
-        ACC005_A1: 'The code must be exactly 4 digits',
+        ACC005_96: 'The code must be exactly 4 digits',
         ACC005_A2: 'This code already exists in the catalogue',
         ACC005_A3: 'Description is required',
         ACC005_A4: 'Description must not exceed 120 characters',
@@ -414,7 +414,7 @@ function create(input: { id: string; label: string; category: Category }): Descr
     const id = input.id.trim()
     const label = input.label.trim()
 
-    if (!/^[0-9]{4}$/.test(id)) return fail('id', 'ACC005_A1')
+    if (!/^[0-9]{4}$/.test(id)) return fail('id', 'ACC005_96')
     if (exists(id)) return fail('id', 'ACC005_A2')
     if (!label) return fail('label', 'ACC005_A3')
     if (label.length > 120) return fail('label', 'ACC005_A4')
@@ -437,7 +437,7 @@ function create(input: { id: string; label: string; category: Category }): Descr
 
 function update(id: string, patch: { label?: string; category?: Category }): DescriptionCode | DomainError {
     const item = items.find(x => x.id === id)
-    if (!item) return fail('id', 'ACC005_A1')
+    if (!item) return fail('id', 'ACC005_96')
 
     const nextLabel = patch.label !== undefined ? patch.label.trim() : item.label
     const nextCategory = patch.category !== undefined ? patch.category : item.category
@@ -464,7 +464,7 @@ function update(id: string, patch: { label?: string; category?: Category }): Des
 
 function deactivate(id: string): DescriptionCode | DomainError {
     const item = items.find(x => x.id === id)
-    if (!item) return fail('id', 'ACC005_A1')
+    if (!item) return fail('id', 'ACC005_96')
     if (item.status === 'INACTIVE') return toDescriptionCode(item)
     if (item.usageCount > 0) return fail(null, 'ACC005_A6', {n: item.usageCount})
     if (item.category === 'OPERATING' && countActiveByCategory('OPERATING') === 1) {
@@ -478,7 +478,7 @@ function deactivate(id: string): DescriptionCode | DomainError {
 
 function reactivate(id: string): DescriptionCode | DomainError {
     const item = items.find(x => x.id === id)
-    if (!item) return fail('id', 'ACC005_A1')
+    if (!item) return fail('id', 'ACC005_96')
     if (item.usageCount > 0) return fail(null, 'ACC005_A7')
     if (item.status === 'ACTIVE') return toDescriptionCode(item)
 

@@ -106,8 +106,7 @@
                             <tr
                                 v-for="p in filteredPortfolios"
                                 :key="p.id"
-                                :class="{ 'is-selected': selectedPortfolioId === p.id }"
-                                @click="openDetail(p.id)"
+                                @click="openPortfolioDetail(p.id)"
                             >
                                 <td><strong class="symbol">{{ p.name }}</strong></td>
                                 <td class="cell-right">{{ formatCurrency(p.value) }}</td>
@@ -130,59 +129,6 @@
                         </tbody>
                     </table>
                 </div>
-
-                <!-- Detail Panel -->
-                <aside v-if="selectedPortfolio" class="pfl001__detail" aria-label="Chi tiết danh mục">
-                    <div class="pfl001__detail-header">
-                        <h3 class="pfl001__detail-title">{{ selectedPortfolio.name }}</h3>
-                        <button
-                            class="pfl001__btn"
-                            type="button"
-                            @click="closeDetail"
-                        >
-                            {{ t('PFL001_90') }}
-                        </button>
-                    </div>
-
-                    <div class="pfl001__detail-grid">
-                        <div class="pfl001__detail-label">{{ t('PFL001_41') }}</div>
-                        <div class="pfl001__detail-value">{{ formatCurrency(selectedPortfolio.value) }}</div>
-
-                        <div class="pfl001__detail-label">{{ t('PFL001_42') }}</div>
-                        <div class="pfl001__detail-value">{{ formatCurrency(selectedPortfolio.pl) }}</div>
-
-                        <div class="pfl001__detail-label">{{ t('PFL001_43') }}</div>
-                        <div class="pfl001__detail-value">{{ formatPercent(selectedPortfolio.plPercent) }}</div>
-
-                        <div class="pfl001__detail-label">{{ t('PFL001_44') }}</div>
-                        <div class="pfl001__detail-value">{{ selectedPortfolio.positions }}</div>
-
-                        <div class="pfl001__detail-label">{{ t('PFL001_45') }}</div>
-                        <div class="pfl001__detail-value">
-                            {{ selectedPortfolio.status === 'ACTIVE' ? t('PFL001_30') : t('PFL001_60') }}
-                        </div>
-
-                        <div class="pfl001__detail-label">{{ t('PFL001_75') }}</div>
-                        <div class="pfl001__detail-value">{{ selectedPortfolio.currency }}</div>
-                    </div>
-
-                    <div style="margin-top: 12px; display: flex; gap: 8px;">
-                        <button
-                            class="pfl001__btn pfl001__btn--primary"
-                            type="button"
-                            @click="editPortfolio(selectedPortfolio)"
-                        >
-                            {{ t('PFL001_51') }}
-                        </button>
-                        <button
-                            class="pfl001__btn"
-                            type="button"
-                            @click="confirmDelete(selectedPortfolio)"
-                        >
-                            {{ t('PFL001_52') }}
-                        </button>
-                    </div>
-                </aside>
             </div>
 
             <!-- Create Modal (giữ nguyên) -->
@@ -323,7 +269,7 @@ import {
 } from './pfl001.vm'
 
 const route = useRoute()
-const {updateCurrentParams} = useNavigationContext()
+const {navigateToChild, updateCurrentParams} = useNavigationContext()
 
 // Khôi phục filter từ query khi quay lại từ màn con (giữ trạng thái của màn cha).
 watch(
@@ -349,14 +295,6 @@ const filteredPortfolios = computed<Portfolio[]>(() => {
     })
 })
 
-// Detail panel state (layout standard: click row → detail panel)
-const selectedPortfolioId = ref<string | null>(null)
-
-const selectedPortfolio = computed<Portfolio | undefined>(() => {
-    if (!selectedPortfolioId.value) return undefined
-    return filteredPortfolios.value.find(p => p.id === selectedPortfolioId.value)
-})
-
 // Giữ trạng thái filter vào navigation stack để khôi phục khi quay lại từ màn con.
 watch([searchQuery, statusFilter], () => {
     updateCurrentParams({search: searchQuery.value, status: statusFilter.value})
@@ -366,12 +304,8 @@ function filterPortfolios() {
     // Filter is reactive, no action needed
 }
 
-function openDetail(id: string): void {
-    selectedPortfolioId.value = id
-}
-
-function closeDetail(): void {
-    selectedPortfolioId.value = null
+function openPortfolioDetail(id: string): void {
+    navigateToChild('PFL002A', {portfolioId: id})
 }
 
 function deletePortfolioAction() {
@@ -400,8 +334,7 @@ defineExpose({
     createPortfolio,
     filterPortfolios,
     exportExcel,
-    openDetail,
-    closeDetail,
+    openPortfolioDetail,
     editPortfolio,
     showToast,
     toast,

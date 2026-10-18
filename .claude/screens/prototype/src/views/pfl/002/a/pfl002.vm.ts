@@ -21,6 +21,7 @@ import {computed, ref} from 'vue'
 export const i18n = {
     vi: {
         'PFL002A_1': 'Chi tiết danh mục đầu tư',
+        'PFL002A_CTX': 'Mã danh mục',
         'PFL002A_2': 'Tổng giá trị tài sản ròng',
         'PFL002A_3': 'Lãi/Lỗ',
         'PFL002A_4': 'Tổng lợi nhuận',
@@ -114,10 +115,12 @@ export const i18n = {
         'PFL002A_92': 'Hiệu suất',
         'PFL002A_93': 'Xác nhận xóa danh mục',
         'PFL002A_94': 'không?',
-        'PFL002A_95': 'Bạn có chắc muốn xóa danh mục'
+        'PFL002A_95': 'Bạn có chắc muốn xóa danh mục',
+        'PFL002A_96': 'Không tìm thấy danh mục'
     },
     en: {
         'PFL002A_1': 'Portfolio Detail',
+        'PFL002A_CTX': 'Portfolio ID',
         'PFL002A_2': 'Total Net Asset Value',
         'PFL002A_3': 'Gain/Loss',
         'PFL002A_4': 'Total Profit',
@@ -488,9 +491,58 @@ const DomainDataSource = {
     } as RebalanceData
 }
 
-export const portfolio = computed<PortfolioDetail>(() => DomainDataSource.portfolio)
+// MOCK DATA - danh mục chi tiết keyed theo id (PFL-001A gửi pfl-001/pfl-002/pfl-003 qua route query).
+// DomainDataSource giữ bản ghi duy nhất PF-001 để tương thích ngược với cashPct/dayChangePct.
+const portfoliosById: Record<string, PortfolioDetail> = {
+    'pfl-001': {
+        id: 'pfl-001',
+        name: 'Danh mục chính',
+        currency: 'VND',
+        status: 'ACTIVE',
+        totalValue: 150000000000,
+        totalCost: 83400000000,
+        totalGain: 9450000000,
+        gainPct: 11.33,
+        ytdProfit: 11370000000,
+        ytdPct: 8.2,
+        cashBalance: 57150000000,
+        positionCount: 5,
+    } as PortfolioDetail,
+    'pfl-002': {
+        id: 'pfl-002',
+        name: 'Danh mục dài hạn',
+        currency: 'VND',
+        status: 'ACTIVE',
+        totalValue: 80000000000,
+        totalCost: 72000000000,
+        totalGain: 4500000000,
+        gainPct: 6.25,
+        ytdProfit: 6400000000,
+        ytdPct: 5.5,
+        cashBalance: 20000000000,
+        positionCount: 3,
+    } as PortfolioDetail,
+    'pfl-003': {
+        id: 'pfl-003',
+        name: 'Danh mục ngắn hạn',
+        currency: 'VND',
+        status: 'INACTIVE',
+        totalValue: 20000000000,
+        totalCost: 21000000000,
+        totalGain: -500000000,
+        gainPct: -2.38,
+        ytdProfit: -100000000,
+        ytdPct: -0.5,
+        cashBalance: 5000000000,
+        positionCount: 2,
+    } as PortfolioDetail,
+    'PF-001': DomainDataSource.portfolio,
+}
+
+export const notFound = ref(false)
 export const positions = computed<Position[]>(() => DomainDataSource.positions)
 export const transactions = computed<Transaction[]>(() => DomainDataSource.transactions)
+export const error = ref(false)
 export const recentActivity = computed<ActivityItem[]>(() => DomainDataSource.recentActivity)
 export const performance = computed<PerformanceData>(() => DomainDataSource.performance)
 export const allocation = computed<AllocationItem[]>(() => DomainDataSource.allocation)
@@ -500,6 +552,24 @@ export const rebalance = computed<RebalanceData>(() => DomainDataSource.rebalanc
 // Mutable working copies for interactive actions (edit/delete/add position)
 const _portfolio = ref<PortfolioDetail>(DomainDataSource.portfolio)
 const _positions = ref<Position[]>([...DomainDataSource.positions])
+
+/**
+ * Khởi tạo dữ liệu danh mục theo portfolioId từ route query.
+ * Nếu ID không tồn tại trong mock, đặt notFound = true và hiển thị trạng thái phù hợp.
+ * Không âm thầm hiển thị danh mục không liên quan khi ID không khớp.
+ */
+export function initPortfolioData(portfolioId: string): void {
+    const p = portfoliosById[portfolioId]
+    if (!p) {
+        notFound.value = true
+        error.value = true
+        return
+    }
+    notFound.value = false
+    error.value = false
+    _portfolio.value = {...p}
+    _positions.value = [...DomainDataSource.positions]
+}
 
 export const livePortfolio = computed<PortfolioDetail>(() => _portfolio.value)
 export const livePositions = computed<Position[]>(() => _positions.value)
@@ -522,7 +592,7 @@ export function deletePosition(symbol: string) {
 export type TabId = 'overview' | 'positions' | 'transactions' | 'allocation' | 'performance'
 
 export const loading = ref(false)
-export const error = ref(false)
+export const uiError = ref(false)
 export const activeTab = ref<TabId>('overview')
 export const activePeriod = ref('1y')
 export const exporting = ref(false)
@@ -699,13 +769,13 @@ export function positionGainPct(pos: Position): number {
 }
 
 export const cashPct = computed<string>(() => {
-    const p = DomainDataSource.portfolio
+    const p = _portfolio.value
     return (p.cashBalance / p.totalValue * 100).toFixed(1)
 })
 
 export const dayChangePct = computed<number>(() => {
-    const mvSum = DomainDataSource.positions.reduce((s, p) => s + p.marketValue, 0)
-    return DomainDataSource.positions.reduce((s, p) => s + p.marketValue * p.dayPct, 0) / mvSum
+    const mvSum = _positions.value.reduce((s, p) => s + p.marketValue, 0)
+    return _positions.value.reduce((s, p) => s + p.marketValue * p.dayPct, 0) / mvSum
 })
 
 

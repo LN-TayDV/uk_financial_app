@@ -1,6 +1,6 @@
 {
     "screenId": "TSX001C",
-    "screenName": "Export",
+    "screenName": "TSX-001C",
     "keys": {
         "TSX001C_1": "File Format",
         "TSX001C_2": "From Date",

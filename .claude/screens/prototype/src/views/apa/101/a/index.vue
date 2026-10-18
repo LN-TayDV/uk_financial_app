@@ -189,7 +189,7 @@
                     </button>
                     <button
                         class="apa101__btn apa101__btn--primary"
-                        :disabled="screenState === 'FORM_SUBMITTING'"
+                        :disabled="screenState !== 'FORM_OPEN'"
                         @click="savePartner"
                     >
                         {{ t('APA101_25') }}

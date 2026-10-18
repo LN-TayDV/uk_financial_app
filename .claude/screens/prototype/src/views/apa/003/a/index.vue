@@ -318,7 +318,7 @@
 </template>
 
 <script lang="ts" setup>
-import {watch} from 'vue'
+import {ref, watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useNavigationContext} from '@/composables/useNavigationContext'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
@@ -371,6 +371,9 @@ const tabs = [
 
 const route = useRoute()
 const {updateCurrentParams} = useNavigationContext()
+
+// Selected receipt id for row highlight (layout standard)
+const selectedReceiptId = ref<string>('')
 
 // Khôi phục tab từ query khi quay lại từ màn con.
 watch(

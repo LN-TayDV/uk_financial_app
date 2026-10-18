@@ -627,7 +627,7 @@ var I18NService = (function () {
             ACC005_93: "Trang sau",
             ACC005_94: "Số dòng mỗi trang",
             ACC005_95: "Không có trang nào",
-            ACC005_A1: "Mã phải gồm đúng 4 chữ số",
+            ACC005_96: "Mã phải gồm đúng 4 chữ số",
             ACC005_A2: "Mã này đã có trong danh mục",
             ACC005_A3: "Tên mô tả không được để trống",
             ACC005_A4: "Tên mô tả không được vượt quá 120 ký tự",
@@ -703,7 +703,7 @@ var I18NService = (function () {
             ACC005_93: "Next page",
             ACC005_94: "Rows per page",
             ACC005_95: "No pages",
-            ACC005_A1: "The code must be exactly 4 digits",
+            ACC005_96: "The code must be exactly 4 digits",
             ACC005_A2: "This code already exists in the catalogue",
             ACC005_A3: "Description is required",
             ACC005_A4: "Description must not exceed 120 characters",
@@ -922,7 +922,7 @@ var DomainDataSource = (function () {
         var label = String(input.label || '').trim();
         var category = input.category;
 
-        if (!/^[0-9]{4}$/.test(id)) throw fail('id', 'ACC005_A1');
+        if (!/^[0-9]{4}$/.test(id)) throw fail('id', 'ACC005_96');
         if (MockService.exists(id)) throw fail('id', 'ACC005_A2');
         if (!label) throw fail('label', 'ACC005_A3');
         if (label.length > 120) throw fail('label', 'ACC005_A4');
@@ -943,7 +943,7 @@ var DomainDataSource = (function () {
     /* ALGO-103 */
     function update(id, patch) {
         var item = MockService.findById(id);
-        if (!item) throw fail('id', 'ACC005_A1');
+        if (!item) throw fail('id', 'ACC005_96');
 
         var nextLabel = patch.label !== undefined ? String(patch.label).trim() : item.label;
         var nextCategory = patch.category !== undefined ? patch.category : item.category;
@@ -974,7 +974,7 @@ var DomainDataSource = (function () {
     /* ALGO-104 */
     function deactivate(id) {
         var item = MockService.findById(id);
-        if (!item) throw fail('id', 'ACC005_A1');
+        if (!item) throw fail('id', 'ACC005_96');
         if (item.status === 'INACTIVE') return Object.assign({}, item);          /* idempotent */
         if (item.usageCount > 0) throw fail(null, 'ACC005_A6', { n: item.usageCount });
         if (item.category === 'OPERATING' && MockService.countActiveByCategory('OPERATING') === 1) {
@@ -990,7 +990,7 @@ var DomainDataSource = (function () {
     /* ALGO-106 */
     function reactivate(id) {
         var item = MockService.findById(id);
-        if (!item) throw fail('id', 'ACC005_A1');
+        if (!item) throw fail('id', 'ACC005_96');
         if (item.usageCount > 0) throw fail(null, 'ACC005_A7');
         if (item.status === 'ACTIVE') return Object.assign({}, item);           /* idempotent */
         item.status = 'ACTIVE';

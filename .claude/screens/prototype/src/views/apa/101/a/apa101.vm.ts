@@ -159,6 +159,7 @@ export interface Partner {
     paymentDays: number
     earlyDiscountRate: number
     warningPct: number
+    utilizationPct: number
     createdAt: string
     updatedAt: string
 }
@@ -188,42 +189,42 @@ export interface PartnerFormData {
 
 export class PartnerService {
 
-    /** ALGO-APA-012: listPartners */
+/** ALGO-APA-012: listPartners */
     static getPartners(): Partner[] {
         return [
             {
                 id: 'p-001', companyId: 'cmp-001',
                 name: 'NPP-VNM', partnerType: 'CUSTOMER',
                 creditLimit: 2_500_000_000_000, paymentDays: 60,
-                earlyDiscountRate: 2.0, warningPct: 80,
+                earlyDiscountRate: 2.0, warningPct: 80, utilizationPct: 72,
                 createdAt: '2024-01-15T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
             {
-                id: 'p-002', companyId: 'cmp-001',
+                id: 'p-002',companyId: 'cmp-001',
                 name: 'NPP-FPT', partnerType: 'CUSTOMER',
                 creditLimit: 1_200_000_000_000, paymentDays: 45,
-                earlyDiscountRate: 2.0, warningPct: 80,
+                earlyDiscountRate: 2.0, warningPct: 80, utilizationPct: 55,
                 createdAt: '2024-02-20T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
             {
-                id: 'p-003', companyId: 'cmp-001',
+                id: 'p-003',companyId: 'cmp-001',
                 name: 'NCC-X', partnerType: 'SUPPLIER',
                 creditLimit: 500_000_000_000, paymentDays: 30,
-                earlyDiscountRate: 1.5, warningPct: 80,
+                earlyDiscountRate: 1.5, warningPct: 80, utilizationPct: 40,
                 createdAt: '2024-03-10T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
             {
-                id: 'p-004', companyId: 'cmp-001',
+                id: 'p-004',companyId: 'cmp-001',
                 name: 'NPP-VHM', partnerType: 'CUSTOMER',
                 creditLimit: 3_000_000_000_000, paymentDays: 90,
-                earlyDiscountRate: 2.5, warningPct: 80,
+                earlyDiscountRate: 2.5, warningPct: 80, utilizationPct: 88,
                 createdAt: '2024-04-05T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
             {
-                id: 'p-005', companyId: 'cmp-001',
+                id: 'p-005',companyId: 'cmp-001',
                 name: 'NPP-HPG', partnerType: 'CUSTOMER',
                 creditLimit: 1_800_000_000_000, paymentDays: 45,
-                earlyDiscountRate: 2.0, warningPct: 80,
+                earlyDiscountRate: 2.0, warningPct: 80, utilizationPct: 63,
                 createdAt: '2024-05-15T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
         ]
@@ -370,6 +371,7 @@ export async function savePartner() {
                 paymentDays: partnerForm.value.paymentDays,
                 earlyDiscountRate: partnerForm.value.earlyDiscountRate,
                 warningPct: partnerForm.value.warningPct,
+                utilizationPct: 0,
                 createdAt: new Date().toISOString(),
                 updatedAt: new Date().toISOString(),
             }

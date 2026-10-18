@@ -62,7 +62,6 @@
         "ACC005_93": "Trang sau",
         "ACC005_94": "Số dòng mỗi trang",
         "ACC005_95": "Không có trang nào",
-        "ACC005_A1": "Mã phải gồm đúng 4 chữ số",
         "ACC005_A2": "Mã này đã có trong danh mục",
         "ACC005_A3": "Tên mô tả không được để trống",
         "ACC005_A4": "Tên mô tả không được vượt quá 120 ký tự",
@@ -101,7 +100,8 @@
         "ACC005_7": "Kích hoạt lại",
         "ACC005_74": "Thành công",
         "ACC005_8": "Xoá bộ lọc",
-        "ACC005_9": "Tìm"
+        "ACC005_9": "Tìm",
+        "ACC005_96": "Mã phải gồm đúng 4 chữ số"
     },
     "enum": {}
 }

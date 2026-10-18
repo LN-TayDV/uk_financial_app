@@ -17,15 +17,15 @@
         "CFN102_13": "e.g. ≤ 3.5",
         "CFN102_14": "e.g. ≥ 1.2",
         "CFN102_15": "90% → yellow HOME",
-        "loading": "Loading...",
-        "error": "An error occurred",
-        "noData": "No data",
-        "success": "Success",
-        "confirm": "Confirm",
-        "delete": "Delete",
-        "edit": "Edit",
-        "add": "Add",
-        "required": "Required"
+        "CFN102_LOADING": "Loading...",
+        "CFN102_ERROR": "An error occurred",
+        "CFN102_NODATA": "No data",
+        "CFN102_SUCCESS": "Success",
+        "CFN102_CONFIRM": "Confirm",
+        "CFN102_DELETE": "Delete",
+        "CFN102_EDIT": "Edit",
+        "CFN102_ADD": "Add",
+        "CFN102_REQUIRED": "Required"
     },
     "enum": {}
 }

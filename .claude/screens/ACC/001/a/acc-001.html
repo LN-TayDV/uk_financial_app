@@ -960,7 +960,7 @@ var i18nData = {
         "ACC001_96": "Số tiền ròng",
         "ACC001_97": "Cân đối tích lũy",
         // Chart titles & captions (dynamic per tab)
-        "ACC001_CAT_TITLE": "Phân bổ theo danh mục",
+        "ACC001_100": "Phân bổ theo danh mục",
         "ACC001_CAT_CAPTION": "So sánh tiền vào / tiền ra theo 3 nhóm — kỳ Q3-2026",
         "ACC001_TREND_TITLE": "Biểu đồ xu hướng tích lũy",
         "ACC001_TREND_CAPTION": "Vị trí thanh khoản theo thời gian — kỳ Q3-2026",
@@ -1080,7 +1080,7 @@ var i18nData = {
         "ACC001_95": "Reference",
         "ACC001_96": "Net Amount",
         "ACC001_97": "Cumulative Balance",
-        "ACC001_CAT_TITLE": "Allocation by Category",
+        "ACC001_100": "Allocation by Category",
         "ACC001_CAT_CAPTION": "Compare inflow / outflow across 3 groups — period Q3-2026",
         "ACC001_TREND_TITLE": "Cumulative Trend Chart",
         "ACC001_TREND_CAPTION": "Liquidity position over time — period Q3-2026",
@@ -1721,7 +1721,7 @@ var ScreenController = {
         var chartCaption = document.getElementById('chart-caption');
         if (!chartTitle || !chartCaption) return;
         if (this.activeTab === 'category') {
-            chartTitle.textContent = i18nGetText('ACC001_CAT_TITLE');
+            chartTitle.textContent = i18nGetText('ACC001_100');
             chartCaption.textContent = i18nGetText('ACC001_CAT_CAPTION');
         } else if (this.activeTab === 'trend') {
             chartTitle.textContent = i18nGetText('ACC001_TREND_TITLE');

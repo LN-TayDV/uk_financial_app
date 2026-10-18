@@ -402,7 +402,7 @@ watch(() => props.data, () => {
 .table-filters {
     padding: 10px 18px;
     border-bottom: 1px solid var(--border);
-    background: #fcfdff;
+    background: var(--surface-filter);
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
@@ -451,8 +451,8 @@ watch(() => props.data, () => {
         font-size: 10px;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #7b8496;
-        background: #fafbfe;
+        color: var(--text-tertiary);
+        background: var(--surface-striped);
         text-align: left;
         padding: 11px 17px;
         font-weight: 700;
@@ -464,7 +464,7 @@ watch(() => props.data, () => {
             user-select: none;
 
             &:hover {
-                background: #f0f2f8;
+                background: var(--surface-hover);
             }
         }
 
@@ -483,7 +483,7 @@ watch(() => props.data, () => {
 
     td {
         padding: 12px 17px;
-        border-top: 1px solid #edf0f5;
+        border-top: 1px solid var(--border-light);
         white-space: nowrap;
 
         &.num {
@@ -499,12 +499,12 @@ watch(() => props.data, () => {
         cursor: pointer;
 
         &:hover td {
-            background: #f8f9fb;
+            background: var(--surface-row-hover);
         }
     }
 
     &.table-striped tr:nth-child(even) td {
-        background: #fafbfe;
+        background: var(--surface-striped);
     }
 }
 
@@ -518,7 +518,7 @@ watch(() => props.data, () => {
         min-width: 40px;
         height: 28px;
         border-radius: 6px;
-        background: #4263eb;
+        background: var(--primary);
         color: white;
         display: grid;
         place-items: center;
@@ -586,7 +586,7 @@ watch(() => props.data, () => {
 // Skeleton loading
 .skeleton-cell {
     height: 14px;
-    background: linear-gradient(90deg, #f0f2f8 25%, #e8ebf0 50%, #f0f2f8 75%);
+    background: linear-gradient(90deg, var(--surface-hover) 25%, #e8ebf0 50%, var(--surface-hover) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
     border-radius: 4px;

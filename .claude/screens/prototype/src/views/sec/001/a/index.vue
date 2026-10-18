@@ -196,14 +196,14 @@ onMounted(() => {
 
 function getTickerStyle(ticker: string): Record<string, string> {
     const colors: Record<string, { bg: string; color: string }> = {
-        'FPT': {bg: '#4263eb', color: 'white'},
-        'VNM': {bg: '#fff3dd', color: '#9b6a14'},
-        'E1VFVN30': {bg: '#e8f7f0', color: '#16805e'},
-        'HPG': {bg: '#fff0f1', color: '#c2444c'},
-        'VCB': {bg: '#e9f4ff', color: '#3475b7'},
-        'MWG': {bg: '#f0eaff', color: '#7453b9'}
+        'FPT': {bg: 'var(--color-ticker-default)', color: 'var(--color-ticker-default-fg)'},
+        'VNM': {bg: 'var(--color-ticker-vnm-bg)', color: 'var(--color-ticker-vnm-fg)'},
+        'E1VFVN30': {bg: 'var(--color-ticker-e1-bg)', color: 'var(--color-ticker-e1-fg)'},
+        'HPG': {bg: 'var(--color-ticker-hpg-bg)', color: 'var(--color-ticker-hpg-fg)'},
+        'VCB': {bg: 'var(--color-ticker-vcb-bg)', color: 'var(--color-ticker-vcb-fg)'},
+        'MWG': {bg: 'var(--color-ticker-mwg-bg)', color: 'var(--color-ticker-mwg-fg)'}
     }
-    const style = colors[ticker] || {bg: '#4263eb', color: 'white'}
+    const style = colors[ticker] || {bg: 'var(--color-ticker-default)', color: 'var(--color-ticker-default-fg)'}
     return {background: style.bg, color: style.color}
 }
 

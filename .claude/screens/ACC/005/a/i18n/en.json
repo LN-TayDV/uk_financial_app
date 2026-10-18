@@ -62,7 +62,6 @@
         "ACC005_93": "Next page",
         "ACC005_94": "Rows per page",
         "ACC005_95": "No pages",
-        "ACC005_A1": "The code must be exactly 4 digits",
         "ACC005_A2": "This code already exists in the catalogue",
         "ACC005_A3": "Description is required",
         "ACC005_A4": "Description must not exceed 120 characters",
@@ -101,7 +100,8 @@
         "ACC005_7": "Reactivate",
         "ACC005_74": "Success",
         "ACC005_8": "Clear Filters",
-        "ACC005_9": "Search"
+        "ACC005_9": "Search",
+        "ACC005_96": "The code must be exactly 4 digits"
     },
     "enum": {}
 }

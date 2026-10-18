@@ -94,9 +94,9 @@
                                     const y = 100 - ((p.price - priceLow) / (priceHigh - priceLow || 1)) * 100
                                     return x + ',' + y
                                 }).join(' ')"
-                                fill="none"
-                                stroke="#2563eb"
-                                stroke-width="0.6"
+                            fill="none"
+                            :stroke="lineStrokeColor"
+                            stroke-width="0.6"
                             />
                         </svg>
                         <!-- CANDLE -->
@@ -117,11 +117,11 @@
                                     :x2="(i / series.length) * 100 + 0.5"
                                     :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
                                     :y2="100 - ((p.low - priceLow) / (priceHigh - priceLow || 1)) * 100"
-                                    stroke="#6b7280"
+                                    :stroke="wickStrokeColor"
                                     stroke-width="0.2"
                                 />
                                 <rect
-                                    :fill="p.close >= p.open ? '#16a34a' : '#dc2626'"
+                                    :fill="p.close >= p.open ? candleUpColor : candleDownColor"
                                     :height="Math.abs((p.close - p.open) / (priceHigh - priceLow || 1)) * 100"
                                     :x="(i / series.length) * 100"
                                     :y="100 - ((Math.max(p.open, p.close) - priceLow) / (priceHigh - priceLow || 1)) * 100"
@@ -139,7 +139,7 @@
                             <line
                                 v-for="(p, i) in series"
                                 :key="p.id"
-                                :stroke="p.close >= p.open ? '#16a34a' : '#dc2626'"
+                                :stroke="p.close >= p.open ? candleUpColor : candleDownColor"
                                 :x1="(i / series.length) * 100 + 0.5"
                                 :x2="(i / series.length) * 100 + 0.5"
                                 :y1="100 - ((p.high - priceLow) / (priceHigh - priceLow || 1)) * 100"
@@ -226,6 +226,12 @@ import {
 onMounted(() => {
     loadData()
 })
+
+// CSS tokens resolved at runtime for SVG presentation attributes
+const candleUpColor = 'var(--success)'
+const candleDownColor = 'var(--danger)'
+const lineStrokeColor = 'var(--primary)'
+const wickStrokeColor = 'var(--color-gray-500)'
 </script>
 
 <style scoped src="./sec002b.style.css"></style>

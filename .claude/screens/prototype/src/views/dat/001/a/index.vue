@@ -128,6 +128,41 @@
             </div>
         </div>
     </screen-template>
+
+    <!-- Data Workspace Quick Links -->
+    <div class="card" style="margin-top: 16px;">
+        <div class="card__header">
+            <h2 class="card__title">{{ t('DAT001_19') || 'Data Workspace' }}</h2>
+        </div>
+        <div class="card__body" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn--outline" @click="goToMetrics()">{{ t('DAT001_20') || 'FKB Metrics' }}</button>
+            <button class="btn btn--outline" @click="goToReference()">{{ t('DAT001_21') || 'FKB Reference' }}</button>
+            <button class="btn btn--outline" @click="goToFormulas()">{{ t('DAT001_22') || 'FKB Formulas' }}</button>
+            <button class="btn btn--outline" @click="goToDataSources()">{{ t('DAT001_23') || 'Data Sources' }}</button>
+            <button class="btn btn--outline" @click="goToDataMapping()">{{ t('DAT001_24') || 'Data Mapping' }}</button>
+            <button class="btn btn--outline" @click="goToStaleData()">{{ t('DAT001_25') || 'Stale Data' }}</button>
+        </div>
+    </div>
+
+    <!-- Multi-period import link -->
+    <div class="card" style="margin-top: 16px;">
+        <div class="card__header">
+            <h2 class="card__title">{{ t('DAT001_26') || 'Historical Data Import' }}</h2>
+        </div>
+        <div class="card__body">
+            <router-link class="btn btn--outline" to="/view/dat/006/a">{{ t('DAT001_27') || 'Open Multi-period Import (DAT-006)' }}</router-link>
+        </div>
+    </div>
+
+    <!-- Quick access to BCTC & History Import -->
+    <div class="card" style="margin-top: 16px;">
+        <div class="card__header"><h2 class="card__title">Data Flows</h2></div>
+        <div class="card__body" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <router-link class="btn btn--outline" to="/view/dat/002/a">BCTC (DAT-002)</router-link>
+            <button class="btn btn--outline" @click="goToHistoryImport()">Multi-period Import (DAT-006)</button>
+        </div>
+    </div>
+
 </template>
 
 <script lang="ts" setup>
@@ -149,7 +184,14 @@ import {
     selectPeriod,
     setTab,
     sources,
-    t
+    t,
+    goToMetrics,
+    goToReference,
+    goToFormulas,
+    goToDataSources,
+    goToDataMapping,
+    goToStaleData,
+    goToHistoryImport
 } from './dat001.vm'
 
 // History items (mock)

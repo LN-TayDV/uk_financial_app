@@ -132,7 +132,7 @@
                 <!-- Detail Panel -->
                 <aside v-if="selectedRow" class="apa002__detail" aria-label="Chi tiết khoản phải trả">
                     <div class="apa002__detail-header">
-                        <h3 class="apa002__detail-title">{{ selectedRow.invoiceId || selectedRow.contract }}</h3>
+                        <h3 class="apa002__detail-title">{{ selectedRow.contract }}</h3>
                         <button
                             class="apa002__btn"
                             type="button"
@@ -232,6 +232,13 @@ import {
 const route = useRoute()
 const {updateCurrentParams: navUpdate} = useNavigationContext()
 
+// State
+const searchQuery = ref('')
+const bucketFilter = ref('')
+
+// Detail panel state (layout standard: click row → detail panel)
+const selectedRowId = ref<string | null>(null)
+
 // Khôi phục filter từ query khi quay lại từ màn con.
 watch(
     () => route.query,
@@ -246,13 +253,6 @@ watch(
 watch([searchQuery, bucketFilter], () => {
     navUpdate({search: searchQuery.value, bucket: bucketFilter.value})
 })
-
-// State
-const searchQuery = ref('')
-const bucketFilter = ref('')
-
-// Detail panel state (layout standard: click row → detail panel)
-const selectedRowId = ref<string | null>(null)
 
 const selectedRow = computed(() => {
     if (!selectedRowId.value) return undefined

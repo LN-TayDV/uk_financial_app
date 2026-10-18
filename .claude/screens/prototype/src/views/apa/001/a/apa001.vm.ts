@@ -1,11 +1,4 @@
 import {currentLang, setLanguage} from '@/composables/useLanguage'
-import {useNavigationContext} from '@/composables/useNavigationContext'
-
-/**
- * APA001 - Báo cáo tuổi công nợ phải thu (AR Aging Analysis)
- * ViewModel - Logic & State
- * Data Source: .claude/screens/APA/001/a/apa-001.html
- */
 import {computed, reactive, ref} from 'vue'
 
 // ============================================================
@@ -119,8 +112,8 @@ export const i18n = {
 }
 
 export function t(key: string): string {
-    const langData = i18n[currentLang.value]
-    return langData?.[key as keyof typeof langData] || key
+    const langData = i18n[currentLang.value as 'vi' | 'en'] as Record<string, string>
+    return langData?.[key] || key
 }
 
 export function toggleLang() {
@@ -466,6 +459,8 @@ export function formatCurrency(value: number): string {
 }
 
 // Navigation context (minimal, kept for compatibility)
-export function updateCurrentParams(params: Record<string, string>) {
+export function updateCurrentParams(_params: Record<string, string>) {
     // Navigation context update - kept for parity with PFL/ORD/SEC pattern
 }
+
+export const editModalOpen = showEditModal

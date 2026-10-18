@@ -157,7 +157,7 @@
                         <!-- Actions -->
                         <div class="detail-actions">
                             <button class="btn btn--primary" @click="acceptError(detailError)" :disabled="processingErrorId === detailError.id">{{ t('DAT104_8') }}</button>
-                            <button class="btn btn--outline" @click="() => { showCorrection = true }" :disabled="processingErrorId === detailError.id">{{ t('DAT104_9') }}</button>
+                            <button class="btn btn--outline" @click="() => { showCorrection = true; }" :disabled="processingErrorId === detailError.id">{{ t('DAT104_9') }}</button>
                             <button class="btn btn--outline" @click="skipError(detailError)" :disabled="processingErrorId === detailError.id">{{ t('DAT104_10') }}</button>
                             <button class="btn btn--outline" @click="applyRule(detailError)" :disabled="!detailError.suggestedCorrection || processingErrorId === detailError.id">{{ t('DAT104_11') }}</button>
                         </div>

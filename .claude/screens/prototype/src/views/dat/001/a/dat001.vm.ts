@@ -223,3 +223,36 @@ export function getStatusLabel(status: MatrixCell['status']): string {
 }
 
 
+import {navigateToChild} from '@/composables/useNavigationContext'
+
+export function goToMetrics() {
+    navigateToChild('DAT200A', {})
+}
+
+export function goToReference() {
+    navigateToChild('DAT201A', {})
+}
+
+export function goToFormulas() {
+    navigateToChild('DAT202A', {})
+}
+
+export function goToDataSources() {
+    navigateToChild('DAT101A', {})
+}
+
+export function goToDataMapping() {
+    navigateToChild('DAT102A', {})
+}
+
+export function goToStaleData() {
+    navigateToChild('DAT103A', {})
+}
+
+export function goToHistoryImport() {
+    navigateToChild('DAT006A', {})
+}
+
+export function goToBCTC() {
+    navigateToChild('DAT002A', {})
+}

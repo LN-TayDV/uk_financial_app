@@ -483,15 +483,15 @@ defineExpose({
 }
 
 .sidebar-mode-indicator--investment {
-    background: linear-gradient(135deg, #e0f2fe, #ddd6fe);
-    border-color: #a78bfa;
-    color: #5b21b6;
+    background: linear-gradient(135deg, var(--color-info-light), var(--color-gradient-purple));
+    border-color: var(--color-gradient-purple-border);
+    color: var(--color-gradient-purple-fg);
 }
 
 .sidebar-mode-indicator--corporate {
-    background: linear-gradient(135deg, #d1fae5, #ccfbf1);
-    border-color: #14b8a6;
-    color: #0f766e;
+    background: linear-gradient(135deg, var(--color-gradient-teal), var(--color-gradient-teal-light));
+    border-color: var(--color-gradient-teal-border);
+    color: var(--color-gradient-teal-fg);
 }
 
 .sidebar-mode-indicator .mode-icon {
