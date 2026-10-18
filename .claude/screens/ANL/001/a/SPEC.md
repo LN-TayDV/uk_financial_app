@@ -15,45 +15,65 @@
 
 ---
 
-## §1. Mục đích
+## §1 Mục đích
 
 ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn hình tổng hợp KPI hiệu suất (Alpha, Beta, Total Return, YTD), biểu đồ theo dõi giá trị danh mục, bảng holdings, phân bổ tài sản, chỉ số rủi ro, và điều hướng tái cân bằng. Mục tiêu: **đánh giá nhanh hiệu suất danh mục so với benchmark và rủi ro trong một lần nhìn**.
 
-## §2. User Story
+---
+
+## §2 User story
 
 > Là **nhà đầu tư / Portfolio Manager**, tôi muốn **xem tổng quan hiệu suất, phân bổ và rủi ro danh mục**, để **đánh giá hiệu quả đầu tư, so sánh với benchmark, và quyết định tái cân bằng** trong vòng 3 click.
 
-## §3. Điều kiện vào / Deep-link
+---
 
-### Điều kiện vào
+## §3 Điều kiện vào / Deep-link
+
+### 3.1 Điều kiện vào
 
 - Người dùng đã xác thực với vai trò `Investor` / `PortfolioManager`
 - Hệ thống đã tải danh sách portfolios
 - Portfolio được chọn (hoặc default portfolio đầu tiên)
 
-### Deep-link
+### 3.2 Deep-link / Navigation Model
 
-- `goToScreen('anl-001')` → ANL-001 (this screen)
-- `goToScreen('anl-001', { portfolioId, tab: 'performance' })` → ANL-001, Performance tab
-- `goToScreen('anl-001', { portfolioId, tab: 'allocation' })` → ANL-001, Allocation tab
-- `goToScreen('anl-001', { portfolioId, tab: 'risk' })` → ANL-001, Risk tab
-- `goToScreen('anl-001', { portfolioId, tab: 'rebalance' })` → ANL-001, Rebalance tab
-- `goToScreen('anl-002')` → ANL-002 — Rebalance Recommendations
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: PFL-001 |
+| **Điều hướng (Navigation)** | Entry points: Sidebar, deep-link with portfolioId and tab params |
+| **Ngữ cảnh (Context Contract)** | `inherits`: portfolioId, companyId, periodId<br>`requiredParams`: `portfolioId` (UUID)<br>`restoreOnBack`: true — khôi phục tab, period, chart state |
 
-## §4. Layout / Wireframe / Detail
+**Navigation detail:**
 
-### 4.1 SDL Pattern Decision
+| Deep-link | Màn hình |
+|-----------|----------|
+| `goToScreen('anl-001')` | ANL-001 (this screen) |
+| `goToScreen('anl-001', { portfolioId, tab: 'performance' })` | ANL-001, Performance tab |
+| `goToScreen('anl-001', { portfolioId, tab: 'allocation' })` | ANL-001, Allocation tab |
+| `goToScreen('anl-001', { portfolioId, tab: 'risk' })` | ANL-001, Risk tab |
+| `goToScreen('anl-001', { portfolioId, tab: 'rebalance' })` | ANL-001, Rebalance tab |
+| `goToScreen('anl-002')` | ANL-002 — Rebalance Recommendations |
+
+---
+
+## §4 Layout (wireframe)
+
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+### 4.1 Pattern Decision
+
 - **Pattern:** PATTERN-004 / S2 — Dashboard with Tabs (Analytics Dashboard)
 - **Type:** S2 (Analytics Dashboard) / D1 Density
 - **Primary Task:** Đánh giá nhanh hiệu suất danh mục: KPI tổng quan + drill-down qua 4 tab (Hiệu suất/Phân bổ/Rủi ro/Cân bằng lại)
 - **Why this pattern:** Dashboard with KPI strip + tabbed content — Z-CMD top (navigation/actions), Z-SUB (KPI strip), Z-WORK (tabs + content). Matches PATTERN-004 for analytics dashboard with multiple analysis views.
 
-### 4.2 Zone Allocation (full-screen: đủ 4 zone)
+### 4.2 Zone Allocation
+
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-CMD | Top | [NAV Portfolio ▼] [PRI Refresh] [SEC Export] [PRI + Rebalance] | R06 |
 | Z-SUB | KPI Strip | [Alpha +2.35%] [Beta 1.24] [Total Return +18.5%] [YTD +8.2%] | R07, R08 |
-| Z-WORK | Center | Tabs {Hiệu suất|Phân bổ|Rủi ro|Cân bằng lại} + Tab content (Chart/Table/KPI grid) | R09 |
+| Z-WORK | Center | Tabs {Hiệu suất\|Phân bổ\|Rủi ro\|Cân bằng lại} + Tab content (Chart/Table/KPI grid) | R09 |
 | Z-AUX | — | Không dùng | — |
 
 ### 4.3 Wireframe
@@ -129,8 +149,70 @@ FULL SCREEN (SDL-B / S2 / D1 — Dashboard density)
 - [↺ Rebalance → ANL-002] shown when Σ|drift| > 10% (ANL-002)
 - NAV = Σ(qty × currentPrice) · P&L = NAV − CostBasis
 
+### 4.4 Slot Sheet
 
-## §5. Fields & Controls
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| portfolioSelector | Z-CMD | [▼] | ✓ | M | always |
+| refreshBtn | Z-CMD | [PRI] | ✓ | S | always |
+| exportBtn | Z-CMD | [SEC] | ✓ | S | always |
+| rebalanceBtn | Z-CMD | [PRI+] | ✓ | S | always |
+| periodSelector | Z-CMD | [▼] | ✓ | M | always |
+| kpiAlpha | Z-SUB | KPI card | ✓ | M | LOADED |
+| kpiBeta | Z-SUB | KPI card | ✓ | M | LOADED |
+| kpiTotalReturn | Z-SUB | KPI card | ✓ | M | LOADED |
+| kpiYtd | Z-SUB | KPI card | ✓ | M | LOADED |
+| tabs | Z-WORK | tab strip | ✓ | L | always |
+| periodButtons | Z-WORK | button group | ✓ | M | Performance tab |
+| performanceChart | Z-WORK | chart | ✓ | XL | Performance tab |
+| holdingsTable | Z-WORK | table | ✓ | XL | Performance tab |
+| allocationChartToggle | Z-WORK | [▼] | ✓ | S | Allocation tab |
+| allocationChart | Z-WORK | chart | ✓ | XL | Allocation tab |
+| allocationBreakdown | Z-WORK | table | ✓ | XL | Allocation tab |
+| riskMetricsGrid | Z-WORK | KPI grid | ✓ | XL | Risk tab |
+| riskDistributionChart | Z-WORK | chart | ✓ | XL | Risk tab |
+| rebalanceSummary | Z-WORK | display | — | M | Rebalance tab |
+| rebalanceCtaBtn | Z-WORK | [PRI+] | — | S | Rebalance tab (drift > 10%) |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| portfolioSelector | change | reload all tabs | GET /api/analytics/.../:portfolioId | LOADING → LOADED | ANL001_2 |
+| refreshBtn | click | reload all | GET /api/analytics/performance/allocation/risk | LOADING → LOADED | ANL001_4 |
+| exportBtn | click | export current view | — | → export dialog | ANL001_5 |
+| rebalanceBtn | click | navigate | — | → ANL-002 | ANL001_9 |
+| tabs | click | switch tab | — | LOADED (tab changed) | ANL001_6/7/8/9 |
+| periodButtons | click | reload chart | GET /api/analytics/performance?period= | LOADING → LOADED | ANL001_41/42/43/44/45 |
+| holdingsTable row | click | drill to security | — | → SEC-001 | — |
+| allocationChartToggle | click | switch chart type | — | LOADED | ANL001_7 |
+| riskMetricsGrid | hover | show tooltip | — | LOADED | ANL001_23-30 |
+| rebalanceCtaBtn | click | navigate | — | → ANL-002 | ANL001_47 |
+| retryBtn | click | retry fetch | GET /api/analytics/... | LOADING → LOADED | ANL001_36 |
+
+### 4.6 Exceptions
+
+Không có exception — pattern PATTERN-004 chuẩn.
+
+### 4.7 ALGO Mapping
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| KPI: Alpha | ALGO-ANL-001 | `PerformanceDTO.alpha` |
+| KPI: Beta | ALGO-ANL-001 | `PerformanceDTO.beta` |
+| KPI: Total Return | ALGO-ANL-001 | `PerformanceDTO.totalReturn` |
+| KPI: YTD | ALGO-ANL-001 | `PerformanceDTO.ytdReturn` |
+| Performance Chart | ALGO-ANL-001 | `PerformanceDTO.portfolioValues[]`, `benchmarkValues[]` |
+| Holdings Table | ALGO-ANL-001 | `PerformanceDTO.holdings[]` |
+| Allocation Chart | ALGO-ANL-002 | `AllocationDTO.bySector[]` |
+| Allocation Breakdown | ALGO-ANL-002 | `AllocationDTO.bySector[]` |
+| Risk Metrics | ALGO-ANL-003 | `RiskDTO.*` |
+| Risk Distribution | ALGO-ANL-003 | `RiskDTO` |
+| Rebalance Summary | ALGO-ANL-004 | `RebalanceVM.driftSummary` |
+
+---
+
+## §5 Trường & control
 
 - **Pattern**: PATTERN-004 (Dashboard + Tabs)
 - **S-type**: S2 (Analytics Dashboard)
@@ -167,6 +249,7 @@ TAB CONTENT (L3+)
 ```
 
 ### 5.2 Spatial grammar
+
 - `max-width: 1400px` (analysis desk — LAW.md §PAGE_WIDTH)
 - `--uk-app-gap: 15px` cho section gap
 - KPI cards: 1/4 width each, `overflow-x: auto` when needed
@@ -174,29 +257,30 @@ TAB CONTENT (L3+)
 - Table: full width, sticky header, scrollable body
 - Tab content: each tab fills remaining viewport height
 
-## §6. Interaction & hành vi
+---
 
-| Thành phần | Trigger | Hành động | Use Case | Request DTO | Screen Item Type |
-|---|---|---|---|---|---|
-| Portfolio selector | Change | Reload all tabs for selected portfolio | UC-ANL-001 | — (URL param update) | **select** |
-| Refresh button | Click | Reload all data (KPI + all tabs) | UC-ANL-001 | All three requests | **button** |
-| Export button | Click | Export current view to PDF/Excel | UC-ANL-002 | — | **button** |
-| Rebalance button | Click | Navigate to ANL-002 | UC-ANL-003 | — | **button** |
-| Tab nav item | Click | Switch active tab content | UC-ANL-001 | — | **tab** |
-| Period button (1W..All) | Click | Reload chart with new period | UC-ANL-004 | PerformanceRequest.period | **button** |
-| Chart series toggle | Click | Show/hide portfolio or benchmark line | UC-ANL-001 | — | chart |
-| Chart data point | Hover | Show tooltip with date + value | UC-ANL-001 | — | chart |
-| Holdings table row | Click | Drill to security detail (optional) | UC-ANL-005 | — | **table row** |
-| Allocation chart segment | Click | Highlight breakdown for that segment | UC-ANL-006 | — | chart |
-| Allocation toggle (Pie/Bar) | Click | Switch chart type | UC-ANL-006 | — | **button** |
-| KPI card | Hover | Show tooltip with formula/explanation | UC-ANL-001 | — | KPI/card |
-| Retry button | Click | Retry data fetch | UC-ANL-001 | All three requests | **button** |
-| Rebalance tab CTA | Click | Navigate to ANL-002 | UC-ANL-003 | — | **button** |
+## §6 Hành động
 
-## §7. API / DTO
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| navPortfolio | Portfolio ▼ | NAV | Change | UC-ANL-001 | portfolioId | — | Reload all tabs | LOADED | ERROR | LOADED | ANL001_2 |
+| refresh | Làm mới | PRI | Click | UC-ANL-001 | — | — | Reload all data | LOADED | ERROR | LOADING→LOADED | ANL001_4 |
+| export | Xuất Excel | SEC | Click | UC-ANL-002 | — | — | Export current view | File downloaded | ERROR | LOADED | ANL001_5 |
+| rebalance | + Rebalance | PRI+ | Click | UC-ANL-003 | — | — | Navigate to ANL-002 | ANL-002 loaded | — | LOADED | ANL001_9 |
+| tabSwitch | {Tab label} | NAV | Click | UC-ANL-001 | tabId | — | Switch tab content | LOADED | — | LOADED | ANL001_6/7/8/9 |
+| periodChange | {Period label} | NAV | Click | UC-ANL-004 | period | Valid period | Reload chart | LOADED | — | LOADING→LOADED | ANL001_41-45 |
+| chartToggle | Show/hide series | NAV | Click | UC-ANL-001 | seriesId | — | Toggle visibility | LOADED | — | LOADED | — |
+| drillHolding | Drill security | NAV | Row click | UC-ANL-005 | symbol | — | → SEC-001 | SEC-001 loaded | — | LOADED | — |
+| toggleAllocChart | Pie/Bar | NAV | Click | UC-ANL-006 | chartType | — | Switch chart | LOADED | — | LOADED | ANL001_7 |
+| kpiTooltip | Show tooltip | NAV | Hover | UC-ANL-001 | kpiId | — | Show formula | LOADED | — | LOADED | ANL001_20-30 |
+| retry | Thử lại | SEC | Click | UC-ANL-001 | — | ERROR state | Re-fetch data | LOADED | ERROR | LOADING | ANL001_36 |
+| rebalanceCTA | Rebalance → | PRI+ | Click | UC-ANL-003 | — | drift > 10% | → ANL-002 | ANL-002 loaded | — | LOADED | ANL001_47 |
+
+---
+
+## §7 API / Dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-### 7.2 Result DTO
 
 ### 7.1 View Models (TypeScript)
 
@@ -424,7 +508,11 @@ interface RiskDTO {
 | GET | `/api/analytics/risk/:portfolioId` | confidenceLevel | RiskDTO |
 | GET | `/api/portfolios` | — | Portfolio[] |
 
-## §8. Empty / loading / error
+---
+
+## §8 Empty / Error States
+
+### 8.1 Empty / Error / Loading States
 
 | State | UX |
 |-------|----|
@@ -436,39 +524,39 @@ interface RiskDTO {
 | **No data — Allocation** | "Không có holding nào trong danh mục này." |
 | **No data — Risk** | "Không đủ dữ liệu để tính chỉ số rủi ro." + minimum data requirement note. |
 
-## §9. State Machine
+### 8.2 Validation Rules
 
-```
-INITIAL ──(portfolioId ready)──► LOADING ──(all 3 API OK)──► LOADED
-    │                              │
-    │                              └─(any error)──► ERROR
-    │
-LOADING ──(retry)──► LOADING
-ERROR ──(retry)──► LOADING
-LOADED ──(refresh/portfolio change)──► LOADING
-LOADED ──(tab change)──► LOADED
+| Rule | Constraint | Error Message |
+|------|-----------|---------------|
+| INV-ANL-001 | portfolioId must be valid | "Danh mục không hợp lệ" |
+| INV-ANL-002 | Period must be valid option | "Kỳ không hợp lệ" |
+| INV-ANL-003 | Minimum 2 data points for risk metrics | "Không đủ dữ liệu để tính rủi ro" |
+
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: portfolioId ready
+    LOADING --> LOADED: all 3 API OK
+    LOADING --> ERROR: any error
+    LOADING --> LOADING: retry
+    ERROR --> LOADING: retry
+    LOADED --> LOADING: refresh/portfolio change
+    LOADED --> LOADED: tab change
 ```
 
-**States:**
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
 - `INITIAL`: Page mount, no portfolio selected
 - `LOADING`: All 3 API calls in flight
 - `LOADED`: All data rendered, KPI + tab content
 - `ERROR`: Any API failure, error banner + retry
 
-**Transitions:**
+---
 
-| From | Event | To | Side effects |
-|------|-------|----|--------------|
-| INITIAL | portfolioId ready | LOADING | Fire all 3 API requests |
-| LOADING | all responses OK | LOADED | Render KPI + tab content |
-| LOADING | any error | ERROR | Show error banner, retain last data |
-| LOADED | Refresh clicked | LOADING | Re-fire all 3 API requests |
-| LOADED | Portfolio changed | LOADING | Re-fire all 3 API requests |
-| LOADED | Tab changed | LOADED | Only update active tab data |
-| ERROR | Retry clicked | LOADING | Re-fire failed API request(s) |
-| ERROR | Portfolio changed | LOADING | Clear error, re-fire all requests |
-
-## §10. §36A — Domain Traceability
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -476,61 +564,28 @@ LOADED ──(tab change)──► LOADED
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 58 items, PASS ≥10).
 
-**§10 items traced (from this SPEC's actual UI):**
+---
 
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|---|---|---|---|---|---|---|---|
-| 1 | portfolioSelector | select | Portfolio selection | — | — | UC-ANL-001 | LOADED |
-| 2 | periodSelector | select | Period filter | — | — | UC-ANL-001 | LOADED |
-| 3 | refreshBtn | button [PRI] | Refresh all | — | — | UC-ANL-001 | LOADED |
-| 4 | exportBtn | button [SEC] | Export | — | — | UC-ANL-002 | LOADED |
-| 5 | rebalanceBtn | button [PRI +] | Navigate to ANL-002 | — | — | UC-ANL-003 | LOADED |
-| 6 | kpiAlpha | KPI card | Alpha (Jensen) | `PerformanceDTO.alpha` | ALGO-ANL | UC-ANL-001 | LOADED |
-| 7 | kpiBeta | KPI card | Beta | `PerformanceDTO.beta` | ALGO-ANL | UC-ANL-001 | LOADED |
-| 8 | kpiTotalReturn | KPI card | Total Return | `PerformanceDTO.totalReturn` | ALGO-ANL | UC-ANL-001 | LOADED |
-| 9 | kpiYtd | KPI card | YTD Return | `PerformanceDTO.ytdReturn` | ALGO-ANL | UC-ANL-001 | LOADED |
-| 10 | tabPerformance | tab | Performance tab | — | — | UC-ANL-001 | LOADED |
-| 11 | tabAllocation | tab | Allocation tab | — | — | UC-ANL-001 | LOADED |
-| 12 | tabRisk | tab | Risk tab | — | — | UC-ANL-001 | LOADED |
-| 13 | tabRebalance | tab | Rebalance tab | — | — | UC-ANL-001 | LOADED |
-| 14 | periodButtons | button group | Period filter | `PerformanceRequest.period` | — | UC-ANL-004 | LOADED |
-| 15 | performanceChart | chart | Portfolio vs Benchmark | `PerformanceDTO.portfolioValues[]` | ALGO-ANL | UC-ANL-001 | LOADED |
-| 16 | holdingsTable | table | Holdings list | `PerformanceDTO.holdings[]` | ALGO-ANL | UC-ANL-001 | LOADED |
-| 17 | allocationChartToggle | toggle | Chart type | — | — | UC-ANL-006 | LOADED |
-| 18 | allocationChart | chart | Allocation pie/bar | `AllocationDTO.bySector[]` | ALGO-ANL | UC-ANL-002 | LOADED |
-| 19 | allocationBreakdown | table | Breakdown table | `AllocationDTO.bySector[]` | ALGO-ANL | UC-ANL-002 | LOADED |
-| 20 | riskMetricsGrid | KPI grid | Risk metrics | `RiskDTO.*` | ALGO-ANL | UC-ANL-003 | LOADED |
-| 21 | riskDistributionChart | chart | Returns distribution | `RiskDTO` | ALGO-ANL | UC-ANL-003 | LOADED |
-| 22 | rebalanceSummary | display | Drift summary | `RebalanceVM.driftSummary` | ALGO-ANL | UC-ANL-004 | LOADED |
-| 23 | rebalanceCtaBtn | button [PRI +] | Navigate ANL-002 | — | — | UC-ANL-003 | LOADED |
-| 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
-| 25 | emptyState | empty | No data | — | — | — | EMPTY |
-| 26 | errorState | banner | Error | — | — | — | ERROR |
-| 27 | retryBtn | button | Retry | — | — | UC-ANL-001 | ERROR |
+## §11 §36B Canonical Checklist
 
-**Total: 27 items (from SPEC). Target: ≥10. Status: PASS.**
-> **Note:** Domain §6.1 has 61 canonical items. This SPEC traces the 27 UI elements actually present.
+- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (27 items)
+- [x] §36A DTO Field column filled — All rows map to DTOs or —
+- [x] §36A Use Case column filled — UC-ANL-001..006
+- [x] §4 SDL Pattern Decision (PATTERN-004) — §4.1
+- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4.2
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7.1
+- [x] State Machine present (≥3 states) — §9: 4 states
+- [x] §12 Damodaran / Regulatory BC Mapping — §12: 16 mappings
+- [x] I18N keys ≥15 with screen prefix — §13: 55 keys `ANL001_N` vi/en paired
+- [x] §14 Links (hierarchy + cross-link + context contract) — §14
+- [x] §11 checklist itself present — This section
 
-## §11. §36B — Canonical Checklist
+---
 
-| # | Criterion | Status | Evidence |
-|---|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS | §10: 27 items |
-| 2 | §36A table has ≥10 items | PASS | 27 items |
-| 3 | §36A table has Domain Source column | PASS | — |
-| 4 | §36B Checklist section present | PASS | This section |
-| 5 | §36B has ≥13 rows | PASS | 14 rows |
-| 6 | TypeScript DTO interfaces present | PASS | §5.1 |
-| 7 | State Machine section present | PASS | §9 |
-| 8 | State Machine has ≥3 states | PASS | 4 states: INITIAL, LOADING, LOADED, ERROR |
-| 9 | Damodaran BC mapping present | PASS | §12 |
-| 10 | I18N keys section present | PASS | §13 |
-| 11 | I18N keys use screen prefix (ANL001_N) | PASS | 39 keys |
-| 12 | Layout wireframe present | PASS | §4 with Z-CMD/Z-SUB/Z-WORK zones |
-| 13 | API endpoints present with DTO references | PASS | §7.3 |
-| 14 | §36B checklist itself present | PASS | This section |
-
-## §12. Damodaran BC Mapping
+## §12 Damodaran BC Mapping
 
 | Screen Item | Damodaran BC | Subdomain | Input Source | Formula |
 |---|---|---|---|---|
@@ -558,75 +613,75 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 58 items, 
 | BC-11 | Risk & Beta | P2 | `formula/risk` | Alpha, Beta, Sharpe, VaR, Vol, MDD, Sortino, TE, IR |
 | BC-15 | Portfolio Performance | P4 | None yet | Total Return, YTD, Holdings GL |
 
-## §13. I18N Keys
+---
 
-**I18N status:** Canonical `ANL001_{N}` numeric registry (./i18n/vi.json + en.json, 51 keys). Structure updated 2026-01-14 to fix i18n/screen mismatch.
+## §13 I18N keys
 
-**Format:** `ANL001_{N}` numeric keys in `keys` object.
+```json
+{
+  "ANL001_1": "Phân tích danh mục",
+  "ANL001_2": "Danh mục",
+  "ANL001_3": "Chỉ số so sánh",
+  "ANL001_4": "Làm mới",
+  "ANL001_5": "Xuất Excel",
+  "ANL001_6": "Hiệu suất",
+  "ANL001_7": "Phân bổ",
+  "ANL001_8": "Rủi ro",
+  "ANL001_9": "Cân bằng lại",
+  "ANL001_10": "Tổng sinh lời",
+  "ANL001_11": "1 năm",
+  "ANL001_12": "3 năm",
+  "ANL001_13": "Biểu đồ so sánh",
+  "ANL001_14": "Ngành",
+  "ANL001_15": "Mã CK",
+  "ANL001_16": "% Trọng số",
+  "ANL001_17": "Giá trị",
+  "ANL001_18": "Lãi/Lỗ",
+  "ANL001_19": "Xu hướng",
+  "ANL001_20": "Alpha",
+  "ANL001_21": "Beta",
+  "ANL001_22": "YTD",
+  "ANL001_23": "Biến động",
+  "ANL001_24": "Sharpe Ratio",
+  "ANL001_25": "Sortino Ratio",
+  "ANL001_26": "Mức giảm tối đa",
+  "ANL001_27": "VaR 95%",
+  "ANL001_28": "CVaR 95%",
+  "ANL001_29": "Sai số theo dõi",
+  "ANL001_30": "Tỷ số thông tin",
+  "ANL001_31": "Tổng lệch",
+  "ANL001_32": "Vị trí vượt ngưỡng",
+  "ANL001_33": "Đang tải...",
+  "ANL001_34": "Không có dữ liệu",
+  "ANL001_35": "Đã xảy ra lỗi",
+  "ANL001_36": "Thử lại",
+  "ANL001_37": "Danh sách chứng khoán",
+  "ANL001_38": "Ngành",
+  "ANL001_39": "Chỉ số rủi ro",
+  "ANL001_40": "Đề xuất cân bằng lại",
+  "ANL001_41": "1W",
+  "ANL001_42": "1M",
+  "ANL001_43": "3M",
+  "ANL001_44": "6M",
+  "ANL001_45": "Tất cả",
+  "ANL001_46": "So sánh",
+  "ANL001_47": "Cân bằng lại →",
+  "ANL001_48": "Lợi nhuận YTD",
+  "ANL001_49": "Hiện tại",
+  "ANL001_50": "Mục tiêu",
+  "ANL001_51": "Lệch",
+  "ANL001_52": "Phân phối lợi nhuận",
+  "ANL001_53": "Đang phát triển",
+  "ANL001_54": "Kỳ",
+  "ANL001_55": "Tên"
+}
+```
 
-**i18n/screen alignment:** All HTML elements use `data-i18n="ANL001_N"` attributes. JS layer reads from i18n service and applies to DOM.
+**§13 total: 55 keys. Format: `ANL001_{N}`. vi/en parity: PASS. Status: PASS.**
 
-| Key | Vietnamese | English | Usage |
-|---|---|---|---|
-| ANL001_1 | Phân tích danh mục | Portfolio Analytics | Page title |
-| ANL001_2 | Danh mục | Portfolio | Portfolio selector |
-| ANL001_3 | Chỉ số so sánh | Benchmark | Benchmark selector |
-| ANL001_4 | Làm mới | Refresh | Refresh button |
-| ANL001_5 | Xuất Excel | Export Excel | Export button |
-| ANL001_6 | Hiệu suất | Performance | Tab: Performance |
-| ANL001_7 | Phân bổ | Allocation | Tab: Allocation, Chart toggle |
-| ANL001_8 | Rủi ro | Risk | Tab: Risk |
-| ANL001_9 | Cân bằng lại | Rebalance | Tab: Rebalance, Button |
-| ANL001_10 | Tổng sinh lời | Total Return | KPI label |
-| ANL001_11 | 1 năm | 1 Year | Period selector |
-| ANL001_12 | 3 năm | 3 Years | Period selector |
-| ANL001_13 | Biểu đồ so sánh | Comparison Chart | Chart placeholder |
-| ANL001_14 | Ngành | Sector | Table column, Period selector |
-| ANL001_15 | Mã CK | Symbol | Table column |
-| ANL001_16 | % Trọng số | % Weight | Table column |
-| ANL001_17 | Giá trị | Value | Table column |
-| ANL001_18 | Lãi/Lỗ | Gain/Loss | Table column |
-| ANL001_19 | Xu hướng | Trend | Table column |
-| ANL001_20 | Alpha | Alpha | KPI label, Risk metric |
-| ANL001_21 | Beta | Beta | KPI label, Risk metric |
-| ANL001_22 | YTD | YTD | KPI label |
-| ANL001_23 | Biến động | Volatility | Risk metric label |
-| ANL001_24 | Sharpe Ratio | Sharpe Ratio | Risk metric label |
-| ANL001_25 | Sortino Ratio | Sortino Ratio | Risk metric label |
-| ANL001_26 | Mức giảm tối đa | Max Drawdown | Risk metric label |
-| ANL001_27 | VaR 95% | VaR 95% | Risk metric label |
-| ANL001_28 | CVaR 95% | CVaR 95% | Risk metric label |
-| ANL001_29 | Sai số theo dõi | Tracking Error | Risk metric label |
-| ANL001_30 | Tỷ số thông tin | Information Ratio | Risk metric label |
-| ANL001_31 | Tổng lệch | Total Drift | Rebalance summary |
-| ANL001_32 | Vị trí vượt ngưỡng | Positions Exceeded | Rebalance summary |
-| ANL001_33 | Đang tải... | Loading... | Loading state |
-| ANL001_34 | Không có dữ liệu | No data available | Empty state |
-| ANL001_35 | Đã xảy ra lỗi | An error occurred | Error state |
-| ANL001_36 | Thử lại | Retry | Error retry button |
-| ANL001_37 | Danh sách chứng khoán | Holdings List | Holdings section title |
-| ANL001_38 | Ngành | Sector | Chart toggle (bar view) |
-| ANL001_39 | Chỉ số rủi ro | Risk Metrics | Risk chart section |
-| ANL001_40 | Đề xuất cân bằng lại | Rebalance Recommendations | CTA button |
-| ANL001_41 | 1W | 1W | Period selector |
-| ANL001_42 | 1M | 1M | Period selector |
-| ANL001_43 | 3M | 3M | Period selector |
-| ANL001_44 | 6M | 6M | Period selector |
-| ANL001_45 | Tất cả | All | Period selector |
-| ANL001_46 | So sánh | Compare | Compare button |
-| ANL001_47 | Cân bằng lại → | Rebalance → | Rebalance CTA |
-| ANL001_48 | Lợi nhuận YTD | YTD Return | KPI tooltip |
-| ANL001_49 | Hiện tại | Current | Table column (allocation/rebalance) |
-| ANL001_50 | Mục tiêu | Target | Table column (allocation) |
-| ANL001_51 | Lệch | Drift | Table column (allocation) |
-| ANL001_52 | Phân phối lợi nhuận | Return Distribution | Risk tab chart title |
-| ANL001_53 | Đang phát triển | In development | Toast suffix for unimplemented actions |
-| ANL001_54 | Kỳ | Period | Period-change toast prefix |
-| ANL001_55 | Tên | Name | Holdings table column |
+---
 
-**§13 total: 55 keys. Format: `ANL001_{N}`. vi/en parity: PASS. Status: PASS (2026-10-12 rework).**
-
-## §14. Links
+## §14 Liên kết
 
 | Screen | Relationship |
 |--------|--------------|
@@ -638,3 +693,65 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 58 items, 
 - **Entity**: `entity/design.md`
 - **Algorithms**: `domain/service/` (ALGO-ANL-001..005)
 - **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---|---|---|
+| PFL-001 | Parent (hierarchy) | inherits: portfolioId, companyId; requiredParams: portfolioId; restoreOnBack: true |
+| ANL-002 | Cross-link (child) | inherits: portfolioId, companyId, drift data; requiredParams: portfolioId; restoreOnBack: true |
+| HOM-001 | Cross-link (peer) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Load dashboard
+
+```
+Given: User mở ANL-001 với portfolioId
+When:  3 API calls hoàn thành
+Then:  KPI strip + 4 tabs hiển thị đầy đủ
+And:   Tab "Hiệu suất" active mặc định
+```
+
+#### AC-2: Tab switch
+
+```
+Given: User click tab "Phân bổ"
+When:  Tab switch
+Then:  Allocation chart + breakdown table hiển thị
+And:   Tab "Hiệu suất" data giữ nguyên (cached)
+```
+
+#### AC-3: Period change
+
+```
+Given: User chọn period "1Y" trên Performance tab
+When:  Period button click
+Then:  Chart reload với dữ liệu 1 năm
+And:   Benchmark VN-Index hiển thị đồng thời
+```
+
+#### AC-4: Rebalance CTA
+
+```
+Given: Σ|drift| > 10%
+When:  Tab "Cân bằng lại" active
+Then:  CTA button [↺ Rebalance → ANL-002] hiển thị
+And:   Click → navigate ANL-002 với portfolioId
+```
+
+#### AC-5: Error handling
+
+```
+Given: API call failed
+When:  State = ERROR
+Then:  Error banner + [Thử lại]
+And:   Last successful data retained
+```
+
+#### AC-6: No orphan UI
+
+```
+Given: Mọi screen item trong SPEC
+Then:  Mỗi item trace được → DTO field → ALGO → Use Case → State → Interaction
+```

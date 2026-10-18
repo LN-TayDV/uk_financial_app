@@ -2,7 +2,7 @@ import {computed, ref} from 'vue'
 import {currentLang, setLanguage} from '@/composables/useLanguage'
 
 // ============================================================
-// LAYER 1: I18N
+// LAYER 1: I18N - Exact match with SPEC §13 keys
 // ============================================================
 export const i18n = {
     vi: {
@@ -101,45 +101,10 @@ export const i18n = {
         'HOM001_93': '. Biểu đồ sẽ cập nhật theo.',
         'HOM001_94': 'tỷ',
         'HOM001_95': 'HOM001: Ra quyết định + Trung tâm',
-        'HOM001_96': 'Tổng tài sản',
-        'HOM001_97': '↑ 5.2% so với tháng trước',
-        'HOM001_98': 'Lợi nhuận tháng',
-        'HOM001_99': '↑ 3.1% so với mục tiêu',
-        'HOM001_100': 'Mức độ rủi ro',
-        'HOM001_101': 'Trung bình',
-        'HOM001_102': '↔ ổn định',
-        'HOM001_103': 'Dòng tiền netto',
-        'HOM001_104': '↑ 8.7% Q/Q',
         'HOM001_105': 'Đặt mục tiêu mới',
         'HOM001_106': 'Công nợ phải thu đã được thu hồi',
         'HOM001_107': 'Đã thu hồi 85% công nợ quá hạn từ khách hàng ABC',
-        'HOM001_108': 'Hành động nhanh',
-        'HOM001_109': 'Phân tích danh mục',
-        'HOM001_110': 'Đánh giá hiệu suất và rủi ro danh mục đầu tư',
-        'HOM001_111': 'Bắt đầu phân tích',
-        'HOM001_112': 'Dự báo dòng tiền',
-        'HOM001_113': 'Dự báo 13 tuần với các kịch bản khác nhau',
-        'HOM001_114': 'Tạo dự báo',
-        'HOM001_115': 'Quản lý rủi ro',
-        'HOM001_116': 'Giám sát và kiểm soát rủi ro tài chính',
-        'HOM001_117': 'Hoạt động gần đây',
-        'HOM001_118': 'Xem tất cả',
-        'HOM001_119': 'Đã cập nhật danh mục đầu tư "CSSB-001"',
-        'HOM001_120': 'Thêm 500 triệu VND vào quỹ trái phiếu chính phủ',
-        'HOM001_121': 'Đã tạo dự báo dòng tiền mới',
-        'HOM001_122': 'Dự báo 13 tuần với kịch bản trung bình',
-        'HOM001_123': 'Đã nhận cảnh báo rủi ro tỷ giá',
-        'HOM001_124': 'Tỷ giá USD/VND biến động tăng hơn 0.5%',
-        'HOM001_125': 'Khách chưa trả tiền',
-        'HOM001_126': 'Trung bình 25 ngày để thu, cao hơn mục tiêu 20 ngày',
-        'HOM001_127': 'Công nợ cần trả trong 7 ngày',
-        'HOM001_128': 'Chiếm 89% ngân sách, trong phạm vi an toàn',
-        'HOM001_129': 'Khả năng trả nợ',
-        'HOM001_130': 'Tỷ lệ 2.1x',
-        'HOM001_131': 'Vòng quay tiền',
-        'HOM001_132': '45 ngày',
-        'HOM001_133': 'Dòng bảo đảm vay',
-        'HOM001_134': '1.8x',
+        'HOM001_108': 'Đăng xuất',
     },
     en: {
         'HOM001_1': 'Financial Decision Center',
@@ -237,50 +202,13 @@ export const i18n = {
         'HOM001_93': '. Chart will update.',
         'HOM001_94': 'B',
         'HOM001_95': 'HOM001: Decision + Hub',
-        'HOM001_96': 'Total Assets',
-        'HOM001_97': '↑ 5.2% vs last month',
-        'HOM001_98': 'Monthly Profit',
-        'HOM001_99': '↑ 3.1% vs target',
-        'HOM001_100': 'Risk Level',
-        'HOM001_101': 'Medium',
-        'HOM001_102': '↔ stable',
-        'HOM001_103': 'Net Cash Flow',
-        'HOM001_104': '↑ 8.7% Q/Q',
         'HOM001_105': 'Set New Target',
         'HOM001_106': 'Accounts Receivable Collected',
         'HOM001_107': 'Recovered 85% of overdue receivables from ABC customer',
-        'HOM001_108': 'Quick Actions',
-        'HOM001_109': 'Portfolio Analysis',
-        'HOM001_110': 'Evaluate portfolio performance and risk',
-        'HOM001_111': 'Start Analysis',
-        'HOM001_112': 'Cash Flow Forecast',
-        'HOM001_113': '13-week forecast with various scenarios',
-        'HOM001_114': 'Create Forecast',
-        'HOM001_115': 'Risk Management',
-        'HOM001_116': 'Monitor and control financial risk',
-        'HOM001_117': 'Recent Activity',
-        'HOM001_118': 'View All',
-        'HOM001_119': 'Updated investment portfolio "CSSB-001"',
-        'HOM001_120': 'Added 500 million VND to government bond fund',
-        'HOM001_121': 'Created new cash flow forecast',
-        'HOM001_122': '13-week forecast with baseline scenario',
-        'HOM001_123': 'Received FX rate risk alert',
-        'HOM001_124': 'USD/VND rate fluctuated beyond 0.5%',
-        'HOM001_125': 'Unpaid Customers',
-        'HOM001_126': 'Average 25 days to collect, 5 days above target',
-        'HOM001_127': 'Payables Due in 7 Days',
-        'HOM001_128': '89% of budget, within safe range',
-        'HOM001_129': 'Debt Service Ability',
-        'HOM001_130': '2.1x',
-        'HOM001_131': 'Cash Conversion Cycle',
-        'HOM001_132': '45 days',
-        'HOM001_133': 'Debt Service Coverage',
-        'HOM001_134': '1.8x',
+        'HOM001_108': 'Logout',
     }
 }
 
-// Use shared language store so that changes in AppHeader propagate to screens
-// currentLang is imported from useLanguage at the top of this file
 const langMap = computed(() => {
     const lang = currentLang.value
     const langData = i18n[lang]
@@ -292,17 +220,17 @@ export function t(key: string): string {
 }
 
 export function setLang(lang: 'vi' | 'en') {
-    // Delegate to shared language store (singleton in useLanguage.ts).
     setLanguage(lang)
 }
 
 // ============================================================
-// LAYER 2: STATE
+// LAYER 2: STATE & DATA MODELS
 // ============================================================
 export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
 export const toastMessage = ref('')
 export const toastType = ref<'success' | 'error'>('success')
 export const showToast = ref(false)
+export const showUserMenu = ref(false)
 
 export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
     toastMessage.value = msg
@@ -313,173 +241,250 @@ export function showToastMsg(msg: string, type: 'success' | 'error' = 'success')
     }, 3000)
 }
 
-// Mock data for the home screen
-export interface KpiMetric {
+export function dismissToast() {
+    showToast.value = false
+}
+
+export function openUserMenu() {
+    showUserMenu.value = true
+}
+
+export function closeUserMenu() {
+    showUserMenu.value = false
+}
+
+// Company & Period
+export const companyDisplay = ref('ABC')
+export const userInitials = ref('NVA')
+
+export const availablePeriods = ref([
+    {id: '2025-Q4', label: '2025-Q4'},
+    {id: '2026-Q1', label: '2026-Q1'},
+    {id: '2026-Q2', label: '2026-Q2'},
+    {id: '2026-Q3', label: '2026-Q3', isCurrent: true},
+    {id: '2026-Q4', label: '2026-Q4 (dự báo)'},
+])
+
+export const selectedPeriod = ref('2026-Q3')
+
+export const certification = ref({
+    status: 'certified',
+    certDate: '22/09/2026'
+})
+
+// Cash Shortfall (PRIMARY CTA)
+export const cashShortfall = ref({
+    shortfallAmount: '2,3',
+    breachDate: '25/08/2026',
+    scenario: 'Đã khóa v2',
+    cfLocked: true
+})
+
+// KPI Cards (6 cards per SPEC)
+export interface KpiCard {
     id: string
     labelKey: string
     value: string
-    icon: string
+    detailKey?: string
     footerKey?: string
+    variant: 'primary' | 'success' | 'warning' | 'info' | 'danger' | 'neutral'
     valueClass?: string
+    iconClass: string
+    iconPath: string
 }
 
-export const kpiMetrics = ref<KpiMetric[]>([
+export const kpiCards = ref<KpiCard[]>([
     {
-        id: '1',
-        labelKey: 'HOM001_96',
-        value: '1,250,000,000 VND',
-        icon: '◫',
-        footerKey: 'HOM001_97',
-        valueClass: 'kpi-value'
+        id: 'cash',
+        labelKey: 'HOM001_19',
+        value: '154,23 tỷ',
+        detailKey: 'HOM001_22',
+        footerKey: 'HOM001_20',
+        variant: 'success',
+        valueClass: 'kpi-value--success',
+        iconClass: 'kpi-icon--success',
+        iconPath: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.759 1.077M9 20a9 9 0 1118 0 9 9 0 01-18 0z'
     },
     {
-        id: '2',
-        labelKey: 'HOM001_98',
-        value: '+12.5%',
-        icon: '◷',
-        footerKey: 'HOM001_99',
-        valueClass: 'kpi-value--success'
+        id: 'ar-overdue',
+        labelKey: 'HOM001_23',
+        value: '89,5 tỷ',
+        detailKey: 'HOM001_26',
+        footerKey: 'HOM001_27',
+        variant: 'warning',
+        valueClass: 'kpi-value--warning',
+        iconClass: 'kpi-icon--warning',
+        iconPath: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4'
     },
     {
-        id: '3',
-        labelKey: 'HOM001_100',
-        value: 'Trung bình',
-        icon: '⚠',
-        footerKey: 'HOM001_102',
-        valueClass: 'kpi-value--warning'
+        id: 'ap-due-7d',
+        labelKey: 'HOM001_28',
+        value: '12,3 tỷ',
+        detailKey: 'HOM001_30',
+        variant: 'info',
+        valueClass: 'kpi-value--info',
+        iconClass: 'kpi-icon--info',
+        iconPath: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.759 1.077M9 20a9 9 0 1118 0 9 9 0 01-18 0z'
     },
     {
-        id: '4',
-        labelKey: 'HOM001_103',
-        value: '85,000,000 VND',
-        icon: '💰',
-        footerKey: 'HOM001_104',
-        valueClass: 'kpi-value'
+        id: 'icr',
+        labelKey: 'HOM001_31',
+        value: '2,1x',
+        detailKey: 'HOM001_32',
+        variant: 'primary',
+        valueClass: 'kpi-value--primary',
+        iconClass: 'kpi-icon--primary',
+        iconPath: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'
+    },
+    {
+        id: 'ccc',
+        labelKey: 'HOM001_33',
+        value: '45',
+        detailKey: 'HOM001_35',
+        variant: 'neutral',
+        iconClass: 'kpi-icon--neutral',
+        iconPath: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
+    },
+    {
+        id: 'dscr',
+        labelKey: 'HOM001_36',
+        value: '1,8x',
+        detailKey: 'HOM001_40',
+        footerKey: 'HOM001_37',
+        variant: 'warning',
+        valueClass: 'kpi-value--warning',
+        iconClass: 'kpi-icon--warning',
+        iconPath: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'
     }
 ])
 
+// Mini 12M Table Data
+export interface QuarterlyMetric {
+    period: string
+    roePercentage: number
+    dsoDays: number
+    cccDays: number
+    cashAmount: number
+    isCurrent: boolean
+    isForecast?: boolean
+}
+
+export const quarterlyMetrics = ref<QuarterlyMetric[]>([
+    {period: '2025-Q4', roePercentage: 12.5, dsoDays: 22, cccDays: 45, cashAmount: 145.3, isCurrent: false},
+    {period: '2026-Q1', roePercentage: 13.1, dsoDays: 20, cccDays: 42, cashAmount: 152.1, isCurrent: false},
+    {period: '2026-Q2', roePercentage: 12.8, dsoDays: 21, cccDays: 44, cashAmount: 148.7, isCurrent: false},
+    {period: '2026-Q3', roePercentage: 13.3, dsoDays: 19, cccDays: 41, cashAmount: 154.23, isCurrent: true},
+    {period: '2026-Q4', roePercentage: 14.0, dsoDays: 18, cccDays: 39, cashAmount: 160.5, isCurrent: false, isForecast: true}
+])
+
+// Decision Alerts (RIGHT PANE - PRIMARY)
 export interface AlertItem {
     id: string
-    type: 'warning' | 'success' | 'info'
+    severity: 'critical' | 'warn' | 'info'
     titleKey: string
     messageKey: string
     sourceKey?: string
-    actions: { labelKey: string; variant: 'primary' | 'secondary'; nav?: string }[]
+    actionKey: string
+    targetScreen: string
 }
 
 export const alerts = ref<AlertItem[]>([
     {
-        id: '1',
-        type: 'warning',
+        id: 'cash-shortfall',
+        severity: 'critical',
         titleKey: 'HOM001_62',
         messageKey: 'HOM001_63',
         sourceKey: 'HOM001_64',
-        actions: [{labelKey: 'HOM001_69', variant: 'secondary'}, {
-            labelKey: 'HOM001_105',
-            variant: 'primary',
-            nav: '/view/cfn/002/a'
-        }]
+        actionKey: 'HOM001_69',
+        targetScreen: '/view/cas/002/a'
     },
     {
-        id: '2',
-        type: 'success',
-        titleKey: 'HOM001_106',
-        messageKey: 'HOM001_107',
-        actions: [{labelKey: 'HOM001_70', variant: 'primary'}]
+        id: 'covenant-headroom',
+        severity: 'warn',
+        titleKey: 'HOM001_65',
+        messageKey: 'HOM001_66',
+        actionKey: 'HOM001_70',
+        targetScreen: '/view/cfn/002/a'
     }
 ])
 
-export interface QuickAction {
+// Shortcuts Strip (Z-AUX)
+export interface ShortcutItem {
     id: string
     icon: string
-    titleKey: string
-    descKey: string
-    buttonLabelKey: string
-    buttonVariant: 'primary' | 'success' | 'warning'
-    navPath: string
+    labelKey: string
+    targetScreen: string
 }
 
-export const quickActions = ref<QuickAction[]>([
-    {
-        id: '1',
-        icon: '📊',
-        titleKey: 'HOM001_109',
-        descKey: 'HOM001_110',
-        buttonLabelKey: 'HOM001_111',
-        buttonVariant: 'primary',
-        navPath: '/view/anl/001/a'
-    },
-    {
-        id: '2',
-        icon: '📈',
-        titleKey: 'HOM001_112',
-        descKey: 'HOM001_113',
-        buttonLabelKey: 'HOM001_114',
-        buttonVariant: 'success',
-        navPath: '/view/cas/002/a'
-    },
-    {
-        id: '3',
-        icon: '⚠',
-        titleKey: 'HOM001_115',
-        descKey: 'HOM001_116',
-        buttonLabelKey: 'HOM001_115',
-        buttonVariant: 'warning',
-        navPath: '/view/anl/002/a'
-    }
+export const shortcuts = ref<ShortcutItem[]>([
+    {id: 'cf001', icon: '💰', labelKey: 'HOM001_75', targetScreen: '/view/cf/001/a'},
+    {id: 'cf002', icon: '📈', labelKey: 'HOM001_112', targetScreen: '/view/cf/002/a'},
+    {id: 'cfo001', icon: '🔍', labelKey: 'HOM001_72', targetScreen: '/view/cfo/001/a'},
+    {id: 'cfo002', icon: '📊', labelKey: 'HOM001_115', targetScreen: '/view/cfo/002/a'},
+    {id: 'tsx001', icon: '📊', labelKey: 'HOM001_73', targetScreen: '/view/tsx/001/a'},
+    {id: 'frm001', icon: 'ƒ', labelKey: 'HOM001_74', targetScreen: '/view/frm/001/a'},
+    {id: 'dat001', icon: '📁', labelKey: 'HOM001_77', targetScreen: '/view/dat/001/a'},
+    {id: 'gov001', icon: '⚙', labelKey: 'HOM001_78', targetScreen: '/view/gov/001/a'}
 ])
 
-export interface ActivityItem {
-    id: string
-    time: string
-    icon: string
-    iconBg: string
-    iconColor: string
-    titleKey: string
-    descKey: string
+// Chart Data (Portfolio vs Benchmark)
+export const portfolioPoints = computed(() => {
+    // Points for: 2025-Q4, 2026-Q1, 2026-Q2, 2026-Q3, 2026-Q4
+    // Cash: 145.3, 152.1, 148.7, 154.23, 160.5 (billion)
+    // Chart: 400x200, Y inverted (0=top), max ~170, min ~140
+    // Y = 200 - ((value - 140) / 30 * 200)
+    const values = [145.3, 152.1, 148.7, 154.23, 160.5]
+    return values.map((v, i) => {
+        const x = 25 + i * 75
+        const y = 200 - ((v - 140) / 30 * 180)
+        return `${x},${y}`
+    }).join(' ')
+})
+
+export const benchmarkPoints = computed(() => {
+    // Benchmark target: 150, 155, 160, 165, 170
+    const values = [150, 155, 160, 165, 170]
+    return values.map((v, i) => {
+        const x = 25 + i * 75
+        const y = 200 - ((v - 140) / 30 * 180)
+        return `${x},${y}`
+    }).join(' ')
+})
+
+// Format helpers
+export function formatCashAmount(value: number): string {
+    if (value >= 1000) {
+        return `${(value / 1000).toFixed(2)} T`
+    }
+    return `${value.toFixed(1)} B`
 }
 
-export const recentActivities = ref<ActivityItem[]>([
-    {
-        id: '1',
-        time: '10:30',
-        icon: '📊',
-        iconBg: 'var(--primary-bg)',
-        iconColor: 'var(--primary)',
-        titleKey: 'HOM001_119',
-        descKey: 'HOM001_120'
-    },
-    {
-        id: '2',
-        time: '09:15',
-        icon: '📈',
-        iconBg: 'var(--success-bg)',
-        iconColor: 'var(--success)',
-        titleKey: 'HOM001_121',
-        descKey: 'HOM001_122'
-    },
-    {
-        id: '3',
-        time: '08:45',
-        icon: '⚠',
-        iconBg: 'var(--warning-bg)',
-        iconColor: 'var(--warning)',
-        titleKey: 'HOM001_123',
-        descKey: 'HOM001_124'
+export function navigateTo(path: string) {
+    const router = (window as any).__VUE_ROUTER__
+    if (router) {
+        router.push(path)
+    } else {
+        // Fallback for prototype
+        console.log('Navigate to:', path)
     }
-])
+}
 
+export function navigateToCf002() {
+    navigateTo('/view/cas/002/a')
+}
+
+// Load Data
 export async function loadData() {
     screenState.value = 'LOADING'
-    await new Promise(r => setTimeout(r, 300))
+    await new Promise(r => setTimeout(r, 500))
     screenState.value = 'LOADED'
 }
 
-export function dismissAlert(alertId: string) {
-    const idx = alerts.value.findIndex(a => a.id === alertId)
-    if (idx !== -1) alerts.value.splice(idx, 1)
-    if (alerts.value.length === 0) {
-        showToastMsg(t('HOM001_80'), 'success')
-    }
+export function onPeriodChange() {
+    loadData()
 }
 
+// Period change handler
+watch(selectedPeriod, () => {
+    loadData()
+}, {immediate: false})

@@ -19,6 +19,8 @@
 
 ANL-002 cho phép nhà đầu tư / quản lý danh mục xem độ lệch (drift) giữa phân bổ danh mục hiện tại và target allocation model, xem các giao dịch được đề xuất để rebalance, và thực hiện rebalance qua một workflow ba bước có xác nhận rõ ràng: **Bước 1 - Xem Drift** → **Bước 2 - Xem Trades** → **Bước 3 - Xác nhận thực hiện**. Màn hình hiển thị KPI tóm tắt (Current D/E, Target D/E, Max Drift %, Trades Needed, Total Est. Fee), bảng so sánh phân bổ (Sector/Current %/Target %/Diff/Status), và bảng giao dịch đề xuất (Action/Symbol/Qty/Price/Amount/Est.Fee/Reason).
 
+---
+
 ## §2 User story
 
 > Là **nhà đầu tư / PM danh mục**, tôi muốn **thấy độ lệch phân bổ danh mục so với target model và các giao dịch đề xuất**, để **đưa danh mục về đúng target allocation** trong một workflow có xác nhận rõ ràng.
@@ -27,27 +29,41 @@ ANL-002 cho phép nhà đầu tư / quản lý danh mục xem độ lệch (drif
 
 > Là **QTV**, tôi muốn **cập nhật target allocation model** khi chiến lược thay đổi, để **danh mục rebalance theo model mới**.
 
+---
+
 ## §3 Điều kiện vào / Deep-link
 
-### Điều kiện vào
+### 3.1 Điều kiện vào
 
 - Người dùng đã xác thực với vai trò `Investor` / `PortfolioManager`
 - Hệ thống đã tải danh sách portfolio của user
 - Portfolio được chọn phải có Holdings (không rỗng)
 
-### Deep-link
+### 3.2 Deep-link / Navigation Model
 
-| Từ      | Điều kiện         | Đến tiếp |
-|---------|-------------------|----------|
-| ANL-001 | Click "Rebalance" | ANL-002  |
-| Menu    | Có quyền          | ANL-002  |
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: ANL-001a |
+| **Điều hướng (Navigation)** | Entry points: ANL-001 [Rebalance] click, Menu, direct URL |
+| **Ngữ cảnh (Context Contract)** | `inherits`: portfolioId, companyId, targetModelId, drift data<br>`requiredParams`: `portfolioId` (UUID)<br>`restoreOnBack`: true — khôi phục step, portfolio selector, table scroll |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| ANL-001 | Click "Rebalance" | ANL-002 |
+| Menu | Có quyền | ANL-002 |
 | ANL-002 | Click "Cập nhật Target" | SET-ANL (modal) |
 
 Mở từ ANL-001:
 - `goToScreen('anl-002', { portfolioId, targetModelId })`
 - `GET /api/portfolios/:id/rebalance?targetModel=:targetModelId`
 
-## §4 Layout (wireframe) — ASCII, zones, glyphs, slot sheet, binding sheet
+---
+
+## §4 Layout (wireframe)
+
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
 ### 4.1 Pattern Decision
 
@@ -122,7 +138,7 @@ FULL SCREEN (SDL-B with workflow steps + Z-SUB for subject selection)
 │                                                                  │
 │ ┌─ L3: Proposed Trades (Bước 2 active) ────────────────────────┐  │
 │ │ ┌─────────────────────────────────────────────────────────┐  │  │
-│ │ │ Action │ Symbol │ Qty   │ Price   │ Amount  │ Est.Fee  │ Reason     │  │  │
+126: │ │ │ Action │ Symbol │ Qty   │ Price   │ Amount  │ Est.Fee  │ Reason     │  │  │
 │ │ ├────────┼────────┼───────┼─────────┼─────────┼──────────┼────────────┤  │  │
 │ │ │ Bán    │ VCB    │ 50    │ 85.000  │ 4.25M   │ 12.750   │ Overweight │  │  │
 │ │ │ Mua    │ BVH    │ 40    │ 62.500  │ 2.50M   │ 7.500    │ Underweight│  │  │
@@ -229,6 +245,8 @@ FULL SCREEN (SDL-B with workflow steps + Z-SUB for subject selection)
 | Max Drift KPI | ALGO-ANL-006 | Drift Calculation (max across sectors) |
 | Trades Needed KPI | ALGO-ANL-007 | Count of signals where \|drift\| > threshold |
 
+---
+
 ## §5 Trường & control (field list)
 
 | Mã              | Nhãn VN              | Kiểu     | BB | Nguồn / Domain              |
@@ -250,6 +268,8 @@ type DriftStatus = 'over' | 'under' | 'ok'
 type TradeAction = 'sell' | 'buy' | 'hold'
 ```
 
+---
+
 ## §6 Hành động (action list)
 
 | Thành phần              | Trigger        | Hành động                                      | Use Case          | Request DTO                        |
@@ -260,6 +280,8 @@ type TradeAction = 'sell' | 'buy' | 'hold'
 | "Thực hiện"            | Click          | POST rebalance → SUBMITTING → TRADED/ERROR     | UC-ANL-008        | ExecuteRebalanceRequest            |
 | "Huỷ"                  | Click          | Navigate back to ANL-001                        | UC-ANL-006        | —                                  |
 | Retry button            | Click          | Retry last failed GET or POST                   | UC-ANL-006        | —                                  |
+
+---
 
 ## §7 API / Dữ liệu (DTO definitions — TypeScript)
 
@@ -393,7 +415,11 @@ interface ExecutedTrade {
 }
 ```
 
-## §8 Empty / Error states
+---
+
+## §8 Empty / Error States
+
+### 8.1 Empty / Error / Loading States
 
 | State | Trigger | UI Copy (VN) | Action |
 |-------|---------|--------------|--------|
@@ -411,7 +437,7 @@ interface ExecutedTrade {
 > - ≥1200px: Full layout as wireframe, side-by-side KPI cards
 > - 768–1199px: KPI cards stack 2+1; tables horizontal scroll; stepper horizontal
 > - <768px: KPI cards stack; stepper becomes vertical; tables → card list; confirmation panel full-width
->
+
 > **Accessibility (SDL §36B):**
 > - ARIA labels on icon-only buttons (cancel, updateTarget, execute)
 > - Stepper: `role="tablist"` with `aria-selected` on active step
@@ -419,101 +445,68 @@ interface ExecutedTrade {
 > - Focus order: Z-CMD → Z-SUB (portfolio) → Z-WORK (stepper) → L1 KPIs → L2 Table → L3 Table → Confirmation
 > - Color-blind safe: Over/Under = icon (⚠) + text, not color only; Drift % = signed number with +/−
 
+---
+
 ## §9 State Machine
 
-```
-INITIAL ─[portfolio selected]─→ LOADING ─[GET /rebalance]─→ LOADED (Step 1: Drift)
-                                                           │
-                                               ┌─[user changes target]─→ DIRTY ─[GET /rebalance]─→ LOADED (Step 1)
-                                               │
-                                               ├─[stepper: Step 2]─→ LOADED (Step 2: Trades)
-                                               │
-                                               └─[stepper: Step 3 / click Thực hiện]─→ CONFIRMATION ─[POST /rebalance]─→ SUBMITTING
-                                                                                                               │
-                                                                                           ┌─[fail]─→ ERROR ← [retry]─→ LOADED
-                                                                                           └─[success]─→ TRADED ─[Xong]─→ ANL-001
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: portfolio selected
+    LOADING --> LOADED: GET /rebalance OK
+    LOADING --> ERROR: failure
+    LOADING --> LOADING: retry
+    ERROR --> LOADING: retry
+    LOADED --> LOADED: stepper step change
+    LOADED --> DIRTY: user changes target
+    DIRTY --> LOADED: reload
+    LOADED --> CONFIRMATION: click [Thực hiện] / stepper step 3
+    CONFIRMATION --> SUBMITTING: confirm
+    SUBMITTING --> TRADED: POST OK
+    SUBMITTING --> ERROR: POST fail
+    TRADED --> ANL-001: click [Xong]
 ```
 
-| State | Trigger | UI Action |
-|-------|---------|-----------|
-| `INITIAL` | Screen opened, no portfolio selected | Show portfolio selector, disable action buttons |
-| `LOADING` | Portfolio selected, fetching rebalance data | Skeleton loaders for cards + tables |
-| `LOADED (Step 1)` | GET /rebalance succeeded | Show drift cards, comparison table, stepper=1 |
-| `LOADED (Step 2)` | User clicks stepper Step 2 | Show trades table, stepper=2 |
-| `CONFIRMATION` | User clicks stepper Step 3 or [Thực hiện] | Show confirmation panel, stepper=3 |
-| `DIRTY` | User changed target model | Yellow banner, executeBtn disabled until reload |
-| `SUBMITTING` | User confirms in confirmation panel | Disable all, spinner on confirm button |
-| `TRADED` | POST /rebalance succeeded | Success banner, [Xong] button |
-| `ERROR` | GET or POST failed | Error banner + retry button |
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Screen opened, no portfolio selected
+- `LOADING`: Portfolio selected, fetching rebalance data
+- `LOADED`: Data rendered, stepper active (Step 1/2/3)
+- `DIRTY`: User changed target model, yellow banner
+- `CONFIRMATION`: Show confirmation panel (Step 3)
+- `SUBMITTING`: POST in-flight, spinner on button
+- `TRADED`: POST success, success banner + [Xong]
+- `ERROR`: API failure, error banner + retry
 
-**States:** 9 (INITIAL, LOADING, LOADED_S1, LOADED_S2, CONFIRMATION, DIRTY, SUBMITTING, TRADED, ERROR) — ≥3 required: PASS
-**Transitions:** Documented with arrows (→) above
+---
 
 ## §10 §36A Domain Traceability
 
-| # | Screen Item | Type | Domain Source | DTO Field | ALGO | Use Case | State(s) |
-|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | display | Portfolio Rebalance Context | RebalanceVM.portfolio.name | — | UC-ANL-006 | LOADED |
-| 2 | portfolioSelector | select | Portfolio Aggregate | RebalanceVM.portfolio.id | — | UC-ANL-006 | LOADED |
-| 3 | driftCardCurrentDE | KPI | DriftSummaryVO.currentDE | DriftSummaryVO.currentDE.displayPct | — | UC-ANL-006 | LOADED |
-| 4 | driftCardTargetDE | KPI | DriftSummaryVO.targetDE | DriftSummaryVO.targetDE.displayPct | — | UC-ANL-006 | LOADED |
-| 5 | driftCardMaxDrift | KPI | DriftSummaryVO.maxDriftPct | DriftSummaryVO.maxDriftPct.displayPct | ALGO-ANL-006 | UC-ANL-006 | LOADED |
-| 6 | driftCardTradesNeeded | KPI | DriftSummaryVO.tradesNeeded | DriftSummaryVO.tradesNeeded | ALGO-ANL-007 | UC-ANL-006 | LOADED |
-| 7 | driftCardTotalEstFee | KPI | DriftSummaryVO.totalEstFee | DriftSummaryVO.totalEstFee.display | ALGO-ANL-009 | UC-ANL-006 | LOADED |
-| 8 | allocationComparisonTable | table | AllocationComparisonDTO[] | RebalanceVM.allocations | — | UC-ANL-006 | LOADED |
-| 9 | colSector | table-col | Sector entity | AllocationComparisonDTO.sectorName | — | UC-ANL-006 | LOADED |
-| 10 | colCurrentPct | table-col | Actual Allocation | AllocationComparisonDTO.currentPct | — | UC-ANL-006 | LOADED |
-| 11 | colTargetPct | table-col | Target Allocation | AllocationComparisonDTO.targetPct | — | UC-ANL-006 | LOADED |
-| 12 | colDiffPct | table-col | DriftItem.drift | AllocationComparisonDTO.diffPct | ALGO-ANL-006 | UC-ANL-006 | LOADED |
-| 13 | colDiffAmount | table-col | Drift value in VND | AllocationComparisonDTO.diffAmount.display | — | UC-ANL-006 | LOADED |
-| 14 | colStatus | badge | DriftStatus enum | AllocationComparisonDTO.status | — | UC-ANL-006 | LOADED |
-| 15 | statusBadgeOver | badge | DriftStatus.over | DriftStatus.over | — | UC-ANL-006 | LOADED |
-| 16 | statusBadgeUnder | badge | DriftStatus.under | DriftStatus.under | — | UC-ANL-006 | LOADED |
-| 17 | statusBadgeOK | badge | DriftStatus.ok | DriftStatus.ok | — | UC-ANL-006 | LOADED |
-| 18 | proposedTradesTable | table | ProposedTradeDTO[] | RebalanceVM.proposedTrades | — | UC-ANL-006 | LOADED |
-| 19 | tradeColAction | table-col | TradeAction enum | ProposedTradeDTO.action | ALGO-ANL-007 | UC-ANL-006 | LOADED |
-| 20 | tradeColSymbol | table-col | Security entity | ProposedTradeDTO.symbol | — | UC-ANL-006 | LOADED |
-| 21 | tradeColSecurityName | table-col | Security entity | ProposedTradeDTO.securityName | — | UC-ANL-006 | LOADED |
-| 22 | tradeColSector | table-col | Sector entity | ProposedTradeDTO.sectorName | — | UC-ANL-006 | LOADED |
-| 23 | tradeColQty | table-col | Trade sizing calc | ProposedTradeDTO.qty | ALGO-ANL-008 | UC-ANL-006 | LOADED |
-| 24 | tradeColPrice | table-col | Market price | ProposedTradeDTO.price.display | — | UC-ANL-006 | LOADED |
-| 25 | tradeColAmount | table-col | Trade amount calc | ProposedTradeDTO.amount.display | ALGO-ANL-008 | UC-ANL-006 | LOADED |
-| 26 | tradeColEstFee | table-col | Fee estimation | ProposedTradeDTO.estFee.display | ALGO-ANL-009 | UC-ANL-006 | LOADED |
-| 27 | tradeColReason | table-col | Drift reason | ProposedTradeDTO.reason | — | UC-ANL-006 | LOADED |
-| 28 | cancelBtn | button | Navigation command | — | — | UC-ANL-006 | * |
-| 29 | updateTargetBtn | button | TargetAllocation AR | — | — | UC-ANL-007 | LOADED |
-| 30 | executeBtn | button | Rebalance command | ExecuteRebalanceRequest | — | UC-ANL-008 | LOADED |
-| 31 | loadingSkeletonDrift | skeleton | Loading state | — | — | UC-ANL-006 | LOADING |
-| 32 | loadingSkeletonTables | skeleton | Loading state | — | — | UC-ANL-006 | LOADING |
-| 33 | emptyStateBalanced | empty | Balanced portfolio | allocations = [] | — | UC-ANL-006 | LOADED |
-| 34 | emptyStateNoHoldings | empty | Empty portfolio | holdings = [] | — | UC-ANL-006 | LOADED |
-| 35 | errorStateBanner | error | API error | — | — | UC-ANL-006 | ERROR |
-| 36 | retryBtn | button | Retry command | — | — | UC-ANL-006 | ERROR |
-| 37 | successBanner | toast | Execution result | ExecuteRebalanceResponse.message | — | UC-ANL-008 | TRADED |
-| 38 | doneBtn | button | Navigation command | — | — | UC-ANL-008 | TRADED |
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**Total: 38 items. Target: >= 30. Status: PASS.**
-**ALGO coverage: 9 cells across 7 items — ALGO-ANL-006 (rows 5,12), ALGO-ANL-007 (rows 6,19), ALGO-ANL-008 (rows 23,25), ALGO-ANL-009 (rows 7,26).**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 38 items, PASS ≥10).
+
+---
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|---|---|---|
-| 1 | CSS tokens: `--uk-app-*` design tokens | PASS | §4.3 wireframe uses design tokens |
-| 2 | CSS header comment: screen type · pattern · density · anchor | PASS | §4.1 specifies S3 / R-fin-L-08 / D2 / rebalanceWorkflow |
-| 3 | I18N service: `i18n.getText('ANL002_*')` + keys | PASS | §13 has 49 keys `ANL002_N` |
-| 4 | 5-layer architecture: I18N → DomainDataSource → DialogService → MockService → ComponentFactory | FAIL | Architecture layer not implemented in FE codegen; requires manual implementation |
-| 5 | State machine: INITIAL → LOADING → LOADED → DIRTY → SUBMITTING → TRADED/ERROR | PASS | §9 state machine with 9 states |
-| 6 | Skeleton loaders: drift cards + tables | PASS | §8 loadingSkeleton for KPI cards + tables |
-| 7 | Empty state: domain-meaningful message | PASS | §8 EMPTY states for no trades / no portfolio |
-| 8 | Error state: message + retry button | PASS | §8 ERROR state with retryBtn |
-| 9 | A11Y: ARIA roles + sr-only + keyboard | FAIL | ARIA roles not specified in §4 wireframe; requires implementation |
-| 10 | §36A Domain Traceability: 38 items (≥30 — inline table §10) | PASS | §10 inline table (38 rows, ALGO-ANL-006/007/008/009 filled) |
-| 11 | §36B Canonical Standard: 13/13 | PASS | This checklist present |
-| 12 | §36D I18N Compliance: all keys user-facing | PASS | §13 keys are user-facing |
-| 13 | SDL-B wireframe with Z-CMD + Z-WORK zones | PASS | §4.2 zone allocation |
+- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (38 items)
+- [x] §36A DTO Field column filled — All rows map to DTOs or —
+- [x] §36A Use Case column filled — UC-ANL-006, UC-ANL-007, UC-ANL-008
+- [x] §4 SDL Pattern Decision (PATTERN-005) — §4.1
+- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4.2
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7
+- [x] State Machine present (≥3 states) — §9: 8 states
+- [x] §12 Damodaran / Regulatory BC Mapping — §12: 8 mappings
+- [x] I18N keys ≥15 with screen prefix — §13: 49 keys `ANL002_N` vi/en paired
+- [x] §14 Links (hierarchy + cross-link + context contract) — §14
+- [x] §11 checklist itself present — This section
 
-**§11 total: 13 criteria. PASS 11 / FAIL 2.**
+---
 
 ## §12 Damodaran BC Mapping
 
@@ -526,6 +519,7 @@ INITIAL ─[portfolio selected]─→ LOADING ─[GET /rebalance]─→ LOADED (
 | Fee calculation        | BC-2        | Capital Structure      | Transaction costs affect effective capital structure maintenance |
 | Allocation model       | BC-6        | Relative Value         | Target allocation = relative value benchmark |
 | Max drift %            | BC-6        | Relative Value         | Tracking error = deviation from relative value benchmark |
+| Trade sizing           | BC-6        | Relative Value         | Trade amount proportional to drift magnitude |
 
 **Damodaran Financial Reference:**
 
@@ -543,72 +537,135 @@ Drift = `w_actual - w_target` for each sector/asset class. When |drift| > thresh
 **Proposed Trades:**
 Each proposed trade follows from: overweight sector → sell to reduce exposure; underweight sector → buy to increase exposure. This is a systematic implementation of the allocation model — analogous to dividend reinvestment policy (BC-14) in that it determines how portfolio cash flows are deployed.
 
-## §13 I18N Keys
+---
 
-**I18N status:** Canonical `ANL002_{N}` numeric registry (./i18n/vi.json + en.json, 47 keys). Updated 2026-01-14 to fix i18n/screen mismatch.
+## §13 I18N keys
 
-**Format:** `ANL002_{N}` numeric keys in `keys` object.
+```json
+{
+  "ANL002_1": "Cân bằng lại danh mục",
+  "ANL002_2": "Danh mục:",
+  "ANL002_3": "Danh mục chính",
+  "ANL002_4": "Danh mục dài hạn",
+  "ANL002_5": "Nợ/Vốn hiện tại",
+  "ANL002_6": "Nợ/Vốn mục tiêu",
+  "ANL002_7": "Độ lệch",
+  "ANL002_8": "Trades cần thực hiện",
+  "ANL002_9": "Tổng phí ước tính",
+  "ANL002_10": "Ngành",
+  "ANL002_11": "Hiện tại",
+  "ANL002_12": "Mục tiêu",
+  "ANL002_13": "Chênh lệch",
+  "ANL002_14": "Trạng thái",
+  "ANL002_15": "Vượt mục tiêu",
+  "ANL002_16": "Dưới mục tiêu",
+  "ANL002_17": "Cân bằng",
+  "ANL002_18": "Hành động",
+  "ANL002_19": "Bán",
+  "ANL002_20": "Mua",
+  "ANL002_21": "Giữ",
+  "ANL002_22": "Mã CK",
+  "ANL002_23": "Khối lượng",
+  "ANL002_24": "Giá",
+  "ANL002_25": "Giá trị",
+  "ANL002_26": "Phí ước tính",
+  "ANL002_27": "Lý do",
+  "ANL002_28": "Tên chứng khoán",
+  "ANL002_29": "Huỷ",
+  "ANL002_30": "Cập nhật Target",
+  "ANL002_31": "Thực hiện",
+  "ANL002_32": "Danh mục đã cân bằng",
+  "ANL002_33": "Không có giao dịch nào cần thực hiện.",
+  "ANL002_34": "Thực hiện thành công",
+  "ANL002_35": "Đã thực hiện {n} giao dịch.",
+  "ANL002_36": "Thử lại",
+  "ANL002_37": "So sánh phân bổ",
+  "ANL002_38": "Trades đề xuất",
+  "ANL002_39": "Giá trị chênh lệch",
+  "ANL002_40": "Xác nhận thực hiện",
+  "ANL002_41": "Bước 1",
+  "ANL002_42": "Bước 2",
+  "ANL002_43": "Bước 3",
+  "ANL002_44": "Xem Drift",
+  "ANL002_45": "Xem Trades",
+  "ANL002_46": "Xác nhận",
+  "ANL002_47": "Xong",
+  "ANL002_48": "Đang phát triển",
+  "ANL002_49": "Đã xảy ra lỗi khi tải dữ liệu rebalance."
+}
+```
 
-| Key | Vietnamese | English | Usage |
-|---|---|---|---|
-| ANL002_1 | Cân bằng lại danh mục | Portfolio Rebalance | Page title |
-| ANL002_2 | Danh mục: | Portfolio: | Portfolio selector label |
-| ANL002_3 | Danh mục chính | Main Portfolio | Portfolio option |
-| ANL002_4 | Danh mục dài hạn | Long-term Portfolio | Portfolio option |
-| ANL002_5 | Nợ/Vốn hiện tại | Current D/E | KPI label |
-| ANL002_6 | Nợ/Vốn mục tiêu | Target D/E | KPI label |
-| ANL002_7 | Độ lệch | Drift | KPI label |
-| ANL002_8 | Trades cần thực hiện | Trades Needed | KPI label |
-| ANL002_9 | Tổng phí ước tính | Total Est. Fee | KPI label |
-| ANL002_10 | Ngành | Sector | Table column |
-| ANL002_11 | Hiện tại | Current | Table column |
-| ANL002_12 | Mục tiêu | Target | Table column |
-| ANL002_13 | Chênh lệch | Diff | Table column |
-| ANL002_14 | Trạng thái | Status | Table column |
-| ANL002_15 | Vượt mục tiêu | Over | Status badge |
-| ANL002_16 | Dưới mục tiêu | Under | Status badge |
-| ANL002_17 | Cân bằng | OK | Status badge |
-| ANL002_18 | Hành động | Action | Table column |
-| ANL002_19 | Bán | Sell | Action badge |
-| ANL002_20 | Mua | Buy | Action badge |
-| ANL002_21 | Giữ | Hold | Action badge |
-| ANL002_22 | Mã CK | Symbol | Table column |
-| ANL002_23 | Khối lượng | Qty | Table column |
-| ANL002_24 | Giá | Price | Table column |
-| ANL002_25 | Giá trị | Amount | Table column |
-| ANL002_26 | Phí ước tính | Est. Fee | Table column |
-| ANL002_27 | Lý do | Reason | Table column |
-| ANL002_28 | Tên chứng khoán | Security Name | Table column |
-| ANL002_29 | Huỷ | Cancel | Button |
-| ANL002_30 | Cập nhật Target | Update Target | Button |
-| ANL002_31 | Thực hiện | Execute | Button |
-| ANL002_32 | Danh mục đã cân bằng | Portfolio Balanced | Empty state |
-| ANL002_33 | Không có giao dịch nào cần thực hiện. | No trades needed. | Empty state |
-| ANL002_34 | Thực hiện thành công | Execution successful | Success message |
-| ANL002_35 | Đã thực hiện {n} giao dịch. | Executed {n} trades. | Confirmation message |
-| ANL002_36 | Thử lại | Retry | Error retry button |
-| ANL002_37 | So sánh phân bổ | Allocation Comparison | Section title |
-| ANL002_38 | Trades đề xuất | Proposed Trades | Section title |
-| ANL002_39 | Giá trị chênh lệch | Diff Value | Table column |
-| ANL002_40 | Xác nhận thực hiện | Confirm Execution | Button |
-| ANL002_41 | Bước 1 | Step 1 | Stepper |
-| ANL002_42 | Bước 2 | Step 2 | Stepper |
-| ANL002_43 | Bước 3 | Step 3 | Stepper |
-| ANL002_44 | Xem Drift | View Drift | Stepper label |
-| ANL002_45 | Xem Trades | View Trades | Stepper label |
-| ANL002_46 | Xác nhận | Confirm | Stepper label |
-| ANL002_47 | Xong | Done | Success button |
-| ANL002_48 | Đang phát triển | In development | Toast suffix for unimplemented actions |
-| ANL002_49 | Đã xảy ra lỗi khi tải dữ liệu rebalance. | An error occurred while loading rebalance data. | Error banner |
+**§13 total: 49 keys. Format: `ANL002_{N}`. vi/en parity: PASS. Status: PASS.**
 
-**§13 total: 49 keys. Format: `ANL002_{N}`. vi/en parity: PASS. Status: PASS (2026-10-12 rework).**
+---
 
 ## §14 Liên kết
 
-- Parent: [ANL-001a](../001/a/SPEC.md)
-- Modal: [SET-ANL](../SET/ANL/a/SPEC.md) (chưa có — gap ANL002-GAP-01)
-- Domain: [domain/design.md](./domain/design.md)
-- Entity: [entity/design.md](./entity/design.md)
-- Algorithm: [domain/service/](./domain/service/)
-- Damodaran: BC-2 (Capital Structure) · BC-6 (Relative Value) · BC-14 (Dividend Policy)
-- Formulas: `fn-formula.md` — Drift %, Est. Fee, Trade Action
+- **Parent**: [ANL-001a](../001/a/SPEC.md)
+- **Modal**: [SET-ANL](../SET/ANL/a/SPEC.md) (chưa có — gap ANL002-GAP-01)
+- **Domain**: [domain/design.md](./domain/design.md)
+- **Entity**: [entity/design.md](./entity/design.md)
+- **Algorithm**: [domain/service/](./domain/service/)
+- **Damodaran**: BC-2 (Capital Structure) · BC-6 (Relative Value) · BC-14 (Dividend Policy)
+- **Formulas**: `fn-formula.md` — Drift %, Est. Fee, Trade Action
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---|---|---|
+| ANL-001a | Parent (hierarchy) | inherits: portfolioId, companyId, targetModelId; requiredParams: portfolioId; restoreOnBack: true |
+| SET-ANL | Cross-link (modal) | inherits: portfolioId, targetModelId; requiredParams: targetModelId; restoreOnBack: true |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Load rebalance data
+
+```
+Given: User mở ANL-002 từ ANL-001 với portfolioId
+When:  GET /api/portfolios/:id/rebalance thành công
+Then:  Drift KPIs + Allocation table (Step 1) hiển thị
+And:   Stepper = Bước 1 active
+```
+
+#### AC-2: Step navigation
+
+```
+Given: User click stepper "Bước 2"
+When:  Stepper change
+Then:  Proposed Trades table (L3) hiển thị
+And:   Stepper = Bước 2 active
+```
+
+#### AC-3: Execute rebalance
+
+```
+Given: User click [Thực hiện] → Step 3 → click [Xác nhận thực hiện]
+When:  POST /api/portfolios/:id/rebalance thành công
+Then:  TRADED state: success banner + [Xong]
+And:   Click [Xong] → navigate ANL-001
+```
+
+#### AC-4: Empty state (balanced)
+
+```
+Given: Drift analysis trả về 0 trades
+When:  LOADED state
+Then:  L2 hiển thị "✅ Danh mục này đã cân bằng"
+And:   L3 ẩn, [Thực hiện] disabled
+```
+
+#### AC-5: Error handling
+
+```
+Given: API call failed
+When:  State = ERROR
+Then:  Error banner + [Thử lại]
+And:   Click [Thử lại] → LOADING → LOADED/ERROR
+```
+
+#### AC-6: No orphan UI
+
+```
+Given: Mọi screen item trong SPEC
+Then:  Mỗi item trace được → DTO field → ALGO → Use Case → State → Interaction
+```

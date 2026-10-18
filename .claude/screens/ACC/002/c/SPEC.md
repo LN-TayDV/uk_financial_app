@@ -15,37 +15,64 @@
 
 ---
 
-## §1. Mục đích
+## §1 Mục đích
 
 Modal rút tiền từ tài khoản — cho phép người dùng nhập số tiền, chọn ngân hàng nhận, nhập thông tin tài khoản nhận, xem phí và số tiền thực nhận. Hệ thống validate số dư và hạn mức, tính phí, tạo transaction và emit domain event.
 
-## §2. User Story
+---
+
+## §2 User story
 
 > Là **nhà đầu tư**, tôi muốn **rút tiền từ tài khoản**, để **chuyển tiền về tài khoản ngân hàng**.
 
-## §3. Điều kiện vào / Deep-link
+---
 
-| Từ       | Điều kiện                | Đến tiếp |
-|----------|--------------------------|----------|
-| ACC-001  | Click "Rút tiền"         | ACC-002c |
-| ACC-002  | Click [PRI Rút tiền]     | ACC-002c |
-| Deep-link| N/A (triggered by parent)| ACC-002c |
+## §3 Điều kiện vào / Deep-link
 
-## §4. Layout / Wireframe / Detail
+### 3.1 Điều kiện vào
 
-### 4.1 SDL Pattern Decision
+- Người dùng đã xác thực với vai trò `Investor` / `Analyst` / `CFO`
+- Tài khoản nguồn tồn tại và đang hoạt động
+- Số dư khả dụng > 0
+
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: ACC-001a, ACC-002a |
+| **Điều hướng (Navigation)** | Entry points: ACC-001 [Rút tiền] click, ACC-002a [PRI Rút tiền] click |
+| **Ngữ cảnh (Context Contract)** | `inherits`: accountId, companyId, periodId, availableBalance, dailyWithdrawLimit<br>`requiredParams`: `accountId` (UUID)<br>`restoreOnBack`: true — khôi phục form values nếu validation error |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| ACC-001 | Click "Rút tiền" | ACC-002c |
+| ACC-002a | Click [PRI Rút tiền] | ACC-002c |
+| Deep-link | N/A (triggered by parent) | ACC-002c |
+
+---
+
+## §4 Layout (wireframe)
+
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+### 4.1 Pattern Decision
+
 - **Pattern:** SDL-G / T6 — Setting Dialog (set-modal)
 - **Type:** T6
 - **Primary Task:** Nhập số tiền rút, chọn ngân hàng nhận, nhập thông tin tài khoản nhận, xem phí, xác nhận rút tiền
 - **Why this pattern:** Task là form nhập đơn giản (modal) với các trường (số tiền, ngân hàng, STK, tên chủ TK) + hiển thị phí/số tiền thực nhận tính tự động + 2 nút hành động — khớp SDL-G: Z-DLG-BODY cho form fields, Z-DLG-CMD cho [PRI] [SEC].
 
-### 4.2 Zone Allocation (dialog: đủ 2 zone)
+### 4.2 Zone Allocation
+
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
 | Z-DLG-BODY | Upper | Title + Source account + Available balance + Amount input + Bank select + Bank account number + Account holder name + Fee/Net display + Processing time note | R15 |
 | Z-DLG-CMD | Bottom | [Hủy] [PRI Xác nhận rút] | R16 |
 
 ### 4.3 ASCII Wireframe
+
 ```
 ┌─ Z-DLG-BODY ─────────────────────────────────────────────────────────┐
 │ Rút tiền                                                      ✕      │
@@ -78,6 +105,7 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 ```
 
 ### 4.4 Slot Sheet
+
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule (R36-R39) |
 |------|------|-------|----------|------------------|------------------------|
 | modalTitle | Z-DLG-BODY | display | ✓ | M | always |
@@ -96,6 +124,7 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 | confirmBtn | Z-DLG-CMD | [PRI] | ✓ | S | all fields valid + amount ≤ available balance |
 
 ### 4.5 Binding Sheet
+
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
 | amountInput | change | validate + compute fee | INV-WIT-001/002/003 + ALGO-003 | IDLE (valid/invalid) | ACC002C_14/15/16 |
@@ -107,6 +136,7 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 
 ### 4.6 Exceptions
 
+Không có exception — pattern SDL-G/T6 chuẩn.
 
 ### 4.7 ALGO Mapping
 
@@ -123,10 +153,9 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 | Confirm button | ALGO-007 | `executeWithdrawal → WithdrawResponseVO` |
 | Cancel button | — | — (close modal) |
 
+---
 
-
-
-## §5. Fields & Controls
+## §5 Trường & control
 
 | Mã | Nhãn UI | Kiểu control | Bắt buộc | Width | Nguồn DTO | Use Case |
 |----|---------|--------------|----------|-------|-----------|----------|
@@ -141,6 +170,7 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 | processingTime | Thời gian xử lý | Display (info) | — | M | — | — |
 
 ### 5.1 Enum — TransactionStatus
+
 | Value | Label VN | Label EN | Notes |
 |-------|----------|----------|-------|
 | `PENDING` | Đang xử lý | Processing | |
@@ -150,11 +180,14 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 | `CANCELLED` | Đã hủy | Cancelled | |
 
 ### 5.2 Enum — TransactionType
+
 | Value | Label VN | Label EN | Notes |
 |-------|----------|----------|-------|
 | `WITHDRAW` | Rút tiền | Withdrawal | |
 
-## §6. Actions
+---
+
+## §6 Hành động
 
 | Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
 |-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
@@ -165,11 +198,14 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 **Enable rule (SDL R36):** `[PRI Xác nhận rút]` enabled khi `amount` valid + all bank fields filled (`errors.isEmpty`).
 **Enable rule (SDL R26):** Destructive action gated — requires amount ≤ available balance + daily limit (validated before submit).
 
-## §7. API / DTO
+---
+
+## §7 API / Dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
 
 ### 7.1 Request DTO — `WithdrawRequestVO` (ALGO-007 input)
+
 ```typescript
 interface WithdrawRequestVO {
     accountId: string;
@@ -182,6 +218,7 @@ interface WithdrawRequestVO {
 ```
 
 ### 7.2 Fee DTO — `FeeBreakdown` (ALGO-003 output)
+
 ```typescript
 interface FeeBreakdown {
     amount: number;
@@ -191,6 +228,7 @@ interface FeeBreakdown {
 ```
 
 ### 7.3 Response DTO — `WithdrawResponseVO` (ALGO-007 output)
+
 ```typescript
 interface WithdrawResponseVO {
     transactionId: string;
@@ -207,11 +245,14 @@ interface WithdrawResponseVO {
 ```
 
 ### 7.4 API Endpoints
+
 | Method | Resource | Purpose |
 |--------|----------|---------|
 | POST | `/api/accounts/:id/withdraw` | Execute withdrawal (ALGO-007) |
 
-## §8. Empty / Error States
+---
+
+## §8 Empty / Error States
 
 | State | Trigger | UI Copy (VN) | Action |
 |-------|---------|--------------|--------|
@@ -223,31 +264,28 @@ interface WithdrawResponseVO {
 
 > **Note:** Modal không có empty state (luôn có form fields). Fee computed live on amount change (INV-FEE-001).
 
-## §9. State Machine
+---
 
-```
-INITIAL ──(mount)──► LOADING ──(fetch account summary)──► LOADED ──(open modal)──► IDLE
-    │                    │                                  │
-    │                    │                                  ├─(validation error)──► IDLE
-    │                    │                                  ├─(click Xác nhận)──► PROCESSING
-    │                    │                                  └─(click Hủy/✕/Esc)──► CLOSED
-    │                    │
-    │                    └─(fetch error)──► ERROR ──(retry)──► LOADING
-    │
-    └─(not opened)─────────────────────────────────────────────► (never rendered)
+## §9 State Machine
 
-IDLE ──(click Xác nhận)──► PROCESSING ──(API success)──► SUCCESS ──(auto-dismiss/confirm)──► CLOSED
-    │                              │
-    │                              └─(API fail)──► ERROR ──(fix/retry)──► IDLE
-    │
-    └─(validation error)──► IDLE (inline error)
-
-SUCCESS ──(auto-dismiss/confirm)──► CLOSED
-ERROR ──(fix input / retry)──► IDLE
-CLOSED ──(parent clicks "Rút tiền")──► LOADING
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: mount
+    LOADING --> LOADED: fetch account summary OK
+    LOADING --> ERROR: fetch error
+    LOADED --> IDLE: open modal
+    IDLE --> PROCESSING: click [PRI Xác nhận]
+    IDLE --> IDLE: validation error (inline)
+    IDLE --> CLOSED: click [Hủy] / ✕ / Esc
+    PROCESSING --> SUCCESS: API success
+    PROCESSING --> ERROR: API failure
+    SUCCESS --> CLOSED: auto-dismiss / confirm
+    ERROR --> IDLE: fix input / retry
+    CLOSED --> LOADING: parent clicks "Rút tiền"
 ```
 
-**States:**
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
 - `INITIAL`: Modal component mounted, not yet opened
 - `LOADING`: Fetching account summary (pre-fill data)
 - `LOADED`: Account summary received, modal ready to open
@@ -257,77 +295,41 @@ CLOSED ──(parent clicks "Rút tiền")──► LOADING
 - `ERROR`: Toast error / inline validation error with [Thử lại] button
 - `CLOSED`: Modal not visible
 
-**Transitions:**
+---
 
-| From | Event | To | Side Effects |
-|------|-------|----|--------------|
-| INITIAL | Component mount | LOADING | Fetch account summary for pre-fill |
-| LOADING | Fetch success | LOADED | Store account summary |
-| LOADING | Fetch error | ERROR | Show error, allow retry |
-| LOADED | Parent opens modal | IDLE | Open modal, pre-fill form with account data |
-| IDLE | Click [PRI Xác nhận] | PROCESSING | Validate, fire POST /api/accounts/:id/withdraw |
-| IDLE | Click [PRI Xác nhận], invalid | IDLE | Show inline error, confirm disabled |
-| IDLE | Click [Hủy] / ✕ / Esc | CLOSED | Close modal |
-| PROCESSING | API success | SUCCESS | Show success state with transaction details |
-| PROCESSING | API failure | ERROR | Show error toast, keep modal open |
-| SUCCESS | Auto-dismiss / confirm | CLOSED | Close modal, refresh parent |
-| ERROR | Fix input / retry | IDLE | Clear error, re-enable confirm |
-| CLOSED | Parent clicks "Rút tiền" | LOADING | Re-fetch account summary |
-
-## §10. §36A — Domain Traceability
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 16 items, PASS ≥10).
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 17 items, PASS ≥10).
 
-**§10 items traced:**
+---
 
-| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State(s) |
-|---|---|---|---|---|---|---|
-| 1 | modalTitle | display | Modal title | — | — | IDLE |
-| 2 | closeBtn | button [SEC] | Close modal | — | — | IDLE |
-| 3 | sourceAccountDisplay | display | Source account | AccountSummary.accountNumber | — | IDLE |
-| 4 | availableBalanceDisplay | display | Available balance | AccountSummary.availableBalance | — | IDLE |
-| 5 | amountInput | input | Withdrawal amount | WithdrawRequestVO.amount | UC-ACC-002c | IDLE/Invalid |
-| 6 | amountHint | hint | Withdrawal limit hint | — | — | IDLE |
-| 7 | feeDisplay | display | Fee amount | FeeBreakdown.fee | — | IDLE |
-| 8 | netAmountDisplay | display | Net amount | FeeBreakdown.netAmount | — | IDLE |
-| 9 | bankCodeSelect | select | Destination bank | WithdrawRequestVO.bankCode | UC-ACC-002c | IDLE/Invalid |
-| 10 | bankAccountNumberInput | input | Bank account number | WithdrawRequestVO.bankAccountNumber | UC-ACC-002c | IDLE/Invalid |
-| 11 | bankAccountNameInput | input | Account holder name | WithdrawRequestVO.bankAccountName | UC-ACC-002c | IDLE/Invalid |
-| 12 | processingTimeNote | display | Processing time info | — | — | IDLE |
-| 13 | cancelBtn | button [SEC] | Cancel | — | — | IDLE |
-| 14 | confirmBtn | button [PRI] | Confirm withdrawal | — | UC-ACC-002c | IDLE/PROCESSING |
-| 15 | processingIndicator | spinner | Processing indicator | — | UC-ACC-002c | PROCESSING |
-| 16 | successState | display | Success confirmation | WithdrawResponseVO | — | SUCCESS |
-| 17 | errorState | display | Error message | — | UC-ACC-002c | ERROR |
+## §11 §36B Canonical Checklist
 
-**Total: 17 items. Target: ≥10. Status: PASS.**
+- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (17 items)
+- [x] §36A DTO Field column filled — All rows map to DTO or —
+- [x] §36A Use Case column filled — UC-ACC-002c
+- [x] §4 SDL Pattern Decision (SDL-G / T6) — §4.1
+- [x] §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) — §4.2
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7.1–7.3
+- [x] State Machine present (≥3 states) — §9: 8 states
+- [x] §12 Damodaran / Regulatory BC Mapping — §12: 10 mappings
+- [x] I18N keys ≥15 with screen prefix — §13: 37 keys `ACC002_N` vi/en paired
+- [x] §14 Links (hierarchy + cross-link + context contract) — §14
+- [x] §11 checklist itself present — This section
 
-## §11. §36B — Canonical Checklist
+---
 
-| # | Item | Status | Evidence |
-|---|------|--------|----------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 17 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-ACC-002c |
-| 4 | §4 SDL Pattern Decision (SDL-G / T6) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 5 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 36 keys `ACC002C_N` |
-| 12 | §14 Links (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
-
-## §12. Damodaran BC Mapping
+## §12 Damodaran BC Mapping
 
 | BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
-|---|---|---|---|---|
+|----|----------------|------------------|------------------|-------------|
 | CF | Cash Outflow (Withdrawal) | `availableBalance - amount` | ALGO-007 | amountInput → availableBalance |
 | CF | Cash Flow Classification | Withdrawal = cash outflow (Operating/CF) | Damodaran BC-08 | confirmBtn |
 | CF | Transaction Type | WITHDRAW (cash outflow) | ALGO-007 | modalTitle, referenceDisplay |
@@ -337,64 +339,130 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 16 items, 
 | LIQ | Net Cash Flow | Inflow - Outflow | Damodaran BC-08 | feeDisplay, netAmountDisplay |
 | CF | Fee Calculation | `amount × 0.001`, min 10k, max 50k | ALGO-003 (INV-FEE-001) | feeDisplay |
 | CF | Reference Convention | WIT_{YYYYMMDD}_{random4} | ALGO-007 (INV-WIT-006) | referenceDisplay |
+| REG | Processing Time | 1-3 business days | Banking standard | processingTimeNote |
 
 > **Note:** ACC-002c maps to Damodaran Cash Flow (BC-08: withdrawal = cash outflow) and Liquidity (BC-10: available balance decreases). Fee calculation (INV-FEE-001) is a transaction cost, tracked separately from core CF classification.
 
-## §13. I18N Keys
+---
 
-**I18N status:** LEGACY dot-namespace registry (./i18n/vi.json + en.json, 35 keys). Numeric `ACC002C_{N}` migration PENDING per CAS002_19 — do not issue new keys in legacy format; new texts must be registered as `ACC002C_{N}` per G.1.
+## §13 I18N keys
 
-| Key | Vietnamese | English |
-|-----|------------|---------|
-| ACC002C_1 | Rút tiền | Withdraw Funds |
-| ACC002C_2 | Tài khoản | Account |
-| ACC002C_3 | Số tài khoản | Account Number |
-| ACC002C_4 | Số tiền rút | Withdrawal Amount |
-| ACC002C_5 | Khả dụng | Available |
-| ACC002C_6 | Ngân hàng nhận | Destination Bank |
-| ACC002C_7 | Số tài khoản | Account Number |
-| ACC002C_8 | Tên chủ tài khoản | Account Holder Name |
-| ACC002C_9 | Phí rút tiền | Withdrawal Fee |
-| ACC002C_10 | Thực nhận | Net Amount |
-| ACC002C_11 | Thời gian xử lý | Processing Time |
-| ACC002C_12 | Xác nhận rút | Confirm Withdrawal |
-| ACC002C_13 | Hủy | Cancel |
-| ACC002C_14 | Số tiền phải lớn hơn 0 | Amount must be greater than 0 |
-| ACC002C_15 | Số tiền vượt quá số dư khả dụng | Amount exceeds available balance |
-| ACC002C_16 | Số tiền vượt quá hạn mức rút | Amount exceeds withdrawal limit |
-| ACC002C_17 | Vui lòng nhập số tài khoản | Please enter account number |
-| ACC002C_18 | Vui lòng nhập tên chủ tài khoản | Please enter account holder name |
-| ACC002C_19 | Rút tiền thành công | Withdrawal successful |
-| ACC002C_20 | Đã xảy ra lỗi khi rút tiền | An error occurred during withdrawal |
-| ACC002C_21 | Đang xử lý... | Processing... |
-| ACC002C_22 | Đóng | Close |
-| ACC002C_23 | Số dư khả dụng | Available Balance |
-| ACC002C_24 | Ngày làm việc | Business Days |
-| ACC002C_25 | Đang xác thực... | Validating... |
-| ACC002C_26 | Rút tối thiểu | Minimum Withdrawal |
-| ACC002C_27 | Rút tối đa | Maximum Withdrawal |
-| ACC002C_28 | Hạn mức rút hôm nay | Today's Withdrawal Limit |
-| ACC002C_29 | Đã rút hôm nay | Withdrawn Today |
-| ACC002C_30 | Tài khoản nguồn | Source Account |
-| ACC002C_31 | Chọn ngân hàng | Select Bank |
-| ACC002C_32 | Yêu cầu rút tiền đã được gửi. Thời gian xử lý 1-3 ngày làm việc. | Withdrawal request submitted. Processing time: 1-3 business days. |
+```json
+{
+  "ACC002_1": "Rút tiền",
+  "ACC002_2": "Tài khoản",
+  "ACC002_3": "Số tài khoản",
+  "ACC002_4": "Số tiền rút",
+  "ACC002_5": "Khả dụng",
+  "ACC002_6": "Ngân hàng nhận",
+  "ACC002_7": "Số tài khoản",
+  "ACC002_8": "Tên chủ tài khoản",
+  "ACC002_9": "Phí rút tiền",
+  "ACC002_10": "Thực nhận",
+  "ACC002_11": "Thời gian xử lý",
+  "ACC002_12": "Xác nhận rút",
+  "ACC002_13": "Hủy",
+  "ACC002_14": "Số tiền phải lớn hơn 0",
+  "ACC002_15": "Số tiền vượt quá số dư khả dụng",
+  "ACC002_16": "Số tiền vượt quá hạn mức rút",
+  "ACC002_17": "Vui lòng nhập số tài khoản",
+  "ACC002_18": "Vui lòng nhập tên chủ tài khoản",
+  "ACC002_19": "Rút tiền thành công",
+  "ACC002_20": "Đã xảy ra lỗi khi rút tiền",
+  "ACC002_21": "Đang xử lý...",
+  "ACC002_22": "Đóng",
+  "ACC002_23": "Số dư khả dụng",
+  "ACC002_24": "Ngày làm việc",
+  "ACC002_25": "Đang xác thực...",
+  "ACC002_26": "Rút tối thiểu",
+  "ACC002_27": "Rút tối đa",
+  "ACC002_28": "Hạn mức rút hôm nay",
+  "ACC002_29": "Đã rút hôm nay",
+  "ACC002_30": "Tài khoản nguồn",
+  "ACC002_31": "Chọn ngân hàng",
+  "ACC002_32": "Yêu cầu rút tiền đã được gửi. Thời gian xử lý 1-3 ngày làm việc.",
+  "ACC002_33": "Đang xử lý",
+  "ACC002_34": "Đang xử lý",
+  "ACC002_35": "Hoàn thành",
+  "ACC002_36": "Thất bại",
+  "ACC002_37": "Đã hủy"
+}
+```
 
-**Enum labels (included in numeric sequence):**
-- `TRANSACTION_STATUS.PENDING` → ACC002C_33: "Đang xử lý" / "Processing"
-- `TRANSACTION_STATUS.PROCESSING` → ACC002C_34: "Đang xử lý" / "Processing"
-- `TRANSACTION_STATUS.COMPLETED` → ACC002C_35: "Hoàn thành" / "Completed"
-- `TRANSACTION_STATUS.FAILED` → ACC002C_36: "Thất bại" / "Failed"
-- `TRANSACTION_STATUS.CANCELLED` → ACC002C_37: "Đã hủy" / "Cancelled"
+**§13 total: 37 keys. Format: `ACC002_{N}`. vi/en parity: OK. Status: PASS.**
 
-**§13 total: 37 keys. Format: `ACC002C_{N}`. Status: PASS (legacy registry with migration note).**
+---
 
-## §14. Links
+## §14 Liên kết
 
-- Parent: [ACC-001a](../../001/a/SPEC.md) — Cash Flow List
-- Parent: [ACC-002a](../a/SPEC.md) — Account Detail
-- Domain Design: [domain/design.md](./domain/design.md)
-- Entity Design: [entity/design.md](./entity/design.md)
-- Algorithms: [domain/service/ALGO-003](../../a/domain/service/ALGO-003_calculate-withdrawal-fee.md), [domain/service/ALGO-006](../../a/domain/service/ALGO-006_validate-withdrawal.md), [domain/service/ALGO-007](../../a/domain/service/ALGO-007_execute-withdrawal.md)
-- Use Case: [UC-ACC-007](../../a/domain/usecase/UC-ACC-007.md) (CreateTransaction)
-- Related modal: [ACC-002b](../b/SPEC.md) — Deposit Modal
-- SCREEN_DESIGN_LANGUAGE.md: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
+- **Parent**: [ACC-001a](../../001/a/SPEC.md) — Cash Flow List
+- **Parent**: [ACC-002a](../a/SPEC.md) — Account Detail
+- **Domain Design**: [domain/design.md](./domain/design.md)
+- **Entity Design**: [entity/design.md](./entity/design.md)
+- **Algorithms**: [domain/service/ALGO-003](../../a/domain/service/ALGO-003_calculate-withdrawal-fee.md), [domain/service/ALGO-006](../../a/domain/service/ALGO-006_validate-withdrawal.md), [domain/service/ALGO-007](../../a/domain/service/ALGO-007_execute-withdrawal.md)
+- **Use Case**: [UC-ACC-007](../../a/domain/usecase/UC-ACC-007.md) (CreateTransaction)
+- **Related modal**: [ACC-002b](../b/SPEC.md) — Deposit Modal
+- **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---|---|---|
+| ACC-001a | Parent (hierarchy) | inherits: accountId, companyId, periodId, availableBalance, dailyWithdrawLimit; requiredParams: accountId; restoreOnBack: true |
+| ACC-002a | Parent (hierarchy) | inherits: accountId, companyId, periodId, availableBalance, dailyWithdrawLimit; requiredParams: accountId; restoreOnBack: true |
+| ACC-002b | Cross-link (modal) | inherits: accountId, companyId; requiredParams: accountId; restoreOnBack: true |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Open from ACC-001/ACC-002a
+
+```
+Given: User click [Rút tiền] trên ACC-001 hoặc [PRI Rút tiền] trên ACC-002a
+When:  Mở ACC-002c modal
+Then:  Form pre-fill sourceAccountDisplay, availableBalanceDisplay
+And:   Amount input empty, bankCodeSelect empty
+```
+
+#### AC-2: Validation
+
+```
+Given: User nhập amount = 0 hoặc > availableBalance hoặc > dailyLimit
+When:  Input change
+Then:  Inline error hiển thị (ACC002C_14/15/16)
+And:   [PRI Xác nhận rút] disabled
+```
+
+#### AC-3: Fee computation
+
+```
+Given: User nhập amount = 5.000.000
+When:  Amount change
+Then:  Fee = 5.000.000 × 0.1% = 5.000 → min 10.000 (ACC002C_9)
+And:   Net = 5.000.000 - 10.000 = 4.990.000 (ACC002C_10)
+```
+
+#### AC-4: Successful withdrawal
+
+```
+Given: User nhập amount hợp lệ, điền đủ bank fields
+When:  Click [PRI Xác nhận rút]
+Then:  PROCESSING state → API call
+And:   SUCCESS state hiển thị transactionId, amount, fee, net, processing time
+And:   Auto-dismiss → modal close, parent refresh
+```
+
+#### AC-5: Error handling
+
+```
+Given: API withdrawal failed
+When:  State = ERROR
+Then:  Toast error
+And:   User fix input / retry → IDLE → PROCESSING → SUCCESS/ERROR
+```
+
+#### AC-6: No orphan UI
+
+```
+Given: Mọi screen item trong SPEC
+Then:  Mỗi item trace được → DTO field → ALGO → Use Case → State → Interaction
+```

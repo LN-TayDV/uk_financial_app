@@ -320,7 +320,9 @@ def main():
     if results['warnings']:
         print(f"\nWARNINGS:")
         for w in results['warnings']:
-            print(f"  [WARN] {w}")
+            # Handle encoding issues on Windows
+            safe_w = w.replace('\u2192', '->').replace('\u2713', 'v').replace('\u2717', 'x')
+            print(f"  [WARN] {safe_w}")
     
     if results['errors']:
         print(f"\nERRORS:")
