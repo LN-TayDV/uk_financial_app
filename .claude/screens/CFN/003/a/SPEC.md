@@ -12,34 +12,55 @@
 
 ---
 
-## §1. Mục đích
+## §1 Mục đích
 
 Tính NPV, IRR, thời gian hoàn vốn cho dự án đầu tư — lãi suất chiết khấu từ WACC (SET-CFO-01).
 
-## §2. User story
+---
+
+## §2 User story
 
 > Là **CFO**, tôi muốn **nhập dòng tiền dự kiến và xem NPV/IRR**, để **quyết định có nên đầu tư dự án mới**.
 
-## §3. Điều kiện vào / Deep-link
+---
 
-| Từ         | Điều kiện | Đến tiếp   |
-|------------|-----------|------------|
-| Menu CFO   | —         | CFO-03     |
-| Thiếu WACC | Banner    | SET-CFO-01 |
+## §3 Điều kiện vào / Deep-link
 
-## §4. Layout (wireframe)
+### 3.1 Điều kiện vào
+
+- Người dùng đã xác thực với vai trò `CFO`
+- Hệ thống đã tải WACC từ SET-CFO-01
+
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: SET-CFO-01 (WACC source) |
+| **Điều hướng (Navigation)** | Entry points: Menu CFO, direct URL |
+| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId, WACC context<br>`requiredParams`: —<br>`restoreOnBack`: true — khôi phục form state, scroll position |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| Menu CFO | — | CFN-003 |
+| Thiếu WACC | Banner | SET-CFO-01 |
+
+---
+
+## §4 Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
 ### 4.1 Pattern Decision
 
-SDL-G / T2 — Evaluation form: form thông tin dự án + kết quả tự tính (NPV/IRR/Payback) + grid dòng tiền + [PRI Tính toán] [Lưu dự án] [So sánh] [? Explain]. Phù hợp vì task = form nhập + kết quả tính auto, không có master list (SDL-A) hay multi-result filter (SDL-B); variant full-screen.
+**Pattern:** SDL-G / T2 — Evaluation form: form thông tin dự án + kết quả tự tính (NPV/IRR/Payback) + grid dòng tiền + [PRI Tính toán] [Lưu dự án] [So sánh] [? Explain]. Phù hợp vì task = form nhập + kết quả tính auto, không có master list (SDL-A) hay multi-result filter (SDL-B); variant full-screen.
 
 ### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
-| Z-CMD | Bottom | [Tính toán] [Lưu dự án] [So sánh dự án] [? Explain] | R06 |
+| Z-CMD | Bottom | [Tính toán] [Lưu dự án] [So sánh dự án] [? Explain] [Xuất PDF] | R06 |
 | Z-WORK | Center | Pane 1: Thông tin dự án (form) · Pane 2: Kết quả (NPV/IRR/Payback/Kết luận) · Grid dòng tiền dự kiến | R07, R09, R18 |
 
 ### 4.3 Wireframe
@@ -61,7 +82,7 @@ FULL SCREEN (SDL-B / T2 / D2 — Analytical density)
 │ │ Chi phi dau tu ban dau *              │                                      │    │
 │ │ [____3,500_____] (ty dong)           │ Khuyen nghi:                        │    │
 │ │   CF0 at t=0 (BR-CFN-003-05)       │ ┌─────────────────────────────┐  │    │
-│ │                                       │ │ [Nen dau tu]  ← green badge │  │    │
+│ │                                       │ │ [Nen dau tu]  <- green badge │  │    │
 │ │ Thoi gian hoat dong *                 │ │ (NPV > 0 AND IRR > r)      │  │    │
 │ │ [____5_____] nam                     │ └─────────────────────────────┘  │    │
 │ │   Project duration (1-30 nam)        │                                      │    │
@@ -82,7 +103,7 @@ FULL SCREEN (SDL-B / T2 / D2 — Analytical density)
 │ │   WACC from CFN-101 · manual allowed │                                      │    │
 │ │   Range [1%, 50%] (BR-CFN-003-07)  │                                      │    │
 │ │                                       │                                      │    │
-│ │ [Tinh toan] ← PRI button            │                                      │    │
+│ │ [Tinh toan] <- PRI button            │                                      │    │
 │ └───────────────────────────────────────┴──────────────────────────────────────┘    │
 │                                                                              │
 │ NPV = CF0 + Σ CFt / (1+r)^t for t=1..n                                   │
@@ -98,31 +119,32 @@ FULL SCREEN (SDL-B / T2 / D2 — Analytical density)
 - CF0 must be > 0 (BR-CFN-003-05)
 - Thời gian 1-30 năm (BR-CFN-003-06)
 
+---
 
-## §5. Trường & control
+## §5 Trường & control
 
-| Mã                 | Nhãn VN                | Kiểu     | BB | Nguồn / Ghi chú |
-|--------------------|------------------------|----------|:--:|-----------------|
-| `TenDuAn`          | Tên dự án              | Text     | ✓  |                 |
-| `MoTaDuAn`         | Mô tả                  | Textarea |    |                 |
-| `ChiPhiDauTu`      | Chi phí đầu tư ban đầu | Tiền     | ✓  | CapEx           |
-| `LaiSuatChietKhau` | Lãi suất chiết khấu    | %        | ✓  | SET-CFO-01 WACC |
-| `DongTienNamN`     | Dòng tiền từng năm     | Grid     | ✓  | N ≥ 1           |
-| `NPV`              | NPV                    | Tiền out |    | Xanh nếu > 0    |
-| `IRR`              | IRR                    | % out    |    |                 |
-| `ThoiGianHoanVon`  | Thời gian hoàn vốn     | Năm out  |    |                 |
-| `KetLuan`          | Khuyến nghị            | Label    |    | Nên / Không nên |
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
+|---|---|---|---|---|
+| `TenDuAn` | Tên dự án | Text | ✓ | |
+| `MoTaDuAn` | Mô tả | Textarea | | |
+| `ChiPhiDauTu` | Chi phí đầu tư ban đầu | Tiền | ✓ | CapEx |
+| `LaiSuatChietKhau` | Lãi suất chiết khấu | % | ✓ | SET-CFO-01 WACC |
+| `DongTienNamN` | Dòng tiền từng năm | Grid | ✓ | N ≥ 1 |
+| `NPV` | NPV | Tiền out | | Xanh nếu > 0 |
+| `IRR` | IRR | % out | | |
+| `ThoiGianHoanVon` | Thời gian hoàn vốn | Năm out | | |
+| `KetLuan` | Khuyến nghị | Label | | Nên / Không nên |
 
 ### 5.1 Table · Chart · Đa kỳ
 
-|                       | Giá trị                 |
-|-----------------------|-------------------------|
-| AnalysisMode mặc định | N/A — dự án đơn         |
-| Grain · Horizon       | Năm · N năm dự án       |
-| Bảng                  | Grid dòng tiền theo năm |
-| Chart                 | Bar/line dòng tiền (P1) |
-| series_id             | N/A                     |
-| TC-01…05              | N/A                     |
+| | Giá trị |
+|---|---|
+| AnalysisMode mặc định | N/A — dự án đơn |
+| Grain · Horizon | Năm · N năm dự án |
+| Bảng | Grid dòng tiền theo năm |
+| Chart | Bar/line dòng tiền (P1) |
+| series_id | N/A |
+| TC-01…05 | N/A |
 
 ### 5.2 Quy tắc & validation
 
@@ -130,24 +152,28 @@ FULL SCREEN (SDL-B / T2 / D2 — Analytical density)
 2. Lãi suất chiết khấu mặc định WACC; override được.
 3. Grid dòng tiền ít nhất 1 năm.
 
-## §6. Hành động
+---
 
-| Nút               | Kết quả              | Quyền |
-|-------------------|----------------------|-------|
-| **Tính toán**     | Tính NPV/IRR/Payback | CFO   |
-| **Lưu dự án**     | Persist entity       | CFO   |
-| **So sánh dự án** | Tab so sánh 2+ dự án | CFO   |
-| **? Explain**     | WACC + NPV lineage   | CFO   |
+## §6 Hành động
 
-## §7. API / Dữ liệu (DTO definitions)
+| Nút | Kết quả | Quyền |
+|---|---|---|
+| **Tính toán** | Tính NPV/IRR/Payback | CFO |
+| **Lưu dự án** | Persist entity | CFO |
+| **So sánh dự án** | Tab so sánh 2+ dự án | CFO |
+| **? Explain** | WACC + NPV lineage | CFO |
+
+---
+
+## §7 API / Dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
 
-| Method   | Resource                 | DTO                                       |
-|----------|--------------------------|-------------------------------------------|
-| POST     | `/cfo/projects/evaluate` | `EvaluateCommand` → `EvaluateResult`      |
-| GET/POST | `/cfo/projects`          | `ProjectQuery` → `ProjectDTO` / `ProjectCommand` |
-| GET      | `/settings/cfo/wacc`     | → `WACCDTO`                               |
+| Method | Resource | DTO |
+|---|---|---|
+| POST | `/cfo/projects/evaluate` | `EvaluateCommand` → `EvaluateResult` |
+| GET/POST | `/cfo/projects` | `ProjectQuery` → `ProjectDTO` / `ProjectCommand` |
+| GET | `/settings/cfo/wacc` | → `WACCDTO` |
 
 ### 7.1 Request DTO
 
@@ -229,45 +255,57 @@ interface CompareResult {
 
 ### 7.3 Enums
 
-| Enum           | Values                                                                                   |
-|----------------|----------------------------------------------------------------------------------------|
-| `KetLuan`      | `NEN_DAU_TU` (Nên đầu tư), `CAN_NHAC` (Cân nhắc), `KHONG_NEN` (Không nên)            |
-| `ProjectStatus`| `DRAFT` (Nháp), `EVALUATED` (Đã đánh giá), `APPROVED` (Đã duyệt)                   |
+| Enum | Values |
+|---|---|
+| `KetLuan` | `NEN_DAU_TU` (Nên đầu tư), `CAN_NHAC` (Cân nhắc), `KHONG_NEN` (Không nên) |
+| `ProjectStatus` | `DRAFT` (Nháp), `EVALUATED` (Đã đánh giá), `APPROVED` (Đã duyệt) |
 
-## §8. Empty / Error states
+---
 
-| State            | Copy VN                                       |
-|------------------|-----------------------------------------------|
-| Chưa WACC        | *"Chưa cấu hình WACC. [Tham số WACC]"*        |
-| IRR không hội tụ | *"Không tính được IRR — kiểm tra dòng tiền."* |
+## §8 Empty / Error States
 
-## §9. State Machine
+| State | Copy VN |
+|---|---|
+| Chưa WACC | "Chưa cấu hình WACC. [Tham số WACC]" |
+| IRR không hội tụ | "Không tính được IRR — kiểm tra dòng tiền." |
 
-```text
-INITIAL ──(mount)──► LOADING ──(GET /settings/cfo/wacc OK)──► LOADED (form + WACC default)
-LOADED ──(chưa WACC)──► NO_WACC (banner → SET-CFO-01)
-LOADED ──(Tính toán)──► EVALUATING ──(OK)──► EVALUATED (NPV/IRR/Payback/Kết luận)
-EVALUATING ──(IRR không hội tụ)──► EVALUATED + IRR_ERROR (quy tắc — kiểm tra dòng tiền)
-EVALUATED ──(Lưu dự án)──► SAVING ──(OK)──► SAVED ──(toast)──► LOADED
-EVALUATED ──(So sánh dự án)──► COMPARING (tab 2+ dự án)
-LOADING / EVALUATING / SAVING ──(lỗi)──► ERROR ──(retry)──► LOADING
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: mount
+    LOADING --> LOADED: GET /settings/cfo/wacc OK
+    LOADED --> NO_WACC: chưa WACC
+    LOADED --> EVALUATING: click [Tính toán]
+    EVALUATING --> EVALUATED: OK
+    EVALUATING --> IRR_ERROR: IRR không hội tụ
+    EVALUATED --> SAVING: click [Lưu dự án]
+    SAVING --> SAVED: OK
+    SAVED --> LOADED: toast
+    EVALUATED --> COMPARING: click [So sánh dự án]
+    LOADING / EVALUATING / SAVING --> ERROR: lỗi
+    ERROR --> LOADING: retry
 ```
 
-| State | Trigger | UI |
-|---|---|---|
-| `INITIAL` | Screen mount | Skeleton form |
-| `LOADING` | GET WACC in-flight | Skeleton |
-| `LOADED` | WACCDTO received | Form + discount rate default |
-| `NO_WACC` | Chưa cấu hình WACC | "Chưa cấu hình WACC. [Tham số WACC]" |
-| `EVALUATING` | Tính toán | Spinner on [Tính toán] |
-| `EVALUATED` | EvaluateResult received | KPI results + kết luận |
-| `IRR_ERROR` | IRR không hội tụ | "Không tính được IRR — kiểm tra dòng tiền." |
-| `SAVING` | Lưu dự án | Spinner on [Lưu dự án] |
-| `SAVED` | Persist OK | Success toast |
-| `COMPARING` | So sánh dự án | Comparison tab |
-| `ERROR` | API/network failure | Error banner + Retry |
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Screen mount — skeleton form
+- `LOADING`: GET WACC in-flight — skeleton
+- `LOADED`: WACCDTO received — Form + discount rate default
+- `NO_WACC`: Chưa cấu hình WACC — "Chưa cấu hình WACC. [Tham số WACC]"
+- `EVALUATING`: Tính toán — spinner on [Tính toán]
+- `EVALUATED`: EvaluateResult received — KPI results + kết luận
+- `IRR_ERROR`: IRR không hội tụ — "Không tính được IRR — kiểm tra dòng tiền."
+- `SAVING`: Lưu dự án — spinner on [Lưu dự án]
+- `SAVED`: Persist OK — success toast
+- `COMPARING`: So sánh dự án — Comparison tab
+- `ERROR`: API/network failure — error banner + Retry
 
-## §10. §36A Domain Traceability
+---
+
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -275,7 +313,7 @@ LOADING / EVALUATING / SAVING ──(lỗi)──► ERROR ──(retry)──�
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**§36A items traced (from this SPEC's actual UI):**
+**§10 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
@@ -305,27 +343,27 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 23 items. Status: PASS (≥10).**
 
-## §11. §36B Canonical Checklist
+---
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 23 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-CFO-03 |
-| 4 | §4 SDL Pattern Decision (SDL-G / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 11 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 40 keys `CFN003_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+## §11 §36B Canonical Checklist
+
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 23 rows
+- [x] §36A DTO Field column filled — All rows map to DTO or —
+- [x] §36A Use Case column filled — UC-CFO-03
+- [x] §4 SDL Pattern Decision (SDL-G / T2) — §4
+- [x] §4 Zone Allocation (Z-CMD / Z-WORK) — §4
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7
+- [x] State Machine present (≥3 states) — §9: 11 states
+- [x] I18N keys ≥15 with screen prefix — §13: 40 keys `CFN003_N`
+- [x] §14 Liên kết (back links) — §14
+- [x] §11 checklist itself present — This section
 
 ---
 
-## §12. Damodaran BC Mapping
+## §12 Damodaran BC Mapping
 
 | BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
 |---|---|---|---|
@@ -333,71 +371,75 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (BC-3). Traceability per §10 §36A.
 
-## §13. I18N keys
+---
 
-| Key | Label (vi) |
-|---|---|
-| CFN003_1 | Đánh giá Dự án Đầu tư (NPV / IRR) |
-| CFN003_2 | Tên dự án |
-| CFN003_3 | Mô tả |
-| CFN003_4 | Chi phí đầu tư ban đầu |
-| CFN003_5 | Lãi suất chiết khấu |
-| CFN003_6 | Dòng tiền từng năm |
-| CFN003_7 | Năm |
-| CFN003_8 | Dòng tiền |
-| CFN003_9 | Thêm năm |
-| CFN003_10 | Xóa năm |
-| CFN003_11 | Tính toán |
-| CFN003_12 | Lưu dự án |
-| CFN003_13 | So sánh dự án |
-| CFN003_14 | Giải thích |
-| CFN003_15 | Xuất PDF |
-| CFN003_16 | NPV |
-| CFN003_17 | IRR |
-| CFN003_18 | Thời gian hoàn vốn |
-| CFN003_19 | Khuyến nghị |
-| CFN003_20 | Nên đầu tư |
-| CFN003_21 | Không nên đầu tư |
-| CFN003_22 | năm |
-| CFN003_23 | WACC |
-| CFN003_24 | Chưa cấu hình WACC. |
-| CFN003_25 | Tham số WACC |
-| CFN003_26 | Không tính được IRR — kiểm tra dòng tiền. |
-| CFN003_27 | Đang tính toán... |
-| CFN003_28 | Đã lưu dự án |
-| CFN003_29 | Đang lưu... |
-| CFN003_30 | Đang tải... |
-| CFN003_31 | Không có dữ liệu |
-| CFN003_32 | Đã xảy ra lỗi |
-| CFN003_33 | Thử lại |
-| CFN003_34 | Đóng |
-| CFN003_35 | Chi phí đầu tư phải lớn hơn 0 |
-| CFN003_36 | Lãi suất chiết khấu phải từ 0% đến 100% |
-| CFN003_37 | Cần ít nhất 1 năm dòng tiền |
-| CFN003_38 | Tên dự án không được để trống |
-| CFN003_39 | Dòng tiền theo năm |
-| CFN003_40 | Kết quả đánh giá |
+## §13 I18N keys
 
-**§13 total: 40 keys. Format: `{BC}_{N}`. Status: PASS.**
+```json
+{
+  "CFN003_1": "Đánh giá Dự án Đầu tư (NPV / IRR)",
+  "CFN003_2": "Tên dự án",
+  "CFN003_3": "Mô tả",
+  "CFN003_4": "Chi phí đầu tư ban đầu",
+  "CFN003_5": "Lãi suất chiết khấu",
+  "CFN003_6": "Dòng tiền từng năm",
+  "CFN003_7": "Năm",
+  "CFN003_8": "Dòng tiền",
+  "CFN003_9": "Thêm năm",
+  "CFN003_10": "Xóa năm",
+  "CFN003_11": "Tính toán",
+  "CFN003_12": "Lưu dự án",
+  "CFN003_13": "So sánh dự án",
+  "CFN003_14": "Giải thích",
+  "CFN003_15": "Xuất PDF",
+  "CFN003_16": "NPV",
+  "CFN003_17": "IRR",
+  "CFN003_18": "Thời gian hoàn vốn",
+  "CFN003_19": "Khuyến nghị",
+  "CFN003_20": "Nên đầu tư",
+  "CFN003_21": "Không nên đầu tư",
+  "CFN003_22": "năm",
+  "CFN003_23": "WACC",
+  "CFN003_24": "Chưa cấu hình WACC.",
+  "CFN003_25": "Tham số WACC",
+  "CFN003_26": "Không tính được IRR — kiểm tra dòng tiền.",
+  "CFN003_27": "Đang tính toán...",
+  "CFN003_28": "Đã lưu dự án",
+  "CFN003_29": "Đang lưu...",
+  "CFN003_30": "Đang tải...",
+  "CFN003_31": "Không có dữ liệu",
+  "CFN003_32": "Đã xảy ra lỗi",
+  "CFN003_33": "Thử lại",
+  "CFN003_34": "Đóng",
+  "CFN003_35": "Chi phí đầu tư phải lớn hơn 0",
+  "CFN003_36": "Lãi suất chiết khấu phải từ 0% đến 100%",
+  "CFN003_37": "Cần ít nhất 1 năm dòng tiền",
+  "CFN003_38": "Tên dự án không được để trống",
+  "CFN003_39": "Dòng tiền theo năm",
+  "CFN003_40": "Kết quả đánh giá"
+}
+```
+
+**§13 total: 40 keys. Format: `CFN003_{N}`. vi/en parity: OK. Status: PASS.**
 
 ---
 
-## §14. Liên kết
+## §14 Liên kết
 
-- Parent: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
-- SET-CFO-01: [SET-CFO-01.md](../SET-CFO-01/)
+- **Parent**: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
+- **SET-CFO-01**: [SET-CFO-01.md](../SET-CFO-01/)
 
 ### 14.1 UAT tối thiểu
 
-| ID           | Given             | When      | Then                     |
-|--------------|-------------------|-----------|--------------------------|
-| UAT-CFO03-01 | NPV+ dòng tiền    | Tính toán | Khuyến nghị *Nên đầu tư* |
-| UAT-CFO03-02 | WACC 12%, IRR 22% | Tính      | IRR > WACC xanh          |
-| UAT-CFO03-03 | Lưu dự án         | Reload    | Giữ grid dòng tiền       |
+| ID | Given | When | Then |
+|---|---|---|---|
+| UAT-CFO03-01 | NPV+ dòng tiền | Tính toán | Khuyến nghị *Nên đầu tư* |
+| UAT-CFO03-02 | WACC 12%, IRR 22% | Tính | IRR > WACC xanh |
+| UAT-CFO03-03 | Lưu dự án | Reload | Giữ grid dòng tiền |
 
 ### 14.2 Cần bổ sung (review)
 
-| # | Thiếu                          | Mức | Đề xuất     |
-|---|--------------------------------|:---:|-------------|
-| 1 | Chart dòng tiền tích lũy       | P1  | UX          |
-| 2 | List dự án đã lưu (màn riêng?) | P1  | Entity list |
+| # | Thiếu | Mức | Đề xuất |
+|---|---|---|---|
+| 1 | Chart dòng tiền tích lũy | P1 | UX |
+| 2 | List dự án đã lưu (màn riêng?) | P1 | Entity list |

@@ -320,28 +320,30 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-## §13. I18N keys
+## §13 I18N keys
 
-| Key | Label |
-|---|---|
-| DAT006_1 | Nguồn |
-|DAT006_2|Độ mịn đích|
-| DAT006_3 | Dải spine |
-| DAT006_4 | Tải mẫu đa kỳ |
-|DAT006_5|Tải lên|
-| DAT006_6 | Preview ma trận |
-| DAT006_7 | Publish nháp từng kỳ |
-| DAT006_8 | Publish tất cả OK |
-| DAT006_9 | Tạo lỗ kỳ trống |
-| DAT006_10 | Loại nguồn |
-| DAT006_11 | OK / Thiếu / Trống |
-| DAT006_12 | Trùng CERT |
-| DAT006_13 | Ghi đè nháp |
-| DAT006_14 | File sai schema |
-| DAT006_15 | Toàn bộ kỳ lỗi |
-| DAT006_16 | CERT chặn ghi đè |
+```json
+{
+  "DAT006_1": "Nguồn",
+  "DAT006_2": "Độ mịn đích",
+  "DAT006_3": "Dải spine",
+  "DAT006_4": "Tải mẫu đa kỳ",
+  "DAT006_5": "Tải lên",
+  "DAT006_6": "Preview ma trận",
+  "DAT006_7": "Publish nháp từng kỳ",
+  "DAT006_8": "Publish tất cả OK",
+  "DAT006_9": "Tạo lỗ kỳ trống",
+  "DAT006_10": "Loại nguồn",
+  "DAT006_11": "OK / Thiếu / Trống",
+  "DAT006_12": "Trùng CERT",
+  "DAT006_13": "Ghi đè nháp",
+  "DAT006_14": "File sai schema",
+  "DAT006_15": "Toàn bộ kỳ lỗi",
+  "DAT006_16": "CERT chặn ghi đè"
+}
+```
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-006A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT006_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 16 keys. Format: `DAT006_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

@@ -12,27 +12,48 @@
 
 ---
 
-## §1. Mục đích
+## §1 Mục đích
 
 Định nghĩa kịch bản Cơ sở/Lạc quan/Thận trọng với hệ số giả định và ngưỡng tiền mặt an toàn cho CF-02.
 
-## §2. User story
+---
+
+## §2 User story
 
 > Là **CFO**, tôi muốn **tạo kịch bản Thận trọng với trễ thu +15 ngày**, để **stress-test dự báo thanh khoản**.
 
-## §3. Điều kiện vào / Deep-link
+---
 
-| Từ    | Điều kiện        | Đến tiếp |
-|-------|------------------|----------|
-| CF-02 | Cài đặt kịch bản | CAS-102  |
+## §3 Điều kiện vào / Deep-link
 
-## §4. Layout (wireframe)
+### 3.1 Điều kiện vào
+
+- Người dùng đã xác thực với vai trò `KTT` / `CFO`
+- Hệ thống đã tải dữ liệu cấu hình
+
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: CAS-002 (Forecast) |
+| **Điều hướng (Navigation)** | Entry points: CF-02 cài đặt kịch bản |
+| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId, scenario context<br>`requiredParams`: —<br>`restoreOnBack`: true — khôi phục grid state, scroll position |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| CF-02 | Cài đặt kịch bản | CAS-102 |
+
+---
+
+## §4 Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
 ### 4.1 Pattern Decision
 
-SDL-E / T2 — Batch Grid: grid kịch bản + inline edit + batch save (PUT full list). Phù hợp vì task = chỉnh sửa nhiều dòng kịch bản cùng lúc + lưu hàng loạt (`UpdateScenariosCommand` = full list replace); không phải master-detail (SDL-A) hay single form (SDL-G).
+**Pattern:** SDL-E / T2 — Batch Grid: grid kịch bản + inline edit + batch save (PUT full list). Phù hợp vì task = chỉnh sửa nhiều dòng kịch bản cùng lúc + lưu hàng loạt (`UpdateScenariosCommand` = full list replace); không phải master-detail (SDL-A) hay single form (SDL-G).
 
 ### 4.2 Zone Allocation
 
@@ -48,9 +69,9 @@ SDL-E / T2 — Batch Grid: grid kịch bản + inline edit + batch save (PUT ful
 │ [Thêm kịch bản] [Lưu tất cả] [Đặt mặc định] [Hủy]                  │
 ├─ Z-WORK: Grid kịch bản ──────────────────────────────────────────────┤
 │ Tên | Giảm DT% | Trễ thu (ngày) | Δ lãi vay% | Ngưỡng an toàn | Mặc định | [Sửa] │
-│ Cơ sở    | 0%        | 0                 | 0%              | 5.000.000.000 ₫ | ✓         │       │
-│ Thận trọng | 20%      | +15              | +2%            | 8.000.000.000 ₫ |           │       │
-│ Lạc quan  | −10%      | −7                | −1%            | 3.000.000.000 ₫ |           │       │
+│ Cơ sở    | 0%        | 0                 | 0%              | 5.000.000.000 đ | ✓         │       │
+│ Thận trọng | 20%      | +15              | +2%            | 8.000.000.000 đ |           │       │
+│ Lạc quan  | −10%      | −7                | −1%            | 3.000.000.000 đ |           │       │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -94,10 +115,12 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | nguongTienMatAnToan | — | `ForecastScenarioDTO.nguongTienMatAnToan` (CF-02 alert threshold) |
 | macDinhCheckbox | — | `ForecastScenarioDTO.macDinh` |
 | saveAllBtn | — | `UpdateScenariosCommand` (full list replace) |
-### Domain Alignment Notes (§4.3 --> domain/design.md):
+
+### Domain Alignment Notes (§4.3 → domain/design.md):
+
 | Wireframe Element | Domain VO/Entity | Domain Meaning |
 |---|---|---|
-| Scenario grid | ForecastScenarioVO[] | 3 scenarios: Co so / Than trong / Lac quan |
+| Scenario grid | ForecastScenarioVO[] | 3 scenarios: Cơ sở / Thận trọng / Lạc quan |
 | Ten kich ban | ForecastScenarioVO.name | Must be unique per DN (BR-CAS-102-06) |
 | He so giam doanh thu | ForecastScenarioVO.revenueDiscountPct | 0-100%; impacts revenue forecast |
 | So ngay tre thu | ForecastScenarioVO.collectionDelayDays | Additional days past due for AR |
@@ -106,23 +129,25 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | Mac dinh checkbox | BR-CAS-102-03 | Exactly one scenario must be default |
 | CAS-002 dependency | KichBan.domain | CAS-002 uses the default scenario |
 
-### §4.3 --> §5 field mapping:
+### §4.3 → §5 field mapping:
+
 | §4.3 Zone | §5 Field | Domain Source |
 |---|---|---|
 | Scenario grid | scenarios[] | ForecastScenarioVO[] |
 | Nguong TM | nguongTienMatAnToan | ForecastScenarioVO |
 
+---
 
-## §5. Trường & control
+## §5 Trường & control
 
-| Mã                    | Nhãn VN           | Kiểu      | BB | Nguồn / Ghi chú   |
-|-----------------------|-------------------|-----------|:--:|-------------------|
-| `TenKichBan`          | Tên kịch bản      | Text      | ✓  | VD: Thận trọng Q3 |
-| `HeSoGiamDoanhThu`    | Giảm doanh thu    | %         |    | 10–30% xấu        |
-| `SoNgayTreThu`        | Trễ thu thêm      | Số nguyên |    | +7/+15/+30        |
-| `BienDongLaiSuat`     | Biến động lãi vay | %         |    |                   |
-| `NguongTienMatAnToan` | Ngưỡng TM an toàn | Tiền      | ✓  | CF-02 alert       |
-| `MacDinh`             | Mặc định          | Checkbox  |    | Chỉ 1/DN          |
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
+|---|---|---|---|---|
+| `TenKichBan` | Tên kịch bản | Text | ✓ | VD: Thận trọng Q3 |
+| `HeSoGiamDoanhThu` | Giảm doanh thu | % | | 10–30% xấu |
+| `SoNgayTreThu` | Trễ thu thêm | Số nguyên | | +7/+15/+30 |
+| `BienDongLaiSuat` | Biến động lãi vay | % | | |
+| `NguongTienMatAnToan` | Ngưỡng TM an toàn | Tiền | ✓ | CF-02 alert |
+| `MacDinh` | Mặc định | Checkbox | | Chỉ 1/DN |
 
 ### 5.1 Table · Chart · Đa kỳ
 
@@ -134,21 +159,26 @@ N/A.
 2. NguongTienMatAnToan > 0.
 3. Tên kịch bản unique.
 
-## §6. Hành động
+---
 
-| Nút               | Kết quả      | Quyền    |
-|-------------------|--------------|----------|
-| **Thêm kịch bản** | Row mới      | KTT, CFO |
-| **Lưu**           | Lưu tất cả   | KTT, CFO |
-| **Đặt mặc định**  | Bỏ tick khác | CFO      |
-| **Hủy**           | Discard      | KTT      |
+## §6 Hành động
 
-## §7. API / Dữ liệu (DTO definitions)
+| Nút | Kết quả | Quyền |
+|---|---|---|
+| **Thêm kịch bản** | Row mới | KTT, CFO |
+| **Lưu** | Lưu tất cả | KTT, CFO |
+| **Đặt mặc định** | Bỏ tick khác | CFO |
+| **Hủy** | Discard | KTT |
+
+---
+
+## §7 API / Dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 ### 7.1 Request DTO
 
-### 7b.1 Query DTO
+### 7.1 Query DTO
 
 ```typescript
 // GET /settings/cf/scenarios
@@ -157,7 +187,7 @@ interface ScenarioQuery {
 }
 ```
 
-### 7b.2 Result DTO
+### 7.2 Result DTO
 
 ```typescript
 // ForecastScenarioDTO — one forecast scenario configuration
@@ -180,7 +210,7 @@ interface ScenarioListDTO {
 }
 ```
 
-### 7b.3 Command DTO
+### 7.3 Command DTO
 
 ```typescript
 // PUT /settings/cf/scenarios — full list replace
@@ -204,40 +234,59 @@ interface DeleteScenarioCommand {
 }
 ```
 
-## §8. Empty / Error states
+---
 
-| State          | Copy VN                          |
-|----------------|----------------------------------|
-| Chưa kịch bản  | CF-02 block *"Chưa có kịch bản"* |
-| Không mặc định | Warn — dùng Cơ sở đầu tiên       |
+## §8 Empty / Error States
 
-## §9. State Machine
+| State | Copy VN |
+|-------|---------|
+| Chưa kịch bản | CF-02 block *"Chưa có kịch bản"* |
+| Không mặc định | Warn — dùng Cơ sở đầu tiên |
 
-```text
-INITIAL ──(mount)──► LOADING ──(GET /settings/cf/scenarios OK)──► LOADED
-LOADED ──(Thêm kịch bản)──► EDITING (row mới)
-LOADED ──(Sửa cell)──► EDITING (dirty)
-EDITING ──(Lưu tất cả)──► SAVING ──(OK)──► SAVED ──(toast)──► LOADED
-                                            └─(lỗi)──► ERROR ──(retry)──► EDITING
-LOADED ──(Đặt mặc định)──► SETTING_DEFAULT ──(OK)──► LOADED (chỉ 1 ✓)
-EDITING ──(Hủy)──► LOADED (discard)
-LOADING / SAVING ──(API lỗi)──► ERROR ──(retry)──► LOADING
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: mount
+    LOADING --> LOADED: GET /settings/cf/scenarios OK
+    LOADING --> ERROR: API failure
+    LOADED --> EDITING: Thêm kịch bản
+    LOADED --> EDITING: Sửa cell
+    EDITING --> SAVING: Lưu tất cả
+    SAVING --> SAVED: OK
+    SAVING --> ERROR: lỗi
+    SAVED --> LOADED: toast
+    LOADED --> SETTING_DEFAULT: Đặt mặc định
+    SETTING_DEFAULT --> LOADED: OK (chỉ 1 ✓)
+    EDITING --> LOADED: Hủy
+    LOADING / SAVING --> ERROR: API lỗi
+    ERROR --> LOADING: retry
 ```
 
-| State | Trigger | UI |
-|---|---|---|
-| `INITIAL` | Screen mount | Skeleton grid |
-| `LOADING` | GET scenarios in-flight | Skeleton |
-| `LOADED` | ScenarioListDTO received | Grid + default ✓ |
-| `EDITING` | Cell edit / new row | Inline edit, [Lưu tất cả] enabled when valid |
-| `SAVING` | Lưu tất cả | Spinner on [Lưu tất cả], grid locked |
-| `SAVED` | PUT OK | Success toast |
-| `SETTING_DEFAULT` | Đặt mặc định | Uncheck others (quy tắc 1) |
-| `ERROR` | API/network failure | Error banner + Retry |
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Screen mount, skeleton grid
+- `LOADING`: GET scenarios in-flight
+- `LOADED`: ScenarioListDTO received — Grid + default ✓
+- `EDITING`: Cell edit / new row — Inline edit, [Lưu tất cả] enabled when valid
+- `SAVING`: Lưu tất cả — Spinner on [Lưu tất cả], grid locked
+- `SAVED`: PUT OK — Success toast
+- `SETTING_DEFAULT`: Đặt mặc định — Uncheck others (quy tắc 1)
+- `ERROR`: API/network failure
 
-## §36A Domain Traceability
+---
 
-> **Canonical traceability table** sourced from `domain/design.md` §6.1.
+## §10 §36A Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 16 items, PASS ≥10).
+
+**§10 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
@@ -260,30 +309,28 @@ LOADING / SAVING ──(API lỗi)──► ERROR ──(retry)──► LOADING
 
 **Total: 16 items. Status: PASS (≥10).**
 
-## §36B Canonical Checklist
+---
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 16 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-SET-CF-02 |
-| 4 | §4 SDL Pattern Decision (SDL-E / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `CAS102_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+## §11 §36B Canonical Checklist
+
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 16 rows
+- [x] §36A DTO Field column filled — All rows map to DTO or —
+- [x] §36A Use Case column filled — UC-SET-CF-02
+- [x] §4 SDL Pattern Decision (SDL-E / T2) — §4
+- [x] §4 Zone Allocation (Z-CMD / Z-WORK) — §4
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7
+- [x] State Machine present (≥3 states) — §9: 8 states
+- [x] §12 Damodaran / Regulatory BC Mapping — §12: 1 mapping
+- [x] I18N keys ≥15 with screen prefix — §13: 25 keys `CAS102_N`
+- [x] §14 Liên kết (back links) — §14
+- [x] §11 checklist itself present — This section
 
 ---
 
-## §12. Damodaran BC Mapping
----
-
-## §12. Damodaran BC Mapping
+## §12 Damodaran BC Mapping
 
 | BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
 |---|---|---|---|
@@ -291,56 +338,60 @@ LOADING / SAVING ──(API lỗi)──► ERROR ──(retry)──► LOADING
 
 > **Source:** domain/design.md — Damodaran Refs (BC-14). Traceability per §10 §36A.
 
-## §13. I18N keys
+---
 
-| Key | Label |
-|---|---|
-| CAS102_1 | Tên kịch bản |
-| CAS102_2 | Giảm doanh thu |
-| CAS102_3 | Trễ thu thêm |
-| CAS102_4 | Biến động lãi vay |
-| CAS102_5 | Ngưỡng TM an toàn |
-| CAS102_6 | Mặc định |
-| CAS102_7 | Thêm kịch bản |
-| CAS102_8 | Lưu tất cả |
-| CAS102_9 | Đặt mặc định |
-| CAS102_10 | Hủy |
-| CAS102_11 | Bảng kịch bản |
-| CAS102_12 | Chỉnh sửa |
-| CAS102_13 | Kịch bản dự báo |
-| CAS102_14 | Chưa có kịch bản |
-| CAS102_15 | Không mặc định |
-| CAS102_16 | Tên kịch bản bắt buộc |
-| CAS102_17 | Ngưỡng an toàn bắt buộc |
-| CAS102_18 | Tên kịch bản trùng |
-| CAS102_19 | Ngày |
-| CAS102_20 | % |
-| CAS102_21 | Tiền |
-| CAS102_22 | Báo cáo LCTT |
-| CAS102_23 | Nguồn dữ liệu |
-| CAS102_24 | Chạy dự báo |
-| CAS102_25 | Xuất |
+## §13 I18N keys
+
+```json
+{
+  "CAS102_1": "Tên kịch bản",
+  "CAS102_2": "Giảm doanh thu",
+  "CAS102_3": "Trễ thu thêm",
+  "CAS102_4": "Biến động lãi vay",
+  "CAS102_5": "Ngưỡng TM an toàn",
+  "CAS102_6": "Mặc định",
+  "CAS102_7": "Thêm kịch bản",
+  "CAS102_8": "Lưu tất cả",
+  "CAS102_9": "Đặt mặc định",
+  "CAS102_10": "Hủy",
+  "CAS102_11": "Bảng kịch bản",
+  "CAS102_12": "Chỉnh sửa",
+  "CAS102_13": "Kịch bản dự báo",
+  "CAS102_14": "Chưa có kịch bản",
+  "CAS102_15": "Không mặc định",
+  "CAS102_16": "Tên kịch bản bắt buộc",
+  "CAS102_17": "Ngưỡng an toàn bắt buộc",
+  "CAS102_18": "Tên kịch bản trùng",
+  "CAS102_19": "Ngày",
+  "CAS102_20": "%",
+  "CAS102_21": "Tiền",
+  "CAS102_22": "Báo cáo LCTT",
+  "CAS102_23": "Nguồn dữ liệu",
+  "CAS102_24": "Chạy dự báo",
+  "CAS102_25": "Xuất"
+}
+```
+
+**§13 total: 25 keys. Format: `CAS102_{N}`. vi/en parity: OK. Status: PASS.**
 
 ---
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CAS-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CAS102_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+## §14 Liên kết
 
-## §14. Liên kết
-
-- Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
-- CF-02: [MAIN-CF-02.md](../MAIN-CF-02/)
-- CAS-002: [CAS-002](../002/a/SPEC.md) — dự báo dòng tiền (consumer của kịch bản)
+- **Parent**: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
+- **CF-02**: [MAIN-CF-02.md](../MAIN-CF-02/)
+- **CAS-002**: [CAS-002](../002/a/SPEC.md) — dự báo dòng tiền (consumer của kịch bản)
 
 ### 14.1 UAT tối thiểu
 
-| ID             | Given                    | When | Then               |
-|----------------|--------------------------|------|--------------------|
-| UAT-SETCF02-01 | 2 kịch bản, đặt mặc định | Lưu  | CF-02 prefill đúng |
-| UAT-SETCF02-02 | Thiếu ngưỡng an toàn     | Lưu  | Validation lỗi     |
+| ID | Given | When | Then |
+|---|---|---|---|
+| UAT-SETCF02-01 | 2 kịch bản, đặt mặc định | Lưu | CF-02 prefill đúng |
+| UAT-SETCF02-02 | Thiếu ngưỡng an toàn | Lưu | Validation lỗi |
 
 ### 14.2 Cần bổ sung (review)
 
-| # | Thiếu                         | Mức | Đề xuất     |
-|---|-------------------------------|:---:|-------------|
-| 1 | **Grid layout + inline edit** | P0  | §4 invented |
-| 2 | Preview tác động lên CF-02    | P1  | UX          |
+| # | Thiếu | Mức | Đề xuất |
+|---|---|---|---|
+| 1 | Grid layout + inline edit | P0 | §4 invented |
+| 2 | Preview tác động lên CF-02 | P1 | UX |

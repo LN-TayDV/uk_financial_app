@@ -12,31 +12,54 @@
 
 ---
 
-## §1. Mục đích (1–2 câu)
+## §1 Mục đích
 
 Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** để HOME nhận đúng một cảnh báo thiếu hụt (E2).
 
-## §2. User story
+---
+
+## §2 User story
 
 > Là **CFO**, tôi muốn **chạy dự báo, khóa phiên bản và thấy alert trên HOME**, để **board và hub dùng cùng forecast đã khóa**.
 
-## §3. Điều kiện vào / Deep-link
+---
 
-| Từ                  | Điều kiện         | Đến tiếp                    |
-|---------------------|-------------------|-----------------------------|
-| HOME CTA / alert E2 | Thiếu hụt đã khóa | CF-02 `?scenarioVersionId=` |
-| HOME                | Xem dự báo tiền   | CF-02                       |
-| APAR-02             | Đưa vào giả định  | CF-02 feed AP               |
-| Deep-link           | `?scenarioId=`    | Load scenario               |
+## §3 Điều kiện vào / Deep-link
 
-## §4. Bố cục (wireframe — SDL-B: Filter + Multi Result + Action)
+### 3.1 Điều kiện vào
 
-### 4.1 SDL Pattern Decision
+- Người dùng đã xác thực với vai trò `CFO` / `KTT`
+- Hệ thống đã tải dữ liệu thanh khoản
 
-- **Pattern**: SDL-B / T2
-- **Type**: T3 Operation list (Filter + Multi Result + Action)
-- **Primary Task**: Chạy dự báo tiền 13 tuần, lưu/khóa phiên bản, so sánh, xuất báo cáo
-- **Why this pattern**: Task = lọc kịch bản/kỳ + nhiều kết quả trực quan (KPI, chart, bảng) + hành động command (chạy, lưu, khóa, so sánh, xuất). Phù hợp SDL-B vì không phải master-detail CRUD (SDL-A) hay form cài đặt (SDL-G).
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: HOM-001 (Decision Hub) |
+| **Điều hướng (Navigation)** | Entry points: HOM-001 CTA/alert E2, HOME xem dự báo, APAR-02 feed AP, direct URL |
+| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId, scenario context<br>`requiredParams`: `scenarioVersionId` (optional)<br>`restoreOnBack`: true — khôi phục scenario, period, tab, filters |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| HOM-001 | CTA/alert E2 | CAS-002 `?scenarioVersionId=` |
+| HOME | Xem dự báo tiền | CAS-002 |
+| APAR-002 | Đưa vào giả định | CAS-002 feed AP |
+| Deep-link | `?scenarioId=` | Load scenario |
+
+---
+
+## §4 Layout (wireframe)
+
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+
+### 4.1 Pattern Decision
+
+**Pattern:** SDL-B / T2
+**Type:** T3 Operation list (Filter + Multi Result + Action)
+**Primary Task:** Chạy dự báo tiền 13 tuần, lưu/khóa phiên bản, so sánh, xuất báo cáo
+**Why this pattern:** Task = lọc kịch bản/kỳ + nhiều kết quả trực quan (KPI, chart, bảng) + hành động command (chạy, lưu, khóa, so sánh, xuất). Phù hợp SDL-B vì không phải master-detail CRUD (SDL-A) hay form cài đặt (SDL-G).
 
 ### 4.2 Zone Allocation (full-screen)
 
@@ -44,7 +67,7 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 |------|--------------|---------|----------|
 | Z-CMD | Top bar | [PRI Chạy dự báo] [SEC Lưu phiên bản] [DES Khóa] [NAV Trang chủ] + Period/Scenario selectors | R06, R19-R24 |
 | Z-SUB | Below Z-CMD | KPI Strip: [Số dư đầu kỳ] [Tổng thu] [Tổng chi] [Số dư cuối] [Ngày chạm ngưỡng] [Thiếu hụt max] | R07 |
-| Z-WORK | Center | Tabs: {Bảng 13 tuần} | Thực tế 12 tháng | Tóm tắt + Chart + Filter Chips + Table | R09, R18 |
+| Z-WORK | Center | Tabs: {Bảng 13 tuần \| Thực tế 12 tháng \| Tóm tắt} + Chart + Filter Chips + Table | R09, R18 |
 | Z-AUX | Inside Z-WORK | Filter chips [Tất cả] [Có breach] [Trong hạn] [Quá hạn] | R12, R27 |
 
 ### 4.3 Wireframe
@@ -56,15 +79,15 @@ FULL SCREEN (SDL-B / T2 / D1 — Form density)
 │ Ky: [Q3-2026 ▼]   Kịch bản: [Cơ sở ▼]   [So sánh ▼]                    │
 ├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
 │ KPI STRIP:                                                                    │
-│ │ So du dau ky │ Tong thu  │ Tong chi   │ So du cuoi ky │ Ngày cham nguong│ Tien thieu hut│
-│ │   154.230 Tỷ│ +45.500 Tỷ│ -12.300 Tỷ │   187.430 Tỷ│   25/08/2026   │   -2.3 Tỷ   ││
-│ │              │            │             │              │ ⏳ cham ngưỡng  │ 🔴 shortfall  ││
+│ │ So du dau ky │ Tong thu  │ Tong chi   │ So du cuoi ky │ Ngay cham nguong│ Tien thieu hut│
+│ │   154.230 Ty│ +45.500 Ty│ -12.300 Ty │   187.430 Ty│   25/08/2026   │   -2.3 Ty   ││
+│ │              │            │             │              │ ⏳ cham nguong  │ 🔴 shortfall  ││
 │ └──────────────────────────────────────────────────────────────────────────────┘    │
-│ Ngưỡng an toàn: 50.000 Tỷ ← từ CAS-102 KichBan                             │
+│ Nguong an toan: 50.000 Ty ← từ CAS-102 KichBan                             │
 │                                                                              │
 │ ⚠ ALERT BANNER (nếu cham nguong):                                            │
-│ "Chạm ngưỡng: 25/08/2026 — thiếu hụt 2.3 Tỷ dong. Đóng tiền mặt thấp hơn   │
-│  ngưỡng an toàn 50.000 Tỷ tại tuần 4."                                      │
+│ "Chạm ngưỡng: 25/08/2026 — thiếu hụt 2.3 Tỷ dong. Dong tien mat thap hon   │
+│  nguong an toan 50.000 Ty tai tuan 4."                                      │
 ├─ Z-WORK Tabs ──────────────────────────────────────────────────────────────────┤
 │ [Bang 13 tuan ▼] │ [Thuc te 12 thang] │ [Tom tat]          ← tab strip       │
 │                                                                              │
@@ -81,7 +104,7 @@ FULL SCREEN (SDL-B / T2 / D1 — Form density)
 │ │ │  W5  │ 29/07/26 │ 04/08/26 │ +40.000  │ -18.000  │  +279.430  │ Hoan thanh │  │    │
 │ │ │ ...  │          │          │          │          │            │            │  │    │
 │ │ └────────────────────────────────────────────────────────────────────────┘  │    │
-│ │ 🔴 Breach = So du cuoi < Ngưỡng an toàn (50.000 Tỷ) per CAS-102 KichBan    │  │    │
+│ │ 🔴 Breach = So du cuoi < Ngưỡng an toàn (50.000 Ty) per CAS-102 KichBan    │  │    │
 │ └───────────────────────────────────────────────────────────────────────────┘    │
 │                                                                              │
 │ ┌─ 13-WEEK FORECAST CHART ──────────────────────────────────────────────┐    │
@@ -115,40 +138,111 @@ FULL SCREEN (SDL-B / T2 / D1 — Form density)
 - Lock/Unlock: visible based on LockStatus (DA_KHOA vs DA_LUU per CAS-002 state)
 - ForecastRun = immutable snapshot per execution (BR-CAS-002-01)
 
+### 4.4 Slot Sheet
 
-## §5. Trường & control
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| runForecastBtn | Z-CMD | [PRI] | ✓ | M | always |
+| saveVersionBtn | Z-CMD | [SEC] | ✓ | M | has result |
+| lockBtn | Z-CMD | [DES] | ✓ | M | has result, not locked |
+| unlockBtn | Z-CMD | [SEC] | ✓ | M | is locked |
+| homeBtn | Z-CMD | [NAV] | ✓ | S | always |
+| periodSelector | Z-CMD | [▼] | ✓ | M | always |
+| scenarioSelector | Z-CMD | [▼] | ✓ | M | always |
+| compareBtn | Z-CMD | [SEC] | ✓ | S | has versions |
+| exportBtn | Z-CMD | [SEC] | ✓ | S | LOADED |
+| configBtn | Z-CMD | [SEC] | ✓ | S | always |
+| explainBtn | Z-CMD | [?] | — | S | always |
+| kpiOpeningBalance | Z-SUB | KPI | ✓ | M | LOADED |
+| kpiTotalInflow | Z-SUB | KPI | ✓ | M | LOADED |
+| kpiTotalOutflow | Z-SUB | KPI | ✓ | M | LOADED |
+| kpiClosingBalance | Z-SUB | KPI | ✓ | M | LOADED |
+| kpiBreachDate | Z-SUB | KPI date | ✓ | M | LOADED |
+| kpiMaxShortfall | Z-SUB | KPI | ✓ | M | LOADED |
+| kpiSafetyThreshold | Z-SUB | KPI | ✓ | M | LOADED |
+| tabs | Z-WORK | tab strip | ✓ | L | always |
+| filterChips | Z-AUX | chip group | — | L | TAB: BANG 13 TUAN |
+| table13W | Z-WORK | table | ✓ | XL | TAB: BANG 13 TUAN |
+| forecastChart | Z-WORK | chart | ✓ | XL | TAB: BANG 13 TUAN |
+| tableActual12M | Z-WORK | table | ✓ | XL | TAB: THUC TE 12 THANG |
+| summaryChart | Z-WORK | chart | — | XL | TAB: TOM TAT |
 
-| Mã                                | Nhãn VN            | Kiểu     | BB | Nguồn / Ghi chú              |
-|-----------------------------------|--------------------|----------|:--:|------------------------------|
-| `KyDuBao`                         | Kỳ dự báo          | Dropdown | ✓  | 30/90/180 ngày               |
-| `KichBan`                         | Kịch bản           | Dropdown | ✓  | SET-CF-02                    |
-| `SoDuDauKy`                       | Số dư đầu kỳ       | Tiền     |    | CF-01                        |
-| `TongThuDuKien` / `TongChiDuKien` | Tổng thu/chi DK    | Tiền     |    | readonly                     |
-| `SoDuCuoiKyDuKien`                | Số dư cuối DK      | Tiền     |    |                              |
-| `NgayChamNguong`                  | Ngày chạm ngưỡng   | Date     |    | null nếu OK                  |
-| `TienThieuHutToiDa`               | Thiếu hụt lớn nhất | Tiền     |    |                              |
-| `NguongAnToan`                    | Ngưỡng an toàn     | Tiền     |    | SET-CF-02                    |
-| `ScenarioRunId`                   | Mã lần chạy        | Hidden   |    | GOV §4                       |
-| `Version` / `LockStatus`          | Phiên bản / Khóa   | Badge    |    | 08 §4                        |
-| `PublishToHome`                   | Đẩy alert HOME     | Flag     |    | true khi Đã khóa + có breach |
-| `FeedFromApAr`                    | Dùng lịch AR/AP    | Badge    |    | E2 badge trên HOME           |
-| `HomeAlertPayload`                | Payload E2         | Object   |    | Xem §8.2                     |
+### 4.5 Binding Sheet
 
-## §6. Hành động
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| runForecastBtn | click | POST /cf/forecast/run | ALGO-CF-004 | LOADING → LOADED/BREACH | CAS002_3 |
+| saveVersionBtn | click | POST /cf/forecast/versions | ALGO-CF-005 | LOADED | CAS002_4 |
+| lockBtn | click | POST /cf/forecast/versions/{id}/lock | ALGO-CF-006 | LOADED | CAS002_5 |
+| unlockBtn | click | POST /cf/forecast/versions/{id}/unlock | ALGO-CF-006 | LOADED | CAS002_25 |
+| homeBtn | click | navigate | — | → HOM-001 | CAS002_9 |
+| compareBtn | click | GET /cf/forecast/compare | ALGO-CF-007 | → Compare view | CAS002_26 |
+| exportBtn | click | export PDF/Excel | ALGO-CF-008 | EXPORTING → LOADED | CAS002_6 |
+| configBtn | click | navigate | — | → CAS-102 | CAS002_27 |
+| tabs | change | switch view | — | LOADED (tab changed) | — |
+| filterChips | click | filter table | — | LOADED (filtered) | — |
 
-| Nút                     | Kết quả                           | Quyền    |
-|-------------------------|-----------------------------------|----------|
-| **Chạy dự báo**         | Tính lại                          | CFO, KTT |
-| **Lưu phiên bản**       | Snapshot immutable                | CFO, KTT |
-| **Khóa phiên bản**      | Lock + `PublishToHome` nếu breach | CFO, KTT |
-| **Mở khóa**             | Ngắt alert HOME ngay              | CFO, KTT |
-| **So sánh 2 phiên bản** | Overlay line                      | CFO      |
-| **Xuất báo cáo**        | PDF/Excel                         | CFO      |
-| **Cài đặt kịch bản**    | SET-CF-02                         | KTT      |
-| **? Explain**           | UI-EXPLAIN closing                | CFO      |
-| Link **Xem trên HOME**  | Preview alert E2                  | CFO      |
+### 4.6 Exceptions
 
-## §7. API / DTO
+Không có exception — pattern SDL-B/T2 chuẩn.
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| KPI: Opening Balance | ALGO-CF-001 | `ForecastRunResult.openingBalance` |
+| KPI: Total Inflow | ALGO-CF-001 | `Σ weekRows.inflow` |
+| KPI: Total Outflow | ALGO-CF-001 | `Σ weekRows.outflow` |
+| KPI: Closing Balance | ALGO-CF-001 | `last weekRows.closingBalance` |
+| KPI: Breach Date | ALGO-CF-001 | `ForecastRunResult.firstBreachDate` |
+| KPI: Max Shortfall | ALGO-CF-001 | `ForecastRunResult.maxShortfall` |
+| KPI: Safety Threshold | ALGO-CF-002 | `ScenarioVersionDTO.safetyThreshold` |
+| 13-Week Table | ALGO-CF-001 | `ForecastRunResult.weekRows[]` |
+| Forecast Chart | ALGO-CF-001 | `ForecastRunResult.weekRows[]` |
+| Safety Threshold Line | ALGO-CF-002 | `ScenarioVersionDTO.safetyThreshold` |
+| Filter Chips | ALGO-CF-003 | `ForecastWeekRow.isBreachWeek` |
+| Actual 12M Table | ALGO-CF-003 | `CashPositionListResponse` |
+
+---
+
+## §5 Trường & control
+
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
+|---|---|---|---|---|
+| `KyDuBao` | Kỳ dự báo | Dropdown | ✓ | 30/90/180 ngày |
+| `KichBan` | Kịch bản | Dropdown | ✓ | SET-CF-02 |
+| `SoDuDauKy` | Số dư đầu kỳ | Tiền | | CF-01 |
+| `TongThuDuKien` / `TongChiDuKien` | Tổng thu/chi DK | Tiền | | readonly |
+| `SoDuCuoiKyDuKien` | Số dư cuối DK | Tiền | | |
+| `NgayChamNguong` | Ngày chạm ngưỡng | Date | | null nếu OK |
+| `TienThieuHutToiDa` | Thiếu hụt lớn nhất | Tiền | | |
+| `NguongAnToan` | Ngưỡng an toàn | Tiền | | SET-CF-02 |
+| `ScenarioRunId` | Mã lần chạy | Hidden | | GOV §4 |
+| `Version` / `LockStatus` | Phiên bản / Khóa | Badge | | 08 §4 |
+| `PublishToHome` | Đẩy alert HOME | Flag | | true khi Đã khóa + có breach |
+| `FeedFromApAr` | Dùng lịch AR/AP | Badge | | E2 badge trên HOME |
+| `HomeAlertPayload` | Payload E2 | Object | | Xem §8.2 |
+
+---
+
+## §6 Hành động
+
+| Nút | Kết quả | Quyền |
+|---|---|---|
+| **Chạy dự báo** | Tính lại | CFO, KTT |
+| **Lưu phiên bản** | Snapshot immutable | CFO, KTT |
+| **Khóa phiên bản** | Lock + `PublishToHome` nếu breach | CFO, KTT |
+| **Mở khóa** | Ngắt alert HOME ngay | CFO, KTT |
+| **So sánh 2 phiên bản** | Overlay line | CFO |
+| **Xuất báo cáo** | PDF/Excel | CFO |
+| **Cài đặt kịch bản** | SET-CF-02 | KTT |
+| **? Explain** | UI-EXPLAIN closing | CFO |
+| Link **Xem trên HOME** | Preview alert E2 | CFO |
+
+---
+
+## §7 API / DTO
+
 ### 7.1 Request DTO
 
 > **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
@@ -272,37 +366,51 @@ interface UnlockCommand {
 }
 ```
 
-## §8. Empty / Error / Loading
+---
 
-| State | Trigger | UI |
-|---|---|---|
-| **LOADING** | Running forecast / loading data | Skeleton KPI + table rows + chart placeholder |
-| **EMPTY** | No scenario data | "Chưa có kịch bản nào — vui lòng chạy dự báo." |
-| **LOADED** | Data rendered | Full table + chart + KPI |
-| **ERROR** | API/network failure | Error banner + Retry |
-| **BREACH** | forecast has breachDate < today | Breach warning banner |
+## §8 Empty / Error States
 
-## §9. State Machine
+| State | Trigger | UI Copy (VN) | Action |
+|-------|---------|--------------|--------|
+| **LOADING** | Running forecast / loading data | Skeleton KPI + table rows + chart placeholder | Wait |
+| **EMPTY** | No scenario data | "Chưa có kịch bản nào — vui lòng chạy dự báo." | [Chạy dự báo] |
+| **LOADED** | Data rendered | Full table + chart + KPI | — |
+| **ERROR** | API/network failure | Error banner + Retry | Retry |
+| **BREACH** | forecast has breachDate < today | Breach warning banner | — |
 
-```text
-INITIAL → LOADING → LOADED → ERROR
-              ↓         ↓
-          EMPTY    BREACH (threshold violated)
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: mount
+    LOADING --> LOADED: GET /cf/forecast OK
+    LOADING --> EMPTY: no scenario data
+    LOADING --> ERROR: API failure
+    LOADED --> BREACH: forecast has breachDate < today
+    LOADED --> LOADING: filter change / run forecast
+    LOADED --> EXPORTING: click export
+    BREACH --> LOADED: version change / unlock
+    ERROR --> LOADING: retry
+    EXPORTING --> LOADED: OK
 ```
 
-| State | Trigger | UI |
-|---|---|---|
-| `INITIAL` | Mount, show skeleton | Skeleton KPI + table rows + chart |
-| `LOADING` | Running forecast / loading data | Spinner on KPI, table, chart |
-| `LOADED` | Data rendered | Full table + chart + KPI |
-| `EMPTY` | No scenario data | "Chưa có kịch bản nào — vui lòng chạy dự báo." |
-| `BREACH` | forecast has breachDate < today | Breach warning banner |
-| `ERROR` | API/network failure | Error banner + Retry |
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Mount, show skeleton
+- `LOADING`: Running forecast / loading data
+- `LOADED`: Full table + chart + KPI
+- `EMPTY`: No scenario data
+- `BREACH`: Forecast has breachDate < today
+- `ERROR`: API/network failure
+- `EXPORTING`: Export in-flight
 
-## §10. §36A — Domain Traceability
+---
+
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
@@ -355,25 +463,28 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 **Total: 39 items (from SPEC). Target: ≥10. Status: PASS.**
 > **Note:** Domain §6.1 has 35 canonical items. This SPEC traces the 39 UI elements actually present.
 
-## §11. §36B — Canonical Checklist
+---
 
-| # | Criterion | Status | Evidence |
-|---|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10, 39 items) | §10 has 39 rows |
-| 2 | §36A table has ≥10 items | PASS (39 items) | 39 rows in §10 |
-| 3 | §36A table has Domain Source column | PASS | Column present in §10 |
-| 4 | §36B Checklist section present | PASS (this section) | §11 present |
-| 5 | §36B has ≥13 rows | PASS (13 rows) | 13 criteria listed |
-| 6 | TypeScript DTO interfaces present | PASS (§7) | §7 has interfaces |
-| 7 | State Machine section present | PASS (§9) | §9 has 6 states |
-| 8 | State Machine has ≥3 states | PASS (6 states) | INITIAL/LOADING/LOADED/EMPTY/BREACH/ERROR |
-| 9 | §36D Damodaran / Regulatory BC Mapping | PASS (§12) | §12 has 7 mappings |
-| 10 | I18N keys section present | PASS (§13) | §13 has keys |
-| 11 | I18N keys use screen prefix (CAS002_N) | PASS | Keys use CAS002_ prefix |
-| 12 | Layout wireframe present | PASS (§4 with Z-CMD/Z-SUB/Z-WORK zones) | §4.3 wireframe with zones |
-| 13 | API endpoints present with DTO references | PASS (§7) | §7.1 has endpoints |
+## §11 §36B Canonical Checklist
 
-## §12. §36D — Damodaran BC Mapping
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 39 rows
+- [x] §36A DTO Field column filled — All rows map to DTO or —
+- [x] §36A Use Case column filled — ALGO-CF-001..010
+- [x] §4 SDL Pattern Decision (SDL-B / T2) — §4
+- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) — §4
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7
+- [x] State Machine present (≥3 states) — §9: 6 states
+- [x] §12 Damodaran / Regulatory BC Mapping — §12: 7 mappings
+- [x] I18N keys ≥15 with screen prefix — §13: 47 keys `CAS002_N`
+- [x] §14 Liên kết (back links) — §14
+- [x] §11 checklist itself present — This section
+
+---
+
+## §12 Damodaran BC Mapping
 
 | Screen Item | Damodaran BC | Subdomain | Input Source | Formula |
 |---|---|---|---|---|
@@ -387,61 +498,67 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 
 > **Note**: CAS-002 maps to Damodaran BC-8 (Cash Flow Statement) for forecast modeling and BC-2 (Working Capital) for safety threshold. The 13-week rolling forecast is a standard treasury management practice.
 
-## §13. I18N Keys
+---
 
-| Key | Vietnamese | English |
-|---|---|---|
-| CAS002_1 | Kỳ dự báo | Forecast Period |
-| CAS002_2 | Kịch bản | Scenario |
-| CAS002_3 | Chạy dự báo | Run Forecast |
-| CAS002_4 | Lưu phiên bản | Save Version |
-| CAS002_5 | Khóa phiên bản | Lock Version |
-| CAS002_6 | Xuất báo cáo | Export Report |
-| CAS002_7 | Cảnh báo thanh khoản | Liquidity Alert |
-| CAS002_8 | Dữ liệu APAR | APAR Data |
-| CAS002_9 | Trang chủ | Home |
-| CAS002_10 | Biểu đồ số dư và ngưỡng | Balance & Threshold Chart |
-| CAS002_11 | Tóm tắt kịch bản | Scenario Summary |
-| CAS002_12 | Bảng dự báo 13 tuần | 13-Week Forecast Table |
-| CAS002_13 | Bảng thực tế 12 tháng | Actual 12-Month Table |
-| CAS002_14 | Số dư đầu kỳ | Opening Balance |
-| CAS002_15 | Tổng thu dự kiến | Total Projected Inflow |
-| CAS002_16 | Tổng chi dự kiến | Total Projected Outflow |
-| CAS002_17 | Số dư cuối dự kiến | Projected Closing Balance |
-| CAS002_18 | Ngày chạm ngưỡng | Breach Date |
-| CAS002_19 | Thiếu hụt tối đa | Max Shortfall |
-| CAS002_20 | Ngưỡng an toàn | Safety Threshold |
-| CAS002_21 | Phiên bản | Version |
-| CAS002_22 | Đẩy cảnh báo lên Trang chủ | Push Alert to Home |
-| CAS002_23 | Đang phát trực tiếp | Live |
-| CAS002_24 | Nháp | Draft |
-| CAS002_25 | Mở khóa | Unlock |
-| CAS002_26 | So sánh 2 phiên bản | Compare 2 Versions |
-| CAS002_27 | Cài đặt kịch bản | Configure Scenario |
-| CAS002_28 | Giải thích chi tiết | Explain Details |
-| CAS002_29 | Xem trên Trang chủ | View on Home |
-| CAS002_30 | Chưa có kịch bản nào | No Scenarios Yet |
-| CAS002_31 | Thiếu dữ liệu AR/AP | Missing AR/AP Data |
-| CAS002_32 | Dưới ngưỡng an toàn | Below Safety Threshold |
-| CAS002_33 | Đang tải dữ liệu... | Loading Data... |
-| CAS002_34 | Thử lại | Retry |
-| CAS002_35 | Đóng | Close |
-| CAS002_36 | Dự báo Dòng tiền | Cash Flow Forecast |
-| CAS002_37 | Tuần | Week |
-| CAS002_38 | Thu | Inflow |
-| CAS002_39 | Chi | Outflow |
-| CAS002_40 | Net | Net |
-| CAS002_41 | Số dư | Balance |
-| CAS002_42 | Tháng | Month |
-| CAS002_43 | Tổng | Total |
-| CAS002_44 | tuần | weeks |
-| CAS002_45 | Chạm ngưỡng | Threshold breach |
-| CAS002_46 | thiếu | short |
-| CAS002_47 | so với ngưỡng an toàn | vs safety threshold |
+## §13 I18N keys
+
+```json
+{
+  "CAS002_1": "Kỳ dự báo",
+  "CAS002_2": "Kịch bản",
+  "CAS002_3": "Chạy dự báo",
+  "CAS002_4": "Lưu phiên bản",
+  "CAS002_5": "Khóa phiên bản",
+  "CAS002_6": "Xuất báo cáo",
+  "CAS002_7": "Cảnh báo thanh khoản",
+  "CAS002_8": "Dữ liệu APAR",
+  "CAS002_9": "Trang chủ",
+  "CAS002_10": "Biểu đồ số dư và ngưỡng",
+  "CAS002_11": "Tóm tắt kịch bản",
+  "CAS002_12": "Bảng dự báo 13 tuần",
+  "CAS002_13": "Bảng thực tế 12 tháng",
+  "CAS002_14": "Số dư đầu kỳ",
+  "CAS002_15": "Tổng thu dự kiến",
+  "CAS002_16": "Tổng chi dự kiến",
+  "CAS002_17": "Số dư cuối dự kiến",
+  "CAS002_18": "Ngày chạm ngưỡng",
+  "CAS002_19": "Thiếu hụt tối đa",
+  "CAS002_20": "Ngưỡng an toàn",
+  "CAS002_21": "Phiên bản",
+  "CAS002_22": "Đẩy cảnh báo lên Trang chủ",
+  "CAS002_23": "Đang phát trực tiếp",
+  "CAS002_24": "Nháp",
+  "CAS002_25": "Mở khóa",
+  "CAS002_26": "So sánh 2 phiên bản",
+  "CAS002_27": "Cài đặt kịch bản",
+  "CAS002_28": "Giải thích chi tiết",
+  "CAS002_29": "Xem trên Trang chủ",
+  "CAS002_30": "Chưa có kịch bản nào",
+  "CAS002_31": "Thiếu dữ liệu AR/AP",
+  "CAS002_32": "Dưới ngưỡng an toàn",
+  "CAS002_33": "Đang tải dữ liệu...",
+  "CAS002_34": "Thử lại",
+  "CAS002_35": "Đóng",
+  "CAS002_36": "Dự báo Dòng tiền",
+  "CAS002_37": "Tuần",
+  "CAS002_38": "Thu",
+  "CAS002_39": "Chi",
+  "CAS002_40": "Net",
+  "CAS002_41": "Số dư",
+  "CAS002_42": "Tháng",
+  "CAS002_43": "Tổng",
+  "CAS002_44": "tuần",
+  "CAS002_45": "Chạm ngưỡng",
+  "CAS002_46": "thiếu",
+  "CAS002_47": "so với ngưỡng an toàn"
+}
+```
 
 **§13 total: 47 keys. Format: `CAS002_{N}`. vi/en parity: OK. Status: PASS.**
 
-## §14. Liên kết
+---
+
+## §14 Liên kết
 
 - **Parent**: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
 - **CF-01**: [CAS-001](../001/a/SPEC.md) — bảng điều khiển dòng tiền (số dư đầu kỳ)

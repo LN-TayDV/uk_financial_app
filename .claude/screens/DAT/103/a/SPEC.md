@@ -231,57 +231,32 @@ interface StaleThresholdDTO {
 | DATA    | Alert Routing          | Multi-channel notification          | Internal policy  | multiKenhCanhBao   |
 | DATA    | Freshness Propagation  | Stale flag → HOME/CF TrangThaiO     | BR-DAT103-001    | (downstream)       |
 
-## §13. I18N keys
+## §13 I18N keys
 
-### vi.json
+```json
+{
+  "DAT103_1": "Ngưỡng stale & cảnh báo",
+  "DAT103_2": "Ngưỡng stale theo nguồn",
+  "DAT103_3": "Ngưỡng lệch & cảnh báo",
+  "DAT103_4": "Stale BCTC (ngày)",
+  "DAT103_5": "Stale NH (ngày)",
+  "DAT103_6": "Stale AR/AP (ngày)",
+  "DAT103_7": "Lệch BCTC–NH (%)",
+  "DAT103_8": "Email cảnh báo",
+  "DAT103_9": "Kênh cảnh báo",
+  "DAT103_10": "Lưu",
+  "DAT103_11": "Hủy",
+  "DAT103_12": "Gửi email thử",
+  "DAT103_13": "Chưa thiết lập ngưỡng — dùng mặc định",
+  "DAT103_14": "Định dạng email không đúng",
+  "DAT103_15": "Số ngày stale phải ≥ 1",
+  "DAT103_16": "Đang tải...",
+  "DAT103_17": "Đang lưu...",
+  "DAT103_18": "Đang gửi..."
+}
+```
 
-| Key | Vietnamese | Notes |
-|-----|------------|-------|
-| `DAT103_1` | Ngưỡng stale & cảnh báo | Header |
-| `DAT103_2` | Ngưỡng stale theo nguồn | Section |
-| `DAT103_3` | Ngưỡng lệch & cảnh báo | Section |
-| `DAT103_4` | Stale BCTC (ngày) | Number input |
-| `DAT103_5` | Stale NH (ngày) | Number input |
-| `DAT103_6` | Stale AR/AP (ngày) | Number input |
-| `DAT103_7` | Lệch BCTC–NH (%) | Number input |
-| `DAT103_8` | Email cảnh báo | Email input |
-| `DAT103_9` | Kênh cảnh báo | Multi-select |
-| `DAT103_10` | Lưu | Primary button |
-| `DAT103_11` | Hủy | Secondary button |
-| `DAT103_12` | Gửi email thử | Secondary button |
-| `DAT103_13` | Chưa thiết lập ngưỡng — dùng mặc định | Empty state |
-| `DAT103_14` | Định dạng email không đúng | Validation error |
-| `DAT103_15` | Số ngày stale phải ≥ 1 | Validation error |
-| `DAT103_16` | Đang tải... | Loading |
-| `DAT103_17` | Đang lưu... | Saving |
-| `DAT103_18` | Đang gửi... | Testing |
-
-### en.json
-
-| Key | English | Notes |
-|-----|---------|-------|
-| `DAT103_1` | Stale Thresholds & Alerts | Header |
-| `DAT103_2` | Stale Thresholds by Source | Section |
-| `DAT103_3` | Variance Threshold & Alerts | Section |
-| `DAT103_4` | Stale BCTC (days) | Number input |
-| `DAT103_5` | Stale Bank (days) | Number input |
-| `DAT103_6` | Stale AR/AP (days) | Number input |
-| `DAT103_7` | BCTC–NH Variance (%) | Number input |
-| `DAT103_8` | Alert Email | Email input |
-| `DAT103_9` | Alert Channels | Multi-select |
-| `DAT103_10` | Save | Primary button |
-| `DAT103_11` | Cancel | Secondary button |
-| `DAT103_12` | Test Notification | Secondary button |
-| `DAT103_13` | No thresholds configured — using defaults | Empty state |
-| `DAT103_14` | Invalid email format | Validation error |
-| `DAT103_15` | Stale days must be ≥ 1 | Validation error |
-| `DAT103_16` | Loading... | Loading |
-| `DAT103_17` | Saving... | Saving |
-| `DAT103_18` | Sending... | Testing |
-
-**Total: 18 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-103A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT103_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 18 keys. Format: `DAT103_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

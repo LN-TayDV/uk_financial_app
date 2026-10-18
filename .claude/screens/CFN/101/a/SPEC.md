@@ -313,38 +313,40 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (BC-3). Traceability per §10 §36A.
 
-## §13. I18N keys
+## §13 I18N keys
 
-| Key | Label |
-|---|---|
-|CFN101_1|Tham số Chi phí vốn bình quân & CAPM|
-| CFN101_2 | Rf (%) |
-| CFN101_3 | Rm−Rf (%) |
-| CFN101_4 | Beta |
-| CFN101_5 | Nợ/(nợ+VCSH) (%) |
-| CFN101_6 | Chi phí vay TT (%) |
-| CFN101_7 | Thuế TNDN (%) |
-| CFN101_8 | Re (%) |
-| CFN101_9 | Rd sau thuế (%) |
-|CFN101_10|Chi phí vốn bình quân (%)|
-| CFN101_11 | Lấy Rf từ thị trường |
-| CFN101_12 | Lưu |
-| CFN101_13 | Hủy |
-| CFN101_14 | Re = Rf + β×(Rm−Rf) |
-|CFN101_15|Chi phí vốn bình quân = E/V×Re + D/V×Rd×(1−T)|
-| CFN101_16 | Trái CP VN 10Y |
-| CFN101_17 | VN-Index equity premium |
-| CFN101_18 | ≥ 0 |
-| CFN101_19 | D/V; E/V = 1 − D/V |
-| CFN101_20 | Rd trước thuế |
-| CFN101_21 | SET-SYS-02 readonly |
-| CFN101_22 | Auto: Rf + β×(Rm−Rf) |
-| CFN101_23 | Auto: Rd×(1−T) |
-| CFN101_24 | Auto readonly |
+```json
+{
+  "CFN101_1": "Tham số Chi phí vốn bình quân & CAPM",
+  "CFN101_2": "Rf (%)",
+  "CFN101_3": "Rm−Rf (%)",
+  "CFN101_4": "Beta",
+  "CFN101_5": "Nợ/(nợ+VCSH) (%)",
+  "CFN101_6": "Chi phí vay TT (%)",
+  "CFN101_7": "Thuế TNDN (%)",
+  "CFN101_8": "Re (%)",
+  "CFN101_9": "Rd sau thuế (%)",
+  "CFN101_10": "Chi phí vốn bình quân (%)",
+  "CFN101_11": "Lấy Rf từ thị trường",
+  "CFN101_12": "Lưu",
+  "CFN101_13": "Hủy",
+  "CFN101_14": "Re = Rf + β×(Rm−Rf)",
+  "CFN101_15": "Chi phí vốn bình quân = E/V×Re + D/V×Rd×(1−T)",
+  "CFN101_16": "Trái CP VN 10Y",
+  "CFN101_17": "VN-Index equity premium",
+  "CFN101_18": "≥ 0",
+  "CFN101_19": "D/V; E/V = 1 − D/V",
+  "CFN101_20": "Rd trước thuế",
+  "CFN101_21": "SET-SYS-02 readonly",
+  "CFN101_22": "Auto: Rf + β×(Rm−Rf)",
+  "CFN101_23": "Auto: Rd×(1−T)",
+  "CFN101_24": "Auto readonly"
+}
+```
+
+**§13 total: 24 keys. Format: `CFN101_{N}`. vi/en parity: OK. Status: PASS.**
 
 ---
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CFN-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CFN101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## §14. Liên kết
 

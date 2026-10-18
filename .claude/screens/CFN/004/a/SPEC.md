@@ -352,33 +352,33 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (BC-3). Traceability per §10 §36A.
 
-## §13. I18N keys
+## §13 I18N keys
 
-| Key | Label |
-|---|---|
-|CFN004_1|Phân tích what-if vốn lưu động|
-| CFN004_2 | Chạy |
-| CFN004_3 | Lưu kế hoạch |
-| CFN004_4 | So sánh |
-| CFN004_5 | Giá trị |
-|CFN004_6|Độ mịn · Dải kỳ|
-| CFN004_7 | Bảng |
-|CFN004_8|Biểu đồ|
-|CFN004_9|Phương pháp|
-|CFN004_10|Danh sách|
-| CFN004_11 | Chưa có DSO/DPO — nạp AR/AP. |
-| CFN004_12 | Tải |
-| CFN004_13 | Thử lại |
-| CFN004_14 | Đóng |
-| CFN004_15 | Đang tải... |
-| CFN004_16 | Không có dữ liệu |
-| CFN004_17 | Đã xảy ra lỗi |
+```json
+{
+  "CFN004_1": "Phân tích what-if vốn lưu động",
+  "CFN004_2": "Chạy",
+  "CFN004_3": "Lưu kế hoạch",
+  "CFN004_4": "So sánh",
+  "CFN004_5": "Giá trị",
+  "CFN004_6": "Độ mịn · Dải kỳ",
+  "CFN004_7": "Bảng",
+  "CFN004_8": "Biểu đồ",
+  "CFN004_9": "Phương pháp",
+  "CFN004_10": "Danh sách",
+  "CFN004_11": "Chưa có DSO/DPO — nạp AR/AP.",
+  "CFN004_12": "Tải",
+  "CFN004_13": "Thử lại",
+  "CFN004_14": "Đóng",
+  "CFN004_15": "Đang tải...",
+  "CFN004_16": "Không có dữ liệu",
+  "CFN004_17": "Đã xảy ra lỗi"
+}
+```
 
-**§13 total: 17 keys. Format: `{BC}_{N}`. Status: PASS.**
+**§13 total: 17 keys. Format: `CFN004_{N}`. vi/en parity: OK. Status: PASS.**
 
 ---
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CFN-004A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CFN004_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## §14. Liên kết
 

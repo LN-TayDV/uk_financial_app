@@ -1,458 +1,602 @@
-# T11 — FINORA GLOBAL SCREEN ORCHESTRATION
-## Root-Cause Fix + Shared Runtime Implementation + System-Wide Integration
+# FINORA T11 — MASTER SCREEN REDESIGN & IMPLEMENTATION MANDATE
+## DOMAIN-FIRST → SPEC-DRIVEN LAYOUT REDESIGN → VUE IMPLEMENTATION → BEHAVIORAL VERIFICATION
 
-## I. MỆNH LỆNH THỰC THI
-
-Đây là nhiệm vụ triển khai kiến trúc điều phối màn hình dùng chung cho Finora, áp dụng trên toàn bộ hệ thống.
-
-**Mục tiêu là sửa code runtime để mọi màn hình được mở, hiển thị, truyền context, xử lý lifecycle và quay lại đúng hợp đồng nghiệp vụ. Không phải chỉ audit, viết tài liệu hoặc chạy build.**
-
-Tiếp tục công việc và phối hợp với các agent đang hoạt động. Không hủy, khởi động lại, ghi đè hoặc hoàn tác thay đổi của agent khác.
-
-Ưu tiên theo thứ tự:
-
-1. Xác định trạng thái code và các thay đổi đang diễn ra.
-2. Truy vết nguyên nhân gốc của lỗi điều hướng/render hiện có.
-3. Sửa cơ chế điều phối dùng chung.
-4. Kiểm thử thay đổi.
-5. Tích hợp các luồng màn hình hiện hữu.
-6. Kiểm chứng độ bao phủ toàn hệ thống.
-
-Không dừng sau bước kiểm kê hoặc thiết kế. Khi đã có đủ bằng chứng để xác định nguyên nhân, phải chuyển sang implementation ngay.
+**Mệnh lệnh thực thi bắt buộc. Không chỉ kiểm toán, không chỉ lập kế hoạch, không chỉ chạy validator/build.**
 
 ---
 
-## II. QUY TẮC CHỐNG LẶP BUILD/TEST
+# PHẦN I — MỤC TIÊU VÀ PHẠM VI
 
-Đây là điều kiện thực thi bắt buộc.
+## 1. Mục tiêu cuối cùng
 
-### 2.1. Không chạy build để thay thế việc triển khai
+Thực hiện chương trình nâng cấp toàn bộ hệ thống màn hình Finora bằng cách nghiên cứu nghiệp vụ, hoàn thiện SPEC khi cần thiết, redesign layout và trực tiếp triển khai Vue prototype.
 
-`npm run build` chỉ xác minh quá trình build, không chứng minh hành vi điều phối màn hình đúng.
+Mục tiêu ưu tiên cao nhất là:
 
-Không chạy build lặp đi lặp lại khi source không đổi.
+**Mỗi màn hình Vue phải thể hiện đúng cấu trúc nghiệp vụ, bố cục, phân cấp thông tin, vùng dữ liệu, hành động và tương tác được quy định trong Screen SPEC đã xác minh.**
 
-Quy trình bắt buộc:
+Không lấy giao diện hiện tại làm chuẩn mặc định. Không tự thiết kế theo sở thích cá nhân rồi sửa SPEC để hợp thức hóa code. Không coi việc thêm CSS, component, card, KPI hoặc toolbar là một cuộc redesign thành công.
 
-`Kiểm tra trạng thái → Xác định nguyên nhân → Sửa code → Test liên quan → Build xác nhận`
+Kết quả phải là những màn hình được triển khai thực tế, phù hợp với nghiệp vụ và có bằng chứng xác minh.
 
-Quy tắc:
+## 2. Phạm vi repository
 
-- Tái sử dụng kết quả build gần nhất nếu kết quả đó phù hợp với trạng thái source hiện tại.
-- Nếu chưa có baseline đáng tin cậy, chạy build một lần để ghi nhận trạng thái ban đầu.
-- Sau đó truy vết code và sửa nguyên nhân.
-- Chạy test mục tiêu sau khi sửa.
-- Chỉ chạy lại build khi có thay đổi source cần xác minh hoặc lý do kỹ thuật cụ thể.
-- Nếu test/build thất bại, đọc lỗi và sửa trước khi chạy lại.
-- Không chạy cùng một lệnh nhiều lần mà không có thay đổi source, lỗi mới hoặc giả thuyết cần kiểm chứng mới.
-- Không ghi log thủ công để giả lập kết quả thực thi.
-- Không dùng việc tạo task, đọc file, thống kê hoặc viết báo cáo làm bằng chứng thay thế implementation.
+Repository:
 
-Nếu không thể sửa tiếp, phải nêu blocker cụ thể cùng file, hàm và bằng chứng liên quan. Không tiếp tục lặp build để tạo hoạt động giả.
+`C:\Users\PC\Documents\AI_project\uk_financial_app`
 
-### 2.2. Điều kiện chuyển giai đoạn
+Nguồn domain, SPEC và design authority:
 
-Trong vòng implementation đầu tiên sau khi xác định nguyên nhân, phải có ít nhất một kết quả có thể kiểm tra:
+`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens`
 
-- Code runtime đã được sửa tại đúng tầng dùng chung; hoặc
-- Một test tái hiện lỗi đã được tạo, kèm bằng chứng xác định blocker thực sự ngăn việc sửa.
+Phạm vi triển khai giao diện chính:
 
-Ưu tiên sửa code ngay khi nguyên nhân đã rõ.
+`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens\prototype`
 
-Không được kết thúc vòng làm việc chỉ bằng một báo cáo audit hoặc một build PASS.
+Các module dùng chung như router, navigation registry, presentation resolver, modal/drawer host, i18n hoặc design system chỉ được sửa khi thực sự cần thiết và nằm trong phạm vi được phép.
 
----
+Trước khi bắt đầu, phải xác minh cấu trúc thư mục và đường dẫn thực tế. Không giả định cấu trúc từ báo cáo cũ nếu chưa đối chiếu.
 
-## III. PHẠM VI VÀ BẢO VỆ THAY ĐỔI
+## 3. Bảo toàn công việc đang thực hiện
 
-Phạm vi là kiến trúc screen registry, navigation dispatcher, presentation resolver, screen renderer, modal/drawer host, context, lifecycle, đồng bộ dữ liệu và các luồng gọi màn hình liên quan.
+Đây là nhiệm vụ tiếp nối công việc hiện tại, không phải lý do để khởi động lại toàn bộ dự án.
 
-Trước khi sửa:
+Bắt buộc:
 
-- Kiểm tra Git status, diff và các file chưa được theo dõi.
-- Xác định thay đổi nào có sẵn, thay đổi nào thuộc agent hiện tại và thay đổi nào có thể thuộc agent khác.
-- Kiểm tra đúng repository, branch và worktree đang được sử dụng.
-- Không reset, checkout, revert, xóa hoặc ghi đè thay đổi chưa được xác minh.
-- Không chỉnh sửa ngoài phạm vi dự án hoặc các tài sản đã được bảo vệ.
-- Không tạo framework điều hướng thứ hai nếu đã có cơ chế dùng chung.
+- Kiểm tra Git status và diff trước khi sửa.
+- Nhận diện thay đổi đã có, thay đổi đang thực hiện và file có nguy cơ xung đột.
+- Không reset, rollback hoặc ghi đè mù quáng.
+- Không xóa hoặc di chuyển hàng loạt file.
+- Không khởi động nhiều build/test trùng nhau.
+- Không tạo task, log, report hoặc thư mục mới nếu đã có cơ chế tương đương.
+- Tái sử dụng Master TODO và tài liệu hiện hữu khi phù hợp.
+- Không sửa tài liệu domain nguồn hoặc kiến trúc ngoài phạm vi được phép.
 
-Ưu tiên sửa tối thiểu nhưng đúng kiến trúc. Không tạo hàng loạt file, task, báo cáo hoặc thư mục mới nếu không cần thiết.
+Nếu có nhiều agent đang hoạt động, tránh sửa đồng thời cùng một file. Tiếp tục xử lý các phần độc lập có thể thực hiện an toàn.
 
 ---
 
-## IV. KIỂM TRA VÀ TRUY VẾT NGUYÊN NHÂN GỐC
+# PHẦN II — THỨ TỰ ƯU TIÊN TUYỆT ĐỐI
 
-Không giả định trước tên file hoặc nguyên nhân. Kiểm tra implementation thực tế để xác định:
+Mọi công việc phải tuân theo thứ tự:
 
-- Screen registry và metadata.
-- `parentScreen`, `isMainEntry`, `navigationRelationship`, `contextContract` hoặc cấu trúc tương đương.
-- Navigation dispatcher và các hàm mở màn hình.
-- Presentation mode resolver.
-- Component renderer.
-- Modal host và drawer host.
-- Router và cơ chế giữ lại màn nguồn.
-- Cơ chế truyền context, record ID và query parameters.
-- Lifecycle của form, detail và màn chỉnh sửa.
-- Các nơi mở component trực tiếp, bỏ qua orchestrator.
-- Các nơi tự quyết định modal/page bằng điều kiện cục bộ.
-- Các nơi gắn màn đích thành `div` hoặc sibling trong normal document flow.
+1. Đọc domain và kiến trúc liên quan.
+2. Đọc Screen SPEC có thẩm quyền.
+3. Kiểm tra Vue prototype hiện tại.
+4. Xác định sai lệch giữa nghiệp vụ, SPEC và giao diện.
+5. Nghiên cứu giải pháp trình bày phù hợp nếu cần.
+6. Quyết định layout và cập nhật SPEC nếu thiết kế hiện tại chưa đúng.
+7. Xác minh SPEC đã cập nhật.
+8. Trực tiếp sửa Vue, TypeScript, CSS và i18n liên quan.
+9. Kiểm tra tương tác, điều hướng và dữ liệu hiển thị.
+10. Chạy các test cần thiết và ghi nhận bằng chứng.
+11. Cập nhật Master TODO.
+12. Chuyển sang màn hình hoặc batch tiếp theo.
 
-Truy vết ít nhất một luồng lỗi hoàn chỉnh:
+**Không được thay thế bước triển khai Vue bằng bất kỳ hoạt động nào khác.**
 
-`UI Action → Dispatcher → Relationship Resolution → Context Validation → Presentation Resolution → Renderer/Overlay Host → Target Screen → Lifecycle → Close/Return → Source State Restoration`
+Build, typecheck, validator, inventory và báo cáo chỉ là công cụ hỗ trợ. Chúng không phải sản phẩm cuối cùng.
 
-Với từng bước, xác định dữ liệu đầu vào, kết quả và nơi quyết định bị mất hoặc bị ghi đè.
-
-Không kết luận chỉ dựa trên tên biến, screen ID hoặc nội dung spec. Phải xác minh đường đi thực tế của lệnh gọi.
+Nếu đã đủ thông tin để triển khai một màn hình, phải triển khai ngay trong cùng vòng công việc, không chờ khảo sát toàn bộ hệ thống mới bắt đầu sửa code.
 
 ---
 
-## V. MÔ HÌNH HỢP ĐỒNG SCREEN TOÀN HỆ THỐNG
+# PHẦN III — KHẢO SÁT TOÀN BỘ VÀ MASTER TODO DUY NHẤT
 
-Chuẩn hóa kiến trúc dựa trên code hiện hữu. Tái sử dụng các kiểu dữ liệu, registry và API đang có nếu phù hợp.
+## 4. Kiểm kê toàn bộ phạm vi
 
-Phải phân biệt rõ bảy khái niệm:
+Thực hiện một lần việc kiểm kê có hệ thống các màn hình thuộc phạm vi `.claude\screens`, bao gồm:
 
-1. **Screen identity:** định danh màn hình.
-2. **Business ownership:** miền nghiệp vụ và capability sở hữu chức năng.
-3. **Navigation relationship:** quan hệ gọi giữa các màn hình.
-4. **Presentation mode:** cách hiển thị màn đích.
-5. **Invocation context:** dữ liệu và nguồn gọi.
-6. **Screen lifecycle:** mở, tải, chỉnh sửa, lưu, hủy, đóng và quay lại.
-7. **Authorization:** quyền truy cập chức năng và dữ liệu.
+- Screen ID và tên nghiệp vụ.
+- SPEC tương ứng.
+- Vue prototype tương ứng.
+- Các biến thể và trạng thái của màn hình.
+- Modal, dialog, drawer và nested tabs được mô tả trong SPEC.
+- Quan hệ cha–con và liên kết điều hướng theo ngữ cảnh.
+- Các component, composable, registry và service dùng chung.
+- Những màn hình chưa có prototype hoặc chỉ là stub.
+- Những màn hình có SPEC nhưng chưa có đủ bằng chứng nghiệp vụ.
 
-Không suy ra presentation mode chỉ từ subsystem, screen ID, hậu tố A/B/C/D hoặc quan hệ cha–con.
+Không suy ra số lượng màn hình chỉ từ số file Vue hoặc số SPEC. Xác định danh tính màn hình theo registry, ID, biến thể và cấu trúc thực tế.
 
-Một screen có thể được gọi từ nhiều nguồn và có presentation mode khác nhau nếu hợp đồng nghiệp vụ cho phép. Không nhân bản screen chỉ để tạo nhiều cách hiển thị.
+Không coi mỗi modal là một màn hình độc lập nếu kiến trúc dự án quy định nó là presentation mode của màn hình khác. Đồng thời, không bỏ sót các luồng modal/drawer chỉ vì chúng không có file SPEC riêng.
 
-### 5.1. Navigation relationship
+## 5. Tạo hoặc cập nhật Master TODO
 
-Mỗi quan hệ gọi màn hình cần xác định được, trực tiếp hoặc thông qua hợp đồng hiện hữu:
+Chỉ sử dụng **một Master TODO duy nhất** trong vị trí quản lý công việc hiện hữu của dự án. Không tạo thêm bản sao nếu đã có file phù hợp.
 
-- Screen nguồn.
-- Screen đích.
-- Loại quan hệ.
-- Action hoặc trigger.
-- Presentation mode hoặc quy tắc phân giải mode.
-- Tham số bắt buộc và tùy chọn.
+Master TODO phải bao phủ toàn bộ màn hình đã kiểm kê.
+
+Mỗi mục phải có:
+
+- Screen ID và tên nghiệp vụ.
+- Đường dẫn SPEC và prototype.
+- Domain/bounded context.
+- Use case chính.
+- Các màn hình liên quan và quan hệ điều hướng.
+- Sai lệch đã xác minh giữa Domain, SPEC và Vue.
+- Vấn đề layout và tương tác.
+- Nhu cầu cập nhật SPEC.
+- Công việc triển khai Vue.
+- Phụ thuộc và blocker.
+- Mức độ ưu tiên cùng lý do.
+- Trạng thái và bằng chứng nghiệm thu.
+
+Dùng trạng thái phản ánh đúng công việc, ví dụ:
+
+- `NOT_ASSESSED`
+- `RESEARCHED`
+- `SPEC_UPDATE_REQUIRED`
+- `SPEC_VERIFIED`
+- `IMPLEMENTING`
+- `IMPLEMENTED`
+- `VERIFYING`
+- `DONE`
+- `BLOCKED`
+
+Điều chỉnh tên trạng thái theo convention hiện có nếu dự án đã có chuẩn.
+
+Không đánh dấu `DONE` chỉ vì SPEC tồn tại, code biên dịch thành công hoặc component đã được import.
+
+## 6. Ưu tiên thực hiện
+
+Ưu tiên dựa trên:
+
+1. Sai lệch nghiêm trọng giữa Domain và SPEC.
+2. Layout hiện tại trái với SPEC.
+3. Lỗi workflow hoặc hành vi khiến người dùng không thể hoàn thành nghiệp vụ.
+4. Lỗi điều hướng, mất context hoặc sai presentation mode.
+5. Lỗi dữ liệu và calculation có thể ảnh hưởng quyết định tài chính.
+6. Màn hình quan trọng được nhiều workflow sử dụng.
+7. Vấn đề i18n và tính nhất quán ảnh hưởng diện rộng.
+8. Những cải tiến chất lượng khác.
+
+Không chỉ chọn màn hình dễ sửa để tăng số lượng PASS.
+
+Master TODO là công cụ điều phối. Sau khi hoàn thành kiểm kê cần thiết, tiếp tục implementation liên tục cho đến khi hết phạm vi khả thi.
+
+---
+
+# PHẦN IV — DOMAIN VÀ SPEC LÀ NGUỒN QUYẾT ĐỊNH
+
+## 7. Nghiên cứu đúng nguồn có thẩm quyền
+
+Trước khi redesign mỗi màn hình, đọc những tài liệu thực sự liên quan:
+
+- Domain và bounded context.
+- Use case và workflow.
+- Entity model, data contract và nguồn dữ liệu.
+- Business rules và calculation specification.
+- Screen SPEC.
+- Screen Design Language.
+- Financial layout patterns.
+- Navigation và presentation contracts.
+- Vue prototype cùng các dependency liên quan.
+
+Chỉ truy xuất tài liệu cần thiết cho màn hình đang xử lý. Không đọc hàng loạt tài liệu không liên quan để tạo cảm giác đã nghiên cứu đầy đủ.
+
+Khi có mâu thuẫn, ưu tiên theo authority được kiến trúc dự án quy định. Không mặc định Vue hiện tại là đúng và cũng không mặc định mọi SPEC đều đúng.
+
+Nếu SPEC mâu thuẫn với domain hoặc business rules có thẩm quyền:
+
+1. Xác định rõ mâu thuẫn.
+2. Truy nguyên bằng chứng.
+3. Cập nhật SPEC theo đúng quy trình được phép.
+4. Xác minh lại SPEC.
+5. Sau đó mới tiếp tục implementation.
+
+Không tự sửa nguồn domain chỉ để phù hợp với code hoặc giao diện.
+
+## 8. Xác định trách nhiệm nghiệp vụ của màn hình
+
+Với mỗi màn hình, phải xác định:
+
+- Người dùng đang cố gắng hoàn thành công việc gì?
+- Màn hình cần hỗ trợ xem, nhập, so sánh, phân tích hay ra quyết định gì?
+- Entity và dữ liệu nào cần xuất hiện?
+- Các hành động chính và phụ là gì?
+- Nội dung nào cần ưu tiên thị giác?
+- Dữ liệu nào cần hiển thị đồng thời để người dùng so sánh?
+- Hành động nào mở màn hình khác, modal hoặc drawer?
+- Context nào phải truyền đi và khôi phục khi quay lại?
+- Những trạng thái nghiệp vụ và trạng thái dữ liệu nào có thể xảy ra?
+
+Không thêm nghiệp vụ, KPI, công thức, cảnh báo hoặc action chỉ vì các sản phẩm khác có chúng.
+
+Nếu thiếu căn cứ, ghi nhận `UNVERIFIED` hoặc `DOMAIN_GAP` theo convention hiện hữu và chỉ triển khai phần có đủ cơ sở.
+
+---
+
+# PHẦN V — REDESIGN LAYOUT ĐÚNG SPEC
+
+## 9. SPEC phải chuyển thành quyết định layout cụ thể
+
+Với từng màn hình, chuyển yêu cầu của SPEC thành cấu trúc có thể kiểm tra trực tiếp trong Vue.
+
+Xác định các yếu tố mà SPEC thực sự yêu cầu:
+
+- Business title và context.
+- Thứ tự section.
+- Header và toolbar.
+- Primary actions và secondary actions.
+- Filter, search và query controls.
+- Bảng dữ liệu, ma trận, biểu đồ và vùng phân tích.
+- Form nhập liệu và validation.
+- Detail panel hoặc master–detail.
+- Tabs và nested tabs.
+- Modal, drawer, dialog và presentation mode.
+- Empty, loading, error, unavailable và success states.
+- Đường điều hướng và hành vi quay lại.
+- Responsive behavior.
+
+Không bắt buộc mọi màn hình phải có tất cả các thành phần trên. Chỉ triển khai những thành phần có căn cứ từ nghiệp vụ và SPEC.
+
+## 10. Wireframe và cấu trúc thông tin
+
+Nếu SPEC có wireframe, dùng nó làm căn cứ đối chiếu trực tiếp.
+
+Nếu SPEC thiếu wireframe hoặc wireframe không đủ rõ để triển khai:
+
+1. Nghiên cứu workflow và yêu cầu nghiệp vụ.
+2. Xác định layout phù hợp.
+3. Cập nhật wireframe theo chuẩn hiện hữu của SPEC.
+4. Kiểm tra các thành phần, trạng thái và tương tác.
+5. Xác minh SPEC trước khi triển khai Vue.
+
+Giữ nguyên cấu trúc và các section bắt buộc của SPEC theo convention dự án.
+
+Không viết wireframe mang tính hình thức mà không phản ánh được bố cục thực tế.
+
+Không dùng mô tả chung chung như “có bảng dữ liệu”, “có các nút hành động” khi nghiệp vụ yêu cầu chỉ rõ vị trí, nội dung và quan hệ của chúng.
+
+## 11. Lựa chọn presentation pattern theo nghiệp vụ
+
+Có thể sử dụng các pattern như:
+
+- Data Table / List.
+- Master–Detail.
+- Detail Page.
+- Detail Drawer.
+- Transaction Entry/Edit Form.
+- Portfolio Analytics Workspace.
+- Financial Statement Workspace.
+- Reporting and Comparison Workspace.
+- Configuration Workspace.
+
+Đây là các lựa chọn, không phải checklist bắt buộc.
+
+Không áp dụng một `FinancialPageLayout` chung cho toàn bộ màn hình. Shared components chỉ chuẩn hóa các thành phần dùng chung; không được làm mất cấu trúc nghiệp vụ riêng.
+
+Không đưa Screen ID vào business title chính nếu SPEC không yêu cầu.
+
+Không trộn tiêu đề, bộ lọc, thao tác và vùng dữ liệu thành một khối thiếu phân cấp.
+
+Không thêm card, chart, tab, KPI hoặc toolbar chỉ để tạo cảm giác giao diện hiện đại.
+
+## 12. Nghiên cứu thiết kế bên ngoài
+
+Khi cần cải thiện layout, có thể nghiên cứu sản phẩm tài chính chuyên nghiệp, design systems và các tài liệu thiết kế có thể kiểm chứng.
+
+Chỉ dùng nghiên cứu bên ngoài để cải thiện cách trình bày, khả năng đọc dữ liệu, mật độ thông tin, thao tác và trải nghiệm.
+
+Không sao chép máy móc. Không sử dụng giao diện tham khảo để tự suy ra nghiệp vụ, công thức hoặc business rules của Finora.
+
+Nếu layout hiện tại đã phù hợp với domain và SPEC, giữ nguyên sau khi đã kiểm chứng. Redesign có nghĩa là cải thiện dựa trên bằng chứng, không phải bắt buộc thay đổi mọi thứ.
+
+---
+
+# PHẦN VI — TRIỂN KHAI VUE TRỰC TIẾP
+
+## 13. Phạm vi implementation
+
+Ưu tiên sửa trực tiếp trong:
+
+`C:\Users\PC\Documents\AI_project\uk_financial_app\.claude\screens\prototype`
+
+Tuân thủ naming convention hiện hữu. Ví dụ:
+
+- Vue component: `index.vue`
+- TypeScript: `gov001.a.ts`
+- CSS: `gov001.a.css`
+
+Các tên ví dụ chỉ minh họa convention đã được sử dụng trong dự án. Xác minh cấu trúc thực tế trước khi tạo hoặc đổi tên file.
+
+Không tạo component hoặc file mới chỉ để né việc sửa component hiện hữu.
+
+## 14. Quy trình implementation cho mỗi màn hình
+
+Sau khi SPEC đã được xác minh:
+
+1. Đọc Vue và dependency liên quan.
+2. Đối chiếu cấu trúc hiện tại với SPEC.
+3. Sửa template theo layout đã được xác định.
+4. Tổ chức lại header, actions, filters, data và detail.
+5. Sửa table, matrix, chart, form, tabs và overlays theo yêu cầu.
+6. Kết nối handlers và navigation contracts.
+7. Truyền đúng entity ID, required params và invocation context.
+8. Bảo toàn state khi mở/đóng màn con và khi quay lại.
+9. Hoàn thiện TypeScript types.
+10. Hoàn thiện i18n.
+11. Xử lý các trạng thái giao diện cần thiết.
+12. Kiểm tra lại layout với SPEC.
+13. Chạy kiểm thử phù hợp.
+14. Cập nhật Master TODO.
+15. Tiếp tục màn hình tiếp theo.
+
+Không dừng sau bước đọc, thiết kế hoặc lập danh sách.
+
+## 15. Tương tác phải hoạt động thực tế
+
+Không chấp nhận các thành phần chỉ có vẻ tương tác.
+
+- Button phải thực hiện đúng hành động được quy định.
+- Tab phải đổi nội dung thực tế.
+- Filter phải ảnh hưởng đến tập dữ liệu.
+- Search phải có logic tìm kiếm phù hợp.
+- Row click hoặc entity link phải mở đúng detail.
+- Modal và drawer phải tuân thủ presentation contract.
+- Submit phải validate và thực hiện đúng luồng đã hỗ trợ.
+- Cancel và Close phải khôi phục trạng thái đúng quy định.
+- Navigation phải truyền context chính xác.
+- Toast hoặc success state chỉ xuất hiện khi hành động tương ứng thực sự thành công.
+
+Nếu backend/API chưa tồn tại, không giả vờ đã lưu dữ liệu. Chỉ dùng mock có nguồn gốc rõ ràng khi được phép, giữ hợp đồng dữ liệu phù hợp và thể hiện đúng trạng thái chưa có backend.
+
+Không tự tạo business rules hoặc workflow để làm nút có vẻ hoạt động.
+
+## 16. Xử lý kiến trúc dùng chung
+
+Nếu nhiều màn hình gặp cùng lỗi trong:
+
+- Router.
+- Screen registry.
+- Navigation dispatcher.
+- Presentation resolver.
+- Modal/drawer host.
+- Context contract.
+- I18n infrastructure.
+- Shared financial components.
+
+Hãy truy nguyên nguyên nhân gốc và sửa đúng tầng kiến trúc trong phạm vi cho phép.
+
+Sau khi sửa, kiểm tra các màn hình phụ thuộc bị ảnh hưởng.
+
+Không tạo framework thứ hai hoặc viết điều kiện đặc biệt theo từng Screen ID để né lỗi kiến trúc chung.
+
+Đồng thời, không dùng lý do “cần hoàn thiện kiến trúc toàn hệ thống” để trì hoãn những màn hình đã đủ điều kiện triển khai.
+
+---
+
+# PHẦN VII — ĐIỀU HƯỚNG VÀ QUAN HỆ MÀN HÌNH
+
+## 17. Điều hướng dựa trên quan hệ nghiệp vụ
+
+Không coi mọi màn hình là một entry ngang hàng trong sidebar.
+
+Phải tuân thủ registry và navigation contract hiện có để phân biệt:
+
+- Màn hình chính.
+- Màn hình con.
+- Màn hình được mở theo ngữ cảnh.
+- Modal hoặc drawer.
+- Màn hình có quan hệ lồng nhau.
+- Màn hình có thể được mở từ nhiều nguồn.
+
+Ví dụ, quan hệ `A → B/C/D` không có nghĩa B, C, D đều phải xuất hiện như entry độc lập trong sidebar.
+
+Một màn hình có thể là con của màn hình khác theo ngữ cảnh. Nếu contract cho phép, C có thể được mở từ B ngay cả khi B và C cùng nằm trong một nhánh điều hướng lớn hơn.
+
+Không hardcode quan hệ này chỉ dựa trên tên Screen ID. Đọc registry, SPEC và contract có thẩm quyền.
+
+## 18. Truyền context và quản lý trạng thái
+
+Khi mở màn hình con, modal hoặc drawer, kiểm tra:
+
+- Entity ID.
+- Required params.
 - Invocation context.
-- Chính sách giữ trạng thái màn nguồn.
-- Hành vi đóng/quay lại.
-- Quyền truy cập.
-- Kết quả trả về và chính sách đồng bộ dữ liệu.
-- Chính sách xử lý thay đổi chưa lưu nếu áp dụng.
-
-Các quan hệ cần hỗ trợ:
-
-- List → Detail.
-- List → Create.
-- Detail → Edit.
-- Parent → nhiều child.
-- Child → nested child.
-- Screen liên quan theo context.
-- Cross-navigation giữa capability/subsystem.
-- Một screen được nhiều nguồn gọi.
-- Mở lại screen với context đã xác định.
-
-Không mô hình hóa toàn bộ hệ thống thành cây cha–con đơn giản. Screen identity và navigation relationship phải độc lập.
-
-### 5.2. Presentation mode
-
-Chuẩn hóa ít nhất:
-
-- `page`: màn độc lập trong vùng nội dung chính.
-- `modal`: hộp thoại phủ lên màn nguồn.
-- `drawer`: panel trượt từ cạnh màn hình.
-- `inline`: nội dung nhúng thực sự trong bố cục màn nguồn.
-
-Tái sử dụng enum/type hiện có nếu đã tồn tại.
-
-Presentation resolver phải xét hợp đồng gọi màn hình, context và quy tắc nghiệp vụ đã được xác định. Không hardcode điều kiện riêng cho từng screen ID để che lỗi.
-
-Nếu yêu cầu là `modal`, renderer phải tạo modal thực sự thông qua shared modal host. Không được âm thầm chuyển thành sibling `div`, inline panel hoặc page.
-
-Nếu mode không hợp lệ hoặc không thể render, trả về lỗi có thể nhận biết hoặc sử dụng fallback được khai báo minh bạch trong hợp đồng. Không tự động thay đổi mode mà không có quy tắc.
-
----
-
-## VI. SHARED ORCHESTRATOR VÀ RENDERING HOST
-
-Kiểm tra cơ chế hiện có rồi hoàn thiện các trách nhiệm logic sau. Đây không phải yêu cầu tạo một module cho mỗi dòng.
-
-### 6.1. Registry
-
-Cung cấp screen identity, metadata, capability, route/component mapping và các contract liên quan.
-
-Registry không tự quyết định mọi presentation mode chỉ dựa trên danh tính màn hình.
-
-### 6.2. Relationship resolver
-
-Xác định quan hệ gọi, tính hợp lệ của nguồn gọi, tham số bắt buộc và các quy tắc context.
-
-Không mặc định screen chỉ có một parent duy nhất.
-
-### 6.3. Action dispatcher
-
-Nhận yêu cầu mở màn hình có kiểu từ button, table, form và các UI action khác.
-
-Không để từng component tự dựng cơ chế render màn đích khác nhau.
-
-### 6.4. Presentation resolver
-
-Giải quyết mode theo navigation contract, context và quy tắc đã xác định.
-
-Không suy diễn mode từ hậu tố screen ID hoặc quan hệ cha–con.
-
-### 6.5. Screen renderer
-
-Chịu trách nhiệm render màn đích theo mode đã phân giải. Không âm thầm bỏ qua mode được yêu cầu.
-
-### 6.6. Overlay host
-
-Quản lý modal và drawer tập trung, bao gồm stacking, close, focus, context và kết quả trả về.
-
-Tái sử dụng host hiện có nếu đáp ứng được hợp đồng.
-
-### 6.7. Context và lifecycle manager
-
-Quản lý context có kiểu, tham số bắt buộc, dữ liệu nguồn gọi, kết quả thao tác, dirty state, đóng và khôi phục trạng thái màn nguồn.
-
-Không truyền một object toàn cục không kiểm soát cho mọi screen.
-
-### 6.8. Data synchronization và authorization
-
-Sau khi thao tác thành công, trả về kết quả có cấu trúc để màn nguồn cập nhật hoặc invalidate dữ liệu bằng cơ chế hiện có.
-
-Kiểm tra quyền tại tầng phù hợp. Không coi việc ẩn button ở frontend là cơ chế bảo vệ dữ liệu duy nhất nếu backend có authorization.
-
----
-
-## VII. MODAL, DRAWER VÀ NESTED PRESENTATION
-
-Mọi screen được mở bằng modal hoặc drawer phải sử dụng host tương ứng.
-
-Bảo đảm:
-
-- Màn nguồn không bị thay đổi cấu trúc bố cục ngoài ý muốn.
-- Overlay, z-index, stacking context và overflow đúng.
-- Truyền đúng record ID, tham số và invocation context.
-- Không render trùng cùng một overlay.
-- Không hiển thị dữ liệu của record cũ khi chuyển record.
-- Không làm mất state màn nguồn.
-- Có hành vi đóng, quay lại và xử lý lỗi nhất quán.
-- Có xử lý bàn phím, focus và khả năng tiếp cận phù hợp.
-- Không đóng ngoài ý muốn khi có thay đổi chưa lưu.
-- Không tự chuyển sang mode khác nếu chưa có fallback được khai báo.
-
-Đối với modal lồng nhau:
-
-- Có quy tắc stack rõ ràng.
-- Chỉ modal trên cùng nhận tương tác.
-- Đóng modal con không tự động đóng modal cha.
-- Context được liên kết đúng với từng invocation.
-- Focus được trả về đúng phần tử gọi khi đóng.
-- Không chồng modal bằng các luồng render độc lập không được quản lý.
-
-Nếu design system hiện có chưa hỗ trợ một trường hợp, xác định cách mở rộng tối thiểu và tương thích ngược.
-
----
-
-## VIII. CONTEXT VÀ BẢO TOÀN TRẠNG THÁI
-
-Khi mở B từ A, phải xác định trạng thái nào được giữ và dữ liệu nào được truyền.
-
-Đối với màn danh sách, có thể bao gồm:
-
-- Filter.
-- Search query.
-- Page index.
-- Sort state.
-- Scroll position.
-- Selected record.
-- Table state khác đang được sử dụng.
-
-Khi đóng B, khôi phục A theo chính sách đã khai báo. Không reset hoặc tải lại vô điều kiện.
-
-Đối với luồng chỉnh sửa:
-
-- Phân biệt create, view và edit.
-- Xác định pristine/dirty state.
-- Validation thất bại phải giữ lại dữ liệu người dùng nhập.
-- Lưu thất bại không được cập nhật giả dữ liệu màn nguồn.
-- Lưu thành công trả về kết quả có cấu trúc.
-- Hủy phải tuân thủ chính sách xác nhận khi có thay đổi chưa lưu.
-- Màn nguồn cập nhật theo cơ chế hiện hữu.
-- Context bắt buộc bị thiếu phải tạo lỗi rõ ràng, không âm thầm dùng giá trị giả.
-
-Ưu tiên dùng state management và data layer hiện có; không xây hệ thống persistence hoặc synchronization mới nếu chưa cần thiết.
-
----
-
-## IX. SCREEN SPEC VÀ DESIGN SYSTEM
-
-Rà soát các screen spec và metadata hiện hữu để xác định nguồn thẩm quyền theo quy tắc của dự án.
-
-Các action quan trọng phải mô tả được:
-
-- Nguồn gọi và trigger.
-- Screen đích.
 - Presentation mode.
-- Input/context contract.
-- Kết quả sau khi hoàn thành.
-- Hành vi đóng/quay lại.
-- Chính sách lưu, hủy và đồng bộ dữ liệu nếu áp dụng.
+- State cần kế thừa.
+- State cần khôi phục khi quay lại.
+- Hành vi refresh hoặc đồng bộ dữ liệu.
+- Hành vi khi thiếu context hoặc entity không tồn tại.
 
-Bổ sung vào cấu trúc hiện có. Không tạo spec trùng lặp hoặc viết lại hàng loạt tài liệu không liên quan.
+Không để nút mở màn hình chỉ đóng modal hoặc reset form mà không thực hiện use case thực sự.
 
-Nếu spec và runtime mâu thuẫn:
-
-1. Xác định nội dung mâu thuẫn.
-2. Kiểm tra nguồn thẩm quyền.
-3. Xác định hành vi nghiệp vụ dự kiến.
-4. Sửa đúng tầng.
-5. Bổ sung test ngăn hồi quy.
-
-Không tự suy đoán nghiệp vụ chỉ để làm cho test PASS.
+Không tự tạo một navigation contract mới nếu dự án đã có cơ chế tương đương.
 
 ---
 
-## X. TRIỂN KHAI THEO VERTICAL SLICE
+# PHẦN VIII — I18N VÀ THUẬT NGỮ TÀI CHÍNH
 
-Không kiểm kê toàn bộ hệ thống xong mới bắt đầu code.
+## 19. Chất lượng i18n
 
-### Slice 1 — Chứng minh cơ chế dùng chung
+Kiểm tra các nội dung hiển thị trong phạm vi đã sửa:
 
-Chọn một luồng table → detail/edit đang tồn tại và có thể tái hiện.
+- Business title.
+- Labels và field names.
+- Tabs.
+- Buttons và action menus.
+- Tooltips.
+- Modal/drawer titles.
+- Validation messages.
+- Empty/loading/error states.
+- Confirmation và toast messages.
+- Các thuật ngữ tài chính.
 
-Thực hiện liên tục:
+Tiếng Việt phải tự nhiên, đúng ngữ nghĩa nghiệp vụ và thống nhất thuật ngữ tài chính. Tiếng Anh phải tự nhiên, không dịch máy móc theo từng từ.
 
-1. Xác định source action.
-2. Truy vết dispatcher và renderer.
-3. Tái hiện hoặc viết test cho lỗi.
-4. Sửa tầng dùng chung.
-5. Kiểm tra mode, context và lifecycle.
-6. Chạy test mục tiêu.
-7. Kiểm tra diff và hồi quy liên quan.
+Không hardcode text trực tiếp trong template nếu dự án yêu cầu i18n.
 
-Chỉ chuyển sang slice tiếp theo sau khi slice đầu có bằng chứng đủ tin cậy.
+Tuân thủ convention về i18n key hiện hữu. Không tự tạo quy ước key khác hoặc dùng key theo trạng thái nếu convention yêu cầu sequence keys.
 
-### Slice 2 — Các luồng quan trọng
-
-Mở rộng sang:
-
-- Create flow.
-- Detail → Edit.
-- Nested screen A → B → C.
-- Một screen được gọi từ nhiều nguồn.
-- Cross-navigation giữa capability/subsystem.
-- Drawer và inline.
-
-Tích hợp theo nhóm luồng có cùng contract, không viết bản vá riêng cho từng screen.
-
-### Slice 3 — Bao phủ toàn hệ thống
-
-Quét registry và các điểm mở screen để tìm:
-
-- Metadata thiếu hoặc không nhất quán.
-- Action mở màn hình bỏ qua dispatcher.
-- Mode bị ghi đè hoặc mất trên đường truyền.
-- Component render trực tiếp không theo hợp đồng.
-- Context bắt buộc chưa được truyền.
-- Lifecycle và synchronization chưa hoàn thiện.
-
-Phân loại mỗi phát hiện thành:
-- Đã xử lý.
-- Cần xử lý.
-- Ngoại lệ có chủ đích.
-- Chưa xác minh.
-
-Không tuyên bố toàn hệ thống hoàn tất chỉ vì các slice đại diện đã PASS.
+Không tuyên bố i18n hoàn chỉnh chỉ vì build thành công.
 
 ---
 
-## XI. KIỂM THỬ KIẾN TRÚC
+# PHẦN IX — DATA VÀ EVIDENCE
 
-Sử dụng framework test đã có trong repository. Không cài thêm dependency lớn nếu chưa chứng minh cần thiết.
+## 20. Không bịa dữ liệu hoặc nghiệp vụ
 
-Kiểm thử các trường hợp:
+Mọi dữ liệu và thành phần nghiệp vụ quan trọng phải có nguồn hoặc trạng thái bằng chứng phù hợp.
 
-1. Row click → modal detail.
-2. Row action → modal edit.
-3. Create action → đúng create flow.
-4. A → B → C.
-5. B được gọi từ nhiều nguồn khác nhau.
-6. Điều hướng chéo giữa subsystem.
-7. Đóng child → phục hồi source state.
-8. Save success.
-9. Cancel khi pristine.
-10. Cancel khi dirty.
-11. Validation/save failure.
-12. Nested modal theo stack policy.
-13. Page độc lập vẫn là page.
-14. Drawer render đúng.
-15. Inline render đúng.
-16. Không có sibling panel khi yêu cầu modal.
-17. Không có duplicate overlay.
-18. Thiếu context bắt buộc được xử lý rõ ràng.
-19. Không hiển thị nhầm record do component reuse.
-20. Authorization được áp dụng tại các tầng phù hợp.
+Phân biệt các trạng thái theo convention hiện hữu, ví dụ:
 
-Ưu tiên unit test cho resolver/dispatcher và integration test cho renderer/host. Bổ sung E2E nếu hạ tầng hiện tại hỗ trợ.
+- `VERIFIED`
+- `DERIVED`
+- `MOCK`
+- `UNVERIFIED`
+- `DOMAIN_GAP`
 
-Nếu không có môi trường chạy E2E, ghi rõ giới hạn và dùng test phù hợp khác. Không giả vờ đã kiểm tra giao diện trực tiếp.
+Không dùng dữ liệu giả để thể hiện như dữ liệu thật. Không bịa API, database schema, công thức, KPI, ngưỡng cảnh báo hoặc calculation results.
+
+Nếu dùng mock data, phải xác định đó là mock và bảo đảm nó phản ánh đúng data contract của màn hình.
+
+Nếu domain chưa cung cấp đủ dữ liệu, không tự điền các giá trị có vẻ hợp lý rồi dùng chúng làm bằng chứng giao diện hoạt động.
 
 ---
 
-## XII. TIÊU CHÍ HOÀN THÀNH
+# PHẦN X — CHỐNG CHẠY BUILD THAY CHO TRIỂN KHAI
 
-Chỉ xác nhận hoàn thành từng hạng mục khi có bằng chứng thực tế:
+## 21. Build là verification, không phải kết quả công việc
 
-- Có cơ chế điều phối dùng chung được sử dụng bởi các luồng đã tích hợp.
-- Navigation relationship độc lập với presentation mode.
-- Page, modal, drawer và inline được render theo đúng contract.
-- Context và lifecycle được truyền, xử lý và khôi phục đúng.
-- Có hỗ trợ nested navigation và nhiều nguồn gọi.
-- Dữ liệu màn nguồn chỉ được cập nhật theo kết quả thao tác hợp lệ.
-- Các luồng đã di chuyển không còn bypass orchestrator ngoài ngoại lệ được ghi nhận.
-- Test mục tiêu chứng minh hành vi mong đợi.
-- Build xác nhận trạng thái source sau thay đổi.
-- Phạm vi chưa tích hợp và lỗi còn tồn tại được nêu rõ.
+Cấm các hành vi:
 
-Phải phân biệt:
-- Shared orchestration foundation đã hoàn thành.
-- Các screen đã tích hợp.
-- Các screen đã được test.
-- Các screen chưa tích hợp hoặc chưa xác minh.
+- Chạy build liên tục nhưng không sửa code.
+- Chạy nhiều build/test trùng nhau.
+- Dùng build PASS để kết luận layout đúng.
+- Dùng số lượng file đã sửa làm đại diện cho số màn hình đã hoàn thành.
+- Tạo log chỉ ghi PASS rồi dừng nhiệm vụ.
+- Dừng sau khi tạo TODO hoặc SPEC.
+- Chạy validator lặp lại để tạo cảm giác tiến độ.
+- Tuyên bố đã kiểm tra giao diện nếu chưa thực sự render hoặc kiểm tra bằng công cụ phù hợp.
 
-Không dùng một kết quả build PASS để đại diện cho cả bốn trạng thái.
+Quy trình verification:
+
+1. Sửa code.
+2. Đọc diff.
+3. Chạy test liên quan.
+4. Chạy typecheck/build khi cần.
+5. Kiểm tra và sửa lỗi.
+6. Chạy lại bài test bị ảnh hưởng.
+7. Kiểm tra giao diện thực tế nếu môi trường hỗ trợ.
+8. Ghi bằng chứng và tiếp tục batch kế tiếp.
+
+Nếu chưa có thay đổi code mới, không chạy build chỉ để tạo hoạt động bề ngoài.
 
 ---
 
-## XIII. QUY ĐỊNH BÁO CÁO
+# PHẦN XI — T11 IMPLEMENTATION SLICES
 
-Báo cáo ngắn gọn bằng tiếng Việt, chỉ gồm:
+## 22. Bắt đầu với PFL-001A → PFL-002A modal
 
-1. Nguyên nhân gốc được xác minh.
-2. Các file/hàm runtime đã thay đổi.
-3. Hành vi trước và sau sửa.
-4. Test thực sự đã chạy và kết quả.
-5. Build thực sự đã chạy và lý do chạy.
-6. Phạm vi screen đã tích hợp.
-7. Những việc còn lại và blocker cụ thể.
+Tiếp tục từ tiến trình hiện tại, không khởi động lại toàn bộ nhiệm vụ.
 
-Không báo cáo PASS dựa trên log tự ghi.
-Không báo cáo triển khai nếu chỉ thay đổi tài liệu.
-Không báo cáo đã kiểm thử nếu chỉ đọc code.
-Không báo cáo toàn hệ thống hoàn thành khi còn screen chưa được tích hợp hoặc xác minh.
+Đối với lát triển khai này:
 
-## XIV. LỆNH BẮT ĐẦU
+1. Đọc SPEC của PFL-001A và PFL-002A.
+2. Đọc domain, entity và navigation contract liên quan.
+3. Xác định PFL-002A được mở bằng modal theo yêu cầu nào.
+4. Kiểm tra layout hiện tại của cả hai màn hình.
+5. Cập nhật SPEC nếu có sai lệch cần sửa và được phép sửa.
+6. Redesign Vue theo SPEC đã xác minh.
+7. Kết nối open, submit, cancel, close và state restoration theo contract.
+8. Xác minh context và dữ liệu được truyền chính xác.
+9. Chạy các test phù hợp và kiểm tra giao diện nếu có công cụ.
+10. Cập nhật Master TODO với bằng chứng.
+11. Tiếp tục các case T11 khác theo dependency và mức độ ảnh hưởng.
 
-Tiếp tục từ trạng thái repository hiện tại.
+Không dừng ở việc đọc tài liệu hoặc sửa một button. Phải hoàn thành trọn một lát triển khai có thể kiểm chứng trước khi chuyển tiếp.
 
-**Bước đầu tiên: kiểm tra Git status/diff, xác định worktree đang hoạt động và truy vết luồng render thực tế. Sau đó sửa nguyên nhân gốc tại tầng dùng chung, chạy test mục tiêu và tiếp tục tích hợp.**
+---
 
-Không lặp lại `npm run build` nếu source chưa thay đổi và không có lý do kỹ thuật.
+# PHẦN XII — KIỂM THỬ VÀ NGHIỆM THU
 
-Không dừng ở audit hoặc thiết kế.
+## 23. Phân biệt các loại bằng chứng
 
-**BẮT ĐẦU IMPLEMENTATION NGAY.**
+Với mỗi màn hình, ghi nhận riêng:
+
+- SPEC/domain đã được đọc và đối chiếu.
+- Vue code đã thay đổi.
+- TypeScript đã kiểm tra.
+- Unit test đã chạy.
+- Integration test đã chạy.
+- Build/typecheck đã chạy.
+- Browser/E2E đã thực sự chạy.
+- Các hành vi chưa được xác minh.
+
+Không dùng một loại bằng chứng thay thế cho loại khác.
+
+Ví dụ:
+
+- Build PASS chỉ xác minh build thành công.
+- Unit test PASS chỉ xác minh những trường hợp được test.
+- SPEC validator PASS không chứng minh layout thực tế khớp SPEC.
+- Component tồn tại không chứng minh workflow hoạt động.
+- Screenshot chỉ chứng minh trạng thái được chụp, không chứng minh mọi tương tác đều đúng.
+
+## 24. Điều kiện hoàn thành một màn hình
+
+Một màn hình chỉ được đánh dấu `DONE` khi:
+
+1. Đã kiểm tra domain và SPEC có thẩm quyền.
+2. Đã đối chiếu layout hiện tại.
+3. Layout Vue đã được hiện thực hóa đúng SPEC.
+4. Các hành động và presentation modes quan trọng hoạt động theo contract.
+5. Điều hướng và context đúng yêu cầu.
+6. i18n và thuật ngữ đã được kiểm tra.
+7. Các test phù hợp đã chạy.
+8. Các lỗi còn lại được ghi nhận.
+9. Master TODO chứa bằng chứng tương ứng.
+
+Nếu một phần không thể kiểm chứng, trạng thái phải phản ánh đúng giới hạn đó.
+
+## 25. Điều kiện hoàn thành toàn bộ
+
+Chỉ tuyên bố hoàn thành toàn bộ khi:
+
+- Toàn bộ phạm vi màn hình đã được kiểm kê.
+- Master TODO bao phủ toàn bộ màn hình và phản ánh đúng trạng thái.
+- Các màn hình đã hoàn thành có bằng chứng tương ứng.
+- Những màn hình cần redesign đã được cập nhật SPEC trước khi triển khai.
+- Các lỗi dùng chung đã được xử lý hoặc ghi rõ.
+- Các màn hình chưa hoàn thành có blocker cụ thể.
+- Không còn công việc khả thi nào bị bỏ qua chỉ vì ưu tiên các màn hình dễ sửa.
+
+Nếu chưa hoàn thành tất cả, báo cáo chính xác phần đã làm và phần còn lại. Không tuyên bố hoàn tất chỉ để đóng task.
+
+---
+
+# PHẦN XIII — BÁO CÁO CUỐI
+
+## 26. Báo cáo ngắn gọn, có bằng chứng
+
+Chỉ báo cáo:
+
+1. Tổng số màn hình đã kiểm kê.
+2. Số màn hình đã được đánh giá Domain/SPEC.
+3. Số SPEC đã cập nhật và xác minh.
+4. Số màn hình đã thực sự redesign trong Vue.
+5. Số workflow/modal/drawer/navigation đã được sửa và kiểm chứng.
+6. Các thay đổi kiến trúc dùng chung.
+7. Test, typecheck, build và browser verification thực tế.
+8. Các lỗi còn tồn tại và màn hình bị chặn.
+9. Vị trí Master TODO hiện hữu và trạng thái cuối.
+
+Không tạo báo cáo dài thay cho implementation. Không báo cáo số lượng lệnh build như thành tích. Không ghi PASS nếu không có bằng chứng.
+
+---
+
+# MỆNH LỆNH THỰC THI CUỐI CÙNG
+
+**Khảo sát toàn bộ một lần, lập hoặc cập nhật Master TODO duy nhất, rồi triển khai liên tục theo thứ tự ưu tiên.**
+
+Với mỗi màn hình:
+
+**Đọc Domain/SPEC → xác định sai lệch → cập nhật và xác minh SPEC nếu cần → redesign layout Vue → kết nối tương tác → kiểm tra kết quả → cập nhật TODO → chuyển sang màn hình tiếp theo.**
+
+Ưu tiên cao nhất là làm cho **layout thực tế khớp với SPEC đã xác minh**, không phải tăng số lượng tài liệu, component, validator PASS hay lần build.
+
+Bắt đầu bằng việc kiểm tra trạng thái công việc hiện tại và tiếp tục từ phần còn thiếu. Không reset công việc có sẵn. Không yêu cầu phê duyệt từng quyết định thiết kế thông thường. Không dừng ở kế hoạch. Không báo cáo hoàn thành khi chưa có bằng chứng.
+
+**Kết quả cuối cùng phải là Finora prototype đã được redesign và triển khai theo nghiệp vụ, có SPEC nhất quán, layout đúng yêu cầu và hành vi đã được kiểm chứng trong phạm vi thực tế có thể xác minh.**

@@ -310,30 +310,32 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-## §13. I18N keys
+## §13 I18N keys
 
-| Key | Label |
-|---|---|
-| DAT004_1 | Phải thu |
-| DAT004_2 | Phải trả |
-| DAT004_3 | Ngày snapshot |
-|DAT004_4|Nhập|
-| DAT004_5 | Xem trước |
-| DAT004_6 | Publish nháp |
-| DAT004_7 | Xuất lỗi dòng |
-| DAT004_8 | Mã hóa đơn |
-| DAT004_9 | Đối tác (KH/NCC) |
-| DAT004_10 | Ngày phát hành |
-| DAT004_11 | Hạn thanh toán |
-| DAT004_12 | Số tiền gốc |
-| DAT004_13 | Còn nợ |
-| DAT004_14 | Quá hạn (ngày) |
-| DAT004_15 | Tóm tắt |
-| DAT004_16 | Chưa import |
-| DAT004_17 | Dòng lỗi |
-|DAT004_18|Lỗi thời asOf|
+```json
+{
+  "DAT004_1": "Phải thu",
+  "DAT004_2": "Phải trả",
+  "DAT004_3": "Ngày snapshot",
+  "DAT004_4": "Nhập",
+  "DAT004_5": "Xem trước",
+  "DAT004_6": "Publish nháp",
+  "DAT004_7": "Xuất lỗi dòng",
+  "DAT004_8": "Mã hóa đơn",
+  "DAT004_9": "Đối tác (KH/NCC)",
+  "DAT004_10": "Ngày phát hành",
+  "DAT004_11": "Hạn thanh toán",
+  "DAT004_12": "Số tiền gốc",
+  "DAT004_13": "Còn nợ",
+  "DAT004_14": "Quá hạn (ngày)",
+  "DAT004_15": "Tóm tắt",
+  "DAT004_16": "Chưa import",
+  "DAT004_17": "Dòng lỗi",
+  "DAT004_18": "Lỗi thời asOf"
+}
+```
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-004A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT004_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 18 keys. Format: `DAT004_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

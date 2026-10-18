@@ -443,37 +443,39 @@ No API call is made directly by UID-002. The component only emits `PeriodQuery` 
 
 ---
 
-## §13. I18N keys
+## §13 I18N keys
 
-| Key | Label |
-|---|---|
-| UID002_1 | Độ mịn kỳ |
-| UID002_2 | Tháng |
-| UID002_3 | Quý |
-| UID002_4 | Năm |
-| UID002_5 | Kỳ |
-| UID002_6 | Phạm vi |
-| UID002_7 | YTD |
-| UID002_8 | QTD |
-| UID002_9 | MTD |
-| UID002_10 | 1Y |
-| UID002_11 | 3Y |
-| UID002_12 | 5Y |
-| UID002_13 | Tùy chỉnh |
-| UID002_14 | Dải |
-| UID002_15 | Từ |
-| UID002_16 | Đến |
-| UID002_17 | So sánh |
-| UID002_18 | Kịch bản |
-| UID002_19 | Thực tế |
-| UID002_20 | Ngân sách |
-| UID002_21 | Dự báo |
-| UID002_22 | Kỳ ngoài lịch phân tích |
-| UID002_23 | Từ kỳ phải <= Đến kỳ |
-| UID002_24 | Chưa có lịch phân tích |
-| UID002_25 | Không đủ dữ liệu |
+```json
+{
+  "UID002_1": "Độ mịn kỳ",
+  "UID002_2": "Tháng",
+  "UID002_3": "Quý",
+  "UID002_4": "Năm",
+  "UID002_5": "Kỳ",
+  "UID002_6": "Phạm vi",
+  "UID002_7": "YTD",
+  "UID002_8": "QTD",
+  "UID002_9": "MTD",
+  "UID002_10": "1Y",
+  "UID002_11": "3Y",
+  "UID002_12": "5Y",
+  "UID002_13": "Tùy chỉnh",
+  "UID002_14": "Dải",
+  "UID002_15": "Từ",
+  "UID002_16": "Đến",
+  "UID002_17": "So sánh",
+  "UID002_18": "Kịch bản",
+  "UID002_19": "Thực tế",
+  "UID002_20": "Ngân sách",
+  "UID002_21": "Dự báo",
+  "UID002_22": "Kỳ ngoài lịch phân tích",
+  "UID002_23": "Từ kỳ phải <= Đến kỳ",
+  "UID002_24": "Chưa có lịch phân tích",
+  "UID002_25": "Không đủ dữ liệu"
+}
+```
 
-**§13 total: 25 keys. Format: `{BC}_{N}`. Status: PASS.**
+**§13 total: 25 keys. Format: `UID002_{N}`. vi/en parity: OK. Status: PASS.**
 
 ---
 

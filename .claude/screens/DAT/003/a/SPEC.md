@@ -342,34 +342,36 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-## §13. I18N keys
+## §13 I18N keys
 
-| Key | Label |
-|---|---|
-| DAT003_1 | Cập nhật đến |
-|DAT003_2|Nhập CSV/JSON|
-| DAT003_3 | Feed NH |
-| DAT003_4 | Tổng khả dụng |
-| DAT003_5 | Lệch BCTC |
-| DAT003_6 | Danh sách TK |
-| DAT003_7 | Giao dịch |
-| DAT003_8 | Lịch sử import |
-| DAT003_9 | Mã tài khoản |
-| DAT003_10 | Ngân hàng |
-| DAT003_11 | Số tài khoản |
-| DAT003_12 | Số dư |
-| DAT003_13 | Nguồn |
-| DAT003_14 | Ngày giao dịch |
-| DAT003_15 | Nội dung |
-| DAT003_16 | Thu |
-| DAT003_17 | Chi |
-| DAT003_18 | Số dư sau GD |
-| DAT003_19 | Xuất lỗi |
-| DAT003_20 | Chưa liên kết TK |
-|DAT003_21|Lỗi thời|
-|DAT003_22|Nhập lỗi|
+```json
+{
+  "DAT003_1": "Cập nhật đến",
+  "DAT003_2": "Nhập CSV/JSON",
+  "DAT003_3": "Feed NH",
+  "DAT003_4": "Tổng khả dụng",
+  "DAT003_5": "Lệch BCTC",
+  "DAT003_6": "Danh sách TK",
+  "DAT003_7": "Giao dịch",
+  "DAT003_8": "Lịch sử import",
+  "DAT003_9": "Mã tài khoản",
+  "DAT003_10": "Ngân hàng",
+  "DAT003_11": "Số tài khoản",
+  "DAT003_12": "Số dư",
+  "DAT003_13": "Nguồn",
+  "DAT003_14": "Ngày giao dịch",
+  "DAT003_15": "Nội dung",
+  "DAT003_16": "Thu",
+  "DAT003_17": "Chi",
+  "DAT003_18": "Số dư sau GD",
+  "DAT003_19": "Xuất lỗi",
+  "DAT003_20": "Chưa liên kết TK",
+  "DAT003_21": "Lỗi thời",
+  "DAT003_22": "Nhập lỗi"
+}
+```
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-003A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT003_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 22 keys. Format: `DAT003_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

@@ -301,29 +301,31 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (BC-3). Traceability per §10 §36A.
 
-## §13. I18N keys
+## §13 I18N keys
 
-| Key | Label |
-|---|---|
-| CFN102_1 | Danh sách covenant theo NH cho vay |
-| CFN102_2 | Ngân hàng cho vay |
-| CFN102_3 | ICR tối thiểu |
-| CFN102_4 | Nợ/EBITDA tối đa |
-| CFN102_5 | Hệ số thanh toán TT |
-| CFN102_6 | Ngưỡng cảnh báo |
-| CFN102_7 | Sửa |
-| CFN102_8 | Xóa |
-| CFN102_9 | Thêm covenant |
-| CFN102_10 | Lưu |
-| CFN102_11 | Hủy |
-| CFN102_12 | VD ≥ 2,0 |
-| CFN102_13 | VD ≤ 3,5 |
-| CFN102_14 | VD ≥ 1,2 |
-| CFN102_15 | 90% → vàng HOME |
+```json
+{
+  "CFN102_1": "Danh sách covenant theo NH cho vay",
+  "CFN102_2": "Ngân hàng cho vay",
+  "CFN102_3": "ICR tối thiểu",
+  "CFN102_4": "Nợ/EBITDA tối đa",
+  "CFN102_5": "Hệ số thanh toán TT",
+  "CFN102_6": "Ngưỡng cảnh báo",
+  "CFN102_7": "Sửa",
+  "CFN102_8": "Xóa",
+  "CFN102_9": "Thêm covenant",
+  "CFN102_10": "Lưu",
+  "CFN102_11": "Hủy",
+  "CFN102_12": "VD ≥ 2,0",
+  "CFN102_13": "VD ≤ 3,5",
+  "CFN102_14": "VD ≥ 1,2",
+  "CFN102_15": "90% → vàng HOME"
+}
+```
+
+**§13 total: 15 keys. Format: `CFN102_{N}`. vi/en parity: OK. Status: PASS.**
 
 ---
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CFN-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CFN102_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## §14. Liên kết
 

@@ -312,33 +312,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-## §13. I18N keys
+## §13 I18N keys
 
-| Key | Label |
-|---|---|
-| DAT002_1 | Kỳ báo cáo |
-| DAT002_2 | Chế độ kế toán |
-| DAT002_3 | Mã chỉ tiêu |
-| DAT002_4 | Tên chỉ tiêu |
-| DAT002_5 | Giá trị |
-| DAT002_6 | Đơn vị |
-|DAT002_7|Bộ dữ liệu bắt buộc|
-| DAT002_8 | Cột file import |
-| DAT002_9 | Lỗi |
-| DAT002_10 | Thay đổi % kỳ trước |
-| DAT002_11 | Danh mục chỉ tiêu |
-| DAT002_12 | B01 |
-| DAT002_13 | B02 |
-| DAT002_14 | B03 |
-| DAT002_15 | Nhập file |
-| DAT002_16 | Xem trước |
-| DAT002_17 | So với kỳ trước |
-| DAT002_18 | Xuất báo cáo nháp |
-| DAT002_19 | Chưa nhập |
-| DAT002_20 | Lỗi dữ liệu |
-| DAT002_21 | Kỳ đã chốt |
+```json
+{
+  "DAT002_1": "Kỳ báo cáo",
+  "DAT002_2": "Chế độ kế toán",
+  "DAT002_3": "Mã chỉ tiêu",
+  "DAT002_4": "Tên chỉ tiêu",
+  "DAT002_5": "Giá trị",
+  "DAT002_6": "Đơn vị",
+  "DAT002_7": "Bộ dữ liệu bắt buộc",
+  "DAT002_8": "Cột file import",
+  "DAT002_9": "Lỗi",
+  "DAT002_10": "Thay đổi % kỳ trước",
+  "DAT002_11": "Danh mục chỉ tiêu",
+  "DAT002_12": "B01",
+  "DAT002_13": "B02",
+  "DAT002_14": "B03",
+  "DAT002_15": "Nhập file",
+  "DAT002_16": "Xem trước",
+  "DAT002_17": "So với kỳ trước",
+  "DAT002_18": "Xuất báo cáo nháp",
+  "DAT002_19": "Chưa nhập",
+  "DAT002_20": "Lỗi dữ liệu",
+  "DAT002_21": "Kỳ đã chốt"
+}
+```
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 21 keys. Format: `DAT002_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

@@ -12,29 +12,49 @@
 
 ---
 
-## §1. Mục đích
+## §1 Mục đích
 
 Đánh giá rủi ro phá sản Altman Z trên dải quý — gauge kỳ chọn + bảng/chart X1–X5.
 
-## §2. User story
+---
 
-> Là **CFO**, tôi muốn **xem Z-Score và vùng rủi ro theo thời gian**, để **phát hiện xu hướng suy giảm sức khỏe tài
-chính sớm**.
+## §2 User story
 
-## §3. Điều kiện vào / Deep-link
+> Là **CFO**, tôi muốn **xem Z-Score và vùng rủi ro theo thời gian**, để **phát hiện xu hướng suy giảm sức khỏe tài chính sớm**.
 
-| Từ        | Điều kiện           | Đến tiếp    |
-|-----------|---------------------|-------------|
-| TS Hub    | metric `cfo.zscore` | CFO-02      |
-| Deep-link | `?from=&to=`        | Prefill 12Q |
+---
 
-## §4. Layout (wireframe)
+## §3 Điều kiện vào / Deep-link
+
+### 3.1 Điều kiện vào
+
+- Người dùng đã xác thực với vai trò `CFO` / `GD` / `KTT`
+- Hệ thống đã tải dữ liệu phân tích
+
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: TSX-001 (TS Hub) |
+| **Điều hướng (Navigation)** | Entry points: TS Hub metric `cfo.zscore`, direct URL |
+| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId, grain, analysisMode<br>`requiredParams`: `from`, `to`<br>`restoreOnBack`: true — khôi phục period bar, gauge sync, tab, chart brush |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| TS Hub | metric `cfo.zscore` | CFN-002 |
+| Deep-link | `?from=&to=` | Prefill 12Q |
+
+---
+
+## §4 Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
 ### 4.1 Pattern Decision
 
-SDL-B / T2 — Phân tích đa kỳ: filter (RANGE 12Q) + multi result (gauge Z + bảng X1–X5 + chart line + band vùng + tab covenant headroom) + action (Xuất, Explain, → TS, → SET-CFO-02). Phù hợp vì task = lọc dải quý + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+**Pattern:** SDL-B / T2 — Phân tích đa kỳ: filter (RANGE 12Q) + multi result (gauge Z + bảng X1–X5 + chart line + band vùng + tab covenant headroom) + action (Xuất, Explain, → TS, → SET-CFO-02). Phù hợp vì task = lọc dải quý + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
 
 ### 4.2 Zone Allocation
 
@@ -124,14 +144,15 @@ Tab2 KPI tiles (alternative compact view, same data):
   vs ngưỡng    vs ngưỡng            vs ngưỡng        vs ngưỡng
 ```
 
-### Domain alignment notes (§ 4.3 --> domain/design.md):
+### Domain alignment notes (§4.3 → domain/design.md)
+
 | Wireframe Element | Domain VO/Entity | Domain Meaning |
 |---|---|---|
 | Z gauge (2.34) | GaugeZ | Z-Score for selected period; gauge rendered against SAFE/GREY/DISTRESS bands |
-| Zone label (Cảnh báo) | VungRuiRo | SAFE/Z>2.99 | GREY/1.81-2.99 | DISTRESS/Z<1.81 |
+| Zone label (Cảnh báo) | VungRuiRo | SAFE/Z>2.99 \| GREY/1.81-2.99 \| DISTRESS/Z<1.81 |
 | Z = 0.717*X1...+0.998*X5 | ZScore formula | Altman 1968 original; VN private company uses ALTMAN_VN_PRIVATE weights |
 | X1..X5 columns | X1_WC_TA..X5_S_TA | 5 Altman ratio components per domain § 3 |
-| Weighting dropdown | BoTrongSo enum | ALTMAN_ORIGINAL | ALTMAN_VN_PRIVATE | ALTMAN_PUBLIC per BR-1 |
+| Weighting dropdown | BoTrongSo enum | ALTMAN_ORIGINAL \| ALTMAN_VN_PRIVATE \| ALTMAN_PUBLIC per BR-1 |
 | ICR | ICR | EBIT / ChiPhiLaiVay (BC-3 #128) |
 | Debt/EBITDA | DebtEBITDA | Debt / EBITDA (BC-3 #397) |
 | DSCR | DSCR | Debt Service Coverage Ratio (BC-3 #399) |
@@ -142,8 +163,9 @@ Tab2 KPI tiles (alternative compact view, same data):
 | Zone bands (chart) | VungRuiRo bands | Green/yellow/red background regions in chart |
 | Headroom warning threshold | BR-2 | Warning when headroom < 90% (i.e., actual within 10% of threshold) |
 
-### § 4.3 --> § 5 field mapping:
-| § 4.3 Zone | § 5 Field | Domain Source |
+### §4.3 → §5 field mapping
+
+| §4.3 Zone | §5 Field | Domain Source |
 |---|---|---|
 | Period bar | TuKy / DenKy | ZScore.period |
 | Weighting dropdown | BoTrongSo | BoTrongSo enum (ALTMAN_VN_PRIVATE default) |
@@ -202,31 +224,33 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 | headroomPct | UI:COV_HEADROOM | `CovenantHeadroomDTO.headroomPct` |
 | covenantStatusBadge | — | `CovenantHeadroomDTO.status` |
 
-## §5. Trường & control
+---
 
-| Mã                      | Nhãn VN           | Kiểu      | BB | Nguồn / Ghi chú                |
-|-------------------------|-------------------|-----------|:--:|--------------------------------|
-| `TuKy` / `DenKy`        | Dải               | Period    | ✓  | Mặc định 12Q                   |
-| `ZScore`                | Điểm Z            | Số        |    | `#236`                         |
-| `VungRuiRo`             | Vùng rủi ro       | Label màu |    | An toàn / Cảnh báo / Nguy hiểm |
-| `X1_WC_TA` … `X5_DT_TA` | Thành phần Altman | Số        |    | Tooltip VN                     |
-| `BoTrongSo`             | Bộ trọng số       | Dropdown  |    | Altman gốc / Điều chỉnh VN     |
-| `GaugeZ`                | Đồng hồ Z         | Gauge     |    | Kỳ chọn                        |
-| `ICR`                   | Khả năng trả lãi  | Lần       |    | `#128` · tab headroom          |
-| `DebtEBITDA`            | Nợ / EBITDA       | Lần       |    | `#397`                         |
-| `DSCR`                  | DSCR              | Lần       |    | `#399`                         |
-| `HeadroomPct`           | % còn tới ngưỡng  | %         |    | UI:COV_HEADROOM                |
+## §5 Trường & control
+
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
+|---|---|---|---|---|
+| `TuKy` / `DenKy` | Dải | Period | ✓ | Mặc định 12Q |
+| `ZScore` | Điểm Z | Số | | `#236` |
+| `VungRuiRo` | Vùng rủi ro | Label màu | | An toàn / Cảnh báo / Nguy hiểm |
+| `X1_WC_TA` … `X5_DT_TA` | Thành phần Altman | Số | | Tooltip VN |
+| `BoTrongSo` | Bộ trọng số | Dropdown | | Altman gốc / Điều chỉnh VN |
+| `GaugeZ` | Đồng hồ Z | Gauge | | Kỳ chọn |
+| `ICR` | Khả năng trả lãi | Lần | | `#128` · tab headroom |
+| `DebtEBITDA` | Nợ / EBITDA | Lần | | `#397` |
+| `DSCR` | DSCR | Lần | | `#399` |
+| `HeadroomPct` | % còn tới ngưỡng | % | | UI:COV_HEADROOM |
 
 ### 5.1 Table · Chart · Đa kỳ
 
-|                       | Giá trị                          |
-|-----------------------|----------------------------------|
-| AnalysisMode mặc định | RANGE 12Q                        |
-| Grain · Horizon       | Q · 12Q                          |
-| Bảng                  | Kỳ \| Z \| X1–X5 \| Vùng \| CERT |
-| Chart                 | Line Z + band vùng               |
-| series_id             | `cfo.zscore`                     |
-| TC-01…05              | Có                               |
+| | Giá trị |
+|---|---|
+| AnalysisMode mặc định | RANGE 12Q |
+| Grain · Horizon | Q · 12Q |
+| Bảng | Kỳ \| Z \| X1–X5 \| Vùng \| CERT |
+| Chart | Line Z + band vùng |
+| series_id | `cfo.zscore` |
+| TC-01…05 | Có |
 
 ### 5.2 Quy tắc & validation
 
@@ -234,23 +258,27 @@ Không có exception — pattern SDL chuẩn, không có ngoại lệ layout.
 2. Tooltip X1–X5 tiếng Việt.
 3. Click kỳ sync gauge + bảng thành phần.
 
-## §6. Hành động
+---
 
-| Nút            | Kết quả           | Quyền   |
-|----------------|-------------------|---------|
-| **Xuất Excel** | Export bảng       | CFO, GD |
-| **? Explain**  | UI-EXPLAIN Z + Xi | Xem     |
-| **→ TS Hub**   | MAIN-TS-01        | CFO     |
+## §6 Hành động
 
-## §7. API / Dữ liệu (DTO definitions)
+| Nút | Kết quả | Quyền |
+|---|---|---|
+| **Xuất Excel** | Export bảng | CFO, GD |
+| **? Explain** | UI-EXPLAIN Z + Xi | Xem |
+| **→ TS Hub** | MAIN-TS-01 | CFO |
+
+---
+
+## §7 API / Dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §7 Domain Service and §8 Domain Service API Endpoints.
 
-| Method | Resource                                    | DTO                              |
-|--------|---------------------------------------------|----------------------------------|
-| GET    | `/analytics/matrix?metrics=ZScore,X1,...`   | `ZScoreQuery` → `ZScoreMatrixDTO` |
-| GET    | `/explain?kpiCode=ZScore&periodId=`         | `ExplainQuery` → `ExplainDTO`     |
-| GET    | `/analytics/covenant/headroom?periodId=`    | `HeadroomQuery` → `CovenantHeadroomDTO` |
+| Method | Resource | DTO |
+|---|---|---|
+| GET | `/analytics/matrix?metrics=ZScore,X1,...` | `ZScoreQuery` → `ZScoreMatrixDTO` |
+| GET | `/explain?kpiCode=ZScore&periodId=` | `ExplainQuery` → `ExplainDTO` |
+| GET | `/analytics/covenant/headroom?periodId=` | `HeadroomQuery` → `CovenantHeadroomDTO` |
 
 ### 7.1 Request DTO
 
@@ -326,41 +354,51 @@ interface SelectGaugePeriodCommand {
 
 ### 7.4 Enums
 
-| Enum             | Values                                                                 |
-|------------------|------------------------------------------------------------------------|
-| `VungRuiRo`     | `SAFE` (An toàn, Z>2.99), `GREY` (Cảnh báo, 1.81≤Z≤2.99), `DISTRESS` (Nguy hiểm, Z<1.81) |
-| `BoTrongSo`      | `ALTMAN_ORIGINAL` [1.2,1.4,3.3,0.6,1.0], `ALTMAN_VN_PRIVATE` [0.717,0.847,3.107,0.420,0.998] |
-| `CovenantStatus` | `OK` (Tốt), `WARNING` (Cảnh báo), `BREACH` (Vi phạm)                |
+| Enum | Values |
+|---|---|
+| `VungRuiRo` | `SAFE` (An toàn, Z>2.99), `GREY` (Cảnh báo, 1.81≤Z≤2.99), `DISTRESS` (Nguy hiểm, Z<1.81) |
+| `BoTrongSo` | `ALTMAN_ORIGINAL` [1.2,1.4,3.3,0.6,1.0], `ALTMAN_VN_PRIVATE` [0.717,0.847,3.107,0.420,0.998] |
+| `CovenantStatus` | `OK` (Tốt), `WARNING` (Cảnh báo), `BREACH` (Vi phạm) |
 
-## §8. Empty / Error states
+---
 
-| State         | Copy VN                              |
-|---------------|--------------------------------------|
-| Thiếu EBIT/WC | *"Thiếu chỉ tiêu BCTC cho Z-Score."* |
-| Nháp          | Badge *Nháp* trên bảng               |
+## §8 Empty / Error States
 
-## §9. State Machine
+| State | Copy VN |
+|---|---|
+| Thiếu EBIT/WC | "Thiếu chỉ tiêu BCTC cho Z-Score." |
+| Nháp | Badge *Nháp* trên bảng |
 
-```text
-INITIAL ──(mount)──► LOADING ──(GET /analytics/matrix OK)──► LOADED (RANGE 12Q)
-LOADED ──(click kỳ)──► LOADED (gauge + bảng sync, quy tắc 8b.3)
-LOADED ──(Xuất)──► EXPORTING ──(OK)──► LOADED (file download)
-LOADED ──(thiếu EBIT/WC)──► MISSING_INPUT
-LOADED ──(dữ liệu nháp)──► LOADED + DRAFT badge
-LOADING / EXPORTING ──(lỗi)──► ERROR ──(retry)──► LOADING
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: mount
+    LOADING --> LOADED: GET /analytics/matrix OK
+    LOADING --> ERROR: API failure
+    LOADED --> LOADED: click kỳ (gauge + bảng sync, quy tắc 8b.3)
+    LOADED --> EXPORTING: Xuất
+    LOADED --> MISSING_INPUT: thiếu EBIT/WC
+    LOADED --> DRAFT: dữ liệu nháp
+    LOADING / EXPORTING --> ERROR: lỗi
+    ERROR --> LOADING: retry
 ```
 
-| State | Trigger | UI |
-|---|---|---|
-| `INITIAL` | Screen mount | Skeleton table + gauge |
-| `LOADING` | GET matrix in-flight | Skeleton |
-| `LOADED` | ZScoreMatrixDTO received | Gauge + bảng + chart |
-| `MISSING_INPUT` | Thiếu EBIT/WC | "Thiếu chỉ tiêu BCTC cho Z-Score." |
-| `DRAFT` | Dữ liệu nháp | Badge *Nháp* trên bảng |
-| `EXPORTING` | Xuất Excel | Progress indicator |
-| `ERROR` | API/network failure | Error banner + Retry |
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Screen mount — skeleton table + gauge
+- `LOADING`: GET matrix in-flight — skeleton
+- `LOADED`: ZScoreMatrixDTO received — Gauge + bảng + chart
+- `MISSING_INPUT`: Thiếu EBIT/WC — "Thiếu chỉ tiêu BCTC cho Z-Score."
+- `DRAFT`: Dữ liệu nháp — Badge *Nháp* trên bảng
+- `EXPORTING`: Xuất Excel — progress indicator
+- `ERROR`: API/network failure — error banner + Retry
 
-## §10. §36A Domain Traceability
+---
+
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
@@ -368,7 +406,7 @@ LOADING / EXPORTING ──(lỗi)──► ERROR ──(retry)──► LOADING
 
 Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
-**§36A items traced (from this SPEC's actual UI):**
+**§10 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
@@ -398,27 +436,27 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 23 items. Status: PASS (≥10).**
 
-## §11. §36B Canonical Checklist
+---
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 23 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-CFO-02 |
-| 4 | §4 SDL Pattern Decision (SDL-B / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 7 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 18 keys `CFN002_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+## §11 §36B Canonical Checklist
+
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 23 rows
+- [x] §36A DTO Field column filled — All rows map to DTO or —
+- [x] §36A Use Case column filled — UC-CFO-02
+- [x] §4 SDL Pattern Decision (SDL-B / T2) — §4
+- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7
+- [x] State Machine present (≥3 states) — §9: 7 states
+- [x] I18N keys ≥15 with screen prefix — §13: 45 keys `CFN002_N`
+- [x] §14 Liên kết (back links) — §14
+- [x] §11 checklist itself present — This section
 
 ---
 
-## §12. Damodaran BC Mapping
+## §12 Damodaran BC Mapping
 
 | BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
 |---|---|---|---|
@@ -429,78 +467,82 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (BC-3). Traceability per §10 §36A.
 
-## §13. I18N keys
+---
 
-> **Migrated 2026-10-12:** legacy semantic registry (`fields`/`messages`) replaced with numeric registry `CFN002_{N}` (singleton prefix rule). Keys + values now match the wireframe `cfn-002.html` embedded registry exactly.
+## §13 I18N keys
 
-| Key | Vietnamese | English |
-|---|---|---|
-| CFN002_1 | Đánh giá Sức khỏe Tài chính (Z-Score) | Financial Health Assessment (Z-Score) |
-| CFN002_2 | Z-Score | Z-Score |
-| CFN002_3 | Dư địa covenant | Covenant Headroom |
-| CFN002_4 | Dải kỳ | Range |
-| CFN002_5 | 12 quý | 12 Quarters |
-| CFN002_6 | 8 quý | 8 Quarters |
-| CFN002_7 | 4 quý | 4 Quarters |
-| CFN002_8 | Xuất Excel | Export Excel |
-| CFN002_9 | Giải thích | Explain |
-| CFN002_10 | TS Hub | TS Hub |
-| CFN002_11 | SET-CFN-02 | SET-CFN-02 |
-| CFN002_12 | Điểm Z | Z Score |
-| CFN002_13 | Vùng rủi ro | Risk Zone |
-| CFN002_14 | An toàn | Safe |
-| CFN002_15 | Cảnh báo | Warning |
-| CFN002_16 | Nguy hiểm | Danger |
-| CFN002_17 | Kỳ | Period |
-| CFN002_18 | Thành phần | Component |
-| CFN002_19 | Hệ số | Coefficient |
-| CFN002_20 | Giá trị | Value |
-| CFN002_21 | Đóng góp | Contribution |
-| CFN002_22 | X1 — Vốn lưu / Tổng tài sản | X1 — Working Capital / Total Assets |
-| CFN002_23 | X2 — Lợi nhuận giữ lại / Tổng tài sản | X2 — Retained Earnings / Total Assets |
-| CFN002_24 | X3 — EBIT / Tổng tài sản | X3 — EBIT / Total Assets |
-| CFN002_25 | X4 — Giá trị thị trường / Tổng nợ | X4 — Market Value / Total Debt |
-| CFN002_26 | X5 — Doanh thu / Tổng tài sản | X5 — Revenue / Total Assets |
-| CFN002_27 | Bộ trọng số | Weighting Scheme |
-| CFN002_28 | Altman gốc | Original Altman |
-| CFN002_29 | Điều chỉnh VN | VN Adjusted |
-| CFN002_30 | Khả năng trả lãi (ICR) | Interest Coverage (ICR) |
-| CFN002_31 | Nợ / EBITDA | Debt / EBITDA |
-| CFN002_32 | DSCR | DSCR |
-| CFN002_33 | Nợ ròng / EBITDA | Net Debt / EBITDA |
-| CFN002_34 | Ngưỡng | Threshold |
-| CFN002_35 | % còn tới ngưỡng | Headroom % |
-| CFN002_36 | Z theo kỳ | Z by Period |
-| CFN002_37 | Thiếu chỉ tiêu BCTC cho Z-Score. | Missing financial-statement items for Z-Score. |
-| CFN002_38 | Nháp | Draft |
-| CFN002_39 | Đang tải... | Loading... |
-| CFN002_40 | Không có dữ liệu | No data |
-| CFN002_41 | Đã xảy ra lỗi | An error occurred |
-| CFN002_42 | Thử lại | Retry |
-| CFN002_43 | Đang xuất... | Exporting... |
-| CFN002_44 | Đã xuất thành công | Export successful |
-| CFN002_45 | Công thức Z-Score | Z-Score Formula |
+```json
+{
+  "CFN002_1": "Đánh giá Sức khỏe Tài chính (Z-Score)",
+  "CFN002_2": "Z-Score",
+  "CFN002_3": "Dư địa covenant",
+  "CFN002_4": "Dải kỳ",
+  "CFN002_5": "12 quý",
+  "CFN002_6": "8 quý",
+  "CFN002_7": "4 quý",
+  "CFN002_8": "Xuất Excel",
+  "CFN002_9": "Giải thích",
+  "CFN002_10": "TS Hub",
+  "CFN002_11": "SET-CFN-02",
+  "CFN002_12": "Điểm Z",
+  "CFN002_13": "Vùng rủi ro",
+  "CFN002_14": "An toàn",
+  "CFN002_15": "Cảnh báo",
+  "CFN002_16": "Nguy hiểm",
+  "CFN002_17": "Kỳ",
+  "CFN002_18": "Thành phần",
+  "CFN002_19": "Hệ số",
+  "CFN002_20": "Giá trị",
+  "CFN002_21": "Đóng góp",
+  "CFN002_22": "X1 — Vốn lưu / Tổng tài sản",
+  "CFN002_23": "X2 — Lợi nhuận giữ lại / Tổng tài sản",
+  "CFN002_24": "X3 — EBIT / Tổng tài sản",
+  "CFN002_25": "X4 — Giá trị thị trường / Tổng nợ",
+  "CFN002_26": "X5 — Doanh thu / Tổng tài sản",
+  "CFN002_27": "Bộ trọng số",
+  "CFN002_28": "Altman gốc",
+  "CFN002_29": "Điều chỉnh VN",
+  "CFN002_30": "Khả năng trả lãi (ICR)",
+  "CFN002_31": "Nợ / EBITDA",
+  "CFN002_32": "DSCR",
+  "CFN002_33": "Nợ ròng / EBITDA",
+  "CFN002_34": "Ngưỡng",
+  "CFN002_35": "% còn tới ngưỡng",
+  "CFN002_36": "Z theo kỳ",
+  "CFN002_37": "Thiếu chỉ tiêu BCTC cho Z-Score.",
+  "CFN002_38": "Nháp",
+  "CFN002_39": "Đang tải...",
+  "CFN002_40": "Không có dữ liệu",
+  "CFN002_41": "Đã xảy ra lỗi",
+  "CFN002_42": "Thử lại",
+  "CFN002_43": "Đang xuất...",
+  "CFN002_44": "Đã xuất thành công",
+  "CFN002_45": "Công thức Z-Score"
+}
+```
 
 **§13 total: 45 keys. Format: `CFN002_{N}`. vi/en parity: OK. Status: PASS.**
 
-## §14. Liên kết
+---
 
-- Parent: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
-- FORM `#236`: [MAIN-FORM-01.md](../MAIN-FORM-01/)
+## §14 Liên kết
+
+- **Parent**: [05-phan-he-phan-tich-cfo.md](../../05-phan-he-phan-tich-cfo.md)
+- **FORM `#236`**: [MAIN-FORM-01.md](../MAIN-FORM-01/)
 
 ### 14.1 UAT tối thiểu
 
-| ID           | Given          | When       | Then                     |
-|--------------|----------------|------------|--------------------------|
-| UAT-CFO02-01 | 12Q Z đủ       | RANGE      | Line + bảng 12 cột       |
-| UAT-CFO02-02 | Click kỳ Q1    | Select row | Gauge cập nhật Z Q1      |
-| UAT-CFO02-03 | Z < ngưỡng xám | Hiển thị   | Vùng *Cảnh báo* màu vàng |
+| ID | Given | When | Then |
+|---|---|---|---|
+| UAT-CFO02-01 | 12Q Z đủ | RANGE | Line + bảng 12 cột |
+| UAT-CFO02-02 | Click kỳ Q1 | Select row | Gauge cập nhật Z Q1 |
+| UAT-CFO02-03 | Z < ngưỡng xám | Hiển thị | Vùng *Cảnh báo* màu vàng |
 
 ### 14.2 Cần bổ sung (review)
 
-| # | Thiếu                    | Mức | Đề xuất     |
-|---|--------------------------|:---:|-------------|
-| 1 | Export PDF one-pager     | P1  | P1-2 gap    |
-| 2 | Ngưỡng vùng VN chính xác | P1  | BA sign-off |
+| # | Thiếu | Mức | Đề xuất |
+|---|---|---|---|
+| 1 | Export PDF one-pager | P1 | P1-2 gap |
+| 2 | Ngưỡng vùng VN chính xác | P1 | BA sign-off |
 
 **Đã chốt tận dụng:** tab Covenant headroom `#128/#397/#399` (formulas-map §8).

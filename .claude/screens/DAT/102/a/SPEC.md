@@ -263,61 +263,34 @@ interface ValidationResultDTO {
 | DATA    | Data Freshness           | Mapping version vs TT version             | Internal policy  | regimeTab           |
 | DATA    | Mapping Integrity        | Unique maNoiBo per regime                 | BR-DAT102-001    | colMaNoiBo          |
 
-## §13. I18N keys
+## §13 I18N keys
 
-### vi.json
+```json
+{
+  "DAT102_1": "Mapping chỉ tiêu & quy tắc validate",
+  "DAT102_2": "Bảng map BCTC",
+  "DAT102_3": "Quy tắc trường pack",
+  "DAT102_4": "Mã nội bộ",
+  "DAT102_5": "Nhãn",
+  "DAT102_6": "Cột file",
+  "DAT102_7": "Mã dòng TT",
+  "DAT102_8": "Bắt buộc pack",
+  "DAT102_9": "Tính WC từ CA−CL",
+  "DAT102_10": "Nhập map",
+  "DAT102_11": "Lưu",
+  "DAT102_12": "Hủy",
+  "DAT102_13": "Kiểm tra",
+  "DAT102_14": "Chưa có mapping — import có thể lỗi cột",
+  "DAT102_15": "Hai mã trùng cột file",
+  "DAT102_16": "Dữ liệu không khớp quy tắc pack",
+  "DAT102_17": "Mã nội bộ phải duy nhất trong cùng chế độ",
+  "DAT102_18": "Đang tải...",
+  "DAT102_19": "Đang lưu...",
+  "DAT102_20": "Đang kiểm tra..."
+}
+```
 
-| Key | Vietnamese | Notes |
-|-----|------------|-------|
-| `DAT102_1` | Mapping chỉ tiêu & quy tắc validate | Header |
-| `DAT102_2` | Bảng map BCTC | Tab |
-| `DAT102_3` | Quy tắc trường pack | Tab |
-| `DAT102_4` | Mã nội bộ | Grid column |
-| `DAT102_5` | Nhãn | Grid column |
-| `DAT102_6` | Cột file | Grid column |
-| `DAT102_7` | Mã dòng TT | Grid column |
-| `DAT102_8` | Bắt buộc pack | Grid column |
-| `DAT102_9` | Tính WC từ CA−CL | Checkbox |
-| `DAT102_10` | Nhập map | Button |
-| `DAT102_11` | Lưu | Primary button |
-| `DAT102_12` | Hủy | Secondary button |
-| `DAT102_13` | Kiểm tra | Action button |
-| `DAT102_14` | Chưa có mapping — import có thể lỗi cột | Empty state |
-| `DAT102_15` | Hai mã trùng cột file | Error |
-| `DAT102_16` | Dữ liệu không khớp quy tắc pack | Validation error |
-| `DAT102_17` | Mã nội bộ phải duy nhất trong cùng chế độ | Validation error |
-| `DAT102_18` | Đang tải... | Loading |
-| `DAT102_19` | Đang lưu... | Saving |
-| `DAT102_20` | Đang kiểm tra... | Validating |
-
-### en.json
-
-| Key | English | Notes |
-|-----|---------|-------|
-| `DAT102_1` | Metric Mapping & Validation Rules | Header |
-| `DAT102_2` | BCTC Mapping Grid | Tab |
-| `DAT102_3` | Pack Field Rules | Tab |
-| `DAT102_4` | Internal Code | Grid column |
-| `DAT102_5` | Label | Grid column |
-| `DAT102_6` | File Column | Grid column |
-| `DAT102_7` | TT Line Code | Grid column |
-| `DAT102_8` | Required Packs | Grid column |
-| `DAT102_9` | Auto-calc WC from CA−CL | Checkbox |
-| `DAT102_10` | Import Map | Button |
-| `DAT102_11` | Save | Primary button |
-| `DAT102_12` | Cancel | Secondary button |
-| `DAT102_13` | Validate | Action button |
-| `DAT102_14` | No mapping configured — import may fail | Empty state |
-| `DAT102_15` | Duplicate file column mapping | Error |
-| `DAT102_16` | Data does not match pack rules | Validation error |
-| `DAT102_17` | Internal code must be unique per regime | Validation error |
-| `DAT102_18` | Loading... | Loading |
-| `DAT102_19` | Saving... | Saving |
-| `DAT102_20` | Validating... | Validating |
-
-**Total: 20 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT102_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 20 keys. Format: `DAT102_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

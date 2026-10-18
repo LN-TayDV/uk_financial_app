@@ -13,36 +13,59 @@
 
 ---
 
-## §1. Mục đích
+## §1 Mục đích
 
 **Để cấu hình hạn mức tín dụng, kỳ hạn thanh toán và ngưỡng cảnh báo cho từng đối tác** — phục vụ APAR analytics (aging, utilization, warning) và tuân thủ chính sách tài chính.
 
 **Một câu:** Để quản lý hạn mức tín dụng và kỳ hạn thanh toán theo đối tác.
 
-## §2. User story
+---
+
+## §2 User story
 
 > Là **KTT**, tôi muốn **thiết lập hạn mức 500 triệu và kỳ hạn 30 ngày cho Khách hàng A**, để **APAR-001 báo cảnh báo khi sử dụng vượt 80%** và **thanh toán đúng hạn được theo dõi**.
 
-## §3. Điều kiện vào / Deep-link
+---
 
-| Từ              | Điều kiện | Đến tiếp           |
-|-----------------|-----------|--------------------|
-| APAR settings   | —         | APA-101 (tab 1)   |
-| APAR-001 warning | Banner   | APA-101, sửa partner |
+## §3 Điều kiện vào / Deep-link
 
-## §4. Layout (wireframe)
+### 3.1 Điều kiện vào
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Chọn pattern phù hợp từ §VII (SDL-A…I) dựa trên task.
+- Người dùng đã xác thực với vai trò `KTT` / `CFO` / `QTV`
+- Hệ thống đã tải dữ liệu đối tác
+
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: APA-001 / APA-002 |
+| **Điều hướng (Navigation)** | Entry points: APAR settings, APAR-001 warning banner |
+| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId, partner context<br>`requiredParams`: —<br>`restoreOnBack`: true — khôi phục tab, filters, form state |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| APAR settings | — | APA-101 (tab 1) |
+| APAR-001 warning | Banner | APA-101, sửa partner |
+
+---
+
+## §4 Layout (wireframe)
+
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
 ### 4.1 Pattern Decision
 
-**Pattern:** wireframe — SDL pattern per SCREEN_DESIGN_LANGUAGE.md (SoT duy nhất cho UI design). Xem domain/design.md §1.
+**Pattern:** SDL-A / T2 — Master-Detail CRUD (Config screen): tab navigation + master table + detail form + batch actions. Phù hợp vì task = quản lý danh sách đối tác với form thêm/sửa; không phải dashboard (SDL-B) hay dialog (SDL-F/G).
 
 ### 4.2 Zone Allocation
 
-| Zone | Slots |
-|---|---|
-| Z-CMD | tabCreditLimits, tabAgingStandard |
+| Zone | ASCII Region | Content | SDL Rule |
+|------|--------------|---------|----------|
+| Z-CMD | Top | [Lưu] [Hủy] [Nhập Master] [Xuất Master] + Period/Company selectors | R06 |
+| Z-WORK | Center | Tabs {Hạn mức đối tác \| Chuẩn Aging \| Cổ cảnh báo} + Tab content (Table/Form) | R07, R09, R18 |
+| Z-AUX | Inside Z-WORK | Search input (Criteria strip) | R12 |
 
 ### 4.3 Wireframe
 
@@ -102,15 +125,74 @@ FULL SCREEN (SDL-A / D2 — Analytical density)
 ```
 
 **Behavior annotations:**
-- Loai: KH = Khach hang (customer) · NCC = Nha cung cap (supplier)
-- 🔴 Han muc utilization ≥ 100% → row highlight red (BR-APA-005)
+- Loai: KH = Khach hang · NCC = Nha cung cap
+- 🔴 Han muc ≥ 100% utilization → row highlight red (BR-APA-005)
 - 🔴 Canh bao = 100% → cell red (BR-APA-007)
 - Han su dung = expiry date; expired → 🔴 warning
 - Chuan Aging table = readonly (BR-APA-101-09)
 - Import Master: bulk import from Excel (BR-APA-102-13)
 
+### 4.4 Slot Sheet
 
-## §5. Trường & control
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| tabCreditLimits | Z-CMD | tab | ✓ | M | always |
+| tabAgingStandard | Z-CMD | tab | ✓ | M | always |
+| tabWarningThresholds | Z-CMD | tab | ✓ | M | always |
+| searchInput | Z-AUX | search | — | M | always |
+| partnersTable | Z-WORK | table | ✓ | XL | TAB: HAN MUC DOI TAC |
+| colName | Z-WORK | column | — | M | — |
+| colPartnerType | Z-WORK | column badge | — | S | — |
+| colCreditLimit | Z-WORK | column money | — | M | — |
+| colPaymentDays | Z-WORK | column | — | M | — |
+| colEarlyDiscount | Z-WORK | column pct | — | S | — |
+| colWarningPct | Z-WORK | column pct | — | S | — |
+| colEditBtn | Z-WORK | [SEC] | ✓ | S | TAB: HAN MUC DOI TAC |
+| addPartnerBtn | Z-WORK | [PRI +] | ✓ | S | TAB: HAN MUC DOI TAC |
+| importMasterBtn | Z-CMD | [SEC] | — | M | TAB: HAN MUC DOI TAC |
+| exportMasterBtn | Z-CMD | [SEC] | — | M | TAB: HAN MUC DOI TAC |
+| formName | Z-WORK | input | ✓ | M | FORM_OPEN |
+| formPartnerType | Z-WORK | select | ✓ | M | FORM_OPEN |
+| formCreditLimit | Z-WORK | money input | ✓ | M | FORM_OPEN |
+| formPaymentDays | Z-WORK | number input | — | M | FORM_OPEN |
+| formEarlyDiscount | Z-WORK | pct input | — | S | FORM_OPEN |
+| formWarningPct | Z-WORK | pct input | — | S | FORM_OPEN |
+| formSaveBtn | Z-WORK | [PRI] | ✓ | S | FORM_OPEN |
+| formCancelBtn | Z-WORK | [Cancel] | ✓ | S | FORM_OPEN |
+| agingTable | Z-WORK | table | ✓ | XL | TAB: CHUAN AGING |
+| warningThresholdTable | Z-WORK | table | ✓ | XL | TAB: CO CANH BAO |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| tabCreditLimits | click | switch tab | — | LOADED (tab changed) | APA101_7 |
+| tabAgingStandard | click | switch tab | — | LOADED (tab changed) | APA101_5 |
+| tabWarningThresholds | click | switch tab | — | LOADED (tab changed) | APA101_5 |
+| searchInput | input | debounce filter | ALGO-APA-012 | LOADED (filtered) | — |
+| addPartnerBtn | click | open form | — | FORM_OPEN | APA101_2 |
+| partnersTable row edit | click | open form with data | — | FORM_OPEN | APA101_16 |
+| formSaveBtn | click | POST/PUT /api/partners | ALGO-APA-013 | FORM_SUBMITTING → LOADED | APA101_44/45 |
+| formCancelBtn | click | discard form | — | LOADED | APA101_26 |
+| importMasterBtn | click | navigate import flow | — | → Import flow | APA101_3 |
+| exportMasterBtn | click | export Excel | — | LOADED | — |
+
+### 4.6 Exceptions
+
+Không có exception — pattern SDL-A/T2 chuẩn.
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Partners Table | ALGO-APA-012 | `PaginatedPartnerList.items[]` |
+| Add/Edit Form | ALGO-APA-013 | `CreatePartnerInput` / `UpdatePartnerInput` |
+| Aging Standard Table | ALGO-APA-014 | `AgingBucketDto[]` (shared catalog) |
+| Warning Threshold Table | ALGO-APA-014 | `PartnerDto.warningPct` per bucket |
+
+---
+
+## §5 Trường & control
 
 ### 5.1 Criteria Strip
 
@@ -162,7 +244,9 @@ type PartnerType = 'CUSTOMER' | 'SUPPLIER';
 | BR-101-04 | `warningPct ∈ [50, 100]` | Block save, show error |
 | BR-101-05 | `name` unique per `companyId + partnerType` | Block save, show error |
 
-## §6. Hành động
+---
+
+## §6 Hành động
 
 | Nút | Location | Use Case | Behavior |
 |---|---|---|---|
@@ -174,7 +258,9 @@ type PartnerType = 'CUSTOMER' | 'SUPPLIER';
 | Tab: Hạn mức đối tác | Tab strip | UC-01 List | Show primary tab |
 | Tab: Chuẩn Aging | Tab strip | UC-05 View Aging | Show aging reference table |
 
-## §7. API / Dữ liệu (DTO definitions)
+---
+
+## §7 API / Dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
 
@@ -248,7 +334,9 @@ interface AgingBucketDto {
 // PD90P    — Qua hạn trên 90 ngày (91, -1)
 ```
 
-## §8. Empty / Error states
+---
+
+## §8 Empty / Error States
 
 | State | Điều kiện | UI |
 |---|---|---|
@@ -256,39 +344,47 @@ interface AgingBucketDto {
 | `ERROR` | API failure | Error banner + retry button |
 | `FORM_ERROR` | Validation failure | Error messages on form fields |
 
-> **Source:** domain/design.md §7 Domain State (LOCKED scenario) — chỉ liệt kê các state EMPTY/ERROR tại đây; full state machine xem §9.
+---
 
-## §9. State Machine
+## §9 State Machine
 
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: mount
+    LOADING --> LOADED: data success
+    LOADING --> ERROR: error
+    LOADED --> FORM_OPEN: Thêm / Sửa
+    FORM_OPEN --> FORM_SUBMITTING: submit
+    FORM_SUBMITTING --> LOADED: success
+    FORM_SUBMITTING --> FORM_ERROR: validation failure
+    FORM_ERROR --> FORM_SUBMITTING: fix & resubmit
+    LOADED --> EMPTY: no records yet
+    EMPTY --> FORM_OPEN: Thêm
+    ERROR --> LOADING: retry
 ```
-INITIAL ─[mount]─→ LOADING ─[data success]─→ LOADED
-LOADING ─[error]─→ ERROR ─[retry]─→ LOADING
-LOADED ─[Thêm / Sửa]─→ FORM_OPEN ─[submit]─→ FORM_SUBMITTING ─[success]─→ LOADED
-FORM_SUBMITTING ─[validation failure]─→ FORM_ERROR ─[fix & resubmit]─→ FORM_SUBMITTING
-LOADED ─[no records yet]─→ EMPTY ─[Thêm]─→ FORM_OPEN
-```
 
-| State | Trigger | UI Effect |
-|---|---|---|
-| `INITIAL` | Screen load | Skeleton loaders for table + form |
-| `LOADING` | Data request in-flight | Table skeleton + form hidden |
-| `LOADED` | Partner list received | Full table + optional form |
-| `EMPTY` | No partners yet | Empty state: "Chưa có đối tác nào" |
-| `ERROR` | API failure | Error banner + retry button |
-| `FORM_OPEN` | Click "Thêm đối tác" or "Sửa" | Form card shown |
-| `FORM_SUBMITTING` | Form submit in-flight | Form buttons disabled |
-| `FORM_ERROR` | Validation failure | Error messages on form fields |
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Screen load — skeleton loaders for table + form
+- `LOADING`: Data request in-flight — table skeleton + form hidden
+- `LOADED`: Partner list received — full table + optional form
+- `EMPTY`: No partners yet — empty state: "Chưa có đối tác nào"
+- `ERROR`: API failure — error banner + retry button
+- `FORM_OPEN`: Click "Thêm đối tác" or "Sửa" — form card shown
+- `FORM_SUBMITTING`: Form submit in-flight — form buttons disabled
+- `FORM_ERROR`: Validation failure — error messages on form fields
 
-> **Source:** domain/design.md §7 Domain State (LOCKED scenario) — 8 states, không invent state.
+---
 
-## §10. §36A Domain Traceability
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
->
 > Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-**§36A items traced (from this SPEC's actual UI — domain §6.1 canonical):**
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 26 items, PASS ≥10).
+
+**§10 items traced (from this SPEC's actual UI — domain §6.1 canonical):**
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
@@ -318,27 +414,31 @@ LOADED ─[no records yet]─→ EMPTY ─[Thêm]─→ FORM_OPEN
 | 24 | `emptyState` | empty | No partners yet | — | ALGO-APA-012 | UC-01 | EMPTY |
 | 25 | `errorState` | banner | Load error banner | — | — | UC-01 | ERROR |
 | 26 | `retryBtn` | button | Retry failed request | — | ALGO-APA-012 | UC-01 | ERROR |
+
 **Total: 26 items. Target: ≥10. Status: PASS. ALGO coverage: ALGO-APA-012, ALGO-APA-013, ALGO-APA-014.**
 
-## §11. §36B Canonical Checklist
+---
 
-| # | Criterion | Status | Evidence |
-|---|---|---|---|
-| 1 | §36A Domain Traceability table present | PASS (§10, 26 items) | §10 has 26 rows |
-| 2 | §36A table has ≥10 items | PASS (26 items) | 26 rows in §10 |
-| 3 | §36A table has Domain Source column | PASS | Column present in §10 |
-| 4 | §36B Checklist section present | PASS (this section) | §11 present |
-| 5 | §36B has ≥13 rows | PASS (13 rows) | 13 criteria listed |
-| 6 | TypeScript DTO interfaces present | PASS (§7.1 / §7.2) | §7 has interfaces |
-| 7 | State Machine section present | PASS (§9 implicit) | §9 present |
-| 8 | State Machine has ≥3 states | PASS (INITIAL, LOADING, LOADED, FORM_OPEN, ERROR) | §9 has 5 states |
-| 9 | Damodaran BC mapping present | PASS (§12) | §12 has 6 mappings |
-| 10 | I18N keys section present | PASS (§13) | §13 has keys |
-| 11 | I18N keys use screen prefix (APA101_N) | PASS | Keys use APA101_ prefix |
-| 12 | Layout wireframe present | PASS (§4 with zones) | §4.3 wireframe with zones |
-| 13 | API endpoints present with DTO references | PASS (§7) | §7.1 has endpoints |
+## §11 §36B Canonical Checklist
 
-## §12. Damodaran BC Mapping
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 26 rows
+- [x] §36A DTO Field column filled — All rows map to DTO or —
+- [x] §36A Use Case column filled — UC-01..05
+- [x] §4 SDL Pattern Decision (SDL-A / T2) — §4
+- [x] §4 Zone Allocation (Z-CMD / Z-WORK / Z-AUX) — §4
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7
+- [x] State Machine present (≥3 states) — §9: 8 states
+- [x] §12 Damodaran / Regulatory BC Mapping — §12: 5 mappings
+- [x] I18N keys ≥15 with screen prefix — §13: 53 keys `APA101_N`
+- [x] §14 Liên kết (back links) — §14
+- [x] §11 checklist itself present — This section
+
+---
+
+## §12 Damodaran BC Mapping
 
 | Screen Item | Damodaran BC | Subdomain | Input Source | Formula |
 |---|---|---|---|---|
@@ -350,74 +450,78 @@ LOADED ─[no records yet]─→ EMPTY ─[Thêm]─→ FORM_OPEN
 
 > **Note**: APA-101 is a configuration master for credit limits and payment terms. It feeds APA-001 (AR Aging) and APA-002 (AP Aging) for utilization warnings, DSO/DPO calculations, and early payment discount modeling. Primary Damodaran BC: BC-2 (Working Capital) and BC-14 (Dividend Policy / Cost of Capital).
 
-## §13. I18N keys
+---
 
-> **Aligned 2026-10-12:** keys + values now match the wireframe `apa-101.html` embedded registry exactly (previously misaligned: i18n files assigned different meanings to the same numeric keys). Key 53 added to replace the hardcoded "Coming soon" toast suffix.
+## §13 I18N keys
 
-| Key | Vietnamese | English |
-|---|---|---|
-| APA101_1 | Hạn mức tín dụng & Kỳ hạn | Credit Limits & Payment Terms |
-| APA101_2 | Thêm đối tác | Add Partner |
-| APA101_3 | Nhập danh sách | Import Master |
-| APA101_4 | Hạn mức đối tác | Partner Limits |
-| APA101_5 | Chuẩn Aging | Aging Standard |
-| APA101_6 | Tìm kiếm... | Search... |
-| APA101_7 | Danh sách đối tác | Partner List |
-| APA101_8 | Đối tác | Partner |
-| APA101_9 | Loại | Type |
-| APA101_10 | Hạn mức | Credit Limit |
-| APA101_11 | Kỳ hạn | Payment Terms |
-| APA101_12 | ngày | days |
-| APA101_13 | % CK sớm | Early Discount % |
-| APA101_14 | % Cảnh báo | Warning % |
-| APA101_15 | Thao tác | Action |
-| APA101_16 | Sửa | Edit |
-| APA101_17 | Đăng ký | Register |
-| APA101_18 | Cập nhật đối tác | Update Partner |
-| APA101_19 | Tên đối tác | Partner Name |
-| APA101_20 | Loại đối tác | Partner Type |
-| APA101_21 | Hạn mức tín dụng | Credit Limit |
-| APA101_22 | Kỳ hạn thanh toán | Payment Terms |
-| APA101_23 | % Chiết khấu sớm | Early Discount Rate |
-| APA101_24 | % Cảnh báo | Warning Threshold |
-| APA101_25 | Lưu | Save |
-| APA101_26 | Hủy | Cancel |
-| APA101_27 | Trong hạn | Current |
-| APA101_28 | 1–30 ngày | 1–30 days |
-| APA101_29 | 31–60 ngày | 31–60 days |
-| APA101_30 | 61–90 ngày | 61–90 days |
-| APA101_31 | Trên 90 ngày | Over 90 days |
-| APA101_32 | Mã bucket | Bucket ID |
-| APA101_33 | Nhãn | Label |
-| APA101_34 | Số ngày | Days |
-| APA101_35 | Không thể chỉnh sửa | Cannot be modified |
-| APA101_36 | Chưa có đối tác nào. Nhấn "Thêm đối tác" để bắt đầu. | No partners configured. Click "Add Partner" to get started. |
-| APA101_37 | Không tải được danh sách đối tác. Thử lại. | Unable to load partner list. Please retry. |
-| APA101_38 | Thử lại | Retry |
-| APA101_39 | Tên đối tác không được để trống | Partner name is required |
-| APA101_40 | Hạn mức phải lớn hơn 0 | Credit limit must be greater than 0 |
-| APA101_41 | Kỳ hạn phải từ 1 đến 365 ngày | Payment terms must be between 1 and 365 days |
-| APA101_42 | Tỷ lệ phải từ 0% đến 100% | Rate must be between 0% and 100% |
-| APA101_43 | Ngưỡng cảnh báo phải từ 50% đến 100% | Warning threshold must be between 50% and 100% |
-| APA101_44 | Đã thêm đối tác thành công | Partner added successfully |
-| APA101_45 | Đã cập nhật đối tác thành công | Partner updated successfully |
-| APA101_46 | Khách hàng | Customer |
-| APA101_47 | Nhà cung cấp | Supplier |
-| APA101_48 | Có lỗi xảy ra. Vui lòng thử lại. | An error occurred. Please try again. |
-| APA101_49 | Xóa | Delete |
-| APA101_50 | Bạn có chắc chắn muốn xóa đối tác này? | Are you sure you want to delete this partner? |
-| APA101_51 | Đã xóa đối tác | Partner deleted |
-| APA101_52 | Tên đối tác đã tồn tại cho loại này | A partner with this name already exists for this type |
-| APA101_53 | Đang phát triển | In development |
+```json
+{
+  "APA101_1": "Hạn mức tín dụng & Kỳ hạn",
+  "APA101_2": "Thêm đối tác",
+  "APA101_3": "Nhập danh sách",
+  "APA101_4": "Hạn mức đối tác",
+  "APA101_5": "Chuẩn Aging",
+  "APA101_6": "Tìm kiếm...",
+  "APA101_7": "Danh sách đối tác",
+  "APA101_8": "Đối tác",
+  "APA101_9": "Loại",
+  "APA101_10": "Hạn mức",
+  "APA101_11": "Kỳ hạn",
+  "APA101_12": "ngày",
+  "APA101_13": "% CK sớm",
+  "APA101_14": "% Cảnh báo",
+  "APA101_15": "Thao tác",
+  "APA101_16": "Sửa",
+  "APA101_17": "Đăng ký",
+  "APA101_18": "Cập nhật đối tác",
+  "APA101_19": "Tên đối tác",
+  "APA101_20": "Loại đối tác",
+  "APA101_21": "Hạn mức tín dụng",
+  "APA101_22": "Kỳ hạn thanh toán",
+  "APA101_23": "% Chiết khấu sớm",
+  "APA101_24": "% Cảnh báo",
+  "APA101_25": "Lưu",
+  "APA101_26": "Hủy",
+  "APA101_27": "Trong hạn",
+  "APA101_28": "1–30 ngày",
+  "APA101_29": "31–60 ngày",
+  "APA101_30": "61–90 ngày",
+  "APA101_31": "Trên 90 ngày",
+  "APA101_32": "Mã bucket",
+  "APA101_33": "Nhãn",
+  "APA101_34": "Số ngày",
+  "APA101_35": "Không thể chỉnh sửa",
+  "APA101_36": "Chưa có đối tác nào. Nhấn \"Thêm đối tác\" để bắt đầu.",
+  "APA101_37": "Không tải được danh sách đối tác. Thử lại.",
+  "APA101_38": "Thử lại",
+  "APA101_39": "Tên đối tác không được để trống",
+  "APA101_40": "Hạn mức phải lớn hơn 0",
+  "APA101_41": "Kỳ hạn phải từ 1 đến 365 ngày",
+  "APA101_42": "Tỷ lệ phải từ 0% đến 100%",
+  "APA101_43": "Ngưỡng cảnh báo phải từ 50% đến 100%",
+  "APA101_44": "Đã thêm đối tác thành công",
+  "APA101_45": "Đã cập nhật đối tác thành công",
+  "APA101_46": "Khách hàng",
+  "APA101_47": "Nhà cung cấp",
+  "APA101_48": "Có lỗi xảy ra. Vui lòng thử lại.",
+  "APA101_49": "Xóa",
+  "APA101_50": "Bạn có chắc chắn muốn xóa đối tác này?",
+  "APA101_51": "Đã xóa đối tác",
+  "APA101_52": "Tên đối tác đã tồn tại cho loại này",
+  "APA101_53": "Đang phát triển"
+}
+```
 
 **§13 total: 53 keys. Format: `APA101_{N}`. vi/en parity: OK. Status: PASS.**
 
-## §14. Liên kết
+---
 
-- Parent: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
-- Domain: [domain/design.md](./domain/design.md)
-- Entity: [entity/design.md](./entity/design.md)
-- Algorithm: [domain/service/](./domain/service/)
-- APA-001 (AR Aging): [APA/001/a/SPEC.md](../001/a/SPEC.md) — consumes credit limits and payment terms
-- APA-002 (AP Aging): [APA/002/a/SPEC.md](../002/a/SPEC.md) — consumes supplier credit limits
-- APA-003 (Receipt Recording): [APA/003/a/SPEC.md](../003/a/SPEC.md) — consumes customer payment terms
+## §14 Liên kết
+
+- **Parent**: [03-phan-he-cong-no.md](../../03-phan-he-cong-no.md)
+- **Domain**: [domain/design.md](./domain/design.md)
+- **Entity**: [entity/design.md](./entity/design.md)
+- **Algorithm**: [domain/service/](./domain/service/)
+- **APA-001 (AR Aging)**: [APA/001/a/SPEC.md](../001/a/SPEC.md) — consumes credit limits and payment terms
+- **APA-002 (AP Aging)**: [APA/002/a/SPEC.md](../002/a/SPEC.md) — consumes supplier credit limits
+- **APA-003 (Receipt Recording)**: [APA/003/a/SPEC.md](../003/a/SPEC.md) — consumes customer payment terms

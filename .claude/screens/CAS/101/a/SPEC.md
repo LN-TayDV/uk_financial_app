@@ -12,29 +12,50 @@
 
 ---
 
-## §1. Mục đích
+## §1 Mục đích
 
 Liên kết tài khoản ngân hàng (API/ánh xạ TK KT) — bắt buộc trước MAIN-CF-01.
 
-## §2. User story
+---
+
+## §2 User story
 
 > Là **KTT**, tôi muốn **thêm TK NH và kiểm tra kết nối**, để **CF dashboard hiển thị đúng số dư từng tài khoản**.
 
-## §3. Điều kiện vào / Deep-link
+---
 
-| Từ          | Điều kiện  | Đến tiếp |
-|-------------|------------|----------|
-| CF-01 empty | Cấu hình   | CAS-101  |
-| SET-SYS-03  | Link       | CAS-101  |
-| Triển khai  | Sau SYS-03 | CAS-101  |
+## §3 Điều kiện vào / Deep-link
 
-## §4. Layout (wireframe)
+### 3.1 Điều kiện vào
+
+- Người dùng đã xác thực với vai trò `KTT` / `QTV`
+- Hệ thống đã tải dữ liệu cấu hình
+
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: CAS-001 (Dashboard) |
+| **Điều hướng (Navigation)** | Entry points: CF-01 empty state, SET-SYS-03 link, triển khai sau SYS-03 |
+| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId, organization context<br>`requiredParams`: —<br>`restoreOnBack`: true — khôi phục form state, scroll position |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| CF-01 empty | Cấu hình | CAS-101 |
+| SET-SYS-03 | Link | CAS-101 |
+| Triển khai | Sau SYS-03 | CAS-101 |
+
+---
+
+## §4 Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
 ### 4.1 Pattern Decision
 
-SDL-A / T2 — Cấu hình nguồn dữ liệu: master list (tài khoản đã liên kết) + detail form (thêm/sửa) + [PRI Lưu] / [SEC Kiểm tra kết nối] / [Xóa gated QTV]. Phù hợp vì task = quản lý danh sách tài khoản NH với form chỉnh sửa; không phải dashboard (SDL-B) hay dialog (SDL-F/G).
+**Pattern:** SDL-A / T2 — Cấu hình nguồn dữ liệu: master list (tài khoản đã liên kết) + detail form (thêm/sửa) + [PRI Lưu] / [SEC Kiểm tra kết nối] / [Xóa gated QTV]. Phù hợp vì task = quản lý danh sách tài khoản NH với form chỉnh sửa; không phải dashboard (SDL-B) hay dialog (SDL-F/G).
 
 ### 4.2 Zone Allocation
 
@@ -85,18 +106,62 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - Lan dong bo cuoi = readonly timestamp (last successful sync)
 - Bank account connects to CAS-001 cash feed (domain §9)
 
+### 4.4 Slot Sheet
 
-## §5. Trường & control
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| accountList | Z-WORK | table | ✓ | XL | LOADED |
+| addAccountBtn | Z-WORK | [PRI +] | ✓ | S | LOADED |
+| editBtn | Z-WORK | [SEC] | — | S | row selected |
+| deleteBtn | Z-WORK | [DES] | — | S | row selected |
+| testConnectionBtn | Z-WORK | [SEC] | — | S | EDITING |
+| saveBtn | Z-CMD | [PRI] | ✓ | S | EDITING |
+| cancelBtn | Z-CMD | [Cancel] | ✓ | S | EDITING |
+| bankName | Z-WORK | dropdown | ✓ | M | EDITING |
+| accountNumber | Z-WORK | text input | ✓ | M | EDITING |
+| accountHolderName | Z-WORK | text input | ✓ | M | EDITING |
+| apiKey | Z-WORK | password input | ✓ | M | EDITING |
+| mappedLedgerAccount | Z-WORK | dropdown | ✓ | M | EDITING |
+| connectionStatus | Z-WORK | badge | — | S | LOADED |
 
-| Mã                | Nhãn VN        | Kiểu     | BB | Nguồn / Ghi chú |
-|-------------------|----------------|----------|:--:|-----------------|
-| `TenNganHang`     | Ngân hàng      | Dropdown | ✓  | VCB, TCB, BIDV… |
-| `SoTaiKhoan`      | Số tài khoản   | Text     | ✓  | 10–20 số        |
-| `TenChuTK`        | Tên chủ TK     | Text     | ✓  | Khớp sao kê     |
-| `MaAPI`           | Mã kết nối API | Password | ✓  | Open Banking    |
-| `TaiKhoanKeToan`  | TK KT ánh xạ   | Dropdown | ✓  | 1111, 1121…     |
-| `TrangThaiKetNoi` | Trạng thái     | Badge    |    | Hoạt động/Lỗi   |
-| `LanDongBoCuoi`   | Đồng bộ cuối   | Datetime |    | readonly        |
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| addAccountBtn | click | open form | — | EDITING | CAS101_16 |
+| editBtn | click | open form with data | — | EDITING | CAS101_15 |
+| deleteBtn | click | confirm dialog | — | DELETE_CONFIRMING | CAS101_13 |
+| testConnectionBtn | click | POST /settings/cf/accounts/test-connection | ALGO-CAS-016 | TESTING → EDITING | CAS101_11 |
+| saveBtn | click | POST/PUT /settings/cf/accounts | ALGO-CAS-013/014 | SAVING → SAVED/ERROR | CAS101_12 |
+| cancelBtn | click | discard form | — | LOADED | CAS101_14 |
+
+### 4.6 Exceptions
+
+Không có exception — pattern SDL-A/T2 chuẩn.
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Bank Accounts Table | ALGO-CAS-013 | `BankAccountListDTO.accounts[]` |
+| Add Account Form | ALGO-CAS-013 | `CreateBankAccountCommand` |
+| Edit Account Form | ALGO-CAS-014 | `UpdateBankAccountCommand` |
+| Test Connection | ALGO-CAS-016 | `TestConnectionResult` |
+| Delete Account | ALGO-CAS-015 | — |
+
+---
+
+## §5 Trường & control
+
+| Mã | Nhãn VN | Kiểu | BB | Nguồn / Ghi chú |
+|---|---|---|---|---|
+| `TenNganHang` | Ngân hàng | Dropdown | ✓ | VCB, TCB, BIDV… |
+| `SoTaiKhoan` | Số tài khoản | Text | ✓ | 10–20 số |
+| `TenChuTK` | Tên chủ TK | Text | ✓ | Khớp sao kê |
+| `MaAPI` | Mã kết nối API | Password | ✓ | Open Banking |
+| `TaiKhoanKeToan` | TK KT ánh xạ | Dropdown | ✓ | 1111, 1121… |
+| `TrangThaiKetNoi` | Trạng thái | Badge | | Hoạt động/Lỗi |
+| `LanDongBoCuoi` | Đồng bộ cuối | Datetime | | readonly |
 
 ### 5.1 Table · Chart · Đa kỳ
 
@@ -108,21 +173,26 @@ N/A.
 2. Phải test kết nối thành công trước Lưu lần đầu (khuyến nghị).
 3. Ảnh hưởng MAIN-CF-01 tabs.
 
-## §6. Hành động
+---
 
-| Nút                  | Kết quả        | Quyền    |
-|----------------------|----------------|----------|
+## §6 Hành động
+
+| Nút | Kết quả | Quyền |
+|---|---|---|
 | **Kiểm tra kết nối** | Test API ✓/lỗi | KTT, QTV |
-| **Lưu**              | Lưu cấu hình   | KTT, QTV |
-| **Xóa liên kết**     | Modal xác nhận | QTV      |
-| **Hủy**              | Discard form   | KTT      |
+| **Lưu** | Lưu cấu hình | KTT, QTV |
+| **Xóa liên kết** | Modal xác nhận | QTV |
+| **Hủy** | Discard form | KTT |
 
-## §7. API / Dữ liệu (DTO definitions)
+---
+
+## §7 API / Dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 ### 7.1 Request DTO
 
-### 7b.1 Query DTO
+### 7.1 Query DTO
 
 ```typescript
 // GET /settings/cf/accounts
@@ -131,7 +201,7 @@ interface BankAccountQuery {
 }
 ```
 
-### 7b.2 Result DTO
+### 7.2 Result DTO
 
 ```typescript
 // BankAccountDTO — one linked bank account
@@ -163,7 +233,7 @@ interface TestConnectionResult {
 }
 ```
 
-### 7b.3 Command DTO
+### 7.3 Command DTO
 
 ```typescript
 // POST /settings/cf/accounts
@@ -198,41 +268,63 @@ interface DeleteBankAccountCommand {
 }
 ```
 
-## §8. Empty / Error states
+---
 
-| State           | Copy VN                                |
-|-----------------|----------------------------------------|
-| Danh sách trống | *"Chưa liên kết tài khoản ngân hàng."* |
-| API lỗi         | *"Kết nối thất bại: {chi tiết}"*       |
+## §8 Empty / Error States
 
-## §9. State Machine
+| State | Copy VN |
+|-------|---------|
+| Danh sách trống | "Chưa liên kết tài khoản ngân hàng." |
+| API lỗi | "Kết nối thất bại: {chi tiết}" |
 
-```text
-INITIAL ──(mount)──► LOADING ──(GET /settings/cf/accounts OK)──► LOADED
-LOADED ──(Thêm / Sửa)──► EDITING ──(Kiểm tra kết nối)──► TESTING ──(OK/lỗi)──► EDITING
-EDITING ──(Lưu)──► SAVING ──(OK)──► SAVED ──(toast)──► LOADED
-                                              └─(lỗi)──► ERROR ──(retry)──► EDITING
-EDITING ──(Hủy)──► LOADED (discard)
-LOADED ──(Xóa)──► DELETE_CONFIRMING ──(confirm)──► DELETING ──(OK)──► LOADED
-LOADING / SAVING / DELETING ──(API lỗi)──► ERROR ──(retry)──► LOADING
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: mount
+    LOADING --> LOADED: GET /settings/cf/accounts OK
+    LOADING --> ERROR: API failure
+    LOADED --> EDITING: Thêm / Sửa
+    EDITING --> TESTING: Kiểm tra kết nối
+    TESTING --> EDITING: OK/lỗi
+    EDITING --> SAVING: Lưu
+    SAVING --> SAVED: OK
+    SAVING --> ERROR: lỗi
+    SAVED --> LOADED: toast
+    EDITING --> LOADED: Hủy
+    LOADED --> DELETE_CONFIRMING: Xóa
+    DELETE_CONFIRMING --> DELETING: confirm
+    DELETING --> LOADED: OK
+    LOADING / SAVING / DELETING --> ERROR: API lỗi
+    ERROR --> LOADING: retry
 ```
 
-| State | Trigger | UI |
-|---|---|---|
-| `INITIAL` | Screen mount | Skeleton list |
-| `LOADING` | GET accounts in-flight | Skeleton |
-| `LOADED` | BankAccountListDTO received | List + badges |
-| `EDITING` | Thêm / Sửa | Form populated, [Lưu] gated by validation |
-| `TESTING` | Kiểm tra kết nối | Spinner on [Kiểm tra kết nối] |
-| `SAVING` | Lưu | Spinner on [Lưu], form locked |
-| `SAVED` | Upsert OK | Success toast |
-| `DELETE_CONFIRMING` | Xóa | Confirm dialog |
-| `DELETING` | Confirm xóa | Delete in-flight |
-| `ERROR` | API/network failure | Error banner + Retry |
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Screen mount, skeleton list
+- `LOADING`: GET accounts in-flight
+- `LOADED`: BankAccountListDTO received
+- `EDITING`: Thêm / Sửa — form populated
+- `TESTING`: Kiểm tra kết nối in-flight
+- `SAVING`: Lưu in-flight
+- `SAVED`: Upsert OK — success toast
+- `DELETE_CONFIRMING`: Xóa — confirm dialog
+- `DELETING`: Xóa in-flight
+- `ERROR`: API/network failure
 
-## §36A Domain Traceability
+---
 
-> **Canonical traceability table** sourced from `domain/design.md` §6.1.
+## §10 §36A Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 19 items, PASS ≥10).
+
+**§10 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
@@ -258,30 +350,28 @@ LOADING / SAVING / DELETING ──(API lỗi)──► ERROR ──(retry)──
 
 **Total: 19 items. Status: PASS (≥10).**
 
-## §36B Canonical Checklist
+---
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §36A: 19 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-SET-CF-01 |
-| 4 | §4 SDL Pattern Decision (SDL-A / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 10 states |
-| 11 | I18N keys ≥15 with screen prefix | PASS | §13: 20 keys `CAS101_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+## §11 §36B Canonical Checklist
+
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 19 rows
+- [x] §36A DTO Field column filled — All rows map to DTO or —
+- [x] §36A Use Case column filled — UC-SET-CF-01
+- [x] §4 SDL Pattern Decision (SDL-A / T2) — §4
+- [x] §4 Zone Allocation (Z-CMD / Z-WORK) — §4
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7
+- [x] State Machine present (≥3 states) — §9: 10 states
+- [x] §12 Damodaran / Regulatory BC Mapping — §12: 1 mapping
+- [x] I18N keys ≥15 with screen prefix — §13: 20 keys `CAS101_N`
+- [x] §14 Liên kết (back links) — §14
+- [x] §11 checklist itself present — This section
 
 ---
 
-## §12. Damodaran BC Mapping
----
-
-## §12. Damodaran BC Mapping
+## §12 Damodaran BC Mapping
 
 | BC | Domain Concept (domain/design.md §3) | Screen Items | Source |
 |---|---|---|---|
@@ -289,52 +379,56 @@ LOADING / SAVING / DELETING ──(API lỗi)──► ERROR ──(retry)──
 
 > **Source:** domain/design.md — Damodaran Refs (BC-14). Traceability per §10 §36A.
 
-## §13. I18N keys
+---
 
-| Key | Label |
-|---|---|
-| CAS101_1 | Ngân hàng |
-| CAS101_2 | Số tài khoản |
-| CAS101_3 | Tên chủ TK |
-| CAS101_4 | Mã kết nối API |
-| CAS101_5 | TK KT ánh xạ |
-| CAS101_6 | Trạng thái |
-| CAS101_7 | Đồng bộ cuối |
-| CAS101_8 | Hoạt động |
-| CAS101_9 | Lỗi |
-| CAS101_10 | Chưa kết nối |
-| CAS101_11 | Kiểm tra kết nối |
-| CAS101_12 | Lưu |
-| CAS101_13 | Xóa liên kết |
-| CAS101_14 | Hủy |
-| CAS101_15 | Sửa |
-| CAS101_16 | Thêm tài khoản |
-| CAS101_17 | Danh sách tài khoản liên kết |
-| CAS101_18 | Kết nối thất bại |
-| CAS101_19 | Chưa liên kết tài khoản ngân hàng |
-| CAS101_20 | Bắt buộc |
+## §13 I18N keys
+
+```json
+{
+  "CAS101_1": "Ngân hàng",
+  "CAS101_2": "Số tài khoản",
+  "CAS101_3": "Tên chủ TK",
+  "CAS101_4": "Mã kết nối API",
+  "CAS101_5": "TK KT ánh xạ",
+  "CAS101_6": "Trạng thái",
+  "CAS101_7": "Đồng bộ cuối",
+  "CAS101_8": "Hoạt động",
+  "CAS101_9": "Lỗi",
+  "CAS101_10": "Chưa kết nối",
+  "CAS101_11": "Kiểm tra kết nối",
+  "CAS101_12": "Lưu",
+  "CAS101_13": "Xóa liên kết",
+  "CAS101_14": "Hủy",
+  "CAS101_15": "Sửa",
+  "CAS101_16": "Thêm tài khoản",
+  "CAS101_17": "Danh sách tài khoản liên kết",
+  "CAS101_18": "Kết nối thất bại",
+  "CAS101_19": "Chưa liên kết tài khoản ngân hàng",
+  "CAS101_20": "Bắt buộc"
+}
+```
+
+**§13 total: 20 keys. Format: `CAS101_{N}`. vi/en parity: OK. Status: PASS.**
 
 ---
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của CAS-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `CAS101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+## §14 Liên kết
 
-## §14. Liên kết
-
-- Parent: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
-- SYS-03: [SET-SYS-03.md](../SET-SYS-03/)
-- DATA-03: [MAIN-DATA-03.md](../MAIN-DATA-03/)
-- CF-01: [CAS-001](../001/a/SPEC.md) — tabs tài khoản NH (consumer)
+- **Parent**: [01-phan-he-dong-tien.md](../../01-phan-he-dong-tien.md)
+- **SYS-03**: [SET-SYS-03.md](../SET-SYS-03/)
+- **DATA-03**: [MAIN-DATA-03.md](../MAIN-DATA-03/)
+- **CF-01**: [CAS-001](../001/a/SPEC.md) — tabs tài khoản NH (consumer)
 
 ### 14.1 UAT tối thiểu
 
-| ID             | Given                 | When    | Then              |
-|----------------|-----------------------|---------|-------------------|
-| UAT-SETCF01-01 | Form hợp lệ + test OK | Lưu     | CF-01 hiện tab TK |
-| UAT-SETCF01-02 | Số TK trùng           | Lưu     | Validation lỗi    |
-| UAT-SETCF01-03 | Xóa TK                | Confirm | CF-01 mất tab     |
+| ID | Given | When | Then |
+|---|---|---|---|
+| UAT-SETCF01-01 | Form hợp lệ + test OK | Lưu | CF-01 hiện tab TK |
+| UAT-SETCF01-02 | Số TK trùng | Lưu | Validation lỗi |
+| UAT-SETCF01-03 | Xóa TK | Confirm | CF-01 mất tab |
 
 ### 14.2 Cần bổ sung (review)
 
-| # | Thiếu                        | Mức | Đề xuất    |
-|---|------------------------------|:---:|------------|
-| 1 | Open Banking provider matrix | P1  | product/14 |
+| # | Thiếu | Mức | Đề xuất |
+|---|---|---|---|
+| 1 | Open Banking provider matrix | P1 | product/14 |

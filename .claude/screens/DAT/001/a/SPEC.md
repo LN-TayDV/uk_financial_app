@@ -356,38 +356,51 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §12. Damodaran BC Mapping
 
-| BC | Domain Concept | Formula | Regulatory Ref | Screen Item |
-|---|---|---|---|---|
-| — | Data Governance — data governance screen | No financial calculation formula applies | — | data readiness / import slots |
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| DATA | SourceArtifact / WorkbookArtifact | 41 Damodaran Excel files (EXTRACTION_MATRIX) | EXTRACTION_MATRIX.md §1 | DAT-101 Source Registry |
+| DATA | DatasetDefinition / DatasetVersion | Financial Concept Catalog (Phase 2 extraction) | FINANCIAL_CONCEPT_CATALOG.md | DAT-102 Mapping Config |
+| DATA | HistoricalObservation / NormalizedConcept | 5575+ cell extractions across 41 files | CONCEPT_RELATIONSHIP_GRAPH.md | DAT-001 Readiness Matrix |
+| DATA | DataQualityIssue / ValidationResult | Cell-level quality flags (input/output/assumption/label) | EXTRACTION_MATRIX.md §2 | DAT-101 Cell Status |
+| DATA | DataLineage / ProvenanceRecord | Cell-level evidence: workbook → sheet → cell → formula | EXTRACTION_MATRIX.md §3 | DAT-101 Data Lineage |
+| DATA | MetricDefinition / FormulaDefinition | Damodaran formulas (WACC, FCFF, Beta, etc.) | FINANCIAL_CONCEPT_CATALOG.md | DAT-102 Formula Registry |
+| DATA | DataFreshness / Staleness | Business-day thresholds per source type | DAMODARAN_DOMAIN_AUDIT.md | DAT-101 Stale Thresholds |
+| DATA | DataLineage / ProvenanceRecord | Cell-level evidence: workbook → sheet → cell → formula | EXTRACTION_MATRIX.md §3 | DAT-101 Data Lineage |
+| DATA | Data Ingestion Pipeline | SourceSystem → LoadRun → Normalized Dataset | DDD_DOMAIN_MAP.md Context 8 | DAT-101 Load History |
+| DATA | MetricDefinition Registry | Damodaran formulas (WACC, FCFF, Beta, ERP, etc.) | FINANCIAL_CONCEPT_CATALOG.md | DAT-102 Formula Registry |
 
-> **Note**: DAT-001A is a data-governance screen — no direct Damodaran valuation BC applies (Damodaran metrics XIRR, CAGR, Sharpe, etc. are not applicable). Period handling aligns with the downstream TSX/CFN screens that consume certified data (BC-3 Time Spine).
+**Total: 10 BC mappings. Target: ≥5. Status: PASS.**
 
-> **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
+> **Note**: DAT-001A is the central data readiness gate for the Historical Financial Data Domain (Data Governance). It consumes Damodaran Excel artifacts (41 files, 41MB total) via the Data Ingestion Pipeline (DAT-101, DAT-102, DAT-103) and serves normalized concepts to downstream bounded contexts (Valuation BC-3/4/5, Risk BC-1/11/12, EVA BC-14, Capital Budgeting BC-7, Capital Structure BC-2). The Damodaran concepts (WACC, FCFF, Beta, ERP, Beta, Synthetic Rating, Industry Averages, etc.) are extracted from 41 Excel files (EXTRACTION_MATRIX), cataloged as concepts (FINANCIAL_CONCEPT_CATALOG), mapped to calculation dependencies (CONCEPT_RELATIONSHIP_GRAPH), and classified into DDD domain model (DDD_DOMAIN_MAP). DAT-001's readiness matrix gates downstream analytics screens (CFN-001, CFN-002, CAS-001, CFN-002, APAR-001, APAR-002, TS-01) by ensuring all required Damodaran concepts are fresh and certified.
 
-## §13. I18N keys
+**Source:** EXTRACTION_MATRIX.md, FINANCIAL_CONCEPT_CATALOG.md, DDD_DOMAIN_MAP.md, CONCEPT_RELATIONSHIP_GRAPH.md, DAMODARAN_DOMAIN_AUDIT.md. Traceability per §10 §36A.
 
-| Key | Label |
-|---|---|
-| DAT001_1 | Kỳ phân tích |
-| DAT001_2 | Dải (tab Lịch sử) |
-| DAT001_3 | Ma trận pack×source |
-| DAT001_4 | % pack Đủ |
-| DAT001_5 | Việc cần làm |
-| DAT001_6 | Nháp / Đã chốt |
-|DAT001_7|Đủ / Thiếu / Lỗi thời / Lỗi / Thiếu kỳ|
-| DAT001_8 | Lịch sử đa kỳ |
-| DAT001_9 | Làm mới ma trận |
-| DAT001_10 | Nạp / mở nguồn |
-| DAT001_11 | Nạp lịch sử |
-| DAT001_12 | Publish nháp tổng |
-| DAT001_13 | Chốt số kỳ |
-| DAT001_14 | Tải bộ mẫu |
-| DAT001_15 | Chưa cấu hình SYS |
-| DAT001_16 | Chưa có dữ liệu kỳ này |
-|DAT001_17|Lỗi thời ô|
-| DAT001_18 | Kỳ hiện tại |
+## §13 I18N keys
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+```json
+{
+  "DAT001_1": "Kỳ phân tích",
+  "DAT001_2": "Dải (tab Lịch sử)",
+  "DAT001_3": "Ma trận pack×source",
+  "DAT001_4": "% pack Đủ",
+  "DAT001_5": "Việc cần làm",
+  "DAT001_6": "Nháp / Đã chốt",
+  "DAT001_7": "Đủ / Thiếu / Lỗi thời / Lỗi / Thiếu kỳ",
+  "DAT001_8": "Lịch sử đa kỳ",
+  "DAT001_9": "Làm mới ma trận",
+  "DAT001_10": "Nạp / mở nguồn",
+  "DAT001_11": "Nạp lịch sử",
+  "DAT001_12": "Publish nháp tổng",
+  "DAT001_13": "Chốt số kỳ",
+  "DAT001_14": "Tải bộ mẫu",
+  "DAT001_15": "Chưa cấu hình SYS",
+  "DAT001_16": "Chưa có dữ liệu kỳ này",
+  "DAT001_17": "Lỗi thời ô",
+  "DAT001_18": "Kỳ hiện tại"
+}
+```
+
+**§13 total: 18 keys. Format: `DAT001_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 

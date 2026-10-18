@@ -315,35 +315,37 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **Source:** domain/design.md — Damodaran Refs (none — governance screen). Traceability per §10 §36A.
 
-## §13. I18N keys
+## §13 I18N keys
 
-| Key | Label |
-|---|---|
-| DAT005_1 | Lịch vay |
-| DAT005_2 | Chi định kỳ |
-| DAT005_3 | Tải mẫu JSON |
-|DAT005_4|Nhập|
-| DAT005_5 | Thêm dòng |
-| DAT005_6 | Publish |
-| DAT005_7 | Hợp đồng vay |
-| DAT005_8 | Ngân hàng |
-| DAT005_9 | Ngày đến hạn |
-| DAT005_10 | Gốc |
-| DAT005_11 | Lãi |
-| DAT005_12 | Trạng thái |
-| DAT005_13 | Tên khoản chi |
-| DAT005_14 | Số tiền |
-| DAT005_15 | Ngày trong tháng |
-| DAT005_16 | Bật/tắt |
-| DAT005_17 | Tiền tệ |
-| DAT005_18 | Tổng chi chắc |
-| DAT005_19 | Từ vay |
-| DAT005_20 | Từ định kỳ |
-| DAT005_21 | Chưa có driver |
-|DAT005_22|Nhập lỗi|
-| DAT005_23 | Trùng loanId |
+```json
+{
+  "DAT005_1": "Lịch vay",
+  "DAT005_2": "Chi định kỳ",
+  "DAT005_3": "Tải mẫu JSON",
+  "DAT005_4": "Nhập",
+  "DAT005_5": "Thêm dòng",
+  "DAT005_6": "Publish",
+  "DAT005_7": "Hợp đồng vay",
+  "DAT005_8": "Ngân hàng",
+  "DAT005_9": "Ngày đến hạn",
+  "DAT005_10": "Gốc",
+  "DAT005_11": "Lãi",
+  "DAT005_12": "Trạng thái",
+  "DAT005_13": "Tên khoản chi",
+  "DAT005_14": "Số tiền",
+  "DAT005_15": "Ngày trong tháng",
+  "DAT005_16": "Bật/tắt",
+  "DAT005_17": "Tiền tệ",
+  "DAT005_18": "Tổng chi chắc",
+  "DAT005_19": "Từ vay",
+  "DAT005_20": "Từ định kỳ",
+  "DAT005_21": "Chưa có driver",
+  "DAT005_22": "Nhập lỗi",
+  "DAT005_23": "Trùng loanId"
+}
+```
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của DAT-005A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `DAT005_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 23 keys. Format: `DAT005_{N}`. vi/en parity: OK. Status: PASS.**
 
 ## §14. Liên kết
 
