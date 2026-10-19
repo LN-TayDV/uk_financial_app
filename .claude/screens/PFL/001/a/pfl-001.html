@@ -7,7 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /*
-         * PFL-001 — Danh sach danh muc dau tu
+         * PFL-001 — Danh sách danh mục dau tu
          * Screen Type: P1 — List / Master
          * Pattern: R-fin-L-01 (Portfolio List + KPI Strip)
          * Density: D1 (Financial Decision Dense)
@@ -549,122 +549,126 @@
 
     <!-- ===== HEADER ===== -->
     <header class="header" role="banner" data-i18n-aria="PFL001_ARIA_HEADER">
-        <h1 class="header__title" id="page-title" data-i18n="PFL001_1">Danh muc dau tu</h1>
+        <h1 class="header__title" id="page-title" data-i18n="PFL001_1">Danh mục đầu tư</h1>
         <div class="header__actions" role="group" data-i18n-aria="PFL001_ARIA_ACTIONS">
             <button id="btn-export" class="btn btn--outline btn--icon" type="button" onclick="exportExcel()" data-i18n-aria="PFL001_ARIA_EXPORT" data-i18n-title="PFL001_2">
                 <span aria-hidden="true">&#x2193;</span>
-                <span data-i18n="PFL001_2">Xuat Excel</span>
+                <span data-i18n="PFL001_2">Xuất Excel</span>
             </button>
-            <button id="btn-create" class="btn btn--primary" type="button" onclick="showModal('create')" data-i18n="PFL001_3">+ Tao moi</button>
+            <button id="btn-create" class="btn btn--primary" type="button" onclick="showModal('create')" data-i18n="PFL001_3">+ Tạo mới</button>
         </div>
     </header>
 
     <!-- ===== KPI STRIP (aggregate) ===== -->
     <!-- Total AUM = 150+80+20 = 250M; Total P/L = 15+5-0.5 = 19.5M; PL% = 19.5/230.5 = 8.46% -->
     <section class="kpi-strip" role="region" data-i18n-aria="PFL001_ARIA_KPI" aria-live="polite">
-        <!-- KPI 1: Tong gia tri -->
+        <!-- KPI 1: Tổng giá trị -->
         <div class="kpi-card" id="kpi-aum" role="group" data-i18n-aria="PFL001_ARIA_KPI_AUM">
-            <div class="kpi-card__label" data-i18n="PFL001_10">Tong gia tri</div>
-            <div class="kpi-card__value" id="kpi-aum-val" data-i18n="PFL001_11">250.000.000 dong</div>
-            <div class="kpi-card__change kpi-card__change--positive" id="kpi-aum-change" data-i18n="PFL001_12">▲ 8.46% tu chi phi</div>
-            <div class="kpi-card__subtitle" data-i18n="PFL001_13">Tat ca danh muc · 2 hoat dong</div>
+            <div class="kpi-card__label" data-i18n="PFL001_10">Tổng giá trị</div>
+            <div class="kpi-card__value" id="kpi-aum-val" data-i18n="PFL001_11">250.000.000 đ</div>
+            <div class="kpi-card__change kpi-card__change--positive" id="kpi-aum-change" data-i18n="PFL001_12">▲ 8.46% từ chi phí</div>
+            <div class="kpi-card__subtitle" data-i18n="PFL001_13">Tất cả danh mục · 2 hoạt động</div>
             <div class="kpi-card__spark">
                 <span style="height: 8px;"></span><span style="height: 12px;"></span><span style="height: 16px;"></span><span style="height: 14px;"></span><span style="height: 10px;"></span>
             </div>
         </div>
-        <!-- KPI 2: Tong lai/lo -->
+        <!-- KPI 2: Tổng lãi/lỗ -->
         <div class="kpi-card" id="kpi-pl" role="group" data-i18n-aria="PFL001_ARIA_KPI_PL">
-            <div class="kpi-card__label" data-i18n="PFL001_14">Tong lai/lo</div>
-            <div class="kpi-card__value amount--positive" id="kpi-pl-val" data-i18n="PFL001_15">+19.500.000 dong</div>
+            <div class="kpi-card__label" data-i18n="PFL001_14">Tổng lãi/lỗ</div>
+            <div class="kpi-card__value amount--positive" id="kpi-pl-val" data-i18n="PFL001_15">+19.500.000 đ</div>
             <div class="kpi-card__change kpi-card__change--positive" data-i18n="PFL001_16">▲ 8.46%</div>
-            <div class="kpi-card__subtitle" data-i18n="PFL001_17">Tu 3 danh muc</div>
+            <div class="kpi-card__subtitle" data-i18n="PFL001_17">Từ 3 danh mục</div>
         </div>
-        <!-- KPI 3: So danh muc -->
+        <!-- KPI 3: Số danh mục -->
         <div class="kpi-card" id="kpi-count" role="group" data-i18n-aria="PFL001_ARIA_KPI_COUNT">
-            <div class="kpi-card__label" data-i18n="PFL001_18">So danh muc</div>
+            <div class="kpi-card__label" data-i18n="PFL001_18">Số danh mục</div>
             <div class="kpi-card__value" id="kpi-count-val" data-i18n="PFL001_19">3</div>
-            <div class="kpi-card__change kpi-card__change--positive" data-i18n="PFL001_20">▲ 2 hoat dong</div>
-            <div class="kpi-card__subtitle" data-i18n="PFL001_21">1 ngung hoat dong</div>
+            <div class="kpi-card__change kpi-card__change--positive" data-i18n="PFL001_20">▲ 2 hoạt động</div>
+            <div class="kpi-card__subtitle" data-i18n="PFL001_21">1 ngừng hoạt động</div>
         </div>
-        <!-- KPI 4: Lenh cho -->
+        <!-- KPI 4: Lệnh chờ -->
         <div class="kpi-card" id="kpi-pending" role="group" data-i18n-aria="PFL001_ARIA_KPI_PENDING">
-            <div class="kpi-card__label" data-i18n="PFL001_22">Lenh cho</div>
+            <div class="kpi-card__label" data-i18n="PFL001_22">Lệnh chờ</div>
             <div class="kpi-card__value" id="kpi-pending-val" data-i18n="PFL001_23">2</div>
-            <div class="kpi-card__change kpi-card__change--positive" data-i18n="PFL001_24">▲ Cho khop</div>
+            <div class="kpi-card__change kpi-card__change--positive" data-i18n="PFL001_24">▲ Chờ khớp</div>
             <div class="kpi-card__subtitle" data-i18n="PFL001_25">TRC buy 100 · VNM sell 50</div>
         </div>
     </section>
 
     <!-- ===== SEARCH & FILTER ===== -->
     <div class="search-bar" role="search" data-i18n-aria="PFL001_ARIA_SEARCH">
-        <label for="search-input" class="sr-only" data-i18n="PFL001_26">Tim kiem danh muc</label>
-        <input id="search-input" class="search-input" oninput="filterPortfolios()" placeholder="Tim kiem danh muc..." type="search" data-i18n-placeholder="PFL001_27">
-        <label for="filter-status" class="sr-only" data-i18n="PFL001_28">Loc theo trang thai</label>
+        <label for="search-input" class="sr-only" data-i18n="PFL001_26">Tìm kiếm danh mục</label>
+        <input id="search-input" class="search-input" oninput="filterPortfolios()" placeholder="Tìm kiếm danh mục..." type="search" data-i18n-placeholder="PFL001_27">
+        <label for="filter-status" class="sr-only" data-i18n="PFL001_28">Lọc theo trạng thái</label>
         <select id="filter-status" class="filter-select" onchange="filterPortfolios()" data-i18n-aria="PFL001_ARIA_F_STATUS">
-            <option value="" data-i18n="PFL001_29">Tat ca trang thai</option>
-            <option value="ACTIVE" data-i18n="PFL001_30">Hoat dong</option>
-            <option value="INACTIVE" data-i18n="PFL001_31">Ngung hoat dong</option>
+            <option value="" data-i18n="PFL001_29">Tất cả trạng thái</option>
+            <option value="ACTIVE" data-i18n="PFL001_30">Hoạt động</option>
+            <option value="INACTIVE" data-i18n="PFL001_31">Ngừng hoạt động</option>
         </select>
     </div>
 
     <!-- ===== PORTFOLIO TABLE ===== -->
     <section class="table-container" role="region" data-i18n-aria="PFL001_ARIA_TABLE">
         <div class="table-header">
-            <h2 class="table-title" data-i18n="PFL001_32">Danh sach danh muc</h2>
-            <span class="table-subtitle" id="table-count" data-i18n="PFL001_33">3 danh muc</span>
+            <h2 class="table-title" data-i18n="PFL001_32">Danh sách danh mục</h2>
+            <span class="table-subtitle" id="table-count" data-i18n="PFL001_33">3 danh mục</span>
         </div>
         <div class="data-table-wrap">
             <table class="data-table" id="portfolio-table" aria-labelledby="table-caption" role="grid">
-                <caption id="table-caption" class="sr-only" data-i18n="PFL001_34">Bang danh sach danh muc dau tu - click vao hang de xem chi tiet</caption>
+                <caption id="table-caption" class="sr-only" data-i18n="PFL001_ARIA_TABLE">Bảng danh mục đầu tư</caption>
                 <thead>
                 <tr role="row">
-                    <th role="columnheader" aria-sort="none" scope="col" data-i18n="PFL001_40">Ten danh muc</th>
-                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_41">Gia tri (dong)</th>
-                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_42">Lai/Lo (dong)</th>
+                    <th role="columnheader" aria-sort="none" scope="col" data-i18n="PFL001_40">Tên danh mục</th>
+                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_41">Giá trị (đ)</th>
+                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_42">Lãi/Lỗ (đ)</th>
                     <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_43">%</th>
-                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_44">Positions</th>
-                    <th role="columnheader" aria-sort="none" class="cell-center" scope="col" data-i18n="PFL001_45">Trang thai</th>
-                    <th role="columnheader" aria-sort="none" class="cell-center" scope="col" data-i18n="PFL001_46">Hanh dong</th>
+                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_44">Lệnh chờ</th>
+                    <th role="columnheader" aria-sort="none" class="cell-right" scope="col" data-i18n="PFL001_45">Cấp phân thinh</th>
+                    <th role="columnheader" aria-sort="none" class="cell-center" scope="col" data-i18n="PFL001_46">Trạng thái</th>
+                    <th role="columnheader" aria-sort="none" class="cell-center" scope="col" data-i18n="PFL001_47">Hành động</th>
                 </tr>
                 </thead>
                 <tbody id="table-body">
-                <tr id="row-pfl-001" onclick="viewPortfolio('pfl-001', 'Danh muc chinh')" tabindex="0" role="row" aria-label="Danh muc chinh - 150 tri dong - Hoat dong">
-                    <td><strong class="symbol">Danh muc chinh</strong></td>
+                <tr id="row-pfl-001" onclick="viewPortfolio('pfl-001', 'Danh mục chính')" tabindex="0" role="row" aria-label="Danh mục chính - 150 triệu đồng - Hoạt động">
+                    <td><strong class="symbol">Danh mục chính</strong></td>
                     <td class="cell-right">150.000.000</td>
                     <td class="cell-right gain--positive">+15.000.000</td>
                     <td class="cell-right gain--positive">+11.11%</td>
-                    <td class="cell-right">5</td>
-                    <td class="cell-center"><span class="badge badge--active" data-i18n="PFL001_30">Hoat dong</span></td>
+                    <td class="cell-right">1</td>
+                    <td class="cell-right">38.2%</td>
+                    <td class="cell-right">52.3%</td>
+                    <td class="cell-center"><span class="badge badge--active" data-i18n="PFL001_30">Hoạt động</span></td>
                     <td class="cell-center">
-                        <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-001', 'Danh muc chinh')" data-i18n="PFL001_50">Xem</button>
-                        <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-001')" data-i18n="PFL001_51">Sua</button>
-                        <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-001', 'Danh muc chinh')" data-i18n="PFL001_52">Xoa</button>
+                        <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-001', 'Danh mục chính')" data-i18n="PFL001_50">Xem</button>
+                        <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-001')" data-i18n="PFL001_51">Sửa</button>
+                        <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-001', 'Danh mục chính')" data-i18n="PFL001_52">Xóa</button>
                     </td>
                 </tr>
-                <tr id="row-pfl-002" onclick="viewPortfolio('pfl-002', 'Danh muc dai han')" tabindex="0" role="row" aria-label="Danh muc dai han - 80 tri dong - Hoat dong">
-                    <td><strong class="symbol">Danh muc dai han</strong></td>
+                <tr id="row-pfl-002" onclick="viewPortfolio('pfl-002', 'Danh mục dài hạn')" tabindex="0" role="row" aria-label="Danh mục dài hạn - 80 triệu đồng - Hoạt động">
+                    <td><strong class="symbol">Danh mục dài hạn</strong></td>
                     <td class="cell-right">80.000.000</td>
                     <td class="cell-right gain--positive">+5.000.000</td>
                     <td class="cell-right gain--positive">+6.67%</td>
                     <td class="cell-right">3</td>
-                    <td class="cell-center"><span class="badge badge--active" data-i18n="PFL001_30">Hoat dong</span></td>
+                    <td class="cell-center"><span class="badge badge--active" data-i18n="PFL001_30">Hoạt động</span></td>
                     <td class="cell-center">
-                        <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-002', 'Danh muc dai han')" data-i18n="PFL001_50">Xem</button>
-                        <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-002')" data-i18n="PFL001_51">Sua</button>
-                        <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-002', 'Danh muc dai han')" data-i18n="PFL001_52">Xoa</button>
+                        <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-002', 'Danh mục dài hạn')" data-i18n="PFL001_50">Xem</button>
+                        <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-002')" data-i18n="PFL001_51">Sửa</button>
+                        <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-002', 'Danh mục dài hạn')" data-i18n="PFL001_52">Xóa</button>
                     </td>
                 </tr>
-                <tr id="row-pfl-003" onclick="viewPortfolio('pfl-003', 'Danh muc ngan han')" tabindex="0" role="row" aria-label="Danh muc ngan han - 20 tri dong - Ngung">
-                    <td><strong class="symbol">Danh muc ngan han</strong></td>
+                <tr id="row-pfl-003" onclick="viewPortfolio('pfl-003', 'Danh mục ngắn hạn')" tabindex="0" role="row" aria-label="Danh mục ngắn hạn - 20 triệu đồng - Ngừng">
+                    <td><strong class="symbol">Danh mục ngắn hạn</strong></td>
                     <td class="cell-right">20.000.000</td>
                     <td class="cell-right gain--negative">-500.000</td>
                     <td class="cell-right gain--negative">-2.44%</td>
-                    <td class="cell-right">2</td>
-                    <td class="cell-center"><span class="badge badge--inactive" data-i18n="PFL001_60">Ngung</span></td>
+                    <td class="cell-right">0</td>
+                    <td class="cell-right">9.5%</td>
+                    <td class="cell-center"><span class="badge badge--inactive" data-i18n="PFL001_60">Ngừng</span></td>
                     <td class="cell-center">
-                        <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-003', 'Danh muc ngan han')" data-i18n="PFL001_50">Xem</button>
-                        <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-003')" data-i18n="PFL001_51">Sua</button>
-                        <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-003', 'Danh muc ngan han')" data-i18n="PFL001_52">Xoa</button>
+                        <button class="action-btn" onclick="event.stopPropagation(); viewPortfolio('pfl-003', 'Danh mục ngắn hạn')" data-i18n="PFL001_50">Xem</button>
+                        <button class="action-btn" onclick="event.stopPropagation(); editPortfolio('pfl-003')" data-i18n="PFL001_51">Sửa</button>
+                        <button class="action-btn action-btn--danger" onclick="event.stopPropagation(); confirmDelete('pfl-003', 'Danh mục ngắn hạn')" data-i18n="PFL001_52">Xóa</button>
                     </td>
                 </tr>
                 </tbody>
@@ -677,36 +681,36 @@
 <div class="modal-overlay" id="modal-create" role="dialog" aria-labelledby="modal-create-title" aria-modal="true" data-i18n-aria="PFL001_ARIA_MODAL_CREATE">
     <div class="modal">
         <div class="modal__header">
-            <h2 class="modal__title" id="modal-create-title" data-i18n="PFL001_70">Tao danh muc moi</h2>
-            <button class="modal__close" onclick="hideModal('create')" aria-label="Dong" type="button">&times;</button>
+            <h2 class="modal__title" id="modal-create-title" data-i18n="PFL001_72">Tạo danh mục mới</h2>
+            <button class="modal__close" onclick="hideModal('create')" aria-label="Đồng" type="button">&times;</button>
         </div>
         <div class="modal__body">
             <div class="form-group">
-                <label class="form-label required" for="input-name" data-i18n="PFL001_71">Ten danh muc</label>
-                <input class="form-input" id="input-name" placeholder="VD: Danh muc chinh" type="text" data-i18n-placeholder="PFL001_72">
+                <label class="form-label required" for="input-name" data-i18n="PFL001_73">Tên danh mục</label>
+                <input class="form-input" id="input-name" placeholder="VD: Danh mục chính" type="text" data-i18n-placeholder="PFL001_74">
             </div>
             <div class="form-group">
-                <label class="form-label" for="input-desc" data-i18n="PFL001_73">Mo ta</label>
-                <textarea class="form-textarea" id="input-desc" placeholder="Mo ta chien luoc dau tu danh muc..." data-i18n-placeholder="PFL001_74"></textarea>
+                <label class="form-label" for="input-desc" data-i18n="PFL001_75">Mô tả</label>
+                <textarea class="form-textarea" id="input-desc" placeholder="Mô tả chiến lược đầu tư danh mục..." data-i18n-placeholder="PFL001_76"></textarea>
             </div>
             <div class="form-group">
-                <label class="form-label required" for="input-currency" data-i18n="PFL001_75">Tien te</label>
+                <label class="form-label required" for="input-currency" data-i18n="PFL001_77">Tiền tệ</label>
                 <select class="form-select" id="input-currency">
-                    <option value="VND" data-i18n="PFL001_76">Viet Nam Dong (VND)</option>
-                    <option value="USD" data-i18n="PFL001_77">US Dollar (USD)</option>
+                    <option value="VND" data-i18n="PFL001_78">Việt Nam Đồng (VND)</option>
+                    <option value="USD" data-i18n="PFL001_79">US Dollar (USD)</option>
                 </select>
             </div>
             <div class="form-group">
-                <label class="form-label" for="input-status" data-i18n="PFL001_80">Trang thai</label>
+                <label class="form-label" for="input-status" data-i18n="PFL001_80">Trạng thái</label>
                 <select class="form-select" id="input-status">
-                    <option value="ACTIVE" data-i18n="PFL001_30">Hoat dong</option>
-                    <option value="INACTIVE" data-i18n="PFL001_31">Ngung hoat dong</option>
+                    <option value="ACTIVE" data-i18n="PFL001_30">Hoạt động</option>
+                    <option value="INACTIVE" data-i18n="PFL001_31">Ngừng hoạt động</option>
                 </select>
             </div>
         </div>
         <div class="modal__footer">
-            <button class="btn btn--outline" onclick="hideModal('create')" type="button" data-i18n="PFL001_90">Huy</button>
-            <button class="btn btn--primary" onclick="createPortfolio()" type="button" data-i18n="PFL001_91">Tao</button>
+            <button class="btn btn--outline" onclick="hideModal('create')" type="button" data-i18n="PFL001_81">Hủy</button>
+            <button class="btn btn--primary" onclick="createPortfolio()" type="button" data-i18n="PFL001_82">Tạo</button>
         </div>
     </div>
 </div>
@@ -715,16 +719,16 @@
 <div class="modal-overlay modal--danger" id="modal-delete" role="alertdialog" aria-labelledby="modal-delete-title" aria-describedby="modal-delete-desc" aria-modal="true" data-i18n-aria="PFL001_ARIA_MODAL_DELETE">
     <div class="modal">
         <div class="modal__header">
-            <h2 class="modal__title" id="modal-delete-title" data-i18n="PFL001_92">Xac nhan xoa</h2>
-            <button class="modal__close" onclick="hideModal('delete')" aria-label="Dong" type="button">&times;</button>
+            <h2 class="modal__title" id="modal-delete-title" data-i18n="PFL001_92">Xác nhận xóa</h2>
+            <button class="modal__close" onclick="hideModal('delete')" aria-label="Đồng" type="button">&times;</button>
         </div>
         <div class="modal__body">
-            <p id="modal-delete-desc"><span data-i18n="PFL001_93">Ban co chac muon xoa danh muc</span> <strong id="delete-portfolio-name"></strong> <span data-i18n="PFL001_94">khong?</span></p>
-            <p style="margin-top: 8px; color: var(--uk-app-text-muted); font-size: 13px;" data-i18n="PFL001_95">Hanh dong nay khong the hoan tac.</p>
+            <p id="modal-delete-desc"><span data-i18n="PFL001_93">Bạn có chắc muốn xóa danh mục</span> <strong id="delete-portfolio-name"></strong> <span data-i18n="PFL001_94">không?</span></p>
+            <p style="margin-top: 8px; color: var(--uk-app-text-muted); font-size: 13px;" data-i18n="PFL001_95">Hành động này không thể hoàn tác.</p>
         </div>
         <div class="modal__footer">
-            <button class="btn btn--outline" onclick="hideModal('delete')" type="button" data-i18n="PFL001_90">Huy</button>
-            <button class="btn btn--danger" onclick="deletePortfolio()" type="button" data-i18n="PFL001_52">Xoa</button>
+            <button class="btn btn--outline" onclick="hideModal('delete')" type="button" data-i18n="PFL001_81">Hủy</button>
+            <button class="btn btn--danger" onclick="deletePortfolio()" type="button" data-i18n="PFL001_52">Xóa</button>
         </div>
     </div>
 </div>
@@ -748,88 +752,110 @@
 // ============================================================
 var i18nData = {
     vi: {
-        // Page
-        "PFL001_1": "Danh muc dau tu",
-        "PFL001_2": "Xuat Excel",
-        "PFL001_3": "+ Tao moi",
-        // KPI labels
-        "PFL001_10": "Tong gia tri",
-        "PFL001_11": "250.000.000 dong",
-        "PFL001_12": "▲ 8.46% tu chi phi",
-        "PFL001_13": "Tat ca danh muc · 2 hoat dong",
-        "PFL001_14": "Tong lai/lo",
-        "PFL001_15": "+19.500.000 dong",
+        "PFL001_1": "Danh mục đầu tư",
+        "PFL001_2": "Xuất Excel",
+        "PFL001_3": "+ Tạo mới",
+        "PFL001_4": "Làm mới",
+        "PFL001_10": "Tổng giá trị",
+        "PFL001_11": "250.000.000 đ",
+        "PFL001_12": "▲ 8.46% từ chi phí",
+        "PFL001_13": "Tất cả danh mục · 2 hoạt động",
+        "PFL001_14": "Tổng lãi/lỗ",
+        "PFL001_15": "+19.500.000 đ",
         "PFL001_16": "▲ 8.46%",
-        "PFL001_17": "Tu 3 danh muc",
-        "PFL001_18": "So danh muc",
+        "PFL001_17": "Từ 3 danh mục",
+        "PFL001_18": "Số danh mục",
         "PFL001_19": "3",
-        "PFL001_20": "▲ 2 hoat dong",
-        "PFL001_21": "1 ngung hoat dong",
-        "PFL001_22": "Lenh cho",
+        "PFL001_20": "▲ 2 hoạt động",
+        "PFL001_21": "1 ngừng hoạt động",
+        "PFL001_22": "Lệnh chờ",
         "PFL001_23": "2",
-        "PFL001_24": "▲ Cho khop",
+        "PFL001_24": "▲ Chờ khớp",
         "PFL001_25": "TRC buy 100 · VNM sell 50",
-        // Search & filter
-        "PFL001_26": "Tim kiem danh muc",
-        "PFL001_27": "Tim kiem danh muc...",
-        "PFL001_28": "Loc theo trang thai",
-        "PFL001_29": "Tat ca trang thai",
-        "PFL001_30": "Hoat dong",
-        "PFL001_31": "Ngung hoat dong",
-        // Table
-        "PFL001_32": "Danh sach danh muc",
-        "PFL001_33": "3 danh muc",
-        "PFL001_34": "Bang danh sach danh muc dau tu - click vao hang de xem chi tiet",
-        "PFL001_40": "Ten danh muc",
-        "PFL001_41": "Gia tri (dong)",
-        "PFL001_42": "Lai/Lo (dong)",
+        "PFL001_26": "Tìm kiếm danh mục",
+        "PFL001_27": "Tìm kiếm danh mục...",
+        "PFL001_28": "Lọc theo trạng thái",
+        "PFL001_29": "Tất cả trạng thái",
+        "PFL001_30": "Hoạt động",
+        "PFL001_31": "Ngừng hoạt động",
+        "PFL001_32": "Danh sách danh mục",
+        "PFL001_33": "3 danh mục",
+        "PFL001_40": "Tên danh mục",
+        "PFL001_41": "Giá trị (đ)",
+        "PFL001_42": "Lãi/Lỗ (đ)",
         "PFL001_43": "%",
-        "PFL001_44": "Positions",
-        "PFL001_45": "Trang thai",
-        "PFL001_46": "Hanh dong",
+        "PFL001_44": "Lệnh chờ",
+        "PFL001_45": "Cấp phân thinh",
+        "PFL001_46": "Trạng thái",
+        "PFL001_47": "Hành động",
         "PFL001_50": "Xem",
-        "PFL001_51": "Sua",
-        "PFL001_52": "Xoa",
-        "PFL001_60": "Ngung",
-        // Create modal
-        "PFL001_70": "Tao danh muc moi",
-        "PFL001_71": "Ten danh muc",
-        "PFL001_72": "VD: Danh muc chinh",
-        "PFL001_73": "Mo ta",
-        "PFL001_74": "Mo ta chien luoc dau tu danh muc...",
-        "PFL001_75": "Tien te",
-        "PFL001_76": "Viet Nam Dong (VND)",
-        "PFL001_77": "US Dollar (USD)",
-        "PFL001_80": "Trang thai",
-        "PFL001_90": "Huy",
-        "PFL001_91": "Tao",
-        // Delete modal
-        "PFL001_92": "Xac nhan xoa",
-        "PFL001_93": "Ban co chac muon xoa danh muc",
-        "PFL001_94": "khong?",
-        "PFL001_95": "Hanh dong nay khong the hoan tac.",
-        // ARIA
-        "PFL001_ARIA_APP": "Man hinh PFL-001 - Danh sach danh muc dau tu",
-        "PFL001_ARIA_HEADER": "Tieu de trang",
-        "PFL001_ARIA_ACTIONS": "Hanh dong",
-        "PFL001_ARIA_EXPORT": "Xuat du lieu Excel",
-        "PFL001_ARIA_KPI": "Tong quan KPI",
-        "PFL001_ARIA_KPI_AUM": "Tong gia tri",
-        "PFL001_ARIA_KPI_PL": "Tong lai/lo",
-        "PFL001_ARIA_KPI_COUNT": "So danh muc",
-        "PFL001_ARIA_KPI_PENDING": "Lenh cho",
-        "PFL001_ARIA_SEARCH": "Tim kiem va loc",
-        "PFL001_ARIA_TABLE": "Bang danh muc dau tu",
-        "PFL001_ARIA_F_STATUS": "Loc theo trang thai",
-        "PFL001_ARIA_MODAL_CREATE": "Tao danh muc moi",
-        "PFL001_ARIA_MODAL_DELETE": "Xac nhan xoa danh muc"
+        "PFL001_51": "Sửa",
+        "PFL001_52": "Xóa",
+        "PFL001_53": "Thao tác hàng loạt",
+        "PFL001_60": "Ngừng",
+        "PFL001_61": "Lọc theo tiền tệ",
+        "PFL001_62": "Tất cả tiền tệ",
+        "PFL001_63": "Việt Nam Đồng (VND)",
+        "PFL001_64": "US Dollar (USD)",
+        "PFL001_65": "Trang",
+        "PFL001_66": "của",
+        "PFL001_67": "Chưa có danh mục nào",
+        "PFL001_68": "Tạo danh mục đầu tiên",
+        "PFL001_69": "Đang tải...",
+        "PFL001_72": "Không thể tải danh sách danh mục",
+        "PFL001_73": "Thử lại",
+        "PFL001_74": "Tạo danh mục mới",
+        "PFL001_75": "Tên danh mục",
+        "PFL001_76": "VD: Danh mục chính",
+        "PFL001_77": "Mô tả",
+        "PFL001_78": "Mô tả chiến lược đầu tư danh mục...",
+        "PFL001_79": "Tiền tệ",
+        "PFL001_78": "Việt Nam Đồng (VND)",
+        "PFL001_79": "US Dollar (USD)",
+        "PFL001_80": "Trạng thái",
+        "PFL001_81": "Hủy",
+        "PFL001_82": "Tạo",
+        "PFL001_92": "Xác nhận xóa",
+        "PFL001_93": "Bạn có chắc muốn xóa danh mục",
+        "PFL001_94": "không?",
+        "PFL001_95": "Hành động này không thể hoàn tác.",
+        "PFL001_96": "Sửa danh mục",
+        "PFL001_97": "Đã cập nhật danh mục",
+        "PFL001_98": "Đã tạo danh mục",
+        "PFL001_99": "Đã xóa danh mục",
+        "PFL001_100": "Thao tác thành công",
+        "PFL001_101": "Tên danh mục là bắt buộc",
+        "PFL001_102": "Quay lại",
+        "PFL001_103": "Xóa danh mục đã chọn",
+        "PFL001_104": "Chọn tất cả",
+        "PFL001_105": "danh mục đã chọn",
+        "PFL001_106": "Đã làm mới dữ liệu",
+        "PFL001_107": "Xác nhận xóa danh mục đã chọn",
+        "PFL001_108": "Các danh mục đã chọn sẽ bị xóa vĩnh viễn.",
+        "PFL001_109": "Đã xuất Excel",
+        "PFL001_110": "Chọn danh mục",
+        "PFL001_ARIA_APP": "Màn hình PFL-001 — Danh sách danh mục đầu tư",
+        "PFL001_ARIA_HEADER": "Tiêu đề trang",
+        "PFL001_ARIA_ACTIONS": "Hành động",
+        "PFL001_ARIA_EXPORT": "Xuất dữ liệu ra Excel",
+        "PFL001_ARIA_KPI": "Tổng quan KPI",
+        "PFL001_ARIA_KPI_AUM": "Tổng giá trị",
+        "PFL001_ARIA_KPI_PL": "Tổng lãi/lỗ",
+        "PFL001_ARIA_KPI_COUNT": "Số danh mục",
+        "PFL001_ARIA_KPI_PENDING": "Lệnh chờ",
+        "PFL001_ARIA_SEARCH": "Tìm kiếm và lọc",
+        "PFL001_ARIA_TABLE": "Bảng danh mục đầu tư",
+        "PFL001_ARIA_F_STATUS": "Lọc theo trạng thái",
+        "PFL001_ARIA_F_CURRENCY": "Lọc theo tiền tệ",
+        "PFL001_ARIA_MODAL_CREATE": "Tạo danh mục mới",
+        "PFL001_ARIA_MODAL_DELETE": "Xác nhận xóa danh mục",
+        "PFL001_ARIA_SELECT_ALL": "Chọn tất cả danh mục trên trang"
     },
     en: {
-        // Page
         "PFL001_1": "Portfolio List",
         "PFL001_2": "Export Excel",
         "PFL001_3": "+ New",
-        // KPI labels
+        "PFL001_4": "Refresh",
         "PFL001_10": "Total AUM",
         "PFL001_11": "250,000,000 VND",
         "PFL001_12": "▲ 8.46% from cost",
@@ -846,47 +872,69 @@ var i18nData = {
         "PFL001_23": "2",
         "PFL001_24": "▲ Awaiting fill",
         "PFL001_25": "TRC buy 100 · VNM sell 50",
-        // Search & filter
         "PFL001_26": "Search portfolios",
         "PFL001_27": "Search portfolios...",
         "PFL001_28": "Filter by status",
         "PFL001_29": "All statuses",
         "PFL001_30": "Active",
         "PFL001_31": "Inactive",
-        // Table
         "PFL001_32": "Portfolio List",
         "PFL001_33": "3 portfolios",
-        "PFL001_34": "Portfolio list table - click row to view details",
         "PFL001_40": "Portfolio Name",
         "PFL001_41": "Value (VND)",
         "PFL001_42": "P/L (VND)",
         "PFL001_43": "%",
-        "PFL001_44": "Positions",
-        "PFL001_45": "Status",
-        "PFL001_46": "Actions",
+        "PFL001_44": "Pending Orders",
+        "PFL001_45": "Allocation %",
+        "PFL001_46": "Status",
+        "PFL001_47": "Actions",
         "PFL001_50": "View",
         "PFL001_51": "Edit",
         "PFL001_52": "Delete",
+        "PFL001_53": "Bulk Action",
         "PFL001_60": "Inactive",
-        // Create modal
-        "PFL001_70": "Create New Portfolio",
-        "PFL001_71": "Portfolio Name",
-        "PFL001_72": "e.g., Main Portfolio",
-        "PFL001_73": "Description",
-        "PFL001_74": "Describe investment strategy...",
-        "PFL001_75": "Currency",
-        "PFL001_76": "Vietnamese Dong (VND)",
-        "PFL001_77": "US Dollar (USD)",
+        "PFL001_61": "Filter by currency",
+        "PFL001_62": "All currencies",
+        "PFL001_63": "Vietnamese Đồng (VND)",
+        "PFL001_64": "US Dollar (USD)",
+        "PFL001_65": "Page",
+        "PFL001_66": "of",
+        "PFL001_67": "No portfolios yet",
+        "PFL001_68": "Create first portfolio",
+        "PFL001_69": "Loading...",
+        "PFL001_72": "Failed to load portfolios",
+        "PFL001_73": "Retry",
+        "PFL001_74": "Create New Portfolio",
+        "PFL001_75": "Portfolio Name",
+        "PFL001_76": "e.g., Main Portfolio",
+        "PFL001_77": "Description",
+        "PFL001_78": "Describe investment strategy...",
+        "PFL001_79": "Currency",
+        "PFL001_78": "Vietnamese Đồng (VND)",
+        "PFL001_79": "US Dollar (USD)",
         "PFL001_80": "Status",
-        "PFL001_90": "Cancel",
-        "PFL001_91": "Create",
-        // Delete modal
+        "PFL001_81": "Cancel",
+        "PFL001_82": "Create",
         "PFL001_92": "Confirm Delete",
         "PFL001_93": "Are you sure you want to delete portfolio",
         "PFL001_94": "?",
         "PFL001_95": "This action cannot be undone.",
-        // ARIA
-        "PFL001_ARIA_APP": "PFL-001 screen - Portfolio List",
+        "PFL001_96": "Edit Portfolio",
+        "PFL001_97": "Portfolio updated",
+        "PFL001_98": "Portfolio created",
+        "PFL001_99": "Portfolio deleted",
+        "PFL001_100": "Action succeeded",
+        "PFL001_101": "Portfolio name is required",
+        "PFL001_102": "Back",
+        "PFL001_103": "Delete selected portfolios",
+        "PFL001_104": "Select all",
+        "PFL001_105": "portfolios selected",
+        "PFL001_106": "Data refreshed",
+        "PFL001_107": "Confirm bulk delete",
+        "PFL001_108": "The selected portfolios will be permanently deleted.",
+        "PFL001_109": "Excel exported",
+        "PFL001_110": "Select portfolio",
+        "PFL001_ARIA_APP": "PFL-001 screen — Portfolio List",
         "PFL001_ARIA_HEADER": "Page header",
         "PFL001_ARIA_ACTIONS": "Actions",
         "PFL001_ARIA_EXPORT": "Export data to Excel",
@@ -898,8 +946,10 @@ var i18nData = {
         "PFL001_ARIA_SEARCH": "Search and filter",
         "PFL001_ARIA_TABLE": "Portfolio list",
         "PFL001_ARIA_F_STATUS": "Filter by status",
+        "PFL001_ARIA_F_CURRENCY": "Filter by currency",
         "PFL001_ARIA_MODAL_CREATE": "Create new portfolio",
-        "PFL001_ARIA_MODAL_DELETE": "Confirm delete portfolio"
+        "PFL001_ARIA_MODAL_DELETE": "Confirm delete portfolio",
+        "PFL001_ARIA_SELECT_ALL": "Select all portfolios on this page"
     }
 };
 
@@ -984,9 +1034,9 @@ var DomainDataSource = {
 
     _getMockData: function() {
         return [
-            { id: 'pfl-001', name: 'Danh muc chinh', value: 150000000, pl: 15000000, plPercent: 11.11, positions: 5, status: 'ACTIVE' },
-            { id: 'pfl-002', name: 'Danh muc dai han', value: 80000000, pl: 5000000, plPercent: 6.67, positions: 3, status: 'ACTIVE' },
-            { id: 'pfl-003', name: 'Danh muc ngan han', value: 20000000, pl: -500000, plPercent: -2.44, positions: 2, status: 'INACTIVE' }
+            { id: 'pfl-001', name: 'Danh mục chính', value: 150000000, pl: 15000000, plPercent: 11.11, positions: 5, pendingOrders: 3, allocationPercent: 52.3, status: 'ACTIVE' },
+            { id: 'pfl-002', name: 'Danh mục dài hạn', value: 80000000, pl: 5000000, plPercent: 6.67, positions: 3, pendingOrders: 1, allocationPercent: 38.2, status: 'ACTIVE' },
+            { id: 'pfl-003', name: 'Danh mục ngắn hạn', value: 20000000, pl: -500000, plPercent: -2.44, positions: 2, pendingOrders: 0, allocationPercent: 9.5, status: 'INACTIVE' }
         ];
     }
 };
@@ -1000,7 +1050,7 @@ var DialogService = {
         alert(msg + '\n\nExport format: CSV / XLSX\n\n(PFL-001 export placeholder)');
     },
     showCreateSuccess: function() {
-        alert('✓ ' + i18nGetText('PFL001_91') + ' ' + i18nGetText('PFL001_70') + '\n(Mock: POST /api/portfolios)');
+        alert('✓ ' + i18nGetText('PFL001_98') + '\n(Mock: POST /api/portfolios)');
     },
     showDeleteSuccess: function(name) {
         alert('✓ ' + i18nGetText('PFL001_52') + ' ' + name + '\n(Mock: DELETE /api/portfolios)');
@@ -1081,7 +1131,8 @@ var ComponentFactory = {
                 '<td class="cell-right">' + self._formatCurrency(p.value) + '</td>' +
                 '<td class="cell-right ' + plClass + '">' + plSign + self._formatCurrency(p.pl) + '</td>' +
                 '<td class="cell-right ' + plClass + '">' + plSign + p.plPercent.toFixed(2) + '%</td>' +
-                '<td class="cell-right">' + p.positions + '</td>' +
+                '<td class="cell-right">' + p.pendingOrders + '</td>' +
+                '<td class="cell-right">' + p.allocationPercent.toFixed(1) + '%</td>' +
                 '<td class="cell-center"><span class="badge ' + statusBadge + '">' + statusText + '</span></td>' +
                 '<td class="cell-center">' +
                     '<button class="action-btn" onclick="event.stopPropagation(); viewPortfolio(\'' + p.id + '\', \'' + p.name + '\')">' + i18nGetText('PFL001_50') + '</button>' +
@@ -1225,7 +1276,7 @@ function viewPortfolio(id, name) {
 }
 
 function editPortfolio(id) {
-    alert('→ Sua danh muc ' + id.toUpperCase() + '\n(Mock: mo modal chinh sua)');
+    alert('→ Sửa danh muc ' + id.toUpperCase() + '\n(Mock: mo modal chinh sua)');
     showModal('create');
 }
 

@@ -39,7 +39,7 @@
             <!-- Error state -->
             <div v-else-if="error" class="error-state" role="alert">
                 <p class="error-state__message">{{ t('PFL002A_12') }}</p>
-                <button class="btn btn--outline" @click="retry()">{{ t('PFL002A_13') }}</button>
+                <button class="btn btn--outline" @click="retry(portfolioId)">{{ t('PFL002A_13') }}</button>
             </div>
 
             <template v-else>
@@ -160,25 +160,8 @@
                     </div>
                 </div>
 
-                <!-- Positions: navigated to PFL-002c page (per mandate: positions is a page, not modal) -->
-                <!-- Tab click navigates to /view/pfl/002/c via handleTabClick -->
-                <div v-if="activeTab === 'positions'" class="tab-panel">
-                    <div class="card">
-                        <div class="card__body">
-                            <p>{{ t('PFL002A_42') }} — {{ t('PFL002A_77') }}</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Transactions: navigated to PFL-002d page (per mandate: transactions is a page, not modal) -->
-                <!-- Tab click navigates to /view/pfl/002/d via handleTabClick -->
-                <div v-if="activeTab === 'transactions'" class="tab-panel">
-                    <div class="card">
-                        <div class="card__body">
-                            <p>{{ t('PFL002A_16') }} — {{ t('PFL002A_77') }}</p>
-                        </div>
-                    </div>
-                </div>
+                <!-- Vị thế / Giao dịch: 2 tab điều hướng sang màn con PFL-002c / PFL-002d
+                     (child pages theo context contract — xem SPEC §3.2, §4.5) -->
 
                 <!-- Allocation tab -->
                 <div v-if="activeTab === 'allocation'" class="tab-panel">
@@ -267,8 +250,8 @@
                                 </tbody>
                             </table>
                         </div>
-                        <button class="btn btn--primary" :disabled="rebalancing" @click="runRebalance()">
-                            <span v-if="rebalancing" class="spinner"></span>{{ t('PFL002A_68') }}
+                        <button class="btn btn--primary" @click="goToRebalance">
+                            {{ t('PFL002A_68') }}
                         </button>
                     </div>
                 </div>
@@ -357,7 +340,7 @@
                     </div>
                     <div class="modal__body">
                         <p>{{ t('PFL002A_95') }} <strong>{{ livePortfolio.name }}</strong> {{ t('PFL002A_94') }}</p>
-                        <p class="modal-warning">{{ t('PFL002A_94') }} — {{ t('PFL002A_27') }}</p>
+                        <p class="modal-warning">{{ t('PFL002A_100') }}</p>
                     </div>
                     <div class="modal__footer">
                         <button class="btn btn--outline" @click="closeDeleteConfirm">{{ t('PFL002A_81') }}</button>
@@ -370,7 +353,7 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, ref, watch} from 'vue'
+import {computed, watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useNavigationContext} from '@/composables/useNavigationContext'
 import {useModalHost} from '@/composables/useModalHost'
@@ -379,14 +362,11 @@ import Pfl002bModal from '@/views/pfl/002/b/index.vue'
 import './pfl002.style.css'
 import {
     activePeriod,
+    activeTab,
     allocation,
     closeDeleteConfirm,
-    closeEditPortfolio,
     confirmDeletePortfolio,
-    confirmDeletePosition,
     deleteConfirmOpen,
-    deletePosition,
-    editingName,
     error,
     exportExcel,
     exporting,
@@ -395,26 +375,24 @@ import {
     livePortfolio,
     loading,
     notFound,
-    openClosePosition,
     openDeletePortfolio,
     performance,
     periodDefs,
     rebalance,
-    rebalancing,
     recentActivity,
     retry,
-    runRebalance,
-    saveEditPortfolio,
     sectorTargets,
     setPeriod,
+    setTab,
     showToast,
     t,
     tabDefs,
     toast,
     updatePortfolio
 } from './pfl002.vm'
+import type {PortfolioEditVO} from '@/views/pfl/002/b/pfl002b.vm'
 
-const {goBack} = useNavigationContext()
+const {goBack, navigateToChild} = useNavigationContext()
 const modalHost = useModalHost()
 
 const route = useRoute()
@@ -432,15 +410,15 @@ watch(portfolioId, (newId) => {
     initPortfolioData(newId)
 })
 
-// Tab visibility state (overview/allocation remain inline; positions/transactions navigate to pages per mandate)
-const activeTab = ref<string | null>('overview')
-
 function isTabActive(tabId: string): boolean {
     return activeTab.value === tabId
 }
 
+/**
+ * Tab "Vị thế" và "Giao dịch" là 2 child page của PFL-002a (context contract yêu cầu portfolioId).
+ * 3 tab còn lại (Tổng quan / Phân bổ / Hiệu suất) hiển thị inline.
+ */
 function handleTabClick(tabId: string): void {
-    const {navigateToChild} = useNavigationContext()
     const portfolioIdVal = portfolioId.value
     if (!portfolioIdVal) return
 
@@ -452,7 +430,14 @@ function handleTabClick(tabId: string): void {
         navigateToChild('PFL002D', {portfolioId: portfolioIdVal})
         return
     }
-    activeTab.value = tabId
+    setTab(tabId as 'overview' | 'allocation' | 'performance')
+}
+
+/** [Chạy Rebalance] → workflow phân tích drift của ANL-002a (SPEC §4.5 rebalanceBtn). */
+function goToRebalance(): void {
+    const portfolioIdVal = portfolioId.value
+    if (!portfolioIdVal) return
+    navigateToChild('ANL002A', {portfolioId: portfolioIdVal})
 }
 
 // Benchmark excess return
@@ -467,6 +452,10 @@ function handleConfirmDeletePortfolio() {
     goBack()
 }
 
+/**
+ * Mở modal PFL-002b (EDIT). Payload `saved` được áp dụng trực tiếp lên danh mục đang xem
+ * (chỉ các trường người dùng sửa: tên, mô tả, trạng thái).
+ */
 async function handleEditPortfolio() {
     if (!portfolioId.value) return
     try {
@@ -474,10 +463,12 @@ async function handleEditPortfolio() {
             Pfl002bModal,
             {mode: 'EDIT', portfolioId: portfolioId.value},
             {
-                saved: () => {
+                saved: (updated: PortfolioEditVO) => {
+                    updatePortfolio({
+                        name: updated.name,
+                        status: updated.status
+                    })
                     showToast(t('PFL002A_97'), 'success')
-                    // Reload portfolio data
-                    initPortfolioData(portfolioId.value)
                 },
                 close: () => {
                     // Modal closed without saving
@@ -485,24 +476,10 @@ async function handleEditPortfolio() {
             },
             'editPortfolio'
         )
-    } catch (error) {
-        console.error('Failed to open edit portfolio modal:', error)
+    } catch (err) {
+        console.error('Failed to open edit portfolio modal:', err)
     }
 }
-
-// Template-bound refs/functions (invoked in template; read here to satisfy noUnusedLocals)
-void closeDeleteConfirm
-void closeEditPortfolio
-void confirmDeletePosition
-void deletePosition
-void editingName
-void saveEditPortfolio
-void showToast
-void toast
-void updatePortfolio
-void openClosePosition
-void handleConfirmDeletePortfolio
-void handleEditPortfolio
 </script>
 
 <style scoped src="./pfl002.style.css"></style>

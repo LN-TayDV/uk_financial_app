@@ -3,6 +3,7 @@
     "screenName": "PFL-002A",
     "keys": {
         "PFL002A_1": "Portfolio Detail",
+        "PFL002A_CTX": "Portfolio ID",
         "PFL002A_2": "Total Net Asset Value",
         "PFL002A_3": "Gain/Loss",
         "PFL002A_4": "Total Profit",
@@ -93,7 +94,15 @@
         "PFL002A_89": "Beta",
         "PFL002A_90": "Sharpe",
         "PFL002A_91": "Max Drawdown",
-        "PFL002A_92": "Performance"
+        "PFL002A_92": "Performance",
+        "PFL002A_93": "Confirm Delete Portfolio",
+        "PFL002A_94": "?",
+        "PFL002A_95": "Are you sure you want to delete portfolio",
+        "PFL002A_96": "Portfolio not found",
+        "PFL002A_97": "Portfolio updated",
+        "PFL002A_98": "Portfolio deactivated",
+        "PFL002A_99": "Excel exported",
+        "PFL002A_100": "The portfolio will be set to inactive"
     },
     "enum": {}
 }

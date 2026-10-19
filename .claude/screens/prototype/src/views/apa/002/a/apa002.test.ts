@@ -2,9 +2,15 @@ import {describe, it, expect, vi, beforeEach} from 'vitest'
 import * as vm from './apa002.vm'
 
 // Mock useLanguage to return 'vi' by default
-vi.mock('@/composables/useLanguage', () => ({
-    currentLang: {value: 'vi'},
-}))
+vi.mock('@/composables/useLanguage', () => {
+    const currentLang = {value: 'vi' as string}
+    return {
+        currentLang,
+        setLanguage: vi.fn((lang: string) => {
+            currentLang.value = lang
+        }),
+    }
+})
 
 describe('APA002a VM — Phải trả & Lịch đến hạn', () => {
     beforeEach(() => {

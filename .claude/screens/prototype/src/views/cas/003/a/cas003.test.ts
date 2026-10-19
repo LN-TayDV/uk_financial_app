@@ -1,9 +1,15 @@
 import {describe, it, expect, vi, beforeEach} from 'vitest'
 import * as vm from './cas003.vm'
 
-vi.mock('@/composables/useLanguage', () => ({
-    currentLang: {value: 'vi'},
-}))
+vi.mock('@/composables/useLanguage', () => {
+    const currentLang = {value: 'vi' as string}
+    return {
+        currentLang,
+        setLanguage: vi.fn((lang: string) => {
+            currentLang.value = lang
+        }),
+    }
+})
 
 describe('CAS003a VM — Báo cáo Lưu chuyển Tiền tệ (B03)', () => {
     beforeEach(() => {

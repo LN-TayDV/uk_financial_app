@@ -116,7 +116,11 @@ export const i18n = {
         'PFL002A_93': 'Xác nhận xóa danh mục',
         'PFL002A_94': 'không?',
         'PFL002A_95': 'Bạn có chắc muốn xóa danh mục',
-        'PFL002A_96': 'Không tìm thấy danh mục'
+        'PFL002A_96': 'Không tìm thấy danh mục',
+        'PFL002A_97': 'Đã cập nhật danh mục',
+        'PFL002A_98': 'Đã ngừng hoạt động danh mục',
+        'PFL002A_99': 'Đã xuất Excel',
+        'PFL002A_100': 'Danh mục sẽ chuyển sang trạng thái ngừng hoạt động'
     },
     en: {
         'PFL002A_1': 'Portfolio Detail',
@@ -214,7 +218,12 @@ export const i18n = {
         'PFL002A_92': 'Performance',
         'PFL002A_93': 'Confirm Delete Portfolio',
         'PFL002A_94': '?',
-        'PFL002A_95': 'Are you sure you want to delete portfolio'
+        'PFL002A_95': 'Are you sure you want to delete portfolio',
+        'PFL002A_96': 'Portfolio not found',
+        'PFL002A_97': 'Portfolio updated',
+        'PFL002A_98': 'Portfolio deactivated',
+        'PFL002A_99': 'Excel exported',
+        'PFL002A_100': 'The portfolio will be set to inactive'
     }
 }
 
@@ -555,14 +564,14 @@ const _positions = ref<Position[]>([...DomainDataSource.positions])
 
 /**
  * Khởi tạo dữ liệu danh mục theo portfolioId từ route query.
- * Nếu ID không tồn tại trong mock, đặt notFound = true và hiển thị trạng thái phù hợp.
- * Không âm thầm hiển thị danh mục không liên quan khi ID không khớp.
+ * Nếu ID không tồn tại trong mock, đặt notFound = true (không phải ERROR) và
+ * hiển thị trạng thái phù hợp. Không âm thầm hiển thị danh mục không liên quan.
  */
 export function initPortfolioData(portfolioId: string): void {
     const p = portfoliosById[portfolioId]
     if (!p) {
         notFound.value = true
-        error.value = true
+        error.value = false
         return
     }
     notFound.value = false
@@ -592,11 +601,9 @@ export function deletePosition(symbol: string) {
 export type TabId = 'overview' | 'positions' | 'transactions' | 'allocation' | 'performance'
 
 export const loading = ref(false)
-export const uiError = ref(false)
 export const activeTab = ref<TabId>('overview')
 export const activePeriod = ref('1y')
 export const exporting = ref(false)
-export const rebalancing = ref(false)
 
 export const tabDefs: { id: TabId; key: string }[] = [
     {id: 'overview', key: 'PFL002A_14'},
@@ -624,40 +631,132 @@ export function setPeriod(periodId: string) {
     activePeriod.value = periodId
 }
 
-export function retry() {
+/**
+ * Thử lại: nạp lại danh mục hiện tại (ERROR → LOADING → LOADED | NOT_FOUND).
+ * portfolioId được truyền vào vì màn không tự đọc router.
+ */
+export function retry(portfolioId: string): void {
     loading.value = true
     error.value = false
+    notFound.value = false
+    initPortfolioData(portfolioId)
     setTimeout(() => {
         loading.value = false
     }, 500)
 }
 
-export function exportExcel() {
+function escapeHtml(value: string): string {
+    return value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+}
+
+/** Nhãn loại giao dịch — không hiển thị enum thô trong UI. */
+export function transactionTypeLabel(type: Transaction['type']): string {
+    if (type === 'BUY') return t('PFL002A_79')
+    if (type === 'SELL') return t('PFL002A_80')
+    if (type === 'DIV') return t('PFL002A_52')
+    return t('PFL002A_56')
+}
+
+/**
+ * Xuất báo cáo danh mục (tổng quan + danh sách vị thế) ra file mở được bằng Excel.
+ * Nguồn: MOCK trong prototype — file xuất ra là bản sao của dữ liệu đang hiển thị.
+ */
+export function exportExcel(): void {
     if (exporting.value) return
     exporting.value = true
-    setTimeout(() => {
+    try {
+        const p = _portfolio.value
+        const summaryRows: string[][] = [
+            [t('PFL002A_23'), p.name],
+            [t('PFL002A_2'), fmtMoney(p.totalValue)],
+            [t('PFL002A_3'), fmtMoney(p.totalGain)],
+            [t('PFL002A_4'), p.gainPct.toFixed(2) + '%'],
+            [t('PFL002A_26'), String(p.positionCount)],
+            [t('PFL002A_48'), fmtMoney(p.cashBalance)]
+        ]
+        const positionRows = _positions.value.map(pos => [
+            pos.symbol,
+            pos.name,
+            formatQuantity(pos.quantity),
+            fmtMoney(pos.avgCost),
+            fmtMoney(pos.currentPrice),
+            fmtMoney(pos.marketValue),
+            fmtMoney(pos.unrealizedGain),
+            pos.weight.toFixed(2) + '%',
+            pos.dayPct.toFixed(2) + '%'
+        ])
+        const transactionRows = DomainDataSource.transactions.map(tx => [
+            tx.date,
+            transactionTypeLabel(tx.type),
+            tx.symbol,
+            formatQuantity(tx.quantity),
+            fmtMoney(tx.price),
+            fmtMoney(tx.amount),
+            fmtMoney(tx.fee),
+            tx.status === 'filled' ? t('PFL002A_40') : t('PFL002A_41')
+        ])
+        const html = [
+            '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>',
+            `<h3>${escapeHtml(p.name)}</h3>`,
+            '<table border="1">',
+            `<tr><th>${escapeHtml(t('PFL002A_23'))}</th><th>${escapeHtml(t('PFL002A_20'))}</th></tr>`,
+            ...summaryRows.map(r => `<tr><td>${escapeHtml(r[0])}</td><td>${escapeHtml(r[1])}</td></tr>`),
+            '</table>',
+            '<br/>',
+            `<h4>${escapeHtml(t('PFL002A_42'))}</h4>`,
+            '<table border="1">',
+            `<tr>${[
+                t('PFL002A_37'),
+                t('PFL002A_23'),
+                t('PFL002A_18'),
+                t('PFL002A_19'),
+                t('PFL002A_43'),
+                t('PFL002A_20'),
+                t('PFL002A_45'),
+                t('PFL002A_44'),
+                t('PFL002A_46')
+            ].map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr>`,
+            ...positionRows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`),
+            '</table>',
+            '<br/>',
+            `<h4>${escapeHtml(t('PFL002A_57'))}</h4>`,
+            transactionRows.length === 0
+                ? `<p>${escapeHtml(t('PFL002A_11'))}</p>`
+                : `<table border="1"><tr>${[
+                    t('PFL002A_35'),
+                    t('PFL002A_36'),
+                    t('PFL002A_37'),
+                    t('PFL002A_18'),
+                    t('PFL002A_38'),
+                    t('PFL002A_55'),
+                    t('PFL002A_56'),
+                    t('PFL002A_39')
+                ].map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr>` +
+                transactionRows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('') +
+                '</table>',
+            '</body></html>'
+        ].join('\n')
+        const blob = new Blob(['﻿', html], {type: 'application/vnd.ms-excel;charset=utf-8'})
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = `danh-muc-${_portfolio.value.id}-${new Date().toISOString().slice(0, 10)}.xls`
+        a.click()
+        URL.revokeObjectURL(url)
+        showToast(t('PFL002A_99'), 'success')
+    } finally {
         exporting.value = false
-
-    }, 500)
-}
-
-export function runRebalance() {
-    if (rebalancing.value) return
-    rebalancing.value = true
-    setTimeout(() => {
-        rebalancing.value = false
-
-    }, 900)
+    }
 }
 
 // ============================================================
-// INTERACTIVE ACTIONS (replacing MOCK handlers)
+// INTERACTIVE ACTIONS
 // ============================================================
-export const editModalOpen = ref(false)
 export const deleteConfirmOpen = ref(false)
-export const addPositionModalOpen = ref(false)
-export const positionToDelete = ref<Position | null>(null)
-export const editingName = ref('')
 export const toast = ref<{ message: string; type: 'success' | 'error' } | null>(null)
 
 export function showToast(message: string, type: 'success' | 'error' = 'success') {
@@ -667,78 +766,23 @@ export function showToast(message: string, type: 'success' | 'error' = 'success'
     }, 4000)
 }
 
-export function closeEditPortfolio() {
-    editModalOpen.value = false
-    editingName.value = ''
-}
-
-export function saveEditPortfolio() {
-    if (!editingName.value.trim()) {
-        showToast('Tên danh mục là bắt buộc', 'error')
-        return
-    }
-    updatePortfolio({name: editingName.value.trim()})
-    closeEditPortfolio()
-    showToast(t('PFL002A_29'), 'success')
-}
-
 export function openDeletePortfolio() {
     deleteConfirmOpen.value = true
 }
 
 export function closeDeleteConfirm() {
     deleteConfirmOpen.value = false
-    positionToDelete.value = null
 }
 
+/**
+ * Xác nhận xóa danh mục.
+ * MOCK: prototype chưa có API DELETE nên chỉ chuyển trạng thái sang INACTIVE
+ * (soft delete) rồi quay lại PFL-001a. Xem SPEC §14.2 AC-5.
+ */
 export function confirmDeletePortfolio() {
     updatePortfolio({status: 'INACTIVE'})
     closeDeleteConfirm()
-    showToast(t('PFL002A_27'), 'success')
-}
-
-export function openAddPosition() {
-    addPositionModalOpen.value = true
-}
-
-export function closeAddPositionModal() {
-    addPositionModalOpen.value = false
-}
-
-export function saveAddPosition(symbol: string, name: string, quantity: number, avgCost: number, currentPrice: number, sector: string) {
-    if (!symbol?.trim() || !name?.trim() || quantity <= 0) {
-        showToast('Dữ liệu vị thế không hợp lệ', 'error')
-        return
-    }
-    const pos: Position = {
-        symbol: symbol.trim().toUpperCase(),
-        name: name.trim(),
-        quantity,
-        avgCost,
-        currentPrice,
-        marketValue: quantity * currentPrice,
-        unrealizedGain: 0,
-        weight: 0,
-        dayPct: 0,
-        sector
-    }
-    addPosition(pos)
-    closeAddPositionModal()
-    showToast('Đã thêm vị thế', 'success')
-}
-
-// openClosePosition now means DELETE position (per SPEC §6 action on record)
-export function openClosePosition(pos: Position) {
-    positionToDelete.value = pos
-    deleteConfirmOpen.value = true
-}
-
-export function confirmDeletePosition() {
-    if (positionToDelete.value) {
-        deletePosition(positionToDelete.value.symbol)
-        showToast('Đã xóa vị thế ' + positionToDelete.value.symbol, 'success')
-    }
-    closeDeleteConfirm()
+    showToast(t('PFL002A_98'), 'success')
 }
 
 // ============================================================

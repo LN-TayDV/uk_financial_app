@@ -16,7 +16,7 @@
 
 ## §1 Mục đích
 
-Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance), positions, transactions, allocation. Cho phép tạo/sửa position và xem lịch sử giao dịch. Màn hình detail của subject được chọn từ PFL-001.
+Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance), phân bổ tài sản, hiệu suất và hoạt động gần đây. Cho phép sửa danh mục (qua modal PFL-002b), xuất báo cáo và chuyển sang các màn con vị thế (PFL-002c) / giao dịch (PFL-002d) / rebalance (ANL-002a). Màn hình detail của subject được chọn từ PFL-001a.
 
 ---
 
@@ -37,16 +37,24 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 
 | Loại quan hệ | Khai báo |
 |--------------|----------|
-| **Phân cấp (Hierarchy)** | `Parent`: PFL-001a |
-| **Điều hướng (Navigation)** | Entry points: PFL-001 click row, direct URL `/portfolios/:id` |
-| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId, portfolio context<br>`requiredParams`: `portfolioId` (UUID)<br>`restoreOnBack`: true — khôi phục tab, filters, scroll position |
+| **Phân cấp (Hierarchy)** | `Parent`: PFL-001a (`parentScreen: PFL001A` trong registry) |
+| **Điều hướng (Navigation)** | Entry point: PFL-001a click row → `/view/pfl/002/a?portfolioId=<id>`; deep-link `/view/pfl/002/a?portfolioId=<id>` |
+| **Ngữ cảnh (Context Contract)** | `inherits`: portfolioId<br>`requiredParams`: `portfolioId`<br>`restoreOnBack`: true — khôi phục tab, filters, scroll position |
 
 **Navigation detail:**
 
-| Từ | Điều kiện | Đến tiếp |
-|----|-----------|----------|
-| PFL-001 | Click vào danh mục | PFL-002 |
-| Deep-link | `/portfolios/:id` | PFL-002 |
+| Từ | Điều kiện | Đến tiếp | Cơ chế |
+|----|-----------|----------|--------|
+| PFL-001a | Click vào danh mục (row) | PFL-002a | `navigateToChild('PFL002A', {portfolioId})` |
+| PFL-002a | Click tab "Vị thế đầu tư" | PFL-002c | `navigateToChild('PFL002C', {portfolioId})` |
+| PFL-002a | Click tab "Giao dịch" | PFL-002d | `navigateToChild('PFL002D', {portfolioId})` |
+| PFL-002a | Click [Chạy Rebalance] | ANL-002a | `navigateToChild('ANL002A', {portfolioId})` |
+| PFL-002a | Click [← Quay lại] | PFL-001a | `goBack()` (khôi phục params cha) |
+| PFL-002a | Click [Sửa] | PFL-002b (MODAL) | `openModal(PFL-002b, {mode:'EDIT', portfolioId})` |
+| Deep-link | `/view/pfl/002/a?portfolioId=<id>` | PFL-002a | `portfolioId` bắt buộc; ID không tồn tại → trạng thái NOT_FOUND |
+
+> **Ghi chú (ANL-002a):** `portfolioId` được truyền sang ANL-002a theo context contract, nhưng
+> ANL-002a hiện dùng mock riêng và chưa đọc `portfolioId` → `DOMAIN_GAP` sẽ được xử lý ở lát ANL.
 
 ---
 
@@ -57,9 +65,9 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 
 ### 4.1 Pattern Decision
 
-**Pattern:** SDL-A / T2 — Detail-centric: Z-CMD [NAV] + context + [PRI Sửa]/[DES Xóa], Z-SUB KPI strip, Z-WORK tab bar + tab panels. Detail tách từ master PFL-001.
-**Business Pattern:** FB-02 Portfolio Master-Detail — Z-SUB KPI strip là subject-level aggregate, Z-WORK tabs mỗi tab là một facet của subject (Tổng quan/Vị thế/Giao dịch/Phân bổ/Hiệu suất).
-**Phù hợp vì:** Task = xem chi tiết 1 danh mục với 5 facet (Tổng quan/Vị thế/Giao dịch/Phân bổ/Hiệu suất), không có master list bên trong. Tabs = multiple contexts of same subject (R08), not navigation between different tasks (R23).
+**Pattern:** SDL-A / T2 — Detail-centric: Z-CMD [NAV] + context + [PRI Sửa]/[DES Xóa], Z-SUB KPI strip, Z-WORK tab bar + tab panels. Detail tách từ master PFL-001a.
+**Business Pattern:** FB-02 Portfolio Master-Detail — Z-SUB KPI strip là subject-level aggregate, Z-WORK tabs mỗi tab là một facet của subject (Tổng quan/Vị thế/Giao dịch/Phân bổ/Hiệu suất); 2 facet (Vị thế, Giao dịch) là child page.
+**Phù hợp vì:** Task = xem chi tiết 1 danh mục với 5 facet, không có master list bên trong. 3 facet hiển thị inline; 2 facet có màn con riêng theo context contract nên tab đóng vai trò điều hướng (R08 + R23).
 
 ### 4.2 Zone Allocation
 
@@ -69,10 +77,15 @@ Xem chi tiết một danh mục đầu tư — KPI strip (NAV, P&L, performance)
 | Z-SUB | Below Z-CMD | KPI strip: [Tổng NAV] [Lãi/Lỗ] [Tổng lợi nhuận] [Số vị thế] | FP-01 | R08 |
 | Z-WORK | Center | Tab bar (Tổng quan/Vị thế/Giao dịch/Phân bổ/Hiệu suất) + tab panels | FP-08 | R07 |
 | Tab: Tổng quan | Z-WORK panel | Metric cards + line chart + recent activity | FP-03, FP-04, FP-02 | — |
-| Tab: Vị thế | Z-WORK panel | Position table + [+ Thêm Position] [Đóng position] | FP-02 | — |
-| Tab: Giao dịch | Z-WORK panel | Transaction table + filter toolbar | FP-02, FP-05 | — |
-| Tab: Phân bổ | Z-WORK panel | Allocation chart + target vs actual table | FP-04, FP-02 | — |
+| Tab: Vị thế | Z-WORK → child page | Điều hướng sang PFL-002c (bảng vị thế) — không render inline | FP-02 | R07, R23 |
+| Tab: Giao dịch | Z-WORK → child page | Điều hướng sang PFL-002d (bảng giao dịch) — không render inline | FP-02 | R07, R23 |
+| Tab: Phân bổ | Z-WORK panel | Allocation list + target vs actual table + rebalance panel | FP-04, FP-02 | — |
 | Tab: Hiệu suất | Z-WORK panel | Period selector + line chart + metrics grid | FP-04, FP-03 | — |
+
+> **Quyết định phân bổ tab (2026-10-19):** "Vị thế" và "Giao dịch" là **child page** (PFL-002c / PFL-002d)
+> theo registry + context contract (`parentScreen: PFL002A`, `requiredParams: portfolioId`). PFL-002a
+> giữ 3 tab inline (Tổng quan / Phân bổ / Hiệu suất); 2 tab còn lại chỉ là trigger điều hướng —
+> không render panel rỗng để tránh orphan UI.
 
 ### 4.3 Wireframe
 
@@ -87,7 +100,8 @@ FULL SCREEN (SDL-A / T2 / D2 — Analytical density | FB-02 Portfolio Master-Det
 ├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
 │                                                                               │
 │ ┌─ {Tabs} ──────────────────────────────────────────────────────────────────┐ │
-│ │ [Tổng quan ●] [Vị thế ○] [Giao dịch ○] [Phân bổ ○] [Hiệu suất ○]           │ │
+│ │ [Tổng quan ●] [Vị thế →] [Giao dịch →] [Phân bổ ○] [Hiệu suất ○]         │ │
+│ │   (→ = điều hướng sang PFL-002c / PFL-002d, mang theo portfolioId)        │ │
 │ └─────────────────────────────────────────────────────────────────────────────┘ │
 │                                                                               │
 │ ┌─ TAB: TỔNG QUAN (active) ────────────────────────────────────────────────┐ │
@@ -109,27 +123,14 @@ FULL SCREEN (SDL-A / T2 / D2 — Analytical density | FB-02 Portfolio Master-Det
 │ │ [Xem tất cả →]                                                        │ │ │
 │ └──────────────────────────────────────────────────────────────────────────────┘ │
 │                                                                               │
-│ ┌─ TAB: VỊ THẾ ─────────────────────────────────────────────────────────────┐ │
-│ │ [+ Thêm Position]  [Đóng Position ▾]                                      │ │
-│ │ ┌─ POSITIONS TABLE ─────────────────────────────────────────────────────┐ │ │
-│ │ │ ○ │ Mã CK │ Tên        │ SL    │ Giá TB │ Giá hiện │ Giá trị  │ Lãi/Lỗ │ │ │
-│ │ │   │       │            │       │        │ tại      │          │ CTHT   │ │ │
-│ │ │───┼───────┼────────────┼───────┼────────┼──────────┼──────────┼────────│ │ │
-│ │ │ ● │ VNM   │ Vingroup   │ 1000  │ 75.000 │ 85.000   │ 85.000.000│ +10.000│ │ │
-│ │ │ ○ │ FPT   │ FPT Corp   │  500  │ 90.000 │ 78.000   │ 39.000.000│ -6.000 │ │ │
-│ │ │   │                                                              [▶▶]   │ │ │
-│ │ └───────────────────────────────────────────────────────────────────────────┘ │ │
-│ │ Hàng Tiền mặt (tỷ trọng = Cash/NAV) · Hàng Tổng cộng (Σ, %LN, Day %)          │ │
+│ ┌─ TAB: VỊ THẾ (→ ĐIỀU HƯỚNG PFL-002c) ──────────────────────────────────┐ │
+│ │ Click tab → navigateToChild('PFL002C', {portfolioId})                       │ │
+│ │ Bảng vị thế, [+ Thêm Position], [Đóng Position] thuộc PFL-002c.             │ │
 │ └──────────────────────────────────────────────────────────────────────────────┘ │
 │                                                                               │
-│ ┌─ TAB: GIAO DỊCH ──────────────────────────────────────────────────────────┐ │
-│ │ [Loại ▼: Tất cả/Mua/Bán/Cổ tức/Phí] [Từ ngày] [Đến ngày] [RUN]            │ │
-│ │ ┌─ TRANSACTIONS TABLE ──────────────────────────────────────────────────┐ │ │
-│ │ │ Ngày       │ Loại │ Mã │ SL │ Giá │ Tổng │ Phí │ Trạng thái            │ │ │
-│ │ │────────────┼──────┼────┼────┼─────┼──────┼─────┼───────────────────────┤ │ │
-│ │ │ 19/09/2026 │ Mua  │ VNM│1000│85000│85.0M │ 0   │ Đã khớp               │ │ │
-│ │ └───────────────────────────────────────────────────────────────────────────┘ │ │
-│ │ Empty: "Chưa có giao dịch nào."                                                │ │
+│ ┌─ TAB: GIAO DỊCH (→ ĐIỀU HƯỚNG PFL-002d) ─────────────────────────────────┐ │
+│ │ Click tab → navigateToChild('PFL002D', {portfolioId})                       │ │
+│ │ Bảng giao dịch + filter toolbar thuộc PFL-002d.                             │ │
 │ └──────────────────────────────────────────────────────────────────────────────┘ │
 │                                                                               │
 │ ┌─ TAB: PHÂN BỔ ────────────────────────────────────────────────────────────┐ │
@@ -188,47 +189,46 @@ FULL SCREEN (SDL-A / T2 / D2 — Analytical density | FB-02 Portfolio Master-Det
 | kpiTotalReturnPercent | Z-SUB | KPI card | ✓ | M | LOADED |
 | tabBar | Z-WORK | tab strip | ✓ | L | always |
 | tabOverview | Z-WORK | tab | ✓ | M | always |
-| tabPositions | Z-WORK | tab | ✓ | M | always |
-| tabTransactions | Z-WORK | tab | ✓ | M | always |
+| tabPositions | Z-WORK | tab (→ PFL-002c) | ✓ | M | always + portfolioId hợp lệ |
+| tabTransactions | Z-WORK | tab (→ PFL-002d) | ✓ | M | always + portfolioId hợp lệ |
 | tabAllocation | Z-WORK | tab | ✓ | M | always |
 | tabPerformance | Z-WORK | tab | ✓ | M | always |
-| performanceChart | Z-WORK | chart | ✓ | XL | LOADED |
-| performancePeriodSelector | Z-WORK | radio group | — | M | tab: Hiệu suất |
-| positionsTable | Z-WORK | table | ✓ | XL | tab: Vị thế |
-| addPositionBtn | Z-WORK | [PRI +] | — | S | tab: Vị thế + permission: Edit |
-| closePositionBtn | Z-WORK | [DES] | — | S | tab: Vị thế + selected |
-| transactionsTable | Z-WORK | table | ✓ | XL | tab: Giao dịch |
-| transactionFilter | Z-AUX | [▼__][__][__][RUN] | — | M | tab: Giao dịch |
-| allocationChart | Z-WORK | chart | ✓ | XL | tab: Phân bổ |
-| allocationTable | Z-WORK | table | ✓ | XL | tab: Phân bổ |
-| rebalanceBtn | Z-WORK | [PRI] | — | S | tab: Phân bổ + drift > threshold |
 | performanceChart | Z-WORK | chart | ✓ | XL | tab: Hiệu suất |
 | performancePeriodSelector | Z-WORK | radio group | — | M | tab: Hiệu suất |
 | metricsGrid | Z-WORK | KPI grid | ✓ | XL | tab: Hiệu suất |
+| allocationChart | Z-WORK | chart | ✓ | XL | tab: Phân bổ |
+| allocationTable | Z-WORK | table | ✓ | XL | tab: Phân bổ |
+| rebalanceBtn | Z-WORK | [PRI] | — | S | tab: Phân bổ + drift > threshold |
+| recentActivityList | Z-WORK | list | ✓ | M | tab: Tổng quan |
+| deleteConfirmModal | Z-DLG | dialog | — | M | deleteBtn → DELETE_CONFIRMING |
 | loadingSkeleton | Z-WORK | skeleton | — | XL | LOADING |
-| emptyStateMsg | Z-WORK | empty | — | L | EMPTY_TAB |
+| notFoundState | Z-WORK | empty | — | L | NOT_FOUND (portfolioId không tồn tại) |
 | errorState | Z-WORK | error banner | — | XL | ERROR |
+| emptyStateMsg | Z-WORK | empty | — | L | EMPTY_TAB |
+
+> **Slot thuộc màn con (không render trong PFL-002a):** `positionsTable`, `addPositionBtn`,
+> `closePositionBtn` → PFL-002c; `transactionsTable`, `transactionFilter` → PFL-002d.
+> Xem SPEC PFL-002c / PFL-002d.
 
 ### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| navBackBtn | click | navigate | — | → PFL-001 | PFL002_21 |
+| navBackBtn | click | navigate | — | → PFL-001a | PFL002_21 |
 | editBtn | click | open modal | UC-PFL-003 | MODAL (PFL-002b EDIT) | PFL002_6 |
-| deleteBtn | click | confirm delete | UC-PFL-005 | DELETE_CONFIRMING → PFL-001 | PFL002_7 |
-| exportBtn | click | export | UC-PFL-002 | File downloaded | PFL002_8 |
+| deleteBtn | click | confirm delete | UC-PFL-005 | DELETE_CONFIRMING | PFL002_7 |
+| deleteConfirmModal → Xác nhận | click | soft delete (MOCK: status → INACTIVE) | UC-PFL-005 | DELETING → PFL-001a | PFL002_98 |
+| exportBtn | click | export positions/transactions | UC-PFL-002 | File downloaded (.xls) | PFL002_99 |
 | tabBar | click | switch tab | — | LOADED (tab changed) | — |
 | tabOverview | click | activate tab | — | LOADED | PFL002_14 |
-| tabPositions | click | activate tab | — | LOADED | PFL002_15 |
-| tabTransactions | click | activate tab | — | LOADED | PFL002_16 |
+| tabPositions | click | navigate to child page | UC-PFL-006 | PAGE (PFL-002c) | PFL002_15 |
+| tabTransactions | click | navigate to child page | UC-PFL-002 | PAGE (PFL-002d) | PFL002_16 |
 | tabAllocation | click | activate tab | — | LOADED | PFL002_17 |
-| tabPerformance | click | activate tab | — | LOADED | PFL002_42 |
-| periodSelector | change | reload performance | — | LOADING → LOADED | PFL002_43 |
-| positionRow | click | navigate to detail | UC-PFL-007 | PAGE (PFL-002c) | PFL002_25 |
-| transactionRow | click | navigate to detail | UC-PFL-002 | PAGE (PFL-002d) | PFL002_18 |
-| addPositionBtn | click | open page | UC-PFL-006 | PAGE (PFL-002c) | PFL002_8 |
-| closePositionBtn | click | open modal | UC-PFL-004 | MODAL (PFL-002d) | — |
-| rebalanceBtn | click | navigate | ANL-002 | → ANL-002 | PFL002_69 |
+| tabPerformance | click | activate tab | — | LOADED | PFL002_92 |
+| periodSelector | change | reload performance | — | LOADING → LOADED | PFL002_85 |
+| rebalanceBtn | click | navigate | ANL-002 | → ANL-002a | PFL002_68 |
+| notFoundState → Quay lại | click | navigate | — | → PFL-001a | PFL002_21 |
+| errorState → Thử lại | click | reload | UC-PFL-002 | LOADING → LOADED | PFL002_13 |
 
 ---
 
@@ -265,16 +265,18 @@ FULL SCREEN (SDL-A / T2 / D2 — Analytical density | FB-02 Portfolio Master-Det
 
 | Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
 |------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| navBack | ← Back | NAV | Click [NAV ← Back] | — | — | — | Navigate to PFL-001 | PFL-001 loaded | — | LOADED | PFL002_21 |
-| editBtn | Sửa | PRI | Click [Sửa] | UC-PFL-003 | — | permission: Edit | Open MODAL (PFL-002b) | MODAL | — | MODAL | PFL002_6 |
-| deleteBtn | Xóa | DES | Click [Xóa] | UC-PFL-005 | portfolioId | Row selected | Confirm dialog → DELETE /api/portfolios/:id | PFL-001 | FORBIDDEN | CONFIRMING | PFL002_7 |
-| exportBtn | Xuất Excel | SEC | Click [Xuất Excel] | UC-PFL-002 | — | — | Export positions/transactions to Excel | File downloaded | ERROR | LOADED | PFL002_8 |
-| addPositionBtn | Thêm Position | PRI | Click [+ Thêm Position] | UC-PFL-006 | — | permission: Edit | Open PAGE (PFL-002c) | PAGE | — | PAGE | PFL002_8 |
-| positionRow | click | navigate to detail | UC-PFL-007 | Row selected | Open PFL-002c page | PAGE | — | PAGE | PFL002_25 |
-| transactionRow | click | navigate to detail | UC-PFL-002 | Row selected | Open PFL-002d page | PAGE | — | PAGE | PFL002_18 |
-| tabSwitch | Tab switch | NAV | Click tab | UC-PFL-002 | tabId | — | Switch tab content | LOADED (tab changed) | — | LOADED | PFL002_14 |
-| periodSelector | change | reload performance | — | period | Valid period | Reload performance tab | LOADING → LOADED | — | LOADING→LOADED | PFL002_43 |
-| rebalanceBtn | click | navigate | ANL-002 | — | — | Navigate to ANL-002 | ANL-002 loaded | — | LOADED | PFL002_69 |
+| navBack | ← Quay lại | NAV | Click [NAV ← Quay lại] | — | — | — | Navigate to PFL-001a (giữ params cha) | PFL-001a loaded | — | LOADED | PFL002_21 |
+| editBtn | Sửa | PRI | Click [Sửa] | UC-PFL-003 | portfolioId | permission: Edit | Open MODAL (PFL-002b EDIT) | MODAL | — | MODAL | PFL002_6 |
+| editBtn → saved | Đã cập nhật | — | Modal emit `saved` | UC-PFL-003 | PortfolioEditVO | name bắt buộc (modal) | Cập nhật tên/trạng thái danh mục đang xem | Toast "Đã cập nhật danh mục" | — | LOADED | PFL002_97 |
+| deleteBtn | Xóa | DES | Click [Xóa] | UC-PFL-005 | portfolioId | Row selected | Mở confirm dialog | DELETE_CONFIRMING | FORBIDDEN | DELETE_CONFIRMING | PFL002_7 |
+| confirmDelete | Xóa | DES | Click [Xóa] trong confirm | UC-PFL-005 | portfolioId | đã confirm | MOCK: status → INACTIVE rồi `goBack()` | PFL-001a loaded | — | DELETING → PFL-001a | PFL002_98 |
+| exportBtn | Xuất Excel | SEC | Click [Xuất Excel] | UC-PFL-002 | — | — | Xuất tổng quan + vị thế + giao dịch ra file .xls | File downloaded | ERROR | LOADED | PFL002_99 |
+| tabPositions | Vị thế đầu tư | NAV | Click tab | UC-PFL-006 | portfolioId | portfolioId hợp lệ | `navigateToChild('PFL002C', {portfolioId})` | PFL-002c loaded | — | PAGE | PFL002_15 |
+| tabTransactions | Giao dịch | NAV | Click tab | UC-PFL-002 | portfolioId | portfolioId hợp lệ | `navigateToChild('PFL002D', {portfolioId})` | PFL-002d loaded | — | PAGE | PFL002_16 |
+| tabSwitch | Tab switch | NAV | Click tab (inline) | UC-PFL-002 | tabId | — | Switch tab content (Tổng quan / Phân bổ / Hiệu suất) | LOADED (tab changed) | — | LOADED | PFL002_14 |
+| periodSelector | change | reload performance | — | period | Valid period | Reload performance tab | LOADING → LOADED | — | LOADING→LOADED | PFL002_85 |
+| rebalanceBtn | Chạy Rebalance | PRI | Click [Chạy Rebalance] | — | portfolioId | portfolioId hợp lệ | `navigateToChild('ANL002A', {portfolioId})` | ANL-002a loaded | — | LOADED | PFL002_68 |
+| retryLoad | Thử lại | — | Click [Thử lại] | UC-PFL-002 | portfolioId | — | Nạp lại danh mục (ERROR/NOT_FOUND → LOADING → LOADED) | LOADED | ERROR | LOADING | PFL002_13 |
 
 ---
 
@@ -309,10 +311,13 @@ interface PortfolioDetailDTO {
     id: string;
     name: string;
     currency: string;
+    status: PortfolioStatus;
     totalValue: Money;
+    totalCost: Money;
     totalGainLoss: Money;
     totalGainLossPercent: number;
-    currency: string;
+    cashBalance: Money;
+    positionCount: number;
     positions: PositionDTO[];
     transactions: TransactionDTO[];
     performance: PerformanceMetricsDTO;
@@ -363,12 +368,17 @@ interface PositionDTO {
 
 | State | Copy VN |
 |-------|---------|
-| **LOADING** | "Đang tải chi tiết danh mục..." (PFL002_22) |
-| **LOADED** | Full content rendered, tabs active |
-| **EMPTY_TAB** | Tab specific: "Chưa có position nào. [Thêm position]" / "Chưa có giao dịch nào." |
-| **ERROR** | "Không thể tải chi tiết danh mục." (PFL002_12) + [Thử lại] (PFL002_13) |
-| **NOT_FOUND** | "Không tìm thấy danh mục." (PFL002_12) + [Quay lại] |
+| **LOADING** | "Đang tải..." (PFL002_22) — skeleton KPI + skeleton tabs |
+| **LOADED** | Full content rendered, tab "Tổng quan" active |
+| **EMPTY_TAB** | Tab specific (PFL-002c/d): "Chưa có vị thế đầu tư nào." (PFL002_9) / "Chưa có giao dịch nào." (PFL002_11) |
+| **ERROR** | "Đã xảy ra lỗi khi tải dữ liệu" (PFL002_12) + [Thử lại] (PFL002_13) |
+| **NOT_FOUND** | "Không tìm thấy danh mục" (PFL002_96) + [Quay lại] (PFL002_21) — hiển thị khi `portfolioId` không tồn tại trong registry mock |
+| **MODAL** | PFL-002b (EDIT) — form sửa danh mục |
+| **DELETE_CONFIRMING** | "Xác nhận xóa danh mục" (PFL002_93) + cảnh báo (PFL002_100) |
 | **NOT_PERMITTED** | "Không có quyền truy cập." |
+
+> **Không trùng trạng thái:** `NOT_FOUND` và `ERROR` là hai trạng thái riêng biệt — màn chỉ set
+> `notFound` khi ID không tồn tại, `error` khi tải dữ liệu thất bại. [Thử lại] nạp lại danh mục hiện tại.
 
 ---
 
@@ -380,15 +390,19 @@ stateDiagram-v2
     INITIAL --> LOADING: mount
     LOADING --> LOADED: 4 parallel GETs OK
     LOADING --> ERROR: failure
+    LOADING --> NOT_FOUND: portfolioId không tồn tại
     LOADED --> LOADED: filter/period change
-    LOADED --> MODAL: click Sửa / Thêm Position
-    LOADED --> MODAL: click Thêm Position
+    LOADED --> MODAL: click Sửa
     LOADED --> CONFIRMING: click Xóa
-    CONFIRMING --> LOADED: confirm OK
-    LOADED --> DELETING: confirm OK
-    DELETING --> PFL-001: DELETE OK
+    CONFIRMING --> DELETING: confirm OK
+    DELETING --> PFL-001a: quay lại danh sách
+    LOADED --> PAGE: click tab Vị thế / Giao dịch / Chạy Rebalance
+    PAGE --> PFL-002c: navigateToChild('PFL002C')
+    PAGE --> PFL-002d: navigateToChild('PFL002D')
+    PAGE --> ANL-002a: navigateToChild('ANL002A')
     LOADED --> EMPTY_TAB: tab has no data
     ERROR --> LOADING: retry
+    NOT_FOUND --> LOADING: retry / Quay lại
 ```
 
 **States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
@@ -397,7 +411,10 @@ stateDiagram-v2
 - `LOADED`: PortfolioDetailDTO + PositionDTO[] + TransactionDTO[] + PerformanceMetricsDTO received
 - `EMPTY_TAB`: Tab has no data, contextual empty state
 - `ERROR`: API failure, error banner + Retry
-- `MODAL`: Click Sửa Position → PFL-002b modal open; Click Thêm Position → PFL-002c page open
+- `NOT_FOUND`: `portfolioId` không tồn tại trong registry mock → thông báo + [Quay lại]
+- `MODAL`: Click Sửa → PFL-002b modal open (EDIT)
+- `CONFIRMING` / `DELETING`: Click Xóa → confirm dialog → soft delete (MOCK) → quay lại PFL-001a
+- `PAGE`: Click tab điều hướng (Vị thế / Giao dịch) hoặc [Chạy Rebalance] → chuyển sang màn con
 
 ---
 
@@ -422,31 +439,34 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 39 items, 
 | 7 | kpiTotalReturn | KPI card | Total Return | PerformanceMetricsDTO.totalReturn | ALGO-PFL-002 | UC-PFL-002 | LOADED |
 | 8 | kpiTotalReturnPercent | KPI card | Total Return % | PerformanceMetricsDTO.totalReturnPercent | ALGO-PFL-002 | UC-PFL-002 | LOADED |
 | 9 | tabOverview | tab | Tổng quan | — | — | UC-PFL-002 | LOADED |
-| 10 | tabPositions | tab | Vị thế | — | — | UC-PFL-002 | LOADED |
-| 11 | tabTransactions | tab | Giao dịch | — | — | UC-PFL-002 | LOADED |
+| 10 | tabPositions | tab (→ PFL-002c) | Vị thế → child page | PortfolioDetailDTO.positions | ALGO-PFL-006 | UC-PFL-006 | PAGE |
+| 11 | tabTransactions | tab (→ PFL-002d) | Giao dịch → child page | PortfolioDetailDTO.transactions | — | UC-PFL-002 | PAGE |
 | 12 | tabAllocation | tab | Phân bổ | — | — | UC-PFL-002 | LOADED |
 | 13 | tabPerformance | tab | Hiệu suất | — | — | UC-PFL-002 | LOADED |
 | 14 | periodSelector | select | Kỳ | PerformanceRequest.period | — | UC-PFL-002 | LOADED |
 | 15 | performanceChart | chart line | Portfolio value | PerformanceMetricsDTO (series) | ALGO-PFL-002 | UC-PFL-002 | LOADED |
-| 16 | positionsTable | table | Position list | PositionDTO[] | ALGO-PFL-006 | UC-PFL-006 | LOADED |
-| 17 | positionRow | row | Position row | PositionDTO | ALGO-PFL-006 | UC-PFL-006 | LOADED |
-| 18 | transactionRow | row | Transaction row | TransactionDTO | — | UC-PFL-002 | LOADED |
-| 19 | allocationChart | chart | Allocation chart | AllocationDTO.bySector[] | ALGO-PFL-007 | UC-PFL-002 | LOADED |
-| 20 | allocationTable | table | Allocation table | AllocationDTO.bySector[] | ALGO-PFL-007 | UC-PFL-002 | LOADED |
-| 21 | metricsGrid | KPI grid | Performance KPIs | PerformanceMetricsDTO | ALGO-PFL-002 | UC-PFL-002 | LOADED |
-| 22 | rebalanceBtn | button [PRI] | Rebalance | ANL-002 | UC-PFL-008 | LOADED |
-| 23 | addPositionBtn | button [PRI] | Add Position | UC-PFL-006 | UC-PFL-006 | LOADED |
-| 24 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
-| 25 | emptyStateMsg | display | Empty tab | — | — | EMPTY_TAB |
-| 26 | errorState | banner | API error | — | — | UC-PFL-002 | ERROR |
+| 16 | allocationChart | chart | Allocation chart | AllocationDTO.bySector[] | ALGO-PFL-007 | UC-PFL-002 | LOADED |
+| 17 | allocationTable | table | Allocation table | AllocationDTO.bySector[] | ALGO-PFL-007 | UC-PFL-002 | LOADED |
+| 18 | metricsGrid | KPI grid | Performance KPIs | PerformanceMetricsDTO | ALGO-PFL-002 | UC-PFL-002 | LOADED |
+| 19 | rebalanceBtn | button [PRI] | Rebalance → ANL-002a | ANL-002 | UC-PFL-008 | PAGE |
+| 20 | recentActivityList | list | Hoạt động gần đây | TransactionDTO[] | — | UC-PFL-002 | LOADED |
+| 21 | deleteConfirmModal | dialog | Xác nhận xóa | PortfolioDetailDTO.status | — | UC-PFL-005 | CONFIRMING |
+| 22 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
+| 23 | emptyStateMsg | display | Empty tab | — | — | EMPTY_TAB |
+| 24 | errorState | banner | API error | — | — | UC-PFL-002 | ERROR |
+| 25 | notFoundState | empty | Danh mục không tồn tại | — | — | UC-PFL-002 | NOT_FOUND |
 
-**Total: 26 items. Status: PASS (≥10).**
+**Total: 25 items. Status: PASS (≥10).**
+
+> **Slot thuộc màn con:** `positionsTable`, `positionRow`, `addPositionBtn`, `closePositionBtn`
+> (PFL-002c) và `transactionsTable`, `transactionRow`, `transactionFilter` (PFL-002d) được trace
+> trong SPEC của màn con tương ứng — PFL-002a chỉ giữ trigger điều hướng.
 
 ---
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 26 rows
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 25 rows
 - [x] §36A DTO Field column filled — All rows map to DTO or —
 - [x] §36A Use Case column filled — UC-PFL-002/003/005/006/007/008
 - [x] §4 SDL Pattern Decision (SDL-A / T2 + FB-02) — §4.1
@@ -455,9 +475,9 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 39 items, 
 - [x] §4 Slot Sheet — §4.4
 - [x] §4 Binding Sheet — §4.5
 - [x] TypeScript DTO interfaces present — §7.1 / §7.2 / §7.3
-- [x] State Machine present (≥3 states) — §9: 8 states
+- [x] State Machine present (≥3 states) — §9: 9 states (INITIAL/LOADING/LOADED/ERROR/NOT_FOUND/MODAL/CONFIRMING/DELETING/PAGE)
 - [x] §36D Damodaran / Regulatory BC Mapping — §12
-- [x] I18N keys ≥15 with screen prefix — §13: 93 keys `PFL002_N`
+- [x] I18N keys ≥15 with screen prefix — §13: 101 keys `PFL002_N` (runtime `PFL002A_N`), vi/en parity 101/101
 - [x] §14 Links (hierarchy + cross-link + context contract) — §14
 - [x] §11 checklist itself present — This section
 
@@ -486,9 +506,18 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 39 items, 
 
 ## §13 I18N keys
 
+> **Namespace:** SPEC dùng prefix `PFL002_N` (chuẩn validator `.claude/skills/uk-design/scripts/validate_spec_structure.py`
+> yêu cầu `[A-Z]{2,4}\d{3}_`). Runtime prototype dùng prefix `PFL002A_N` theo canonical registry
+> (`domain/design.md` §6.3 + `i18n/vi.json` + `i18n/en.json`). **Mapping 1–1 theo số thứ tự:**
+> `PFL002_N` (SPEC) ⇄ `PFL002A_N` (runtime) — cùng giá trị, cùng ngữ nghĩa.
+>
+> **Parity:** vi/en = 101/101, không key trùng. Giá trị dưới đây lấy trực tiếp từ runtime
+> `src/views/pfl/002/a/pfl002.vm.ts`.
+
 ```json
 {
   "PFL002_1": "Chi tiết danh mục đầu tư",
+  "PFL002_CTX": "Mã danh mục",
   "PFL002_2": "Tổng giá trị tài sản ròng",
   "PFL002_3": "Lãi/Lỗ",
   "PFL002_4": "Tổng lợi nhuận",
@@ -500,27 +529,27 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 39 items, 
   "PFL002_10": "Thêm vị thế đầu tư",
   "PFL002_11": "Chưa có giao dịch nào",
   "PFL002_12": "Đã xảy ra lỗi khi tải dữ liệu",
-  "PFL002_13": "Tổng giá trị tài sản ròng",
-  "PFL002_14": "Lãi/Lỗ",
-  "PFL002_15": "Tổng lợi nhuận",
-  "PFL002_16": "% Lợi nhuận",
-  "PFL002_17": "Sửa",
-  "PFL002_18": "Xóa",
-  "PFL002_19": "Thêm vị thế đầu tư",
-  "PFL002_20": "Chưa có vị thế đầu tư nào",
+  "PFL002_13": "Thử lại",
+  "PFL002_14": "Tổng quan",
+  "PFL002_15": "Vị thế đầu tư",
+  "PFL002_16": "Giao dịch",
+  "PFL002_17": "Phân bổ tài sản",
+  "PFL002_18": "Số lượng",
+  "PFL002_19": "Giá mua trung bình",
+  "PFL002_20": "Tổng giá trị",
   "PFL002_21": "Quay lại",
   "PFL002_22": "Đang tải...",
   "PFL002_23": "Tên danh mục",
-  "PFL002_24": "Lãi/Lỗ",
-  "PFL002_25": "Vị thế đầu tư",
-  "PFL002_26": "Giao dịch",
-  "PFL002_27": "Phân bổ tài sản",
-  "PFL002_28": "Số lượng",
-  "PFL002_29": "Giá mua trung bình",
-  "PFL002_30": "Tổng giá trị",
-  "PFL002_31": "Hành động",
-  "PFL002_32": "Tên chứng khoán",
-  "PFL002_33": "Biến động",
+  "PFL002_24": "Hiệu suất (12 tháng)",
+  "PFL002_25": "Lợi nhuận YTD",
+  "PFL002_26": "Số vị thế",
+  "PFL002_27": "Chưa thực hiện",
+  "PFL002_28": "Portfolio",
+  "PFL002_29": "Benchmark",
+  "PFL002_30": "YTD",
+  "PFL002_31": "Lợi nhuận 1N",
+  "PFL002_32": "Biến động",
+  "PFL002_33": "Hoạt động gần đây",
   "PFL002_34": "Xem tất cả",
   "PFL002_35": "Ngày giao dịch",
   "PFL002_36": "Loại",
@@ -535,8 +564,8 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 39 items, 
   "PFL002_45": "Lãi/Lỗ chưa thực hiện",
   "PFL002_46": "Day %",
   "PFL002_47": "Hành động",
-  "PFL002_48": "Tên chứng khoán",
-  "PFL002_49": "Giá trị",
+  "PFL002_48": "Tiền mặt / Cash",
+  "PFL002_49": "Tổng cộng",
   "PFL002_50": "Xuất Excel",
   "PFL002_51": "Tất cả",
   "PFL002_52": "Cổ tức",
@@ -560,12 +589,12 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 39 items, 
   "PFL002_70": "Nguồn → Đích",
   "PFL002_71": "Tổng giao dịch",
   "PFL002_72": "Net",
-  "PFL002_73": "Danh mục chính",
-  "PFL002_74": "Đơn vị",
-  "PFL002_75": "tỷ",
-  "PFL002_76": "triệu",
-  "PFL002_77": "Mua",
-  "PFL002_78": "Bán",
+  "PFL002_73": "Phí ước tính",
+  "PFL002_74": "Danh mục chính",
+  "PFL002_75": "Đơn vị",
+  "PFL002_76": "Tỷ",
+  "PFL002_77": "triệu",
+  "PFL002_78": "nghìn",
   "PFL002_79": "Mua",
   "PFL002_80": "Bán",
   "PFL002_81": "1 tuần",
@@ -580,11 +609,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 39 items, 
   "PFL002_90": "Sharpe",
   "PFL002_91": "Sụt giảm tối đa",
   "PFL002_92": "Hiệu suất",
-  "PFL002_93": "Biến động"
+  "PFL002_93": "Xác nhận xóa danh mục",
+  "PFL002_94": "không?",
+  "PFL002_95": "Bạn có chắc muốn xóa danh mục",
+  "PFL002_96": "Không tìm thấy danh mục",
+  "PFL002_97": "Đã cập nhật danh mục",
+  "PFL002_98": "Đã ngừng hoạt động danh mục",
+  "PFL002_99": "Đã xuất Excel",
+  "PFL002_100": "Danh mục sẽ chuyển sang trạng thái ngừng hoạt động",
 }
 ```
 
-**§13 total: 93 keys. Format: `PFL002_N`. vi/en parity: OK. Status: PASS.**
+**§13 total: 101 keys. Format: `PFL002_N` (runtime `PFL002A_N`). vi/en parity: OK (101/101). Status: PASS.**
+
+> **Ghi chú phạm vi:** các key dùng cho bảng vị thế / bảng giao dịch (`PFL002_8`, `_9`, `_10`, `_11`,
+> `_18`, `_19`, `_20`, `_35`–`_41`, `_42`, `_43`, `_45`, `_46`, `_47`, `_48`, `_52`, `_53`,
+> `_54`, `_55`, `_56`, `_57`) là từ vựng dùng chung cho màn con PFL-002c / PFL-002d và cho báo cáo
+> xuất Excel của PFL-002a; PFL-002a không render bảng vị thế/giao dịch inline.
 
 ---
 
@@ -604,30 +645,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 39 items, 
 
 | Target Screen | Link Type | Context Contract |
 |---------------|-----------|------------------|
-| PFL-001a | Parent (hierarchy) | inherits: companyId, periodId; requiredParams: portfolioId; restoreOnBack: true |
+| PFL-001a | Parent (hierarchy) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
 | PFL-002b | Cross-link (modal) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
-| PFL-002c | Cross-link (page) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
-| PFL-002d | Cross-link (page) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
-| ANL-002 | Cross-link (rebalance) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+| PFL-002c | Child page (tab "Vị thế") | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+| PFL-002d | Child page (tab "Giao dịch") | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+| ANL-002a | Cross-link (rebalance) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
 
 ### 14.2 Acceptance Criteria
 
 #### AC-1: Load portfolio detail
 
 ```
-Given: User click portfolio row on PFL-001
+Given: User click portfolio row on PFL-001a
 When:  GET /api/portfolios/:id succeeds
-Then:  KPI strip + 5 tabs display with data
+Then:  KPI strip + tab bar (5 tabs) display with data
 And:   Tab "Tổng quan" active by default
+And:   portfolioId lấy từ query string
 ```
 
 #### AC-2: Tab switch
 
 ```
-Given: User click tab "Vị thế"
+Given: User click tab "Phân bổ" (inline tab)
 When:  Tab switch
-Then:  Positions table displays, tab "Vị thế" active
+Then:  Allocation panel displays, tab "Phân bổ" active
 And:   Tab "Tổng quan" data cached
+
+Given: User click tab "Vị thế đầu tư" hoặc "Giao dịch"
+When:  Tab click
+Then:  Điều hướng sang PFL-002c / PFL-002d kèm portfolioId (không render panel rỗng)
 ```
 
 #### AC-3: Period change
@@ -642,19 +688,19 @@ And:   Metric cards update to 1Y period
 #### AC-4: Edit portfolio
 
 ```
-Given: User click [Sửa] on PFL-002
+Given: User click [Sửa] on PFL-002a
 When:  PFL-002b modal opens
 Then:  Form pre-filled with current portfolio data
-And:   Submit valid → LOADED + toast "Đã cập nhật"
+And:   Submit valid → LOADED + tên/trạng thái mới hiển thị trên header + toast "Đã cập nhật danh mục"
 ```
 
 #### AC-5: Delete portfolio
 
 ```
-Given: User click [Xóa] on PFL-002
+Given: User click [Xóa] on PFL-002a
 When:  Confirm dialog → confirm
-Then:  DELETE /api/portfolios/:id succeeds
-And:   Navigate to PFL-001
+Then:  MOCK: danh mục chuyển status = INACTIVE (API DELETE chưa có)
+And:   Navigate to PFL-001a + toast "Đã ngừng hoạt động danh mục"
 ```
 
 #### AC-6: Error handling
@@ -664,11 +710,25 @@ Given: API call failed
 When:  State = ERROR
 Then:  Error banner + [Thử lại]
 And:   Click [Thử lại] → LOADING → LOADED/ERROR
+
+Given: portfolioId không tồn tại trong registry mock
+When:  State = NOT_FOUND
+Then:  "Không tìm thấy danh mục" + [Quay lại] (không rơi vào ERROR)
 ```
 
-#### AC-7: No orphan UI
+#### AC-7: Export
+
+```
+Given: User click [Xuất Excel]
+When:  Export runs
+Then:  File .xls tải về gồm tổng quan + danh sách vị thế + danh sách giao dịch
+And:   Toast "Đã xuất Excel"
+```
+
+#### AC-8: No orphan UI
 
 ```
 Given: Mọi screen item trong SPEC
 Then:  Mỗi item trace được → DTO field → ALGO → Use Case → State → Interaction
+And:   Không có control không hành vi (nút giả, panel rỗng)
 ```

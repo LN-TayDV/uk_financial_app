@@ -762,3 +762,44 @@
     gap: 6px;
     justify-content: center;
 }
+
+/* Z-CMD: back navigation (SPEC §4.4 navBackBtn) */
+.pfl001__back {
+    background: none;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #374151;
+    cursor: pointer;
+}
+
+.pfl001__back:hover {
+    background: #f3f4f6;
+}
+
+/* Z-CMD: destructive bulk action (SPEC §4.4 deleteBtn — enabled only when rows selected) */
+.pfl001__btn--danger {
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+.pfl001__btn--danger:hover:not(:disabled) {
+    background: #fef2f2;
+}
+
+.pfl001__btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pfl001__btn:disabled:hover {
+    background: #fff;
+}
+
+/* Selection column (SPEC §4.4 colSelect) */
+.pfl001__table input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}

@@ -7,6 +7,7 @@
             <!-- Z-CMD: Action Toolbar -->
             <div class="pfl001__toolbar">
                 <div class="pfl001__toolbar-left">
+                    <button class="pfl001__back" type="button" @click="goBack()">← {{ t('PFL001_102') }}</button>
                     <strong>{{ t('PFL001_1') }}</strong>
                     <span aria-hidden="true">|</span>
                     <span>{{ t('PFL001_18') }}: {{ totalFilteredCount }}</span>
@@ -20,31 +21,26 @@
                         {{ t('PFL001_3') }}
                     </button>
                     <button
+                        class="pfl001__btn pfl001__btn--danger"
+                        type="button"
+                        :disabled="selectedCount === 0"
+                        :title="t('PFL001_103')"
+                        @click="confirmBulkDelete"
+                    >
+                        {{ t('PFL001_103') }} ({{ selectedCount }})
+                    </button>
+                    <button
                         class="pfl001__btn"
                         type="button"
                         @click="exportExcel"
                     >
                         {{ t('PFL001_2') }}
                     </button>
-                    <button
-                        class="pfl001__btn"
-                        type="button"
-                        @click="refreshData"
-                    >
-                        {{ t('PFL001_4') }}
-                    </button>
-                    <button
-                        class="pfl001__btn"
-                        type="button"
-                        @click="onBulkAction"
-                    >
-                        {{ t('PFL001_53') }}
-                    </button>
                 </div>
             </div>
 
             <!-- Z-SUB: KPI Strip -->
-            <section aria-live="polite" class="kpi-strip" role="region">
+            <section aria-live="polite" class="kpi-strip" role="region" :aria-label="t('PFL001_ARIA_KPI')">
                 <div class="kpi-card">
                     <div class="kpi-card__label">{{ t('PFL001_10') }}</div>
                     <div class="kpi-card__value">{{ formatAUM(summary.totalAUM) }}</div>
@@ -71,18 +67,18 @@
             </section>
 
             <!-- Z-AUX: Filter Toolbar -->
-            <div class="pfl001__filters" role="search">
+            <div class="pfl001__filters" role="search" :aria-label="t('PFL001_ARIA_SEARCH')">
                 <div class="pfl001__filter pfl001__search">
                     <input
                         v-model="searchQuery"
                         :placeholder="t('PFL001_27')"
                         type="search"
-                        aria-label="Tìm kiếm danh mục"
+                        :aria-label="t('PFL001_26')"
                     />
                 </div>
                 <div class="pfl001__filter">
                     <label for="pfl001-status">{{ t('PFL001_28') }}</label>
-                    <select id="pfl001-status" v-model="statusFilter">
+                    <select id="pfl001-status" v-model="statusFilter" :aria-label="t('PFL001_ARIA_F_STATUS')">
                         <option value="">{{ t('PFL001_29') }}</option>
                         <option value="ACTIVE">{{ t('PFL001_30') }}</option>
                         <option value="INACTIVE">{{ t('PFL001_31') }}</option>
@@ -90,12 +86,13 @@
                 </div>
                 <div class="pfl001__filter">
                     <label for="pfl001-currency">{{ t('PFL001_61') }}</label>
-                    <select id="pfl001-currency" v-model="currencyFilter">
+                    <select id="pfl001-currency" v-model="currencyFilter" :aria-label="t('PFL001_ARIA_F_CURRENCY')">
                         <option value="">{{ t('PFL001_62') }}</option>
                         <option value="VND">{{ t('PFL001_63') }}</option>
                         <option value="USD">{{ t('PFL001_64') }}</option>
                     </select>
                 </div>
+                <button class="pfl001__btn" type="button" @click="refreshData">{{ t('PFL001_4') }}</button>
             </div>
 
             <!-- Z-WORK: Main Data Table -->
@@ -117,10 +114,18 @@
                 </div>
 
                 <!-- Data Table -->
-                <div v-else class="pfl001__table-wrap" role="region" aria-label="Danh sách danh mục">
+                <div v-else class="pfl001__table-wrap" role="region" :aria-label="t('PFL001_ARIA_TABLE')">
                     <table class="pfl001__table" role="grid">
                         <thead>
                             <tr>
+                                <th class="cell-center" scope="col">
+                                    <input
+                                        type="checkbox"
+                                        :checked="allPageSelected"
+                                        :aria-label="t('PFL001_ARIA_SELECT_ALL')"
+                                        @change="toggleSelectAll(pageIds)"
+                                    />
+                                </th>
                                 <th scope="col">{{ t('PFL001_40') }}</th>
                                 <th class="cell-right" scope="col">{{ t('PFL001_41') }}</th>
                                 <th class="cell-right" scope="col">{{ t('PFL001_42') }}</th>
@@ -128,15 +133,24 @@
                                 <th class="cell-right" scope="col">{{ t('PFL001_44') }}</th>
                                 <th class="cell-right" scope="col">{{ t('PFL001_45') }}</th>
                                 <th class="cell-center" scope="col">{{ t('PFL001_46') }}</th>
-                                <th class="cell-center" scope="col">{{ t('PFL001_41') }}</th>
+                                <th class="cell-center" scope="col">{{ t('PFL001_47') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr
                                 v-for="p in paginatedPortfolios"
                                 :key="p.id"
+                                :class="{ 'is-selected': isSelected(p.id) }"
                                 @click="openPortfolioDetail(p.id)"
                             >
+                                <td class="cell-center" @click.stop>
+                                    <input
+                                        type="checkbox"
+                                        :checked="isSelected(p.id)"
+                                        :aria-label="t('PFL001_110')"
+                                        @change="toggleSelect(p.id)"
+                                    />
+                                </td>
                                 <td><strong class="symbol">{{ p.name }}</strong></td>
                                 <td class="cell-right">{{ formatCurrency(p.value) }}</td>
                                 <td :class="p.pl >= 0 ? 'gain--positive' : 'gain--negative'" class="cell-right">
@@ -178,7 +192,7 @@
                                 </td>
                             </tr>
                             <tr v-if="paginatedPortfolios.length === 0">
-                                <td colspan="7" class="pfl001__empty">
+                                <td colspan="9" class="pfl001__empty">
                                     {{ t('PFL001_67') }}
                                     <button class="btn btn--primary btn--sm" @click="openCreatePortfolioModal">
                                         {{ t('PFL001_68') }}
@@ -199,18 +213,29 @@
                 </div>
             </div>
 
-            <!-- Delete Confirm Modal -->
+            <!-- Delete Confirm Modal (1 dòng hoặc hàng loạt) -->
             <div :class="{ active: showDeleteModal }" class="modal-overlay modal--danger"
+                 role="dialog" aria-modal="true" :aria-label="t('PFL001_ARIA_MODAL_DELETE')"
                  @click.self="closeDeleteModal">
                 <div class="modal">
                     <div class="modal__header">
-                        <h2 class="modal__title">{{ t('PFL001_92') }}</h2>
+                        <h2 class="modal__title">
+                            {{ deleteMode === 'bulk' ? t('PFL001_107') : t('PFL001_92') }}
+                        </h2>
                         <button class="modal__close" @click="closeDeleteModal">&times;</button>
                     </div>
                     <div class="modal__body">
-                        <p>{{ t('PFL001_93') }} <strong>{{ deleteTarget && deleteTarget.name }}</strong>
-                            {{ t('PFL001_94') }}</p>
-                        <p class="modal-warning">{{ t('PFL001_95') }}</p>
+                        <p v-if="deleteMode === 'bulk'">
+                            {{ t('PFL001_105') }}: <strong>{{ deleteTargets.length }}</strong>
+                            — {{ t('PFL001_93') }} {{ t('PFL001_94') }}
+                        </p>
+                        <p v-else>
+                            {{ t('PFL001_93') }} <strong>{{ deleteTarget && deleteTarget.name }}</strong>
+                            {{ t('PFL001_94') }}
+                        </p>
+                        <p class="modal-warning">
+                            {{ deleteMode === 'bulk' ? t('PFL001_108') : t('PFL001_95') }}
+                        </p>
                     </div>
                     <div class="modal__footer">
                         <button class="btn btn--outline" @click="closeDeleteModal">{{ t('PFL001_81') }}</button>
@@ -223,7 +248,7 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, ref, watch} from 'vue'
+import {computed, watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useNavigationContext} from '@/composables/useNavigationContext'
 import {useModalHost} from '@/composables/useModalHost'
@@ -231,35 +256,50 @@ import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import Pfl002bModal from '@/views/pfl/002/b/index.vue'
 import './pfl001.style.css'
 import {
+    addPortfolio,
+    allPageSelected,
     closeDeleteModal,
+    confirmBulkDelete,
     confirmDelete,
+    currencyFilter,
     deletePortfolio,
     deleteTarget,
+    deleteTargets,
+    deleteMode,
+    error,
     exportExcel,
     formatAUM,
     formatAllocation,
     formatCurrency,
     formatPercent,
     getPortfolioSummary,
+    isSelected,
     loading,
-    error,
+    pageIds,
+    paginatedPortfolios,
+    refreshData,
+    retryLoad,
+    searchQuery,
+    selectedCount,
     showDeleteModal,
     showToast,
+    statusFilter,
     t,
     toast,
-    currentPage,
+    toggleSelect,
+    toggleSelectAll,
+    totalFilteredCount,
     totalPages,
-    paginatedPortfolios,
+    currentPage,
     nextPage,
     prevPage,
     goToPage,
-    refreshData,
-    retryLoad,
-    totalFilteredCount
+    updatePortfolioRow
 } from './pfl001.vm'
+import type {PortfolioMutation} from './pfl001.vm'
 
 const route = useRoute()
-const {navigateToChild, updateCurrentParams} = useNavigationContext()
+const {navigateToChild, goBack, updateCurrentParams} = useNavigationContext()
 const modalHost = useModalHost()
 
 // Khôi phục filter từ query khi quay lại từ màn con (giữ trạng thái của màn cha).
@@ -272,11 +312,6 @@ watch(
     },
     {immediate: true},
 )
-
-// State
-const searchQuery = ref('')
-const statusFilter = ref('')
-const currencyFilter = ref('')
 
 // Computed
 const summary = computed(() => getPortfolioSummary())
@@ -294,17 +329,14 @@ function deletePortfolioAction() {
     deletePortfolio()
 }
 
-function onBulkAction(): void {
-    showToast('Chức năng thao tác hàng loạt sẽ được triển khai.', 'success')
-}
-
 async function openCreatePortfolioModal() {
     try {
         await modalHost.openModal(
             Pfl002bModal,
             {mode: 'CREATE'},
             {
-                saved: () => {
+                saved: (portfolio: PortfolioMutation) => {
+                    addPortfolio(portfolio)
                     showToast(t('PFL001_98'), 'success')
                 },
                 close: () => {
@@ -313,8 +345,8 @@ async function openCreatePortfolioModal() {
             },
             'createPortfolio'
         )
-    } catch (error) {
-        console.error('Failed to open create portfolio modal:', error)
+    } catch (err) {
+        console.error('Failed to open create portfolio modal:', err)
     }
 }
 
@@ -324,7 +356,8 @@ async function openEditPortfolioModal(portfolio: { id: string; name: string }) {
             Pfl002bModal,
             {mode: 'EDIT', portfolioId: portfolio.id},
             {
-                saved: () => {
+                saved: (updated: PortfolioMutation) => {
+                    updatePortfolioRow(portfolio.id, updated)
                     showToast(t('PFL001_97'), 'success')
                 },
                 close: () => {
@@ -333,8 +366,8 @@ async function openEditPortfolioModal(portfolio: { id: string; name: string }) {
             },
             'editPortfolio'
         )
-    } catch (error) {
-        console.error('Failed to open edit portfolio modal:', error)
+    } catch (err) {
+        console.error('Failed to open edit portfolio modal:', err)
     }
 }
 
@@ -350,10 +383,19 @@ defineExpose({
     totalPages,
     paginatedPortfolios,
     totalFilteredCount,
+    selectedCount,
+    allPageSelected,
+    pageIds,
     showDeleteModal,
     deleteTarget,
+    deleteTargets,
     closeDeleteModal,
     deletePortfolio: deletePortfolioAction,
+    confirmDelete,
+    confirmBulkDelete,
+    toggleSelect,
+    toggleSelectAll,
+    isSelected,
     exportExcel,
     openPortfolioDetail,
     showToast,

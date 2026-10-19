@@ -71,8 +71,8 @@
 | 32 | ORD\001 | a | ORD/001/a/SPEC.md | **FAIL** | **SPEC_REVIEWED** | P3 | Needs § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts |
 | 32 | ORD\002 | a,b | ORD/002/a/SPEC.md | **FAIL** | **SPEC_REVIEWED** | P3 | Needs § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts |
 | 33 | ORD\002 | b | ORD/002/b/SPEC.md | **FAIL** | **SPEC_REVIEWED** | P3 | Needs § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts |
-| 34 | PFL\001 | a | PFL/001/a/SPEC.md | **PASS** | **PROTOTYPE_IMPLEMENTED** | P3 | Validator 7/7 PASS. Implementation: per-row Edit/Delete buttons added (SPEC §6: edit→PFL-002b modal, delete→confirm). CSS added for row actions. |
-| 34 | PFL\002 | a | PFL/002/a/SPEC.md | **PASS** | **PROTOTYPE_IMPLEMENTED** | P3 | Validator 7/7 PASS. Implementation: Positions/Transactions tabs now navigate to PFL-002c/d pages (per mandate: positions/transactions are pages, not modals). Position row click → navigate to PFL-002e position detail. Add position → opens on PFL-002c page. |
+| 34 | PFL\001 | a | PFL/001/a/SPEC.md | **PASS** | **INTERACTION_VERIFIED** | P3 | Validator 7/7 PASS. SPEC viết lại §4.2-4.5/§6/§7.2/§10 (30 dòng traceability)/§11/§13 (98 key). VM: fix bug `_mockData` không reactive → `ref<Portfolio[]>` + `INITIAL_MOCK_DATA` + `resetMockData()` (bảng/KPI trước đây không refresh sau create/edit/delete); `deleteMode` (single/bulk) cho tiêu đề + cảnh báo modal; export `.xls` thật; filter reset về trang 1. index.vue: back, create/edit modal, bulk delete, bảng 9 cột, empty colspan 9. i18n registry 98 key vi/en + bundle HTML mock sync. Tests: pfl001.test.ts + pfl001.component.test.ts (43 test). Evidence: vue-tsc 0 lỗi, vitest 554/554, vite build OK. |
+| 34 | PFL\002 | a | PFL/002/a/SPEC.md | **PASS** | **INTERACTION_VERIFIED** | P3 | Validator 7/7 PASS. SPEC viết lại 14-section (§1, §3.2 route `/view/pfl/002/a?portfolioId=` + context contract, §4.2 zone allocation 3 tab inline + 2 tab điều hướng, §4.4 slot dedupe + ownership PFL-002c/d, §8-§9 state machine 9 state, §10 traceability 25 dòng, §13 101 key sinh từ runtime + note mapping `PFL002_N ⇄ PFL002A_N`, §14 + AC-1..AC-8). VM: bỏ dead code; tách NOT_FOUND ≠ ERROR; `retry()`; `exportExcel` tải `.xls` thật + toast PFL002A_99; delete = soft delete (INACTIVE) + toast PFL002A_98; thêm PFL002A_97/100; en bổ sung PFL002A_96. index.vue: bỏ local `activeTab` + 2 panel unreachable, tab → navigate PFL002C/D, rebalance → ANL002A + portfolioId, edit modal áp dụng name/status, delete → soft delete + goBack. Tests: pfl002.test.ts + pfl002a.component.test.ts. |
 | 35 | PFL\002 | b | PFL/002/b/SPEC.md | **PASS** | **PROTOTYPE_IMPLEMENTED** | P3 | Validator 7/7 PASS. VM dead code removed: empty setLang, unused openModal. |
 | 35 | PFL\002 | c | PFL/002/c/SPEC.md | **PASS** | **PROTOTYPE_IMPLEMENTED** | P3 | Validator 7/7 PASS. Type changed from Tab to Page. Child: PFL-002e. Row click navigates to PFL-002e (was detail panel). Detail panel removed, row actions added (Edit/Delete). |
 | 35 | PFL\002 | d | PFL/002/d/SPEC.md | **PASS** | **PROTOTYPE_IMPLEMENTED** | P3 | Validator 7/7 PASS. Type changed from Tab to Page. Child: PFL-002f. Row click navigates to PFL-002f (was detail panel). Detail panel removed. |
@@ -177,6 +177,13 @@
 | 2026-10-19 | PFL-CLOSE-03 | DOMAIN_GAP: SPEC §10/§14 reference ./domain/design.md and ./entity/design.md for PFL-002e/f, but only SPEC.md exists in PFL/002/e and PFL/002/f directories. Not creating placeholder/domain documents. |
 | 2026-10-19 | PFL-CLOSE-04 | Component mount tests added: pfl002e.component.test.ts (3 tests), pfl002f.component.test.ts (4 tests). Mount OK, loaded/empty/error render, no raw key, DEPOSIT/WITHDRAW no-symbol renders '—', back button wired, non-existent ID does not stick on loading. vitest.config.ts: added @vitejs/plugin-vue (in scope, devDependency existed) to enable .vue transform. |
 | 2026-10-19 | PFL-CLOSE-05 | Chốt: CODE_VERIFIED (type-check 0 PFL errors), TEST_VERIFIED (38/38 PFL tests pass), RUNTIME_VERIFIED via component mount render (no production server/build run). BLOCKED_EXTERNAL_SCOPE: §13 validator. DOMAIN_GAP: missing domain/entity design references. No commit. |
+| 2026-10-19 | T11-SLICE-01 | Lát T11 (SỬA SẢN PHẨM → KIỂM CHỨNG → CẬP NHẬT TIẾN ĐỘ) trên **PFL-001A → PFL-002A**: SPEC đồng bộ 14-section, i18n registry + HTML mock sync, Vue VM/index/CSS sửa theo SPEC, test unit + component mới. Trạng thái mục 34 (PFL-001a) và mục 34 (PFL-002a) nâng lên `INTERACTION_VERIFIED`. |
+| 2026-10-19 | PFL-001a | SPEC §4.2-4.5/§6/§7.2/§10/§11/§13 hoàn chỉnh (30 traceability items, 98 key). VM: fix bug thật `_mockData` là array thường → `ref<Portfolio[]>` + `INITIAL_MOCK_DATA` + `resetMockData()`; thêm `deleteMode` ('single'\|'bulk'); export `.xls` thật; filter reset trang 1. index.vue: back, create/edit modal, bulk delete, bảng 9 cột, empty colspan 9. i18n: registry `.claude/screens/PFL/001/a/i18n/{vi,en}.json` (98 key) + bundle nhúng `pfl-001.html` (thêm cột "Lệnh chờ"/"Cấp phân thinh", remap key cũ 34/70-77/90/91, bổ sung dấu tiếng Việt cho fallback text). Validator 7/7 PASS. |
+| 2026-10-19 | PFL-002a | SPEC viết lại 14-section: §1, §3.2 (route `/view/pfl/002/a?portfolioId=`, context contract, navigation table PFL002C/PFL002D/ANL002A), §4.2 (3 tab inline + 2 tab điều hướng), §4.3 wireframe, §4.4 slot sheet (dedupe + ownership PFL-002c/d), §4.5 binding, §6 actions, §7.2, §8 states (NOT_FOUND PFL002A_96, DELETE_CONFIRMING, MODAL), §9 state machine 9 state, §10 traceability 25 dòng, §11 checklist, §13 101 key sinh từ runtime + mapping note, §14 + AC-1..AC-8. VM: bỏ dead code (uiError, runRebalance, edit/add-position modal state); NOT_FOUND ≠ ERROR; `retry(portfolioId)`; `exportExcel` tải `.xls` thật (escapeHtml + transactionTypeLabel) + toast PFL002A_99; delete = soft delete INACTIVE + toast PFL002A_98; thêm PFL002A_97/100 (vi+en), en bổ sung PFL002A_96. index.vue: bỏ local `activeTab` + 2 panel unreachable, tab → navigate PFL002C/D, rebalance → ANL002A + portfolioId, edit modal áp dụng name/status, delete → soft delete + goBack, retry(portfolioId). Validator 7/7 PASS. |
+| 2026-10-19 | T11-VERIFY | Evidence lát: `npx vue-tsc --noEmit` → **0 lỗi** (toàn prototype); `npx vitest run` → **36 files / 554 tests pass**; `npx vite build` → built in 3.36s (exit 0); `validate_spec_structure.py` → 7/7 PASS cho `PFL/001/a/SPEC.md` và `PFL/002/a/SPEC.md`. |
+| 2026-10-19 | T11-FIX-01 | Fix 5 test file lỗi có sẵn ngoài lát: `apa002.test.ts`, `apa003.test.ts`, `apa101.test.ts`, `apa102.test.ts`, `cas003.test.ts` — mock `@/composables/useLanguage` chỉ export `currentLang` nhưng test gọi `setLanguage` → "No setLanguage export is defined on the mock". Đã bổ sung `setLanguage` mutable vào mock (theo pattern `cas101.a.test.ts`) → full suite xanh 554/554. |
+| 2026-10-19 | T11-GAP-01 | **DOMAIN_GAP**: `/view/anl/002/a` (ANL-002a) chưa đọc `portfolioId` từ context → cross-link "Phân bổ lại" từ PFL-002a truyền `portfolioId` nhưng màn hình đích chưa dùng. Đã ghi trong `PFL/002/a/SPEC.md` §3.2. Xử lý ở lát ANL. |
+| 2026-10-19 | T11-GAP-02 | **i18n namespace drift**: runtime PFL-002b/c/d dùng `PFL002B_/PFL002C_/PFL002D_` trong khi SPEC §13 các màn này vẫn khai báo `PFL002_N` → SPEC lệch runtime. Đồng bộ ở lát PFL-002b/c/d (PFL-002a đã có note mapping `PFL002_N ⇄ PFL002A_N`). |
 
 ---
 
@@ -230,10 +237,20 @@ The following domains still need SPEC restructuring to pass validator:
 ### Blocker
 - None currently — all previously blocking issues resolved
 
+### Open Gaps (T11 — xử lý ở lát sau)
+
+| # | Gap | Màn hình | Trạng thái |
+|---|-----|----------|-----------|
+| 1 | ANL-002a chưa đọc `portfolioId` (cross-link "Phân bổ lại" từ PFL-002a) | ANL/002/a | DOMAIN_GAP — đã ghi trong `PFL/002/a/SPEC.md` §3.2 |
+| 2 | SPEC §13 khai báo `PFL002_N` còn runtime dùng `PFL002B_/PFL002C_/PFL002D_` | PFL/002/b, c, d | Chờ lát PFL-002b/c/d |
+| 3 | Validator §13 regex `[A-Z]{2,4}\d{3}_` từ chối `PFL002E_/PFL002F_` | PFL/002/e, f | BLOCKED_EXTERNAL_SCOPE (validator nằm ngoài `.claude/screens`) |
+| 4 | Thiếu `domain/design.md` + `entity/design.md` | PFL/002/e, f | DOMAIN_GAP (không tạo placeholder) |
+
 ---
 
 ## Next Actions (for remaining 42 SPECs)
 
+0. **T11 lát kế tiếp**: PFL-002b → PFL-002c → PFL-002d (đồng bộ SPEC §13 với runtime namespace `PFL002B_/C_/D_`, xác minh context contract PFL002A → PFL002C/D, bổ sung test)
 1. Run validator on each failing SPEC to confirm specific errors
 2. Apply the 11-step fix pattern systematically (prioritize by domain: FRM → GOV → ORD → PFL → SEC → SET → SYS → TAX → TSX → UID)
 3. Validate each after fix
