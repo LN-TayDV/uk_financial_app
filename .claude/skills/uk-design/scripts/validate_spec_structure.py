@@ -179,16 +179,23 @@ class SpecValidator:
         
         section_content = '\n'.join(self.lines[start-1:end-1])
         
-        # Extract screen ID from file path (e.g., CAS/002/a/SPEC.md -> CAS002)
-        screen_id_match = re.search(r'([A-Z]{2,4})[\\/](\d{3})', str(self.spec_path))
+        # Extract screen ID from file path (e.g., PFL/002/e/SPEC.md -> PFL002E)
+        # Pattern: /([A-Z]{2,4})/(\d{3})/([a-z])/SPEC.md
+        screen_id_match = re.search(r'([A-Z]{2,4})[\\/](\d{3})[\\/]([a-z])[\\/]SPEC\.md', str(self.spec_path))
         if not screen_id_match:
-            self.warnings.append(f"§13: Could not extract screen ID from path {self.spec_path}")
-            return True
-        
-        expected_prefix = f"{screen_id_match.group(1)}{screen_id_match.group(2)}_"
+            # Fallback: try without variant (for backward compat with old structure)
+            screen_id_match = re.search(r'([A-Z]{2,4})[\\/](\d{3})', str(self.spec_path))
+            if not screen_id_match:
+                self.warnings.append(f"§13: Could not extract screen ID from path {self.spec_path}")
+                return True
+            expected_prefix = f"{screen_id_match.group(1)}{screen_id_match.group(2)}_"
+            self.warnings.append(f"§13: Using base prefix {expected_prefix} (variant not detected in path)")
+        else:
+            # Variant detected: PFL/002/e -> PFL002E
+            expected_prefix = f"{screen_id_match.group(1)}{screen_id_match.group(2)}{screen_id_match.group(3).upper()}_"
         
         # Find i18n keys (lines with key: value pattern)
-        key_pattern = r'^\s*["\']?([A-Z]{2,4}\d{3}_[\w.]+)["\']?\s*:'
+        key_pattern = r'^\s*["\']?([A-Z]{2,4}\d{3}[A-Z]?_\w+)["\']?\s*:'
         keys = re.findall(key_pattern, section_content, re.MULTILINE)
         
         if not keys:
