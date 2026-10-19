@@ -246,6 +246,8 @@ export type ScreenState =
 
 export const screenState = ref<ScreenState>('INITIAL')
 export const settings = ref<APARSettings | null>(null)
+export const loading = ref<boolean>(false)
+export const errorMessage = ref<string>('')
 
 // Editable form state
 export const formStale = ref<StaleThresholds>({freshMaxDays: 1, warningMaxDays: 2, staleMaxDays: 5})
@@ -258,7 +260,13 @@ export const formNotifications = ref<FormNotificationSettings>({
 export const formDefaults = ref<DefaultParameters>({defaultCreditLimit: 0, defaultPaymentDays: 30})
 
 export const formErrors = ref<Record<string, string>>({})
-export const showSuccessToast = ref<boolean>(false)
+
+// Toast state
+export const showToast = ref<boolean>(false)
+export const toastMessage = ref<string>('')
+export const toastType = ref<'success' | 'error'>('success')
+
+// Reset confirmation
 export const showResetConfirm = ref<boolean>(false)
 
 // ============================================================
@@ -286,10 +294,15 @@ export const recipientsValid = computed((): boolean => {
 })
 
 export const canSave = computed((): boolean => {
-    return thresholdsValid.value && bucketsValid.value && recipientsValid.value
+    return screenState.value === 'DIRTY'
+        && thresholdsValid.value && bucketsValid.value && recipientsValid.value
         && formDefaults.value.defaultCreditLimit >= 0
         && formDefaults.value.defaultPaymentDays >= 1
         && formDefaults.value.defaultPaymentDays <= 365
+})
+
+export const isDirty = computed((): boolean => {
+    return screenState.value === 'DIRTY'
 })
 
 // ============================================================
@@ -298,6 +311,8 @@ export const canSave = computed((): boolean => {
 
 export async function loadData() {
     screenState.value = 'LOADING'
+    loading.value = true
+    errorMessage.value = ''
     try {
         await new Promise(r => setTimeout(r, 200))
         const data = APARSettingsService.getSettings()
@@ -313,6 +328,9 @@ export async function loadData() {
         screenState.value = 'LOADED'
     } catch {
         screenState.value = 'ERROR'
+        errorMessage.value = t('APA102_32')
+    } finally {
+        loading.value = false
     }
 }
 
@@ -354,6 +372,7 @@ function validate(): boolean {
 export async function save() {
     if (!validate()) {
         screenState.value = 'ERROR'
+        errorMessage.value = t('APA102_33')
         return
     }
     screenState.value = 'SAVING'
@@ -373,14 +392,14 @@ export async function save() {
             updatedAt: new Date().toISOString(),
             updatedBy: 'user-001',
         }
+        showToastMsg(t('APA102_31'), 'success')
         screenState.value = 'SAVED'
-        showSuccessToast.value = true
         setTimeout(() => {
-            showSuccessToast.value = false
             screenState.value = 'LOADED'
         }, 1500)
     } catch {
         screenState.value = 'ERROR'
+        errorMessage.value = t('APA102_33')
     }
 }
 
@@ -418,9 +437,11 @@ export async function confirmReset() {
             dashboardBadge: defaults.notificationSettings.dashboardBadge,
         }
         formDefaults.value = {...defaults.defaultParameters}
+        showToastMsg(t('APA102_35'), 'success')
         screenState.value = 'LOADED'
     } catch {
         screenState.value = 'ERROR'
+        errorMessage.value = t('APA102_33')
     }
 }
 
@@ -428,14 +449,23 @@ export function cancelReset() {
     showResetConfirm.value = false
 }
 
-export function retry() {
-    loadData()
+export async function retry() {
+    await loadData()
 }
 
 export function goBack() {
     if (typeof window !== 'undefined') {
         window.history.back()
     }
+}
+
+export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
+    toastMessage.value = msg
+    toastType.value = type
+    showToast.value = true
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
 }
 
 // ============================================================
