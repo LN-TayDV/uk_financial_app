@@ -15,7 +15,7 @@
  */
 
 import {computed, ref} from 'vue'
-import {currentLang, setLanguage} from '@/composables/useLanguage'
+import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
 // LAYER 1: I18N — vi.json keys (53 keys, pattern APA101_{N})
@@ -140,11 +140,6 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(lang: 'vi' | 'en') {
-    // Delegate to shared language store (singleton in useLanguage.ts).
-    setLanguage(lang)
-}
-
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per entity/design.md
 // ============================================================
@@ -154,12 +149,14 @@ export interface Partner {
     id: string
     companyId: string
     name: string
+    partnerCode: string
     partnerType: 'CUSTOMER' | 'SUPPLIER'
     creditLimit: number
     paymentDays: number
     earlyDiscountRate: number
     warningPct: number
     utilizationPct: number
+    expiryDate: string | null
     createdAt: string
     updatedAt: string
 }
@@ -170,12 +167,23 @@ export interface AgingBucket {
     label: string
     minDays: number
     maxDays: number
+    warningPct: number
+}
+
+/** Warning threshold per partner per bucket */
+export interface WarningThreshold {
+    partnerId: string
+    partnerName: string
+    bucketId: AgingBucket['bucketId']
+    warningPct: number
+    overLimitAction: string
 }
 
 /** Partner form state */
 export interface PartnerFormData {
     id?: string
     name: string
+    partnerCode: string
     partnerType: 'CUSTOMER' | 'SUPPLIER'
     creditLimit: number
     paymentDays: number
@@ -189,42 +197,47 @@ export interface PartnerFormData {
 
 export class PartnerService {
 
-/** ALGO-APA-012: listPartners */
+    /** ALGO-APA-012: listPartners */
     static getPartners(): Partner[] {
         return [
             {
                 id: 'p-001', companyId: 'cmp-001',
-                name: 'NPP-VNM', partnerType: 'CUSTOMER',
+                name: 'NPP-VNM', partnerCode: 'KH-001', partnerType: 'CUSTOMER',
                 creditLimit: 2_500_000_000_000, paymentDays: 60,
                 earlyDiscountRate: 2.0, warningPct: 80, utilizationPct: 72,
+                expiryDate: '30/06/2026',
                 createdAt: '2024-01-15T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
             {
-                id: 'p-002',companyId: 'cmp-001',
-                name: 'NPP-FPT', partnerType: 'CUSTOMER',
+                id: 'p-002', companyId: 'cmp-001',
+                name: 'NPP-FPT', partnerCode: 'KH-002', partnerType: 'CUSTOMER',
                 creditLimit: 1_200_000_000_000, paymentDays: 45,
                 earlyDiscountRate: 2.0, warningPct: 80, utilizationPct: 55,
+                expiryDate: '30/06/2026',
                 createdAt: '2024-02-20T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
             {
-                id: 'p-003',companyId: 'cmp-001',
-                name: 'NCC-X', partnerType: 'SUPPLIER',
+                id: 'p-003', companyId: 'cmp-001',
+                name: 'NCC-X', partnerCode: 'NCC-001', partnerType: 'SUPPLIER',
                 creditLimit: 500_000_000_000, paymentDays: 30,
                 earlyDiscountRate: 1.5, warningPct: 80, utilizationPct: 40,
+                expiryDate: '30/06/2026',
                 createdAt: '2024-03-10T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
             {
-                id: 'p-004',companyId: 'cmp-001',
-                name: 'NPP-VHM', partnerType: 'CUSTOMER',
+                id: 'p-004', companyId: 'cmp-001',
+                name: 'NPP-VHM', partnerCode: 'KH-003', partnerType: 'CUSTOMER',
                 creditLimit: 3_000_000_000_000, paymentDays: 90,
                 earlyDiscountRate: 2.5, warningPct: 80, utilizationPct: 88,
+                expiryDate: '30/06/2026',
                 createdAt: '2024-04-05T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
             {
-                id: 'p-005',companyId: 'cmp-001',
-                name: 'NPP-HPG', partnerType: 'CUSTOMER',
+                id: 'p-005', companyId: 'cmp-001',
+                name: 'NPP-HPG', partnerCode: 'KH-004', partnerType: 'CUSTOMER',
                 creditLimit: 1_800_000_000_000, paymentDays: 45,
                 earlyDiscountRate: 2.0, warningPct: 80, utilizationPct: 63,
+                expiryDate: '30/06/2026',
                 createdAt: '2024-05-15T00:00:00Z', updatedAt: '2026-06-30T00:00:00Z',
             },
         ]
@@ -233,11 +246,25 @@ export class PartnerService {
     /** ALGO-APA-014: getAgingBuckets (READONLY) */
     static getAgingBuckets(): AgingBucket[] {
         return [
-            {bucketId: 'CURRENT', label: 'Trong hạn', minDays: -1, maxDays: 0},
-            {bucketId: 'PD1_30', label: '1–30 ngày', minDays: 1, maxDays: 30},
-            {bucketId: 'PD31_60', label: '31–60 ngày', minDays: 31, maxDays: 60},
-            {bucketId: 'PD61_90', label: '61–90 ngày', minDays: 61, maxDays: 90},
-            {bucketId: 'PD90P', label: 'Trên 90 ngày', minDays: 91, maxDays: -1},
+            {bucketId: 'CURRENT', label: 'Trong hạn', minDays: -1, maxDays: 0, warningPct: 0},
+            {bucketId: 'PD1_30', label: '1–30 ngày', minDays: 1, maxDays: 30, warningPct: 50},
+            {bucketId: 'PD31_60', label: '31–60 ngày', minDays: 31, maxDays: 60, warningPct: 70},
+            {bucketId: 'PD61_90', label: '61–90 ngày', minDays: 61, maxDays: 90, warningPct: 80},
+            {bucketId: 'PD90P', label: 'Trên 90 ngày', minDays: 91, maxDays: -1, warningPct: 100},
+        ]
+    }
+
+    /** ALGO-APA-014: getWarningThresholds (per partner per bucket) */
+    static getWarningThresholds(): WarningThreshold[] {
+        return [
+            {
+                partnerId: 'p-001', partnerName: 'NPP-VNM',
+                bucketId: 'PD31_60', warningPct: 70, overLimitAction: 'Cảnh báo + khóa đặt hàng',
+            },
+            {
+                partnerId: 'p-002', partnerName: 'NPP-FPT',
+                bucketId: 'PD61_90', warningPct: 80, overLimitAction: 'Cảnh báo',
+            },
         ]
     }
 }
@@ -246,19 +273,21 @@ export class PartnerService {
 // LAYER 4: SCREEN STATE — per SPEC §9
 // ============================================================
 
-export type ScreenState = 'LOADING' | 'LOADED' | 'EMPTY' | 'ERROR' | 'FORM_OPEN' | 'FORM_SUBMITTING' | 'FORM_ERROR'
-export type Tab = 'CREDIT_LIMITS' | 'AGING_STANDARD'
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'EMPTY' | 'ERROR' | 'FORM_OPEN' | 'FORM_SUBMITTING' | 'FORM_ERROR'
+export type Tab = 'CREDIT_LIMITS' | 'AGING_STANDARD' | 'WARNING_THRESHOLDS'
 
-export const screenState = ref<ScreenState>('LOADING')
+export const screenState = ref<ScreenState>('INITIAL')
 export const activeTab = ref<Tab>('CREDIT_LIMITS')
 
 export const partners = ref<Partner[]>([])
 export const agingBuckets = ref<AgingBucket[]>([])
+export const warningThresholds = ref<WarningThreshold[]>([])
 
 export const searchQuery = ref<string>('')
 export const formMode = ref<'CREATE' | 'EDIT'>('CREATE')
 export const partnerForm = ref<PartnerFormData>({
     name: '',
+    partnerCode: '',
     partnerType: 'CUSTOMER',
     creditLimit: 0,
     paymentDays: 30,
@@ -267,6 +296,17 @@ export const partnerForm = ref<PartnerFormData>({
 })
 
 export const formErrors = ref<Record<string, string>>({})
+export const errorMessage = ref<string>('')
+
+// Delete confirmation
+export const deleteConfirmOpen = ref<boolean>(false)
+export const deleteTargetId = ref<string | null>(null)
+export const deleteTargetName = ref<string>('')
+
+// Toast state
+export const showToast = ref<boolean>(false)
+export const toastMessage = ref<string>('')
+export const toastType = ref<'success' | 'error'>('success')
 
 // ============================================================
 // LAYER 5: COMPUTED
@@ -275,8 +315,24 @@ export const formErrors = ref<Record<string, string>>({})
 export const filteredPartners = computed((): Partner[] => {
     if (!searchQuery.value) return partners.value
     const q = searchQuery.value.toLowerCase()
-    return partners.value.filter(p => p.name.toLowerCase().includes(q))
+    return partners.value.filter(p => p.name.toLowerCase().includes(q) || p.partnerCode.toLowerCase().includes(q))
 })
+
+export const utilizationStatus = (p: Partner): 'WITHIN' | 'NEAR' | 'OVER' => {
+    if (p.utilizationPct >= 100) return 'OVER'
+    if (p.utilizationPct >= 80) return 'NEAR'
+    return 'WITHIN'
+}
+
+export const utilizationBadgeClass = (p: Partner): string => {
+    const s = utilizationStatus(p)
+    return s === 'OVER' ? 'badge--red' : s === 'NEAR' ? 'badge--yellow' : 'badge--green'
+}
+
+export const utilizationBadgeText = (p: Partner): string => {
+    const s = utilizationStatus(p)
+    return s === 'OVER' ? 'Over' : s === 'NEAR' ? 'Near' : 'Within'
+}
 
 // ============================================================
 // LAYER 6: ACTIONS
@@ -288,6 +344,7 @@ export async function loadData() {
         await new Promise(r => setTimeout(r, 200))
         partners.value = PartnerService.getPartners()
         agingBuckets.value = PartnerService.getAgingBuckets()
+        warningThresholds.value = PartnerService.getWarningThresholds()
         screenState.value = partners.value.length === 0 ? 'EMPTY' : 'LOADED'
     } catch {
         screenState.value = 'ERROR'
@@ -302,6 +359,7 @@ export function openAddForm() {
     formMode.value = 'CREATE'
     partnerForm.value = {
         name: '',
+        partnerCode: '',
         partnerType: 'CUSTOMER',
         creditLimit: 0,
         paymentDays: 30,
@@ -317,6 +375,7 @@ export function openEditForm(partner: Partner) {
     partnerForm.value = {
         id: partner.id,
         name: partner.name,
+        partnerCode: partner.partnerCode,
         partnerType: partner.partnerType,
         creditLimit: partner.creditLimit,
         paymentDays: partner.paymentDays,
@@ -366,12 +425,14 @@ export async function savePartner() {
                 id: 'p-' + (partners.value.length + 1).toString().padStart(3, '0'),
                 companyId: 'cmp-001',
                 name: partnerForm.value.name,
+                partnerCode: partnerForm.value.partnerCode,
                 partnerType: partnerForm.value.partnerType,
                 creditLimit: partnerForm.value.creditLimit,
                 paymentDays: partnerForm.value.paymentDays,
                 earlyDiscountRate: partnerForm.value.earlyDiscountRate,
                 warningPct: partnerForm.value.warningPct,
                 utilizationPct: 0,
+                expiryDate: null,
                 createdAt: new Date().toISOString(),
                 updatedAt: new Date().toISOString(),
             }
@@ -382,6 +443,7 @@ export async function savePartner() {
                 partners.value[idx] = {
                     ...partners.value[idx],
                     name: partnerForm.value.name,
+                    partnerCode: partnerForm.value.partnerCode,
                     partnerType: partnerForm.value.partnerType,
                     creditLimit: partnerForm.value.creditLimit,
                     paymentDays: partnerForm.value.paymentDays,
@@ -391,27 +453,48 @@ export async function savePartner() {
                 }
             }
         }
+        showToastMsg(formMode.value === 'CREATE' ? t('APA101_44') : t('APA101_45'), 'success')
         screenState.value = 'LOADED'
     } catch {
         screenState.value = 'FORM_ERROR'
     }
 }
 
-export async function deletePartner(partner: Partner) {
-    partners.value = partners.value.filter(p => p.id !== partner.id)
+export function openDeleteConfirm(partner: Partner) {
+    deleteTargetId.value = partner.id
+    deleteTargetName.value = partner.name
+    deleteConfirmOpen.value = true
+}
+
+export function closeDeleteConfirm() {
+    deleteConfirmOpen.value = false
+    deleteTargetId.value = null
+    deleteTargetName.value = ''
+}
+
+export async function deletePartner() {
+    if (!deleteTargetId.value) return
+    partners.value = partners.value.filter(p => p.id !== deleteTargetId.value)
+    closeDeleteConfirm()
+    showToastMsg(t('APA101_51'), 'success')
     if (partners.value.length === 0) {
         screenState.value = 'EMPTY'
+    } else {
+        screenState.value = 'LOADED'
     }
 }
 
-export function retry() {
-    loadData()
+export async function retry() {
+    await loadData()
 }
 
-export function goBack() {
-    if (typeof window !== 'undefined') {
-        window.history.back()
-    }
+export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
+    toastMessage.value = msg
+    toastType.value = type
+    showToast.value = true
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
 }
 
 // ============================================================
