@@ -18,7 +18,7 @@ import {computed, ref} from 'vue'
 import {currentLang} from '@/composables/useLanguage'
 
 // ============================================================
-// LAYER 1: I18N — vi.json keys (32 keys, pattern PFL002D_{N})
+// LAYER 1: I18N — vi.json keys (36 keys, pattern PFL002D_{N}) per hard rule
 // ============================================================
 export const i18n = {
     vi: {

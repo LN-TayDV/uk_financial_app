@@ -202,7 +202,9 @@
 </template>
 
 <script lang="ts" setup>
-import {onMounted} from 'vue'
+import {computed, onMounted, watch} from 'vue'
+import {useRoute} from 'vue-router'
+import {useNavigationContext} from '@/composables/useNavigationContext'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     allocations,
@@ -230,8 +232,24 @@ import {
     trades,
 } from './anl002.vm'
 
+const {goBack} = useNavigationContext()
+const route = useRoute()
+
+const portfolioId = computed(() => {
+    const raw = route.query.portfolioId
+    const id = Array.isArray(raw) ? raw[0] : raw
+    return id ? String(id) : ''
+})
+
 onMounted(() => {
     loadData()
+})
+
+// Watch for portfolioId changes (e.g., when coming from different portfolio)
+watch(portfolioId, (newId) => {
+    if (newId) {
+        loadData()
+    }
 })
 </script>
 

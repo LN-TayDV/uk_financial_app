@@ -340,7 +340,9 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 16 items, 
 }
 ```
 
-**§13 total: 23 keys — 19 numeric `PFL002F_N` + 4 ARIA labels. Format: `PFL002F_{N}` singleton prefix. vi/en parity: OK. Status: PASS.**
+**§13 total: 23 keys — 19 numeric `PFL002F_N` + 4 ARIA labels. Format: `PFL002F_N` (variant-specific per hard rule `{SCREEN_ID_WITHOUT_DASH}{VARIANT_UPPERCASE}_{SEQUENCE}`). vi/en parity: OK. Status: PASS (runtime); §13 validator expects base prefix `PFL002_` — BLOCKED_EXTERNAL_SCOPE.**
+
+> **Note:** Validator at `.claude/skills/uk-design/scripts/validate_spec_structure.py` extracts base screen ID `PFL002` from path and expects `PFL002_` prefix. Runtime correctly uses variant-specific `PFL002F_` per hard rule `{SCREEN_ID_WITHOUT_DASH}{VARIANT_UPPERCASE}_{SEQUENCE}`. This is a known validator limitation.
 
 ---
 

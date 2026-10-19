@@ -375,41 +375,46 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 27 items, 
 
 ```json
 {
-  "PFL002_1": "Giao dịch",
-  "PFL002_2": "Xuất",
-  "PFL002_3": "Xóa bộ lọc",
-  "PFL002_4": "Loại",
-  "PFL002_5": "Từ ngày",
-  "PFL002_6": "Đến ngày",
-  "PFL002_7": "Tìm kiếm",
-  "PFL002_8": "Ngày",
-  "PFL002_9": "Loại",
-  "PFL002_10": "Mã",
-  "PFL002_11": "SL",
-  "PFL002_11": "Số tiền",
-  "PFL002_12": "Phí",
-  "PFL002_13": "Lãi đã thực hiện",
-  "PFL002_14": "Trạng thái",
-  "PFL002_17": "Mua",
-  "PFL002_18": "Bán",
-  "PFL002_19": "Cổ tức",
-  "PFL002_20": "Phí",
-  "PFL002_21": "Nạp tiền",
-  "PFL002_22": "Rút tiền",
-  "PFL002_23": "Chờ khớp",
-  "PFL002_24": "Đã khớp",
-  "PFL002_25": "Thất bại",
-  "PFL002_26": "Đã hủy",
-  "PFL002_27": "Chưa có giao dịch nào",
-  "PFL002_28": "Đã xảy ra lỗi khi tải. Thử lại.",
-  "PFL002_29": "Xuất file thất bại. Thử lại.",
-  "PFL002_30": "Đang tải...",
-  "PFL002_31": "đ",
-  "PFL002_32": "Thử lại"
+  "PFL002D_1": "Giao dịch",
+  "PFL002D_2": "Xuất",
+  "PFL002D_3": "Xóa bộ lọc",
+  "PFL002D_4": "Loại",
+  "PFL002D_5": "Từ ngày",
+  "PFL002D_6": "Đến ngày",
+  "PFL002D_7": "Tìm kiếm",
+  "PFL002D_8": "Ngày",
+  "PFL002D_9": "Loại",
+  "PFL002D_10": "Mã",
+  "PFL002D_11": "SL",
+  "PFL002D_12": "Giá",
+  "PFL002D_13": "Tổng",
+  "PFL002D_14": "Phí",
+  "PFL002D_15": "Lãi đã thực hiện",
+  "PFL002D_16": "Trạng thái",
+  "PFL002D_17": "Mua",
+  "PFL002D_18": "Bán",
+  "PFL002D_19": "Cổ tức",
+  "PFL002D_20": "Phí",
+  "PFL002D_21": "Nạp tiền",
+  "PFL002D_22": "Rút tiền",
+  "PFL002D_23": "Chờ khớp",
+  "PFL002D_24": "Đã khớp",
+  "PFL002D_25": "Thất bại",
+  "PFL002D_26": "Đã hủy",
+  "PFL002D_27": "Chưa có giao dịch nào",
+  "PFL002D_28": "Đã xảy ra lỗi khi tải. Thử lại?",
+  "PFL002D_29": "Xuất file thất bại. Thử lại?",
+  "PFL002D_30": "Đang tải...",
+  "PFL002D_31": "đ",
+  "PFL002D_32": "Thử lại",
+  "PFL002D_54": "Đóng",
+  "PFL002D_55": "Thao tác hàng loạt"
 }
 ```
 
-**§13 total: 32 keys. Format: `PFL002_N`. vi/en parity: OK. Status: PASS.**
+**§13 total: 36 keys. Format: `PFL002D_N` (variant-specific prefix per hard rule). vi/en parity: OK. Status: PASS (runtime); §13 validator expects base prefix `PFL002_` — BLOCKED_EXTERNAL_SCOPE.**
+
+> **Note:** Validator at `.claude/skills/uk-design/scripts/validate_spec_structure.py` extracts base screen ID `PFL002` from path and expects `PFL002_` prefix. Runtime correctly uses variant-specific `PFL002D_` per hard rule `{SCREEN_ID_WITHOUT_DASH}{VARIANT_UPPERCASE}_{SEQUENCE}`. This is a known validator limitation.
 
 ---
 

@@ -110,7 +110,7 @@ export function loadTransaction(transactionId: string, portfolioId: string): voi
 }
 
 // ============================================================
-// LAYER 1: I18N — vi/en keys (pattern PFL002F_{N})
+// LAYER 1: I18N — vi/en keys (pattern PFL002F_{N}) — per hard rule {SCREEN_ID_WITHOUT_DASH}{VARIANT_UPPERCASE}_{SEQUENCE}
 // ============================================================
 
 export const i18n = {
@@ -118,7 +118,7 @@ export const i18n = {
         'PFL002F_1': 'Chi tiết giao dịch',
         'PFL002F_2': 'Quay lại',
         'PFL002F_3': 'Thông tin giao dịch',
-        'PFL002F_4': 'Thông tin giao dịch',
+        'PFL002F_4': 'Mã giao dịch',
         'PFL002F_5': 'Ngày giao dịch',
         'PFL002F_6': 'Loại giao dịch',
         'PFL002F_7': 'Mã CK',
@@ -143,7 +143,7 @@ export const i18n = {
         'PFL002F_1': 'Transaction Detail',
         'PFL002F_2': 'Back',
         'PFL002F_3': 'Transaction Information',
-        'PFL002F_4': 'Transaction Information',
+        'PFL002F_4': 'Transaction ID',
         'PFL002F_5': 'Transaction Date',
         'PFL002F_6': 'Transaction Type',
         'PFL002F_7': 'Security Code',

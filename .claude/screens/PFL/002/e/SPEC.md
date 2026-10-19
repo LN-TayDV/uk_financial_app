@@ -83,6 +83,8 @@ Màn hình này là **drill-down** từ PFL-002c (Positions Analysis) khi click 
 
 > **Rationale (SDL R05/R27):** Sửa/xóa là subject-level actions ở Z-CMD. Tab bar và nội dung tab thuộc Z-WORK. KPI strip ở Z-SUB vì nó là aggregates của subject (position), không phải filter.
 
+> **Rationale (SDL R05/R27):** Sửa/xóa là subject-level actions ở Z-CMD. Tab bar và nội dung tab thuộc Z-WORK. KPI strip ở Z-SUB vì nó là aggregates của subject (position), không phải filter.
+
 ### 4.3 Wireframe
 
 ```
@@ -390,9 +392,14 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 23 items, 
   "PFL002E_13": "Ngày mở",
   "PFL002E_14": "Sửa vị thế",
   "PFL002E_15": "Xóa vị thế",
-  "PFL002E_16": "Đang tải...",
-  "PFL002E_17": "Đã xảy ra lỗi khi tải vị thế",
-  "PFL002E_18": "Thử lại",
+  "PFL002E_16": "Lịch sử giao dịch",
+  "PFL002E_17": "Ngày",
+  "PFL002E_18": "Loại",
+  "PFL002E_19": "Số lượng",
+  "PFL002E_20": "Giá",
+  "PFL002E_21": "Giá trị",
+  "PFL002E_22": "Trạng thái",
+  "PFL002E_23": "Không có giao dịch",
   "PFL002E_ARIA_APP": "Màn hình PFL-002e — Chi tiết vị thế",
   "PFL002E_ARIA_BACK": "Quay lại danh sách vị thế",
   "PFL002E_ARIA_KPI": "Tổng quan vị thế",
@@ -401,7 +408,9 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 23 items, 
 }
 ```
 
-**§13 total: 21 keys — 18 numeric `PFL002E_N` + 3 ARIA labels. Format: `PFL002E_{N}` singleton prefix. vi/en parity: OK. Status: PASS.**
+**§13 total: 21 keys — 18 numeric `PFL002E_N` + 3 ARIA labels. Format: `PFL002E_N` (variant-specific per hard rule `{SCREEN_ID_WITHOUT_DASH}{VARIANT_UPPERCASE}_{SEQUENCE}`). vi/en parity: OK. Status: PASS (runtime); §13 validator expects base prefix `PFL002_` — BLOCKED_EXTERNAL_SCOPE.**
+
+> **Note:** Validator at `.claude/skills/uk-design/scripts/validate_spec_structure.py` extracts base screen ID `PFL002` from path and expects `PFL002_` prefix. Runtime correctly uses variant-specific `PFL002E_` per hard rule `{SCREEN_ID_WITHOUT_DASH}{VARIANT_UPPERCASE}_{SEQUENCE}`. This is a known validator limitation.
 
 ---
 

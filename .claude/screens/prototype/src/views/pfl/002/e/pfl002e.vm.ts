@@ -167,7 +167,7 @@ export function loadPosition(positionId: string, portfolioId: string): void {
 }
 
 // ============================================================
-// LAYER 1: I18N — vi/en keys (pattern PFL002E_{N})
+// LAYER 1: I18N — vi/en keys (pattern PFL002E_{N}) — per hard rule {SCREEN_ID_WITHOUT_DASH}{VARIANT_UPPERCASE}_{SEQUENCE}
 // ============================================================
 
 export const i18n = {
@@ -184,7 +184,7 @@ export const i18n = {
         'PFL002E_10': 'Giá trị thị trường',
         'PFL002E_11': 'Lãi/lỗ chưa thực hiện',
         'PFL002E_12': '% lãi/lỗ',
-        'PFL002E_13': 'Hành động',
+        'PFL002E_13': 'Ngày mở',
         'PFL002E_14': 'Sửa vị thế',
         'PFL002E_15': 'Xóa vị thế',
         'PFL002E_16': 'Lịch sử giao dịch',
@@ -214,7 +214,7 @@ export const i18n = {
         'PFL002E_10': 'Market Value',
         'PFL002E_11': 'Unrealized Gain/Loss',
         'PFL002E_12': 'Gain/Loss %',
-        'PFL002E_13': 'Actions',
+        'PFL002E_13': 'Opened Date',
         'PFL002E_14': 'Edit Position',
         'PFL002E_15': 'Delete Position',
         'PFL002E_16': 'Transaction History',
