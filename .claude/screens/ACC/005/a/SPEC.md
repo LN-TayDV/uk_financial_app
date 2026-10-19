@@ -8,8 +8,8 @@
 | **Priority** | P1                                 |
 | **Độ chín**  | B                                  |
 | **Screen Type** | S11 Config                       |
-| **Pattern**  | PATTERN-005 Master-Detail CRUD     |
-| **Density**  | D2                                 |
+| **Pattern**  | PATTERN-005 / S11 · FB-15 Configuration Workspace           |
+| **Density**  | D2                                                         |
 | **Bounded Context** | Cash Flow & Liquidity Management |
 
 ---
@@ -66,10 +66,10 @@ Quản trị danh mục mã mô tả dùng chung cho báo cáo lưu tiền — �
 
 ### 4.1 Pattern Decision
 
-- **Pattern:** PATTERN-005 / S11 — Master-Detail CRUD (Config screen)
+- **Pattern:** PATTERN-005 / S11 — Master-Detail CRUD (Config screen) · **FB-15 Configuration Workspace**
 - **Type:** S11 Config / D2 Density
 - **Primary Task:** Quản trị danh mục mã mô tả (CRUD: create, edit, deactivate, reactivate) với filter và phân trang
-- **Why this pattern:** Task là quản lý master data (danh mục mã) với bảng chính + modal sửa + view tạo mới — khớp PATTERN-005: header → function area → criteria strip → panel (bảng + summary + pagination). Dùng Z-CMD (function area), Z-WORK (panel/bảng), Z-AUX (criteria strip) zones.
+- **Why this pattern:** Task là quản lý master data (danh mục mã) với bảng chính + modal sửa + view tạo mới — khớp PATTERN-005: header → function area → criteria strip → panel (bảng + summary + pagination). Dùng Z-CMD (function area), Z-WORK (panel/bảng), Z-AUX (criteria strip) zones. **FB-15 zone mapping:** Z-CMD = configuration actions (thêm/sửa/ngưng/kích hoạt lại), Z-AUX = filter criteria strip (search/category/status), Z-WORK = master data table + result summary.
 
 ### 4.2 Zone Allocation
 
@@ -552,6 +552,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 44 items, 
 - **Algorithm Services**: [domain/service/](./domain/service/)
 - **Upstream consumer**: `CashFlowStatement.descriptionId` — FK reference từ ACC-001
 - **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
+- **Business Pattern**: [FB-15 Configuration Workspace Pattern](../FINANCIAL_PATTERN_CATALOG.md#fb-15)
 
 ### 14.1 Context Contracts
 

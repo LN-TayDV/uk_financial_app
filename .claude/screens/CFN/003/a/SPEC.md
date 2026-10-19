@@ -54,7 +54,7 @@ Tính NPV, IRR, thời gian hoàn vốn cho dự án đầu tư — lãi suất 
 
 ### 4.1 Pattern Decision
 
-**Pattern:** SDL-G / T2 — Evaluation form: form thông tin dự án + kết quả tự tính (NPV/IRR/Payback) + grid dòng tiền + [PRI Tính toán] [Lưu dự án] [So sánh] [? Explain]. Phù hợp vì task = form nhập + kết quả tính auto, không có master list (SDL-A) hay multi-result filter (SDL-B); variant full-screen.
+**Pattern:** SDL-G / T2 — Evaluation form: form thông tin dự án + kết quả tự tính (NPV/IRR/Payback) + grid dòng tiền + [PRI Tính toán] [Lưu dự án] [So sánh] [? Explain] · **FB-09 Valuation Workbench**. Phù hợp vì task = form nhập + kết quả tính auto, không có master list (SDL-A) hay multi-result filter (SDL-B); variant full-screen.
 
 ### 4.2 Zone Allocation
 

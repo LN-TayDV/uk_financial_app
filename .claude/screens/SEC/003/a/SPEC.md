@@ -8,7 +8,7 @@
 | **Priority**  | P1                                                   |
 | **Độ chín**  | A                                                     |
 | **Screen Type** | S2 Detail + Tabs — Watchlist Manager (density D2, anchor: watchlistTable) |
-| **Pattern**   | SDL-A rút gọn / T2 — List Table with Tabs (domain §6.1: PATTERN-004 Dashboard + Tabs) |
+| **Pattern**   | SDL-A rút gọn / T2 — List Table with Tabs · FB-03 Search & Filter (watchlist list management variant) |
 | **Bounded Context** | Securities Management (Supporting — Domain Service) |
 
 ---
@@ -36,10 +36,10 @@ Quản lý danh sách theo dõi chứng khoán yêu thích — tạo/xóa/đổi
 
 ### 4.1 SDL Pattern Decision
 
-- **Pattern**: SDL-A rút gọn / T2 — List Table with Tabs
+- **Pattern**: SDL-A rút gọn / T2 — List Table with Tabs · **FB-03 Search & Filter (watchlist list management variant)**
 - **Type**: Main screen (watchlist hub)
 - **Primary Task**: Xem danh sách watchlist (tabs) → xem bảng securities kèm giá live (BC-6) → CRUD watchlist + add/remove securities
-- **Why this pattern**: Tabs (watchlist switching) + master table (watchlistTable anchor). D2 density. Không có detail panel trên cùng màn hình — click symbol navigate sang SEC-002.
+- **Why this pattern**: Tabs (watchlist switching) + master table (watchlistTable anchor). D2 density. Không có detail panel trên cùng màn hình — click symbol navigate sang SEC-002. **FB-03 zone mapping:** Z-CMD = header + create action, Z-SUB = watchlist tabs + add security action, Z-WORK = master table with price/change columns.
 
 ### 4.2 Zone Allocation
 
@@ -448,3 +448,4 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 - ALGO: domain/design.md §10 Service Algorithm Index (ALGO-SEC003A-001..006 — getWatchlists, getWatchlistItems, createWatchlist, deleteWatchlist, addSecurity, removeSecurity)
 - Lưu ý: `domain/service/ALGO-001_get-price-alerts.md` + `ALGO-002_set-price-alert.md` là price-alert ALGOs (AlertService) — không thuộc watchlist CRUD scope của màn này
 - Market data source: Market Data projection (R-109) — live prices BC-6
+- **Business Pattern**: [FB-03 Search & Filter Pattern (watchlist list management variant)](../FINANCIAL_PATTERN_CATALOG.md#fb-03)

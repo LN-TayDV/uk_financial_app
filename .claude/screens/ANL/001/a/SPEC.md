@@ -9,7 +9,7 @@
 | **Priority**    | P0                                                                           |
 | **Độ chính**    | A                                                                            |
 | **Screen Type** | Dashboard with Tabs                                                          |
-| **Pattern**     | PATTERN-004 (Dashboard + Tabs)                                               |
+| **Pattern**     | PATTERN-004 (Dashboard + Tabs) · FB-16 Analytical Workspace                   |
 | **Density**     | D1                                                                           |
 | **Bounded Context** | Portfolio Analytics (Supporting — Domain Service)                       |
 
@@ -62,10 +62,10 @@ ANL-001 là dashboard phân tích toàn diện cho danh mục đầu tư. Màn h
 
 ### 4.1 Pattern Decision
 
-- **Pattern:** PATTERN-004 / S2 — Dashboard with Tabs (Analytics Dashboard)
+- **Pattern:** PATTERN-004 / S2 — Dashboard with Tabs (Analytics Dashboard) · **FB-16 Analytical Workspace**
 - **Type:** S2 (Analytics Dashboard) / D1 Density
 - **Primary Task:** Đánh giá nhanh hiệu suất danh mục: KPI tổng quan + drill-down qua 4 tab (Hiệu suất/Phân bổ/Rủi ro/Cân bằng lại)
-- **Why this pattern:** Dashboard with KPI strip + tabbed content — Z-CMD top (navigation/actions), Z-SUB (KPI strip), Z-WORK (tabs + content). Matches PATTERN-004 for analytics dashboard with multiple analysis views.
+- **Why this pattern:** Dashboard with KPI strip + tabbed content — Z-CMD top (navigation/actions), Z-SUB (KPI strip), Z-WORK (tabs + content). Matches FB-16 Analytical Workspace for multi-facet portfolio analysis (performance, allocation, risk, rebalance tabs).
 
 ### 4.2 Zone Allocation
 

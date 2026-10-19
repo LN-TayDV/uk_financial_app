@@ -9,7 +9,7 @@
 | **Priority**  | P1                                                       |
 | **Độ chín**  | A                                                        |
 | **Screen Type** | S2 Detail Tab Fragment — Price Chart              |
-| **Pattern**   | SDL-B / T2 — Chart Panel (PATTERN-004 Chart component) |
+| **Pattern**   | SDL-B / T2 — Chart Panel (PATTERN-004 Chart component) · FB-05 Security Detail (chart sub-panel)   |
 | **Bounded Context** | Securities Management (Core — Domain Model)    |
 
 ---
@@ -35,10 +35,10 @@ Tab fragment hiển thị biểu đồ giá chứng khoán theo thời gian vớ
 
 ### 4.1 SDL Pattern Decision
 
-- **Pattern**: SDL-B / T2 — Chart Panel (PATTERN-004 Chart component)
+- **Pattern**: SDL-B / T2 — Chart Panel (PATTERN-004 Chart component) · **FB-05 Security Detail (chart sub-panel)**
 - **Type**: Tab fragment (chart panel)
 - **Primary Task**: Xem biểu đồ giá: LINE (adjustedClose — BR-SEC002B-05) / CANDLE / BAR (OHLCV) theo period 1D–ALL; volume overlay; zoom; hover tooltip OHLCV
-- **Why this pattern**: Chart panel — Z-SUB controls (2 selector rows + volume toggle), Z-WORK chart + axes. Không có master list, không có form inline. D3 density (chart anchor).
+- **Why this pattern**: Chart panel — Z-SUB controls (2 selector rows + volume toggle), Z-WORK chart + axes. Không có master list, không có form inline. D3 density (chart anchor). **FB-05 zone mapping:** Z-SUB = chart controls (type + period + volume toggle), Z-WORK = price chart + volume overlay + axes + tooltip.
 
 ### 4.2 Zone Allocation (tab-hosted chart)
 
@@ -420,3 +420,4 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 - Domain UC IDs (canonical §6.1): UC-SEC002B-001 (getPriceHistory), UC-SEC002B-002 (adjustedPriceSeries), UC-SEC002B-003 (OHLCVSeries), UC-SEC002B-004 (adjustmentFactors)
 - ALGO: [ALGO-SEC002B-001](./domain/service/ALGO-SEC002B-001_get-price-history.md) … [ALGO-SEC002B-004](./domain/service/ALGO-SEC002B-004_get-adjustment-factors.md)
 - Downstream: PFL domain (historical prices cho XIRR calculation)
+- **Business Pattern**: [FB-05 Security Detail Pattern (chart sub-panel)](../FINANCIAL_PATTERN_CATALOG.md#fb-05)

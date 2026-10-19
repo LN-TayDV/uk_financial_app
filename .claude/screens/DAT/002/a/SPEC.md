@@ -35,7 +35,7 @@ sổ.
 
 ### 4.1 Pattern Decision
 
-SDL-B / T2 — BCTC data: filter (tab BCTC statement + Kỳ + TT) + multi result (grid chỉ tiêu + tab Lịch sử version + So kỳ trước) + action (Import, Xem trước, Publish nháp). Phù hợp vì task = lọc kỳ/statement + kết quả grid + hành động import/publish; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+SDL-B / T2 — BCTC data: filter (tab BCTC statement + Kỳ + TT) + multi result (grid chỉ tiêu + tab Lịch sử version + So kỳ trước) + action (Import, Xem trước, Publish nháp) · **FB-13 Data Quality Console**. Phù hợp vì task = lọc kỳ/statement + kết quả grid + hành động import/publish; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
 
 ### 4.2 Zone Allocation
 

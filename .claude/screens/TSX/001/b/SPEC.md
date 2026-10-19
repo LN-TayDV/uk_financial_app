@@ -10,6 +10,7 @@
 | **Priority MVP**  | P2                                                                   |
 | **Độ chín**       | B                                                                    |
 | **Bounded Context** | TSX (Time Series) — Subdomain: Multi-Currency, Type: Core, Pattern: Domain Model |
+| **Pattern**         | FB-12 Multi-Period Matrix (tab within TSX-001a workspace)                    |
 | **Damodaran BC**  | BC-1 (Data Sources — FX rate provider data)                          |
 
 ---

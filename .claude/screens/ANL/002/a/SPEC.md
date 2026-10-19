@@ -9,7 +9,7 @@
 | **Priority**    | P1                                                      |
 | **Độ chín**     | A                                                       |
 | **Screen Type** | S9 — Workflow Form                                      |
-| **Pattern**     | PATTERN-005 (Workflow Form)                             |
+| **Pattern**     | PATTERN-005 (Workflow Form) · FB-09 Valuation Workbench                     |
 | **Density**     | D2                                                      |
 | **Bounded Context** | Portfolio Rebalancing (Supporting — Domain Service)   |
 
@@ -69,7 +69,7 @@ Mở từ ANL-001:
 
 - **Task:** Rebalance portfolio via drift analysis → proposed trades → execution confirmation
 - **Taxonomy:** T3 Operation list (Filter + multi-result + batch action) → **SDL-B** + workflow steps
-- **Pattern:** PATTERN-005 (Workflow Form) with SDL-B filter/result zones
+- **Pattern:** PATTERN-005 (Workflow Form) · **FB-09 Valuation Workbench** with SDL-B filter/result zones
 - **Density:** D2 (Analytical — rebalance workflow)
 
 ### 4.2 Zone Allocation

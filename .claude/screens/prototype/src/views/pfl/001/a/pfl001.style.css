@@ -755,3 +755,10 @@
     color: #111827;
     word-break: break-word;
 }
+
+/* Row action buttons (SPEC §6: edit → PFL-002b modal, delete → confirm) */
+.pfl001__row-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}

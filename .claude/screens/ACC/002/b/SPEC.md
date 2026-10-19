@@ -8,7 +8,7 @@
 | **Menu**     | Accounts → Chi tiết → [PRI Nạp tiền]                      |
 | **Priority** | P0                                                        |
 | **Độ chín**  | A                                                         |
-| **Pattern**  | SDL-G / T6 (set-modal)                                     |
+| **Pattern**  | SDL-G / T6 (set-modal) · FB-04 Transaction Entry           |
 | **Bounded Context** | Account Management (Cash Flow & Liquidity)      |
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern SDL-G (Setting Dialog): `BODY → Fields → [PRI Xác nhận] [Cancel Hủy]`.
@@ -63,10 +63,10 @@ Modal nạp tiền vào tài khoản — cho phép người dùng nhập số ti
 
 ### 4.1 Pattern Decision
 
-- **Pattern:** SDL-G / T6 — Setting Dialog (set-modal)
+- **Pattern:** SDL-G / T6 — Setting Dialog (set-modal) · **FB-04 Transaction Entry**
 - **Type:** T6
 - **Primary Task:** Nhập số tiền nạp, chọn phương thức thanh toán, xác nhận nạp tiền
-- **Why this pattern:** Task là form nhập đơn giản (modal) với 3 trường chính (số tiền, phương thức, reference) + panel thông tin ngân hàng + 2 nút hành động — khớp SDL-G: Z-DLG-BODY cho form fields, Z-DLG-CMD cho [PRI] [SEC].
+- **Why this pattern:** Task là form nhập đơn giản (modal) với 3 trường chính (số tiền, phương thức, reference) + panel thông tin ngân hàng + 2 nút hành động — khớp SDL-G: Z-DLG-BODY cho form fields, Z-DLG-CMD cho [PRI] [SEC]. **FB-04 zone mapping:** Z-DLG-BODY = form fields (amount, payment method, reference) + bank info panel; Z-DLG-CMD = confirm/cancel actions.
 
 ### 4.2 Zone Allocation
 
@@ -442,6 +442,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 17 items, 
 - **Use Case**: [UC-ACC-007](../../a/domain/usecase/UC-ACC-007.md) (CreateTransaction)
 - **Related modal**: [ACC-002c](../c/SPEC.md) — Withdraw Modal
 - **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
+- **Business Pattern**: [FB-04 Transaction Entry Pattern](../FINANCIAL_PATTERN_CATALOG.md#fb-04)
 
 ### 14.1 Context Contracts
 

@@ -88,6 +88,8 @@ const PFL002A = () => import('@/views/pfl/002/a/index.vue')
 const PFL002B = () => import('@/views/pfl/002/b/index.vue')
 const PFL002C = () => import('@/views/pfl/002/c/index.vue')
 const PFL002D = () => import('@/views/pfl/002/d/index.vue')
+const PFL002E = () => import('@/views/pfl/002/e/index.vue')
+const PFL002F = () => import('@/views/pfl/002/f/index.vue')
 
 // SEC - Securities
 const SEC001A = () => import('@/views/sec/001/a/index.vue')
@@ -188,6 +190,18 @@ const routes = [
         name: 'PFL002D',
         component: PFL002D,
         meta: makeMeta('PFL002D', 'portfolio', {parentScreen: 'PFL002A'})
+    },
+    {
+        path: '/view/pfl/002/e',
+        name: 'PFL002E',
+        component: PFL002E,
+        meta: makeMeta('PFL002E', 'portfolio', {parentScreen: 'PFL002C'})
+    },
+    {
+        path: '/view/pfl/002/f',
+        name: 'PFL002F',
+        component: PFL002F,
+        meta: makeMeta('PFL002F', 'portfolio', {parentScreen: 'PFL002D'})
     },
 
     // SECURITIES - Securities

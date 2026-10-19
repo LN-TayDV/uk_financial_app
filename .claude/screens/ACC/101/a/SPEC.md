@@ -8,7 +8,7 @@
 | **Priority** | P2                                 |
 | **Độ chín**  | B                                  |
 | **Screen Type** | S4 Detail-Settings              |
-| **Pattern**  | SDL-A rút gọn / T2 (Settings Form) |
+| **Pattern**  | SDL-A rút gọn / T2 · FB-15 Configuration Workspace          |
 | **Bounded Context** | Account Management             |
 
 ---
@@ -56,10 +56,10 @@ Trang cài đặt tài khoản — cho phép người dùng cấu hình hạn m�
 
 ### 4.1 Pattern Decision
 
-- **Pattern:** SDL-A rút gọn / T2 — Settings Form (Config register)
+- **Pattern:** SDL-A rút gọn / T2 — Settings Form (Config register) · **FB-15 Configuration Workspace**
 - **Type:** T2
 - **Primary Task:** Cấu hình hạn mức nạp/rút hàng ngày + tùy chọn thông báo email/SMS
-- **Why this pattern:** Task = cấu hình settings trên 1 form, không có master list, không có batch — khớp SDL-A rút gọn/T2: Z-CMD top, Z-WORK center với 2 sections, Z-AUX không dùng. Toggle [⟷] cho ON/OFF notification prefs (R17). Limit inputs là money input width M (R10).
+- **Why this pattern:** Task = cấu hình settings trên 1 form, không có master list, không có batch — khớp SDL-A rút gọn/T2: Z-CMD top, Z-WORK center với 2 sections, Z-AUX không dùng. Toggle [⟷] cho ON/OFF notification prefs (R17). Limit inputs là money input width M (R10). **FB-15 zone mapping:** Z-CMD = save/cancel/test actions + account context, Z-WORK = configuration sections (hạn mức + thông báo).
 
 ### 4.2 Zone Allocation
 
@@ -406,6 +406,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 19 items, 
 - **Domain Design**: [domain/design.md](./domain/design.md)
 - **Entity Design**: [entity/design.md](./entity/design.md)
 - **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
+- **Business Pattern**: [FB-15 Configuration Workspace Pattern](../FINANCIAL_PATTERN_CATALOG.md#fb-15)
 
 ### 14.1 Context Contracts
 

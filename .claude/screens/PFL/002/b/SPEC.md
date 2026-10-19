@@ -1,54 +1,75 @@
 # PFL-002b — Tạo/Sửa danh mục (Modal)
 
-|              |                                                            |
-|--------------|------------------------------------------------------------|
-| **Loại**     | Modal                                                      |
-| **Phân hệ**  | PFL                                                        |
-| **Parent**   | [PFL-001a](../../001/a/SPEC.md) (create), [PFL-002a](../a/SPEC.md) (edit) |
-| **Priority** | P0                                                         |
-| **Độ chín**  | A                                                          |
-| **Screen Type** | Modal — Create/Edit Form                              |
-| **Pattern**   | SDL-G (Setting Dialog — form modal)                     |
+|                 |                                                            |
+|-----------------|------------------------------------------------------------|
+| **Loại**        | Modal                                                      |
+| **Phân hệ**     | PFL                                                        |
+| **Parent**      | [PFL-001a](../001/a/SPEC.md) (create), [PFL-002a](../a/SPEC.md) (edit) |
+| **Priority**    | P0                                                         |
+| **Độ chín**     | A                                                          |
+| **Screen Type** | Modal — Create/Edit Form                                   |
+| **Pattern**     | SDL-G (Setting Dialog) · FB-04 Transaction Entry Pattern   |
 | **Bounded Context** | Portfolio Management (Core — Domain Model)       |
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích
 
 Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; create: chọn tiền tệ (default VND), edit: trạng thái + số dư tiền mặt (readonly) + ghi nhận nạp/rút tiền mặt. Emit `PortfolioCreated` / `PortfolioUpdated` / `CashDepositRecorded` / `CashWithdrawalRecorded`.
 
-## 2. User story
+---
+
+## §2 User story
 
 > Là **nhà đầu tư**, tôi muốn **tạo hoặc sửa danh mục (và ghi nhận nạp/rút tiền mặt)**, để **quản lý portfolio**.
 
-## 3. Điều kiện vào / Deep-link
+---
 
-| Từ       | Điều kiện                        | Đến tiếp            |
-|----------|-----------------------------------|---------------------|
-| PFL-001a | Click "Tạo mới"                   | PFL-002b (CREATE)   |
-| PFL-002a | Click "Sửa"                       | PFL-002b (EDIT)     |
+## §3 Điều kiện vào / Deep-link
+
+### 3.1 Điều kiện vào
+
+- Người dùng đã xác thực với vai trò `Investor`
+- Có ít nhất 1 portfolio (cho edit mode)
+
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: PFL-001a (create), PFL-002a (edit) |
+| **Điều hướng (Navigation)** | Entry points: PFL-001 click "Tạo mới", PFL-002 click "Sửa", direct URL `/portfolios/new` · `/portfolios/:id/edit` |
+| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId, portfolio context<br>`requiredParams`: `portfolioId` (optional for create)<br>`restoreOnBack`: true — khôi phục form state nếu validation error |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| PFL-001 | Click "Tạo mới" | PFL-002b (CREATE) |
+| PFL-002 | Click "Sửa" | PFL-002b (EDIT) |
 | Deep-link | `/portfolios/new` · `/portfolios/:id/edit` | PFL-002b |
 
-## 4. Bố cục (wireframe — SDL-G: Create/Edit Portfolio Form Modal)
+---
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G — Setting Dialog (form modal)** — Dialog 2 zone (Z-DLG-BODY fields + Z-DLG-CMD [PRI]/[Hủy]) + title bar [✕]. Phù hợp vì task = tạo/sửa danh mục — small focused task, create/edit sub-dialog (SDL §IX: "Sub: SDL-F/G"), không phải workflow lớn, không cần tách screen.
+## §4 Layout (wireframe)
 
-### 4.1 SDL Pattern Decision
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+> **Business Pattern:** FB-04 Transaction Entry Pattern — xem `FINANCIAL_PATTERN_CATALOG.md`.
 
-- **Pattern**: SDL-G (Setting Dialog)
-- **Type**: Dialog form modal (create/edit sub-dialog)
-- **Primary Task**: Tạo/Sửa danh mục — nhập name, description; CREATE: currency (default VND); EDIT: status + cashBalance (readonly) + [NAP Tiền]/[Rút tiền] nested dialogs → POST/PUT /api/portfolios (UC-PFL-001 / UC-PFL-003), deposit/withdrawal (UC-PFL002B-003 / UC-PFL002B-004)
-- **Why this pattern**: Modal create/edit form — small focused task, 2-zone dialog grammar (Z-DLG-BODY + Z-DLG-CMD), [PRI Tạo]/[PRI Lưu] là唯一的 primary command, [Hủy]/[✕] là cancel/close. Không có master list, không có tab chính (nạp/rút qua nested dialog, domain §7 states DEPOSITING/WITHDRAWING).
+### 4.1 Pattern Decision
+
+**Pattern:** SDL-G (Setting Dialog) — Dialog 2 zone (Z-DLG-BODY fields + Z-DLG-CMD [PRI]/[Cancel]) + title bar [✕].
+**Business Pattern:** FB-04 Transaction Entry — small focused form task: security/account selection, type, qty, price, date, fees; create/edit via modal dialog.
+**Phù hợp vì:** Task = tạo/sửa danh mục — small focused task, 2-zone dialog grammar (Z-DLG-BODY + Z-DLG-CMD), [PRI Tạo]/[PRI Lưu] là primary command, [Hủy]/[✕] là cancel/close. Không có master list, không có tab chính (nạp/rút qua nested dialog, domain §7 states DEPOSITING/WITHDRAWING).
 
 ### 4.2 Zone Allocation (dialog — 2 zone + title)
 
-| Zone | ASCII Region | Content | SDL Rule |
-|------|--------------|---------|----------|
-| Z-DLG-TITLE | Top | "Tạo danh mục mới" / "Sửa danh mục — {name}" + [✕] | R33 |
-| Z-DLG-BODY | Center | name input · description textarea · currency select (CREATE) / status select + cashBalance display + [NAP Tiền] [Rút tiền] (EDIT) | R33-R35 |
-| Z-DLG-CMD | Bottom | [Hủy] [PRI Tạo / PRI Lưu] | R25 |
+| Zone | ASCII Region | Content | Primitive | SDL Rule |
+|------|--------------|---------|-----------|----------|
+| Z-DLG-TITLE | Top | "Tạo danh mục mới" / "Sửa danh mục — {name}" + [✕] | FP-09 | R33 |
+| Z-DLG-BODY | Center | name input · description textarea · currency select (CREATE) / status select + cashBalance display + [NẠP TIỀN] [RÚT TIỀN] (EDIT) | FP-09 | R33-R35 |
+| Z-DLG-CMD | Bottom | [Cancel] [PRI Tạo / PRI Lưu] | FP-06 | R25 |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+### 4.3 Wireframe
 
 **CREATE mode** (từ PFL-001a [PRI + Tạo mới]):
 
@@ -76,7 +97,7 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 │ Tiền tệ          Việt Nam Đồng (VND) — readonly       │
 │ Trạng thái       [Đang hoạt động                 ▼]   │
 │ Số dư tiền mặt   1.250.000.000 đ — readonly          │
-│                            [NAP Tiền]  [Rút tiền]     │
+│                            [NẠP TIỀN]  [RÚT TIỀN]     │
 ├─ Z-DLG-CMD ──────────────────────────────────────────┤
 │                                     [Hủy]  [PRI Lưu]  │
 └────────────────────────────────────────────────────────┘
@@ -88,23 +109,16 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 ┌─ Nạp tiền mặt ──────────────────────────────────────┐
 │ Số tiền *      [________________] đ                    │
 │ Mô tả          [______________________________]        │
-│                                       [Hủy] [PRI Nạp] │
+│                                       [Hủy] [PRI NẠP] │
 └────────────────────────────────────────────────────────┘
 
 ┌─ Rút tiền mặt ──────────────────────────────────────┐
 │ Số tiền *      [________________] đ                    │
 │ (≤ Số dư hiện tại: 1.250.000.000 đ — BR-PFL002B-02) │
 │ Mô tả          [______________________________]        │
-│                                       [Hủy] [PRI Rút] │
+│                                       [Hủy] [PRI RÚT] │
 └────────────────────────────────────────────────────────┘
 ```
-
-**Readonly display (EDIT mode, trong Z-DLG-BODY):**
-
-| Display | Source | Notes |
-|---------|--------|-------|
-| currencyDisplay | `Portfolio.currency` | Create: editable select (default VND); Edit: readonly — `UpdatePortfolioCommand` không có currency |
-| cashBalanceDisplay | `Portfolio.cashBalance` (MoneyVO) | Readonly; thay đổi chỉ qua [NAP Tiền]/[Rút tiền] (UC-PFL002B-003/004) |
 
 ### 4.4 Slot Sheet
 
@@ -114,13 +128,13 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 | closeBtn | Z-DLG-TITLE | [✕] | — | S | always |
 | nameInput | Z-DLG-BODY | [__] text | ✓ | M | always (BR-PFL002B-01: 1–255 chars, unique per user) |
 | descriptionInput | Z-DLG-BODY | [__] textarea | — | L | always |
-| currencySelect | Z-DLG-BODY | [▼] select | ✓ | M | CREATE only (default VND); EDIT: readonly display |
-| statusSelect | Z-DLG-BODY | [▼] select | — | M | EDIT only; ARCHIVED blocked nếu có positions (BR-PFL002B-03) |
+| currencySelect | Z-DLG-BODY | [▼__] select | ✓ | M | CREATE only (default VND); EDIT: readonly |
+| statusSelect | Z-DLG-BODY | [▼__] select | — | M | EDIT only; ARCHIVED blocked nếu có positions (BR-PFL002B-03) |
 | cashBalanceDisplay | Z-DLG-BODY | display money | — | M | EDIT only (readonly) |
 | depositBtn | Z-DLG-BODY | [CMD] | — | S | EDIT only |
 | withdrawalBtn | Z-DLG-BODY | [CMD] | — | S | EDIT only |
 | archiveWarning | Z-DLG-BODY | warning | — | L | shown iff status=ARCHIVED selected && positions exist (BR-PFL002B-03) |
-| submitBtn | Z-DLG-CMD | [PRI] | — | M | enabled iff form valid (BR-PFL002B-01 pass) |
+| submitBtn | Z-DLG-CMD | [PRI] | — | M | enabled iff form valid (R36: errors.isEmpty) |
 | cancelBtn | Z-DLG-CMD | [Cancel] | — | S | always |
 
 ### 4.5 Binding Sheet
@@ -130,18 +144,19 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 | nameInput | input | UI validation | BR-PFL002B-01 check | DIRTY | "Tên danh mục là bắt buộc" / "Tên không quá 255 ký tự" |
 | descriptionInput | input | UI state | — | DIRTY | — |
 | currencySelect | change | UI state | — | DIRTY (CREATE) | — |
-| statusSelect | change | UI validation | BR-PFL002B-03 check | DIRTY | archiveWarning iff ARCHIVED + positions exist |
+| statusSelect | change | UI validation | BR-PFL002B-03 check | DIRTY | archiveWarning iff status=ARCHIVED selected && positions exist |
 | depositBtn | click | open nested dialog | UC-PFL002B-003 | DEPOSITING | — |
 | withdrawalBtn | click | open nested dialog | UC-PFL002B-004 | WITHDRAWING | — |
 | depositAmountInput | input | UI validation | amount > 0 | DEPOSITING | "Số tiền phải lớn hơn 0" |
 | withdrawalAmountInput | input | UI validation | BR-PFL002B-02 check | WITHDRAWING | "Số tiền rút vượt quá số dư" |
-| depositDialog [PRI Nạp] | click | POST /api/portfolios/:id/deposits | recordCashDeposit | LOADED (cashBalance updated) | success toast `CashDepositRecorded` |
-| withdrawalDialog [PRI Rút] | click | POST /api/portfolios/:id/withdrawals | recordCashWithdrawal | LOADED (cashBalance updated) | success toast `CashWithdrawalRecorded` / BR-PFL002B-02 error |
+| depositDialog [PRI NẠP] | click | POST /api/portfolios/:id/deposits | recordCashDeposit | LOADED (cashBalance updated) | success toast `CashDepositRecorded` |
+| withdrawalDialog [PRI RÚT] | click | POST /api/portfolios/:id/withdrawals | recordCashWithdrawal | LOADED (cashBalance updated) | success toast `CashWithdrawalRecorded` / BR-PFL002B-02 error |
 | submitBtn | click | POST (CREATE) / PUT (EDIT) /api/portfolios | UC-PFL-001 / UC-PFL-003 | SAVING → SAVED | success toast → close → parent reload |
 | cancelBtn / closeBtn | click | close modal (discard) | — | CLOSED | — |
 
 ### 4.6 Exceptions
 
+Không có exception — pattern SDL-G chuẩn.
 
 ### 4.7 ALGO Mapping
 
@@ -150,32 +165,32 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 | titleText | UC-PFL002B-001 | mode-dependent title |
 | nameInput | UC-PFL002B-002 | `CreatePortfolioDTO.name` / `UpdatePortfolioDTO.name` |
 | descriptionInput | UC-PFL002B-002 | `CreatePortfolioDTO.description` / `UpdatePortfolioDTO.description` |
-| currencySelect | UC-PFL-001 | `CreatePortfolioDTO.currency` (CREATE only) |
+| currencySelect | UC-PFL002B-001 | `CreatePortfolioDTO.currency` (CREATE only) |
 | statusSelect | UC-PFL002B-002 | `UpdatePortfolioDTO.status` (EDIT only) |
 | cashBalanceDisplay | UC-PFL002B-001 | `PortfolioEditDTO.cashBalance` (readonly) |
-| depositBtn / depositDialog | UC-PFL002B-003 | `DepositDTO.amount` / `DepositDTO.description` |
-| withdrawalBtn / withdrawalDialog | UC-PFL002B-004 | `WithdrawalDTO.amount` / `WithdrawalDTO.description` |
-| submitBtn | UC-PFL-001 / UC-PFL-003 | POST /api/portfolios · PUT /api/portfolios/:id |
+| depositBtn | UC-PFL002B-003 | `DepositDTO` |
+| withdrawalBtn | UC-PFL002B-004 | `WithdrawalDTO` |
+| depositDialog [PRI NẠP] | UC-PFL002B-003 | `DepositDTO` |
+| withdrawalDialog [PRI RÚT] | UC-PFL002B-004 | `WithdrawalDTO` |
+| submitBtn | UC-PFL002B-001/003 | POST /api/portfolios / PUT /api/portfolios/:id |
 | cancelBtn / closeBtn | — | close modal |
-| loadingState / errorState | UC-PFL002B-001 | UI state only |
 
+---
 
-
-
-## 5. Trường & control
+## §5 Trường & control
 
 | Mã | Nhãn VN | Kiểu | BB | Validation | DTO Field |
-|-------------|-------------|----------|:--:|--------------------|----------------------------|
+|----|---------|-----|:--:|------------|-----------|
 | `name` | Tên danh mục | Text | ✓ | Required, 1–255 chars, unique per user (BR-PFL002B-01) | `CreatePortfolioDTO.name` / `UpdatePortfolioDTO.name` |
 | `description` | Mô tả | Textarea | | Optional | `CreatePortfolioDTO.description` / `UpdatePortfolioDTO.description` |
-| `currency` | Tiền tệ | Select | ✓ (create) | Default 'VND'; CREATE only — EDIT readonly | `CreatePortfolioDTO.currency` |
+| `currency` | Tiền tệ | Select | ✓ (create) | Default 'VND'; CREATE only — EDIT readonly | `CreatePortfolioDTO.currency` / `UpdatePortfolioDTO.currency` |
 | `status` | Trạng thái | Select | (edit) | ACTIVE / INACTIVE / ARCHIVED; ARCHIVED blocked nếu có positions (BR-PFL002B-03) | `UpdatePortfolioDTO.status` |
 | `cashBalance` | Số dư tiền mặt | Money display | | Readonly (EDIT) — thay đổi qua nạp/rút | `PortfolioEditDTO.cashBalance` |
 
 **Validation rules (BR-PFL002B):**
 
 | Rule | Message | Domain Rule |
-|-----------------------|----------------------------|--------------|
+|------|---------|-------------|
 | name required | "Tên danh mục là bắt buộc" | BR-PFL002B-01 |
 | name > 255 chars | "Tên không quá 255 ký tự" | BR-PFL002B-01 |
 | name duplicate (per user) | "Tên danh mục đã tồn tại" | BR-PFL002B-01 |
@@ -185,127 +200,157 @@ Modal tạo mới hoặc sửa danh mục đầu tư — nhập tên, mô tả; 
 ### 5.1 Enum — PortfolioStatus (inherited from Portfolio entity)
 
 | Value | Label VN | Notes |
-|-----------|--------------|-------|
+|-------|----------|-------|
 | `ACTIVE` | Đang hoạt động | Default on create |
 | `INACTIVE` | Tạm ngưng | Optional |
 | `ARCHIVED` | Đã đóng | Blocked nếu positions exist (BR-PFL002B-03); reactivate cần KTT approval (BR-PFL002B-04) |
 
-## 6. Hành động
+---
 
-| Nút | Kết quả | Quyền | Use Case | Semantic | Success | Failure |
-|-------------|---------------------------|-------|-------------|----------|---------|---------|
-| **Tạo** (CREATE) | POST /api/portfolios | Edit | UC-PFL-001 | PRI | Success toast → close modal → PFL-001 reload (`PortfolioCreated`) | Inline BR-PFL002B-01 error / error banner + Retry |
-| **Lưu** (EDIT) | PUT /api/portfolios/:id | Edit | UC-PFL-003 / UC-PFL002B-002 | PRI | Success toast → close modal → PFL-002a reload (`PortfolioUpdated`) | Inline BR-PFL002B-01/03 error / error banner + Retry |
-| **NAP Tiền** (EDIT) | POST /api/portfolios/:id/deposits | Edit | UC-PFL002B-003 | CMD | Success toast → cashBalance updated (`CashDepositRecorded`) | amount ≤ 0 error |
-| **Rút tiền** (EDIT) | POST /api/portfolios/:id/withdrawals | Edit | UC-PFL002B-004 | CMD | Success toast → cashBalance updated (`CashWithdrawalRecorded`) | BR-PFL002B-02 insufficient balance |
-| **Hủy** | Đóng modal (discard) | View | — | Cancel | — | — |
-| **✕** | Đóng modal (discard) | View | — | Close | — | — |
+## §6 Hành động
+
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| create | Tạo | PRI | Click [PRI Tạo] | UC-PFL-001 | CreatePortfolioDTO | BR-PFL002B-01 | POST /api/portfolios | SAVING → SAVED | ERROR | SAVING→SAVED/ERROR | PFL002_14 |
+| save | Lưu | PRI | Click [PRI Lưu] | UC-PFL-003 | UpdatePortfolioDTO | BR-PFL002B-01..03 | PUT /api/portfolios/:id | SAVING → SAVED | ERROR | SAVING→SAVED/ERROR | PFL002_13 |
+| deposit | Nạp tiền | CMD | Click [NẠP TIỀN] | UC-PFL002B-003 | DepositDTO | BR-PFL002B-003 | POST /api/portfolios/:id/deposits | DEPOSITING → LOADED | ERROR | DEPOSITING→LOADED/ERROR | PFL002_17 |
+| withdraw | Rút tiền | CMD | Click [RÚT TIỀN] | UC-PFL002B-004 | WithdrawalDTO | BR-PFL002B-02 | POST /api/portfolios/:id/withdrawals | WITHDRAWING → LOADED | ERROR | WITHDRAWING→LOADED/ERROR | PFL002_18 |
+| cancel | Hủy | Cancel | Click [Hủy] | — | — | — | Discard changes | CLOSED | — | CLOSED | PFL002_15 |
+| closeModal | Đóng | Close | Click [✕] | — | — | — | Close modal | CLOSED | — | CLOSED | PFL002_16 |
 
 **Success flow (Tạo/Lưu):** validate form (BR-PFL002B-01..03) → POST/PUT /api/portfolios → success toast → close modal → reload parent (PFL-001a hoặc PFL-002a). **Success flow (Nạp/Rút):** validate amount (> 0; rút ≤ cashBalance — BR-PFL002B-02) → POST deposits/withdrawals → cashBalanceDisplay cập nhật → success toast.
 
-## 7. API / dữ liệu
+---
+
+## §7 API / dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-### 7.2 Result DTO
 
-| Method | Resource | DTO |
-|--------|------------------------|------------------------------|
-| GET | `/api/portfolios/:id` | `PortfolioDTO` (edit load — UC-PFL002B-001) |
-| POST | `/api/portfolios` | `CreatePortfolioDTO` → `PortfolioDTO` |
-| PUT | `/api/portfolios/:id` | `UpdatePortfolioDTO` → `PortfolioDTO` |
-| POST | `/api/portfolios/:id/deposits` | `DepositDTO` → `PortfolioDTO` |
-| POST | `/api/portfolios/:id/withdrawals` | `WithdrawalDTO` → `PortfolioDTO` |
-
-### 7.1 Request DTO — `CreatePortfolioDTO`
+### 7.1 Request DTO
 
 ```typescript
 interface CreatePortfolioDTO {
     name: string;           // Required, 1–255 chars, unique per user (BR-PFL002B-01)
     description?: string;   // Optional
-    currency: 'VND' | 'USD'; // Required, default 'VND' (CREATE only)
+    currency: 'VND' | 'USD'; // Required, default 'VND'
 }
-```
 
-### 7.2 Request DTO — `UpdatePortfolioDTO`
-
-```typescript
 interface UpdatePortfolioDTO {
-    name: string;           // Required, 1–255 chars (BR-PFL002B-01)
-    description?: string;   // Optional
-    status?: PortfolioStatus; // Optional; ARCHIVED blocked if positions exist (BR-PFL002B-03)
+    name?: string;
+    description?: string;
+    status?: 'ACTIVE' | 'INACTIVE' | 'ARCHIVED'; // ARCHIVED blocked if positions exist (BR-PFL002B-03)
 }
-```
 
-### 7.3 Request DTO — `DepositDTO`
-
-```typescript
 interface DepositDTO {
     amount: number;         // Required, > 0
     description?: string;   // Optional
 }
-```
 
-### 7.4 Request DTO — `WithdrawalDTO`
-
-```typescript
 interface WithdrawalDTO {
     amount: number;         // Required, > 0 AND ≤ cashBalance (BR-PFL002B-02)
     description?: string;   // Optional
 }
 ```
 
-## 8. Empty / Error / Loading
+### 7.2 Result DTO
 
-| State | Copy | Domain Meaning |
-|-----------------|----------------------------------|----------------------------------|
-| Loading (EDIT) | Skeleton form | GET /api/portfolios/:id in-flight (LOADING) |
-| Validation error | "Tên danh mục là bắt buộc" | BR-PFL002B-01 |
-| Validation error | "Tên không quá 255 ký tự" | BR-PFL002B-01 |
-| Duplicate name | "Tên danh mục đã tồn tại" | BR-PFL002B-01 (unique per user) |
-| Archive warning | "Danh mục có vị thế không thể đóng" | BR-PFL002B-03 |
-| Insufficient balance | "Số tiền rút vượt quá số dư" | BR-PFL002B-02 |
-| API error | "Đã xảy ra lỗi khi lưu. [Thử lại]" | ERROR → retry |
-| Success | Toast → đóng modal → reload parent | `PortfolioCreated` / `PortfolioUpdated` / `CashDepositRecorded` / `CashWithdrawalRecorded` |
+```typescript
+interface PortfolioDTO {
+    id: string;
+    name: string;
+    description?: string;
+    currency: 'VND' | 'USD';
+    status: 'ACTIVE' | 'INACTIVE' | 'ARCHIVED';
+    cashBalance: number;
+    createdAt: string;
+    updatedAt: string;
+}
 
-## 9. State Machine
-
-> Canonical: `./domain/design.md` §7 Domain State (9 states).
-
-```text
-INITIAL ──(modal open)──► LOADING ──(GET ok)──► LOADED ──(input change)──► DIRTY
-DIRTY ──(click Lưu)──► SAVING ──(OK)──► SAVED ──(toast + close)──► parent reload
-SAVING ──(fail)──► ERROR ──(retry)──► SAVING
-LOADED/DIRTY ──(click Nạp tiền)──► DEPOSITING ──(OK)──► LOADED (cashBalance updated)
-LOADED/DIRTY ──(click Rút tiền)──► WITHDRAWING ──(OK)──► LOADED (cashBalance updated)
-LOADED/DIRTY ──(click Hủy / ✕)──► CLOSED (discard)
+interface PortfolioEditDTO {
+    id: string;
+    name: string;
+    description?: string;
+    currency: 'VND' | 'USD';
+    status: 'ACTIVE' | 'INACTIVE' | 'ARCHIVED';
+    cashBalance: number;
+}
 ```
 
-| State | Trigger | UI |
-|---------------|------------------------------|-----------------------------------------|
-| `INITIAL` | Modal open | Form reset; defaults (CREATE: currency=VND) |
-| `LOADING` | GET portfolio in-flight (EDIT) | Form skeleton |
-| `LOADED` | Form ready | Form displayed with current values; cashBalance readonly |
-| `DIRTY` | User changed fields | [PRI Lưu] enabled |
-| `SAVING` | POST/PUT in-flight | Save button → Loading spinner, form locked |
-| `SAVED` | Save confirmed | Success toast → close modal → parent reload |
-| `DEPOSITING` | Deposit dialog open (EDIT) | Nested dialog: amount + description + [PRI Nạp] |
-| `WITHDRAWING` | Withdrawal dialog open (EDIT) | Nested dialog: amount + description + [PRI Rút] + BR-PFL002B-02 check |
-| `ERROR` | API failure / validation err | Inline field errors + error banner + Retry |
+### 7.3 Enums
+
+| Enum | Values |
+|------|--------|
+| `PortfolioStatus` | `ACTIVE`, `INACTIVE`, `ARCHIVED` |
 
 ---
 
-## 10. §36A — Domain Traceability
+## §8 Empty / Error States
+
+| State | Copy VN |
+|-------|---------|
+| **LOADING** (EDIT) | Skeleton form | GET /api/portfolios/:id in-flight (LOADING) |
+| **VALIDATION_ERROR** | "Tên danh mục là bắt buộc" | BR-PFL002B-01 |
+| **VALIDATION_ERROR** | "Tên không quá 255 ký tự" | BR-PFL002B-01 |
+| **VALIDATION_ERROR** | "Tên danh mục đã tồn tại" | BR-PFL002B-01 (unique per user) |
+| **VALIDATION_ERROR** | "Danh mục có vị thế không thể đóng" | BR-PFL002B-03 |
+| **VALIDATION_ERROR** | "Số tiền rút vượt quá số dư" | BR-PFL002B-02 |
+| **ERROR** | "Đã xảy ra lỗi khi lưu. [Thử lại]" | ERROR → retry |
+| **SAVED** | "Đã tạo danh mục" | Toast |
+| **SAVED** | "Đã cập nhật danh mục" | Toast |
+| **SAVED** | "Đã nạp tiền" | Toast |
+| **SAVED** | "Đã rút tiền" | Toast |
+
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: modal open
+    LOADING --> LOADED: GET /api/portfolios/:id OK (EDIT)
+    LOADING --> ERROR: failure
+    LOADED --> DIRTY: input change
+    DIRTY --> SAVING: click [PRI Lưu/Tạo]
+    SAVING --> SAVED: PUT/POST OK
+    SAVING --> ERROR: PUT/POST fail
+    SAVED --> CLOSED: toast + close
+    DIRTY --> CLOSED: click [Hủy] / [✕]
+    LOADED --> DEPOSITING: click [NẠP TIỀN]
+    DEPOSITING --> LOADED: POST OK
+    DEPOSITING --> ERROR: POST fail
+    LOADED --> WITHDRAWING: click [RÚT TIỀN]
+    WITHDRAWING --> LOADED: POST OK
+    WITHDRAWING --> ERROR: POST fail
+    ERROR --> VALIDATING: retry / fix input
+    CLOSED --> LOADING: parent clicks "Tạo mới" / "Sửa"
+```
+
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Modal component mounted, not yet opened
+- `LOADING`: GET /api/portfolios/:id in-flight (EDIT), skeleton form
+- `LOADED`: PortfolioDTO received — form populated, pristine (EDIT) / empty (CREATE)
+- `DIRTY`: User changed fields, [PRI Lưu/Tạo] enabled
+- `SAVING`: Click [PRI Lưu/Tạo], spinner on button, form locked
+- `SAVED`: PUT/POST OK, success toast, close modal, parent reload
+- `DEPOSITING` / `WITHDRAWING`: Nested dialog open, amount + description, [PRI NẠP/RÚT]
+- `ERROR`: API failure, error banner + Retry
+- `CLOSED`: Modal closed (cancel / success / close)
+
+---
+
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
-> Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (23 items).
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 23 items, PASS ≥10).
 
-**§36A items traced (23 items — mirror of domain §6.1):**
+**§10 items traced (from this SPEC's actual UI — mirror of domain §6.1):**
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|----|----------------------|------------|-------------------------|------------------------------|------|--------------|----------------|
+|---|-------------|------|----------------|-----------|------|----------|----------|
 | 1 | editForm | FORM | PortfolioEditVO — form chỉnh sửa | `PortfolioEditDTO` | — | UC-PFL002B-001 | LOADED |
 | 2 | portfolioNameInput | INPUT | Portfolio.name | `PortfolioEditDTO.name` | — | UC-PFL002B-002 | LOADED/DIRTY |
 | 3 | nameValidationError | STATUS | ValidationErrorVO — tên trống/quá dài/trùng | — | — | UC-PFL002B-002 | DIRTY |
@@ -330,36 +375,30 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 22 | savedIndicator | FEEDBACK | Save confirmed | — | — | UC-PFL002B-002 | SAVED |
 | 23 | errorState | FEEDBACK | Error message + retry | — | — | UC-PFL002B-002 | ERROR |
 
-**Total: 23 items. Target: >= 10. Status: PASS.**
+**Total: 23 items. Target: ≥10. Status: PASS.**
 
 ---
 
-## 11. §36B — Canonical Checklist
+## §11 §36B Canonical Checklist
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 23 rows (mirror domain §6.1) |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO field or — |
-| 3 | §36A Use Case column filled | PASS | UC-PFL002B-001..004 / UC-PFL-001/003 |
-| 4 | §4 SDL Pattern Decision (SDL-G) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 (create + edit + nested dialogs) |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.4 (4 interfaces) |
-| 10 | State Machine present (≥3 states) | PASS | §9: 9 states (canonical domain §7) |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 36 keys `PFL002B_N` (vi/en paired) |
-| 13 | §14 Liên kết (back links) | PASS | §14: PFL-001a, PFL-002a, domain, entity, UCs |
-| 14 | §36B checklist itself present | PASS | This section |
-
-**Checklist Result: 14/14 PASS**
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 23 rows (mirror domain §6.1)
+- [x] §36A DTO Field column filled — All rows map to DTO field or —
+- [x] §36A Use Case column filled — UC-PFL002B-001..004 / UC-PFL-001/003
+- [x] §4 SDL Pattern Decision (SDL-G + FB-04) — §4.1
+- [x] §4 Zone Allocation (Z-DLG-TITLE / Z-DLG-BODY / Z-DLG-CMD) — §4.2
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3 (create + edit + nested dialogs)
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7.1–7.4 (4 interfaces)
+- [x] State Machine present (≥3 states) — §9: 9 states (canonical domain §7)
+- [x] §36D Damodaran / Regulatory BC Mapping — §12
+- [x] I18N keys ≥15 with screen prefix — §13: 36 keys `PFL002_N`
+- [x] §14 Links (hierarchy + cross-link + context contract) — §14
+- [x] §11 checklist itself present — This section
 
 ---
 
-## 12. §36D — Damodaran BC Mapping
-
-> Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
+## §12 §36D Damodaran BC Mapping
 
 | BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
 |----|----------------|------------------|------------------|-------------|
@@ -369,105 +408,146 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | PFL | Cash Balance Management (BC-14) | cashBalance MoneyVO — deposit/withdrawal recording (CashTransactionVO) | Damodaran Ch.9 (Cash & Liquidity Management) | cashBalanceDisplay, depositBtn, withdrawalBtn, depositDialog, withdrawalDialog |
 | PFL | Withdrawal Constraint (BC-14) | withdrawal amount ≤ cashBalance (BR-PFL002B-02) | Damodaran Ch.9 (Liquidity Constraints) | withdrawalAmountInput, withdrawalError |
 
-**Total: 5 BC mappings. Target: >= 5. Status: PASS.**
+**Total: 5 BC mappings. Target: ≥5. Status: PASS.**
 
 ---
 
-## 13. I18N Keys
+## §13 I18N keys
 
-> **Convention (verified 2026-10-12):** numeric registry `PFL002B_N` (N = 1..36). Flat keys in `i18n/vi.json` + `i18n/en.json`; HTML wireframe embeds the identical registry as its `i18nData` service (authoritative consumer). All UI text rendered via `i18nGetText('PFL002B_N')` / `data-i18n` attributes — no hardcoded user-facing strings.
+```json
+{
+  "PFL002_1": "Tạo danh mục mới",
+  "PFL002_2": "Sửa danh mục",
+  "PFL002_3": "Tên danh mục",
+  "PFL002_4": "Mô tả",
+  "PFL002_5": "Tiền tệ",
+  "PFL002_6": "Trạng thái",
+  "PFL002_7": "Số dư tiền mặt",
+  "PFL002_8": "Việt Nam Đồng (VND)",
+  "PFL002_9": "US Dollar (USD)",
+  "PFL002_10": "Đang hoạt động",
+  "PFL002_11": "Tạm ngưng",
+  "PFL002_12": "Đã đóng",
+  "PFL002_13": "Lưu",
+  "PFL002_14": "Tạo",
+  "PFL002_15": "Hủy",
+  "PFL002_16": "Đóng",
+  "PFL002_17": "NẠP TIỀN",
+  "PFL002_18": "RÚT TIỀN",
+  "PFL002_19": "Nạp tiền mặt",
+  "PFL002_20": "Rút tiền mặt",
+  "PFL002_21": "Số tiền",
+  "PFL002_22": "Tên danh mục là bắt buộc",
+  "PFL002_23": "Tên không quá 255 ký tự",
+  "PFL002_24": "Tên danh mục đã tồn tại",
+  "PFL002_25": "Danh mục có vị thế không thể đóng",
+  "PFL002_26": "Số tiền rút vượt quá số dư",
+  "PFL002_27": "Đã xảy ra lỗi khi lưu. Thử lại?",
+  "PFL002_28": "Đã tạo danh mục",
+  "PFL002_29": "Đã cập nhật danh mục",
+  "PFL002_30": "Đã nạp tiền",
+  "PFL002_31": "Đã rút tiền",
+  "PFL002_32": "Đang tải...",
+  "PFL002_33": "Đang lưu...",
+  "PFL002_34": "Đang nạp...",
+  "PFL002_35": "Đang rút...",
+  "PFL002_36": "Số tiền phải lớn hơn 0",
+  "PFL002_37": "Tối đa",
+  "PFL002_38": "đ",
+  "PFL002_39": "VND"
+}
+```
 
-### vi.json
-
-| Key | Vietnamese | Notes |
-|-----|------------|-------|
-| `PFL002B_1` | Tạo danh mục mới | Header (create mode) |
-| `PFL002B_2` | Sửa danh mục | Header (edit mode) |
-| `PFL002B_3` | Tên danh mục | Text input |
-| `PFL002B_4` | Mô tả | Textarea |
-| `PFL002B_5` | Tiền tệ | Dropdown (create) |
-| `PFL002B_6` | Trạng thái | Dropdown (edit) |
-| `PFL002B_7` | Số dư tiền mặt | Readonly display (edit) |
-| `PFL002B_8` | Việt Nam Đồng (VND) | Option |
-| `PFL002B_9` | US Dollar (USD) | Option |
-| `PFL002B_10` | Đang hoạt động | Option |
-| `PFL002B_11` | Tạm ngưng | Option |
-| `PFL002B_12` | Đã đóng | Option |
-| `PFL002B_13` | Lưu | Primary button (edit) |
-| `PFL002B_14` | Tạo | Primary button (create) |
-| `PFL002B_15` | Hủy | Secondary button |
-| `PFL002B_16` | Đóng | Close button |
-| `PFL002B_17` | Nạp tiền | Command button (edit) |
-| `PFL002B_18` | Rút tiền | Command button (edit) |
-| `PFL002B_19` | Nạp tiền mặt | Nested dialog title |
-| `PFL002B_20` | Rút tiền mặt | Nested dialog title |
-| `PFL002B_21` | Số tiền | Nested dialog input |
-| `PFL002B_22` | Tên danh mục là bắt buộc | Validation error (BR-PFL002B-01) |
-| `PFL002B_23` | Tên không quá 255 ký tự | Validation error (BR-PFL002B-01) |
-| `PFL002B_24` | Tên danh mục đã tồn tại | Validation error (duplicate name) |
-| `PFL002B_25` | Danh mục có vị thế không thể đóng | BR-PFL002B-03 warning |
-| `PFL002B_26` | Số tiền rút vượt quá số dư | BR-PFL002B-02 error |
-| `PFL002B_27` | Đã xảy ra lỗi khi lưu. Thử lại? | API error |
-| `PFL002B_28` | Đã tạo danh mục | Success toast |
-| `PFL002B_29` | Đã cập nhật danh mục | Success toast |
-| `PFL002B_30` | Đã nạp tiền | Success toast |
-| `PFL002B_31` | Đã rút tiền | Success toast |
-| `PFL002B_32` | Đang tải... | Form loading status |
-| `PFL002B_33` | Đang lưu... | Saving button text |
-| `PFL002B_34` | Số tiền phải lớn hơn 0 | Amount validation (deposit/withdrawal dialogs) |
-| `PFL002B_35` | Tối đa | Withdraw hint prefix |
-| `PFL002B_36` | đ | Currency symbol (money display) |
-
-### en.json
-
-| Key | English | Notes |
-|-----|---------|-------|
-| `PFL002B_1` | Create Portfolio | Header (create mode) |
-| `PFL002B_2` | Edit Portfolio | Header (edit mode) |
-| `PFL002B_3` | Portfolio Name | Text input |
-| `PFL002B_4` | Description | Textarea |
-| `PFL002B_5` | Currency | Dropdown (create) |
-| `PFL002B_6` | Status | Dropdown (edit) |
-| `PFL002B_7` | Cash Balance | Readonly display (edit) |
-| `PFL002B_8` | Vietnamese Dong (VND) | Option |
-| `PFL002B_9` | US Dollar (USD) | Option |
-| `PFL002B_10` | Active | Option |
-| `PFL002B_11` | Inactive | Option |
-| `PFL002B_12` | Archived | Option |
-| `PFL002B_13` | Save | Primary button (edit) |
-| `PFL002B_14` | Create | Primary button (create) |
-| `PFL002B_15` | Cancel | Secondary button |
-| `PFL002B_16` | Close | Close button |
-| `PFL002B_17` | Deposit | Command button (edit) |
-| `PFL002B_18` | Withdraw | Command button (edit) |
-| `PFL002B_19` | Cash Deposit | Nested dialog title |
-| `PFL002B_20` | Cash Withdrawal | Nested dialog title |
-| `PFL002B_21` | Amount | Nested dialog input |
-| `PFL002B_22` | Portfolio name is required | Validation error (BR-PFL002B-01) |
-| `PFL002B_23` | Name must be 255 characters or less | Validation error (BR-PFL002B-01) |
-| `PFL002B_24` | Portfolio name already exists | Validation error (duplicate name) |
-| `PFL002B_25` | Portfolio with positions cannot be archived | BR-PFL002B-03 warning |
-| `PFL002B_26` | Withdrawal amount exceeds cash balance | BR-PFL002B-02 error |
-| `PFL002B_27` | Failed to save. Retry? | API error |
-| `PFL002B_28` | Portfolio created | Success toast |
-| `PFL002B_29` | Portfolio updated | Success toast |
-| `PFL002B_30` | Deposit recorded | Success toast |
-| `PFL002B_31` | Withdrawal recorded | Success toast |
-| `PFL002B_32` | Loading... | Form loading status |
-| `PFL002B_33` | Saving... | Saving button text |
-| `PFL002B_34` | Amount must be greater than 0 | Amount validation (deposit/withdrawal dialogs) |
-| `PFL002B_35` | Max | Withdraw hint prefix |
-| `PFL002B_36` | VND | Currency code (money display) |
-
-**Total: 36 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+**§13 total: 39 keys. Format: `PFL002_N`. vi/en parity: OK. Status: PASS.**
 
 ---
 
-## 14. Liên kết
+## §14 Liên kết
 
-- Parent (create): [PFL-001a — Danh sách danh mục đầu tư](../../001/a/SPEC.md)
-- Parent (edit): [PFL-002a — Chi tiết danh mục đầu tư](../a/SPEC.md)
-- Domain: [PFL-002b/domain/design.md](./domain/design.md)
-- Entity: [PFL-002b/entity/design.md](./entity/design.md)
-- Use cases: [UC-PFL-001](../../001/a/domain/usecase/UC-PFL-001.md) (create), [UC-PFL-003](../../001/a/domain/usecase/UC-PFL-003.md) (update)
-- Child tabs (PFL-002a): [PFL-002c — Positions Tab](../c/SPEC.md), [PFL-002d — Transactions Tab](../d/SPEC.md)
+- **Parent (create)**: [PFL-001a — Danh sách danh mục đầu tư](../001/a/SPEC.md)
+- **Parent (edit)**: [PFL-002a — Chi tiết danh mục đầu tư](../a/SPEC.md)
+- **Domain**: [PFL-002b/domain/design.md](./domain/design.md)
+- **Entity**: [PFL-002b/entity/design.md](./entity/design.md)
+- **Use cases**: [UC-PFL-001](../001/a/domain/usecase/UC-PFL-001.md) (create), [UC-PFL-003](../001/a/domain/usecase/UC-PFL-003.md) (update)
+- **Business Pattern**: [FB-04 Transaction Entry Pattern](../FINANCIAL_PATTERN_CATALOG.md#fb-04)
+- **Child tabs (PFL-002a)**: [PFL-002c — Positions Tab](../c/SPEC.md), [PFL-002d — Transactions Tab](../d/SPEC.md)
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---------------|-----------|------------------|
+| PFL-001a | Parent (create) | inherits: companyId, periodId; requiredParams: —; restoreOnBack: true |
+| PFL-002a | Parent (edit) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+| PFL-002c | Child tab (positions) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+| PFL-002d | Child tab (transactions) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Create portfolio
+
+```
+Given: User click [PRI + Tạo mới] on PFL-001
+When:  Modal opens CREATE mode
+Then:  Form empty, currency = VND default, status = ACTIVE
+And:   Submit valid → SAVED → CLOSED → parent reload → toast "Đã tạo danh mục"
+```
+
+#### AC-2: Edit portfolio
+
+```
+Given: User click [Sửa] on PFL-002 row
+When:  Modal opens EDIT mode with portfolio data
+Then:  Name editable, currency readonly, status editable
+And:   Submit valid → SAVED → CLOSED → parent reload → toast "Đã cập nhật danh mục"
+```
+
+#### AC-3: Cash deposit
+
+```
+Given: User click [NẠP TIỀN] on EDIT mode
+When:  Nested dialog opens, enter amount > 0, description
+Then:  POST /deposits success → cashBalance updated → toast "Đã nạp tiền"
+```
+
+#### AC-4: Cash withdrawal
+
+```
+Given: User click [RÚT TIỀN] on EDIT mode
+When:  Nested dialog opens, enter amount ≤ cashBalance
+Then:  POST /withdrawals success → cashBalance updated → toast "Đã rút tiền"
+And:   If amount > cashBalance → inline error "Số tiền rút vượt quá số dư"
+```
+
+#### AC-5: Validation
+
+```
+Given: User submit with empty name
+When:  Click [PRI Tạo/Lưu]
+Then:  Inline error "Tên danh mục là bắt buộc" (PFL002_22)
+And:   [PRI] disabled until valid
+```
+
+#### AC-6: Archive blocked
+
+```
+Given: User set status = ARCHIVED on portfolio with positions
+When:  Click [PRI Lưu]
+Then:  Validation error "Danh mục có vị thế không thể đóng" (PFL002_25)
+And:   Status reverts, archiveWarning displayed
+```
+
+#### AC-7: Error handling
+
+```
+Given: API call failed
+When:  State = ERROR
+Then:  Error banner "Đã xảy ra lỗi khi lưu. Thử lại?" (PFL002_27)
+And:   Click [Thử lại] → SAVING → SAVED/ERROR
+```
+
+#### AC-8: No orphan UI
+
+```
+Given: Mọi screen item trong SPEC
+Then:  Mỗi item trace được → DTO field → ALGO → Use Case → State → Interaction
+```

@@ -8,7 +8,7 @@
 | **Priority**  | P2                                                   |
 | **Độ chín**  | A                                                     |
 | **Screen Type** | S2 Detail Tab — Security & Session Management (density D2, anchor: securityForm) |
-| **Pattern**   | SDL-G — Form with Sections (domain §6.1: PATTERN-006) |
+| **Pattern**   | FB-15 Configuration Workspace (tab form: SDL-G Form with Sections / PATTERN-006) |
 | **Bounded Context** | User Management (Supporting — Generic) |
 
 ---

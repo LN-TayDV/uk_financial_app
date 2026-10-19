@@ -92,8 +92,7 @@
                             <tr
                                 v-for="p in sortedPositions"
                                 :key="p.id"
-                                :class="{ 'row--selected': selectedPositionId === p.id }"
-                                @click="selectPosition(p.id)"
+                                @click="navigateToPositionDetail(p.id)"
                             >
                                 <td class="link-cell">{{ p.securitySymbol }}</td>
                                 <td>{{ p.securityName }}</td>
@@ -111,72 +110,18 @@
                                 <td :class="gainColorClass(p.unrealizedGainPct)" class="text-right">
                                     {{ formatPct(p.unrealizedGainPct) }}
                                 </td>
+                                <td class="cell-center">
+                                    <button class="btn btn--outline btn--sm" @click.stop="editPosition(p.id)">
+                                        {{ t('PFL002C_17') }}
+                                    </button>
+                                    <button class="btn btn--danger btn--sm" @click.stop="deletePosition(p.id)">
+                                        {{ t('PFL002C_18') }}
+                                    </button>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-
-                <!-- Detail Panel -->
-                <aside v-if="selectedPosition" class="pfl002c__detail" aria-label="Chi tiết vị thế">
-                    <div class="pfl002c__detail-header">
-                        <h3 class="pfl002c__detail-title">{{ selectedPosition.securityName }}</h3>
-                        <button
-                            class="pfl002c__btn"
-                            type="button"
-                            @click="selectedPositionId = null"
-                        >
-                            {{ t('PFL002C_54') }}
-                        </button>
-                    </div>
-
-                    <div class="pfl002c__detail-grid">
-                        <div class="pfl002c__detail-label">{{ t('PFL002C_8') }}</div>
-                        <div class="pfl002c__detail-value">{{ selectedPosition.securitySymbol }}</div>
-
-                        <div class="pfl002c__detail-label">{{ t('PFL002C_9') }}</div>
-                        <div class="pfl002c__detail-value">{{ selectedPosition.securityName }}</div>
-
-                        <div class="pfl002c__detail-label">{{ t('PFL002C_10') }}</div>
-                        <div class="pfl002c__detail-value">{{ selectedPosition.quantity.toLocaleString() }}</div>
-
-                        <div class="pfl002c__detail-label">{{ t('PFL002C_11') }}</div>
-                        <div class="pfl002c__detail-value">{{ formatVND(selectedPosition.averageCost) }}</div>
-
-                        <div class="pfl002c__detail-label">{{ t('PFL002C_12') }}</div>
-                        <div class="pfl002c__detail-value">{{ formatVND(selectedPosition.costBasis) }}</div>
-
-                        <div class="pfl002c__detail-label">{{ t('PFL002C_13') }}</div>
-                        <div class="pfl002c__detail-value">{{ formatVND(selectedPosition.currentPrice) }}</div>
-
-                        <div class="pfl002c__detail-label">{{ t('PFL002C_14') }}</div>
-                        <div class="pfl002c__detail-value">{{ formatVND(selectedPosition.marketValue) }}</div>
-
-                        <div class="pfl002c__detail-label">{{ t('PFL002C_15') }}</div>
-                        <div class="pfl002c__detail-value">
-                            {{ selectedPosition.unrealizedGain > 0 ? '+' : '' }}{{ formatVND(selectedPosition.unrealizedGain) }}
-                        </div>
-
-                        <div class="pfl002c__detail-label">{{ t('PFL002C_16') }}</div>
-                        <div class="pfl002c__detail-value">{{ formatPct(selectedPosition.unrealizedGainPct) }}</div>
-                    </div>
-
-                    <div style="margin-top: 12px; display: flex; gap: 8px;">
-                        <button
-                            class="pfl002c__btn pfl002c__btn--primary"
-                            type="button"
-                            @click="editPosition(selectedPosition.id)"
-                        >
-                            {{ t('PFL002C_17') }}
-                        </button>
-                        <button
-                            class="pfl002c__btn"
-                            type="button"
-                            @click="deletePosition(selectedPosition.id)"
-                        >
-                            {{ t('PFL002C_18') }}
-                        </button>
-                    </div>
-                </aside>
             </div>
 
             <!-- Summary bar (giữ nguyên) -->
@@ -312,7 +257,8 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, onMounted, ref} from 'vue'
+import {onMounted, ref} from 'vue'
+import {useRoute, useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     addPosition,
@@ -333,12 +279,9 @@ import {
     formatVND,
     gainColorClass,
     loadData,
-    positions,
     positionToDelete,
     saveAddPosition,
     saveEditPosition,
-    selectedPositionId,
-    selectPosition,
     setSort,
     showToast,
     sortedPositions,
@@ -347,14 +290,14 @@ import {
     toast
 } from './pfl002c.vm'
 
+const route = useRoute()
+const router = useRouter()
+
 onMounted(() => {
     loadData('pf-001')
 })
 
-// Detail panel selection (layout standard: click row → detail panel)
-const selectedPosition = computed(() => positions.value.find(p => p.id === selectedPositionId.value))
-
-// Add position form state
+// Add position form state (used by template Add Position Modal)
 const newPosSymbol = ref('')
 const newPosName = ref('')
 const newPosQty = ref(0)
@@ -371,6 +314,13 @@ function handleAddPosition() {
     newPosAvgCost.value = 0
     newPosPrice.value = 0
     newPosSector.value = ''
+    closeAddPositionModal()
+}
+
+function navigateToPositionDetail(positionId: string): void {
+    const portfolioId = route.query.portfolioId
+    const pid = Array.isArray(portfolioId) ? portfolioId[0] : portfolioId
+    router.push({name: 'PFL002E', query: {portfolioId: String(pid), positionId}})
 }
 
 function onExport(): void {
@@ -387,9 +337,11 @@ void closeDeleteConfirm
 void closeEditPosition
 void confirmDeletePosition
 void deletePosition
+void editPosition
 void saveEditPosition
 void showToast
 void toast
+void handleAddPosition
 </script>
 
 <style scoped src="./pfl002c.style.css"></style>

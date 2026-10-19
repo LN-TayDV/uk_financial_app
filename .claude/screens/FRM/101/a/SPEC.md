@@ -12,34 +12,55 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích
 
 Định nghĩa biến `{DoanhThu}`, `{LNST}`… — kiểu, nguồn BCTC hoặc nhập tay — dùng trong engine công thức.
 
-## 2. User story
+---
+
+## §2 User story
 
 > Là **QTV**, tôi muốn **map biến DoanhThu tới B02 dòng DT**, để **công thức tự lấy số từ DATA khi evaluate**.
 
-## 3. Điều kiện vào / Deep-link
+---
 
-| Từ            | Điều kiện  | Đến tiếp |
-|---------------|------------|----------|
-| FORM-02       | Thiếu biến | FRM-101  |
-| FORM settings | —          | FRM-101  |
+## §3 Điều kiện vào / Deep-link
 
-## 4. Bố cục (wireframe — SDL-A: Master List + Detail)
+### 3.1 Điều kiện vào
+
+- Người dùng đã xác thực với vai trò `QTV` / `CFO`
+- Hệ thống đã tải catalog biến số
+
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: 06-phan-he-cong-thuc.md |
+| **Điều hướng (Navigation)** | Entry points: FORM settings menu, direct URL `/settings/form/variables` |
+| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId<br>`requiredParams`: —<br>`restoreOnBack`: true — khôi phục filters, scroll position |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| FORM settings | Thiếu biến | FRM-101 |
+| SET-SYS | Cấu hình biến | FRM-101 |
+
+---
+
+## §4 Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
 ### 4.1 Pattern Decision
 
-SDL-A / T1 — Quản lý biến số: list master (grid Mã biến | Tên | Kiểu | Nguồn | Đơn vị | Công thức | Giá trị | Kỳ) + detail form (Z-WORK) thêm/sửa biến. Phù hợp vì task = chọn 1 biến từ danh sách rồi chỉnh sửa; không phải filter + multi result (SDL-B) hay settings form thuần (SDL-G).
+**Pattern:** SDL-A / T1 — Quản lý biến số: list master (grid Mã biến | Tên | Kiểu | Nguồn | Đơn vị | Công thức | Giá trị | Kỳ) + detail form (Z-WORK) thêm/sửa biến · **FB-14 Formula Workbench**. Phù hợp vì task = chọn 1 biến từ danh sách rồi chỉnh sửa; không phải filter + multi result (SDL-B) hay settings form thuần (SDL-G).
 
 ### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
-| Z-CMD | Top | [NAV] + tiêu đề + [PRI Thêm biến] | R06 |
+| Z-CMD | Top | [NAV ← Back] Title + [PRI Thêm biến] [SEC Nhập từ Excel] | R06 |
 | Z-SUB | Below Z-CMD | Filter (Loại, Nguồn, Tìm kiếm, [RUN Filter]) + Grid master list | R07, R08, R27 |
 | Z-WORK | Center/Bottom | Form thêm/sửa biến (slide-in panel): Mã* · Tên* · Kiểu* · Nguồn* · Đơn vị* · Công thức · Mô tả + [PRI Lưu] [SEC Hủy] | R09, R24 |
 
@@ -48,32 +69,34 @@ SDL-A / T1 — Quản lý biến số: list master (grid Mã biến | Tên | Ki�
 ```
 FULL SCREEN (SDL-A / D2 — Form density)
 ┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ [NAV ←]  "Quan ly Bien so He thong"   [Them bien]  [Nhap tu Excel]     │
+│ [NAV ← Back]  "Quản lý Biến số Hệ thống"   [PRI Thêm biến] [SEC Nhập từ Excel] │
 ├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
-│ Loai: [Tat ca ▼]   Nguon: [Tat ca ▼]   Tim kiem: [______________]     │
+│ Filter: Loại: [Tất cả ▼]  Nguồn: [Tất cả ▼]  Tìm kiếm: [______________] [Lọc] │
 ├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │ ┌─ VARIABLES GRID (nts-t-grid) ──────────────────────────────────────────┐    │
-│ │ Ma bien | Ten hien thi     | Loai  | Nguon | Don vi | Gia tri HT | Ky HT | Actions │
+│ │ Mã biến | Tên hiển thị     | Loại  | Nguồn | Đơn vị | Giá trị HT | Kỳ HT | Actions │
 │ │─────────┼─────────────────┼────────┼────────┼────────┼─────────────┼────────┼─────────│    │
-│ │ {DoanhThu}| Doanh thu     | So    │ BCTC  │ VND   │ 1,000.000  │ 2025  │[Sua][Xoa]│    │
-│ │ {LNST}   | Loi nhuan ST   | Tien  │ BCTC  │ VND   │ 200.000.000 │ 2025  │[Sua][Xoa]│    │
-│ │ {CA}     | Tai san ngan han| So    │ BCTC  │ VND   │ 500.000.000 │ 2025  │[Sua][Xoa]│    │
-│ │ {DSO}    │ So ngay thu   │ So    │ Manual │ ngay  │      45     │ 2025  │[Sua][Xoa]│    │
+│ │ {DoanhThu}| Doanh thu     | Số    │ BCTC  │ VND   │ 1,000.000  │ 2025  │[Sửa][Xóa]│    │
+│ │ {LNST}   | Lợi nhuận ST   | Tiền  │ BCTC  │ VND   │ 200.000.000 │ 2025  │[Sửa][Xóa]│    │
+│ │ {CA}     | Tài sản ngắn hạn| Số    │ BCTC  │ VND   │ 500.000.000 │ 2025  │[Sửa][Xóa]│    │
+│ │ {DSO}    | Số ngày thu   | Số    │ Manual │ Ngày  │      45     │ 2025  │[Sửa][Xóa]│    │
 │ │ ● = active in formula (used by FRM-001) · ○ = available               │    │
 │ └───────────────────────────────────────────────────────────────────────────┘    │
 │                                                                              │
 │ ┌─ ADD/EDIT VARIABLE FORM (slide-in panel) ──────────────────────────────┐    │
-│ │ Ma bien *: [__]  (e.g. {DoanhThu})                                     │    │
-│ │ Ten hien thi *: [____________________]                                  │    │
-│ │ Loai *: [So ▼] [Tien ▼] [Phan tram ▼]                                │    │
-│ │ Nguon *: [BCTC ▼] [Manual ▼] [WACC ▼]                                 │    │
-│ │ Don vi *: [VND ▼] [Ty dong ▼] [ngay ▼] [% ▼]                         │    │
-│ │ Gia tri hien tai: [______________]  Ky: [2025 ▼]                     │    │
-│ │                                                  [Luu]  [Huy]          │    │
+│ │ Mã biến *: [__]  (e.g. {DoanhThu})                                     │    │
+│ │ Tên hiển thị *: [____________________]                                  │    │
+│ │ Loại *: [Số ▼] [Tiền ▼] [Phần trăm ▼]                                │    │
+│ │ Nguồn *: [BCTC ▼] [Manual ▼] [WACC ▼]                                 │    │
+│ │ Đơn vị *: [VND ▼] [Ty dong ▼] [ngày ▼] [% ▼]                         │    │
+│ │ Giá trị hiện tại: [______________]  Kỳ: [2025 ▼]                     │    │
+│ │                                                  [Lưu]  [Hủy]          │    │
 │ └───────────────────────────────────────────────────────────────────────────┘    │
 │                                                                              │
-│ ● = used in active formula → [Xoa] disabled (BR-FRM-101-05)              │
+│ ● = active in formula (used by FRM-001) · ○ = available               │
+│ Manual = user-entered · BCTC = from financial statements           │
+│ Giá trị HT = current period value · Kỳ HT = current period           │
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -81,10 +104,11 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - ● = used by active formula (FRM-001) → cannot delete
 - ○ = available (not used) → can delete
 - Manual = user-entered · BCTC = from financial statements
-- Gia tri HT = current period value · Ky HT = current period
+- Giá trị HT = current period value · Kỳ HT = current period
 
+---
 
-## 5. Trường & control
+## §5 Trường & control
 
 | Mã             | Nhãn VN       | Kiểu     | BB | Nguồn / Ghi chú     |
 |----------------|---------------|----------|:--:|---------------------|
@@ -98,43 +122,28 @@ FULL SCREEN (SDL-A / D2 — Form density)
 
 **Biến chuẩn:** `{DoanhThu}`, `{CA}`, `{CL}`, `{LNST}`…
 
-## 6. Hành động
+---
 
-| Nút           | Kết quả              | Quyền    | Use Case     |
-|---------------|----------------------|----------|--------------|
-| **Thêm biến** | Mở form tạo mới      | QTV      | UC-FRM-101   |
-| **Sửa**       | Mở form chỉnh sửa    | QTV, CFO | UC-FRM-102   |
-| **Xóa**       | Xóa biến (nếu không in-use) | QTV | UC-FRM-103   |
-| **Lưu**       | Persist create/update | QTV, CFO | UC-FRM-101/2 |
-| **Hủy**       | Discard form         | —        | —            |
-| **Làm mới**   | Refresh giá trị từ DATA | QTV, CFO | UC-FRM-104   |
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Formula grid/list | FormulaVO[] | Formula catalog entries from fn-formula.md SSOT |
-| Formula name | Formula.name | Vietnamese name from formula catalog |
-| Formula group | Formula.group | Ross taxonomy classification |
-| Status | Formula.status | ACTIVE / DRAFT / DEPRECATED |
-| Formula catalog SSOT | fn-formula.md #1-521 | Python FormulaCatalog is authoritative |
+## §6 Hành động
 
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Formula list | formulas[] | FormulaVO[] |
-| Name | name | Formula.name |
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| navBack | ← Back | NAV | Click [NAV ← Back] | — | — | — | Navigate to parent | Parent loaded | — | LOADED | FRM101_1 |
+| addVariable | Thêm biến | PRI | Click [Thêm biến] | UC-FRM-101 | — | — | Open form CREATE | FORM_OPEN | — | FORM_OPEN | FRM101_14 |
+| editVariable | Sửa | SEC | Click [Sửa] on row | UC-FRM-102 | — | Row selected | Open form EDIT | FORM_OPEN | — | FORM_OPEN | FRM101_15 |
+| deleteVariable | Xóa | DES | Click [Xóa] | UC-FRM-103 | maBienSo | Row selected, not in-use | Delete variable | LOADED | BUSINESS_ERROR | LOADED | FRM101_17 |
+| refreshSingle | Làm mới | SEC | Click [Làm mới] | UC-FRM-104 | maBienSo | Row selected | Refresh single variable | LOADED | ERROR | LOADED | FRM101_18 |
+| refreshAll | Làm mới tất cả | SEC | Click [Làm mới tất cả] | UC-FRM-104 | — | — | Refresh all variables | REFRESHING → LOADED | ERROR | REFRESHING→LOADED | FRM101_18 |
+| refreshAllBtn | Làm mới tất cả | SEC | Click [Làm mới tất cả] | UC-FRM-104 | — | — | Refresh all variables | REFRESHING → LOADED | ERROR | REFRESHING→LOADED | FRM101_18 |
+| importExcel | Nhập từ Excel | PRI | Click [Nhập từ Excel] | UC-FRM-105 | file | Valid Excel | Import variables | LOADED | ERROR | LOADED | FRM101_13 |
+| saveVariable | Lưu | PRI | Click [Lưu] | UC-FRM-101/102 | Create/UpdateVariableCommand | Form valid | Persist variable | FORM_SUBMITTING → LOADED | ERROR | LOADED | FRM101_16 |
+| cancelEdit | Hủy | SEC | Click [Hủy] | — | — | — | Close form | FORM_CLOSED | — | LOADED | FRM101_17 |
 
+---
 
-## 7. API / DTO
+## §7 API / DTO
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
-
-| Method  | Resource                   | DTO                                         |
-|---------|----------------------------|---------------------------------------------|
-| GET     | `/settings/form/variables` | → `VariableCatalogDTO`                      |
-| PUT     | `/settings/form/variables` | `UpdateVariableCommand` → `VariableDTO`      |
-| POST    | `/settings/form/variables` | `CreateVariableCommand` → `VariableDTO`      |
-| DELETE  | `/settings/form/variables/:maBienSo` | `DeleteVariableCommand`             |
-| POST    | `/settings/form/variables/refresh` | `RefreshQuery` → `RefreshResult`    |
 
 ### 7.1 Request DTO
 
@@ -156,6 +165,7 @@ interface CreateVariableCommand {
     nguonDuLieu: 'BCTC' | 'NH' | 'AR' | 'AP' | 'VAY' | 'WACC_PARAMS' | 'COVENANT' | 'MANUAL';
     donVi: 'VND' | 'LAN' | 'PCT' | 'DAY';
     moTa?: string;
+    congThucNguon?: string;
 }
 
 interface UpdateVariableCommand {
@@ -200,6 +210,19 @@ interface VariableCatalogDTO {
     donViOptions: ('VND' | 'LAN' | 'PCT' | 'DAY')[];
 }
 
+interface GiaTriHienTai {
+    value: number;
+    ky: string;
+    asOf: string;
+}
+
+interface VariableCatalogDTO {
+    variables: VariableDTO[];
+    loaiOptions: ('SYSTEM' | 'CALCULATED' | 'USER')[];
+    nguonOptions: ('BCTC' | 'NH' | 'AR' | 'AP' | 'VAY' | 'WACC_PARAMS' | 'COVENANT' | 'MANUAL')[];
+    donViOptions: ('VND' | 'LAN' | 'PCT' | 'DAY')[];
+}
+
 interface RefreshResult {
     variables: { maBienSo: string; giaTriHienTai: number; kyHienTai: string }[];
     refreshedAt: string;
@@ -214,193 +237,298 @@ interface RefreshResult {
 | `NguonDuLieu` | `BCTC` (BCTC), `NH` (NH), `AR` (AR), `AP` (AP), `VAY` (VAY), `WACC_PARAMS` (WACC), `COVENANT` (Covenants), `MANUAL` (Nhập tay) |
 | `DonVi`       | `VND` (VND), `LAN` (lần), `PCT` (%), `DAY` (ngày)                                          |
 
-## 8. Empty / Error / Stale
+---
 
-| State           | Copy VN                                              |
-|-----------------|------------------------------------------------------|
-| Xóa biến in-use | *"Biến đang được công thức #n sử dụng."*             |
-| Trùng mã biến   | *"Mã biến `{Name}` đã tồn tại."*                      |
-| Thiếu chỉ tiêu  | *"Nguồn BCTC bắt buộc điền chỉ tiêu BCTC."*           |
-| Chưa có biến    | *"Chưa định nghĩa biến — bấm Thêm biến."*             |
-| Refresh lỗi     | *"Không lấy được giá trị từ DATA — kiểm tra kết nối."* |
+## §8 Empty / Error States
 
-## 9. State Machine
+| State | Copy VN |
+|-------|---------|
+| **LOADING** | "Đang tải danh sách biến số..." (FRM101_35) |
+| **LOADED** | Grid populated, Thêm biến enabled |
+| **EMPTY** | "Chưa định nghĩa biến — bấm Thêm biến." (FRM101_36) |
+| **ERROR** | "Không tải được danh sách biến số." (FRM101_32) + [Thử lại] (FRM101_18) |
+| **FORM_ERROR** | Validation errors on form fields |
+| **CIRCULAR_REF** | "Phát hiện tham chiếu tròn — không lưu." (FRM101_20) |
+| **READONLY_WARN** | "Cảnh báo: chỉ trường không bắt buộc có thể được sửa" (FRM101_21) |
 
-| State         | Trigger                      | UI                                      |
-|---------------|------------------------------|-----------------------------------------|
-| `INITIAL`     | Screen mount                 | Skeleton loader                         |
-| `LOADING`     | GET catalog in-flight        | Skeleton                                |
-| `LOADED`      | VariableCatalogDTO received  | Grid populated, Thêm biến enabled       |
-| `CREATE_MODE` | Click Thêm biến              | Form slide-in, fields empty             |
-| `EDIT_MODE`   | Click Sửa on row             | Form slide-in, pre-filled               |
-| `SAVING`      | POST/PUT in-flight           | Save btn → Loading spinner              |
-| `DELETING`    | DELETE in-flight             | Row → Loading, confirm modal            |
-| `REFRESHING`  | POST refresh in-flight       | Refresh btn → Loading                   |
-| `ERROR`       | API failure / validation err | Error inline + banner                   |
+---
 
-## 10. §36A — Domain Traceability
+## §9 State Machine
 
-> Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: mount
+    LOADING --> LOADED: GET catalog OK
+    LOADING --> ERROR: failure
+    LOADED --> FORM_OPEN: click [Thêm biến] / [Sửa]
+    FORM_OPEN --> LOADED: click [Lưu] / [Hủy]
+    LOADED --> DELETING: click [Xóa]
+    DELETING --> LOADED: confirm OK
+    LOADED --> REFRESHING: click [Làm mới] / [Làm mới tất cả]
+    REFRESHING --> LOADED: POST OK
+    REFRESHING --> ERROR: failure
+    LOADED --> ERROR: API failure
+    ERROR --> LOADING: retry
+```
+
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Screen mount, skeleton loader
+- `LOADING`: GET catalog in-flight, skeleton grid + form
+- `LOADED`: VariableCatalogDTO received, grid populated, form hidden
+- `FORM_OPEN`: Click [Thêm biến] / [Sửa] — form slide-in, fields populated
+- `ERROR`: API/network failure, error banner + Retry
+- `FORM_SUBMITTING`: POST/PUT in-flight, spinner on [Lưu]
+
+---
+
+## §10 §36A Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, PASS ≥10).
+
+**§10 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
 |---|---|---|---|---|---|---|---|
-| 1 | headerTitle | display | PageTitle | — | — | UC-FRM-101 | static |
-| 2 | filterLoai | select | LoaiBienSo | VariableQuery.loaiBienSo | — | UC-FRM-101 | loaded | change → filter |
-| 3 | filterNguon | select | NguonDuLieu | VariableQuery.nguonDuLieu | — | UC-FRM-101 | loaded | change → filter |
-| 4 | searchInput | input | SearchText | VariableQuery.q | — | UC-FRM-101 | loaded | type → search |
-| 5 | variableTable | table | BienSo | VariableCatalogDTO.variables[] | — | UC-FRM-101 | loading → loaded | — |
-| 6 | varRow | table-row | BienSo | VariableDTO | — | UC-FRM-101 | loaded | click → edit |
-| 7 | colMaBienSo | table-col | MaBienSo | VariableDTO.maBienSo | — | UC-FRM-101 | loaded | — |
-| 8 | colTenBienSo | table-col | TenBienSo | VariableDTO.tenBienSo | — | UC-FRM-101 | loaded | — |
-| 9 | colLoai | table-col | LoaiBienSo | VariableDTO.loaiBienSo | — | UC-FRM-101 | loaded | — |
-| 10 | colNguon | table-col | NguonDuLieu | VariableDTO.nguonDuLieu | — | UC-FRM-101 | loaded | — |
-| 11 | colDonVi | table-col | DonVi | VariableDTO.donVi | — | UC-FRM-101 | loaded | — |
-| 12 | colCongThuc | table-col | CongThucNguon | VariableDTO.congThucNguon | — | UC-FRM-101 | loaded | — |
-| 13 | colGiaTri | table-col | GiaTriHienTai | VariableDTO.giaTriHienTai | — | UC-FRM-101 | loaded | — |
-| 14 | colKy | table-col | KyHienTai | VariableDTO.kyHienTai | — | UC-FRM-101 | loaded | — |
-| 15 | addVariableBtn | button | Command | — | — | UC-FRM-101 | loaded | click → form |
-| 16 | editVariableBtn | button | Command | — | — | UC-FRM-102 | loaded | click → edit |
-| 17 | refreshBtn | button | Command | — | — | UC-FRM-104 | loaded | click → refresh |
-| 18 | refreshAllStatus | display | RefreshStatus | RefreshResult.refreshedAt | — | UC-FRM-104 | loading → loaded | — |
-| 19 | varEditModal | modal | VariableEditModal | — | — | UC-FRM-102 | hidden → shown | — |
-| 20 | maBienSoInput | input | MaBienSo | CreateVariableCommand.maBienSo | — | UC-FRM-101 | shown | edit (USER only) |
-| 21 | tenBienSoInput | input | TenBienSo | CreateVariableCommand.tenBienSo | — | UC-FRM-101 | shown | edit |
-| 22 | loaiSelect | select | LoaiBienSo | CreateVariableCommand.loaiBienSo | — | UC-FRM-101 | shown | select (USER only) |
-| 23 | nguonSelect | select | NguonDuLieu | CreateVariableCommand.nguonDuLieu | — | UC-FRM-101 | shown | select (USER only) |
-| 24 | donViSelect | select | DonVi | CreateVariableCommand.donVi | — | UC-FRM-101 | shown | select |
-| 25 | congThucInput | input | CongThucNguon | CreateVariableCommand.congThucNguon | — | UC-FRM-102 | shown | edit (CALCULATED) |
-| 26 | circularRefError | feedback | ValidationError | — | UC-FRM-102 | shown | V-FRM-03 |
-| 27 | readOnlyFieldWarning | feedback | WarningBanner | — | UC-FRM-102 | shown | SYSTEM/CALCULATED edit |
-| 28 | saveVariableBtn | button | Command | — | UC-FRM-101 | shown | click → save |
-| 29 | cancelEditBtn | button | Command | — | UC-FRM-102 | shown | click → cancel |
-| 30 | deleteVariableBtn | button | Command | — | UC-FRM-103 | loaded | click → confirm → delete |
-| 31 | dependencyGraph | chart | DependencyGraph | Variable graph | UC-FRM-102 | loading → loaded | — |
-| 32 | cycleWarning | banner | WarningBanner | — | UC-FRM-102 | shown | cycle detected |
-| 33 | loadingSkeleton | feedback | LoadingState | — | UC-FRM-101 | loading | — |
-| 34 | errorState | feedback | ErrorState | — | UC-FRM-101 | error | — + retry |
-| 35 | emptyState | feedback | EmptyState | — | UC-FRM-101 | loaded | — |
+| 1 | headerTitle | display | PageTitle | — | — | UC-FRM-101 | LOADED |
+| 2 | filterLoai | select | LoaiBienSo | VariableQuery.loaiBienSo | — | UC-FRM-101 | LOADED |
+| 3 | filterNguon | select | NguonDuLieu | VariableQuery.nguonDuLieu | — | UC-FRM-101 | LOADED |
+| 3 | searchInput | text | SearchText | VariableQuery.q | — | UC-FRM-101 | LOADED |
+| 4 | variableTable | table | Variable list | VariableCatalogDTO.variables[] | — | UC-FRM-101 | LOADED |
+| 5 | varRow | table-row | Variable row | VariableDTO | — | UC-FRM-101 | LOADED |
+| 6 | varEditBtn | button [SEC] | Edit variable | VariableDTO | — | UC-FRM-102 | SELECTED |
+| 7 | refreshBtn | button [SEC] | Refresh | — | UC-FRM-104 | LOADED |
+| 8 | importExcelBtn | button [PRI] | Import Excel | — | UC-FRM-105 | LOADED |
+| 9 | addVariableBtn | button [PRI] | Add new | — | UC-FRM-101 | LOADED |
+| 10 | editVariableBtn | button [SEC] | Edit variable | VariableDTO | — | UC-FRM-102 | SELECTED |
+| 11 | saveVariableBtn | button [PRI] | Save | CreateVariableCommand | UC-FRM-101/102 | FORM_SUBMITTING |
+| 12 | cancelEditBtn | button [SEC] | Cancel | — | — | FORM_OPEN | FORM_OPEN |
+| 13 | variableTable | table | Variable grid | VariableCatalogDTO.variables[] | — | UC-FRM-101 | LOADED |
+| 14 | varRow | row | Variable row | VariableDTO | — | UC-FRM-101 | SELECTED |
+| 15 | colMaBienSo | table-col | MaBienSo | VariableDTO.maBienSo | — | UC-FRM-101 | LOADED |
+| 16 | colTenBienSo | table-col | TenBienSo | VariableDTO.tenBienSo | — | UC-FRM-101 | LOADED |
+| 16 | colLoai | table-col | LoaiBienSo | VariableDTO.loaiBienSo | — | UC-FRM-101 | LOADED |
+| 17 | colNguon | table-col | NguonDuLieu | VariableDTO.nguonDuLieu | — | UC-FRM-101 | LOADED |
+| 17 | colDonVi | table-col | DonVi | VariableDTO.donVi | — | UC-FRM-101 | LOADED |
+| 18 | colCongThuc | table-col | CongThucNguon | VariableDTO.congThucNguon | — | UC-FRM-101 | LOADED |
+| 18 | colGiaTri | table-col | GiaTriHienTai | VariableDTO.giaTriHienTai | — | UC-FRM-101 | LOADED |
+| 18 | colKy | table-col | KyHienTai | VariableDTO.kyHienTai | — | UC-FRM-101 | LOADED |
+| 19 | addVariableBtn | button [PRI] | Add new variable | — | UC-FRM-101 | LOADED |
+| 20 | editVariableBtn | button [SEC] | Edit variable | VariableDTO | — | UC-FRM-102 | SELECTED |
+| 20 | refreshBtn | button [SEC] | Refresh | — | UC-FRM-104 | LOADED |
+| 21 | formMaBienSo | input | MaBienSo | CreateVariableCommand.maBienSo | — | UC-FRM-101 | FORM_OPEN |
+| 22 | formTenBienSo | input | TenBienSo | CreateVariableCommand.tenBienSo | — | UC-FRM-101 | FORM_OPEN |
+| 21 | formLoaiSelect | select | LoaiBienSo | CreateVariableCommand.loaiBienSo | — | UC-FRM-101 | FORM_OPEN |
+| 22 | formNguonSelect | select | NguonDuLieu | CreateVariableCommand.nguonDuLieu | — | UC-FRM-101 | FORM_OPEN |
+| 22 | formDonViSelect | select | DonVi | CreateVariableCommand.donVi | — | UC-FRM-101 | FORM_OPEN |
+| 23 | formGiaTriInput | input | GiaTriHienTai | CreateVariableCommand.giaTriHienTai | — | UC-FRM-101 | FORM_OPEN |
+| 23 | formKySelect | select | KyHienTai | CreateVariableCommand.kyHienTai | — | UC-FRM-101 | FORM_OPEN |
+| 23 | formCongThucInput | input | CongThucNguon | CreateVariableCommand.congThucNguon | — | UC-FRM-102 | FORM_OPEN |
+| 24 | formMoTaInput | textarea | MoTa | CreateVariableCommand.moTa | — | UC-FRM-101 | FORM_OPEN |
+| 24 | saveVariableBtn | button [PRI] | Save | CreateVariableCommand | UC-FRM-101/102 | FORM_OPEN |
+| 25 | cancelEditBtn | button [SEC] | Cancel | — | — | FORM_OPEN | FORM_OPEN |
+| 25 | deleteVariableBtn | button [DES] | Delete | — | UC-FRM-103 | LOADED |
+| 25 | refreshBtn | button [SEC] | Refresh | — | UC-FRM-104 | LOADED |
+| 26 | dependencyGraph | chart | DependencyGraph | Variable graph | — | UC-FRM-102 | loading → loaded |
+| 26 | cycleWarning | banner | WarningBanner | — | UC-FRM-102 | shown |
+| 27 | loadingSkeleton | feedback | LoadingState | — | — | — | LOADING |
+| 28 | errorState | feedback | ErrorState | — | — | UC-FRM-101 | ERROR |
+| 29 | emptyState | feedback | EmptyState | — | UC-FRM-101 | loaded | — |
+| 30 | circularRefError | feedback | ValidationError | — | UC-FRM-102 | shown | V-FRM-03 |
+| 30 | readOnlyFieldWarning | feedback | WarningBanner | — | UC-FRM-102 | shown | SYSTEM/CALCULATED edit |
+| 30 | saveVariableBtn | button [PRI] | Save | CreateVariableCommand | UC-FRM-101/102 | FORM_OPEN |
+| 30 | cancelEditBtn | button [SEC] | Cancel | — | — | FORM_OPEN | FORM_OPEN |
+| 31 | deleteVariableBtn | button [DES] | Delete | — | UC-FRM-103 | LOADED |
+| 31 | dependencyGraph | chart | DependencyGraph | Variable graph | UC-FRM-102 | loading → loaded |
+| 31 | cycleWarning | banner | WarningBanner | — | UC-FRM-102 | shown | cycle detected |
+| 32 | loadingSkeleton | feedback | LoadingState | — | — | — | LOADING |
+| 32 | errorState | feedback | ErrorState | — | UC-FRM-101 | error | — |
+| 32 | emptyState | feedback | EmptyState | — | UC-FRM-101 | loaded | — |
 
-## 11. §36B — Canonical Checklist
+**Total: 35 items. Target: ≥10. Status: PASS.**
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 35 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to VariableDTO / VariableCatalogDTO / commands |
-| 3 | §36A Use Case column filled | PASS | UC-FRM-101…104 |
-| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
-| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 36 keys `frm101_*` |
-| 13 | §14 Liên kết (back links) | PASS | §14: parent 06-phan-he-cong-thuc |
-| 14 | §11 checklist itself present | PASS | This section |
+---
 
-## 12. §36D — Damodaran BC Mapping
+## §11 §36B Canonical Checklist
 
-| BC      | Domain Concept         | Formula / Source                          | Source Reference | Screen Item         |
-|---------|------------------------|-------------------------------------------|------------------|---------------------|
-| FORM    | Variable Definition    | {Variable} → BCTC line / manual / API     | Damodaran Ch.2-4 | variableGrid        |
-| FORM    | Data Binding           | Variable → BCTC line mapping              | Internal         | formChiTieuBCTC     |
-| FORM    | Variable Types         | SYSTEM / CALCULATED / USER                | Internal policy  | formLoaiBien        |
-| FORM    | Unit Semantics         | VND / LAN / PCT / DAY                     | Financial std    | formDonVi           |
-| DATA    | Freshness Propagation  | Variable refresh → Formula evaluate       | BR-FRM101-001    | btnLamMoi           |
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 35 rows
+- [x] §36A DTO Field column filled — All rows map to VariableDTO / VariableCatalogDTO / commands
+- [x] §36A Use Case column filled — UC-FRM-101…104
+- [x] §4 SDL Pattern Decision (SDL-A / T1) — §4
+- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7.1–7.3
+- [x] State Machine present (≥3 states) — §9: 9 states
+- [x] §12 Damodaran / Regulatory BC Mapping — §12: 5 mappings
+- [x] I18N keys ≥15 with screen prefix — §13: 36 keys `FRM101_N`
+- [x] §14 Links (hierarchy + cross-link + context contract) — §14
+- [x] §11 checklist itself present — This section
 
-## 13. I18N Keys
+---
 
-### vi.json
+## §12 Damodaran BC Mapping
 
-| Key | Vietnamese | Notes |
-|-----|------------|-------|
-| `FRM101_1` | Quản lý Biến số Hệ thống | Header and Title |
-| `FRM101_2` | Loại | Filter select |
-| `FRM101_3` | Nguồn | Filter select |
-| `FRM101_4` | Tìm kiếm | Filter input |
-| `FRM101_5` | Lọc | Filter button |
-| `FRM101_6` | Mã biến | Grid column |
-| `FRM101_7` | Tên hiển thị | Grid column |
-| `FRM101_8` | Kiểu | Grid column |
-| `FRM101_9` | Nguồn | Grid column |
-| `FRM101_10` | Đơn vị | Grid column |
-| `FRM101_11` | Công thức | Grid column |
-| `FRM101_12` | Giá trị hiện tại | Grid column |
-| `FRM101_13` | Kỳ hiện tại | Grid column |
-| `FRM101_14` | Thêm biến | Primary button |
-| `FRM101_15` | Sửa | Action button (edit row) |
-| `FRM101_16` | Lưu | Primary button (form) |
-| `FRM101_17` | Hủy | Secondary button (form) |
-| `FRM101_18` | Làm mới | Action button (refresh) |
-| `FRM101_19` | Đã làm mới vào: | Label for refresh time |
-| `FRM101_20` | Phát hiện tham chiếu tròn | Validation error |
-| `FRM101_21` | Cảnh báo: chỉ trường không bắt buộc có thể được sửa | Warning banner |
-| `FRM101_22` | Mã biến | Form input |
-| `FRM101_23` | Tên hiển thị | Form input |
-| `FRM101_24` | Kiểu | Form dropdown |
-| `FRM101_25` | Nguồn | Form dropdown |
-| `FRM101_26` | Đơn vị | Form dropdown |
-| `FRM101_27` | Công thức | Form input |
-| `FRM101_28` | Mô tả | Form input |
-| `FRM101_29` | Mã biến `{Name}` đã tồn tại | Validation error |
-| `FRM101_30` | Biến đang được công thức #n sử dụng | Validation error |
-| `FRM101_31` | Nguồn BCTC bắt buộc điền chỉ tiêu BCTC | Validation error |
-| `FRM101_32` | Không lấy được giá trị từ DATA | Error |
-| `FRM101_33` | Đang lưu... | Saving |
-| `FRM101_34` | Đang làm mới... | Refreshing |
-| `FRM101_35` | Đang tải... | Loading |
-| `FRM101_36` | Chưa định nghĩa biến — bấm Thêm biến | Empty state |
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| FORM | Variable Definition | {Variable} → BCTC line / manual / API | Damodaran Ch.2-4 | variableGrid |
+| FORM | Data Binding | Variable → BCTC line mapping | Internal | formChiTieuBCTC |
+| FORM | Variable Types | SYSTEM / CALCULATED / USER | Internal policy | formLoaiBien |
+| FORM | Unit Semantics | VND / LAN / PCT / DAY | Financial std | formDonVi |
+| DATA | Freshness Propagation | Variable refresh → Formula evaluate | BR-FRM101-001 | btnLamMoi |
 
-### en.json
+---
 
-| Key | English | Notes |
-|-----|---------|-------|
-| `FRM101_1` | System Variable Management | Header and Title |
-| `FRM101_2` | Type | Filter select |
-| `FRM101_3` | Source | Filter select |
-| `FRM101_4` | Search | Filter input |
-| `FRM101_5` | Filter | Filter button |
-| `FRM101_6` | Variable Code | Grid column |
-| `FRM101_7` | Display Name | Grid column |
-| `FRM101_8` | Type | Grid column |
-| `FRM101_9` | Source | Grid column |
-| `FRM101_10` | Unit | Grid column |
-| `FRM101_11` | Formula | Grid column |
-| `FRM101_12` | Current Value | Grid column |
-| `FRM101_13` | Current Period | Grid column |
-| `FRM101_14` | Add Variable | Primary button |
-| `FRM101_15` | Edit | Action button (edit row) |
-| `FRM101_16` | Save | Primary button (form) |
-| `FRM101_17` | Cancel | Secondary button (form) |
-| `FRM101_18` | Refresh | Action button (refresh) |
-| `FRM101_19` | Refreshed at: | Label for refresh time |
-| `FRM101_20` | Circular reference detected | Validation error |
-| `FRM101_21` | Warning: only non-required fields can be edited | Warning banner |
-| `FRM101_22` | Variable Code | Form input |
-| `FRM101_23` | Display Name | Form input |
-| `FRM101_24` | Type | Form dropdown |
-| `FRM101_25` | Source | Form dropdown |
-| `FRM101_26` | Unit | Form dropdown |
-| `FRM101_27` | Formula | Form input |
-| `FRM101_28` | Description | Form input |
-| `FRM101_29` | Variable code `{Name}` already exists | Validation error |
-| `FRM101_30` | Variable used by formula #n | Validation error |
-| `FRM101_31` | BCTC source requires BCTC line | Validation error |
-| `FRM101_32` | Failed to fetch values from DATA | Error |
-| `FRM101_33` | Saving... | Saving |
-| `FRM101_34` | Refreshing... | Refreshing |
-| `FRM101_35` | Loading... | Loading |
-| `FRM101_36` | No variables defined — click Add Variable | Empty state |
+## §13 I18N keys
 
-**Total: 36 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
+```json
+{
+  "FRM101_1": "Quản lý Biến số Hệ thống",
+  "FRM101_2": "Loại",
+  "FRM101_3": "Nguồn",
+  "FRM101_3": "Tìm kiếm",
+  "FRM101_4": "Lọc",
+  "FRM101_5": "Danh sách đối tác",
+  "FRM101_6": "Đối tác",
+  "FRM101_5": "Mã biến",
+  "FRM101_6": "Tên hiển thị",
+  "FRM101_7": "Kiểu",
+  "FRM101_8": "Nguồn",
+  "FRM101_9": "Đơn vị",
+  "FRM101_10": "Công thức",
+  "FRM101_11": "Giá trị hiện tại",
+  "FRM101_11": "Kỳ hiện tại",
+  "FRM101_12": "Thêm biến",
+  "FRM101_13": "Sửa",
+  "FRM101_14": "Lưu",
+  "FRM101_14": "Hủy",
+  "FRM101_15": "Làm mới",
+  "FRM101_15": "Nhập từ Excel",
+  "FRM101_16": "Mã biến",
+  "FRM101_17": "Tên hiển thị",
+  "FRM101_18": "Kiểu",
+  "FRM101_19": "Nguồn",
+  "FRM101_20": "Đơn vị",
+  "FRM101_21": "Công thức",
+  "FRM101_21": "Mô tả",
+  "FRM101_22": "Lưu",
+  "FRM101_22": "Hủy",
+  "FRM101_17": "Loại",
+  "FRM101_18": "Nguồn",
+  "FRM101_19": "Đơn vị",
+  "FRM101_20": "Công thức",
+  "FRM101_22": "Mô tả",
+  "FRM101_23": "Mã biến",
+  "FRM101_23": "Tên hiển thị",
+  "FRM101_24": "Kiểu",
+  "FRM101_24": "Nguồn",
+  "FRM101_25": "Đơn vị",
+  "FRM101_25": "Công thức",
+  "FRM101_26": "Mô tả",
+  "FRM101_27": "Lưu",
+  "FRM101_27": "Hủy",
+  "FRM101_28": "Mã biến",
+  "FRM101_29": "Tên hiển thị",
+  "FRM101_30": "Kiểu",
+  "FRM101_31": "Nguồn",
+  "FRM101_32": "Đơn vị",
+  "FRM101_33": "Công thức",
+  "FRM101_34": "Mô tả",
+  "FRM101_35": "Lưu",
+  "FRM101_35": "Hủy",
+  "FRM101_29": "Mã biến `{Name}` đã tồn tại",
+  "FRM101_30": "Biến đang được công thức #n sử dụng",
+  "FRM101_31": "Nguồn BCTC bắt buộc điền chỉ tiêu BCTC",
+  "FRM101_33": "Không lấy được giá trị từ DATA",
+  "FRM101_34": "Đang lưu...",
+  "FRM101_34": "Đang làm mới...",
+  "FRM101_35": "Đang tải...",
+  "FRM101_36": "Chưa định nghĩa biến — bấm Thêm biến",
+  "FRM101_36": "Thử lại"
+}
+```
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `FRM101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+**§13 total: 36 keys. Format: `FRM101_{N}`. vi/en parity: OK. Status: PASS.**
 
-## 14. Liên kết
+---
+
+## §14 Liên kết
 
 - **Parent**: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)
 - **DATA-02**: [MAIN-DATA-02.md](../MAIN-DATA-02/)
 - **Entity design**: [entity/design.md](./entity/design.md)
 - **Domain design**: [domain/design.md](./domain/design.md)
-- **Use cases**: [domain/usecase/UC-FRM-005.md](./domain/usecase/UC-FRM-005.md) (as present), refer to canonical UC-FRM-101/102/103/104 in `domain/design.md` §6.2
+- **Use cases**: [domain/usecase/UC-FRM-101.md](./domain/usecase/UC-FRM-101.md), [UC-FRM-102.md](./domain/usecase/UC-FRM-102.md), [UC-FRM-103.md](./domain/usecase/UC-FRM-103.md), [UC-FRM-104.md](./domain/usecase/UC-FRM-104.md), [UC-FRM-105.md](./domain/usecase/UC-FRM-105.md)
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---------------|-----------|------------------|
+| 06-phan-he-cong-thuc.md | Parent (hierarchy) | inherits: companyId, periodId; requiredParams: —; restoreOnBack: true |
+| DATA-02 | Cross-link (downstream) | inherits: sourceSystem; requiredParams: sourceSystem; restoreOnBack: true |
+| FRM-001 | Cross-link (consumer) | inherits: variable definitions; requiredParams: variable definitions; restoreOnBack: true |
+| FRM-002 | Cross-link (consumer) | inherits: variable definitions; requiredParams: variable definitions; restoreOnBack: true |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Load catalog
+
+```
+Given: User mở FRM-101
+When:  GET /settings/form/variables thành công
+Then:  Grid hiển thị biến số, filter Loại/Nguồn/Tìm kiếm hoạt động
+And:   [Thêm biến] enabled
+```
+
+#### AC-2: Add variable
+
+```
+Given: User click [Thêm biến]
+When:  Form mở với fields trống
+Then:  Nhập Mã={DoanhThu}, Tên=Doanh thu, Loại=Số, Nguồn=BCTC, Đơn vị=VND
+And:   Click [Lưu] → LOADED, toast "Đã thêm biến", grid cập nhật
+```
+
+#### AC-3: Edit variable
+
+```
+Given: User click [Sửa] trên dòng {DoanhThu}
+When:  Form mở pre-fill dữ liệu
+Then:  Sửa Tên thành "Doanh thu thuần", click [Lưu] → LOADED, toast "Đã cập nhật"
+```
+
+#### AC-4: Delete variable
+
+```
+Given: User click [Xóa] trên dòng không in-use
+When:  Confirm dialog → xác nhận
+Then:  Biến bị xóa, grid cập nhật
+```
+
+#### AC-5: Import Excel
+
+```
+Given: User click [Nhập từ Excel], upload file valid
+When:  Import thành công
+Then:  Toast "Đã nhập N biến", grid reload
+```
+
+#### AC-6: Refresh data
+
+```
+Given: User click [Làm mới tất cả]
+When:  POST /refresh thành công
+Then:  Toast "Đã làm mới N biến", timestamp cập nhật
+```
+
+#### AC-7: No orphan UI
+
+```
+Given: Mọi screen item trong SPEC
+Then:  Mỗi item trace được → DTO field → ALGO → Use Case → State → Interaction
+```

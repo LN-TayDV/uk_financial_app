@@ -12,7 +12,7 @@
 | **Priority**   | P1                                       |
 | **Độ chín**    | C                                        |
 | **Screen Type**| S1 Setting Form                          |
-| **Pattern**    | R-fin-S-01 (Setting Form)                |
+| **Pattern**    | FB-15 Configuration Workspace (SDL-A/T2, setting form)                    |
 | **Bounded Context** | System Configuration               |
 
 ---
@@ -34,7 +34,7 @@ Cấu hình thông tin hệ thống cơ bản: tên công ty, mã số thuế, n
 
 ## 4. Bố cục (wire)
 
-**Pattern:** R-fin-S-01 (Setting Form).
+**Pattern:** FB-15 Configuration Workspace (setting form).
 
 ```
 FULL SCREEN

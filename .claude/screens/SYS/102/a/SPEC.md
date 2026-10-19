@@ -9,7 +9,7 @@
 | **Priority**  | P0                                                   |
 | **Độ chín**  | A                                                     |
 | **Screen Type** | S3 Settings — Tax Model Configuration (density D2, anchor: taxForm) |
-| **Pattern**   | SDL-G — Form with Sections (domain §6.1: PATTERN-006) |
+| **Pattern**   | FB-15 Configuration Workspace (SDL-G — Form with Sections / PATTERN-006) |
 | **Bounded Context** | Settings (Supporting — Generic) |
 | **Damodaran BC** | BC-12 (Tax / Cost of Capital) |
 

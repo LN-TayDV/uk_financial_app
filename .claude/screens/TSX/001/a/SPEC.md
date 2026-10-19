@@ -10,7 +10,7 @@
 | **Priority MVP**  | P0                                                                   |
 | **Độ chín**       | A                                                                    |
 | **Screen Type**   | S1 Analysis                                                          |
-| **Pattern**       | PATTERN-004 (Dashboard + Chart + Table)                              |
+| **Pattern**       | PATTERN-004 (Dashboard + Chart + Table) · FB-12 Multi-Period Matrix                              |
 | **Density**       | D1 · **Anchor**: workspaceMatrix                                     |
 | **Bounded Context** | Time Series Analytics (Core — Analysis Service)                    |
 | **Damodaran BC**  | BC-3 (Time Spine) + BC-5 (Performance KPIs)                          |
@@ -37,11 +37,11 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 
 ## 4. Bố cục (wire) — SDL
 
-> **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: `PATTERN-004 (Dashboard + Chart + Table)` per domain §6.1 header.
+> **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: `PATTERN-004 (Dashboard + Chart + Table)` · **FB-12 Multi-Period Matrix** per domain §6.1 header.
 
 ### 4.1 Pattern Decision
 
-**PATTERN-004 — Dashboard + Chart + Table** (KPI strip + side-by-side table/chart workspace).
+**PATTERN-004 — Dashboard + Chart + Table** · **FB-12 Multi-Period Matrix** (KPI strip + side-by-side table/chart workspace).
 - S1 Analysis / D1 density / anchor workspaceMatrix (domain §6.1 header).
 - Transaction Script: fetch matrix + series on every filter change (UC-TSX-001/002/003). Không có stateful form editing — workspace config chỉ lưu qua saveViewBtn (PUT /settings/ts/views).
 - Pattern matches domain §6.1 header — no mismatch.

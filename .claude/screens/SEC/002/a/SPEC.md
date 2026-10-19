@@ -9,7 +9,7 @@
 | **Priority**  | P1                                                       |
 | **Độ chín**  | A                                                        |
 | **Screen Type** | S2 — Detail + Tabs                                 |
-| **Pattern**   | SDL-A rút gọn / T2 (Detail + Tabs)                       |
+| **Pattern**   | SDL-A rút gọn / T2 (Detail + Tabs) · FB-05 Security Detail            |
 | **Bounded Context** | Market Data (Supporting — Core Reference Data)     |
 
 ---
@@ -36,10 +36,10 @@ Xem chi tiết một chứng khoán — KPI strip (giá, thay đổi, KLGD, vố
 
 ### 4.1 SDL Pattern Decision
 
-- **Pattern**: SDL-A rút gọn (Master-detail, detail half)
+- **Pattern**: SDL-A rút gọn (Master-detail, detail half) · **FB-05 Security Detail**
 - **Type**: T2 (Detail + Tabs)
 - **Primary Task**: Xem chi tiết CK: KPI market data (BC-6) + valuation (BC-6) + beta (BC-15) + 4 tabs (Tổng quan inline / Biểu đồ → SEC-002b / Thống kê inline / Sự kiện DN inline); [☆/★ Watchlist] (UC-SEC-001/002)
-- **Why this pattern**: Detail screen của cặp master-detail SDL-A (master = SEC-001). Tab bar 4 facet trong Z-WORK (R07). KPI strip ở Z-SUB (R08). Market data read-only (BR-SEC-006).
+- **Why this pattern**: Detail screen của cặp master-detail SDL-A (master = SEC-001). Tab bar 4 facet trong Z-WORK (R07). KPI strip ở Z-SUB (R08). Market data read-only (BR-SEC-006). **FB-05 zone mapping:** Z-CMD = navigation + watchlist toggle, Z-SUB = KPI strip (price/change/volume/market cap), Z-WORK = tab panels (overview/chart/stats/corporate actions).
 
 ### 4.2 Zone Allocation (full-screen)
 
@@ -560,3 +560,4 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 - Domain UC IDs (canonical §6.1): UC-SEC002A-001 (getSecurity), UC-SEC002A-002 (priceHistory), UC-SEC002A-003 (statistics), UC-SEC002A-004 (valuation), UC-SEC002A-005 (corporateActions), UC-SEC002A-006 (subscribeQuote)
 - Watchlist: SEC-001 domain Watchlist entity (UC-SEC-001/002)
 - Consumers: PFL-002c (currentPrice → Position.marketValue), SEC-003 (watchlist prices), TAX-001 (price → TaxLot.gainLoss)
+- **Business Pattern**: [FB-05 Security Detail Pattern](../FINANCIAL_PATTERN_CATALOG.md#fb-05)

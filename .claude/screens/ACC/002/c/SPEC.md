@@ -8,7 +8,7 @@
 | **Menu**     | Accounts → Chi tiết → [PRI Rút tiền]                      |
 | **Priority** | P0                                                        |
 | **Độ chín**  | A                                                         |
-| **Pattern**  | SDL-G / T6 (set-modal)                                     |
+| **Pattern**  | SDL-G / T6 (set-modal) · FB-04 Transaction Entry           |
 | **Bounded Context** | Account Management (Cash Flow & Liquidity)      |
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern SDL-G (Setting Dialog): `BODY → Fields → [PRI Xác nhận] [Cancel Hủy]`.
@@ -59,10 +59,10 @@ Modal rút tiền từ tài khoản — cho phép người dùng nhập số ti�
 
 ### 4.1 Pattern Decision
 
-- **Pattern:** SDL-G / T6 — Setting Dialog (set-modal)
+- **Pattern:** SDL-G / T6 — Setting Dialog (set-modal) · **FB-04 Transaction Entry**
 - **Type:** T6
 - **Primary Task:** Nhập số tiền rút, chọn ngân hàng nhận, nhập thông tin tài khoản nhận, xem phí, xác nhận rút tiền
-- **Why this pattern:** Task là form nhập đơn giản (modal) với các trường (số tiền, ngân hàng, STK, tên chủ TK) + hiển thị phí/số tiền thực nhận tính tự động + 2 nút hành động — khớp SDL-G: Z-DLG-BODY cho form fields, Z-DLG-CMD cho [PRI] [SEC].
+- **Why this pattern:** Task là form nhập đơn giản (modal) với các trường (số tiền, ngân hàng, STK, tên chủ TK) + hiển thị phí/số tiền thực nhận tính tự động + 2 nút hành động — khớp SDL-G: Z-DLG-BODY cho form fields, Z-DLG-CMD cho [PRI] [SEC]. **FB-04 zone mapping:** Z-DLG-BODY = form fields (amount, bank, account number, account holder name) + fee/net computed display; Z-DLG-CMD = confirm/cancel actions.
 
 ### 4.2 Zone Allocation
 
@@ -403,6 +403,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 17 items, 
 - **Use Case**: [UC-ACC-007](../../a/domain/usecase/UC-ACC-007.md) (CreateTransaction)
 - **Related modal**: [ACC-002b](../b/SPEC.md) — Deposit Modal
 - **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
+- **Business Pattern**: [FB-04 Transaction Entry Pattern](../FINANCIAL_PATTERN_CATALOG.md#fb-04)
 
 ### 14.1 Context Contracts
 

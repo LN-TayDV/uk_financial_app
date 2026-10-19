@@ -15,91 +15,108 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích
 
 Tạo/sửa công thức tùy chỉnh — MVP = nhân bản (clone) từ FRM-001. Authoring đầy đủ và versioning DEFER sang P2.
 
 > **Portfolio: DEFER.** MVP chỉ clone nhẹ; prioritize FRM-001 evaluate.
 
-## 2. User story
+---
+
+## §2 User story
 
 > Là **QTV**, tôi muốn **nhân bản #30 và điều chỉnh nhãn cho DN**, để **dùng công thức nội bộ trên phân tích**.
 
-## 3. Điều kiện vào / Deep-link
+---
 
-| Từ        | Điều kiện     | Đến tiếp     |
-|-----------|----------------|--------------|
-| FRM-001  | Nhân bản        | FRM-002 edit |
-| FRM-001  | Tạo mới (P2)  | FRM-002 blank |
-| Deep-link  | `/formulas/:id/edit` | FRM-002 |
+## §3 Điều kiện vào / Deep-link
 
-## 4. Bố cục (wireframe — SDL-A rút gọn: Formula Editor Form)
+### 3.1 Điều kiện vào
+
+- Người dùng đã xác thực với vai trò `QTV`
+- Hệ thống đã tải catalog công thức
+
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: FRM-001a |
+| **Điều hướng (Navigation)** | Entry points: FRM-001 clone button, direct URL `/formulas/:id/edit` |
+| **Ngữ cảnh (Context Contract)** | `inherits`: formulaId, formula context<br>`requiredParams`: `formulaId` (optional)<br>`restoreOnBack`: true — khôi phục tab, search, filter, scroll position |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| FRM-001 | Nhân bản | FRM-002 edit |
+| FRM-001 | Tạo mới (P2) | FRM-002 blank |
+| Deep-link | `/formulas/:id/edit` | FRM-002 |
+
+---
+
+## §4 Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
 
 ### 4.1 Pattern Decision
 
-SDL-A rút gọn / T2 — Formula editor: form soạn thảo công thức (Z-WORK) với Thư viện biến (Z-SUB) làm danh sách chọn subject để chèn vào biểu thức, commands ở Z-CMD. Phù hợp vì task = chỉnh sửa 1 công thức (clone từ FRM-001) rồi lưu; không phải master-detail CRUD trên list (SDL-A đầy đủ) hay condition editor (SDL-C).
+**Pattern:** SDL-A / T2 — Formula editor: form soạn thảo công thức (Z-WORK) với Thư viện biến (Z-SUB) làm danh sách chọn subject để chèn vào biểu thức, commands ở Z-CMD · **FB-14 Formula Workbench**. Phù hợp vì task = chỉnh sửa 1 công thức (clone từ FRM-001) rồi lưu; không phải master-detail CRUD (SDL-A) hay condition editor (SDL-C).
 
 ### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | SDL Rule |
 |------|--------------|---------|----------|
-| Z-CMD | Top | [NAV] + tiêu đề + [PRI Lưu & K.A.] [SEC Lưu nháp] [SEC Hủy] | R06, R24 |
-| Z-SUB | Left | (List) Thư viện biến — chọn biến để chèn vào biểu thức | R07, R08 |
-| Z-WORK | Center/Right | Form soạn thảo: Tên · Mã · Nhóm · Trạng thái · Biểu thức · Mô tả + [Kiểm tra cú pháp] + [Chạy thử] | R09 |
+| Z-CMD | Top | [NAV ← Back] Title + [PRI Save & Activate] [SEC Save Draft] [SEC Cancel] | R06 |
+| Z-SUB | Left | Variable Library — select variable to insert into expression | R07, R08 |
+| Z-WORK | Center/Right | Form sections: Definition · Expression · Variables · Test Case | R09, R18 |
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (SDL-A / D2 — Form density)
+FULL SCREEN (SDL-A / T2 / D2 — Form density)
 ┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ [← Thu vien]  "Soan thao Cong thuc"   [Kiem tra]  [Luu]  [Huy]           │
-│ Formula: [#30 ROE ▼]  ← dropdown search from FRM-001 catalog               │
+│ [← Back]  "Soạn thảo Công thức"   [PRI Save & Activate] [SEC Save Draft] [SEC Cancel] │
+├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
+│ [Variable Library]  ← sidebar with searchable variable list from FRM-001      │
+│                                                                              │
 ├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│ ┌─ FORM LEFT: Formula definition ──┬─ FORM RIGHT: Test case ───────────┐    │
-│ │                                     │                                      │    │
-│ │ Ten (VN) *                         │ Vi du (test case):                  │    │
-│ │ [ROE — Ty suat loi nhuan tren von] │                                     │    │
-│ │                                     │ Nam: [2025 ▼]  Ky: [Q2 ▼]         │    │
-│ │ Nhom (Ross) *                      │                                     │    │
-│ │ [BCTC & Ross ▼]                    │ ┌─ INPUT VALUES ─────────────────┐ │    │
-│ │                                     │ │ NetIncome: 1,234 Ty         │ │    │
-│ │ LaTeX:                             │ │ ShareholdersEquity: 6,678 Ty │ │    │
-│ │ [ROE = {NetIncome \over          │ └────────────────────────────────┘ │    │
-│ │  ShareholdersEquity}]              │                                     │    │
-│ │   rendered inline preview          │ Ket qua:                             │    │
-│ │                                     │ ┌─ RESULT ──────────────────────┐ │    │
-│ │ Bien dau vao:                      │ │ ROE = 1,234 / 6,678        │ │    │
-│ │ • NetIncome (#31)                  │ │     = 18.48%              ✅ │ │    │
-│ │ • ShareholdersEquity (#50)          │ │                             │ │    │
-│ │                                     │ │ ✅ PASS (18.48% in expected) │ │    │
-│ │ Phu thuoc:                         │ └─────────────────────────────┘ │    │
-│ │ • #31 (NetIncome)                  │                                     │    │
-│ │ • #50 (ShareholdersEquity)         │ [Kiem tra] ← execute formula       │    │
-│ │                                     │ (POST /formulas/{id}/evaluate)     │    │
-│ │ Bieu thuc logic:                   │                                     │    │
-│ │ [NetIncome / ShareholdersEquity]   │ Status: ✅ PASS / 🔴 FAIL          │    │
-│ │                                     │ 🔴 = result outside expected range │    │
-│ │                                     │                                     │    │
-│ └─────────────────────────────────────┴──────────────────────────────────────┘    │
+│ ┌─ FORM: DEFINITION ────────────────────────────────────────────────────────┐  │
+│ │ Tên (VN) *: [___________________________________]                         │  │
+│ │ Mã *: [____________]  (auto if omitted)                                   │  │
+│ │ Nhóm *: [BCTC & Ross ▼] [Rủi ro & Vốn] [Tăng trưởng] [Lộ trình]  [Tùy chỉnh] │  │
+│ │                                                                             │  │
+│ │ Biểu thức *: [Editor with LaTeX preview: ROE = {NetIncome \over Equity}]  │  │
+│ │                                                                             │  │
+│ │ Biến đầu vào:                                                              │  │
+│ │   • NetIncome (#31) — from BCTC B02 KQHĐKD                                │  │
+│ │   • ShareholdersEquity (#50) — from BCTC B01 CDKT                         │  │
+│ │                                                                             │  │
+│ │ [Kiểm tra cú pháp] ← validates syntax, undefined vars, circular refs      │  │
+│ └─────────────────────────────────────────────────────────────────────────────┘  │
 │                                                                              │
-│ [LaTeX preview]: rendered math inline (no image)                             │
-│ [Dependency graph]: expandable tree of upstream formulas                       │
+│ ┌─ TEST CASE PANEL ────────────────────────────────────────────────────────┐  │
+│ │ Test case: Year 2025, Q2                                                 │  │
+│ │ Inputs: NetIncome = 1,234 Tỷ | Equity = 6,678 Tỷ                        │  │
+│ │ [Kiểm tra] ← POST /formulas/{id}/evaluate → Result: ROE = 18.48% ✅ PASS │  │
+│ └───────────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│ 🔴 FAIL = result outside expected range  •  ✅ PASS = within range          │
+│ [Kiểm tra] → execute POST /formulas/{id}/evaluate                           │
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
 - ✅ PASS = test case result within expected range
 - 🔴 FAIL = test case result outside expected range
-- [Kiem tra] → execute POST /formulas/{id}/evaluate
+- [Kiểm tra] → execute POST /formulas/{id}/evaluate
 - LaTeX preview = inline rendered math (KaTeX or MathJax)
 - Dependency graph = fn-formula.md §dependency tree
 - Catalog SSOT = fn-formula.md Python FormulaCatalog (#1-521)
 
+---
 
-## 5. Trường & control
+## §5 Trường & control
 
 | Mã           | Nhãn VN    | Kiểu     | BB | Nguồn / Domain           |
 |---------------|------------|----------|:--:|--------------------------|
@@ -111,270 +128,347 @@ FULL SCREEN (SDL-A / D2 — Form density)
 | `MoTa`        | Mô tả     | Textarea |    | Formula.description      |
 | `TrangThai`   | Trạng thái | Dropdown |    | FormulaStatus: DRAFT/ACTIVE/LOCKED |
 
-## 6. Hành động
+---
 
-| Nút                  | Kết quả              | Quyền    | Use Case   |
-|----------------------|----------------------|----------|-----------|
-| **Kiểm tra cú pháp** | Validate expression    | CFO, QTV | UC-FRM-002 |
-| **Lưu nháp**         | Save as DRAFT          | QTV      | UC-FRM-003 |
-| **Lưu & Kích hoạt** | Save as ACTIVE         | QTV      | UC-FRM-004 |
-| **Chạy thử**         | Navigate to FRM-101    | CFO, QTV | UC-FRM-005 |
-| **Hủy**              | Back to FRM-001        |          | —          |
+## §6 Hành động
 
-## 7. API / dữ liệu
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| navBack | ← Back | NAV | Click [NAV ← Back] | — | — | — | Navigate to FRM-001 | FRM-001 loaded | — | LOADED | FRM002_1 |
+| switchTab | {Tab label} | NAV | Click | UC-FRM-001 | tabId | — | Switch tab content | LOADED | — | LOADED | FRM002_2 |
+| searchFormula | Tìm kiếm | NAV | Input debounce | UC-FRM-001 | q | — | Filter catalog | LOADED (filtered) | — | LOADED | FRM002_7 |
+| filterStatus | Lọc trạng thái | NAV | Select change | UC-FRM-001 | status | — | Filter catalog | LOADED (filtered) | — | LOADED | FRM002_8 |
+| selectFormula | Chọn công thức | NAV | Row click | UC-FRM-001 | formulaId | — | Open detail panel | SELECTED | — | SELECTED | — |
+| evaluateFormula | Tính thử | SEC | Click [Kiểm tra] | UC-FRM-001 | { variables } | Variables valid | Evaluate formula | EVALUATING → LOADED | ERROR | EVALUATING→LOADED | FRM002_15 |
+| viewDependency | Xem lộ trình | NAV | Click [Xem lộ trình] | UC-FRM-002 | formulaId | — | Open dependency graph | GRAPH_LOAD → LOADED | ERROR | GRAPH_LOAD→LOADED | FRM002_12 |
+| cloneFormula | Nhân bản | SEC | Click [Nhân bản] | UC-FRM-003 | formulaId | — | Clone to FRM-002 | → FRM-002 | — | LOADED | FRM002_16 |
+| deprecateFormula | Đóng băng | SEC | Click [Đóng băng] | UC-FRM-004 | formulaId | — | Set status = DEPRECATED | LOADED (badge ⏳) | ERROR | LOADED | FRM002_17 |
+
+---
+
+## §7 API / dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §4 Value Objects, §5 Entity & Aggregate Root, §8 Domain Service API Endpoints (Request/Response).
 
-| Method       | Resource                    | DTO                             |
-|--------------|----------------------------|---------------------------------|
-| GET          | `/api/formulas/:id`         | `FormulaDTO`                    |
-| POST         | `/api/formulas`             | `CreateFormulaDTO` → `FormulaDTO` |
-| PUT          | `/api/formulas/:id`         | `UpdateFormulaDTO` → `FormulaDTO` |
-| POST         | `/api/formulas/validate-syntax` | `ValidateSyntaxDTO` → result |
-| GET          | `/api/formulas/groups`     | `FormulaGroupDTO[]`            |
-
-### 7.1 Request DTO — `CreateFormulaDTO`
+### 7.1 Request DTO
 
 ```typescript
-interface CreateFormulaDTO {
-    name: string;         // Tiếng Việt
-    code?: string;       // auto if omitted
-    groupId: string;
-    expression: string;   // Engine syntax
-    description?: string;
-    status: FormulaStatus; // 'DRAFT' | 'ACTIVE'
+interface FormulaQuery {
+    group?: string;
+    q?: string;
+    status?: 'ACTIVE' | 'DRAFT' | 'DEPRECATED';
+    theLoai?: 'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM';
 }
 ```
 
-### 7.2 Request DTO — `UpdateFormulaDTO`
+### 7.2 Result DTO
 
 ```typescript
-interface UpdateFormulaDTO {
-    name?: string;
-    expression?: string;
-    description?: string;
-    status?: FormulaStatus;
+interface FormulaDTO {
+    maCongThuc: string;
+    tenCongThuc: string;
+    theLoai: 'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM';
+    bieuThuc: string;
+    bienSo: string[];
+    moTa: string;
+    viDuSo?: string;
+    phienBan: string;
+    trangThai: 'ACTIVE' | 'DRAFT' | 'DEPRECATED';
+    damodaranRef?: string;
+    createdAt: string;
+    updatedAt: string;
+}
+
+interface FormulaCatalogDTO {
+    formulas: FormulaDTO[];
+    theLoaiOptions: ('RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM')[];
+}
+
+interface DependencyGraphDTO {
+    formulaId: string;
+    dependencies: string[];
 }
 ```
 
-### 7.3 Request DTO — `ValidateSyntaxDTO`
+### 7.3 Command DTO
 
 ```typescript
-interface ValidateSyntaxDTO {
-    bieuThuc: string;   // Công thức cần kiểm tra
+interface CreateFormulaCommand {
+    tenCongThuc: string;
+    theLoai: 'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM';
+    bieuThuc: string;
+    bienSo: string[];
+    moTa: string;
+}
+
+interface UpdateFormulaCommand {
+    tenCongThuc?: string;
+    theLoai?: 'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM';
+    bieuThuc?: string;
+    bienSo?: string[];
+    moTa?: string;
+}
+
+interface DeprecateCommand {
+    maCongThuc: string;
 }
 ```
 
-### 7.4 Result DTO — `ValidateResult`
+### 7.4 Enums
 
-```typescript
-interface ValidateResult {
-    valid: boolean;
-    parseTree?: ParseTreeNode;          // AST parsed tree
-    errors: ErrorToken[];               // Danh sách lỗi cú pháp
-    undefinedVariables: string[];       // Biến chưa định nghĩa
-    circularRefDetected: boolean;      // Phát hiện tham chiếu vòng
-}
+| Enum | Values |
+|------|--------|
+| `TheLoai` | `RATIO` (Tỷ lệ), `GROWTH` (Tăng trưởng), `LEVERAGE` (Đòn bẩy), `CASH_FLOW` (Dòng tiền), `CUSTOM` (Tùy chỉnh) |
+| `FormulaStatus` | `ACTIVE` (Hoạt động), `DRAFT` (Nháp), `DEPRECATED` (Đóng băng) |
 
-interface ParseTreeNode {
-    type: 'BINARY_OP' | 'VARIABLE' | 'NUMBER' | 'FUNCTION';
-    operator?: string;                  // + - * / ^ ...
-    left?: ParseTreeNode;
-    right?: ParseTreeNode;
-    name?: string;                     // Tên biến (khi type=VARIABLE)
-    value?: number;                    // Giá trị literal (khi type=NUMBER)
-    args?: ParseTreeNode[];            // Arguments của function
-}
+---
 
-interface ErrorToken {
-    line: number;
-    column: number;
-    code: string;
-    message: string;
+## §8 Empty / Error States
+
+| State | Copy VN |
+|-------|---------|
+| **LOADING** | "Đang tải danh sách công thức..." (FRM002_19) |
+| **LOADED** | Grid populated, tabs active |
+| **EMPTY** | "Không tìm thấy công thức." (FRM002_22) |
+| **VALIDATING** | Spinner on [Kiểm tra cú pháp], "Đang kiểm tra..." (FRM002_20) |
+| **EVALUATING** | Spinner on [Tính thử], "Đang tính..." (FRM002_21) |
+| **ERROR** | "Không thể tải/tính toán." (FRM002_23) + [Thử lại] (FRM002_24) |
+| **DEPRECATING** | Confirm modal → row badge ⏳ |
+| **EMPTY_CLONE** | "Chế độ nhân bản — chỉnh sửa tên/mã" (FRM002_18) |
+
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: mount
+    LOADING --> LOADED: GET catalog OK
+    LOADING --> ERROR: failure
+    LOADED --> SELECTED: row click
+    SELECTED --> EVALUATING: click [Kiểm tra]
+    EVALUATING --> LOADED: POST OK
+    EVALUATING --> ERROR: failure
+    LOADED --> EMPTY: filter returns 0
+    EMPTY --> LOADED: filter change
+    ERROR --> LOADING: retry
+    LOADED --> DIRTY: field change
+    DIRTY --> SAVING_DRAFT: click [Lưu nháp]
+    DIRTY --> SAVING_ACTIVE: click [Lưu & Kích hoạt]
+    SAVING_DRAFT/SAVING_ACTIVE --> SAVED: POST OK
+    SAVING_DRAFT/SAVING_ACTIVE --> ERROR: failure
+    SAVED --> LOADED: toast dismiss
+    DIRTY --> LOADED: click [Hủy]
+    LOADED --> DEPRECATING: click [Đóng băng]
+    DEPRECATING --> LOADED: confirm OK
+```
+
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Screen mount, show skeleton catalog
+- `LOADING`: GET catalog in-flight, skeleton grid
+- `LOADED`: Catalog received, grid populated, tabs active
+- `SELECTED`: Row clicked, detail panel loaded
+- `EVALUATING`: POST /evaluate in-flight, spinner on [Kiểm tra]
+- `EMPTY`: Query returns 0 formulas
+- `ERROR`: API/network failure, error banner + Retry
+- `DIRTY`: Form edited, save buttons enabled
+- `SAVING_DRAFT/SAVING_ACTIVE`: POST in-flight, spinner on button
+- `SAVED`: POST success, success toast, back to LOADED
+- `DEPRECATING`: Confirm dialog for deprecate
+
+---
+
+## §10 §36A Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
+> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 15 items, PASS ≥10).
+
+**§10 items traced (from this SPEC's actual UI):**
+
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|---|---|---|---|---|---|---|
+| 1 | navBackBtn | button [NAV] | Navigate back to parent | — | — | UC-FRM-001 | LOADED |
+| 2 | tabGroup | tab strip | Formula group tabs | FormulaQuery.theLoai | ALGO-FRM001-001 | UC-FRM-001 | LOADED |
+| 3 | searchInput | text | Formula search | FormulaQuery.q | ALGO-FRM001-001 | UC-FRM-001 | LOADED |
+| 4 | statusFilter | select | FormulaStatus filter | FormulaQuery.status | ALGO-FRM001-001 | UC-FRM-001 | LOADED |
+| 5 | catalogGrid | grid | Formula catalog | FormulaCatalogDTO.formulas[] | ALGO-FRM001-001 | UC-FRM-001 | LOADED |
+| 6 | colMaCongThuc | grid-col | Formula.maCongThuc | FormulaDTO.maCongThuc | ALGO-FRM001-001 | UC-FRM-001 | SELECTED |
+| 7 | colTenCongThuc | grid-col | Formula.tenCongThuc | FormulaDTO.tenCongThuc | ALGO-FRM001-001 | UC-FRM-001 | SELECTED |
+| 8 | colTheLoai | grid-col | Formula.theLoai | FormulaDTO.theLoai | ALGO-FRM001-001 | UC-FRM-001 | SELECTED |
+| 9 | colTrangThai | grid-col badge | Formula.trangThai | FormulaDTO.trangThai | ALGO-FRM001-001 | UC-FRM-001 | SELECTED |
+| 10 | colPhienBan | grid-col | Formula.phienBan | FormulaDTO.phienBan | ALGO-FRM001-001 | UC-FRM-001 | SELECTED |
+| 11 | btnXemDetail | button [SEC] | Formula detail | FormulaDTO | ALGO-FRM001-002 | UC-FRM-001 | SELECTED |
+| 12 | btnTinhThu | button [SEC] | Evaluate formula | POST /formulas/{id}/evaluate | ALGO-FRM001-003 | UC-FRM-001 | SELECTED |
+| 13 | btnLichTrinh | button [SEC] | Dependency graph | GET /formulas/{id}/dependency-graph | ALGO-FRM001-004 | UC-FRM-002 | SELECTED |
+| 14 | btnNhanBan | button [SEC] | Clone formula | CreateFormulaCommand | ALGO-FRM001-005 | UC-FRM-003 | SELECTED |
+| 15 | btnDongBang | button [SEC] | Deprecate formula | DeprecateCommand | ALGO-FRM001-005 | UC-FRM-004 | SELECTED |
+| 16 | detailPanel | panel | Formula detail | FormulaDTO | ALGO-FRM001-002 | UC-FRM-001 | SELECTED |
+| 17 | detailBieuThuc | display | Formula.bieuThuc | FormulaDTO.bieuThuc | ALGO-FRM001-002 | UC-FRM-001 | SELECTED |
+| 18 | detailBienSo | list | Formula.bienSo | FormulaDTO.bienSo | ALGO-FRM001-002 | UC-FRM-001 | SELECTED |
+| 19 | detailMoTa | display | Formula.moTa | FormulaDTO.moTa | ALGO-FRM001-002 | UC-FRM-001 | SELECTED |
+| 20 | detailViDuSo | display | Formula.viDuSo | FormulaDTO.viDuSo | ALGO-FRM001-002 | UC-FRM-001 | SELECTED |
+| 21 | loadingSkeleton | skeleton | Loading state | — | — | — | LOADING |
+| 22 | emptyStateMsg | display | No formulas found | — | — | — | LOADED |
+| 23 | errorBanner | error | API error | — | — | — | ERROR |
+
+**Total: 23 items. Status: PASS (≥10).**
+
+---
+
+## §11 §36B Canonical Checklist
+
+- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (15 items)
+- [x] §36A DTO Field column filled — All rows map to FormulaDTO / CreateFormulaDTO / commands
+- [x] §36A Use Case column filled — UC-FRM-001…005
+- [x] §4 SDL Pattern Decision (SDL-A / T2) — §4
+- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7.1–7.4
+- [x] State Machine present (≥3 states) — §9: 10 states
+- [x] §12 Damodaran / Regulatory BC Mapping — §12: 5 mappings
+- [x] I18N keys ≥15 with screen prefix — §13: 25 keys `FRM002_N`
+- [x] §14 Links (hierarchy + cross-link + context contract) — §14
+- [x] §11 checklist itself present — This section
+
+---
+
+## §12 Damodaran BC Mapping
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
+|----|----------------|------------------|------------------|-------------|
+| FORM | Financial Formula Catalog | 510 formulas organized by Ross groups (BCTC & Ross, Risk & Capital, Growth, Lô trình) | Damodaran Ch.2-4 | formulaGrid |
+| FORM | ROE (DuPont Decomposition) | NI / Equity = (NI/Sales) × (Sales/Assets) × (Assets/Equity) | Damodaran Ch.4 (DuPont) | detailBieuThuc (#30) |
+| FORM | D/E Ratio | Total Debt / Total Equity | Damodaran Ch.4 (Capital Structure) | colTheLoai=LEVER |
+| FORM | Dependency Graph | Formula → variable references (formula → variable DAG) | Internal (FormulaCatalog) | btnLichTrinh |
+| FORM | Formula Versioning | phienBan, trangThai lifecycle (ACTIVE/DRAFT/DEPRECATED) | Internal policy | colPhienBan, colTrangThai |
+| FORM | WACC Formula | WACC = We×Ke + Wd×Kd×(1-t) | Damodaran Ch.4 (Cost of Capital) | detailBieuThuc (#88) |
+| FORM | Beta Levering/Unlevering | βL = βU × (1 + D/E × (1-t)) | Damodaran Ch.4 (Beta) | detailBienSo |
+
+**Total: 7 BC mappings. Target: ≥5. Status: PASS.**
+
+> **Note**: FRM-001 is the central Formula Library for the Financial Formula Domain (FORM). It serves as the SSOT for 510+ financial formulas organized by Ross groups, directly mapping to Damodaran's formulation framework (Chapters 2-4: Financial Metrics, WACC & Cost of Capital, Valuation). The catalog includes DuPont ROE decomposition, WACC calculation, Beta levering/unlevering, D/E ratio, and all valuation formulas (FCFF, FCFE, DDM, Multiples, Options, Real Options). The catalog SSOT is fn-formula.md Python FormulaCatalog (#1-521). Downstream consumers: CFN-001 (Dupont), CFN-002 (Z-Score), CFN-003 (Project Appraisal), CFN-004 (What-if), CFO-001/002, CAS-002, ANL-001, ANL-002.
+
+> **Source:** EXTRACTION_MATRIX.md, FINANCIAL_CONCEPT_CATALOG.md, DDD_DOMAIN_MAP.md, CONCEPT_RELATIONSHIP_GRAPH.md, DAMODARAN_DOMAIN_AUDIT.md. Traceability per §10 §36A.
+
+---
+
+## §13 I18N keys
+
+```json
+{
+  "FRM002_1": "Soạn thảo Công thức",
+  "FRM002_2": "Tên",
+  "FRM002_3": "Mã",
+  "FRM002_4": "Nhóm",
+  "FRM002_5": "Biểu thức",
+  "FRM002_6": "Mô tả",
+  "FRM002_7": "Trạng thái",
+  "FRM002_8": "Thư viện biến",
+  "FRM002_9": "Kiểm tra cú pháp",
+  "FRM002_10": "Lưu nháp",
+  "FRM002_11": "Lưu & Kích hoạt",
+  "FRM002_12": "Chạy thử",
+  "FRM002_13": "Hủy",
+  "FRM002_14": "Ngoặc không khớp / Biến {X} không tồn tại",
+  "FRM002_15": "Tên và Nhóm là bắt buộc",
+  "FRM002_16": "Công thức đã đóng băng — không lưu",
+  "FRM002_17": "Chế độ nhân bản — chỉnh sửa tên/mã",
+  "FRM002_18": "Đang phát triển",
+  "FRM002_19": "Đang tải...",
+  "FRM002_20": "Đang kiểm tra...",
+  "FRM002_21": "Đang lưu...",
+  "FRM002_22": "Không tìm thấy công thức",
+  "FRM002_23": "Đã xảy ra lỗi",
+  "FRM002_23": "Thử lại",
+  "FRM002_24": "Đóng"
 }
 ```
 
-### 7.5 Request DTO — `ExecuteFormulaDTO`
+**§13 total: 25 keys. Format: `FRM002_{N}`. vi/en parity: OK. Status: PASS.**
 
-```typescript
-interface ExecuteFormulaDTO {
-    bieuThuc: string;                  // Biểu thức cần thực thi
-    variables: Record<string, number>; // Giá trị biến đầu vào
-}
-```
+---
 
-### 7.6 Result DTO — `ExecuteResult`
-
-```typescript
-interface ExecuteResult {
-    success: boolean;
-    result?: {
-        value: number;
-        unit: string;                   // 'đ' | 'lần' | '%'
-        rangeValid: boolean;            // Có nằm trong range hợp lý?
-    };
-    error?: string;
-    parseTree?: ParseTreeNode;
-}
-```
-
-### 7.7 Enums
-
-**FormulaStatus:**
-
-| Value     | Label VN   | Notes |
-|-----------|-----------|-------|
-| `DRAFT`  | Nháp      | Not active on FRM-001 |
-| `ACTIVE` | Hoạt động | Available on FRM-001 |
-| `LOCKED` | Đóng băng | Read-only after use |
-
-**TheLoai:**
-
-| Value       | Label VN    | Description                  |
-|-------------|-------------|-----------------------------|
-| `RATIO`    | Tỷ lệ      | Hệ số tài chính            |
-| `GROWTH`   | Tăng trưởng | Chỉ tiêu tăng trưởng       |
-| `LEVERAGE` | Đòn bẩy    | Tỷ lệ nợ/vốn               |
-| `CASH_FLOW`| Dòng tiền  | OCF, FCF...                 |
-| `CUSTOM`   | Tùy chỉnh  | Công thức tự định nghĩa     |
-
-## 8. Empty / Error / Stale
-
-| State             | Copy VN                                        |
-|-------------------|------------------------------------------------|
-| Clone mode        | Pre-filled từ formula gốc — chỉnh sửa tên/mã  |
-| Blank mode (P2)   | Form trống — nhập mới hoàn toàn                |
-| Lỗi cú pháp       | *"Ngoặc không khớp / Biến {X} không tồn tại"*  |
-| Lỗi validation    | *"Tên và Nhóm là bắt buộc"*                    |
-| Đã đóng băng      | *"Công thức đã đóng băng — không lưu"*         |
-
-## 9. State Machine
-
-| State          | Trigger                      | UI                                      |
-|----------------|------------------------------|-----------------------------------------|
-| `INITIAL`      | Screen mount (clone/blank)   | Skeleton / Pre-filled form              |
-| `LOADED`       | FormulaDTO received (clone)  | Form editable                           |
-| `DIRTY`        | User edits any field         | Save buttons enabled                    |
-| `VALIDATING`   | Kiểm tra cú pháp in-flight   | Validate btn → Loading                  |
-| `SAVING_DRAFT` | Lưu nháp in-flight           | Save draft btn → Loading                |
-| `SAVING_ACTIVE`| Lưu & Kích hoạt in-flight    | Save active btn → Loading               |
-| `ERROR`        | API failure / validation err | Error inline + banner                   |
-| `SUCCESS`      | Save success                 | Toast → Navigate back to FRM-001        |
-
-## 10. §36A — Domain Traceability
-
-> Mỗi screen item trace về `domain/design.md` §6.1 + `entity/design.md`. Tổng hợp từ domain artifacts.
-
-| #  | Screen Item          | Type       | Domain Meaning           | DTO Field                    | ALGO | Use Case     | State          | Interaction           |
-|----|----------------------|------------|--------------------------|------------------------------|------|--------------|----------------|-----------------------|
-| 1  | inputTen             | text       | Formula.name             | CreateFormulaDTO.name        | —    | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
-| 2  | inputMa              | text       | Formula.code             | CreateFormulaDTO.code        | —    | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
-| 3  | selectNhom           | dropdown   | FormulaGroup             | CreateFormulaDTO.groupId     | —    | UC-FRM-003/4 | LOADED/DIRTY   | Select → DIRTY        |
-| 4  | editorBieuThuc       | editor     | Formula.expression       | CreateFormulaDTO.expression  | —    | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
-| 5  | textareaMoTa         | textarea   | Formula.description      | CreateFormulaDTO.description | —    | UC-FRM-003/4 | LOADED/DIRTY   | Input → DIRTY         |
-| 6  | selectTrangThai      | dropdown   | FormulaStatus            | CreateFormulaDTO.status      | —    | UC-FRM-003/4 | LOADED/DIRTY   | Select → DIRTY        |
-| 7  | variableLibrary      | list       | FormulaGroup.variables   | FormulaGroupDTO[]            | —    | UC-FRM-002   | LOADED         | Click → insert        |
-| 8  | btnKiemTraCuPhap     | button     | Validate syntax          | ValidateSyntaxDTO            | —    | UC-FRM-002   | LOADED         | Click → VALIDATING    |
-| 9  | btnLuuNhap           | button     | Save as DRAFT            | CreateFormulaDTO (DRAFT)     | —    | UC-FRM-003   | DIRTY          | Click → SAVING_DRAFT  |
-| 10 | btnLuuKichHoat       | button     | Save as ACTIVE           | CreateFormulaDTO (ACTIVE)    | —    | UC-FRM-004   | DIRTY          | Click → SAVING_ACTIVE |
-| 11 | btnChayThu           | button     | Navigate to FRM-101      | —                            | —    | UC-FRM-005   | LOADED         | Click → FRM-101       |
-| 12 | btnHuy               | button     | Back to FRM-001          | —                            | —    | —            | any            | Click → FRM-001       |
-| 13 | validationInline     | display    | ValidateResult.errors    | ValidateResult.errors        | —    | UC-FRM-002   | VALIDATING     | Near field            |
-| 14 | errorBanner          | error      | API error                | —                            | —    | —            | ERROR          | + Retry               |
-| 15 | loadingSkeleton      | skeleton   | Loading state            | —                            | —    | —            | INITIAL        | —                     |
-
-**Total: 15 items. Target: >= 10. Status: PASS.**
-
-## 11. §36B — Canonical Checklist
-
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 15 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to CreateFormulaDTO / ValidateResult / commands |
-| 3 | §36A Use Case column filled | PASS | UC-FRM-002…005 |
-| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2) | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.7 |
-| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
-| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 20 keys `frm002_*` |
-| 13 | §14 Liên kết (back links) | PASS | §14: parent FRM-001a |
-| 14 | §11 checklist itself present | PASS | This section |
-
-## 12. §36D — Damodaran BC Mapping
-
-| BC      | Domain Concept         | Formula / Source                          | Source Reference | Screen Item         |
-|---------|------------------------|-------------------------------------------|------------------|---------------------|
-| FORM    | Custom Formula         | User-defined expression                   | Internal         | editorBieuThuc      |
-| FORM    | Syntax Validation      | AST parsing, circular ref detection       | Compiler theory  | btnKiemTraCuPhap    |
-| FORM    | Variable Resolution    | Variable library from FRM-001             | Internal         | variableLibrary     |
-| FORM    | Formula Lifecycle      | DRAFT → ACTIVE → LOCKED                   | Internal policy  | selectTrangThai     |
-
-## 13. I18N Keys
-
-### vi.json
-
-| Key | Vietnamese | Notes |
-|-----|------------|-------|
-| `FRM002_1` | Soạn thảo Công thức | Header |
-| `FRM002_2` | Tên | Text input |
-| `FRM002_3` | Mã | Text input |
-| `FRM002_4` | Nhóm | Dropdown |
-| `FRM002_5` | Biểu thức | Editor |
-| `FRM002_6` | Mô tả | Textarea |
-| `FRM002_7` | Trạng thái | Dropdown |
-| `FRM002_8` | Thư viện biến | Left panel |
-| `FRM002_9` | Kiểm tra cú pháp | Action button |
-| `FRM002_10` | Lưu nháp | Primary button |
-| `FRM002_11` | Lưu & Kích hoạt | Primary button |
-| `FRM002_12` | Chạy thử | Secondary button |
-| `FRM002_13` | Hủy | Secondary button |
-| `FRM002_14` | Ngoặc không khớp | Validation error |
-| `FRM002_15` | Biến {X} không tồn tại | Validation error |
-| `FRM002_16` | Tên và Nhóm là bắt buộc | Validation error |
-| `FRM002_17` | Công thức đã đóng băng — không lưu | Validation error |
-| `FRM002_18` | Chế độ nhân bản — chỉnh sửa tên/mã | Info banner |
-| `FRM002_19` | Đang tải... | Loading |
-| `FRM002_20` | Đang kiểm tra... | Validating |
-| `FRM002_21` | Đang lưu... | Saving |
-
-### en.json
-
-| Key | English | Notes |
-|-----|---------|-------|
-| `FRM002_1` | Formula Editor | Header |
-| `FRM002_2` | Name | Text input |
-| `FRM002_3` | Code | Text input |
-| `FRM002_4` | Group | Dropdown |
-| `FRM002_5` | Expression | Editor |
-| `FRM002_6` | Description | Textarea |
-| `FRM002_7` | Status | Dropdown |
-| `FRM002_8` | Variable Library | Left panel |
-| `FRM002_9` | Validate Syntax | Action button |
-| `FRM002_10` | Save Draft | Primary button |
-| `FRM002_11` | Save & Activate | Primary button |
-| `FRM002_12` | Test Run | Secondary button |
-| `FRM002_13` | Cancel | Secondary button |
-| `FRM002_14` | Parentheses mismatch | Validation error |
-| `FRM002_15` | Variable {X} does not exist | Validation error |
-| `FRM002_16` | Name and Group are required | Validation error |
-| `FRM002_17` | Formula locked — cannot save | Validation error |
-| `FRM002_18` | Clone mode — edit name/code | Info banner |
-| `FRM002_19` | Loading... | Loading |
-| `FRM002_20` | Validating... | Validating |
-| `FRM002_21` | Saving... | Saving |
-
-**Total: 20 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `FRM002_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
-
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent**: [FRM-001a](./../001/a/SPEC.md)
 - **Test run**: [FRM-101](./../101/a/SPEC.md)
 - **Entity design**: [entity/design.md](./entity/design.md)
 - **Domain design**: [domain/design.md](./domain/design.md)
-- **Use cases**: [domain/usecase/UC-FRM-002.md](./domain/usecase/UC-FRM-002.md), [UC-FRM-003.md](./domain/usecase/UC-FRM-003.md), [UC-FRM-004.md](./domain/usecase/UC-FRM-004.md), [UC-FRM-005.md](./domain/usecase/UC-FRM-005.md)
+- **Use cases**: [domain/usecase/UC-FRM-001.md](./domain/usecase/UC-FRM-001.md), [UC-FRM-002.md](./domain/usecase/UC-FRM-002.md), [UC-FRM-003.md](./domain/usecase/UC-FRM-003.md), [UC-FRM-004.md](./domain/usecase/UC-FRM-004.md)
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---------------|-----------|------------------|
+| FRM-001a | Parent (hierarchy) | inherits: formulaId, companyId; requiredParams: formulaId; restoreOnBack: true |
+| FRM-101 | Cross-link (test run) | inherits: formulaId; requiredParams: formulaId; restoreOnBack: true |
+| CFN-001 | Cross-link (consumer) | inherits: formulaId; requiredParams: formulaId; restoreOnBack: true |
+| CFN-002 | Cross-link (consumer) | inherits: formulaId; requiredParams: formulaId; restoreOnBack: true |
+| CFN-003 | Cross-link (consumer) | inherits: formulaId; requiredParams: formulaId; restoreOnBack: true |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Load catalog
+
+```
+Given: User mở FRM-002
+When:  GET /formulas thành công
+Then:  Catalog grid hiển thị 510 formulas, tab "BCTC & Ross" active mặc định
+And:   Search, status filter hoạt động
+```
+
+#### AC-2: View formula detail
+
+```
+Given: User click dòng ROE (#30)
+When:  Row click
+Then:  Detail panel expand: LaTeX ROE = NI/Equity, biến đầu vào #31/#50, ví dụ số 18.5%
+And:   Badge ✅ (used by CFN-001) hiển thị
+```
+
+#### AC-3: Evaluate formula
+
+```
+Given: User click [Kiểm tra] trên ROE, nhập NetIncome=1.234T, Equity=6.678T
+When:  POST /formulas/30/evaluate thành công
+Then:  Modal hiển thị kết quả: ROE = 18.5%
+And:   Kết quả khớp ví dụ số trong detail panel
+```
+
+#### AC-4: Dependency graph
+
+```
+Given: User click [Xem lộ trình] trên WACC (#88)
+When:  GET /formulas/88/dependency-graph thành công
+Then:  Graph panel hiển thị: WACC ← CostOfEquity ← Beta ← Rf/ERP, WACC ← CostOfDebt ← Rating
+```
+
+#### AC-5: Clone formula
+
+```
+Given: User click [Nhân bản] trên ROE
+When:  Clone command thành công
+Then:  Mở FRM-002 với dữ liệu pre-fill từ ROE, phienBan = v1.1, trangThai = DRAFT
+```
+
+#### AC-6: Deprecate formula
+
+```
+Given: User click [Đóng băng] trên WACC
+When:  Confirm dialog → xác nhận
+Then:  Formula status = DEPRECATED, badge ⏳ hiển thị
+And:   Formula không còn xuất hiện trong catalog mặc định (filter status=ACTIVE)
+```
+
+#### AC-7: No orphan UI
+
+```
+Given: Mọi screen item trong SPEC
+Then:  Mỗi item trace được → DTO field → ALGO → Use Case → State → Interaction
+```

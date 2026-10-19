@@ -10,6 +10,7 @@
 | **Priority MVP**  | P1                                                                   |
 | **Độ chín**       | B                                                                    |
 | **Bounded Context** | TSX (Time Series) — Subdomain: Export, Type: Core, Pattern: Transaction Script |
+| **Pattern**         | FB-12 Multi-Period Matrix (tab within TSX-001a workspace)                    |
 | **Damodaran BC**  | BC-1 (Data Sources — export artifact generation)                 |
 
 ---

@@ -72,10 +72,10 @@
                     <button
                         v-for="def in tabDefs"
                         :key="def.id"
-                        :class="{ active: activeTab === def.id }"
+                        :class="{ active: isTabActive(def.id) }"
                         class="tab"
                         role="tab"
-                        @click="setTab(def.id)"
+                        @click="handleTabClick(def.id)"
                     >{{ t(def.key) }}</button>
                 </div>
 
@@ -141,7 +141,7 @@
                     <div class="card">
                         <div class="card__header">
                             <h2 class="card__title">{{ t('PFL002A_33') }}</h2>
-                            <button class="btn btn--outline" @click="setTab('transactions')">{{ t('PFL002A_34') }} →</button>
+                            <button class="btn btn--outline" @click="handleTabClick('transactions')">{{ t('PFL002A_34') }} →</button>
                         </div>
                         <div class="card__body">
                             <div class="activity-list">
@@ -160,160 +160,22 @@
                     </div>
                 </div>
 
-                <!-- Positions tab -->
+                <!-- Positions: navigated to PFL-002c page (per mandate: positions is a page, not modal) -->
+                <!-- Tab click navigates to /view/pfl/002/c via handleTabClick -->
                 <div v-if="activeTab === 'positions'" class="tab-panel">
                     <div class="card">
-                        <div class="card__header">
-                            <h2 class="card__title">{{ t('PFL002A_42') }} ({{ livePositions.length }} {{ t('PFL002A_37').toLowerCase() }})</h2>
-                            <button class="btn btn--primary" @click="openAddPosition()">+ {{ t('PFL002A_8') }}</button>
+                        <div class="card__body">
+                            <p>{{ t('PFL002A_42') }} — {{ t('PFL002A_77') }}</p>
                         </div>
-
-                        <div v-if="livePositions.length === 0" class="empty-state">
-                            <div class="empty-state__title">{{ t('PFL002A_9') }}</div>
-                            <button class="btn btn--primary" @click="openAddPosition()">+ {{ t('PFL002A_10') }}</button>
-                        </div>
-
-                        <table v-else class="data-table">
-                            <thead>
-                            <tr>
-                                <th>{{ t('PFL002A_37') }}</th>
-                                <th class="cell-right">{{ t('PFL002A_18') }}</th>
-                                <th class="cell-right">{{ t('PFL002A_19') }}</th>
-                                <th class="cell-right">{{ t('PFL002A_43') }}</th>
-                                <th class="cell-right">{{ t('PFL002A_20') }}</th>
-                                <th class="cell-right">{{ t('PFL002A_44') }}</th>
-                                <th class="cell-right">{{ t('PFL002A_45') }}</th>
-                                <th class="cell-right">{{ t('PFL002A_5') }}</th>
-                                <th class="cell-right">{{ t('PFL002A_46') }}</th>
-                                <th>{{ t('PFL002A_47') }}</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr v-for="pos in livePositions" :key="pos.symbol">
-                                <td>
-                                    <strong>{{ pos.symbol }}</strong>
-                                    <div style="color: var(--text-light); font-size: 12px;">{{ pos.name }}</div>
-                                </td>
-                                <td class="cell-right">{{ formatQuantity(pos.quantity) }}</td>
-                                <td class="cell-right">{{ fmtMoney(pos.avgCost) }}</td>
-                                <td class="cell-right">{{ fmtMoney(pos.currentPrice) }}</td>
-                                <td class="cell-right">{{ fmtMoney(pos.marketValue) }}</td>
-                                <td class="cell-right">{{ pos.weight.toFixed(2) }}%</td>
-                                <td :class="positionGainPct(pos) >= 0 ? 'amount--positive' : 'amount--negative'" class="cell-right">
-                                    {{ positionGainPct(pos) >= 0 ? '+' : '' }}{{ positionGainPct(pos).toFixed(2) }}%
-                                </td>
-                                <td :class="pos.dayPct >= 0 ? 'amount--positive' : 'amount--negative'" class="cell-right">
-                                    {{ pos.dayPct >= 0 ? '+' : '' }}{{ pos.dayPct.toFixed(1) }}%
-                                </td>
-                                <td>
-                                    <button class="btn btn--outline" style="padding: 4px 10px; font-size: 12px;" @click="openClosePosition(pos)">
-                                        {{ t('PFL002A_39') }}
-                                    </button>
-                                </td>
-                            </tr>
-                            <!-- Cash row -->
-                            <tr>
-                                <td>{{ t('PFL002A_48') }}</td>
-                                <td class="cell-right">—</td>
-                                <td class="cell-right">—</td>
-                                <td class="cell-right">—</td>
-                                <td class="cell-right">{{ fmtMoney(livePortfolio.cashBalance) }}</td>
-                                <td class="cell-right">{{ cashPct }}%</td>
-                                <td class="cell-right">—</td>
-                                <td class="cell-right">—</td>
-                                <td class="cell-right">—</td>
-                                <td></td>
-                            </tr>
-                            <!-- Total row -->
-                            <tr class="total-row">
-                                <td>{{ t('PFL002A_49') }}</td>
-                                <td class="cell-right"></td>
-                                <td class="cell-right"></td>
-                                <td class="cell-right"></td>
-                                <td class="cell-right">{{ fmtMoney(livePortfolio.totalValue) }}</td>
-                                <td class="cell-right">100%</td>
-                                <td class="cell-right amount--positive">+{{ fmtMoney(livePortfolio.totalGain) }}</td>
-                                <td class="cell-right amount--positive">+{{ livePortfolio.gainPct.toFixed(2) }}%</td>
-                                <td :class="dayChangePct >= 0 ? 'amount--positive' : 'amount--negative'" class="cell-right">
-                                    {{ dayChangePct >= 0 ? '+' : '' }}{{ dayChangePct.toFixed(2) }}%
-                                </td>
-                                <td></td>
-                            </tr>
-                            </tbody>
-                        </table>
                     </div>
                 </div>
 
-                <!-- Transactions tab -->
+                <!-- Transactions: navigated to PFL-002d page (per mandate: transactions is a page, not modal) -->
+                <!-- Tab click navigates to /view/pfl/002/d via handleTabClick -->
                 <div v-if="activeTab === 'transactions'" class="tab-panel">
                     <div class="card">
-                        <div class="card__header">
-                            <h2 class="card__title">{{ t('PFL002A_16') }}</h2>
-                        </div>
                         <div class="card__body">
-                            <div class="filter-bar">
-                                <div class="filter-group">
-                                    <label for="pfl002-filter-type">{{ t('PFL002A_36') }}</label>
-                                    <select id="pfl002-filter-type" v-model="filterType" class="filter-select">
-                                        <option value="all">{{ t('PFL002A_51') }}</option>
-                                        <option value="BUY">{{ t('PFL002A_79') }}</option>
-                                        <option value="SELL">{{ t('PFL002A_80') }}</option>
-                                        <option value="DIV">{{ t('PFL002A_52') }}</option>
-                                        <option value="FEE">{{ t('PFL002A_56') }}</option>
-                                    </select>
-                                </div>
-                                <div class="filter-group">
-                                    <label for="pfl002-filter-security">{{ t('PFL002A_57') }}</label>
-                                    <input id="pfl002-filter-security" v-model="filterSecurity" class="filter-input" placeholder="VCB" type="text"/>
-                                </div>
-                                <div class="filter-group">
-                                    <label for="pfl002-filter-from">{{ t('PFL002A_53') }}</label>
-                                    <input id="pfl002-filter-from" v-model="filterFrom" class="filter-input" type="date"/>
-                                </div>
-                                <div class="filter-group">
-                                    <label for="pfl002-filter-to">{{ t('PFL002A_54') }}</label>
-                                    <input id="pfl002-filter-to" v-model="filterTo" class="filter-input" type="date"/>
-                                </div>
-                            </div>
-
-                            <div v-if="filteredTransactions.length === 0" class="empty-state">
-                                <div class="empty-state__title">{{ t('PFL002A_11') }}</div>
-                            </div>
-
-                            <table v-else class="data-table">
-                                <thead>
-                                <tr>
-                                    <th>{{ t('PFL002A_35') }}</th>
-                                    <th>{{ t('PFL002A_36') }}</th>
-                                    <th>{{ t('PFL002A_37') }}</th>
-                                    <th class="cell-right">{{ t('PFL002A_18') }}</th>
-                                    <th class="cell-right">{{ t('PFL002A_38') }}</th>
-                                    <th class="cell-right">{{ t('PFL002A_55') }}</th>
-                                    <th class="cell-right">{{ t('PFL002A_56') }}</th>
-                                    <th>{{ t('PFL002A_39') }}</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr v-for="tx in filteredTransactions" :key="tx.date + tx.symbol">
-                                    <td>{{ tx.date }}</td>
-                                    <td>
-                                        <span v-if="tx.type === 'BUY'" class="badge badge--buy">{{ t('PFL002A_79') }}</span>
-                                        <span v-else-if="tx.type === 'SELL'" class="badge badge--sell">{{ t('PFL002A_80') }}</span>
-                                        <span v-else>{{ tx.type }}</span>
-                                    </td>
-                                    <td>{{ tx.symbol }}</td>
-                                    <td class="cell-right">{{ formatQuantity(tx.quantity) }}</td>
-                                    <td class="cell-right">{{ fmtMoney(tx.price) }}</td>
-                                    <td class="cell-right">{{ fmtMoney(tx.amount) }}</td>
-                                    <td class="cell-right">{{ fmtMoney(tx.fee) }}</td>
-                                    <td>
-                                        <span :class="'badge--' + tx.status" class="badge">
-                                            {{ tx.status === 'filled' ? t('PFL002A_40') : t('PFL002A_41') }}
-                                        </span>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
+                            <p>{{ t('PFL002A_16') }} — {{ t('PFL002A_77') }}</p>
                         </div>
                     </div>
                 </div>
@@ -503,46 +365,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Add Position Modal -->
-            <div :class="{ active: addPositionModalOpen }" class="modal-overlay" @click.self="closeAddPositionModal">
-                <div class="modal">
-                    <div class="modal__header">
-                        <h2 class="modal__title">{{ t('PFL002A_10') }}</h2>
-                        <button class="modal__close" @click="closeAddPositionModal">&times;</button>
-                    </div>
-                    <div class="modal__body">
-                        <div class="form-group">
-                            <label class="form-label required">{{ t('PFL002A_37') }}</label>
-                            <input v-model="newPosSymbol" class="form-input" placeholder="VCB" type="text"/>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label required">{{ t('PFL002A_37') }} {{ t('PFL002A_37').toLowerCase() }}</label>
-                            <input v-model="newPosName" class="form-input" placeholder="Vietcombank" type="text"/>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label required">{{ t('PFL002A_18') }}</label>
-                            <input v-model.number="newPosQty" class="form-input" type="number" min="1"/>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label required">{{ t('PFL002A_19') }}</label>
-                            <input v-model.number="newPosAvgCost" class="form-input" type="number" min="0" step="100"/>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label required">{{ t('PFL002A_43') }}</label>
-                            <input v-model.number="newPosPrice" class="form-input" type="number" min="0" step="100"/>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">{{ t('PFL002A_60') }}</label>
-                            <input v-model="newPosSector" class="form-input" placeholder="Tài chính" type="text"/>
-                        </div>
-                    </div>
-                    <div class="modal__footer">
-                        <button class="btn btn--outline" @click="closeAddPositionModal">{{ t('PFL002A_81') }}</button>
-                        <button class="btn btn--primary" @click="handleAddPosition">{{ t('PFL002A_82') }}</button>
-                    </div>
-                </div>
-            </div>
         </div>
     </screen-template>
 </template>
@@ -557,51 +379,38 @@ import Pfl002bModal from '@/views/pfl/002/b/index.vue'
 import './pfl002.style.css'
 import {
     activePeriod,
-    activeTab,
-    addPositionModalOpen,
     allocation,
-    cashPct,
-    closeAddPositionModal,
     closeDeleteConfirm,
     closeEditPortfolio,
     confirmDeletePortfolio,
     confirmDeletePosition,
-    dayChangePct,
     deleteConfirmOpen,
     deletePosition,
     editingName,
+    error,
     exportExcel,
     exporting,
     fmtMoney,
-    formatQuantity,
     initPortfolioData,
     livePortfolio,
-    livePositions,
     loading,
     notFound,
-    openAddPosition,
     openClosePosition,
     openDeletePortfolio,
     performance,
     periodDefs,
-    positionGainPct,
     rebalance,
     rebalancing,
     recentActivity,
     retry,
     runRebalance,
-    saveAddPosition,
     saveEditPortfolio,
     sectorTargets,
     setPeriod,
-    setTab,
     showToast,
     t,
     tabDefs,
     toast,
-    transactions,
-    type Transaction,
-    error,
     updatePortfolio
 } from './pfl002.vm'
 
@@ -623,19 +432,28 @@ watch(portfolioId, (newId) => {
     initPortfolioData(newId)
 })
 
-// Transaction filters (local state)
-const filterType = ref('all')
-const filterSecurity = ref('')
-const filterFrom = ref('')
-const filterTo = ref('')
+// Tab visibility state (overview/allocation remain inline; positions/transactions navigate to pages per mandate)
+const activeTab = ref<string | null>('overview')
 
-const filteredTransactions = computed<Transaction[]>(() => {
-    return transactions.value.filter((tx: Transaction) => {
-        if (filterType.value !== 'all' && tx.type !== filterType.value) return false
-        if (filterSecurity.value.trim() && !tx.symbol.toLowerCase().includes(filterSecurity.value.trim().toLowerCase())) return false
-        return true
-    })
-})
+function isTabActive(tabId: string): boolean {
+    return activeTab.value === tabId
+}
+
+function handleTabClick(tabId: string): void {
+    const {navigateToChild} = useNavigationContext()
+    const portfolioIdVal = portfolioId.value
+    if (!portfolioIdVal) return
+
+    if (tabId === 'positions') {
+        navigateToChild('PFL002C', {portfolioId: portfolioIdVal})
+        return
+    }
+    if (tabId === 'transactions') {
+        navigateToChild('PFL002D', {portfolioId: portfolioIdVal})
+        return
+    }
+    activeTab.value = tabId
+}
 
 // Benchmark excess return
 const excess = computed(() => {
@@ -643,32 +461,6 @@ const excess = computed(() => {
     const benchReturn = (bench[bench.length - 1] / bench[0] - 1) * 100
     return performance.value.metrics.totalReturn - benchReturn
 })
-
-// Add position form state
-const newPosSymbol = ref('')
-const newPosName = ref('')
-const newPosQty = ref(0)
-const newPosAvgCost = ref(0)
-const newPosPrice = ref(0)
-const newPosSector = ref('')
-
-function handleAddPosition() {
-    saveAddPosition(
-        newPosSymbol.value,
-        newPosName.value,
-        newPosQty.value,
-        newPosAvgCost.value,
-        newPosPrice.value,
-        newPosSector.value
-    )
-    // reset form
-    newPosSymbol.value = ''
-    newPosName.value = ''
-    newPosQty.value = 0
-    newPosAvgCost.value = 0
-    newPosPrice.value = 0
-    newPosSector.value = ''
-}
 
 function handleConfirmDeletePortfolio() {
     confirmDeletePortfolio()
@@ -699,7 +491,6 @@ async function handleEditPortfolio() {
 }
 
 // Template-bound refs/functions (invoked in template; read here to satisfy noUnusedLocals)
-void closeAddPositionModal
 void closeDeleteConfirm
 void closeEditPortfolio
 void confirmDeletePosition
@@ -709,7 +500,7 @@ void saveEditPortfolio
 void showToast
 void toast
 void updatePortfolio
-void handleAddPosition
+void openClosePosition
 void handleConfirmDeletePortfolio
 void handleEditPortfolio
 </script>

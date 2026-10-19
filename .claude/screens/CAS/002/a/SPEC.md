@@ -56,7 +56,7 @@ Dự phóng tiền vào/ra 13 tuần + Actual 12 tháng; **khóa phiên bản** 
 
 ### 4.1 Pattern Decision
 
-**Pattern:** SDL-B / T2
+**Pattern:** SDL-B / T2 · **FB-08 Cash Forecasting**
 **Type:** T3 Operation list (Filter + Multi Result + Action)
 **Primary Task:** Chạy dự báo tiền 13 tuần, lưu/khóa phiên bản, so sánh, xuất báo cáo
 **Why this pattern:** Task = lọc kịch bản/kỳ + nhiều kết quả trực quan (KPI, chart, bảng) + hành động command (chạy, lưu, khóa, so sánh, xuất). Phù hợp SDL-B vì không phải master-detail CRUD (SDL-A) hay form cài đặt (SDL-G).

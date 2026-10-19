@@ -55,7 +55,7 @@ Phân tích ROE và 3 nhân tố Dupont trên dải nhiều kỳ — bảng cộ
 
 ### 4.1 Pattern Decision
 
-**Pattern:** SDL-B / T2 — Phân tích đa kỳ: filter (UI-PERIOD-BAR RANGE 8Q + grain + Only CERT) + multi result (KPI strip + tree Dupont + bảng đa kỳ + chart time-series) + action (Xuất Excel, Explain, → TS Hub, → BCTC kỳ). Phù hợp vì task = lọc dải kỳ + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+**Pattern:** SDL-B / T2 — Phân tích đa kỳ: filter (UI-PERIOD-BAR RANGE 8Q + grain + Only CERT) + multi result (KPI strip + tree Dupont + bảng đa kỳ + chart time-series) + action (Xuất Excel, Explain, → TS Hub, → BCTC kỳ) · **FB-10 DuPont Analysis**. Phù hợp vì task = lọc dải kỳ + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
 
 ### 4.2 Zone Allocation
 

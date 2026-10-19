@@ -9,7 +9,7 @@
 | **Priority**    | P0                                                 |
 | **Độ chín**     | A                                                  |
 | **Screen Type** | S1 — Decision + Hub                                |
-| **Pattern**     | SDL-A (Decision Dashboard + Hub)                   |
+| **Pattern**     | SDL-A (Decision Dashboard + Hub) · FB-17 Decision Dashboard                   |
 | **Density**     | D1                                                 |
 
 ---

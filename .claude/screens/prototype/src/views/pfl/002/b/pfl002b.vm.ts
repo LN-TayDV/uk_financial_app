@@ -103,9 +103,6 @@ export function t(key: string): string {
     return langData?.[key as keyof typeof langData] || key
 }
 
-export function setLang(_lang: 'vi' | 'en') {
-}
-
 // ============================================================
 // LAYER 2: DOMAIN TYPES — per entity/design.md (Portfolio AR)
 // ============================================================
@@ -279,33 +276,6 @@ const canConfirmWithdrawal = computed(() =>
 // LAYER 6: ACTIONS — UC implementations
 // ============================================================
 
-function openModal(initialMode: Mode, portfolioId?: string) {
-    mode.value = initialMode
-    if (initialMode === 'EDIT' && portfolioId) {
-        screenState.value = 'LOADING'
-        const data = PortfolioService.getPortfolioForEdit(portfolioId)
-        editing.value = data
-        name.value = data.name
-        description.value = data.description || ''
-        currency.value = data.currency
-        status.value = data.status
-        cashBalance.value = data.cashBalance
-        positionCount.value = data.positionCount
-        screenState.value = 'LOADED'
-    } else {
-        editing.value = null
-        name.value = ''
-        description.value = ''
-        currency.value = 'VND'
-        status.value = 'ACTIVE'
-        cashBalance.value = 0
-        positionCount.value = 0
-        screenState.value = 'LOADED'
-    }
-    nameError.value = ''
-    errorMessage.value = ''
-}
-
 function validateName() {
     if (!name.value.trim()) {
         nameError.value = t('PFL002B_22')
@@ -449,7 +419,6 @@ export {
     canSubmit,
     canConfirmDeposit,
     canConfirmWithdrawal,
-    openModal,
     validateName,
     onFieldChange,
     onStatusChange,

@@ -46,6 +46,16 @@ export const CONTEXT_CONTRACT_REGISTRY: Record<string, ContextContract> = {
         requiredParams: ['portfolioId'],
         restoreOnBack: [],
     },
+    PFL002E: {
+        inherits: ['portfolioId', 'positionId'],
+        requiredParams: ['portfolioId', 'positionId'],
+        restoreOnBack: [],
+    },
+    PFL002F: {
+        inherits: ['portfolioId', 'transactionId'],
+        requiredParams: ['portfolioId', 'transactionId'],
+        restoreOnBack: [],
+    },
     ORD002B: {
         inherits: [],
         requiredParams: [],

@@ -108,8 +108,7 @@
                             <tr
                                 v-for="tx in filteredTransactions"
                                 :key="tx.id"
-                                :class="{ 'is-selected': selectedTransactionId === tx.id }"
-                                @click="selectTransaction(tx.id)"
+                                @click="navigateToTransactionDetail(tx.id)"
                             >
                                 <td>{{ formatDate(tx.executedAt) }}</td>
                                 <td>
@@ -143,63 +142,14 @@
                         </tbody>
                     </table>
                 </div>
-
-                <!-- Detail Panel -->
-                <aside v-if="selectedTransaction" class="pfl002d__detail" aria-label="Chi tiết giao dịch">
-                    <div class="pfl002d__detail-header">
-                        <h3 class="pfl002d__detail-title">{{ selectedTransaction.securitySymbol || t('PFL002D_1') }}</h3>
-                        <button
-                            class="pfl002d__btn"
-                            type="button"
-                            @click="selectTransaction(null)"
-                        >
-                            {{ t('PFL002D_54') }}
-                        </button>
-                    </div>
-
-                    <div class="pfl002d__detail-grid">
-                        <div class="pfl002d__detail-label">{{ t('PFL002D_8') }}</div>
-                        <div class="pfl002d__detail-value">{{ formatDate(selectedTransaction.executedAt) }}</div>
-
-                        <div class="pfl002d__detail-label">{{ t('PFL002D_9') }}</div>
-                        <div class="pfl002d__detail-value">{{ typeLabel(selectedTransaction.type) }}</div>
-
-                        <div class="pfl002d__detail-label">{{ t('PFL002D_10') }}</div>
-                        <div class="pfl002d__detail-value">{{ selectedTransaction.securitySymbol || '—' }}</div>
-
-                        <div class="pfl002d__detail-label">{{ t('PFL002D_11') }}</div>
-                        <div class="pfl002d__detail-value">{{ selectedTransaction.quantity?.toLocaleString() || '—' }}</div>
-
-                        <div class="pfl002d__detail-label">{{ t('PFL002D_12') }}</div>
-                        <div class="pfl002d__detail-value">{{ formatVND(selectedTransaction.executedPrice || 0) }}</div>
-
-                        <div class="pfl002d__detail-label">{{ t('PFL002D_13') }}</div>
-                        <div class="pfl002d__detail-value">{{ formatVND(selectedTransaction.executedValue || 0) }}</div>
-
-                        <div class="pfl002d__detail-label">{{ t('PFL002D_14') }}</div>
-                        <div class="pfl002d__detail-value">{{ formatVND(selectedTransaction.brokerFee || 0) }}</div>
-
-                        <div class="pfl002d__detail-label">{{ t('PFL002D_15') }}</div>
-                        <div class="pfl002d__detail-value">
-                            {{
-                                selectedTransaction.realizedGain !== undefined
-                                    ? (selectedTransaction.realizedGain > 0 ? '+' : '') +
-                                      formatVND(selectedTransaction.realizedGain)
-                                    : '—'
-                            }}
-                        </div>
-
-                        <div class="pfl002d__detail-label">{{ t('PFL002D_16') }}</div>
-                        <div class="pfl002d__detail-value">{{ statusLabel(selectedTransaction.status) }}</div>
-                    </div>
-                </aside>
             </div>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import {computed, onMounted, ref} from 'vue'
+import {onMounted} from 'vue'
+import {useRoute, useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     applyFilter,
@@ -219,17 +169,17 @@ import {
     typeLabel
 } from './pfl002d.vm'
 
+const route = useRoute()
+const router = useRouter()
+
 onMounted(() => {
     loadData('pf-001')
 })
 
-// Detail panel state (layout standard: click row → detail panel)
-const selectedTransactionId = ref<string | null>(null)
-
-const selectedTransaction = computed(() => filteredTransactions.value.find(tx => tx.id === selectedTransactionId.value))
-
-function selectTransaction(id: string | null): void {
-    selectedTransactionId.value = id
+function navigateToTransactionDetail(transactionId: string): void {
+    const portfolioId = route.query.portfolioId
+    const pid = Array.isArray(portfolioId) ? portfolioId[0] : portfolioId
+    router.push({name: 'PFL002F', query: {portfolioId: String(pid), transactionId}})
 }
 
 function onBulkAction(): void {

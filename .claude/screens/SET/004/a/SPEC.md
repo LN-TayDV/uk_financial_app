@@ -12,7 +12,7 @@
 | **Priority**   | P1                                       |
 | **Độ chín**    | C                                        |
 | **Screen Type**| S1 Setting Form                          |
-| **Pattern**    | R-fin-S-01 (Security Form)               |
+| **Pattern**    | FB-15 Configuration Workspace (SDL-A/T2, security form)                    |
 | **Bounded Context** | Security Configuration              |
 
 ---
@@ -34,7 +34,7 @@ Cấu hình bảo mật hệ thống: xác thực hai yếu tố (2FA), thời g
 
 ## 4. Bố cục (wire)
 
-**Pattern:** R-fin-S-01 (Security Form).
+**Pattern:** FB-15 Configuration Workspace (security form).
 
 ```
 FULL SCREEN

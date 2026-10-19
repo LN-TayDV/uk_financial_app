@@ -55,7 +55,7 @@ Tra cứu 510+ công thức tài chính theo nhóm Ross — xem chi tiết, tín
 
 ### 4.1 Pattern Decision
 
-**Pattern:** SDL-A / T1 — Thư viện công thức: list master (grid # | Tên | Nhóm | Trạng thái | Phiên bản) + detail panel (Biểu thức | Mô tả | Biến đầu vào | Ví dụ số). Phù hợp vì task = chọn 1 công thức từ catalog rồi xem/tính chi tiết; không phải filter + multi result (SDL-B) hay form soạn thảo (SDL-G).
+**Pattern:** SDL-A / T1 — Thư viện công thức: list master (grid # | Tên | Nhóm | Trạng thái | Phiên bản) + detail panel (Biểu thức | Mô tả | Biến đầu vào | Ví dụ số) · **FB-14 Formula Workbench**. Phù hợp vì task = chọn 1 công thức từ catalog rồi xem/tính chi tiết; không phải filter + multi result (SDL-B) hay form soạn thảo (SDL-G).
 
 ### 4.2 Zone Allocation
 

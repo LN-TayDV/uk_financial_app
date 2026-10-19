@@ -128,6 +128,7 @@
                                 <th class="cell-right" scope="col">{{ t('PFL001_44') }}</th>
                                 <th class="cell-right" scope="col">{{ t('PFL001_45') }}</th>
                                 <th class="cell-center" scope="col">{{ t('PFL001_46') }}</th>
+                                <th class="cell-center" scope="col">{{ t('PFL001_41') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -154,6 +155,26 @@
                                     <span :class="p.status === 'ACTIVE' ? 'badge--active' : 'badge--inactive'" class="badge">
                                         {{ p.status === 'ACTIVE' ? t('PFL001_30') : t('PFL001_60') }}
                                     </span>
+                                </td>
+                                <td class="cell-center">
+                                    <div class="pfl001__row-actions">
+                                        <button
+                                            class="btn btn--outline btn--sm"
+                                            type="button"
+                                            @click.stop="openEditPortfolioModal(p)"
+                                            :title="t('PFL001_51')"
+                                        >
+                                            {{ t('PFL001_51') }}
+                                        </button>
+                                        <button
+                                            class="btn btn--danger btn--sm"
+                                            type="button"
+                                            @click.stop="confirmDelete(p)"
+                                            :title="t('PFL001_52')"
+                                        >
+                                            {{ t('PFL001_52') }}
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                             <tr v-if="paginatedPortfolios.length === 0">
@@ -211,6 +232,7 @@ import Pfl002bModal from '@/views/pfl/002/b/index.vue'
 import './pfl001.style.css'
 import {
     closeDeleteModal,
+    confirmDelete,
     deletePortfolio,
     deleteTarget,
     exportExcel,

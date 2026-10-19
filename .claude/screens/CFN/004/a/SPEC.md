@@ -34,7 +34,7 @@ Mô phỏng what-if WC + **cơ cấu vốn / APV (Phase 5 #456–495)** → ROE,
 
 ### 4.1 Pattern Decision
 
-SDL-B / T2 — Strategy command room: filter (tab WC what-if / Cơ cấu vốn APV + sliders) + multi result (KPI ROE/WACC/FCFE + FCFE chart + heatmap + bảng so sánh + gợi ý VN) + action (Chạy, Lưu kế hoạch, So sánh, Explain). Phù hợp vì task = điều chỉnh giả định + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
+SDL-B / T2 — Strategy command room: filter (tab WC what-if / Cơ cấu vốn APV + sliders) + multi result (KPI ROE/WACC/FCFE + FCFE chart + heatmap + bảng so sánh + gợi ý VN) + action (Chạy, Lưu kế hoạch, So sánh, Explain) · **FB-09 Valuation Workbench**. Phù hợp vì task = điều chỉnh giả định + nhiều dạng kết quả + hành động; không phải master-detail (SDL-A) hay form cài đặt (SDL-G).
 
 ### 4.2 Zone Allocation
 

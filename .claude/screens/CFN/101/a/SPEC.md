@@ -33,7 +33,7 @@ Cấu hình Rf, β, cơ cấu vốn và chi phí vay để tính WACC — feed C
 
 ### 4.1 Pattern Decision
 
-SDL-G / T2 — Setting Form: 3 card nhóm tham số (CAPM / Cơ cấu & nợ / Kết quả auto) + sticky [PRI Lưu] [Hủy]. Phù hợp vì task = form cấu hình scalar đơn entity (WACC), không có master list (SDL-A) hay multi-result (SDL-B); variant full-screen thay vì dialog.
+SDL-G / T2 — Setting Form: 3 card nhóm tham số (CAPM / Cơ cấu & nợ / Kết quả auto) + sticky [PRI Lưu] [Hủy] · **FB-15 Configuration Workspace**. Phù hợp vì task = form cấu hình scalar đơn entity (WACC), không có master list (SDL-A) hay multi-result (SDL-B); variant full-screen thay vì dialog.
 
 ### 4.2 Zone Allocation
 

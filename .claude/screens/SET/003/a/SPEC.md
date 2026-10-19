@@ -12,7 +12,7 @@
 | **Priority**   | P2                                       |
 | **Độ chín**    | C                                        |
 | **Screen Type**| S1 Setting Form                          |
-| **Pattern**    | R-fin-S-01 (Toggle Settings)             |
+| **Pattern**    | FB-15 Configuration Workspace (SDL-A/T2, toggle settings)                    |
 | **Bounded Context** | Notification Preferences             |
 
 ---
@@ -34,7 +34,7 @@ Quản lý cài đặt thông báo: bật/tắt email, SMS, push notification.
 
 ## 4. Bố cục (wire)
 
-**Pattern:** R-fin-S-01 (Toggle Settings).
+**Pattern:** FB-15 Configuration Workspace (toggle settings).
 
 ```
 FULL SCREEN

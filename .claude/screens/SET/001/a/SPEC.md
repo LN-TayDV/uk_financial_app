@@ -12,7 +12,7 @@
 | **Priority**   | P1                                       |
 | **Độ chín**    | C                                        |
 | **Screen Type**| S1 Setting Form                          |
-| **Pattern**    | R-fin-S-01 (Nested Tab Settings)         |
+| **Pattern**    | FB-15 Configuration Workspace (SDL-A/T2, nested tabs)                    |
 | **Bounded Context** | User Profile Management              |
 
 ---
@@ -34,7 +34,7 @@ Quản lý hồ sơ người dùng và cài đặt cá nhân bao gồm hồ sơ,
 
 ## 4. Bố cục (wire)
 
-**Pattern:** R-fin-S-01 với nested tabs.
+**Pattern:** FB-15 Configuration Workspace với nested tabs (SET-001b/c/d là các tab con).
 
 ```
 FULL SCREEN

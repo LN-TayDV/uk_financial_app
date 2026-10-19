@@ -9,7 +9,7 @@
 | **Priority**  | P0                           |
 | **Độ chín**  | A                            |
 | **Screen Type** | S3 — Settings Form           |
-| **Pattern**   | SDL-G — Form with Sections (PATTERN-006) |
+| **Pattern**   | FB-15 Configuration Workspace (SDL-G — Form with Sections / PATTERN-006) |
 | **Bounded Context** | SYS (System Configuration) |
 | **Damodaran BC** | BC-1 (System Setup)        |
 

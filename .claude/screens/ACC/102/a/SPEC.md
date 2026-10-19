@@ -8,7 +8,7 @@
 | **Priority** | P2                                 |
 | **Độ chín**  | B                                  |
 | **Screen Type** | S3 Detail                      |
-| **Pattern**  | SDL-A / T1 (Read-only Detail)     |
+| **Pattern**  | SDL-A / T1 · FB-02 Master-Detail (read-only)                 |
 | **Bounded Context** | Account Management             |
 
 ---
@@ -55,10 +55,10 @@ Trang xem chi tiết một giao dịch cụ thể (nạp/rút/chuyển/cổ tứ
 
 ### 4.1 Pattern Decision
 
-- **Pattern:** SDL-A / T1 — Master-detail, detail view read-only
+- **Pattern:** SDL-A / T1 — Master-detail, detail view read-only · **FB-02 Master-Detail (read-only)**
 - **Type:** T1
 - **Primary Task:** Xem chi tiết 1 giao dịch (read-only projection)
-- **Why this pattern:** Task = xem chi tiết 1 giao dịch, không chỉnh sửa, không CRUD — khớp SDL-A/T1 read-only: Z-CMD top [NAV] + Z-WORK center sections. Sections theo nhóm nghĩa: identity → money → bank → time (R05 task-first).
+- **Why this pattern:** Task = xem chi tiết 1 giao dịch, không chỉnh sửa, không CRUD — khớp SDL-A/T1 read-only: Z-CMD top [NAV] + Z-WORK center sections. Sections theo nhóm nghĩa: identity → money → bank → time (R05 task-first). **FB-02 zone mapping:** Z-CMD = navigation + context badges, Z-WORK = detail sections (identity, amount, bank info conditional, timeline, description).
 
 ### 4.2 Zone Allocation
 
@@ -399,6 +399,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 24 items, 
 - **Domain Design**: [domain/design.md](./domain/design.md)
 - **Entity Design**: [entity/design.md](./entity/design.md)
 - **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
+- **Business Pattern**: [FB-02 Master-Detail Pattern](../FINANCIAL_PATTERN_CATALOG.md#fb-02)
 
 ### 14.1 Context Contracts
 

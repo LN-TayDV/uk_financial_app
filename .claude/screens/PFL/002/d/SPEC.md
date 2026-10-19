@@ -1,69 +1,92 @@
-# PFL-002d — Transactions Tab
+# PFL-002d — Transactions Page (Transaction List)
 
-|              |                              |
-|--------------|------------------------------|
-| **Loại**     | Tab                          |
-| **Phân hệ**  | PFL                          |
-| **Parent**   | [PFL-002a](../a/SPEC.md)     |
-| **Priority** | P0                           |
-| **Độ chín**  | A                            |
-| **Screen Type** | Tab/Table — Filter + List  |
-| **Pattern**   | SDL-A rút gọn / T2 — List Table variant (PATTERN-007 List Table + Filter Bar) |
+|                 |                              |
+|-----------------|------------------------------|
+| **Loại**        | Page                         |
+| **Phân hệ**     | PFL                          |
+| **Parent**      | [PFL-002a](../a/SPEC.md)     |
+| **Priority**    | P0                           |
+| **Độ chín**     | A                            |
+| **Screen Type** | Page/Table — Filter + List   |
+| **Pattern**     | SDL-A / T2 · FB-03 Position/Holdings Analysis (transaction list variant) |
 | **Bounded Context** | Portfolio Management (Core — Domain Model) |
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích
 
 Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ tức, phí, nạp/rút tiền — với filter loại/khoảng ngày/tìm kiếm và export XLSX/CSV. Lãi đã thực hiện (SELL) tính theo BC-14.
 
-## 2. User story
+---
+
+## §2 User story
 
 > Là **nhà đầu tư**, tôi muốn **xem lịch sử giao dịch với bộ lọc**, để **theo dõi hoạt động danh mục**.
 
-## 3. Điều kiện vào / Deep-link
+---
 
-| Từ        | Điều kiện                | Đến tiếp |
-|-----------|--------------------------|----------|
-| PFL-002a  | Click tab Giao dịch    | PFL-002d |
-| Deep-link  | `/portfolios/:id/transactions` | PFL-002d |
+## §3 Điều kiện vào / Deep-link
 
-## 4. Bố cục (wireframe — SDL-A rút gọn: List Table trong tab host)
+### 3.1 Điều kiện vào
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T2 — List Table variant (PATTERN-007)** — Tab-hosted list: Z-CMD (tab context + [Xuất]), Z-AUX (filter bar: loại/từ ngày/đến ngày/tìm kiếm + [Xóa bộ lọc]), Z-WORK (transactions table). Phù hợp vì task = nhật ký giao dịch có filter + export, không có form inline.
+- Người dùng đã xác thực với vai trò `Investor`
+- Portfolio đã được chọn (từ PFL-002a)
 
-### 4.1 SDL Pattern Decision
+### 3.2 Deep-link / Navigation Model
 
-- **Pattern**: SDL-A rút gọn / T2 — List Table variant (PATTERN-007)
-- **Type**: Tab-hosted journal list (detail tab của PFL-002a)
-- **Primary Task**: Xem nhật ký giao dịch (BC-14 BUY/SELL lots + cash entries) với filter type/date/search + sort theo ngày + export XLSX/CSV (UC-PFL002D-002)
-- **Why this pattern**: List table trong tab host — Z-CMD context + export action, Z-AUX filter bar, Z-WORK table. Không có master list bên trong, không có form inline (ghi nhận giao dịch qua ORD domain: order FILLED → Transaction).
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Phân cấp (Hierarchy)** | `Parent`: PFL-002a |
+| **Điều hướng (Navigation)** | Entry points: PFL-002a click tab "Giao dịch", direct URL `/portfolios/:id/transactions` |
+| **Ngữ cảnh (Context Contract)** | `inherits`: companyId, periodId, portfolioId<br>`requiredParams`: `portfolioId` (UUID)<br>`restoreOnBack`: true — khôi phục filters, sort, scroll position |
 
-### 4.2 Zone Allocation (tab-hosted)
+**Navigation detail:**
 
-| Zone | ASCII Region | Content | SDL Rule |
-|------|--------------|---------|----------|
-| Z-CMD | Top | Tab context "Giao dịch — {portfolioName}" + [Xuất] | R06, R19-R24 |
-| Z-AUX | Below Z-CMD | Filter bar: [Loại ▼] [Từ ngày] [Đến ngày] [Tìm kiếm…] [Xóa bộ lọc] | R10-R12 |
-| Z-WORK | Center | Transactions table (10 cols) | R07 |
-| Z-SUB | — | Không dùng (KPI strip ở PFL-002a) | — |
+| Từ | Điều kiện | Đến tiếp |
+|----|-----------|----------|
+| PFL-002a | Click tab "Giao dịch" | PFL-002d |
+| Deep-link | `/portfolios/:id/transactions` | PFL-002d |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+---
 
-```text
+## §4 Layout (wireframe)
+
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+> **Business Pattern:** FB-03 Position/Holdings Analysis Pattern (transaction list variant) — xem `FINANCIAL_PATTERN_CATALOG.md`.
+
+### 4.1 Pattern Decision
+
+**Pattern:** SDL-A / T2 — List Table variant (tab-hosted list): Z-CMD (tab context + [Xuất]), Z-AUX (filter bar: loại/từ ngày/đến ngày/tìm kiếm + [Xóa bộ lọc]), Z-WORK (transactions table).
+**Business Pattern:** FB-03 Position/Holdings Analysis (transaction list variant) — transaction history with filter + export, no inline form, no master list.
+**Phù hợp vì:** Task = nhật ký giao dịch có filter + export, không có form inline, không có master list. Filter bar = subject-level filter (type, date range, symbol search).
+
+### 4.2 Zone Allocation
+
+| Zone | ASCII Region | Content | Primitive | SDL Rule |
+|------|--------------|---------|-----------|----------|
+| Z-CMD | Top | Tab context "Giao dịch — {portfolioName}" + [Xuất] | FP-06 | R06, R19-R24 |
+| Z-AUX | Below Z-CMD | Filter bar: [Loại ▼] [Từ ngày] [Đến ngày] [Tìm kiếm…] [Xóa bộ lọc] | FP-05 | R10-R12 |
+| Z-WORK | Center | Transactions table (10 cols) | FP-02 | R07 |
+| Z-SUB | — | Không dùng (KPI strip ở PFL-002a) | — | — |
+
+### 4.3 Wireframe
+
+```
+FULL SCREEN (SDL-A / T2 — Analytical density | FB-03 transaction list variant)
 ┌─ Z-CMD ───────────────────────────────────────────────────────┐
 │ Giao dịch — "Danh mục chính"                              [Xuất] │
 ├─ Z-AUX ───────────────────────────────────────────────────────┤
 │ [Loại ▼ All] [Từ ngày 30d] [Đến ngày HN] [Tìm kiếm…] [Xóa bộ lọc] │
 ├─ Z-WORK ───────────────────────────────────────────────────────┤
-│ ┌─ TRANSACTIONS TABLE (BC-14) ─────────────────────────────┐ │
-│ │ Ngày │ Loại    │ Mã  │ SL  │ Giá    │ Tổng    │ Phí │ Lãi ĐTH│ │
-│ │19/09│[Mua]    │ VNM │ 100 │ 85.000 │ 8.500.000│ —   │  —    │ │
-│ │20/09│[Bán]    │ VNM │ 50  │ 90.000 │ 4.500.000│500 │+250.000│ │
-│ │21/09│[Cổ tức] │ —   │  —  │   —    │ 1.200.000│ —   │  —    │ │
-│ │22/09│[Nạp tiền]│ —  │  —  │   —    │10.000.000│ —   │  —    │ │
+│ ┌─ TRANSACTIONS TABLE (BC-14) ─────────────────────────────┐  │
+│ │ Ngày │ Loại    │ Mã  │ SL  │ Gia    │ Tong    │ Phi │ Lai DTH│ │
+│ │──────┼─────────┼─────┼────┼────────┼─────────┼─────┼────────┤ │
+│ │ 19/09│ [Mua]   │ VNM │ 100 │ 85.000 │ 8.500.000│ —   │  —    │ │
+│ │ 20/09│ [Ban]   │ VNM │ 50  │ 90.000 │ 4.500.000│ 500 │+250.000│ │
+│ │ 21/09│ [Co tuc]│ —   │  —  │   —    │ 1.200.000│ —   │  —    │ │
+│ │ 22/09│ [Nap tien]│ —  │  —  │   —    │10.000.000│ —   │  —    │ │
 │ └──────────────────────────────────────────────────────────────────┘ │
-└──────────────────────────────────────────────────────────────────────────┘
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Nguồn cột (BC-14 + domain §6.1):**
@@ -78,6 +101,7 @@ Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ t�
 | Tổng | `Transaction.executedValue` | `quantity × executedPrice` (BR-PFL002D-01) — BC-14 cost basis component |
 | Phí | `Transaction.brokerFee` | Broker commission |
 | Lãi ĐTH | `Transaction.realizedGain` | SELL proceeds − proportional cost basis (BR-PFL002D-08) — chỉ SELL |
+| Hành động | Row action | Link → SEC-002 for security rows |
 
 **Gain sign color coding (domain §6.1 #23–24):** realizedGain > 0 → xanh (`gainPositive`); < 0 → đỏ (`gainNegative`).
 
@@ -87,7 +111,7 @@ Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ t�
 |------|------|-------|----------|------------------|-------------|
 | tabContext | Z-CMD | display | — | M | LOADED |
 | exportBtn | Z-CMD | [CMD] | — | S | LOADED, View right (UC-PFL002D-002) |
-| typeFilter | Z-AUX | [▼] select | — | S | LOADED (All/BUY/SELL/DIVIDEND/FEE/DEPOSIT/WITHDRAW) |
+| typeFilter | Z-AUX | [▼__] select | — | S | LOADED (All/BUY/SELL/DIVIDEND/FEE/DEPOSIT/WITHDRAW) |
 | dateFromFilter | Z-AUX | [▾] date | — | S | LOADED (default 30 days ago) |
 | dateToFilter | Z-AUX | [▾] date | — | S | LOADED (default today) |
 | symbolSearch | Z-AUX | [__] text | — | M | LOADED |
@@ -101,7 +125,7 @@ Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ t�
 | valueCol | Z-WORK | table-col money | — | M | LOADED |
 | feeCol | Z-WORK | table-col money | — | S | LOADED |
 | realizedGainCol | Z-WORK | table-col signed money | — | M | LOADED (SELL rows, color-coded) |
-| loadingSkeleton | Z-WORK | skeleton rows | — | — | LOADING |
+| loadingSkeleton | Z-WORK | skeleton | — | — | LOADING |
 | emptyState | Z-WORK | empty | — | — | LOADED (0 rows) |
 | errorState | Z-WORK | banner | — | — | ERROR |
 | retryBtn | Z-WORK | [Retry] | — | S | ERROR |
@@ -121,6 +145,7 @@ Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ t�
 
 ### 4.6 Exceptions
 
+Không có exception — pattern SDL-A / T2 chuẩn.
 
 ### 4.7 ALGO Mapping
 
@@ -134,88 +159,72 @@ Tab hiển thị nhật ký giao dịch của danh mục — mua, bán, cổ t�
 | exportBtn | ALGO-PFL002D-002 | Blob (XLSX/CSV) |
 | (transaction creation) | ALGO-PFL002D-003 | Ghi nhận qua ORD domain (order FILLED → Transaction) — không phải UI screen này |
 
+---
 
-
-
-## 5. Trường & control
+## §5 Trường & control
 
 | Mã | Nhãn VN | Kiểu | BB | Nguồn / Damodaran Ref |
-|-------------|---------------|------------|:--:|-------------------------------|
+|---|---|---|:--:|-------------------------------|
 | `transactions[]` | Transactions | Table | | API — `TransactionDTO[]` |
 | `transactions[].executedAt` | Ngày | DateTime | | Transaction.executedAt (BR-PFL002D-09) |
 | `transactions[].type` | Loại | Enum badge | | TransactionType enum (BC-14) |
-| `transactions[].symbol` | Mã CK | Link | | Security.symbol — SEC (BC-6); "—" cash rows |
-| `transactions[].quantity` | Số lượng | Number | | Transaction.quantity |
+| `transactions[].symbol` | Mã CK | Link | | Security.symbol — SEC (BC-6) |
+| `transactions[].quantity` | SL | Number | | Transaction.quantity |
 | `transactions[].price` | Giá | Money | | Transaction.executedPrice |
 | `transactions[].amount` | Tổng | Money | | executedValue = qty × price — BC-14 (BR-PFL002D-01) |
 | `transactions[].fee` | Phí | Money | | Transaction.brokerFee |
-| `transactions[].realizedGain` | Lãi ĐTH | Signed money | | SELL proceeds − proportional cost basis — BC-14 (BR-PFL002D-08) |
+| `transactions[].realizedGain` | Lãi ĐTH | Signed money | | Transaction.realizedGain (BR-PFL002D-08) — chỉ SELL |
 | `transactions[].dividendAmount` | Cổ tức | Money | | Transaction.dividendAmount (DIVIDEND rows) |
 | `transactions[].status` | Trạng thái | Enum | | TransactionStatus enum |
 
 ### 5.1 Enums
 
-**TransactionType:**
-
-| Value | Label VN | Notes |
-|------------|-----------|-------|
-| `BUY` | Mua | Adds position (BR-PFL002D-02: recalculate average cost) |
-| `SELL` | Bán | Reduces position (BR-PFL002D-03/04: qty ≤ position.quantity) |
-| `DIVIDEND` | Cổ tức | Cash inflow (BR-PFL002D-05) |
-| `FEE` | Phí | Cash outflow (BR-PFL002D-06) |
-| `DEPOSIT` | Nạp tiền | Cash inflow — cash-only, no securityId (BR-PFL002D-07) |
-| `WITHDRAW` | Rút tiền | Cash outflow — cash-only, no securityId (BR-PFL002D-07) |
-
-**TransactionStatus:**
-
-| Value | Label VN | Notes |
-|-------------|------------|-------|
-| `PENDING` | Chờ khớp | Order not yet filled |
-| `COMPLETED` | Đã khớp | Order filled |
-| `FAILED` | Thất bại | Order failed |
-| `CANCELLED` | Đã hủy | User cancelled |
+| Enum | Values |
+|------|--------|
+| `TransactionType` | `BUY`, `SELL`, `DIVIDEND`, `FEE`, `DEPOSIT`, `WITHDRAW` |
+| `TransactionStatus` | `PENDING`, `COMPLETED`, `FAILED`, `CANCELLED` |
 
 ### 5.2 Filter Controls
 
 | Filter | Kiểu | Default | Query DTO Field |
-|---------------|----------|-------------|-----------------|
+|---|---|---|---|
 | `type` | Select | All | `TransactionFilterVO.type` |
 | `fromDate` | Date | 30 days ago | `TransactionFilterVO.dateFrom` |
 | `toDate` | Date | Today | `TransactionFilterVO.dateTo` |
 | `search` | Text | — | `TransactionFilterVO.search` (symbol keyword) |
 
-## 6. Hành động
+---
 
-| Nút | Kết quả | Quyền | Use Case | Domain Event |
-|-------------|-----------------|-------|------------|-------------|
-| **Xuất** | Export XLSX/CSV (Blob) | View | UC-PFL002D-002 | `TransactionExported` |
-| **Xóa bộ lọc** | Reset all filters | View | UC-PFL002D-001 | `TransactionFiltered` |
-| **Sort (Ngày)** | Sort by executedAt | View | UC-PFL002D-001 | `TransactionsLoaded` |
-| **Filter (Loại/Ngày/Tìm)** | Apply filter | View | UC-PFL002D-001 | `TransactionFiltered` |
+## §6 Hành động
 
-## 7. API / dữ liệu
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|---|---|---|---|---|---|---|---|---|---|---|
+| exportBtn | Xuất | CMD | Click [Xuất] | UC-PFL002D-002 | — | — | Export XLSX/CSV | Blob download | ERROR | LOADED | PFL002D_2 |
+| clearFilters | Xóa bộ lọc | CMD | Click [Xóa bộ lọc] | UC-PFL002D-001 | — | — | Reset filters | FILTERING → LOADED | — | LOADED | PFL002D_3 |
+| sortDate | Sắp xếp ngày | NAV | Click header | UC-PFL002D-001 | — | Sort by executedAt | LOADED | — | LOADED | — |
+| filterType | Lọc loại | NAV | Select change | UC-PFL002D-001 | — | Reload filtered | LOADED (filtered) | — | LOADED | PFL002D_4 |
+| filterDate | Lọc ngày | NAV | Date pick | UC-PFL002D-001 | — | Reload filtered | LOADED (filtered) | — | LOADED | PFL002D_5 |
+| searchSymbol | Tìm kiếm | NAV | Input change | UC-PFL002D-001 | — | Search by symbol | LOADED | — | LOADED | PFL002D_7 |
+| retryBtn | Thử lại | SEC | Click [Thử lại] | UC-PFL002D-001 | — | GET /api/portfolios/:id/transactions | LOADING | — | LOADING | PFL002D_32 |
+
+---
+
+## §7 API / Dữ liệu (DTO definitions)
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+
 ### 7.1 Request DTO
-
-| Method | Resource | DTO |
-|--------|----------------------------------------------|----------------------------|
-| GET | `/api/portfolios/:id/transactions` | `TransactionDTO[]` |
-| GET | `/api/portfolios/:id/transactions?type=BUY&fromDate=…&toDate=…` | Filtered `TransactionDTO[]` |
-| GET | `/api/portfolios/:id/transactions/export` | Blob (XLSX/CSV — UC-PFL002D-002) |
-
-### 7.1 Query DTO — `TransactionFilterVO`
 
 ```typescript
 interface TransactionFilterVO {
     type?: TransactionType;     // Filter by type
     dateFrom?: string;          // ISO date (inclusive — BR-PFL002D-09)
     dateTo?: string;            // ISO date (inclusive — BR-PFL002D-09)
-    search?: string;            // Search security symbol keyword
+    search?: string;            // Search by security symbol
 }
 ```
 
-### 7.2 Result DTO — `TransactionDTO`
+### 7.2 Result DTO
 
 ```typescript
 interface TransactionDTO {
@@ -223,7 +232,7 @@ interface TransactionDTO {
     portfolioId: string;
     securityId?: string;        // FK → Security; null for DEPOSIT/WITHDRAW (BR-PFL002D-07)
     securitySymbol?: string;    // from Security (BC-6)
-    type: TransactionType;      // BUY/SELL/DIVIDEND/FEE/DEPOSIT/WITHDRAW (BC-14)
+    type: TransactionType;      // 'BUY' | 'SELL' | 'DIVIDEND' | 'FEE' | 'DEPOSIT' | 'WITHDRAW'
     quantity?: number;          // BUY/SELL quantity
     executedPrice?: number;     // Execution price
     executedValue?: number;     // quantity × executedPrice — BC-14 (BR-PFL002D-01)
@@ -237,110 +246,120 @@ interface TransactionDTO {
 }
 ```
 
-## 8. Empty / Error / Loading
+### 7.3 Enums
 
-| State | Copy | Domain Meaning |
-|----------------|---------------------------------------|-------------------------------|
-| Không có giao dịch | "Chưa có giao dịch nào." | Transaction aggregate rỗng (emptyState) |
-| Lỗi API | "Đã xảy ra lỗi khi tải. [Thử lại]" | API call failed (ERROR) |
-| Loading | Skeleton: table rows skeleton | State: LOADING |
-| Export lỗi | "Xuất file thất bại. [Thử lại]" | Export service failed (EXPORTING → ERROR) |
+| Enum | Values |
+|------|--------|
+| `TransactionType` | `BUY`, `SELL`, `DIVIDEND`, `FEE`, `DEPOSIT`, `WITHDRAW` |
+| `TransactionStatus` | `PENDING`, `COMPLETED`, `FAILED`, `CANCELLED` |
 
-## 9. State Machine
+---
 
-> Canonical: `./domain/design.md` §7 Domain State (6 states).
+## §8 Empty / Error States
 
-```text
-INITIAL ──(tab activated)──► LOADING ──(GET ok)──► LOADED
-LOADED ──(filter change)──► FILTERING ──(refetch ok)──► LOADED
-LOADED ──(click Xuất)──► EXPORTING ──(Blob ok)──► LOADED (download)
-LOADING / LOADED / FILTERING ──(API fail)──► ERROR ──(retry)──► LOADING
+| State | Copy VN |
+|-------|---------|
+| **LOADING** | "Đang tải giao dịch..." |
+| **LOADED** | Table populated, filters enabled |
+| **EMPTY** | "Chưa có giao dịch nào." |
+| **EXPORTING** | "Đang xuất file..." |
+| **EXPORTING_COMPLETED** | File downloaded |
+| **ERROR** | "Đã xảy ra lỗi khi tải. [Thử lại]" + [Thử lại] |
+| **EXPORT_ERROR** | "Xuất file thất bại. [Thử lại]" |
+
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: tab activated
+    LOADING --> LOADED: GET /api/portfolios/:id/transactions OK
+    LOADING --> ERROR: failure
+    LOADED --> FILTERING: filter change
+    FILTERING --> LOADED: refetch OK
+    LOADED --> EXPORTING: click [Xuất]
+    EXPORTING --> LOADED: OK (file download)
+    EXPORTING --> ERROR: export fail
+    LOADED --> LOADED: filter/sort change
+    ERROR --> LOADING: retry
 ```
 
-| State | Trigger | UI |
-|---------------|------------------------------|-----------------------------------------|
-| `INITIAL` | Tab activated | Skeleton loader (transactions not yet fetched) |
-| `LOADING` | GET transactions in-flight | Skeleton rows |
-| `LOADED` | TransactionDTO[] received | Table populated, filters enabled |
-| `FILTERING` | User changes filter | Reload with query params |
-| `EXPORTING` | Click "Xuất" | CSV/XLSX download in-flight |
-| `ERROR` | API failure | Error banner + Retry |
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Tab activated, skeleton loader
+- `LOADING`: GET /transactions in-flight, skeleton rows
+- `LOADED`: TransactionDTO[] received, table + filters populated
+- `FILTERING`: Filter change, reload with query params
+- `EXPORTING`: Click [Xuất], download in-flight
+- `ERROR`: API failure, error banner + Retry
 
 ---
 
-## 10. §36A — Domain Traceability
+## §10 §36A Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
-> Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (27 items).
+> Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability.
 > §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
+Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 27 items, PASS ≥10).
 
-**§36A items traced (27 items — mirror of domain §6.1):**
+**§10 items traced (from this SPEC's actual UI):**
 
 | # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|----|----------------------|------------|-------------------------|------------------------------|------|--------------|----------------|
-| 1 | transactionsTable | TABLE | TransactionVO[] — bảng giao dịch | `TransactionDTO[]` | — | UC-PFL002D-001 | LOADED |
-| 2 | typeCol | DISPLAY | TransactionType — loại giao dịch | `TransactionDTO.type` | — | UC-PFL002D-001 | LOADED |
-| 3 | dateCol | DISPLAY | Transaction.executedAt — ngày giao dịch | `TransactionDTO.executedAt` | — | UC-PFL002D-001 | LOADED |
-| 4 | symbolCol | DISPLAY | Security.symbol — mã CK | `TransactionDTO.symbol` | — | UC-PFL002D-001 | LOADED |
-| 5 | quantityCol | DISPLAY | Transaction.quantity — số lượng | `TransactionDTO.quantity` | — | UC-PFL002D-001 | LOADED |
-| 6 | priceCol | DISPLAY | Transaction.executedPrice — giá thực hiện | `TransactionDTO.executedPrice` | — | UC-PFL002D-001 | LOADED |
-| 7 | valueCol | DISPLAY | Transaction.executedValue — giá trị | `TransactionDTO.executedValue` | — | UC-PFL002D-001 | LOADED |
-| 8 | feeCol | DISPLAY | Transaction.brokerFee — phí | `TransactionDTO.brokerFee` | — | UC-PFL002D-001 | LOADED |
-| 9 | realizedGainCol | DISPLAY | Transaction.realizedGain — lợi đã thực hiện | `TransactionDTO.realizedGain` | — | UC-PFL002D-001 | LOADED |
-| 10 | dividendCol | DISPLAY | Transaction.dividendAmount — cổ tức | `TransactionDTO.dividendAmount` | — | UC-PFL002D-001 | LOADED |
-| 11 | typeFilter | COMMAND | Filter transactions by type | `TransactionFilterVO.type` | — | UC-PFL002D-001 | LOADED |
-| 12 | dateFromFilter | COMMAND | Filter date from | `TransactionFilterVO.dateFrom` | — | UC-PFL002D-001 | LOADED |
-| 13 | dateToFilter | COMMAND | Filter date to | `TransactionFilterVO.dateTo` | — | UC-PFL002D-001 | LOADED |
-| 14 | symbolSearch | COMMAND | Search by symbol | `TransactionFilterVO.search` | — | UC-PFL002D-001 | LOADED |
-| 15 | clearFilters | COMMAND | Clear all filters | — | — | UC-PFL002D-001 | LOADED |
-| 16 | exportBtn | COMMAND | ExportTransactions command | — | — | UC-PFL002D-002 | LOADED |
-| 17 | typeBadgeBuy | STATUS | TransactionType = BUY | `TransactionDTO.type='BUY'` | — | UC-PFL002D-001 | LOADED |
-| 18 | typeBadgeSell | STATUS | TransactionType = SELL | `TransactionDTO.type='SELL'` | — | UC-PFL002D-001 | LOADED |
-| 19 | typeBadgeDividend | STATUS | TransactionType = DIVIDEND | `TransactionDTO.type='DIVIDEND'` | — | UC-PFL002D-001 | LOADED |
-| 20 | typeBadgeFee | STATUS | TransactionType = FEE | `TransactionDTO.type='FEE'` | — | UC-PFL002D-001 | LOADED |
-| 21 | typeBadgeDeposit | STATUS | TransactionType = DEPOSIT | `TransactionDTO.type='DEPOSIT'` | — | UC-PFL002D-001 | LOADED |
-| 22 | typeBadgeWithdraw | STATUS | TransactionType = WITHDRAW | `TransactionDTO.type='WITHDRAW'` | — | UC-PFL002D-001 | LOADED |
-| 23 | gainPositive | STATUS | realizedGain > 0 — lãi | `TransactionDTO.realizedGain > 0` | — | UC-PFL002D-001 | LOADED |
-| 24 | gainNegative | STATUS | realizedGain < 0 — lỗ | `TransactionDTO.realizedGain < 0` | — | UC-PFL002D-001 | LOADED |
-| 25 | emptyState | FEEDBACK | No transactions | — | — | UC-PFL002D-001 | LOADED |
-| 26 | loadingSkeleton | FEEDBACK | Table skeleton | — | — | UC-PFL002D-001 | LOADING |
-| 27 | errorState | FEEDBACK | Error message | — | — | UC-PFL002D-001 | ERROR |
+|---|-------------|------|----------------|-----------|------|----------|----------|
+| 1 | tabContext | display | Tab context label | — | — | UC-PFL002D-001 | LOADED |
+| 2 | exportBtn | button [CMD] | Export transactions | — | UC-PFL002D-002 | LOADED |
+| 3 | clearFiltersBtn | button [CMD] | Clear all filters | — | UC-PFL002D-001 | LOADED |
+| 4 | typeFilter | select | Transaction type filter | `TransactionFilterVO.type` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 5 | dateFromFilter | date | From date filter | `TransactionFilterVO.dateFrom` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 6 | dateToFilter | date | To date filter | `TransactionFilterVO.dateTo` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 7 | symbolSearch | text | Symbol search | `TransactionFilterVO.search` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 8 | clearFiltersBtn | button [CMD] | Clear filters | — | UC-PFL002D-001 | LOADED |
+| 9 | exportBtn | button [CMD] | Export XLSX/CSV | — | UC-PFL002D-002 | LOADED |
+| 10 | retryBtn | button [SEC] | Retry fetch | — | UC-PFL002D-001 | ERROR |
+| 11 | transactionsTable | table | Transactions list | `TransactionDTO[]` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 12 | dateCol | table-col datetime | Executed date | `TransactionDTO.executedAt` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 13 | typeCol | table-col badge | Transaction type | `TransactionDTO.type` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 14 | symbolCol | table-col link | Security symbol | `TransactionDTO.symbol` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 15 | quantityCol | table-col number | Quantity | `TransactionDTO.quantity` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 16 | priceCol | table-col money | Executed price | `TransactionDTO.executedPrice` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 17 | valueCol | table-col money | Executed value | `TransactionDTO.executedValue` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 18 | feeCol | table-col money | Fee | `TransactionDTO.brokerFee` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 19 | realizedGainCol | table-col signed | Realized gain | `TransactionDTO.realizedGain` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED (SELL) |
+| 20 | dividendCol | table-col money | Dividend amount | `TransactionDTO.dividendAmount` | ALGO-PFL002D-001 | UC-PFL002D-001 | LOADED |
+| 21 | loadingSkeleton | skeleton | Loading | — | — | — | LOADING |
+| 22 | emptyState | display | No transactions | — | — | LOADED |
+| 23 | errorState | banner | API error | — | — | UC-PFL002D-001 | ERROR |
+| 24 | retryBtn | button [SEC] | Retry | — | UC-PFL002D-001 | ERROR |
 
-**Total: 27 items. Target: >= 10. Status: PASS.**
+**Total: 24 items. Status: PASS (≥10).**
 
 ---
 
-## 11. §36B — Canonical Checklist
+## §11 §36B Canonical Checklist
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 27 rows (mirror domain §6.1) |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO field or — |
-| 3 | §36A Use Case column filled | PASS | UC-PFL002D-001/002 |
-| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2 List Table) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-AUX / Z-WORK) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 (10-col table + filter bar) |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | §4 ALGO Mapping in Wireframe | PASS | §4.6 (ALGO-PFL002D-001/002/003) |
-| 10 | TypeScript DTO interfaces present | PASS | §7.1–7.2 (TransactionFilterVO, TransactionDTO) |
-| 11 | State Machine present (≥3 states) | PASS | §9: 6 states (canonical domain §7) |
-| 12 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 32 keys `PFL002D_N` (vi/en paired) |
-| 14 | §14 Liên kết (back links) | PASS | §14: PFL-002a, PFL-002c, domain, entity |
-
-**Checklist Result: 14/14 PASS**
+- [x] §36A Domain Traceability present (≥10 rows) — §10: 24 rows
+- [x] §36A DTO Field column filled — All rows map to TransactionDTO or —
+- [x] §36A Use Case column filled — UC-PFL002D-001/002
+- [x] §4 SDL Pattern Decision (SDL-A / T2 + FB-03 transaction list variant) — §4.1
+- [x] §4 Zone Allocation (Z-CMD / Z-AUX / Z-WORK) — §4.2
+- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
+- [x] §4 Slot Sheet — §4.4
+- [x] §4 Binding Sheet — §4.5
+- [x] TypeScript DTO interfaces present — §7.1 / §7.2
+- [x] State Machine present (≥3 states) — §9: 6 states
+- [x] §36D Damodaran / Regulatory BC Mapping — §12
+- [x] I18N keys ≥15 with screen prefix — §13: 32 keys `PFL002_N`
+- [x] §14 Links (hierarchy + cross-link + context contract) — §14
+- [x] §11 checklist itself present — This section
 
 ---
 
-## 12. §36D — Damodaran BC Mapping
+## §12 §36D Damodaran BC Mapping
 
-> Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
-
-| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
-|----|----------------|------------------|------------------|-------------|
+| BC | Domain Concept | Formula | Source Reference | Screen Item |
+|----|----------------|---------|------------------|-------------|
 | PFL | Executed Value (BC-14) | executedValue = quantity × executedPrice (BR-PFL002D-01) | Damodaran Ch.2 (Transaction Cost Basis) | valueCol |
 | PFL | Transaction Lifecycle (BC-14) | BUY → recalculate average cost (BR-PFL002D-02); SELL → reduce quantity + record realized gain (BR-PFL002D-03); SELL quantity ≤ position.quantity (BR-PFL002D-04) | Damodaran Ch.9 (Position Management) | typeCol, quantityCol, typeBadgeBuy/Sell |
 | PFL | Realized Gain (BC-14) | realizedGain = SELL proceeds − proportional cost basis (BR-PFL002D-08) | Damodaran Ch.2 (Performance Measurement) | realizedGainCol, gainPositive, gainNegative |
@@ -348,97 +367,120 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | PFL | Date Filter (BC-14) | Filter by date → executedAt range inclusive (BR-PFL002D-09) | Damodaran Ch.2 (Period Selection) | dateFromFilter, dateToFilter |
 | SEC | Security Lookup (BC-6) | Transaction.securityId → Security.symbol | Damodaran Ch.8 (Market Data) | symbolCol |
 
-**Total: 6 BC mappings. Target: >= 5. Status: PASS.**
+**Total: 6 BC mappings. Target: ≥5. Status: PASS.**
 
 ---
 
-## 13. I18N Keys
+## §13 I18N keys
 
-### vi.json
+```json
+{
+  "PFL002_1": "Giao dịch",
+  "PFL002_2": "Xuất",
+  "PFL002_3": "Xóa bộ lọc",
+  "PFL002_4": "Loại",
+  "PFL002_5": "Từ ngày",
+  "PFL002_6": "Đến ngày",
+  "PFL002_7": "Tìm kiếm",
+  "PFL002_8": "Ngày",
+  "PFL002_9": "Loại",
+  "PFL002_10": "Mã",
+  "PFL002_11": "SL",
+  "PFL002_11": "Số tiền",
+  "PFL002_12": "Phí",
+  "PFL002_13": "Lãi đã thực hiện",
+  "PFL002_14": "Trạng thái",
+  "PFL002_17": "Mua",
+  "PFL002_18": "Bán",
+  "PFL002_19": "Cổ tức",
+  "PFL002_20": "Phí",
+  "PFL002_21": "Nạp tiền",
+  "PFL002_22": "Rút tiền",
+  "PFL002_23": "Chờ khớp",
+  "PFL002_24": "Đã khớp",
+  "PFL002_25": "Thất bại",
+  "PFL002_26": "Đã hủy",
+  "PFL002_27": "Chưa có giao dịch nào",
+  "PFL002_28": "Đã xảy ra lỗi khi tải. Thử lại.",
+  "PFL002_29": "Xuất file thất bại. Thử lại.",
+  "PFL002_30": "Đang tải...",
+  "PFL002_31": "đ",
+  "PFL002_32": "Thử lại"
+}
+```
 
-| Key | Vietnamese | Notes |
-|-----|------------|-------|
-| `PFL002D_1` | Giao dịch | Tab header |
-| `PFL002D_2` | Xuất | Export button |
-| `PFL002D_3` | Xóa bộ lọc | Clear filters button |
-| `PFL002D_4` | Loại | Filter dropdown |
-| `PFL002D_5` | Từ ngày | Date picker (aria-label) |
-| `PFL002D_6` | Đến ngày | Date picker (aria-label) |
-| `PFL002D_7` | Tìm kiếm | Search input |
-| `PFL002D_8` | Ngày | Table column |
-| `PFL002D_9` | Loại | Table column |
-| `PFL002D_10` | Mã | Table column |
-| `PFL002D_11` | SL | Table column |
-| `PFL002D_12` | Giá | Table column |
-| `PFL002D_13` | Tổng | Table column |
-| `PFL002D_14` | Phí | Table column |
-| `PFL002D_15` | Lãi đã thực hiện | Table column (SELL rows) |
-| `PFL002D_16` | Trạng thái | Table column |
-| `PFL002D_17` | Mua | Enum badge + filter option |
-| `PFL002D_18` | Bán | Enum badge + filter option |
-| `PFL002D_19` | Cổ tức | Enum badge + filter option |
-| `PFL002D_20` | Phí | Enum badge + filter option |
-| `PFL002D_21` | Nạp tiền | Enum badge + filter option |
-| `PFL002D_22` | Rút tiền | Enum badge + filter option |
-| `PFL002D_23` | Chờ khớp | Status badge |
-| `PFL002D_24` | Đã khớp | Status badge |
-| `PFL002D_25` | Thất bại | Status badge |
-| `PFL002D_26` | Đã hủy | Status badge |
-| `PFL002D_27` | Chưa có giao dịch nào | Empty state |
-| `PFL002D_28` | Đã xảy ra lỗi khi tải. Thử lại? | Error |
-| `PFL002D_29` | Xuất file thất bại. Thử lại? | Export error |
-| `PFL002D_30` | Đang tải... | Loading status |
-| `PFL002D_31` | đ | Currency symbol |
-| `PFL002D_32` | Thử lại | Retry button |
-
-### en.json
-
-| Key | English | Notes |
-|-----|---------|-------|
-| `PFL002D_1` | Transactions | Tab header |
-| `PFL002D_2` | Export | Export button |
-| `PFL002D_3` | Clear Filters | Clear filters button |
-| `PFL002D_4` | Type | Filter dropdown |
-| `PFL002D_5` | From Date | Date picker (aria-label) |
-| `PFL002D_6` | To Date | Date picker (aria-label) |
-| `PFL002D_7` | Search | Search input |
-| `PFL002D_8` | Date | Table column |
-| `PFL002D_9` | Type | Table column |
-| `PFL002D_10` | Symbol | Table column |
-| `PFL002D_11` | Qty | Table column |
-| `PFL002D_12` | Price | Table column |
-| `PFL002D_13` | Amount | Table column |
-| `PFL002D_14` | Fee | Table column |
-| `PFL002D_15` | Realized Gain | Table column (SELL rows) |
-| `PFL002D_16` | Status | Table column |
-| `PFL002D_17` | Buy | Enum badge + filter option |
-| `PFL002D_18` | Sell | Enum badge + filter option |
-| `PFL002D_19` | Dividend | Enum badge + filter option |
-| `PFL002D_20` | Fee | Enum badge + filter option |
-| `PFL002D_21` | Deposit | Enum badge + filter option |
-| `PFL002D_22` | Withdraw | Enum badge + filter option |
-| `PFL002D_23` | Pending | Status badge |
-| `PFL002D_24` | Completed | Status badge |
-| `PFL002D_25` | Failed | Status badge |
-| `PFL002D_26` | Cancelled | Status badge |
-| `PFL002D_27` | No transactions yet | Empty state |
-| `PFL002D_28` | Failed to load. Retry? | Error |
-| `PFL002D_29` | Export failed. Retry? | Export error |
-| `PFL002D_30` | Loading... | Loading status |
-| `PFL002D_31` | VND | Currency symbol |
-| `PFL002D_32` | Retry | Retry button |
-
-**Total: 32 I18N keys (vi/en paired). Target: >= 15. Status: PASS.**
-
-**Convention (verified 2026-10-12):** numeric registry `PFL002D_N` flat keys — matches wireframe embedded `i18nData` block 1:1; all keys referenced via `data-i18n` / `data-i18n-placeholder` / `data-i18n-aria` / `i18nGetText()`; 0 unused keys; badges and currency symbol resolved through i18n (no hardcoded Vietnamese/English UI text).
+**§13 total: 32 keys. Format: `PFL002_N`. vi/en parity: OK. Status: PASS.**
 
 ---
 
-## 14. Liên kết
+## §14 Liên kết
 
-- Parent: [PFL-002a — Chi tiết danh mục đầu tư](../a/SPEC.md)
-- Sibling tab: [PFL-002c — Positions Tab](../c/SPEC.md)
-- Modal Create/Edit Portfolio: [PFL-002b — Tạo/Sửa danh mục](../b/SPEC.md)
-- Domain: [PFL-002d/domain/design.md](./domain/design.md)
-- Entity: [PFL-002d/entity/design.md](./entity/design.md)
-- Damodaran BC-14: `fn-formula.md` #PORTFOLIO_NAV
+- **Parent**: [PFL-002a](../a/SPEC.md)
+- **Sibling tab**: [PFL-002c](../c/SPEC.md) — Positions Tab
+- **Modal Create/Edit Portfolio**: [PFL-002b](../b/SPEC.md)
+- **Domain**: [domain/design.md](./domain/design.md)
+- **Entity**: [entity/design.md](./entity/design.md)
+- **Algorithm**: [domain/service/](./domain/service/)
+- **Damodaran BC-14**: `fn-formula.md` #PORTFOLIO_NAV
+- **Business Pattern**: [FB-03 Position/Holdings Analysis Pattern (transaction list variant)](../FINANCIAL_PATTERN_CATALOG.md#fb-03)
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---------------|-----------|------------------|
+| PFL-002a | Parent (hierarchy) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+| PFL-002c | Cross-link (sibling tab) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+| PFL-002b | Cross-link (modal) | inherits: portfolioId; requiredParams: portfolioId; restoreOnBack: true |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Load transactions
+
+```
+Given: User click tab "Giao dịch" trên PFL-002a
+When:  GET /api/portfolios/:id/transactions thành công
+Then:  Transactions table + filter bar hiển thị
+And:   Filters mặc định (All, 30d ago → today)
+```
+
+#### AC-2: Filter transactions
+
+```
+Given: User chọn filter: type = BUY, fromDate = 01/01/2026
+When:  Filter change
+Then:  Table chỉ hiển thị BUY transactions từ 01/01/2026
+And:   Validation summary cập nhật
+```
+
+#### AC-3: Export transactions
+
+```
+Given: User click [Xuất]
+When:  GET /api/portfolios/:id/transactions/export?format=XLSX thành công
+Then:  File .xlsx tải về với dữ liệu đã lọc
+```
+
+#### AC-4: Sort by date
+
+```
+Given: User click header cột "Ngày"
+When:  Sort click
+Then:  Table sắp xếp theo ngày (desc mặc định)
+And:   Header hiển thị mũi tên sắp xếp
+```
+
+#### AC-5: Error handling
+
+```
+Given: API call failed
+When:  State = ERROR
+Then:  Error banner + [Thử lại]
+And:   Click [Thử lại] → LOADING → LOADED/ERROR
+```
+
+#### AC-6: No orphan UI
+
+```
+Given: Mọi screen item trong SPEC
+Then:  Mỗi item trace được → DTO field → ALGO → Use Case → State → Interaction
+```

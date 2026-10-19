@@ -8,7 +8,7 @@
 | **Priority**  | P0                                                   |
 | **Độ chín**  | A                                                     |
 | **Screen Type** | S1 Main — Company & BCTC Configuration (density D2, anchor: companyForm) |
-| **Pattern**   | SDL-G — Form with Sections (domain §6.1: PATTERN-006) |
+| **Pattern**   | FB-15 Configuration Workspace (SDL-G — Form with Sections / PATTERN-006) |
 | **Bounded Context** | Data Governance (Supporting — Transaction Script) |
 
 ---
@@ -35,7 +35,7 @@ Thông tin pháp lý doanh nghiệp (theo TT 99/2025/TT-BTC Điều 4) + chọn 
 
 ### 4.1 SDL Pattern Decision
 
-- **Pattern**: SDL-G — Form with Sections
+- **Pattern**: FB-15 Configuration Workspace (SDL-G — Form with Sections)
 - **Type**: Main config screen (singleton — chỉ 1 Company trong hệ thống, domain §5)
 - **Primary Task**: Xem/cập nhật thông tin pháp lý DN + chọn thông tư BCTC + thông tin liên hệ
 - **Why this pattern**: Form-centric (companyForm anchor). D2 density. Singleton read + update (không có CRUD list).

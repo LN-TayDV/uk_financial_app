@@ -322,12 +322,14 @@ def main():
         for w in results['warnings']:
             # Handle encoding issues on Windows
             safe_w = w.replace('\u2192', '->').replace('\u2713', 'v').replace('\u2717', 'x')
+            safe_w = safe_w.encode('ascii', 'replace').decode('ascii')
             print(f"  [WARN] {safe_w}")
     
     if results['errors']:
         print(f"\nERRORS:")
         for e in results['errors']:
-            print(f"  [ERROR] {e}")
+            safe_e = e.encode('ascii', 'replace').decode('ascii')
+            print(f"  [ERROR] {safe_e}")
     
     print(f"\n{'='*60}")
     print(f"OVERALL: {'PASS' if results['overall'] else 'FAIL'}")

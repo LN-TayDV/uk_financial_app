@@ -1,4 +1,4 @@
-# ACC-001 — Chi tiết Dòng tiền & Thanh khoản
+# ACC-001 — Chi tiết Dòng tiền & Thanh khoản (Cash Flow Statement)
 
 |                     |                                          |
 |---------------------|------------------------------------------|
@@ -7,8 +7,8 @@
 | **Menu**            | Phân tích Dòng tiền                      |
 | **Priority**        | P1 (drill-down from HOM-001)             |
 | **Độ chín**         | A                                        |
-| **Screen type**     | S2 — Analysis                            |
-| **Pattern**         | SDL-A (Master List + Detail) / T1 Master-detail CRUD |
+| **Screen Type**     | S2 — Analysis (Financial Statement)      |
+| **Pattern**         | SDL-A / T1 · FB-07 Financial Statement   |
 | **Bounded Context** | Cash Flow & Liquidity Management         |
 
 ---
@@ -66,45 +66,47 @@ Mục tiêu: Cho phép nhà phân tích tài chính và quản lý tiền mặt 
 ## §4 Layout (wireframe)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
+> **Business Pattern:** FB-07 Financial Statement Pattern — xem `FINANCIAL_PATTERN_CATALOG.md`.
 
 ### 4.1 Pattern Decision
 
-SDL-A / T1 — Master-detail CRUD (List → Detail via tabs)
-- Type: T1
-- Primary Task: Xem chi tiết dòng tiền, lọc, phân bổ, xu hướng, xuất báo cáo
-- Why this pattern: Task là drill-down từ hub (HOM-001) vào danh sách giao dịch có thể lọc, phân trang, click xem chi tiết (modal), có 3 tab nội dung (Danh sách/Phân bổ/Xu hướng) — khớp SDL-A: Z-CMD top, Z-WORK center với tabs, Z-AUX filter bar trong work.
+**Pattern:** SDL-A / T1 — Master-detail CRUD (List → Detail via tabs).
+**Business Pattern:** FB-07 Financial Statement — KPI strip (inflow/outflow/net/safety threshold), filter bar (period/category/status/type/date range), statement table (movement rows × columns), category stacked bar chart, trend line chart with threshold line.
+**Phù hợp vì:** Task là drill-down từ hub (HOM-001) vào danh sách giao dịch có thể lọc, phân trang, click xem chi tiết (modal), có 3 tab nội dung (Danh sách/Phân bổ/Xu hướng) — khớp SDL-A: Z-CMD top, Z-WORK center với tabs, Z-AUX filter bar trong work.
+**FB-07 zone mapping:** Z-SUB KPI strip = statement header aggregates (inflow/outflow/net/safety threshold); Z-AUX filter bar = statement query parameters; Z-WORK tabs = statement views (list/allocation/trend).
 
 ### 4.2 Zone Allocation
 
-| Zone | ASCII Region | Content | SDL Rule |
-|------|--------------|---------|----------|
-| Z-CMD | Top bar | [NAV Trang chủ] [PRI Xuất Excel] [SEC Làm mới] | R06, R19-R24 |
-| Z-SUB | Below Z-CMD | KPI strip: [Tiền vào 127.5 tỷ] [Tiền ra 89.0 tỷ] [Cân đối 38.5 tỷ] [Ngưỡng an toàn 120 tỷ] | R07, R08 |
-| Z-WORK | Center | Tabs {Danh sách\|Phân bổ\|Xu hướng} + Tab content (Table/Chart) | R09 |
-| Z-AUX | Inside Z-WORK (filter bar) | Period: [Q3-2026 ▼] [← Trước] [Tiếp →] + [Danh mục ▼] [Trạng thái ▼] [Loại ▼] [Từ ngày] [Đến ngày] [Áp dụng] [Xóa] | R12, R27 |
+| Zone | ASCII Region | Content | Primitive | SDL Rule |
+|------|--------------|---------|-----------|----------|
+| Z-CMD | Top bar | [NAV Trang chủ] [PRI Xuất Excel] [SEC Làm mới] | FP-06 | R06, R19-R24 |
+| Z-SUB | Below Z-CMD | KPI strip: [Tiền vào] [Tiền ra] [Cân đối] [Ngưỡng an toàn] + breach badge | FP-01 | R07, R08 |
+| Z-AUX | Inside Z-WORK top | Filter bar: Period [Q3-2026 ▼] [←] [→] + [Danh mục ▼] [Trạng thái ▼] [Loại ▼] [Từ ngày] [Đến ngày] [Áp dụng] [Xóa] | FP-05 | R12, R27 |
+| Z-WORK | Center | Tabs {Danh sách|Phân bổ|Xu hướng} + Tab content | FP-08 | R09 |
+| Tab: Danh sách | Z-WORK panel | Movements table + pagination | FP-02 | — |
+| Tab: Phân bổ | Z-WORK panel | Category stacked bar chart | FP-04 | — |
+| Tab: Xu hướng | Z-WORK panel | Trend line chart + threshold line | FP-04 | — |
 
 > **Rationale (SDL R05/R27):** Period selector và filter controls thuộc **Work/Aux** vì chúng phục vụ việc lọc dữ liệu trong Z-WORK (table/charts), không phải command-level action. Z-CMD chỉ chứa các hành động screen-level: điều hướng, xuất, làm mới.
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (SDL-A / T1 / D1 — Master-detail density)
+FULL SCREEN (SDL-A / T1 / D1 — Master-detail density | FB-07 Financial Statement)
 ┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ [Trang chu]  "Chi tiet tai khoan"       [Nap tien]  [Rut tien]  [Xuat Excel] │
-│ So TK: [1121 - Tien gui VND ▼]                                                      │
+│ [Trang chu]  "Chi tiet tien te & thanh khoan"       [PRI Xuat Excel]  [SEC Lam moi] │
 ├─ Z-SUB ───────────────────────────────────────────────────────────────────────┤
-│ KPI STRIP:                                                                     │
-│ [Tong thu vao: 127.5 Ty] [Tong chi ra: 89.0 Ty] [Can doi: 38.5 Ty] [Nguong AT: 120 Ty] │
+│ KPI STRIP:                                                                    │
+│ [Tien vao: 127.5 Ty] [Tien ra: 89.0 Ty] [Can doi: 38.5 Ty] [Nguong AT: 120 Ty] │
 │ 🔴 Can doi < Nguong → red badge (BR-ACC-001-09)                              │
+├─ Z-AUX ───────────────────────────────────────────────────────────────────────┤
+│ Ky: [Q3-2026 ▼] [← Q2-2026] [Q4-2026 →]   Dan muc: [Tat ca ▼]   Trang thai: [Tat ca ▼]   Loai: [Tat ca ▼]   Tu ngay [____] Den ngay [____]  [Ap dung] [Xoa] │
 ├─ Z-WORK Tabs ──────────────────────────────────────────────────────────────────┤
-│ [Danh sach ▼] | [Phan bo] | [Xu huong]                    ← tab strip      │
+│ [Danh sach ●] | [Phan bo ○] | [Xu huong ○]                    ← tab strip      │
 │                                                                              │
 │ ┌─ TAB: DANH SACH (default) ────────────────────────────────────────────┐    │
 │ │                                                                              │    │
-│ │ Z-AUX (filter bar inside Z-WORK):                                         │    │
-│ │ Ky: [Q3-2026 ▼] [← Q2-2026] [Q4-2026 →]   Dn: [Tat ca ▼]  [Trang thai: Tat ca ▼]  [Loai: Tat ca ▼]  [Tu ngay] [Den ngay]  [Ap dung] [Xoa] │    │
-│ │                                                                              │    │
-│ │ ┌─ TRANSACTIONS TABLE (nts-t-grid, scroll ngang) ───────────────────┐  │    │
+│ │ ┌─ MOVEMENTS TABLE (nts-t-grid, scroll ngang) ───────────────────────┐  │    │
 │ │ │ Ngay    | Ma KT | Nhan VN        | Doi tuong       | Thu   | Chi  | So du | Trang thai   | Chung tu |    │    │
 │ │ │─────────┼────────┼─────────────────┼─────────────────┼────────┼────────┼────────┼───────────────┼──────────│    │    │
 │ │ │ 30/06/26│ 1121  │ Tien gui ngan hang │ NH Vietcombank│ +50.0M│      │+188.5M│ Da ghi nhan│ GD-001  │    │    │
@@ -113,10 +115,14 @@ FULL SCREEN (SDL-A / T1 / D1 — Master-detail density)
 │ │ │ 20/06/26│ 1121  │ Thu hoan BH      │ Bao hiem BHV  │+15.0M │       │+153.5M│ Da ghi nhan│ GD-003  │    │    │
 │ │ └─────────────────────────────────────────────────────────────────────────────┘  │    │
 │ │                                                                              │    │
-│ │ 🔴 Chi tra = red (money out) · 🟢 Thu vao = green (money in)             │    │    │
+│ │ 🔴 Chi ra = red (money out) · 🟢 Thu vao = green (money in)             │    │    │
 │ │ ⏳ Cho duyet = pending approval (amber) · ✅ Da ghi nhan = posted          │    │    │
-│ │ Click row → open GD-102 detail modal (ACC-002A)                             │    │    │
-│ └───────────────────────────────────────────────────────────────────────────┘    │
+│ │ Click row → open GD-102 (ACC-002A) transaction detail modal                │    │    │
+│ │ Sort by Ngay descending (newest first)                                     │    │    │
+│ │ ┌─ PAGINATION ─────────────────────────────────────────────────────────┐  │ │
+│ │ │ [◀ Trang 1 / 3 ▶]   Kich thuoc: [20 ▼]                                    │  │ │
+│ │ └───────────────────────────────────────────────────────────────────────────┘  │ │
+│ └──────────────────────────────────────────────────────────────────────────────┘    │
 │                                                                              │
 │ ┌─ TAB: PHAN BO ───────────────────────────────────────────────────────┐    │
 │ │ Stacked bar: thu vao / chi ra per category over time                       │    │
@@ -153,12 +159,12 @@ FULL SCREEN (SDL-A / T1 / D1 — Master-detail density)
 | kpiThreshold | Z-SUB | KPI card | ✓ | M | always |
 | netFlowIndicator | Z-SUB | badge | ✓ | S | breachDate exists |
 | tabs | Z-WORK | tab strip | ✓ | L | always |
-| periodSelector | Z-AUX | [▼] | ✓ | M | always |
+| periodSelector | Z-AUX | [▼__] | ✓ | M | always |
 | prevPeriodBtn | Z-AUX | [NAV] | — | S | has prev period |
 | nextPeriodBtn | Z-AUX | [NAV] | — | S | has next period |
-| categoryFilter | Z-AUX | [▼] multi | ✓ | M | always |
-| statusFilter | Z-AUX | [▼] multi | ✓ | M | always |
-| typeFilter | Z-AUX | [▼] multi | ✓ | M | always |
+| categoryFilter | Z-AUX | [▼__] multi | ✓ | M | always |
+| statusFilter | Z-AUX | [▼__] multi | ✓ | M | always |
+| typeFilter | Z-AUX | [▼__] multi | ✓ | M | always |
 | dateRange | Z-AUX | date picker | ✓ | M | always |
 | filterApplyBtn | Z-AUX | [PRI] | ✓ | S | any filter dirty |
 | filterClearBtn | Z-AUX | [SEC] | ✓ | S | any filter active |
@@ -174,9 +180,9 @@ FULL SCREEN (SDL-A / T1 / D1 — Master-detail density)
 | colStatus | Z-WORK | badge | — | S | — |
 | colAction | Z-WORK | [SEC] | ✓ | S | permission: Edit |
 | pagination | Z-WORK | pagination | ✓ | L | totalPages > 1 |
-| pageSizeSelector | Z-WORK | [▼] | ✓ | S | always |
+| pageSizeSelector | Z-WORK | [▼__] | ✓ | S | always |
 | categoryChart | Z-WORK | chart | ✓ | XL | LOADED state |
-| chartViewMode | Z-WORK | [▼] | — | M | always |
+| chartViewMode | Z-WORK | [▼__] | — | M | always |
 | chartInflowOutflowToggle | Z-WORK | switch | — | S | always |
 | trendChart | Z-WORK | chart | ✓ | XL | LOADED state |
 | trendResetZoomBtn | Z-WORK | [SEC] | — | S | zoomed state |
@@ -483,7 +489,7 @@ interface DrillDownResult {
 | EXPORT_ERROR | Export failed | "Xuất báo cáo thất bại. Vui lòng thử lại." | Error toast + retry |
 | EXPORT_SUCCESS | Export completed | "Đã xuất báo cáo thành công." | Success toast + file download |
 
-> **Responsive behavior (SDL §36B):** 
+> **Responsive behavior (SDL §36B):**
 > - ≥1200px: Full layout as wireframe
 > - 768–1199px: Z-SUB KPI strip stacks to 2×2 grid; filter bar wraps; table horizontal scroll
 > - <768px: Z-CMD stacks; KPI cards stack; tabs become accordion; table → card list; charts resize
@@ -547,8 +553,8 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 - [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (47 items)
 - [x] §36A DTO Field column filled — All rows map to DTO or —
 - [x] §36A Use Case column filled — UC-ACC-001, UC-ACC-002, UC-ACC-003, UC-ACC-004
-- [x] §4 SDL Pattern Decision (SDL-A / T1) — §4.1
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) — §4.2
+- [x] §4 SDL Pattern Decision (SDL-A / T1 + FB-07) — §4.1
+- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-AUX / Z-WORK) — §4.2
 - [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
 - [x] §4 Slot Sheet — §4.4
 - [x] §4 Binding Sheet — §4.5
@@ -706,6 +712,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 - **Modal ACC-003 (Xuất báo cáo)**: [ACC-003](../../ACC/003/a/SPEC.md)
 - **Description codes ACC-005**: [ACC-005](../../ACC/005/a/SPEC.md)
 - **SCREEN_DESIGN_LANGUAGE.md**: [SDL](../../skills/uk-design/SCREEN_DESIGN_LANGUAGE.md)
+- **Business Pattern**: [FB-07 Financial Statement Pattern](../FINANCIAL_PATTERN_CATALOG.md#fb-07)
 
 ### 14.1 Context Contracts
 
