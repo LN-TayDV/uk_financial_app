@@ -2,323 +2,361 @@
     <screen-template :title="t('APA002_1')" screen-id="APA002A">
         <div class="apa002">
             <!-- Toast -->
-            <div v-if="showToast" :class="'toast--' + toastType" aria-live="polite" class="toast" role="status">
-                {{ toastMessage }}
+            <div v-if="showToast" :class="'toast--' + toastType" class="toast">{{ toastMessage }}</div>
+
+            <!-- ===== Z-CMD: Action bar ===== -->
+            <header class="z-cmd">
+                <div class="cmd-actions">
+                    <button class="cmd-btn cmd-btn--primary" @click="onExport">{{ t('APA002_31') }}</button>
+                    <button class="cmd-btn cmd-btn--secondary" @click="onFeedCashFlow">{{ t('APA002_32') }}</button>
+                    <button class="cmd-btn cmd-btn--outline" @click="onDPOExplain">{{ t('APA002_49') }}</button>
+                    <button class="cmd-btn cmd-btn--outline" @click="onOpenDataSource">{{ t('APA002_34') }}</button>
+                </div>
+            </header>
+
+            <!-- ===== Z-WORK L0: Snapshot + Period Range + KPI Strip + Stale Badge ===== -->
+            <section class="z-work-l0">
+                <div class="context-row">
+                    <div class="snapshot-group">
+                        <label class="context-label">{{ t('APA002_2') }}</label>
+                        <select v-model="snapshotDate" class="context-select" @change="onSnapshotChange">
+                            <option value="30/06/2026">30/06/2026</option>
+                            <option value="31/05/2026">31/05/2026</option>
+                            <option value="30/04/2026">30/04/2026</option>
+                        </select>
+                        <span class="freshness-badge" :class="getFreshnessBadge(snapshotInfo.dataFreshness)">
+                            {{ snapshotInfo.dataFreshness === 'STALE' ? t('APA002_44') : snapshotInfo.dataFreshness === 'WARNING' ? t('APA002_43') : t('APA002_42') }}
+                        </span>
+                    </div>
+                    <div class="period-group">
+                        <label class="context-label">{{ t('APA002_3') }}</label>
+                        <select v-model="selectedPeriodRange" class="context-select" @change="onPeriodChange">
+                            <option value="24 tháng">{{ t('APA002_4') }}</option>
+                            <option value="12 tháng">{{ t('APA002_5') }}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="kpi-strip">
+                    <div class="kpi-card">
+                        <div class="kpi-card__label">{{ t('APA002_6') }}</div>
+                        <div class="kpi-card__value">{{ totalPayablesFormatted }}</div>
+                        <div class="kpi-card__sub">{{ t('APA002_59') }}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card__label">{{ t('APA002_7') }}</div>
+                        <div class="kpi-card__value">{{ kpis.dpo }} {{ t('APA002_10') }}</div>
+                        <div class="kpi-card__sub">24 tháng</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card__label">{{ t('APA002_8') }}</div>
+                        <div class="kpi-card__value">{{ earlySavingsFormatted }}</div>
+                        <div class="kpi-card__sub">{{ t('APA002_59') }}</div>
+                    </div>
+                    <div class="kpi-card kpi-card--alert">
+                        <div class="kpi-card__label">{{ t('APA002_9') }}</div>
+                        <div class="kpi-card__value kpi-card__value--danger">{{ dueIn7Formatted }}</div>
+                        <div class="kpi-card__sub">{{ t('APA002_59') }}</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== Z-WORK L1: Aging Bucket Chips ===== -->
+            <section class="z-work-l1">
+                <div class="chip-group">
+                    <label class="chip-group-label">{{ t('APA002_52') }}</label>
+                    <button
+                        class="chip chip--all"
+                        :class="{ 'chip--active': selectedBucket === null }"
+                        @click="selectBucket(null)"
+                    >
+                        {{ t('APA002_11') }}
+                    </button>
+                    <button
+                        v-for="(label, bucket) in agingChipLabels"
+                        :key="bucket"
+                        class="chip"
+                        :class="{
+                            'chip--active': selectedBucket === bucket,
+                            'chip--current': bucket === 'CURRENT',
+                            'chip--pd1': bucket === 'PD1_30',
+                            'chip--pd2': bucket === 'PD31_60',
+                            'chip--pd3': bucket === 'PD61_90',
+                            'chip--pd4': bucket === 'PD90P',
+                        }"
+                        @click="selectBucket(bucket)"
+                    >
+                        {{ label }}
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===== States ===== -->
+            <div v-if="screenState === 'LOADING'" class="state-loading">
+                <div class="loading-skeleton-grid">
+                    <div class="skeleton kpi-skeleton" v-for="i in 4" :key="i"></div>
+                    <div class="skeleton table-skeleton" v-for="i in 3" :key="i"></div>
+                    <div class="skeleton chart-skeleton"></div>
+                </div>
+            </div>
+            <div v-if="screenState === 'ERROR'" class="state-error">
+                {{ errorMessage || t('APA002_36') }}
+                <button class="cmd-btn cmd-btn--outline" @click="retry">{{ t('APA002_37') }}</button>
+            </div>
+            <div v-if="screenState === 'EMPTY'" class="state-empty">
+                <span class="empty-icon">📭</span>
+                <div class="empty-text">
+                    <strong>{{ t('APA002_39') }}</strong>
+                    <div>{{ t('APA002_40') }}</div>
+                </div>
             </div>
 
-            <!-- Action Toolbar -->
-            <div class="apa002__toolbar">
-                <div class="apa002__toolbar-left">
-                    <strong>{{ t('APA002_1') }}</strong>
-                    <span aria-hidden="true">|</span>
-                    <span>{{ t('APA002_54') }}: {{ supplierRows.length }}</span>
+            <!-- ===== Z-WORK L2: Payment Schedule Table (Primary) ===== -->
+            <section v-if="screenState === 'LOADED' || screenState === 'STALE'" class="z-work-l2">
+                <div class="section-header">
+                    <h3 class="section-title">{{ t('APA002_23') }}</h3>
+                    <span class="section-sub">{{ filteredSchedule.length }} khoản</span>
                 </div>
-                <div class="apa002__toolbar-right">
-                    <button
-                        class="apa002__btn apa002__btn--primary"
-                        type="button"
-                        @click="onExport"
-                    >
-                        📥 {{ t('APA002_31') }}
-                    </button>
-                    <button
-                        class="apa002__btn"
-                        type="button"
-                        @click="onFeedCashFlow"
-                    >
-                        {{ t('APA002_32') }}
-                    </button>
-                    <button
-                        class="apa002__btn"
-                        type="button"
-                        @click="onDPOExplain"
-                    >
-                        {{ t('APA002_49') }}
-                    </button>
-                    <button
-                        class="apa002__btn"
-                        type="button"
-                        @click="onOpenDataSource"
-                    >
-                        {{ t('APA002_34') }}
-                    </button>
-                    <button
-                        class="apa002__btn"
-                        type="button"
-                        @click="onBulkAction"
-                    >
-                        {{ t('APA002_51') }}
-                    </button>
-                </div>
-            </div>
-
-            <!-- Filter Toolbar -->
-            <div class="apa002__filters" role="search">
-                <div class="apa002__filter apa002__search">
-                    <input
-                        v-model="searchQuery"
-                        :placeholder="t('APA002_4')"
-                        type="search"
-                        aria-label="Tìm kiếm nhà cung cấp / hóa đơn"
-                    />
-                </div>
-                <div class="apa002__filter">
-                    <label for="apa002-bucket">{{ t('APA002_52') }}</label>
-                    <select id="apa002-bucket" v-model="bucketFilter">
-                        <option value="">{{ t('APA002_11') }}</option>
-                        <option value="CURRENT">{{ t('APA002_12') }}</option>
-                        <option value="PD1_30">{{ t('APA002_13') }}</option>
-                        <option value="PD31_60">{{ t('APA002_14') }}</option>
-                        <option value="PD61_90">{{ t('APA002_15') }}</option>
-                        <option value="PD90P">{{ t('APA002_16') }}</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Main split: table + detail panel -->
-            <div class="apa002__main">
-                <!-- Data Table: Payment Schedule (primary) -->
-                <div class="apa002__table-wrap" role="region" aria-label="Lịch thanh toán tuần này">
-                    <table class="apa002__table" role="grid">
+                <div class="table-wrap">
+                    <table class="schedule-table">
                         <thead>
                             <tr>
-                                <th scope="col">{{ t('APA002_17') }}</th>
-                                <th scope="col">{{ t('APA002_18') }}</th>
-                                <th class="cell-right" scope="col">{{ t('APA002_48') }}</th>
-                                <th class="cell-right" scope="col">{{ t('APA002_20') }}</th>
-                                <th class="cell-right" scope="col">{{ t('APA002_21') }}</th>
-                                <th class="cell-right" scope="col">{{ t('APA002_22') }}</th>
-                                <th class="cell-center" scope="col">{{ t('APA002A_TR_NG_TH_I') }}</th>
+                                <th class="cell-left">{{ t('APA002_17') }}</th>
+                                <th class="cell-left">{{ t('APA002_18') }}</th>
+                                <th class="cell-center">{{ t('APA002_48') }}</th>
+                                <th class="cell-right">{{ t('APA002_20') }}</th>
+                                <th class="cell-right">{{ t('APA002_21') }}</th>
+                                <th class="cell-right">{{ t('APA002_22') }}</th>
+                                <th class="cell-center">Tuổi nợ</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr
-                                v-for="row in filteredSupplierRows"
-                                :key="row.contract"
-                                :class="{ 'is-selected': selectedRowId === row.contract }"
-                                @click="openDetail(row.contract)"
-                            >
-                                <td><strong class="supplier-name">{{ row.supplier }}</strong></td>
-                                <td class="contract">{{ row.contract }}</td>
-                                <td class="cell-right">{{ row.dueDate }}</td>
-                                <td class="cell-right">{{ fmtMoney(row.amount) }}</td>
-                                <td class="cell-right">{{ row.discountPct }}%</td>
+                            <tr v-for="item in filteredSchedule" :key="item.id" class="schedule-row">
+                                <td class="supplier-name">{{ item.supplierName }}</td>
+                                <td class="contract-id">{{ item.contractId || '—' }}</td>
+                                <td class="cell-center">{{ item.dueDate }}</td>
+                                <td class="cell-right money">{{ fmtMoney(item.amount) }}</td>
                                 <td class="cell-right">
-                                    {{ row.discountPct > 0 ? fmtMoney(row.savings) : '-' }}
+                                    <span v-if="item.earlyDiscountPct !== null">{{ item.earlyDiscountPct }}%</span>
+                                    <span v-else>—</span>
+                                </td>
+                                <td class="cell-right money">
+                                    <span v-if="item.savingAmount !== null">{{ fmtMoney(item.savingAmount) }}</span>
+                                    <span v-else>—</span>
                                 </td>
                                 <td class="cell-center">
                                     <span
-                                        :class="[
-                                            'badge',
-                                            row.status === 'current' ? 'badge--ok' :
-                                            row.status === 'due-soon' ? 'badge--warning' :
-                                            'badge--danger'
-                                        ]"
+                                        class="bucket-badge"
+                                        :class="`bucket-badge--${item.bucket.toLowerCase().replace('_', '-')}`"
                                     >
-                                        {{
-                                            row.status === 'current' ? t('APA002_12') :
-                                            row.status === 'due-soon' ? 'Sắp đến hạn' : 'Quá hạn'
-                                        }}
+                                        {{ item.bucket }}
                                     </span>
                                 </td>
-                            </tr>
-                            <tr v-if="filteredSupplierRows.length === 0">
-                                <td colspan="7" class="apa002__empty">{{ t('APA002_39') }}</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+            </section>
 
-                <!-- Detail Panel -->
-                <aside v-if="selectedRow" class="apa002__detail" aria-label="Chi tiết khoản phải trả">
-                    <div class="apa002__detail-header">
-                        <h3 class="apa002__detail-title">{{ selectedRow.contract }}</h3>
-                        <button
-                            class="apa002__btn"
-                            type="button"
-                            @click="closeDetail"
-                        >
-                            {{ t('APA002_37') }}
-                        </button>
+            <!-- ===== Z-WORK L3: DPO Table + Aging Chart ===== -->
+            <section v-if="screenState === 'LOADED' || screenState === 'STALE'" class="z-work-l3">
+                <div class="l3-split">
+                    <!-- DPO Table -->
+                    <div class="dpo-card">
+                        <div class="section-header">
+                            <h3 class="section-title">{{ t('APA002_29') }}</h3>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="dpo-table">
+                                <thead>
+                                    <tr>
+                                        <th class="cell-left">{{ t('APA002_24') }}</th>
+                                        <th class="cell-right">{{ t('APA002_25') }}</th>
+                                        <th class="cell-right">{{ t('APA002_26') }}</th>
+                                        <th class="cell-right">{{ t('APA002_27') }}</th>
+                                        <th class="cell-center">{{ t('APA002_28') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="row in dpoSeries" :key="row.period" class="dpo-row">
+                                        <td>{{ row.period }}</td>
+                                        <td class="cell-right">{{ row.dpoDays }}</td>
+                                        <td class="cell-right" :class="row.deltaVsPreviousMonth !== null ? (row.deltaVsPreviousMonth > 0 ? 'delta-up' : 'delta-down') : 'delta-neutral'">
+                                            {{ row.deltaVsPreviousMonth !== null ? (row.deltaVsPreviousMonth > 0 ? '+' : '') + row.deltaVsPreviousMonth : '—' }}
+                                        </td>
+                                        <td class="cell-right" :class="row.deltaVsSameMonthLastYear !== null ? (row.deltaVsSameMonthLastYear > 0 ? 'delta-up' : 'delta-down') : 'delta-neutral'">
+                                            {{ row.deltaVsSameMonthLastYear !== null ? (row.deltaVsSameMonthLastYear > 0 ? '+' : '') + row.deltaVsSameMonthLastYear + '%' : '—' }}
+                                        </td>
+                                        <td class="cell-center">
+                                            <span class="cert-badge" :class="`cert-badge--${row.certStatus.toLowerCase()}`">
+                                                {{ row.certStatus }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
 
-                    <div class="apa002__detail-grid">
-                        <div class="apa002__detail-label">{{ t('APA002_17') }}</div>
-                        <div class="apa002__detail-value">{{ selectedRow.supplier }}</div>
-
-                        <div class="apa002__detail-label">{{ t('APA002_18') }}</div>
-                        <div class="apa002__detail-value">{{ selectedRow.contract }}</div>
-
-                        <div class="apa002__detail-label">{{ t('APA002_48') }}</div>
-                        <div class="apa002__detail-value">{{ selectedRow.dueDate }}</div>
-
-                        <div class="apa002__detail-label">{{ t('APA002_20') }}</div>
-                        <div class="apa002__detail-value">{{ fmtMoney(selectedRow.amount) }}</div>
-
-                        <div class="apa002__detail-label">{{ t('APA002_21') }}</div>
-                        <div class="apa002__detail-value">{{ selectedRow.discountPct }}%</div>
-
-                        <div class="apa002__detail-label">{{ t('APA002_22') }}</div>
-                        <div class="apa002__detail-value">{{ selectedRow.discountPct > 0 ? fmtMoney(selectedRow.savings) : '-' }}</div>
+                    <!-- Aging Chart + DPO Line -->
+                    <div class="chart-card">
+                        <div class="section-header">
+                            <h3 class="section-title">{{ t('APA002_30') }}</h3>
+                        </div>
+                        <div class="chart-wrap">
+                            <div class="aging-chart">
+                                <svg class="aging-svg" viewBox="0 0 500 220">
+                                    <!-- Aging bars (stacked) -->
+                                    <rect x="50" y="170" width="120" height="30" fill="#16a34a" />
+                                    <rect x="50" y="150" width="100" height="20" fill="#d97706" />
+                                    <rect x="50" y="130" width="70" height="20" fill="#d97706" opacity="0.7" />
+                                    <rect x="50" y="110" width="40" height="20" fill="#dc2626" />
+                                    <rect x="50" y="90" width="25" height="20" fill="#dc2626" opacity="0.7" />
+                                    <!-- Labels -->
+                                    <text x="50" y="205" font-size="11" fill="#6b7280">CURRENT</text>
+                                    <text x="170" y="205" font-size="11" fill="#6b7280">PD1-30</text>
+                                    <text x="220" y="205" font-size="11" fill="#6b7280">PD31-60</text>
+                                    <text x="290" y="205" font-size="11" fill="#6b7280">PD61-90</text>
+                                    <text x="350" y="205" font-size="11" fill="#6b7280">PD90P</text>
+                                </svg>
+                            </div>
+                            <div class="dpo-line-chart">
+                                <svg class="dpo-svg" viewBox="0 0 500 160">
+                                    <polyline points="50,140 130,125 210,135 290,110 370,95 450,105 530,115" fill="none" stroke="#2563eb" stroke-width="2" />
+                                    <text x="50" y="155" font-size="11" fill="#6b7280">06</text>
+                                    <text x="130" y="155" font-size="11" fill="#6b7280">07</text>
+                                    <text x="210" y="155" font-size="11" fill="#6b7280">08</text>
+                                    <text x="290" y="155" font-size="11" fill="#6b7280">09</text>
+                                    <text x="370" y="155" font-size="11" fill="#6b7280">10</text>
+                                    <text x="450" y="155" font-size="11" fill="#6b7280">11</text>
+                                    <text x="530" y="155" font-size="11" fill="#6b7280">12</text>
+                                </svg>
+                                <div class="dpo-line-label">DPO Line</div>
+                            </div>
+                        </div>
                     </div>
-
-                    <div style="margin-top: 12px; display: flex; gap: 8px;">
-                        <button
-                            class="apa002__btn apa002__btn--primary"
-                            type="button"
-                            @click="onExport"
-                        >
-                            {{ t('APA002_31') }}
-                        </button>
-                    </div>
-                </aside>
-            </div>
-
-            <!-- DPO Trend Table (secondary) -->
-            <div class="apa002__table-wrap dpo-wrap" role="region" aria-label="Bảng DPO 24 tháng">
-                <table class="apa002__table dpo-table" role="grid">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ t('APA002_24') }}</th>
-                            <th class="cell-right" scope="col">{{ t('APA002_29') }}</th>
-                            <th class="cell-right" scope="col">{{ t('APA002_26') }}</th>
-                            <th class="cell-right" scope="col">{{ t('APA002_27') }}</th>
-                            <th class="cell-center" scope="col">{{ t('APA002_28') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="row in bucketRows" :key="row.period">
-                            <td>{{ row.period }}</td>
-                            <td class="cell-right">{{ row.dpo }}</td>
-                            <td class="cell-right">{{ row.change > 0 ? '+' : '' }}{{ row.change }}</td>
-                            <td class="cell-right">{{ row.yoy > 0 ? '+' : '' }}{{ row.yoy }}%</td>
-                            <td class="cell-center">
-                                <span v-if="row.verified" class="badge badge--ok">✓</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                </div>
+            </section>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
-import {computed, ref, watch} from 'vue'
-import {useRoute} from 'vue-router'
-import {useNavigationContext} from '@/composables/useNavigationContext'
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import './apa002.style.css'
 import {
-    avgDPO,
-    bucketRows,
-    dueIn7Days,
-    earlyPaySavings,
-    fmtMoney,
+    agingBuckets,
+    agingChipLabels,
+    dpoSeries,
+    earlySavingsFormatted,
+    filteredSchedule,
+    getBucketColor,
+    getBucketLabel,
+    getFreshnessBadge,
+    errorMessage,
+    kpis,
     loadData,
+    onDPOExplain,
     onExport,
     onFeedCashFlow,
     onOpenDataSource,
-    onDPOExplain,
-    showToast,
-    showToastMsg,
-    supplierRows,
+    periodRanges,
+    retry,
+    scheduleItems,
+    selectBucket,
+    selectPeriodRange,
+    setSnapshotDate,
+    snapshotDate,
+    snapshotInfo,
+    screenState,
+    totalPayablesFormatted,
+    dueIn7Formatted,
     t,
-    toastMessage,
-    toastType,
-    totalAP
 } from './apa002.vm'
 
+// Local UI state
+const showToast = ref(false)
+const toastMessage = ref('')
+const toastType = ref<'success' | 'error'>('success')
+
+// Route query sync
 const route = useRoute()
-const {updateCurrentParams: navUpdate} = useNavigationContext()
-
-// State
-const searchQuery = ref('')
-const bucketFilter = ref('')
-
-// Detail panel state (layout standard: click row → detail panel)
-const selectedRowId = ref<string | null>(null)
-
-// Khôi phục filter từ query khi quay lại từ màn con.
 watch(
     () => route.query,
     (q) => {
-        if (q.search !== undefined) searchQuery.value = String(q.search)
-        if (q.bucket !== undefined) bucketFilter.value = String(q.bucket)
+        if (q.bucket !== undefined) {
+            const b = q.bucket as any
+            if (b && agingBuckets.value.hasOwnProperty(b)) selectBucket(b)
+        }
     },
-    {immediate: true},
+    { immediate: true }
 )
 
-// Giữ trạng thái filter vào navigation stack để khôi phục khi quay lại từ màn con.
-watch([searchQuery, bucketFilter], () => {
-    navUpdate({search: searchQuery.value, bucket: bucketFilter.value})
-})
-
-const selectedRow = computed(() => {
-    if (!selectedRowId.value) return undefined
-    return filteredSupplierRows.value.find(r => r.contract === selectedRowId.value)
-})
-
-const filteredSupplierRows = computed(() => {
-    let data = [...supplierRows.value]
-    if (searchQuery.value.trim()) {
-        const search = searchQuery.value.toLowerCase()
-        data = data.filter(r =>
-            r.supplier.toLowerCase().includes(search) ||
-            r.contract.toLowerCase().includes(search)
-        )
-    }
-    if (bucketFilter.value && bucketFilter.value.length > 0) {
-        // Map bucket to status for filtering
-        data = data.filter(r => {
-            if (bucketFilter.value === 'CURRENT') return r.status === 'current'
-            if (bucketFilter.value === 'PD1_30') return r.status === 'due-soon'
-            if (bucketFilter.value === 'PD31_60' || bucketFilter.value === 'PD61_90' || bucketFilter.value === 'PD90P')
-                return r.status === 'overdue'
-            return true
-        })
-    }
-    return data
-})
-
-function closeDetail(): void {
-    selectedRowId.value = null
+// Format money helper for template
+function fmtMoney(n: number) {
+    if (n >= 1e9) return `${(n / 1e9).toFixed(1)} Tỷ`
+    if (n >= 1e6) return `${(n / 1e6).toFixed(0)} triệu`
+    return n.toString()
 }
 
-function openDetail(contractId: string): void {
-    selectedRowId.value = contractId
+function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
+    toastMessage.value = msg
+    toastType.value = type
+    showToast.value = true
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
 }
 
-function onBulkAction(): void {
-    showToastMsg('Chức năng thao tác hàng loạt sẽ được triển khai.', 'success')
+function onSnapshotChange(event: Event) {
+    const target = event.target as HTMLSelectElement
+    setSnapshotDate(target.value)
 }
 
-// Load data on mount
-loadData()
+function onPeriodChange(event: Event) {
+    const target = event.target as HTMLSelectElement
+    selectPeriodRange(target.value)
+}
 
-// Export for template access
+// Expose
 defineExpose({
-    searchQuery,
-    bucketFilter,
-    totalAP,
-    avgDPO,
-    earlyPaySavings,
-    dueIn7Days,
-    supplierRows,
-    filteredSupplierRows,
-    selectedRow,
-    openDetail,
-    closeDetail,
+    screenState,
+    errorMessage,
+    loading,
+    selectedBucket,
+    selectedPeriodRange,
+    snapshotDate,
+    snapshotInfo,
+    kpis,
+    agingBuckets,
+    scheduleItems,
+    dpoSeries,
+    periodRanges,
+    agingChipLabels,
+    filteredSchedule,
+    totalPayablesFormatted,
+    dueIn7Formatted,
+    earlySavingsFormatted,
+    loadData,
+    selectBucket,
+    selectPeriodRange,
+    setSnapshotDate,
     onExport,
     onFeedCashFlow,
     onDPOExplain,
     onOpenDataSource,
-    onBulkAction,
+    retry,
+    getBucketColor,
+    getBucketLabel,
+    getFreshnessBadge,
     fmtMoney,
     showToast,
     toastMessage,
     toastType,
     t,
-    loadData
 })
 </script>
+
+<style scoped src="./apa002.style.css"></style>
