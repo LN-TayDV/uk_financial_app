@@ -465,10 +465,10 @@ export class ReceiptService {
 // LAYER 4: SCREEN STATE — per SPEC §9
 // ============================================================
 
-export type ScreenState = 'LOADING' | 'LOADED' | 'MODAL_OPEN' | 'ERROR'
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'MODAL_OPEN' | 'ERROR'
 export type Tab = 'RECEIPTS' | 'RECONCILE' | 'CUSTOMERS'
 
-export const screenState = ref<ScreenState>('LOADING')
+export const screenState = ref<ScreenState>('INITIAL')
 export const activeTab = ref<Tab>('RECEIPTS')
 
 export const cashPosition = ref<CashPositionSummary | null>(null)
@@ -496,6 +496,14 @@ export const receiptForm = ref<ReceiptFormData>({
 })
 
 export const selectedInvoiceIds = ref<string[]>([])
+
+export const loading = ref<boolean>(false)
+export const errorMessage = ref<string>('')
+
+// Toast state
+export const showToast = ref<boolean>(false)
+export const toastMessage = ref<string>('')
+export const toastType = ref<'success' | 'error'>('success')
 
 // ============================================================
 // LAYER 5: COMPUTED — derived state
@@ -534,12 +542,39 @@ export const matchedTotal = computed((): number => {
     }, 0)
 })
 
+export const totalReceivedFormatted = computed(() => {
+    const v = cashPosition.value?.totalReceived ?? 0
+    if (v >= 1e9) return `${(v / 1e9).toFixed(1)} tỷ`
+    if (v >= 1e6) return `${(v / 1e6).toFixed(0)} triệu`
+    return v.toLocaleString('vi-VN') + ' đ'
+})
+
+export const totalAppliedFormatted = computed(() => {
+    const v = cashPosition.value?.totalApplied ?? 0
+    if (v >= 1e9) return `${(v / 1e9).toFixed(1)} tỷ`
+    if (v >= 1e6) return `${(v / 1e6).toFixed(0)} triệu`
+    return v.toLocaleString('vi-VN') + ' đ'
+})
+
+export const totalUnappliedFormatted = computed(() => {
+    const v = cashPosition.value?.totalUnapplied ?? 0
+    if (v >= 1e9) return `${(v / 1e9).toFixed(1)} tỷ`
+    if (v >= 1e6) return `${(v / 1e6).toFixed(0)} triệu`
+    return v.toLocaleString('vi-VN') + ' đ'
+})
+
+export const customerCountFormatted = computed(() => {
+    return String(cashPosition.value?.customerDebtCount ?? 0)
+})
+
 // ============================================================
 // LAYER 6: ACTIONS
 // ============================================================
 
 export async function loadData() {
     screenState.value = 'LOADING'
+    loading.value = true
+    errorMessage.value = ''
     try {
         await new Promise(r => setTimeout(r, 200))
         cashPosition.value = ReceiptService.getCashPositionSummary()
@@ -548,6 +583,9 @@ export async function loadData() {
         screenState.value = 'LOADED'
     } catch {
         screenState.value = 'ERROR'
+        errorMessage.value = i18n[currentLang.value]['APA003_65'] as string
+    } finally {
+        loading.value = false
     }
 }
 
@@ -568,6 +606,7 @@ export function openCreateModal(prefillCustomerId: string = '') {
         notes: '',
     }
     modalOpen.value = true
+    screenState.value = 'MODAL_OPEN'
 }
 
 export function openEditModal(receipt: PaymentReceipt) {
@@ -583,12 +622,14 @@ export function openEditModal(receipt: PaymentReceipt) {
         notes: receipt.notes ?? '',
     }
     modalOpen.value = true
+    screenState.value = 'MODAL_OPEN'
 }
 
 export function closeModal() {
     modalOpen.value = false
     editingReceipt.value = null
     selectedInvoiceIds.value = []
+    screenState.value = 'LOADED'
 }
 
 export function selectCustomer(customerId: string) {
@@ -615,20 +656,24 @@ export function runAutoMatch() {
 export async function applySelected() {
     // ALGO-APA-010 stub — in production: POST /receipts/{id}/lines
     await new Promise(r => setTimeout(r, 300))
+    showToastMsg(i18n[currentLang.value]['APA003_54'] as string, 'success')
     screenState.value = 'LOADED'
 }
 
 export async function saveReceipt() {
     if (!receiptForm.value.customerId) {
+        errorMessage.value = i18n[currentLang.value]['APA003_49'] as string
         screenState.value = 'ERROR'
         return
     }
     if (receiptForm.value.totalAmount <= 0) {
+        errorMessage.value = i18n[currentLang.value]['APA003_48'] as string
         screenState.value = 'ERROR'
         return
     }
     await new Promise(r => setTimeout(r, 300))
     closeModal()
+    showToastMsg(i18n[currentLang.value]['APA003_51'] as string, 'success')
     screenState.value = 'LOADED'
     await loadData()
 }
@@ -637,8 +682,8 @@ export function cancelReceipt(receipt: PaymentReceipt) {
     receipts.value = receipts.value.filter(r => r.id !== receipt.id)
 }
 
-export function retry() {
-    loadData()
+export async function retry() {
+    await loadData()
 }
 
 export function recordForCustomer(customerId: string) {
@@ -650,6 +695,16 @@ export function viewReceiptDetail(receipt: PaymentReceipt) {
     modalMode.value = 'VIEW'
     editingReceipt.value = receipt
     modalOpen.value = true
+    screenState.value = 'MODAL_OPEN'
+}
+
+export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
+    toastMessage.value = msg
+    toastType.value = type
+    showToast.value = true
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
 }
 
 // ============================================================

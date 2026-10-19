@@ -1,66 +1,84 @@
 <template>
     <screen-template :title="t('APA003_1')" screen-id="APA003A">
         <div class="apa003">
+            <!-- Toast -->
+            <div v-if="showToast" :class="'toast--' + toastType" class="toast">{{ toastMessage }}</div>
 
-            <!-- Action Toolbar (Z-CMD) -->
-            <div class="apa003__toolbar">
-                <div class="apa003__toolbar-left">
-                    <strong>{{ t('APA003_1') }}</strong>
-                    <span aria-hidden="true">|</span>
-                    <span>{{ t('APA003_7') }}: {{ formatVND(cashPosition?.totalReceived || 0) }}</span>
+            <!-- ===== Z-CMD: KPI Strip + Actions + Tabs ===== -->
+            <header class="z-cmd">
+                <div class="kpi-strip">
+                    <div class="kpi-card">
+                        <div class="kpi-card__label">{{ t('APA003_7') }}</div>
+                        <div class="kpi-card__value">{{ totalReceivedFormatted }}</div>
+                        <div class="kpi-card__sub">{{ t('APA003_59') }}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card__label">{{ t('APA003_8') }}</div>
+                        <div class="kpi-card__value">{{ totalAppliedFormatted }}</div>
+                        <div class="kpi-card__sub">{{ t('APA003_59') }}</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card__label">{{ t('APA003_9') }}</div>
+                        <div class="kpi-card__value">{{ totalUnappliedFormatted }}</div>
+                        <div class="kpi-card__sub">{{ t('APA003_59') }}</div>
+                    </div>
+                    <div class="kpi-card kpi-card--count">
+                        <div class="kpi-card__label">{{ t('APA003_10') }}</div>
+                        <div class="kpi-card__value">{{ customerCountFormatted }}</div>
+                        <div class="kpi-card__sub">{{ t('APA003_61') }}</div>
+                    </div>
                 </div>
-                <div class="apa003__toolbar-right">
-                    <button
-                        class="apa003__btn apa003__btn--primary"
-                        type="button"
-                        @click="openCreateModal('')"
-                    >
+                <div class="cmd-actions">
+                    <button class="cmd-btn cmd-btn--primary" @click="openCreateModal('')">
                         + {{ t('APA003_3') }}
                     </button>
                 </div>
-            </div>
+            </header>
 
-            <!-- Tabs -->
-            <div class="apa003__tabs">
+            <nav class="z-cmd-tabs">
                 <button
                     v-for="tab in tabs"
                     :key="tab.value"
-                    :class="{ 'apa003__tab--active': activeTab === tab.value }"
-                    class="apa003__tab"
+                    :class="{ 'tab--active': activeTab === tab.value }"
+                    class="tab"
                     @click="setTab(tab.value)"
                 >
                     {{ tab.label }}
                 </button>
+            </nav>
+
+            <!-- ===== States ===== -->
+            <div v-if="screenState === 'INITIAL'" class="state-initial">
+                <span class="empty-icon">⏳</span>
+                <div class="empty-text">{{ t('APA003_67') }}</div>
+            </div>
+            <div v-if="screenState === 'LOADING'" class="state-loading">
+                <div class="loading-skeleton-grid">
+                    <div class="skeleton kpi-skeleton" v-for="i in 4" :key="i"></div>
+                    <div class="skeleton table-skeleton" v-for="i in 3" :key="i"></div>
+                    <div class="skeleton chart-skeleton"></div>
+                </div>
+            </div>
+            <div v-if="screenState === 'ERROR'" class="state-error">
+                {{ errorMessage || t('APA003_65') }}
+                <button class="cmd-btn cmd-btn--outline" @click="retry">{{ t('APA003_66') }}</button>
             </div>
 
-            <!-- Loading -->
-            <div v-if="screenState === 'LOADING'" class="apa003__state-loading">
-                {{ t('APA003_67') }}
-            </div>
-
-            <!-- Error -->
-            <div v-else-if="screenState === 'ERROR'" class="apa003__state-error">
-                <p>{{ t('APA003_65') }}</p>
-                <button class="apa003__btn apa003__btn--primary" @click="retry">
-                    {{ t('APA003_66') }}
-                </button>
-            </div>
-
-            <!-- TAB 1 — Phiếu thu (Receipt List) -->
-            <div v-else-if="activeTab === 'RECEIPTS'" class="apa003__work-card">
-                <!-- Filter Toolbar -->
-                <div class="apa003__filters" role="search">
-                    <div class="apa003__filter apa003__search">
+            <!-- ===== Z-WORK Tab 1: Receipts List ===== -->
+            <section v-if="screenState === 'LOADED' && activeTab === 'RECEIPTS'" class="z-work tab-receipts">
+                <div class="filter-toolbar">
+                    <div class="search-wrap">
                         <input
                             v-model="searchQuery"
                             :placeholder="t('APA003_20')"
+                            class="search-input"
                             type="text"
                             aria-label="Tìm kiếm phiếu thu"
                         />
                     </div>
-                    <div class="apa003__filter">
-                        <label for="apa003-filter-status">{{ t('APA003_52') }}</label>
-                        <select id="apa003-filter-status" v-model="filterStatus">
+                    <div class="filter-wrap">
+                        <label class="filter-label">{{ t('APA003_16') }}</label>
+                        <select v-model="filterStatus" class="filter-select">
                             <option value="ALL">{{ t('APA003_60') }}</option>
                             <option value="OPEN">{{ t('APA003_58') }}</option>
                             <option value="FULLY_APPLIED">{{ t('APA003_57') }}</option>
@@ -68,58 +86,68 @@
                     </div>
                 </div>
 
-                <div v-if="filteredReceipts.length === 0" class="apa003__empty-state">
-                    {{ t('APA003_62') }}
+                <div v-if="filteredReceipts.length === 0" class="state-empty">
+                    <span class="empty-icon">📭</span>
+                    <div class="empty-text">{{ t('APA003_62') }}</div>
                 </div>
-                <table v-else class="apa003__table" role="grid">
+
+                <table v-else class="receipts-table">
                     <thead>
                         <tr>
-                            <th scope="col">{{ t('APA003_11') }}</th>
-                            <th scope="col">{{ t('APA003_12') }}</th>
-                            <th scope="col">{{ t('APA003_13') }}</th>
-                            <th class="text-right" scope="col">{{ t('APA003_14') }}</th>
-                            <th scope="col">{{ t('APA003_16') }}</th>
+                            <th class="cell-left">{{ t('APA003_11') }}</th>
+                            <th class="cell-left">{{ t('APA003_12') }}</th>
+                            <th class="cell-center">{{ t('APA003_13') }}</th>
+                            <th class="cell-right">{{ t('APA003_14') }}</th>
+                            <th class="cell-right">{{ t('APA003_15') }}</th>
+                            <th class="cell-center">{{ t('APA003_16') }}</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr
                             v-for="r in filteredReceipts"
                             :key="r.id"
-                            :class="{ 'is-selected': selectedReceiptId === r.id }"
+                            :class="{ 'row--selected': selectedReceiptId === r.id }"
+                            class="receipts-row"
                             @click="viewReceiptDetail(r)"
                         >
-                            <td>{{ r.receiptNumber }}</td>
-                            <td>{{ r.customerName }}</td>
-                            <td>{{ formatDate(r.receiptDate) }}</td>
-                            <td class="text-right">{{ formatVND(r.totalAmount) }}</td>
-                            <td>
-                                <span :class="'badge badge--' + receiptStatusColor(r.status)">
-                                    {{ r.status === 'OPEN' ? t('APA003_58') : t('APA003_57') }}
+                            <td class="cell-left">{{ r.receiptNumber }}</td>
+                            <td class="cell-left">{{ r.customerName }}</td>
+                            <td class="cell-center">{{ formatDate(r.receiptDate) }}</td>
+                            <td class="cell-right money">{{ formatVND(r.totalAmount) }}</td>
+                            <td class="cell-right money">{{ formatVND(r.lines.reduce((s, l) => s + (l.discountTaken || 0), 0)) }}</td>
+                            <td class="cell-center">
+                                <span
+                                    class="status-badge"
+                                    :class="`status-badge--${r.status.toLowerCase()}`"
+                                >
+                                    {{ r.status === 'FULLY_APPLIED' ? t('APA003_57') : t('APA003_58') }}
                                 </span>
                             </td>
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </section>
 
-            <!-- TAB 2 — Đối soát (Reconciliation) -->
-            <div v-else-if="activeTab === 'RECONCILE'" class="apa003__reconcile">
-                <div class="apa003__split-panel">
-                    <!-- Left: Customer list -->
-                    <div class="apa003__card apa003__split-panel__left">
-                        <div class="apa003__card-title">{{ t('APA003_12') }}</div>
-                        <input
-                            v-model="searchCustomer"
-                            :placeholder="t('APA003_20')"
-                            class="apa003__filter-input"
-                            type="text"
-                        />
-                        <div class="apa003__customer-list">
+            <!-- ===== Z-WORK Tab 2: Reconciliation (Split Panel) ===== -->
+            <section v-if="screenState === 'LOADED' && activeTab === 'RECONCILE'" class="z-work tab-reconcile">
+                <div class="split-panel">
+                    <!-- Left: Customer List -->
+                    <div class="split-panel__left card">
+                        <div class="card-header">{{ t('APA003_12') }}</div>
+                        <div class="search-wrap">
+                            <input
+                                v-model="searchCustomer"
+                                :placeholder="t('APA003_20')"
+                                class="search-input"
+                                type="text"
+                            />
+                        </div>
+                        <div class="customer-list">
                             <label
                                 v-for="c in filteredCustomers"
                                 :key="c.customerId"
-                                :class="{ 'apa003__customer-item--active': selectedCustomerId === c.customerId }"
-                                class="apa003__customer-item"
+                                :class="{ 'customer-item--active': selectedCustomerId === c.customerId }"
+                                class="customer-item"
                             >
                                 <input
                                     :checked="selectedCustomerId === c.customerId"
@@ -127,63 +155,67 @@
                                     type="radio"
                                     @change="selectCustomer(c.customerId)"
                                 />
-                                <div class="apa003__customer-item__main">
-                                    <div class="apa003__customer-item__name">{{ c.customerName }}</div>
-                                    <div class="apa003__customer-item__amount">{{ formatVND(c.totalOpenAmount) }}</div>
+                                <div class="customer-item__main">
+                                    <div class="customer-item__name">{{ c.customerName }}</div>
+                                    <div class="customer-item__amount">{{ formatVND(c.totalOpenAmount) }}</div>
                                 </div>
                             </label>
                         </div>
+                        <div v-if="filteredCustomers.length === 0" class="state-empty">
+                            {{ t('APA003_63') }}
+                        </div>
                     </div>
 
-                    <!-- Right: Detail + Open Invoices -->
-                    <div class="apa003__card apa003__split-panel__right">
-                        <div v-if="!selectedCustomer" class="apa003__empty-state">
+                    <!-- Right: Customer Detail + Open Items -->
+                    <div class="split-panel__right card">
+                        <div v-if="!selectedCustomer" class="state-empty">
                             {{ t('APA003_31') }}
                         </div>
                         <div v-else>
-                            <div class="apa003__card-title">
+                            <div class="card-header">
                                 {{ selectedCustomer.customerName }} — {{ t('APA003_25') }}:
                                 {{ formatVND(selectedCustomer.totalOpenAmount) }}
                             </div>
-                            <div class="apa003__open-items">
-                                <table class="apa003__table">
+                            <div class="open-items">
+                                <table class="open-items-table">
                                     <thead>
                                         <tr>
-                                            <th scope="col"></th>
-                                            <th scope="col">{{ t('APA003_69') }}</th>
-                                            <th scope="col">{{ t('APA003_68') }}</th>
-                                            <th class="text-right" scope="col">{{ t('APA003_70') }}</th>
+                                            <th class="cell-center" style="width: 32px"></th>
+                                            <th class="cell-left">{{ t('APA003_69') }}</th>
+                                            <th class="cell-center">{{ t('APA003_68') }}</th>
+                                            <th class="cell-right">{{ t('APA003_70') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr v-for="item in openItems" :key="item.id">
-                                            <td>
+                                        <tr v-for="item in openItems" :key="item.id" class="open-item-row">
+                                            <td class="cell-center">
                                                 <input
                                                     :checked="selectedInvoiceIds.includes(item.id)"
                                                     type="checkbox"
                                                     @change="toggleInvoiceSelection(item.id)"
                                                 />
                                             </td>
-                                            <td>{{ item.invoiceNumber }}</td>
-                                            <td>{{ formatDate(item.dueDate) }}</td>
-                                            <td class="text-right">{{ formatVND(item.openAmount) }}</td>
+                                            <td class="cell-left">{{ item.invoiceNumber }}</td>
+                                            <td class="cell-center">{{ formatDate(item.dueDate) }}</td>
+                                            <td class="cell-right money">{{ formatVND(item.openAmount) }}</td>
                                         </tr>
                                     </tbody>
                                 </table>
-                                <div v-if="openItems.length === 0" class="apa003__empty-state">
+                                <div v-if="openItems.length === 0" class="state-empty">
                                     {{ t('APA003_64') }}
                                 </div>
                             </div>
-                            <div class="apa003__reconcile-actions">
-                                <div class="apa003__matched-total">
+
+                            <div class="reconcile-actions">
+                                <div class="matched-total">
                                     {{ t('APA003_47') }}: <strong>{{ formatVND(matchedTotal) }}</strong>
                                 </div>
-                                <button class="apa003__btn apa003__btn--outline" @click="runAutoMatch">
+                                <button class="cmd-btn cmd-btn--outline" @click="runAutoMatch">
                                     {{ t('APA003_29') }}
                                 </button>
                                 <button
                                     :disabled="selectedInvoiceIds.length === 0"
-                                    class="apa003__btn apa003__btn--primary"
+                                    class="cmd-btn cmd-btn--primary"
                                     @click="applySelected"
                                 >
                                     {{ t('APA003_30') }}
@@ -192,32 +224,36 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- TAB 3 — KH nợ (Customers) -->
-            <div v-else-if="activeTab === 'CUSTOMERS'" class="apa003__work-card">
-                <div v-if="customers.length === 0" class="apa003__empty-state">
-                    {{ t('APA003_63') }}
+            <!-- ===== Z-WORK Tab 3: Customers Owing ===== -->
+            <section v-if="screenState === 'LOADED' && activeTab === 'CUSTOMERS'" class="z-work tab-customers">
+                <div v-if="customers.length === 0" class="state-empty">
+                    <span class="empty-icon">📭</span>
+                    <div class="empty-text">{{ t('APA003_63') }}</div>
                 </div>
-                <table v-else class="apa003__table" role="grid">
+                <table v-else class="customers-table">
                     <thead>
                         <tr>
-                            <th scope="col">{{ t('APA003_12') }}</th>
-                            <th class="text-right" scope="col">{{ t('APA003_33') }}</th>
-                            <th class="text-right" scope="col">{{ t('APA003_34') }}</th>
-                            <th class="text-right" scope="col">{{ t('APA003_35') }}</th>
-                            <th scope="col">{{ t('APA003_36') }}</th>
-                            <th scope="col">{{ t('APA003_17') }}</th>
+                            <th class="cell-left">{{ t('APA003_12') }}</th>
+                            <th class="cell-right">{{ t('APA003_33') }}</th>
+                            <th class="cell-right">{{ t('APA003_34') }}</th>
+                            <th class="cell-right">{{ t('APA003_35') }}</th>
+                            <th class="cell-center">{{ t('APA003_36') }}</th>
+                            <th class="cell-center">{{ t('APA003_17') }}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="c in customers" :key="c.customerId">
-                            <td>{{ c.customerName }}</td>
-                            <td class="text-right">{{ formatVND(c.totalOpenAmount) }}</td>
-                            <td class="text-right">{{ formatVND(c.creditLimit) }}</td>
-                            <td class="text-right">{{ c.utilizationPct }}%</td>
-                            <td>
-                                <span :class="'badge badge--' + customerWarningColor(c.warningStatus)">
+                        <tr v-for="c in customers" :key="c.customerId" class="customers-row">
+                            <td class="cell-left">{{ c.customerName }}</td>
+                            <td class="cell-right money">{{ formatVND(c.totalOpenAmount) }}</td>
+                            <td class="cell-right money">{{ formatVND(c.creditLimit) }}</td>
+                            <td class="cell-right">{{ c.utilizationPct }}%</td>
+                            <td class="cell-center">
+                                <span
+                                    class="warning-badge"
+                                    :class="`warning-badge--${c.warningStatus.toLowerCase()}`"
+                                >
                                     {{
                                         c.warningStatus === 'OVER' ? t('APA003_76')
                                             : c.warningStatus === 'NEAR' ? t('APA003_75')
@@ -225,20 +261,20 @@
                                     }}
                                 </span>
                             </td>
-                            <td>
-                                <button class="apa003__btn apa003__btn--primary apa003__btn--sm" @click="recordForCustomer(c.customerId)">
+                            <td class="cell-center">
+                                <button class="cmd-btn cmd-btn--primary cmd-btn--sm" @click="recordForCustomer(c.customerId)">
                                     {{ t('APA003_37') }}
                                 </button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
-            </div>
+            </section>
 
-            <!-- MODAL — Tạo / Sửa Phiếu thu -->
-            <div v-if="modalOpen" class="apa003__modal-overlay" @click.self="closeModal">
-                <div class="apa003__modal">
-                    <div class="apa003__modal__title">
+            <!-- ===== MODAL: Create/Edit/View Receipt ===== -->
+            <div v-if="modalOpen" class="modal-overlay" @click.self="closeModal">
+                <div class="modal">
+                    <div class="modal-header">
                         {{
                             modalMode === 'CREATE' ? t('APA003_42')
                                 : modalMode === 'EDIT' ? t('APA003_44')
@@ -246,45 +282,55 @@
                         }}
                     </div>
 
-                    <div class="apa003__modal__body">
-                        <div v-if="modalMode !== 'VIEW'" class="apa003__form-grid">
-                            <div class="apa003__form-field">
+                    <div class="modal-body">
+                        <div v-if="modalMode !== 'VIEW'" class="form-grid">
+                            <div class="form-field">
                                 <label>{{ t('APA003_12') }} *</label>
-                                <select v-model="receiptForm.customerId" class="apa003__filter-input">
-                                    <option value="">--</option>
+                                <select v-model="receiptForm.customerId" class="form-input">
+                                    <option value="">-- {{ t('APA003_61') }} --</option>
                                     <option v-for="c in customers" :key="c.customerId" :value="c.customerId">
                                         {{ c.customerName }}
                                     </option>
                                 </select>
                             </div>
-                            <div class="apa003__form-field">
+                            <div class="form-field">
                                 <label>{{ t('APA003_21') }} *</label>
-                                <input v-model="receiptForm.receiptDate" class="apa003__filter-input" type="date"/>
+                                <input v-model="receiptForm.receiptDate" class="form-input" type="date"/>
                             </div>
-                            <div class="apa003__form-field">
+                            <div class="form-field">
                                 <label>{{ t('APA003_22') }} *</label>
-                                <select v-model="receiptForm.paymentMethod" class="apa003__filter-input">
+                                <select v-model="receiptForm.paymentMethod" class="form-input">
                                     <option value="CASH">{{ t('APA003_79') }}</option>
                                     <option value="BANK_TRANSFER">{{ t('APA003_80') }}</option>
                                     <option value="CHEQUE">{{ t('APA003_81') }}</option>
                                     <option value="CARD">{{ t('APA003_82') }}</option>
                                 </select>
                             </div>
-                            <div class="apa003__form-field">
+                            <div class="form-field">
                                 <label>{{ t('APA003_14') }} *</label>
                                 <input
                                     v-model.number="receiptForm.totalAmount"
-                                    class="apa003__filter-input"
+                                    class="form-input"
                                     type="number"
                                 />
                             </div>
-                            <div class="apa003__form-field apa003__form-field--full">
+                            <div class="form-field form-field--full">
                                 <label>{{ t('APA003_23') }}</label>
-                                <input v-model="receiptForm.reference" class="apa003__filter-input" type="text"/>
+                                <input v-model="receiptForm.reference" class="form-input" type="text"/>
                             </div>
-                            <div class="apa003__form-field apa003__form-field--full">
+                            <div class="form-field form-field--full">
                                 <label>{{ t('APA003_24') }}</label>
-                                <textarea v-model="receiptForm.notes" class="apa003__filter-input" rows="2"></textarea>
+                                <textarea v-model="receiptForm.notes" class="form-input" rows="2"></textarea>
+                            </div>
+
+                            <!-- Auto Match section in modal -->
+                            <div class="form-field form-field--full auto-match-section">
+                                <button class="cmd-btn cmd-btn--outline" @click="runAutoMatchInModal">
+                                    {{ t('APA003_29') }}
+                                </button>
+                                <div class="matched-display" v-if="matchedTotal > 0">
+                                    {{ t('APA003_45') }} ({{ t('APA003_47') }}): <strong>{{ formatVND(matchedTotal) }}</strong>
+                                </div>
                             </div>
                         </div>
                         <div v-else>
@@ -297,14 +343,14 @@
                         </div>
                     </div>
 
-                    <div class="apa003__modal__actions">
-                        <button class="apa003__btn apa003__btn--outline" @click="closeModal">
+                    <div class="modal-actions">
+                        <button class="cmd-btn cmd-btn--outline" @click="closeModal">
                             {{ t('APA003_41') }}
                         </button>
                         <button
                             v-if="modalMode !== 'VIEW'"
                             :disabled="!receiptForm.customerId || receiptForm.totalAmount <= 0"
-                            class="apa003__btn apa003__btn--primary"
+                            class="cmd-btn cmd-btn--primary"
                             @click="saveReceipt"
                         >
                             {{ t('APA003_40') }}
@@ -312,7 +358,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </screen-template>
 </template>
@@ -356,35 +401,45 @@ import {
     selectedCustomerId,
     selectedInvoiceIds,
     setTab,
+    showToast,
+    showToastMsg,
+    toastMessage,
+    toastType,
+    tabs,
     t,
     toggleInvoiceSelection,
+    totalAppliedFormatted,
+    totalReceivedFormatted,
+    totalUnappliedFormatted,
+    customerCountFormatted,
     viewReceiptDetail,
 } from './apa003.vm'
 
 import {onMounted} from 'vue'
 
+// Local UI state
+const selectedReceiptId = ref<string>('')
+
 const tabs = [
-    {value: 'RECEIPTS' as const, label: 'Phiếu thu'},
-    {value: 'RECONCILE' as const, label: 'Đối soát'},
-    {value: 'CUSTOMERS' as const, label: 'Danh sách KH nợ'},
+    {value: 'RECEIPTS' as const, label: t('APA003_4')},
+    {value: 'RECONCILE' as const, label: t('APA003_5')},
+    {value: 'CUSTOMERS' as const, label: t('APA003_6')},
 ]
 
 const route = useRoute()
 const {updateCurrentParams} = useNavigationContext()
+const {updateCurrentParams} = useNavigationContext()
 
-// Selected receipt id for row highlight (layout standard)
-const selectedReceiptId = ref<string>('')
-
-// Khôi phục tab từ query khi quay lại từ màn con.
+// Restore tab from query when returning from child screen
 watch(
     () => route.query,
     (q) => {
         if (q.tab !== undefined) setTab(q.tab as any)
     },
-    {immediate: true},
+    {immediate: true}
 )
 
-// Giữ trạng thái tab vào navigation stack.
+// Keep tab status in navigation stack
 watch(activeTab, (tab) => {
     updateCurrentParams({tab})
 })
@@ -392,4 +447,64 @@ watch(activeTab, (tab) => {
 onMounted(() => {
     loadData()
 })
+
+function runAutoMatchInModal() {
+    runAutoMatch()
+    showToastMsg(t('APA003_84'), 'success')
+}
+
+// Expose
+defineExpose({
+    screenState,
+    activeTab,
+    cashPosition,
+    receipts,
+    customers,
+    openItems,
+    selectedCustomerId,
+    searchQuery,
+    filterStatus,
+    searchCustomer,
+    modalOpen,
+    modalMode,
+    editingReceipt,
+    receiptForm,
+    selectedInvoiceIds,
+    loading,
+    errorMessage,
+    showToast,
+    toastMessage,
+    toastType,
+    filteredReceipts,
+    filteredCustomers,
+    selectedCustomer,
+    matchedTotal,
+    totalReceivedFormatted,
+    totalAppliedFormatted,
+    totalUnappliedFormatted,
+    customerCountFormatted,
+    loadData,
+    setTab,
+    openCreateModal,
+    openEditModal,
+    closeModal,
+    selectCustomer,
+    toggleInvoiceSelection,
+    runAutoMatch,
+    applySelected,
+    saveReceipt,
+    cancelReceipt,
+    retry,
+    recordForCustomer,
+    viewReceiptDetail,
+    showToastMsg,
+    formatVND,
+    formatDate,
+    receiptStatusColor,
+    customerWarningColor,
+    selectedReceiptId,
+    t,
+})
 </script>
+
+<style scoped src="./apa003.style.css"></style>
