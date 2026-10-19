@@ -227,14 +227,14 @@ interface DeprecateCommand {
 
 | State | Copy VN |
 |-------|---------|
-| **LOADING** | "Đang tải danh sách công thức..." (FRM002_19) |
+| **LOADING** | "Đang tải danh sách công thức..." (FRM002_21) |
 | **LOADED** | Grid populated, tabs active |
-| **EMPTY** | "Không tìm thấy công thức." (FRM002_22) |
-| **VALIDATING** | Spinner on [Kiểm tra cú pháp], "Đang kiểm tra..." (FRM002_20) |
-| **EVALUATING** | Spinner on [Tính thử], "Đang tính..." (FRM002_21) |
-| **ERROR** | "Không thể tải/tính toán." (FRM002_23) + [Thử lại] (FRM002_24) |
+| **EMPTY** | "Không tìm thấy công thức." (FRM002_23) |
+| **VALIDATING** | Spinner on [Kiểm tra cú pháp], "Đang kiểm tra..." (FRM002_11) |
+| **EVALUATING** | Spinner on [Tính thử], "Đang tính..." (FRM002_20) |
+| **ERROR** | "Không thể tải/tính toán." (FRM002_22) + [Thử lại] |
 | **DEPRECATING** | Confirm modal → row badge ⏳ |
-| **EMPTY_CLONE** | "Chế độ nhân bản — chỉnh sửa tên/mã" (FRM002_18) |
+| **EMPTY_CLONE** | "Chế độ nhân bản — chỉnh sửa tên/mã" |
 
 ---
 
@@ -362,31 +362,45 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 15 items, 
 
 ```json
 {
-  "FRM002_1": "Soạn thảo Công thức",
-  "FRM002_2": "Tên",
-  "FRM002_3": "Mã",
-  "FRM002_4": "Nhóm",
-  "FRM002_5": "Biểu thức",
-  "FRM002_6": "Mô tả",
-  "FRM002_7": "Trạng thái",
-  "FRM002_8": "Thư viện biến",
-  "FRM002_9": "Kiểm tra cú pháp",
-  "FRM002_10": "Lưu nháp",
-  "FRM002_11": "Lưu & Kích hoạt",
-  "FRM002_12": "Chạy thử",
+  "FRM002_1": "FRM-002 — Soạn thảo Công thức",
+  "FRM002_2": "Soạn thảo Công thức",
+  "FRM002_3": "Tên công thức *",
+  "FRM002_4": "Mã",
+  "FRM002_5": "Nhóm *",
+  "FRM002_6": "Trạng thái",
+  "FRM002_7": "Nháp",
+  "FRM002_8": "Hoạt động",
+  "FRM002_9": "Thư viện biến",
+  "FRM002_10": "Biểu thức",
+  "FRM002_11": "Kiểm tra cú pháp",
+  "FRM002_12": "Mô tả nghiệp vụ",
   "FRM002_13": "Hủy",
-  "FRM002_14": "Ngoặc không khớp / Biến {X} không tồn tại",
-  "FRM002_15": "Tên và Nhóm là bắt buộc",
-  "FRM002_16": "Công thức đã đóng băng — không lưu",
-  "FRM002_17": "Chế độ nhân bản — chỉnh sửa tên/mã",
-  "FRM002_18": "Đang phát triển",
-  "FRM002_19": "Đang tải...",
-  "FRM002_20": "Đang kiểm tra...",
-  "FRM002_21": "Đang lưu...",
-  "FRM002_22": "Không tìm thấy công thức",
-  "FRM002_23": "Đã xảy ra lỗi",
-  "FRM002_23": "Thử lại",
-  "FRM002_24": "Đóng"
+  "FRM002_14": "Lưu nháp",
+  "FRM002_15": "Khả năng sinh lời",
+  "FRM002_16": "Thanh khoản",
+  "FRM002_17": "Rủi ro & Vốn",
+  "FRM002_18": "BCTC & Ross",
+  "FRM002_19": "Lưu & Kích hoạt",
+  "FRM002_20": "Chạy thử",
+  "FRM002_21": "Đang tải...",
+  "FRM002_22": "Đã xảy ra lỗi",
+  "FRM002_23": "Không có dữ liệu",
+  "FRM002_24": "Lưu",
+  "FRM002_25": "Xóa",
+  "FRM002_26": "Sửa",
+  "FRM002_27": "Thêm",
+  "FRM002_28": "Xuất Excel",
+  "FRM002_29": "Làm mới",
+  "FRM002_30": "Tìm kiếm",
+  "FRM002_31": "Lọc",
+  "FRM002_32": "Xác nhận",
+  "FRM002_33": "Thành công",
+  "FRM002_34": "Bắt buộc",
+  "FRM002_35": "Không hợp lệ",
+  "FRM002_36": "Lưu & Kích hoạt thành công",
+  "FRM002_37": "Cú pháp hợp lệ",
+  "FRM002_38": "Cú pháp không hợp lệ",
+  "FRM002_ARIA_APP": "Màn hình FRM-002 — Soạn thảo Công thức"
 }
 ```
 

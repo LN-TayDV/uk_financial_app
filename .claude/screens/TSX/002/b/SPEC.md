@@ -14,21 +14,21 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Tab phân tích biến động trên ma trận chỉ tiêu — hiển thị Δ% so với kỳ trước với heatmap màu, cho phép điều chỉnh ngưỡng và drill-down từng ô.
 
-## 2. User story
+## §2 User story
 
 > Là **CFO**, tôi muốn **xem biến động Δ% của ROE qua các quý** với màu sắc rõ ràng, để **nhanh chóng phát hiện bất thường trong mô hình tài chính**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện                    | Đến tiếp         |
 |-----------|-------------------------------|-------------------|
 | TSX-002/a | Click tab "Phân tích Biến động" | TSX-002/b (tab)  |
 
-## 4. Bố cục (wire) — SDL
+## §4 Bố cục (wire) — SDL
 
 > **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: variance matrix tab (client-side heatmap overlay).
 
@@ -215,7 +215,7 @@ interface VarianceMatrixDTO {
 
 > Old SPEC §7 `VarianceCellVO`/`VarianceMatrixVO` realigned to domain §4/§5 naming (VarianceVO/VarianceMatrix AR); `thresholdPct` realigned from `Decimal` to `ThresholdVO` object per domain SoT; colorScheme values expanded from 2 (Đỏ-Xanh/Xanh Dương-Cam) to domain's 4 ("default"/"red-green"/"blue-orange"/"monochrome").
 
-## 8. Empty / Error states
+## §8 Empty / Error states
 
 | State | Trigger | Copy VN | Rule |
 |---|---|---|---|
@@ -226,7 +226,7 @@ interface VarianceMatrixDTO {
 | Loading | Đang compute variance | "Đang tải..." | — |
 | Error | Computation error | "Đã xảy ra lỗi" + retry | — |
 
-## 9. State Machine (domain §7 — 6 states)
+## §9 State Machine (domain §7 — 6 states)
 
 | State | Description |
 |---|---|
@@ -248,7 +248,7 @@ INITIAL ──tab open──▶ LOADING ──success──▶ LOADED ──thre
                                             ERROR ──retry──▶ LOADING
 ```
 
-## 10. §36A — Domain Traceability (DOMAIN_GAP — derived, 20 items)
+## §10 §36A — Domain Traceability (DOMAIN_GAP — derived, 20 items)
 
 > **DOMAIN_GAP**: domain/design.md có NO §6.1 Screen Item Traceability (domain §6.1 là Rule Index với 20 BR-TSX-002b-01..20). 20 screen items dưới đây DERIVED từ SPEC §5 field table + §6 actions + §4.4 slot sheet + domain §3/§4/§5/§7 concepts — không invent concept mới. **Pending step-2 backfill §6.1 Screen Item Traceability vào domain/design.md.**
 
@@ -277,7 +277,7 @@ INITIAL ──tab open──▶ LOADING ──success──▶ LOADED ──thre
 
 **Total: 20 screen items (derived). Target: ≥ 10. Status: PASS (DOMAIN_GAP — pending step-2 backfill).**
 
-## 11. §36B — Canonical Checklist
+## §11 §36B — Canonical Checklist
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
@@ -296,7 +296,7 @@ INITIAL ──tab open──▶ LOADING ──success──▶ LOADED ──thre
 | 13 | §14 Liên kết verified | PASS | Parent TSX-002/a + downstream ANL-001/HOM-001 verified (domain §6.2) |
 | 14 | Pattern consistency | PASS | Domain Model per domain §1 |
 
-## 12. §36D — Damodaran BC Mapping
+## §12 §36D — Damodaran BC Mapping
 
 | # | §36A item | Damodaran BC / Source | Mapping |
 |---|---|---|---|
@@ -313,7 +313,7 @@ INITIAL ──tab open──▶ LOADING ──success──▶ LOADED ──thre
 | 11 | thresholdRecalcNote #18 | Internal policy | Threshold change recalculates only color assignments, not variance values (BR-TSX-002b-13) |
 | 12 | — (format row) | Internal policy | Variance percentages rounded to 2 decimal places for display (BR-TSX-002b-14) |
 
-## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (15 keys per file)
+## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (15 keys per file)
 
 | Key | vi | en |
 |---|---|---|
@@ -344,7 +344,7 @@ INITIAL ──tab open──▶ LOADING ──success──▶ LOADED ──thre
 
 **§13 total: 15 actual keys + 15 planned = 30 keys (canonical namespace: tsx_002b_*).**
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent tab**: [TSX-002/a Ma trận chỉ tiêu × kỳ](./a/SPEC.md) — provides metric grid data, period list, current values (domain §6.2 upstream; BR-TSX-002b-20 drilldown data sourced from TSX-002/a)
 - **Domain**: [./domain/design.md](./domain/design.md) — BC TSX (Time Series), Subdomain Variance Analysis

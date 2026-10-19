@@ -1,72 +1,89 @@
 import {currentLang} from '@/composables/useLanguage'
 
-/**
- * DAT001 — Data Status Matrix
- * ViewModel — Logic & State
- * Data Source: .claude/screens/DAT/001/a/
- */
 import {computed, ref} from 'vue'
+
+// ============================================================
+// DAT001 — Data Readiness Center
+// ViewModel — Logic & State
+// Data Source: .claude/screens/DAT/001/a/SPEC.md
+// ============================================================
 
 // ============================================================
 // LAYER 1: I18N
 // ============================================================
 export const i18n = {
     vi: {
-        'DAT001_1': 'Kỳ phân tích',
-        'DAT001_2': 'Dải (tab Lịch sử)',
-        'DAT001_3': 'Ma trận pack×source',
-        'DAT001_4': '% pack Đủ',
-        'DAT001_5': 'Việc cần làm',
-        'DAT001_6': 'Nháp / Đã chốt',
-        'DAT001_7': 'Đủ / Thiếu / Lỗi thời / Lỗi / Thiếu kỳ',
-        'DAT001_8': 'Lịch sử đa kỳ',
-        'DAT001_9': 'Làm mới ma trận',
-        'DAT001_10': 'Nạp / mở nguồn',
-        'DAT001_11': 'Nạp lịch sử',
-        'DAT001_12': 'Publish nháp tổng',
-        'DAT001_13': 'Chốt số kỳ',
-        'DAT001_14': 'Tải bộ mẫu',
-        'DAT001_15': 'Chưa cấu hình SYS',
-        'DAT001_16': 'Chưa có dữ liệu kỳ này',
-        'DAT001_17': 'Lỗi thời ô',
-        'DAT001_18': 'Kỳ hiện tại'
+        DAT001_1: 'Kỳ phân tích',
+        DAT001_2: 'Dải (tab Lịch sử)',
+        DAT001_3: 'Ma trận pack×source',
+        DAT001_4: '% pack Đủ',
+        DAT001_5: 'Việc cần làm',
+        DAT001_6: 'Nháp / Đã chốt',
+        DAT001_7: 'Đủ / Thiếu / Lỗi thời / Lỗi / Thiếu kỳ',
+        DAT001_8: 'Lịch sử đa kỳ',
+        DAT001_9: 'Làm mới ma trận',
+        DAT001_10: 'Nạp / mở nguồn',
+        DAT001_11: 'Nạp lịch sử',
+        DAT001_12: 'Publish nháp tổng',
+        DAT001_13: 'Chốt số kỳ',
+        DAT001_14: 'Tải bộ mẫu',
+        DAT001_15: 'Chưa cấu hình SYS',
+        DAT001_16: 'Chưa có dữ liệu kỳ này',
+        DAT001_17: 'Lỗi thời ô',
+        DAT001_18: 'Kỳ hiện tại',
     },
     en: {
-        'DAT001_1': 'Analysis Period',
-        'DAT001_2': 'Range (History tab)',
-        'DAT001_3': 'Matrix pack×source',
-        'DAT001_4': '% pack Complete',
-        'DAT001_5': 'To Do',
-        'DAT001_6': 'Draft / Locked',
-        'DAT001_7': 'Complete / Missing / Stale / Error / Missing Period',
-        'DAT001_8': 'Multi-period History',
-        'DAT001_9': 'Refresh Matrix',
-        'DAT001_10': 'Load / Open Source',
-        'DAT001_11': 'Load History',
-        'DAT001_12': 'Publish Draft Summary',
-        'DAT001_13': 'Lock Period Count',
-        'DAT001_14': 'Download Template',
-        'DAT001_15': 'SYS not configured',
-        'DAT001_16': 'No data for this period',
-        'DAT001_17': 'Stale Cell',
-        'DAT001_18': 'Current Period'
-    }
+        DAT001_1: 'Analysis Period',
+        DAT001_2: 'Range (History tab)',
+        DAT001_3: 'Matrix pack×source',
+        DAT001_4: '% pack Complete',
+        DAT001_5: 'To Do',
+        DAT001_6: 'Draft / Locked',
+        DAT001_7: 'Complete / Missing / Stale / Error / Missing Period',
+        DAT001_8: 'Multi-period History',
+        DAT001_9: 'Refresh Matrix',
+        DAT001_10: 'Load / Open Source',
+        DAT001_11: 'Load History',
+        DAT001_12: 'Publish Draft Summary',
+        DAT001_13: 'Lock Period Count',
+        DAT001_14: 'Download Template',
+        DAT001_15: 'SYS not configured',
+        DAT001_16: 'No data for this period',
+        DAT001_17: 'Stale Cell',
+        DAT001_18: 'Current Period',
+    },
 }
 
-
 export function t(key: string): string {
-    const langData = i18n[currentLang.value]
+    const langData = i18n[currentLang.value as keyof typeof i18n]
     return langData?.[key as keyof typeof langData] || key
 }
 
 // ============================================================
 // LAYER 2: DOMAIN TYPES
 // ============================================================
-export interface MatrixCell {
-    packId: string
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'HISTORY' | 'REFRESHING' | 'PUBLISHING' | 'ERROR' | 'MISSING_PERIOD'
+
+export type CellStatus = 'OK' | 'STALE' | 'MISSING' | 'ERROR' | 'MISSING_PERIOD'
+export type PackStatus = 'READY' | 'WARNING' | 'MISSING' | 'ERROR'
+export type CertStatus = 'DRAFT' | 'CERTIFIED'
+export type TabMode = 'current' | 'history'
+
+export interface SourceCell {
     sourceId: string
-    status: 'complete' | 'missing' | 'stale' | 'error' | 'missing_period'
+    sourceName: string
+    status: CellStatus
     coveragePct: number
+    asOf?: string
+    errorCount?: number
+    deepLink?: string
+}
+
+export interface PackRow {
+    packId: string
+    packName: string
+    overallStatus: PackStatus
+    cells: SourceCell[]
 }
 
 export interface PeriodData {
@@ -78,93 +95,141 @@ export interface PeriodData {
     todoItems: number
 }
 
-export interface MatrixRow {
-    packId: string
-    packName: string
-    cells: MatrixCell[]
+export interface TodoItem {
+    action: string
+    deepLink?: string
+    priority: 'HIGH' | 'MEDIUM' | 'LOW'
+}
+
+export interface ReadinessHistoryItem {
+    periodId: string
+    bctc: boolean
+    arAp: boolean
+    nh: boolean
+    pctReady: number
+}
+
+export interface ReadinessMatrixDTO {
+    periodId: string
+    packs: PackRow[]
+    overallReadyPct: number
+    certificationStatus: CertStatus
+    todoList: TodoItem[]
 }
 
 // ============================================================
 // LAYER 3: MOCK DATA
 // ============================================================
-const packs = [
-    {id: 'B01-CDKT', name: 'B01 CDKT'},
-    {id: 'B02-KQKD', name: 'B02 KQHĐKD'},
-    {id: 'B03-LCTT', name: 'B03 LCTT'},
-    {id: 'B04-CSTT', name: 'B04 CSTT'},
-    {id: 'CASH-FLOW', name: 'Tiền mặt'},
-    {id: 'PORTFOLIO', name: 'Danh mục'}
-]
-
 export const sources = [
-    {id: 'EXCEL', name: 'Excel Import'},
-    {id: 'BANK-FEED', name: 'Bank Feed'},
-    {id: 'BROKER', name: 'Broker API'},
-    {id: 'MANUAL', name: 'Manual Entry'}
+    {id: 'BCTC', name: 'BCTC'},
+    {id: 'NH', name: 'NH'},
+    {id: 'ARAP', name: 'AR/AP'},
+    {id: 'WACC', name: 'Drivers'},
+    {id: 'VAY', name: 'Vay'},
 ]
 
-const createCells = (): MatrixCell[] => {
-    const statuses: MatrixCell['status'][] = ['complete', 'complete', 'complete', 'missing', 'stale']
-    return sources.map(s => ({
-        packId: '',
-        sourceId: s.id,
-        status: statuses[Math.floor(Math.random() * 3)],
-        coveragePct: Math.floor(Math.random() * 30) + 70
-    }))
-}
+export const packs = [
+    {id: 'DUPONT', name: 'Dupont'},
+    {id: 'TS_RANGE', name: 'TS RANGE'},
+    {id: 'CF_02', name: 'CF-02'},
+]
 
 export const periods = ref<PeriodData[]>([
-    {id: '2026-Q2', label: '2026-Q2', isCurrent: true, isDraft: true, coverage: 85, todoItems: 3},
+    {id: '2026-Q2', label: '2026-Q2', isCurrent: true, isDraft: true, coverage: 75, todoItems: 2},
     {id: '2026-Q1', label: '2026-Q1', isCurrent: false, isDraft: false, coverage: 100, todoItems: 0},
     {id: '2025-Q4', label: '2025-Q4', isCurrent: false, isDraft: false, coverage: 100, todoItems: 0},
-    {id: '2025-Q3', label: '2025-Q3', isCurrent: false, isDraft: false, coverage: 95, todoItems: 1}
+    {id: '2025-Q3', label: '2025-Q3', isCurrent: false, isDraft: false, coverage: 95, todoItems: 1},
 ])
 
-export const matrixRows = computed<MatrixRow[]>(() => {
-    return packs.map(pack => {
-        const cells = createCells().map(cell => ({...cell, packId: pack.id}))
-        return {packId: pack.id, packName: pack.name, cells}
-    })
-})
+export const todoItems = ref<TodoItem[]>([
+    {action: 'Nạp BCTC kỳ trước', deepLink: '/view/dat/002/a', priority: 'HIGH'},
+    {action: '[DATA-06] nạp bulk lịch sử', deepLink: '/view/dat/006/a', priority: 'MEDIUM'},
+    {action: '[DATA-05] lịch vay', deepLink: '/view/dat/005/a', priority: 'LOW'},
+])
 
-export const selectedPeriod = ref(periods.value[0])
+export const historyItems = ref<ReadinessHistoryItem[]>([
+    {periodId: '2026-Q2', bctc: true, arAp: true, nh: false, pctReady: 75},
+    {periodId: '2026-Q1', bctc: true, arAp: true, nh: true, pctReady: 100},
+    {periodId: '2025-Q4', bctc: true, arAp: true, nh: true, pctReady: 100},
+    {periodId: '2025-Q3', bctc: true, arAp: false, nh: true, pctReady: 95},
+])
 
 // ============================================================
 // LAYER 4: SCREEN STATE & ACTIONS
 // ============================================================
+export const screenState = ref<ScreenState>('INITIAL')
+export const errorMessage = ref('')
+export const activeTab = ref<TabMode>('current')
+export const selectedPeriod = ref(periods.value[0])
+export const certificationStatus = ref<CertStatus>('DRAFT')
+export const overallReadyPct = ref(75)
+
+export const matrixRows = computed<PackRow[]>(() => {
+    return packs.map(pack => {
+        const cells: SourceCell[] = sources.map(source => {
+            const statuses: CellStatus[] = ['OK', 'OK', 'STALE', 'MISSING', 'ERROR']
+            const status = statuses[Math.floor(Math.random() * statuses.length)]
+            return {
+                sourceId: source.id,
+                sourceName: source.name,
+                status,
+                coveragePct: Math.floor(Math.random() * 30) + 70,
+                asOf: status === 'OK' ? '2026-09-18' : undefined,
+                errorCount: status === 'ERROR' ? 3 : undefined,
+                deepLink: status !== 'OK' ? `/view/dat/00${2 + Math.floor(Math.random() * 4)}/a` : undefined,
+            }
+        })
+        const hasError = cells.some(c => c.status === 'ERROR')
+        const hasMissing = cells.some(c => c.status === 'MISSING')
+        const overallStatus = hasError ? 'ERROR' : hasMissing ? 'MISSING' : cells.some(c => c.status === 'STALE') ? 'WARNING' : 'READY'
+        return {packId: pack.id, packName: pack.name, overallStatus, cells}
+    })
+})
+
 export const loading = ref(false)
-export const error = ref(false)
-export const activeTab = ref<'matrix' | 'history'>('matrix')
 
 export async function loadData() {
+    screenState.value = 'LOADING'
     loading.value = true
-    error.value = false
-    await new Promise(r => setTimeout(r, 300))
+    await new Promise(r => setTimeout(r, 400))
     loading.value = false
+    screenState.value = 'LOADED'
 }
 
-export function refreshMatrix() {
+export async function refreshMatrix() {
+    screenState.value = 'REFRESHING'
+    loading.value = true
+    await new Promise(r => setTimeout(r, 600))
+    loading.value = false
+    screenState.value = 'LOADED'
+}
+
+export async function publishDraft() {
+    screenState.value = 'PUBLISHING'
+    loading.value = true
+    await new Promise(r => setTimeout(r, 800))
+    loading.value = false
+    certificationStatus.value = 'CERTIFIED'
+    screenState.value = 'LOADED'
+}
+
+export function selectPeriod(period: PeriodData) {
+    selectedPeriod.value = period
     loadData()
 }
 
-export function openSource() {
-    activeTab.value = 'matrix'
-    loadData()
+export function setTab(tab: TabMode) {
+    activeTab.value = tab
+    if (tab === 'history') {
+        screenState.value = 'HISTORY'
+    } else {
+        screenState.value = 'LOADED'
+    }
 }
 
 export function loadHistory() {
     activeTab.value = 'history'
-    loadData()
-}
-
-export function publishDraft() {
-    loadData()
-    alert('Đã publish nháp tổng hợp')
-}
-
-export function lockPeriodCount() {
-    loadData()
-    alert('Đã chốt số kỳ')
+    screenState.value = 'HISTORY'
 }
 
 export function downloadTemplate() {
@@ -178,81 +243,50 @@ export function downloadTemplate() {
     URL.revokeObjectURL(url)
 }
 
-export function setTab(tab: 'matrix' | 'history') {
-    activeTab.value = tab
+export function openSource(deepLink: string) {
+    // Deep-link to DATA-02/03/04/05
+    console.log('Deep-link:', deepLink)
 }
 
-export function selectPeriod(period: PeriodData) {
-    selectedPeriod.value = period
-    loadData()
-}
-
-// Helper
-export function getStatusColor(status: MatrixCell['status']): string {
-    switch (status) {
-        case 'complete':
-            return 'var(--success)'
-        case 'missing':
-            return 'var(--danger)'
-        case 'stale':
-            return 'var(--warning)'
-        case 'error':
-            return 'var(--danger)'
-        case 'missing_period':
-            return 'var(--text-light)'
-        default:
-            return 'var(--border)'
+export function getCellStatusLabel(status: CellStatus): string {
+    const labels: Record<CellStatus, string> = {
+        OK: 'Đủ',
+        STALE: 'Lỗi thời',
+        MISSING: 'Thiếu',
+        ERROR: 'Lỗi',
+        MISSING_PERIOD: 'Thiếu kỳ',
     }
+    return labels[status]
 }
 
-export function getStatusLabel(status: MatrixCell['status']): string {
-    switch (status) {
-        case 'complete':
-            return t('DAT001_7').split(' / ')[0]
-        case 'missing':
-            return t('DAT001_7').split(' / ')[1]
-        case 'stale':
-            return t('DAT001_7').split(' / ')[2]
-        case 'error':
-            return t('DAT001_7').split(' / ')[3]
-        case 'missing_period':
-            return t('DAT001_7').split(' / ')[4]
-        default:
-            return status
+export function getCellStatusClass(status: CellStatus): string {
+    return `cell-status--${status.toLowerCase()}`
+}
+
+export function getPackStatusLabel(status: PackStatus): string {
+    const labels: Record<PackStatus, string> = {
+        READY: 'Đủ',
+        WARNING: 'Cảnh báo',
+        MISSING: 'Thiếu',
+        ERROR: 'Lỗi',
     }
+    return labels[status]
 }
 
-
-import {navigateToChild} from '@/composables/useNavigationContext'
-
-export function goToMetrics() {
-    navigateToChild('DAT200A', {})
+export function getCertLabel(status: CertStatus): string {
+    return status === 'CERTIFIED' ? 'Đã chốt' : 'Nháp'
 }
 
-export function goToReference() {
-    navigateToChild('DAT201A', {})
+export function setError(msg: string) {
+    screenState.value = 'ERROR'
+    errorMessage.value = msg
 }
 
-export function goToFormulas() {
-    navigateToChild('DAT202A', {})
+export function setMissingPeriod() {
+    screenState.value = 'MISSING_PERIOD'
 }
 
-export function goToDataSources() {
-    navigateToChild('DAT101A', {})
-}
-
-export function goToDataMapping() {
-    navigateToChild('DAT102A', {})
-}
-
-export function goToStaleData() {
-    navigateToChild('DAT103A', {})
-}
-
-export function goToHistoryImport() {
-    navigateToChild('DAT006A', {})
-}
-
-export function goToBCTC() {
-    navigateToChild('DAT002A', {})
+// Expose typed helpers for template
+export function tCell(status: CellStatus): string {
+    return getCellStatusLabel(status)
 }

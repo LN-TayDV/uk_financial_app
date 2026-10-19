@@ -15,21 +15,21 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổi theo nhiều đơn vị tiền tệ, với tỷ giá FX live/cache.
 
-## 2. User story
+## §2 User story
 
 > Là **CFO**, tôi muốn **xem doanh thu và lợi nhuận bằng VND, USD, EUR** trên cùng bảng, để **so sánh hiệu suất không phụ thuộc biến động tỷ giá**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện              | Đến tiếp          |
 |-----------|--------------------------|-------------------|
 | TSX-001/a | Click tab "Đa Tiền Tệ" | TSX-001/b (tab)  |
 
-## 4. Bố cục (wire) — SDL
+## §4 Bố cục (wire) — SDL
 
 > **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: tab-level workspace view (inherits PATTERN-004 table/chart layout from parent TSX-001/a).
 
@@ -134,7 +134,7 @@ Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổ
 
 **Total: 23 screen items (derived). Target: ≥ 10. Status: PASS (DOMAIN_GAP — pending step-2 backfill).**
 
-## 11. §36B — Canonical Checklist
+## §11 §36B — Canonical Checklist
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
@@ -153,7 +153,7 @@ Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổ
 | 13 | §14 Liên kết verified | PASS | Parent TSX-001/a + downstream ANL-001/HOM-001 verified |
 | 14 | Pattern consistency | PASS | Tab sub-variant of parent PATTERN-004 |
 
-## 12. §36D — Damodaran BC Mapping
+## §12 §36D — Damodaran BC Mapping
 
 | # | §36A item | Damodaran BC / Source | Mapping |
 |---|---|---|---|
@@ -169,7 +169,7 @@ Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổ
 | 10 | fxSpreadCol #17 | ISO 4217 / market data | spread = ask − bid (FX market convention) |
 | 11 | — (regulation row) | ISO 4217 | Currency codes (VND/USD/EUR/GBP/JPY/CNY/SGD/AUD/CHF) per BR-TSX-001b-09 |
 
-## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (16 keys per file)
+## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (16 keys per file)
 
 | Key | vi | en |
 |---|---|---|
@@ -203,7 +203,7 @@ Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổ
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-001B vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent tab**: [TSX-001/a Workspace Đa kỳ](./a/SPEC.md) — provides time series metric data, date range, selected metric context (domain §6.2 upstream; BR-TSX-001b-20 historical FX per parent date range)
 - **Domain**: [./domain/design.md](./domain/design.md) — BC TSX (Time Series), Subdomain Multi-Currency

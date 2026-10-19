@@ -105,11 +105,11 @@ export function t(key: I18nKey): string {
     return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
-export const screenState = ref('INITIAL')
+export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR' | 'EMPTY' | 'MISSING_INPUT'>('INITIAL')
 export const showToast = ref(false)
 export const toastMessage = ref('')
-export const toastType = ref<'success' | 'error'>('success')
-export const activeTab = ref('score')
+export const toastType = ref<'success' | 'error' | 'info'>('success')
+export const activeTab = ref<'zscore' | 'covenant'>('zscore')
 
 export const periodRange = ref('12')
 export const weightSet = ref('original')
@@ -117,11 +117,45 @@ export const weightSet = ref('original')
 export const currentZScore = ref(3.42)
 export const covenantHeadroom = ref(42.8)
 
+export const errorMessage = ref('')
+export const missingInputMessage = ref('')
+
 export const zScoreZone = computed(() => {
-    if (currentZScore.value >= 2.9) return 'safe'
-    if (currentZScore.value >= 1.2) return 'warning'
+    if (currentZScore.value >= 2.99) return 'safe'
+    if (currentZScore.value >= 1.81) return 'grey'
     return 'danger'
 })
+
+export const gaugePointerLeft = computed(() => {
+    // Map Z score 0-4 to gauge position 0-100%
+    const z = currentZScore.value
+    const pct = Math.min(Math.max((z / 4) * 100, 0), 100)
+    return `${pct}%`
+})
+
+export const zoneText = computed(() => {
+    if (currentZScore.value >= 2.99) return 'Vùng An toàn'
+    if (currentZScore.value >= 1.81) return 'Vùng Cảnh báo'
+    return 'Vùng Nguy hiểm'
+})
+
+export function zoneClass(zScore: number): string {
+    if (zScore >= 2.99) return 'zone--safe'
+    if (zScore >= 1.81) return 'zone--grey'
+    return 'zone--danger'
+}
+
+export function zoneBadgeClass(zScore: number): string {
+    if (zScore >= 2.99) return 'zone-badge--safe'
+    if (zScore >= 1.81) return 'zone-badge--grey'
+    return 'zone-badge--danger'
+}
+
+export function zoneShortText(zScore: number): string {
+    if (zScore >= 2.99) return 'SAFE'
+    if (zScore >= 1.81) return 'GREY'
+    return 'DISTRESS'
+}
 
 export const zScoreHistory = ref([
     {period: 'Q4-2023', zScore: 3.42, x1: 0.35, x2: 0.28, x3: 0.18, x4: 1.85, x5: 0.69},
@@ -153,7 +187,7 @@ export const thresholds = ref({
     netDebtEbitda: 3.0,
 })
 
-export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
+export function showToastMsg(msg: string, type: 'success' | 'error' | 'info' = 'success') {
     toastMessage.value = msg
     toastType.value = type
     showToast.value = true
@@ -166,7 +200,7 @@ export function fmtNum(n: number, decimals = 2) {
     return n.toFixed(decimals)
 }
 
-export function setActiveTab(tab: string) {
+export function setActiveTab(tab: 'zscore' | 'covenant') {
     activeTab.value = tab
 }
 
@@ -178,8 +212,28 @@ export async function exportExcel() {
 
 export async function loadData() {
     screenState.value = 'LOADING'
-    await new Promise(r => setTimeout(r, 500))
-    screenState.value = 'LOADED'
+    try {
+        await new Promise(r => setTimeout(r, 500))
+        const hasData = true // TODO: replace with real API check
+        if (!hasData) {
+            screenState.value = 'MISSING_INPUT'
+            missingInputMessage.value = i18n.vi.CFN002_37
+            return
+        }
+        screenState.value = 'LOADED'
+    } catch (err) {
+        screenState.value = 'ERROR'
+        errorMessage.value = i18n.vi.CFN002_41
+    }
+}
+
+export function setError(msg: string) {
+    screenState.value = 'ERROR'
+    errorMessage.value = msg
+}
+
+export function setEmpty() {
+    screenState.value = 'EMPTY'
 }
 
 

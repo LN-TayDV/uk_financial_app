@@ -17,22 +17,22 @@
 
 ---
 
-## 1. Mục đích
+## §1 Mục đích
 
 Quản lý cài đặt thông báo: bật/tắt email, SMS, push notification.
 
-## 2. User story
+## §2 User story
 
 > Là **người dùng**, tôi muốn **bật/tắt các kênh thông báo**, để **nhận thông báo qua kênh ưu tiên**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ              | Điều kiện         | Đến tiếp           |
 |-----------------|-------------------|---------------------|
 | Menu            | "Hệ thống → Cài đặt → Thông báo" | SET-003A |
 | Deep-link       | `/view/set/003/a` | SET-003A            |
 
-## 4. Bố cục (wire)
+## §4 Bố cục (wire)
 
 **Pattern:** FB-15 Configuration Workspace (toggle settings).
 
@@ -51,7 +51,7 @@ FULL SCREEN
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 5. Truong & control
+## §5 Trường & control
 
 | Mã                     | Label VN            | Kieu        | Nguồn / Ghi chú                          |
 |------------------------|---------------------|-------------|--------------------------------------------|
@@ -59,13 +59,13 @@ FULL SCREEN
 | `smsEnabled`           | SMS thông báo       | Toggle      | Bật/tắt thông báo qua SMS                  |
 | `pushEnabled`          | Push thông báo      | Toggle      | Bật/tắt thông báo đẩy                      |
 
-## 6. Hanh dong
+## §6 Hanh dong
 
 | Nut / Action          | Ket qua                              | Use Case     |
 |-----------------------|--------------------------------------|--------------|
 | **Lưu**               | Lưu cài đặt thông báo                | UC-SET-003   |
 
-## 7. State Machine
+## §7 State Machine
 
 | State       | Trigger                | UI                                   |
 |-------------|------------------------|--------------------------------------|
@@ -75,7 +75,7 @@ FULL SCREEN
 | `SUCCESS`   | Save completed         | Toast success                        |
 | `ERROR`     | Save failed            | Error toast                          |
 
-## 8. I18N Keys
+## §8 I18N Keys
 
 | Key | Vietnamese | English | Notes |
 |-----|------------|---------|-------|
@@ -87,6 +87,6 @@ FULL SCREEN
 
 **Total: 5 keys.**
 
-## 9. Liên kết
+## §9 Liên kết
 
 - **Entity**: NotificationSettings (emailEnabled, smsEnabled, pushEnabled)

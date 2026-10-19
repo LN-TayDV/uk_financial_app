@@ -17,22 +17,22 @@
 
 ---
 
-## 1. Mục đích
+## §1 Mục đích
 
 Cấu hình bảo mật hệ thống: xác thực hai yếu tố (2FA), thời gian chờ phiên, hạn sử dụng mật khẩu.
 
-## 2. User story
+## §2 User story
 
 > Là **QTV**, tôi muốn **cấu hình các chính sách bảo mật**, để **bảo vệ dữ liệu tài chính và truy cập hệ thống**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ              | Điều kiện         | Đến tiếp           |
 |-----------------|-------------------|---------------------|
 | Menu            | "Hệ thống → Cài đặt → Bảo mật" | SET-004A |
 | Deep-link       | `/view/set/004/a` | SET-004A            |
 
-## 4. Bố cục (wire)
+## §4 Bố cục (wire)
 
 **Pattern:** FB-15 Configuration Workspace (security form).
 
@@ -51,7 +51,7 @@ FULL SCREEN
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 5. Truong & control
+## §5 Trường & control
 
 | Mã                     | Label VN            | Kieu        | Nguồn / Ghi chú                          |
 |------------------------|---------------------|-------------|--------------------------------------------|
@@ -59,13 +59,13 @@ FULL SCREEN
 | `sessionTimeout`       | Thời gian chờ phiên | Number      | Số phút                                    |
 | `passwordExpiry`       | Hạn sử dụng mật khẩu| Number      | Số ngày                                    |
 
-## 6. Hanh dong
+## §6 Hanh dong
 
 | Nut / Action          | Ket qua                              | Use Case     |
 |-----------------------|--------------------------------------|--------------|
 | **Lưu**               | Lưu cấu hình bảo mật                 | UC-SET-004   |
 
-## 7. State Machine
+## §7 State Machine
 
 | State       | Trigger                | UI                                   |
 |-------------|------------------------|--------------------------------------|
@@ -75,7 +75,7 @@ FULL SCREEN
 | `SUCCESS`   | Save completed         | Toast success                        |
 | `ERROR`     | Save failed            | Error toast                          |
 
-## 8. I18N Keys
+## §8 I18N Keys
 
 | Key | Vietnamese | English | Notes |
 |-----|------------|---------|-------|
@@ -87,6 +87,6 @@ FULL SCREEN
 
 **Total: 5 keys.**
 
-## 9. Liên kết
+## §9 Liên kết
 
 - **Entity**: SecuritySettings (twoFactorEnabled, sessionTimeout, passwordExpiry)

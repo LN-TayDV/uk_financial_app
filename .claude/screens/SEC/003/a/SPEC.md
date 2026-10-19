@@ -13,15 +13,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Quản lý danh sách theo dõi chứng khoán yêu thích — tạo/xóa/đổi tên watchlist, thêm/bớt chứng khoán, theo dõi giá realtime (BC-6) cho từng mục trong watchlist.
 
-## 2. User story
+## §2 User story
 
 > Là **nhà đầu tư**, tôi muốn **xem và quản lý watchlist**, để **theo dõi các chứng khoán quan tâm**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ | Điều kiện | Đến tiếp |
 |-----|-----------|-----------|
@@ -30,7 +30,7 @@ Quản lý danh sách theo dõi chứng khoán yêu thích — tạo/xóa/đổi
 | SEC-002 | Click ★ | SEC-003 |
 | Deep-link | `goToScreen('sec-003')` / `/watchlists` | SEC-003 |
 
-## 4. Bố cục (wireframe — SDL-A rút gọn / T2: List Table with Tabs)
+## §4 Bố cục (wireframe — SDL-A rút gọn / T2: List Table with Tabs)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-A rút gọn / T2 — List Table with Tabs** (domain §6.1: PATTERN-004 Dashboard + Tabs; anchor: watchlistTable; density D2). Phù hợp vì task = quản lý nhiều watchlist (tabs) + bảng danh sách securities, có CRUD commands, không có form inline trên main area.
 
@@ -172,7 +172,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 
 
 
-## 5. Trường & control
+## §5 Trường & control
 
 | Mã | Nhãn VN | Kiểu | Rule | Nguồn / Domain |
 |---------------------|-------------|----------|:--:|-------------------------|
@@ -194,7 +194,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | `renameAction` | Đổi tên | Tab context | BR-SEC003A-02 | `Watchlist.rename` |
 | `maxCapacityWarning` | Giới hạn 50 | Warning | BR-SEC003A-03 | Max 50 securities/watchlist |
 
-## 6. Hành động
+## §6 Hành động
 
 | Nút | Kết quả | Quyền | Use Case | Domain Event |
 |-------------------|----------------------------------|-------|------------|-------------------------------|
@@ -206,7 +206,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | **Tab switch** | Đổi watchlist hiện tại | View | UC-SEC003A-002 | — |
 | **Click symbol** | Navigate SEC-002 | View | — | — |
 
-## 7. API / dữ liệu
+## §7 API / dữ liệu
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
 ### 7.1 Request DTO
@@ -254,7 +254,7 @@ interface RenameWatchlistDTO { name: string; }   // BR-SEC003A-02
 interface AddSecurityDTO { securityId: string; } // BR-SEC003A-03 (max 50), BR-SEC003A-04 (no dup)
 ```
 
-## 8. Empty / Error / Loading
+## §8 Empty / Error / Loading
 
 | State | Copy | Domain Meaning |
 |---------------|--------------------------------------|----------------------|
@@ -265,7 +265,7 @@ interface AddSecurityDTO { securityId: string; } // BR-SEC003A-03 (max 50), BR-S
 | Lỗi | "Đã xảy ra lỗi. [Thử lại]" | ERROR |
 | Loading | Skeleton table + tabs | LOADING |
 
-## 9. State Machine
+## §9 State Machine
 
 > Canonical: `./domain/design.md` §7 Domain State (7 states — SPEC matches exactly).
 
@@ -289,7 +289,7 @@ LOADED ──(click Thêm)──► ADDING ──(add/cancel)──► LOADED
 
 ---
 
-## 10. §36A — Domain Traceability
+## §10 §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (23 items).
@@ -327,7 +327,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 23 items. Target: >= 10. Status: PASS.**
 
-## 11. §36B — Canonical Checklist
+## §11 §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -350,7 +350,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 12. §36D — Damodaran BC Mapping
+## §12 §36D — Damodaran BC Mapping
 
 > Mỗi mapping phải có 3+ nguồn (academic paper, Excel template như Damodaran, user interview, industry standard).
 
@@ -368,7 +368,12 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SEC003_1": "title"
+```
+
 
 > SPEC là SoT cho i18n của màn này (chưa có `i18n/` folder — sẽ sinh khi code step-5). Domain §6.3 canonical key namespace: `SEC.watchlist.*`.
 
@@ -438,7 +443,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 14. Liên kết
+## §14 Liên kết
 
 - Search: [SEC-001a — Tìm kiếm chứng khoán](../001/a/SPEC.md) (★ toggle nguồn)
 - Detail: [SEC-002a — Chi tiết chứng khoán](../002/a/SPEC.md) (click symbol → navigate)

@@ -196,19 +196,19 @@ FULL SCREEN (SDL-A / T1 / D1 — Detail density | FB-02 Master-Detail)
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| backBtn | click | navigate | — | → ACC-001a | ACC002A_12 |
-| depositBtn | click | open modal | — | → ACC-002b | ACC002A_13 |
-| withdrawBtn | click | open modal | — | → ACC-002c | ACC002A_14 |
-| refreshBtn | click | re-fetch | GET /api/accounts/:id + transactions | LOADING → LOADED | ACC002A_15 |
-| exportBtn | click | open export | — | → export modal | ACC002A_16 |
-| tabs | click | switch tab | — | LOADED (tab changed) | ACC002A_7/8/9/10 |
+| backBtn | click | navigate | — | → ACC-001a | ACC002_12 |
+| depositBtn | click | open modal | — | → ACC-002b | ACC002_13 |
+| withdrawBtn | click | open modal | — | → ACC-002c | ACC002_14 |
+| refreshBtn | click | re-fetch | GET /api/accounts/:id + transactions | LOADING → LOADED | ACC002_15 |
+| exportBtn | click | open export | — | → export modal | ACC002_16 |
+| tabs | click | switch tab | — | LOADED (tab changed) | ACC002_7/8/9/10 |
 | periodFilter | change | re-fetch | GET /api/accounts/:id/transactions?period= | LOADING → LOADED | — |
 | typeFilter | change | re-fetch | GET /api/accounts/:id/transactions?type= | LOADING → LOADED | — |
 | statusFilter | change | re-fetch | GET /api/accounts/:id/transactions?status= | LOADING → LOADED | — |
 | searchBox | input | debounce search | GET /api/accounts/:id/transactions?reference= | LOADING → LOADED | — |
-| filterApplyBtn | click | re-fetch filtered | GET /api/accounts/:id/transactions?filters= | LOADING → LOADED | ACC002A_18 |
-| filterClearBtn | click | clear + re-fetch | GET /api/accounts/:id/transactions | LOADING → LOADED | ACC002A_19 |
-| txnTableRow | click | open detail | — | → ACC-102 | ACC002A_20 |
+| filterApplyBtn | click | re-fetch filtered | GET /api/accounts/:id/transactions?filters= | LOADING → LOADED | ACC002_18 |
+| filterClearBtn | click | clear + re-fetch | GET /api/accounts/:id/transactions | LOADING → LOADED | ACC002_19 |
+| txnTableRow | click | open detail | — | → ACC-102 | ACC002_20 |
 | pagination | click | load page | GET /api/accounts/:id/transactions?page= | LOADING → LOADED | — |
 | pageSizeSelector | change | reload | GET /api/accounts/:id/transactions?pageSize= | LOADING → LOADED | — |
 
@@ -281,18 +281,18 @@ Không có exception — pattern SDL-A/T1 chuẩn.
 
 | Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
 |-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| navBack | Quay lại | NAV | Click | UC-ACC-002 | — | — | Navigate to ACC-001a | ACC-001a loaded | — | LOADED | ACC002A_12 |
-| deposit | Nạp tiền | PRI | Click | UC-ACC-002b | — | Edit permission | Open ACC-002b modal | Modal opened | Forbidden | LOADED | ACC002A_13 |
-| withdraw | Rút tiền | PRI | Click | UC-ACC-002c | — | Edit permission | Open ACC-002c modal | Modal opened | Forbidden | LOADED | ACC002A_14 |
-| refresh | Làm mới | SEC | Click | UC-ACC-002 | — | — | Re-fetch account + transactions | Data refreshed | Error banner | LOADING→LOADED | ACC002A_15 |
-| export | Xuất Excel | PRI | Click | UC-ACC-003 | — | Permission: View | Open export modal | Modal opened | — | LOADED | ACC002A_16 |
-| tabSwitch | {Tab label} | NAV | Click | UC-ACC-002 | tabId | — | Switch tab content | Tab filtered | — | LOADED | ACC002A_7/8/9/10 |
-| filterApply | Áp dụng | PRI | Click | UC-ACC-002 | Filter DTO | At least one filter | Re-query with filters | Table filtered | Validation error | LOADING→LOADED | ACC002A_18 |
-| filterClear | Xóa | SEC | Click | UC-ACC-002 | — | Any filter active | Clear all filters | Filters cleared | — | LOADED | ACC002A_19 |
-| rowClick | Xem chi tiết | NAV | Row click | UC-ACC-102 | transactionId | Row selected | Open ACC-102 | Detail loaded | Not found | LOADED | ACC002A_20 |
+| navBack | Quay lại | NAV | Click | UC-ACC-002 | — | — | Navigate to ACC-001a | ACC-001a loaded | — | LOADED | ACC002_12 |
+| deposit | Nạp tiền | PRI | Click | UC-ACC-002b | — | Edit permission | Open ACC-002b modal | Modal opened | Forbidden | LOADED | ACC002_13 |
+| withdraw | Rút tiền | PRI | Click | UC-ACC-002c | — | Edit permission | Open ACC-002c modal | Modal opened | Forbidden | LOADED | ACC002_14 |
+| refresh | Làm mới | SEC | Click | UC-ACC-002 | — | — | Re-fetch account + transactions | Data refreshed | Error banner | LOADING→LOADED | ACC002_15 |
+| export | Xuất Excel | PRI | Click | UC-ACC-003 | — | Permission: View | Open export modal | Modal opened | — | LOADED | ACC002_16 |
+| tabSwitch | {Tab label} | NAV | Click | UC-ACC-002 | tabId | — | Switch tab content | Tab filtered | — | LOADED | ACC002_7/8/9/10 |
+| filterApply | Áp dụng | PRI | Click | UC-ACC-002 | Filter DTO | At least one filter | Re-query with filters | Table filtered | Validation error | LOADING→LOADED | ACC002_18 |
+| filterClear | Xóa | SEC | Click | UC-ACC-002 | — | Any filter active | Clear all filters | Filters cleared | — | LOADED | ACC002_19 |
+| rowClick | Xem chi tiết | NAV | Row click | UC-ACC-102 | transactionId | Row selected | Open ACC-102 | Detail loaded | Not found | LOADED | ACC002_20 |
 | paginate | Trang {n} | NAV | Page click | UC-ACC-002 | pageNum | Valid page | Load page data | Page loaded | — | LOADING→LOADED | — |
 | pageSizeChange | Kích thước {n} | NAV | Select change | UC-ACC-002 | pageSize | Valid size | Reload with new page size | Table reloaded | — | LOADING→LOADED | — |
-| retry | Thử lại | SEC | Click | UC-ACC-002 | — | ERROR state | Re-fetch data | Data loaded | Error persists | LOADING | ACC002A_27 |
+| retry | Thử lại | SEC | Click | UC-ACC-002 | — | ERROR state | Re-fetch data | Data loaded | Error persists | LOADING | ACC002_27 |
 
 ---
 
@@ -384,10 +384,10 @@ interface WithdrawResponseVO {
 
 | State | Trigger | UI Copy (VN) | Action |
 |-------|---------|--------------|--------|
-| LOADING | Initial mount / tab switch / filter / refresh | "Đang tải..." (ACC002A_25) | Skeleton balance card + table rows |
+| LOADING | Initial mount / tab switch / filter / refresh | "Đang tải..." (ACC002_25) | Skeleton balance card + table rows |
 | LOADED | Data received | — | Full render: balance card + table |
-| EMPTY | Loaded but no transactions | "Chưa có giao dịch nào" (ACC002A_24) | Empty state illustration |
-| ERROR | API/network failure | "Đã xảy ra lỗi khi tải dữ liệu" (ACC002A_23) + [Thử lại] (ACC002A_27) | Error banner + retry button |
+| EMPTY | Loaded but no transactions | "Chưa có giao dịch nào" (ACC002_24) | Empty state illustration |
+| ERROR | API/network failure | "Đã xảy ra lỗi khi tải dữ liệu" (ACC002_23) + [Thử lại] (ACC002_27) | Error banner + retry button |
 
 ---
 
@@ -439,7 +439,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 34 items, 
 - [x] TypeScript DTO interfaces present — §7.1–7.3
 - [x] State Machine present (≥3 states) — §9: 5 states (INITIAL/LOADING/LOADED/ERROR/EMPTY)
 - [x] §12 Damodaran / Regulatory BC Mapping — §12: 9 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 29 keys `ACC002A_N` vi/en paired
+- [x] I18N keys ≥15 with screen prefix — §13: 29 keys `ACC002_N` vi/en paired
 - [x] §14 Links (hierarchy + cross-link + context contract) — §14
 - [x] §11 checklist itself present — This section
 
@@ -469,62 +469,62 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 34 items, 
 
 ```json
 {
-  "ACC002A_1": "Chi tiết tài khoản",
-  "ACC002A_2": "Tiền khả dụng",
-  "ACC002A_3": "Tiền đang xử lý",
-  "ACC002A_4": "Tổng số dư",
-  "ACC002A_5": "Số tài khoản",
-  "ACC002A_6": "Ngân hàng",
-  "ACC002A_7": "Tất cả",
-  "ACC002A_8": "Nạp tiền",
-  "ACC002A_9": "Rút tiền",
-  "ACC002A_10": "Lịch sử",
-  "ACC002A_11": "Quay lại",
-  "ACC002A_12": "Quay lại",
-  "ACC002A_13": "Nạp tiền",
-  "ACC002A_14": "Rút tiền",
-  "ACC002A_15": "Làm mới",
-  "ACC002A_16": "Xuất",
-  "ACC002A_17": "Ngày",
-  "ACC002A_18": "Loại",
-  "ACC002A_19": "Trạng thái",
-  "ACC002A_20": "Xem chi tiết",
-  "ACC002A_21": "Tiền vào",
-  "ACC002A_22": "Tiền ra",
-  "ACC002A_23": "Số dư sau",
-  "ACC002A_24": "Chưa có giao dịch nào",
-  "ACC002A_25": "Đang tải...",
-  "ACC002A_26": "Đã xảy ra lỗi khi tải dữ liệu",
-  "ACC002A_27": "Thử lại",
-  "ACC002A_28": "Áp dụng",
-  "ACC002A_29": "Xóa lọc",
-  "ACC002A_30": "Tìm kiếm",
-  "ACC002A_31": "Kỳ báo cáo",
-  "ACC002A_32": "Hạn mức nạp/ngày",
-  "ACC002A_33": "Hạn mức rút/ngày",
-  "ACC002A_34": "Đối tượng",
-  "ACC002A_35": "Mô tả",
-  "ACC002A_36": "Hoàn thành",
-  "ACC002A_37": "Đang xử lý",
-  "ACC002A_38": "Thất bại",
-  "ACC002A_39": "Tổng cộng",
-  "ACC002A_40": "Chuyển sang tab Nạp tiền hoặc Rút tiền để lọc theo loại",
-  "ACC002A_ARIA_APP": "Màn hình ACC-002a — Chi tiết tài khoản",
-  "ACC002A_ARIA_BREADCRUMB": "Điều hướng",
-  "ACC002A_ARIA_BALANCE": "Tổng quan số dư",
-  "ACC002A_ARIA_TABLE": "Bảng giao dịch tài khoản",
-  "ACC002A_ARIA_FILTERS": "Bộ lọc giao dịch",
-  "ACC002A_ARIA_TABLIST": "Chế độ xem giao dịch",
-  "ACC002A_ARIA_PAGINATION": "Phân trang",
-  "ACC002A_ARIA_DEPOSIT": "Nạp tiền vào tài khoản",
-  "ACC002A_ARIA_WITHDRAW": "Rút tiền khỏi tài khoản",
-  "ACC002A_ARIA_REFRESH": "Làm mới dữ liệu",
-  "ACC002A_ARIA_EXPORT": "Xuất báo cáo giao dịch",
-  "ACC002A_ARIA_BACK": "Quay lại danh sách tài khoản"
+  "ACC002_1": "Chi tiết tài khoản",
+  "ACC002_2": "Tiền khả dụng",
+  "ACC002_3": "Tiền đang xử lý",
+  "ACC002_4": "Tổng số dư",
+  "ACC002_5": "Số tài khoản",
+  "ACC002_6": "Ngân hàng",
+  "ACC002_7": "Tất cả",
+  "ACC002_8": "Nạp tiền",
+  "ACC002_9": "Rút tiền",
+  "ACC002_10": "Lịch sử",
+  "ACC002_11": "Quay lại",
+  "ACC002_12": "Quay lại",
+  "ACC002_13": "Nạp tiền",
+  "ACC002_14": "Rút tiền",
+  "ACC002_15": "Làm mới",
+  "ACC002_16": "Xuất",
+  "ACC002_17": "Ngày",
+  "ACC002_18": "Loại",
+  "ACC002_19": "Trạng thái",
+  "ACC002_20": "Xem chi tiết",
+  "ACC002_21": "Tiền vào",
+  "ACC002_22": "Tiền ra",
+  "ACC002_23": "Số dư sau",
+  "ACC002_24": "Chưa có giao dịch nào",
+  "ACC002_25": "Đang tải...",
+  "ACC002_26": "Đã xảy ra lỗi khi tải dữ liệu",
+  "ACC002_27": "Thử lại",
+  "ACC002_28": "Áp dụng",
+  "ACC002_29": "Xóa lọc",
+  "ACC002_30": "Tìm kiếm",
+  "ACC002_31": "Kỳ báo cáo",
+  "ACC002_32": "Hạn mức nạp/ngày",
+  "ACC002_33": "Hạn mức rút/ngày",
+  "ACC002_34": "Đối tượng",
+  "ACC002_35": "Mô tả",
+  "ACC002_36": "Hoàn thành",
+  "ACC002_37": "Đang xử lý",
+  "ACC002_38": "Thất bại",
+  "ACC002_39": "Tổng cộng",
+  "ACC002_40": "Chuyển sang tab Nạp tiền hoặc Rút tiền để lọc theo loại",
+  "ACC002_ARIA_APP": "Màn hình ACC-002a — Chi tiết tài khoản",
+  "ACC002_ARIA_BREADCRUMB": "Điều hướng",
+  "ACC002_ARIA_BALANCE": "Tổng quan số dư",
+  "ACC002_ARIA_TABLE": "Bảng giao dịch tài khoản",
+  "ACC002_ARIA_FILTERS": "Bộ lọc giao dịch",
+  "ACC002_ARIA_TABLIST": "Chế độ xem giao dịch",
+  "ACC002_ARIA_PAGINATION": "Phân trang",
+  "ACC002_ARIA_DEPOSIT": "Nạp tiền vào tài khoản",
+  "ACC002_ARIA_WITHDRAW": "Rút tiền khỏi tài khoản",
+  "ACC002_ARIA_REFRESH": "Làm mới dữ liệu",
+  "ACC002_ARIA_EXPORT": "Xuất báo cáo giao dịch",
+  "ACC002_ARIA_BACK": "Quay lại danh sách tài khoản"
 }
 ```
 
-**§13 total: 40 keys — 39 numeric `ACC002A_N` + 1 ARIA block. Format: `ACC002A_{N}` singleton prefix. vi/en parity: OK. Status: PASS.**
+**§13 total: 40 keys — 39 numeric `ACC002_N` + 1 ARIA block. Format: `ACC002_{N}` singleton prefix. vi/en parity: OK. Status: PASS.**
 
 ---
 

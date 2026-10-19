@@ -13,15 +13,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Thông tin pháp lý doanh nghiệp (theo TT 99/2025/TT-BTC Điều 4) + chọn thông tư BCTC để interpret import BCTC — singleton config, không wizard kế toán.
 
-## 2. User story
+## §2 User story
 
 > Là **KTT**, tôi muốn **nhập thông tin DN và chọn TT 99/2025**, để **import BCTC map đúng dòng và header PDF đúng pháp lý**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ | Điều kiện | Đến tiếp |
 |-----|-----------|-----------|
@@ -29,7 +29,7 @@ Thông tin pháp lý doanh nghiệp (theo TT 99/2025/TT-BTC Điều 4) + chọn 
 | Triển khai | Bước 2 sau setup | SYS-101 |
 | Deep-link | `goToScreen('sys-101')` / `?section=accounting` | SYS-101 (prefill tab) |
 
-## 4. Bố cục (wireframe — SDL-G: Form with Sections)
+## §4 Bố cục (wireframe — SDL-G: Form with Sections)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G — Form with Sections** (domain §6.1: PATTERN-006; anchor: companyForm; density D2). Phù hợp vì task = singleton config form 3 sections, không có table list, không có master-detail.
 
@@ -182,7 +182,7 @@ SAVED: "Đã lưu thông tin doanh nghiệp."
 
 
 
-## 5. Trường & control
+## §5 Trường & control
 
 | Mã | Nhãn VN | Kiểu | Rule | Validation | DTO Field |
 |---------------------------|------------------|----------|:--:|--------------------------------------|----------------------------------------------|
@@ -224,7 +224,7 @@ SAVED: "Đã lưu thông tin doanh nghiệp."
 | `TT_200_2014` | TT 200/2014/TT-BTC | DN đại chúng trước 2025 |
 | `TT_133_2016` | TT 133/2016/TT-BTC | DN nhỏ, siêu nhỏ |
 
-## 6. Hành động
+## §6 Hành động
 
 | Nút | Kết quả | Quyền | Use Case | Domain Event |
 |------------------|----------------------------------|-------|--------------|-------------------|
@@ -232,7 +232,7 @@ SAVED: "Đã lưu thông tin doanh nghiệp."
 | **Đổi thông tư (trong Lưu)** | Modal xác nhận → remap BCTC dong | QTV, KTT | UC-SYS101-003 | `AccountingRegimeMigrated` |
 | **Hủy bỏ** | Discard changes (confirm unsaved) | QTV | — | — |
 
-## 7. API / dữ liệu
+## §7 API / dữ liệu
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
 ### 7.1 Request DTO
@@ -296,7 +296,7 @@ type CheDoKeToan = 'TT_99_2025' | 'TT_200_2014' | 'TT_133_2016';
 interface AddressVO { street: string; district: string; city: string; country: string; }
 ```
 
-## 8. Empty / Error / Stale
+## §8 Empty / Error / Stale
 
 | State | Copy | Domain Meaning |
 |---------------|--------------------------------------|----------------------|
@@ -314,7 +314,7 @@ interface AddressVO { street: string; district: string; city: string; country: s
 | Loading | "Đang tải thông tin doanh nghiệp..." | LOADING |
 | Saved | "Đã lưu thông tin doanh nghiệp." | SAVED |
 
-## 9. State Machine
+## §9 State Machine
 
 > Canonical: `./domain/design.md` §7 Domain State (8 states).
 
@@ -340,7 +340,7 @@ SAVING / MIGRATING ──(API fail)──► ERROR
 
 ---
 
-## 10. §36A — Domain Traceability
+## §10 §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (22 items).
@@ -377,7 +377,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 22 items. Target: >= 10. Status: PASS.**
 
-## 11. §36B — Canonical Checklist
+## §11 §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -400,7 +400,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 12. §36D — Damodaran BC Mapping
+## §12 §36D — Damodaran BC Mapping
 
 > Domain §1: **Damodaran BC: None (pure data governance)** — ngoại trừ ThangBatDau → BC-3 (period spine). Mappings là regulatory (TT-BTC) + internal policy, mỗi row trace về real §36A item.
 
@@ -418,7 +418,12 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SYS101_1": "title"
+```
+
 
 > **SoT:** `./i18n/vi.json` + `./i18n/en.json` (actual — 91 keys each, parity confirmed). Domain §6.3 canonical namespace: `SYS.company.*`.
 
@@ -525,7 +530,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của SYS-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `SYS101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-## 14. Liên kết
+## §14 Liên kết
 
 - Menu: Cài đặt → Doanh nghiệp & BCTC (không có hub SPEC trong repo)
 - Domain: [./domain/design.md](./domain/design.md) (canonical §6.1: 22 items, §7: 8 states, §8: CompanySettingsService UC-SYS101-001..003, §10: ALGO index ALGO-SYS101-001..003)

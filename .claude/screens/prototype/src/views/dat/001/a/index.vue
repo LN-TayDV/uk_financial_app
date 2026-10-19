@@ -1,217 +1,349 @@
 <template>
     <screen-template :title="t('DAT001_3')" screen-id="DAT001A">
-        <template #actions>
-            <button class="btn btn--outline" @click="downloadTemplate()">{{ t('DAT001_14') }}</button>
-            <button class="btn btn--primary" @click="publishDraft()">{{ t('DAT001_12') }}</button>
-        </template>
-
         <div class="dat001">
-            <!-- KPI Strip -->
-            <div class="kpi-strip">
-                <div class="kpi-card">
-                    <div class="kpi-card__label">{{ t('DAT001_1') }}</div>
-                    <div class="kpi-card__value">{{ periods.filter(p => p.isCurrent)[0]?.label }}</div>
+            <!-- Toast -->
+            <div v-if="showToast" :class="'toast--' + toastType" class="toast">{{ toastMessage }}</div>
+
+            <!-- ===== Z-CMD: Kỳ / Dải + TT133 + CERT + Tabs + Actions ===== -->
+            <header class="z-cmd">
+                <div class="period-group">
+                    <label class="period-label">{{ t('DAT001_1') }}</label>
+                    <select v-model="selectedPeriod.id" class="period-select" @change="onPeriodChange">
+                        <option v-for="p in periods" :key="p.id" :value="p.id">
+                            {{ p.label }}<span v-if="p.isCurrent"> · {{ t('DAT001_18') }}</span>
+                        </option>
+                    </select>
+                    <span class="period-range">{{ t('DAT001_2') }}</span>
                 </div>
-                <div class="kpi-card">
-                    <div class="kpi-card__label">{{ t('DAT001_4') }}</div>
-                    <div class="kpi-card__value kpi-card__value--success">{{ selectedPeriod.coverage }}%</div>
+
+                <div class="std-cert">
+                    <span class="std-label">TT133</span>
+                    <span class="cert-badge" :class="certClass">{{ getCertLabel(certificationStatus) }}</span>
                 </div>
-                <div class="kpi-card">
-                    <div class="kpi-card__label">{{ t('DAT001_5') }}</div>
-                    <div :class="selectedPeriod.todoItems > 0 ? 'kpi-card__value--danger' : 'kpi-card__value--success'"
-                         class="kpi-card__value">
-                        {{ selectedPeriod.todoItems }}
+
+                <div class="tab-strip">
+                    <button
+                        class="tab"
+                        :class="{ 'tab--active': activeTab === 'current' }"
+                        @click="setTab('current')"
+                    >
+                        {{ t('DAT001_18') }}
+                    </button>
+                    <button
+                        class="tab"
+                        :class="{ 'tab--active': activeTab === 'history' }"
+                        @click="setTab('history')"
+                    >
+                        {{ t('DAT001_8') }}
+                    </button>
+                </div>
+
+                <div class="cmd-actions">
+                    <button class="cmd-btn" @click="goToBCTC">{{ t('DAT001_3').split('×')[0].trim() }}</button>
+                    <button class="cmd-btn" @click="goToNH">NH</button>
+                    <button class="cmd-btn" @click="goToARAP">AR/AP</button>
+                    <button class="cmd-btn" @click="goToDrivers">Drivers</button>
+                    <button class="cmd-btn cmd-btn--primary" @click="loadHistory">{{ t('DAT001_11') }}</button>
+                    <button class="cmd-btn cmd-btn--primary" @click="certifyPeriod">{{ t('DAT001_13') }}</button>
+                    <button class="cmd-btn cmd-btn--outline" @click="downloadTemplate">{{ t('DAT001_14') }}</button>
+                </div>
+            </header>
+
+            <!-- ===== Z-SUB: KPI strip ===== -->
+            <section class="z-sub">
+                <div class="kpi-strip">
+                    <div class="kpi-card">
+                        <div class="kpi-card__label">Sẵn sàng</div>
+                        <div class="kpi-card__value">{{ overallReadyPct }}%</div>
+                        <div class="kpi-card__sub">{{ selectedPeriod.coverage }} / 8 pack Đủ</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card__label">Lịch sử BCTC</div>
+                        <div class="kpi-card__value">18/20</div>
+                        <div class="kpi-card__sub">quý</div>
+                    </div>
+                    <div class="kpi-card kpi-card--alert">
+                        <div class="kpi-card__label">Lỗ kỳ</div>
+                        <div class="kpi-card__value kpi-card__value--danger">2</div>
+                        <div class="kpi-card__sub">kỳ thiếu</div>
                     </div>
                 </div>
-                <div class="kpi-card">
-                    <div class="kpi-card__label">{{ t('DAT001_6') }}</div>
-                    <div class="kpi-card__value">
-                        {{ selectedPeriod.isDraft ? t('DAT001_6').split(' / ')[0] : t('DAT001_6').split(' / ')[1] }}
-                    </div>
-                </div>
+            </section>
+
+            <!-- ===== States ===== -->
+            <div v-if="screenState === 'LOADING'" class="state-loading">
+                <div class="loading-spinner"></div>
+                <span>{{ t('DAT001_16') }}</span>
+            </div>
+            <div v-if="screenState === 'ERROR'" class="state-error">
+                {{ errorMessage || t('DAT001_16') }}
+                <button class="cmd-btn cmd-btn--outline" @click="loadData">Thử lại</button>
+            </div>
+            <div v-if="screenState === 'MISSING_PERIOD'" class="state-missing">
+                <span class="missing-icon">⚠</span>
+                <span>Thiếu ≥1 kỳ trong dải — <a @click="goToHistoryImport" class="missing-link">nạp lịch sử (DATA-06)</a></span>
             </div>
 
-            <!-- Period Selector -->
-            <div class="period-selector">
-                <button
-                    v-for="period in periods"
-                    :key="period.id"
-                    :class="{ active: selectedPeriod.id === period.id, 'is-current': period.isCurrent }"
-                    class="period-chip"
-                    @click="selectPeriod(period)"
-                >
-                    {{ period.label }}
-                    <span v-if="period.isCurrent"> ({{ t('DAT001_18') }})</span>
-                </button>
-            </div>
+            <!-- ===== Z-WORK ===== -->
+            <section v-if="screenState === 'LOADED' || screenState === 'HISTORY'" class="z-work">
 
-            <!-- Tabs -->
-            <div class="tabs">
-                <button :class="{ active: activeTab === 'matrix' }" class="tab" @click="setTab('matrix')">
-                    {{ t('DAT001_3') }}
-                </button>
-                <button :class="{ active: activeTab === 'history' }" class="tab" @click="setTab('history')">
-                    {{ t('DAT001_8') }}
-                </button>
-            </div>
-
-            <!-- Loading State -->
-            <div v-if="loading" class="loading-state">
-                {{ t('DAT001_16') }}
-            </div>
-
-            <!-- Matrix Tab -->
-            <div v-else-if="activeTab === 'matrix'" class="card">
-                <div class="card__header">
-                    <h2 class="card__title">{{ t('DAT001_3') }} — {{ selectedPeriod.label }}</h2>
-                    <button class="btn btn--outline" @click="refreshMatrix()">{{ t('DAT001_9') }}</button>
-                </div>
-                <div class="card__body">
-                    <table class="matrix-table">
-                        <thead>
-                        <tr>
-                            <th>{{ t('DAT001_3').split('×')[0] }}</th>
-                            <th v-for="source in sources" :key="source.id" class="source-name">{{ source.name }}</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr v-for="row in matrixRows" :key="row.packId">
-                            <td class="pack-name">{{ row.packName }}</td>
-                            <td v-for="cell in row.cells" :key="cell.sourceId">
-                                    <span
-                                        :class="'matrix-cell--' + cell.status"
-                                        :title="getStatusLabel(cell.status) + ': ' + cell.coveragePct + '%'"
-                                        class="matrix-cell"
-                                    >
-                                        {{ cell.coveragePct }}%
-                                    </span>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- History Tab -->
-            <div v-else-if="activeTab === 'history'" class="card">
-                <div class="card__header">
-                    <h2 class="card__title">{{ t('DAT001_8') }}</h2>
-                    <button class="btn btn--outline" @click="loadHistory()">{{ t('DAT001_11') }}</button>
-                </div>
-                <div class="card__body">
-                    <div class="history-list">
-                        <div v-for="(item, idx) in historyItems" :key="idx" class="history-item">
-                            <div>
-                                <div class="history-item__date">{{ item.date }}</div>
-                                <div class="history-item__action">{{ item.action }}</div>
+                <!-- Tab: Kỳ hiện tại (Ma trận) -->
+                <div v-if="activeTab === 'current'" class="work-pane">
+                    <div class="work-split">
+                        <!-- Left: Ma trận Pack × Nguồn -->
+                        <div class="matrix-pane">
+                            <div class="pane-header">
+                                <h3 class="pane-title">{{ t('DAT001_3') }} — {{ selectedPeriod.label }}</h3>
+                                <button class="pane-btn" @click="refreshMatrix">{{ t('DAT001_9') }}</button>
                             </div>
-                            <span :class="'badge--' + item.status" class="badge">{{ item.status }}</span>
+                            <div class="pane-body">
+                                <table class="matrix-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="pack-col">Pack</th>
+                                            <th v-for="src in sources" :key="src.id" class="source-col">{{ src.name }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="row in matrixRows" :key="row.packId" class="matrix-row">
+                                            <td class="pack-cell">
+                                                <span class="pack-name">{{ row.packName }}</span>
+                                                <span class="pack-status" :class="packStatusClass(row.overallStatus)">
+                                                    {{ getPackStatusLabel(row.overallStatus) }}
+                                                </span>
+                                            </td>
+                                            <td
+                                                v-for="cell in row.cells"
+                                                :key="cell.sourceId"
+                                                class="cell"
+                                                @click="cell.deepLink ? openSource(cell.deepLink) : null"
+                                                :class="[ 'cell--' + cell.status.toLowerCase(), cell.deepLink ? 'cell--clickable' : '' ]"
+                                            >
+                                                <span class="cell-badge">{{ cell.coveragePct }}%</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="cell-legend">
+                                    <span class="legend-item"><span class="legend-dot legend--ok"></span> Đủ</span>
+                                    <span class="legend-item"><span class="legend-dot legend--stale"></span> Lỗi thời</span>
+                                    <span class="legend-item"><span class="legend-dot legend--missing"></span> Thiếu</span>
+                                    <span class="legend-item"><span class="legend-dot legend--error"></span> Lỗi</span>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
 
-            <!-- To-Do Section -->
-            <div v-if="selectedPeriod.todoItems > 0" class="card">
-                <div class="card__header">
-                    <h2 class="card__title">{{ t('DAT001_5') }} ({{ selectedPeriod.todoItems }})</h2>
-                    <button class="btn btn--outline" @click="openSource()">{{ t('DAT001_10') }}</button>
-                </div>
-                <div class="card__body">
-                    <div class="todo-list">
-                        <div v-for="(todo, idx) in todoItems" :key="idx" class="todo-item">
-                            <div class="todo-item__icon"></div>
-                            <div class="todo-item__text">{{ todo }}</div>
+                        <!-- Right: Việc cần làm -->
+                        <div class="todo-pane">
+                            <div class="pane-header">
+                                <h3 class="pane-title">{{ t('DAT001_5') }}</h3>
+                                <button class="pane-btn" @click="goToBCTC">{{ t('DAT001_10') }}</button>
+                            </div>
+                            <div class="pane-body">
+                                <ul class="todo-list">
+                                    <li
+                                        v-for="(todo, idx) in todoItems"
+                                        :key="idx"
+                                        class="todo-item"
+                                        :class="todoItemClass(todo.priority)"
+                                    >
+                                        <span class="todo-priority" :class="todoPriorityClass(todo.priority)"></span>
+                                        <span class="todo-text">{{ todo.action }}</span>
+                                        <a v-if="todo.deepLink" @click="openSource(todo.deepLink)" class="todo-link">→</a>
+                                    </li>
+                                </ul>
+                                <div v-if="todoItems.length === 0" class="empty-todo">
+                                    Không có việc cần làm.
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+
+                <!-- Tab: Lịch sử đa kỳ -->
+                <div v-if="activeTab === 'history'" class="work-pane">
+                    <div class="pane-header">
+                        <h3 class="pane-title">{{ t('DAT001_8') }}</h3>
+                        <button class="pane-btn" @click="loadData">{{ t('DAT001_9') }}</button>
+                    </div>
+                    <div class="pane-body">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Kỳ</th>
+                                    <th class="cell-center">BCTC</th>
+                                    <th class="cell-center">AR/AP</th>
+                                    <th class="cell-center">NH</th>
+                                    <th class="cell-right">% Đủ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="item in historyItems" :key="item.periodId" class="history-row">
+                                    <td>{{ item.periodId }}</td>
+                                    <td class="cell-center"><span :class="boolBadgeClass(item.bctc)">{{ item.bctc ? '✓' : '✗' }}</span></td>
+                                    <td class="cell-center"><span :class="boolBadgeClass(item.arAp)">{{ item.arAp ? '✓' : '✗' }}</span></td>
+                                    <td class="cell-center"><span :class="boolBadgeClass(item.nh)">{{ item.nh ? '✓' : '✗' }}</span></td>
+                                    <td class="cell-right">{{ item.pctReady }}%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div v-if="historyItems.some(h => h.pctReady < 100)" class="missing-banner">
+                            ⚠ Thiếu ≥1 kỳ trong dải — <a @click="goToHistoryImport" class="banner-link">xem chi tiết (DATA-06)</a>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
         </div>
     </screen-template>
-
-    <!-- Data Workspace Quick Links -->
-    <div class="card" style="margin-top: 16px;">
-        <div class="card__header">
-            <h2 class="card__title">{{ t('DAT001_19') || 'Data Workspace' }}</h2>
-        </div>
-        <div class="card__body" style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn btn--outline" @click="goToMetrics()">{{ t('DAT001_20') || 'FKB Metrics' }}</button>
-            <button class="btn btn--outline" @click="goToReference()">{{ t('DAT001_21') || 'FKB Reference' }}</button>
-            <button class="btn btn--outline" @click="goToFormulas()">{{ t('DAT001_22') || 'FKB Formulas' }}</button>
-            <button class="btn btn--outline" @click="goToDataSources()">{{ t('DAT001_23') || 'Data Sources' }}</button>
-            <button class="btn btn--outline" @click="goToDataMapping()">{{ t('DAT001_24') || 'Data Mapping' }}</button>
-            <button class="btn btn--outline" @click="goToStaleData()">{{ t('DAT001_25') || 'Stale Data' }}</button>
-        </div>
-    </div>
-
-    <!-- Multi-period import link -->
-    <div class="card" style="margin-top: 16px;">
-        <div class="card__header">
-            <h2 class="card__title">{{ t('DAT001_26') || 'Historical Data Import' }}</h2>
-        </div>
-        <div class="card__body">
-            <router-link class="btn btn--outline" to="/view/dat/006/a">{{ t('DAT001_27') || 'Open Multi-period Import (DAT-006)' }}</router-link>
-        </div>
-    </div>
-
-    <!-- Quick access to BCTC & History Import -->
-    <div class="card" style="margin-top: 16px;">
-        <div class="card__header"><h2 class="card__title">Data Flows</h2></div>
-        <div class="card__body" style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <router-link class="btn btn--outline" to="/view/dat/002/a">BCTC (DAT-002)</router-link>
-            <button class="btn btn--outline" @click="goToHistoryImport()">Multi-period Import (DAT-006)</button>
-        </div>
-    </div>
-
 </template>
 
 <script lang="ts" setup>
-import {onMounted, ref} from 'vue'
+import { ref } from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import './dat001.style.css'
 import {
     activeTab,
-    downloadTemplate,
-    getStatusLabel,
+    certificationStatus,
+    getCellStatusLabel,
+    getCertLabel,
+    getPackStatusLabel,
+    historyItems,
+    i18n,
     loadData,
     loadHistory,
-    loading,
     matrixRows,
-    openSource,
+    overallReadyPct,
     periods,
-    publishDraft,
     refreshMatrix,
-    selectedPeriod,
+    screenState,
     selectPeriod,
+    selectedPeriod,
     setTab,
+    setError,
+    setMissingPeriod,
     sources,
+    todoItems,
     t,
-    goToMetrics,
-    goToReference,
-    goToFormulas,
-    goToDataSources,
-    goToDataMapping,
-    goToStaleData,
-    goToHistoryImport
 } from './dat001.vm'
 
-// History items (mock)
-onMounted(() => {
-    loadData()
+// Local UI state
+export const showToast = ref(false)
+export const toastMessage = ref('')
+export const toastType = ref<'success' | 'error'>('success')
+
+// Pack status CSS class helper
+const packStatusClass = (status: string) => `pack-status--${status.toLowerCase()}`
+
+// Period change handler — find matching period and select it
+function onPeriodChange(event: Event) {
+    const target = event.target as HTMLSelectElement
+    const p = periods.value.find(period => period.id === target.value)
+    if (p) selectPeriod(p)
+}
+
+// Navigation actions
+function goToBCTC() {
+    showToast('Mở BCTC (DATA-02).', 'success')
+}
+
+function goToNH() {
+    showToast('Mở NH (DATA-03).', 'success')
+}
+
+function goToARAP() {
+    showToast('Mở AR/AP (DATA-04).', 'success')
+}
+
+function goToDrivers() {
+    showToast('Mở Drivers (DATA-05).', 'success')
+}
+
+function goToHistoryImport() {
+    showToast('Mở Nạp lịch sử đa kỳ (DATA-06).', 'success')
+}
+
+function certifyPeriod() {
+    if (certificationStatus.value === 'CERTIFIED') {
+        showToast('Kỳ đã được chốt số.', 'error')
+        return
+    }
+    const hasError = matrixRows.value.some(row => row.overallStatus === 'ERROR')
+    if (hasError) {
+        showToast('Không thể chốt: có ô Lỗi bắt buộc. Vui lòng sửa trước.', 'error')
+        return
+    }
+    import('./dat001.vm').then(vm => {
+        vm.publishDraft()
+        showToast('Đã publish nháp tổng hợp.', 'success')
+    })
+}
+
+function showToast(msg: string, type: 'success' | 'error' = 'success') {
+    toastMessage.value = msg
+    toastType.value = type
+    showToast.value = true
+    setTimeout(() => {
+        showToast.value = false
+    }, 3000)
+}
+
+// Boolean badge class for history table
+function boolBadgeClass(val: boolean): string {
+    return val ? 'bool--ok' : 'bool--missing'
+}
+
+// Todo item priority class
+function todoItemClass(priority: 'HIGH' | 'MEDIUM' | 'LOW'): string {
+    return `todo-item--${priority.toLowerCase()}`
+}
+
+function todoPriorityClass(priority: 'HIGH' | 'MEDIUM' | 'LOW'): string {
+    return `todo-priority--${priority.toLowerCase()}`
+}
+
+// Cert badge class
+function certClass(): string {
+    return certificationStatus.value === 'CERTIFIED' ? 'cert-badge--certified' : 'cert-badge--draft'
+}
+
+// Expose
+defineExpose({
+    activeTab,
+    certificationStatus,
+    overallReadyPct,
+    selectedPeriod,
+    periods,
+    sources,
+    matrixRows,
+    historyItems,
+    todoItems,
+    screenState,
+    loadData,
+    refreshMatrix,
+    loadHistory,
+    setTab,
+    setError,
+    setMissingPeriod,
+    getCellStatusLabel,
+    getPackStatusLabel,
+    getCertLabel,
+    packStatusClass,
+    boolBadgeClass,
+    todoItemClass,
+    todoPriorityClass,
+    certClass,
+    goToBCTC,
+    goToNH,
+    goToARAP,
+    goToDrivers,
+    goToHistoryImport,
+    certifyPeriod,
+    showToast,
+    toastMessage,
+    toastType,
+    t,
 })
-
-const historyItems = ref([
-    {date: '2026-09-19', action: 'Nạp dữ liệu B01-CDKT từ Excel', status: 'complete'},
-    {date: '2026-09-18', action: 'Nạp Bank Feed Vietcombank', status: 'complete'},
-    {date: '2026-09-17', action: 'Chốt số Q1 2026', status: 'complete'},
-    {date: '2026-09-16', action: 'Cảnh báo: B03-LCTT stale', status: 'stale'}
-])
-
-// Todo items (mock)
-const todoItems = ref([
-    'Bổ sung dữ liệu B03-LCTT tháng 6',
-    'Kiểm tra Bank Feed BID',
-    'Cập nhật tỷ giá cuối kỳ'
-])
 </script>
 
 <style scoped src="./dat001.style.css"></style>

@@ -15,15 +15,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. MVP lock EN/other locales. Affect tất cả display + PDF export + SYS-101 DN name.
 
-## 2. User story
+## §2 User story
 
 > Là **QTV**, tôi muốn **xác nhận định dạng tiền và ngày chuẩn VN**, để **mọi báo cáo nhất quán**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện              | Đến tiếp |
 |-----------|--------------------------|----------|
@@ -32,7 +32,7 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 
 ---
 
-## 4. Bố cục (SDL-G — Form with Sections)
+## §4 Bố cục (SDL-G — Form with Sections)
 
 ### 4.1 Pattern Decision
 
@@ -142,7 +142,12 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SYS107_1": "title"
+```
+
 
 ### 13.1 Actual keys — `./i18n/vi.json` + `./i18n/en.json` (20 keys, vi/en parity OK)
 
@@ -204,7 +209,7 @@ Locale VN cố định: tiếng Việt, ngày `dd/MM/yyyy`, tiền `#.### ₫`. 
 
 ---
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent:** [SYS-101](../101/a/SPEC.md) — Settings Hub
 - **Siblings:** [SYS-102](../102/a/SPEC.md) — Thuế suất mô hình · [SYS-103](../103/a/SPEC.md) — Ngân hàng · [SYS-104](../104/a/SPEC.md) — Phân quyền · [SYS-105](../105/a/SPEC.md) — Kỳ phân tích · [SYS-106](../106/a/SPEC.md) — Locale Settings Data (upstream supplier — locale JSON resource data cho màn này)

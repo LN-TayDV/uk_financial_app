@@ -21,15 +21,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng click vào bất kỳ KPI card nào trên màn hình Analytics. Panel hiển thị tên KPI, công thức gốc (từ Formula Catalog), giá trị, khai triển các thành phần đầu vào (Input Breakdown), và từng bước tính toán (Calculation Lineage) để người dùng hiểu KPI được tính từ đâu và bằng cách nào.
 
-## 2. User story
+## §2 User story
 
 > Là **Trưởng phòng Tài chính**, tôi muốn **click vào một KPI bất kỳ trên màn Analytics và nhận được giải thích đầy đủ** (công thức, các thành phần đầu vào, từng bước tính toán), để **xác minh KPI không bị sai sót dữ liệu hoặc công thức và tự tin đưa ra quyết định**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 ### Điều kiện vào
 
@@ -55,7 +55,7 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 
 > **LINK-PENDING**: CFO-001 + CF-001 — không tồn tại SPEC file trong `.claude/screens/` (verified). CFO-001 là runtime `cfo` program (không có docs screen); CF-001 là legacy name (feed CFN-001..004 đã có SPEC). Pending step-2 canonical screen ref.
 
-## 4. Bố cục (wire) — SDL
+## §4 Bố cục (wire) — SDL
 
 > **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: PATTERN-004 Detail + Tabs (domain §6.1 header).
 
@@ -135,7 +135,7 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 - [✓ Da chung thuc] = GOV-001 certified badge
 
 
-## 11. §36B — Canonical Checklist
+## §11 §36B — Canonical Checklist
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
@@ -154,7 +154,7 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 | 13 | §14 Liên kết verified | PASS | Parents ANL-001/002 + HOM-001 verified; drill-down CFN-001..004 + GOV-001 verified; CFO-001/CF-001 LINK-PENDING |
 | 14 | Pattern consistency | PASS | PATTERN-004/S2 per domain §6.1 (old SPEC PATTERN-006/S3 mismatch flagged) |
 
-## 12. §36D — Damodaran BC Mapping
+## §12 §36D — Damodaran BC Mapping
 
 | # | §36A item | Damodaran BC / Source | Mapping |
 |---|---|---|---|
@@ -171,7 +171,7 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 | 11 | loadingState #21 + errorState #22 | — | Async feedback states — LOADING/ERROR |
 | 12 | KPI formula groups (§7.2) | BC-5 ×3 + BC-4 ×4 + BC-6 ×3 + BC-3 ×2 | Profitability (ROE/ROA/NPM) BC-5; Liquidity/Cycle (DSO/DPO/DIO/CCC) BC-4; Solvency/Leverage (ICR/CR/QR) BC-6; Cash Flow (OCF/FCF) BC-3 |
 
-## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (27 keys per file)
+## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (27 keys per file)
 
 | Key | vi | en |
 |---|---|---|
@@ -218,7 +218,7 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của UID-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 liệt kê keys legacy dot. Migration sang registry numeric `{UID001}_{N}` sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent screens** (KPI click triggers — §3):
   - [ANL-001 Portfolio Analytics](../ANL/001/a/SPEC.md) — KPI card click (verified to exist)

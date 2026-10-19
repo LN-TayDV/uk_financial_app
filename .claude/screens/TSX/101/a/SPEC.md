@@ -16,22 +16,22 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack cho workspace TSX-001/TSX-002.
 
-## 2. User story
+## §2 User story
 
 > Là **CFO**, tôi muốn **mở TS Hub với 12 quý và pack Sinh lời sẵn**, để **không phải chọn lại mỗi lần**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ             | Điều kiện | Đến tiếp          |
 |----------------|-----------|-------------------|
 | Settings hub   | Menu "Phân tích đa kỳ → Cài đặt → View & preset" | TSX-101/a |
 | TSX-001/a Lưu view | "Lưu preset" từ workspace | Cập nhật favorite/preset |
 
-## 4. Bố cục (wire) — SDL
+## §4 Bố cục (wire) — SDL
 
 > **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: PATTERN-006 Form with Sections (domain §6.1 header).
 
@@ -96,7 +96,7 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - Mode mo: Dai / Don ky / So sanh 2 ky
 
 
-## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
+## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
 
 | Key | vi | en |
 |---|---|---|
@@ -150,7 +150,7 @@ FULL SCREEN (SDL-A / D2 — Form density)
 | Pack name | name | PresetPackVO.name |
 
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Settings hub menu**: Phân tích đa kỳ → Cài đặt → View & preset (legacy SET-TS-01 → TSX-101 per domain §1 screen mapping)
 - **Upstream**: [TSX-102/a Period Spine & Horizon](../TSX/102/a/SPEC.md) — maxHistoryMonths → horizon validation (domain §9 lineage; BR-TSX101-001/005)

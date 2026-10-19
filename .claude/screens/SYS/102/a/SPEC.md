@@ -15,22 +15,22 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Cài đặt thuế TNDN cho mô hình WACC `(1−T)` và meta VAT tham chiếu. Feed `ThueSuatTNDN` vào WACC calculation và NPV model — **không** build tờ khai thuế.
 
-## 2. User story
+## §2 User story
 
 > Là **KTT**, tôi muốn **đặt thuế suất TNDN 20%**, để **WACC và NPV dùng cùng T với thực tế DN**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ | Điều kiện | Đến tiếp |
 |-----|-----------|-----------|
 | SYS-101 | Menu → Thuế suất | SYS-102 |
 | Deep-link | `goToScreen('sys-102')` / `/settings/tax-model` | SYS-102 |
 
-## 4. Bố cục (wireframe — SDL-G: Form with Sections)
+## §4 Bố cục (wireframe — SDL-G: Form with Sections)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G — Form with Sections** (domain §6.1: PATTERN-006; anchor: taxForm; density D2). Phù hợp vì task = config form 3 fields (1 tính toán + 2 tham chiếu), không có table, không có master-detail.
 
@@ -94,7 +94,7 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - Saved → WACC on CFN-001 recomputed (BR-SYS102-03)
 
 
-## 5. Trường & control
+## §5 Trường & control
 
 | Mã | Nhãn VN | Kiểu | Rule | Validation | DTO Field |
 |---------------------|------------------|----------|:--:|--------------------------------------|----------------------------------------------|
@@ -118,14 +118,14 @@ FULL SCREEN (SDL-A / D2 — Form density)
 | `MONTHLY` | Hàng tháng | Monthly declaration |
 | `QUARTERLY` | Hàng quý | Quarterly declaration |
 
-## 6. Hành động
+## §6 Hành động
 
 | Nút | Kết quả | Quyền | Use Case | Domain Event |
 |---------|----------------------------------|-------|--------------|-------------------|
 | **Lưu** | PUT /settings/sys/tax-model | KTT, QTV | UC-SYS102-002 | `TaxModelSaved` + `TaxRateChanged` (→ WACC recalculated on CFN-001, BR-SYS102-03) |
 | **Hủy** | Discard changes | QTV | — | — |
 
-## 7. API / dữ liệu
+## §7 API / dữ liệu
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
 ### 7.1 Request DTO
@@ -166,7 +166,7 @@ type VatMethod = 'DIRECT' | 'INDIRECT';   // VatMethodVO
 type VatPeriod = 'MONTHLY' | 'QUARTERLY'; // VatPeriodVO
 ```
 
-## 8. Empty / Error / Loading
+## §8 Empty / Error / Loading
 
 | State | Copy | Domain Meaning |
 |---------------|--------------------------------------|----------------------|
@@ -176,7 +176,7 @@ type VatPeriod = 'MONTHLY' | 'QUARTERLY'; // VatPeriodVO
 | Success | "Đã lưu cài đặt thuế" | SAVED (→ WACC recalculated on CFN-001) |
 | Loading | Skeleton form | LOADING |
 
-## 9. State Machine
+## §9 State Machine
 
 > Canonical: `./domain/design.md` §7 Domain State (7 states).
 
@@ -200,7 +200,7 @@ SAVING ──(API fail)──► ERROR
 
 ---
 
-## 10. §36A — Domain Traceability
+## §10 §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (13 items).
@@ -228,7 +228,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 13 items. Target: >= 10. Status: PASS.**
 
-## 11. §36B — Canonical Checklist
+## §11 §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -251,7 +251,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 12. §36D — Damodaran BC Mapping
+## §12 §36D — Damodaran BC Mapping
 
 > Domain §1: **Damodaran BC-12 (Tax / Cost of Capital)**. Mỗi row trace về real §36A item.
 
@@ -268,7 +268,12 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SYS102_1": "title"
+```
+
 
 > **SoT:** `./i18n/vi.json` + `./i18n/en.json` (actual — 20 keys each). Domain §6.3 canonical namespace: `SYS.tax.*`.
 > **Defects found:** (1) en.json `screenName` = "SYS-102" chưa dịch (should be "SYS-102 — Model Tax Rates (CIT / VAT reference)"); (2) cả 2 file thiếu `fields.ThueSuatTNDN` — field chính của màn hình; (3) thiếu enum labels (Trực tiếp/Gián tiếp/Hàng tháng/Hàng quý), validation message, WACC formula hint — sẽ bổ sung khi sinh bundle step-5.
@@ -327,7 +332,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của SYS-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `SYS102_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-## 14. Liên kết
+## §14 Liên kết
 
 - Parent: [SYS-101 — Doanh nghiệp & BCTC](../101/a/SPEC.md)
 - Domain: [./domain/design.md](./domain/design.md) (canonical §6.1: 13 items, §7: 7 states, §8: TaxModelSettingsService UC-SYS102-001..003, §10: ALGO index ALGO-SYS102-001..003)

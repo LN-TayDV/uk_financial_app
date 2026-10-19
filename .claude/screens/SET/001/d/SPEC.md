@@ -13,22 +13,22 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Tab quản lý bảo mật tài khoản — đổi mật khẩu (bcrypt, policy), 2FA (SMS/APP OTP), và quản lý phiên đăng nhập active sessions. Mỗi hành động là một use case riêng trong User aggregate.
 
-## 2. User story
+## §2 User story
 
 > Là **người dùng**, tôi muốn **quản lý bảo mật tài khoản**, để **bảo vệ tài khoản khỏi truy cập trái phép**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ | Điều kiện | Đến tiếp |
 |-----|-----------|-----------|
 | SET-001a | Click tab "Bảo mật" | SET-001d |
 | Deep-link | `goToScreen('set-001', { tab: 'security' })` / `/settings/security` | SET-001d |
 
-## 4. Bố cục (wireframe — SDL-G: Form with Sections)
+## §4 Bố cục (wireframe — SDL-G: Form with Sections)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G — Form with Sections** (domain §6.1: PATTERN-006; anchor: securityForm; density D2). Phù hợp vì task = 3 section (password form + 2FA + sessions table), mỗi action là UC riêng, không có bulk save.
 
@@ -159,7 +159,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 
 
 
-## 5. Trường & control
+## §5 Trường & control
 
 | Mã | Nhãn VN | Kiểu | Rule | Validation | DTO Field |
 |---------------------------|------------------|----------|:--:|--------------------------------------|----------------------------------------------|
@@ -177,7 +177,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | `ip` | IP | Display | | | `SessionDTO.ipAddress` |
 | `lastActive` | Hoạt động lần cuối | Datetime | | | `SessionDTO.lastActiveAt` |
 
-## 6. Hành động
+## §6 Hành động
 
 | Nút | Kết quả | Quyền | Use Case | Domain Event |
 |------------------|----------------------------------|-------|--------------|-------------------|
@@ -189,7 +189,7 @@ ERROR: "Đã xảy ra lỗi. [Thử lại]"
 | **Thu hồi session** | DELETE /api/sessions/:id | Edit | UC-SET001D-007 | `SessionRevoked` |
 | **Thu hồi tất cả** | POST revoke-all (except current) | Edit | UC-SET001D-008 | `AllSessionsRevoked` |
 
-## 7. API / dữ liệu
+## §7 API / dữ liệu
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
 ### 7.1 Request DTO
@@ -251,7 +251,7 @@ interface SessionDTO {
 }
 ```
 
-## 8. Empty / Error / Loading
+## §8 Empty / Error / Loading
 
 | State | Copy | Domain Meaning |
 |---------------|--------------------------------------|----------------------|
@@ -269,7 +269,7 @@ interface SessionDTO {
 | Success | Toast "Cập nhật thành công" | PASSWORD_CHANGED / LOADED |
 | Loading | Skeleton sections | LOADING |
 
-## 9. State Machine
+## §9 State Machine
 
 > Canonical: `./domain/design.md` §7 Domain State (10 states).
 
@@ -298,7 +298,7 @@ CHANGING_PASSWORD / DISABLING_2FA / REVOKING_SESSION ──(API fail)──► E
 
 ---
 
-## 10. §36A — Domain Traceability
+## §10 §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (26 items).
@@ -339,7 +339,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 26 items. Target: >= 10. Status: PASS.**
 
-## 11. §36B — Canonical Checklist
+## §11 §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -362,7 +362,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 12. §36D — Damodaran BC Mapping
+## §12 §36D — Damodaran BC Mapping
 
 > Domain §1: **Damodaran BC = None** (pure user management). Mappings là internal policy + OWASP security standard, mỗi row trace về real §36A item.
 
@@ -379,7 +379,12 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SET001_1": "title"
+```
+
 
 > **SoT:** `./i18n/vi.json` (actual — 29 keys: screenName + fields×8 + messages×16 + sections×4). `en.json` chưa tồn tại — sẽ sinh khi code step-5.
 > **Defects found:** (1) actual vi.json thiếu OTP keys (otp/sendOtp/verifyOtp) trong khi domain §6.1 #12–14 có otpInput/sendOtpBtn/verifyOtpBtn — sẽ bổ sung khi sinh bundle step-5; (2) actual vi.json có `sections.dangerZone` + `messages.deleteAccount` nhưng domain §6.1 KHÔNG có danger-zone items — i18n-only, giữ trên UI nhưng không trace vào §36A; (3) `messages.save` tồn tại trong vi.json nhưng domain §6.1 không có bulk-save action (mỗi action là UC riêng).
@@ -461,7 +466,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của SET-001D vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `SET001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-## 14. Liên kết
+## §14 Liên kết
 
 - Parent: [SET-001a — Settings Hub](../a/SPEC.md)
 - Domain: [./domain/design.md](./domain/design.md) (canonical §6.1: 26 items, §7: 10 states, §8: SecuritySettingsService UC-SET001D-001..008, §10: ALGO index ALGO-SET001D-001..008)

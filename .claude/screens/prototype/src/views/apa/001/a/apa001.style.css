@@ -1,47 +1,27 @@
-/* APA001 - Báo cáo tuổi công nợ phải thu (AR Aging) */
-/* Styles from HTML source: apa-001.html */
-/* Uses global design system variables from global.scss */
-
-/* ============================================================
-   Layout standard: Action Toolbar → Filter Toolbar → Data Table + Detail
-   Per MASTER §18-19 (T05)
-   ============================================================ */
+/* APA001 - Phải thu & Tuổi nợ (AR Aging Analysis) */
+/* Layout per SPEC §4.3: Z-CMD → Z-WORK L0 (context + KPI) → Z-WORK L1 (chips) → Z-WORK L2 (grid) → Z-WORK L3 (table + chart) */
 
 .apa001 {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     padding: 16px;
     background: #fafafa;
     min-height: 100%;
 }
 
-/* Action Toolbar */
-.apa001__toolbar {
+/* ===== Z-CMD: Function Bar ===== */
+.z-cmd {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     padding: 12px 16px;
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
+    flex-wrap: wrap;
 }
 
-.apa001__toolbar-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    color: #4b5563;
-}
-
-.apa001__toolbar-right {
-    display: flex;
-    gap: 8px;
-}
-
-.apa001__btn {
+.z-cmd__btn {
     padding: 8px 14px;
     border-radius: 6px;
     border: 1px solid #d1d5db;
@@ -51,60 +31,194 @@
     font-size: 14px;
 }
 
-.apa001__btn--primary {
+.z-cmd__btn:hover {
+    background: #f3f4f6;
+}
+
+.z-cmd__btn--primary {
     background: #2563eb;
     color: #fff;
     border-color: #2563eb;
 }
 
-.apa001__btn:hover {
-    background: #f3f4f6;
-}
-
-.apa001__btn--primary:hover {
+.z-cmd__btn--primary:hover {
     background: #1d4ed8;
 }
 
-/* Filter Toolbar */
-.apa001__filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 10px 16px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-}
-
-.apa001__filter {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
+.z-cmd__btn--secondary {
+    background: #f9fafb;
     color: #374151;
 }
 
-.apa001__filter input,
-.apa001__filter select {
+.z-cmd__btn--secondary:hover {
+    background: #f3f4f6;
+}
+
+/* ===== Z-WORK L0: Context + KPI Strip ===== */
+.z-work-l0 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.context-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.context-label {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.context-select {
     padding: 6px 10px;
     border: 1px solid #d1d5db;
     border-radius: 6px;
     font-size: 13px;
-    min-width: 140px;
     background: #fff;
+    min-width: 120px;
 }
 
-.apa001__search {
-    flex: 1 1 200px;
+.stale-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: var(--font-size-xs, 12px);
+    font-weight: 600;
+    margin-left: 16px;
+    white-space: nowrap;
 }
 
-/* Main split: table + detail panel */
-.apa001__main {
+.stale-badge--stale {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.stale-badge--fresh {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+/* KPI Strip */
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.kpi-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-sm);
     display: flex;
-    gap: 16px;
+    flex-direction: column;
+    gap: 6px;
 }
 
-/* Data Table */
+.kpi-card__label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.kpi-card__value {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+}
+
+.kpi-card__subtitle {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+/* ===== Z-WORK L1: Bucket Chips ===== */
+.z-work-l1 {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0 16px;
+}
+
+.chip {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.chip:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.chip--active {
+    border-color: #2563eb;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 600;
+}
+
+/* ===== Loading / Error / Empty States ===== */
+.loading-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    gap: 12px;
+}
+
+.loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.error-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ===== Z-WORK L2: Aging Grid ===== */
 .apa001__table-wrap {
     flex: 1;
     background: #fff;
@@ -149,82 +263,16 @@
     background: #eff6ff;
 }
 
+.apa001__table tr.row--over-limit {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+}
+
 .apa001__empty {
     padding: 40px 20px;
     text-align: center;
     color: #6b7280;
     font-size: 14px;
-}
-
-/* DSO secondary table */
-.dso-wrap {
-    flex: 1;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    overflow-x: auto;
-    margin-top: 16px;
-}
-
-.dso-table th,
-.dso-table td {
-    text-align: left;
-    padding: 10px 12px;
-    border-bottom: 1px solid #f3f4f6;
-    vertical-align: top;
-}
-
-.dso-table th {
-    background: #f9fafb;
-    color: #374151;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.dso-table tr:hover {
-    background: #f9fafb;
-}
-
-/* Detail Panel */
-.apa001__detail {
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 16px;
-    position: sticky;
-    top: 16px;
-    width: 320px;
-    flex-shrink: 0;
-}
-
-.apa001__detail-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-}
-
-.apa001__detail-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: #111827;
-    margin: 0;
-}
-
-.apa001__detail-grid {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 8px 12px;
-    font-size: 13px;
-}
-
-.apa001__detail-label {
-    color: #6b7280;
-}
-
-.apa001__detail-value {
-    color: #111827;
-    word-break: break-word;
 }
 
 /* Cell alignment */
@@ -279,94 +327,102 @@
     color: #991b1b;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-    .kpi-strip {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .apa001__main {
-        flex-direction: column;
-    }
-    .apa001__detail {
-        width: 100%;
-        position: static;
-    }
+/* Cert badge */
+.cert-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
 }
 
-@media (max-width: 640px) {
-    .kpi-strip {
-        grid-template-columns: 1fr;
-    }
-    .apa001__toolbar {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .apa001__toolbar-left,
-    .apa001__toolbar-right {
-        justify-content: space-between;
-        width: 100%;
-    }
-    .apa001__main {
-        flex-direction: column;
-    }
-    .apa001__detail {
-        width: 100%;
-        position: static;
-    }
+.cert-badge--ok {
+    background: #dcfce7;
+    color: #166534;
 }
 
-/* KPI Strip */
-.kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-lg);
-    margin-bottom: var(--space-xl);
+.cert-badge--pending {
+    background: #fef3c7;
+    color: #92400e;
 }
 
-.kpi-card {
-    background: var(--card-bg);
-    border-radius: var(--radius-lg);
-    padding: var(--space-lg);
-    box-shadow: var(--shadow-sm);
+/* ===== Z-WORK L3: DSO Table + Chart ===== */
+.z-work-l23 {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.dso-table-wrap {
+    flex: 1 1 400px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.aging-chart-wrap {
+    flex: 1 1 400px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    align-items: center;
 }
 
-.kpi-card__label {
-    font-size: var(--font-size-xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--text-muted);
-    margin-bottom: 8px;
+.chart-placeholder {
+    width: 100%;
+    max-width: 400px;
 }
 
-.kpi-card__value {
-    font-size: var(--font-size-xl);
-    font-weight: 700;
-    margin-bottom: 4px;
-    color: var(--text);
+.chart-caption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #6b7280;
+    text-align: center;
 }
 
-.kpi-card__change {
-    font-size: var(--font-size-sm);
+/* ===== Detail Panel ===== */
+.apa001__detail {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    position: sticky;
+    top: 16px;
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.apa001__detail-header {
     display: flex;
     align-items: center;
-    gap: 4px;
+    justify-content: space-between;
+    margin-bottom: 12px;
 }
 
-.kpi-card__change--positive {
-    color: var(--success);
+.apa001__detail-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
 }
 
-.kpi-card__change--negative {
-    color: var(--danger);
+.apa001__detail-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px 12px;
+    font-size: 13px;
 }
 
-.kpi-card__subtitle {
-    font-size: var(--font-size-xs);
-    color: var(--text-muted);
+.apa001__detail-label {
+    color: #6b7280;
+}
+
+.apa001__detail-value {
+    color: #111827;
+    word-break: break-word;
 }
 
 /* Toast */
@@ -397,4 +453,48 @@
 @keyframes slideIn {
     from { transform: translateX(100%); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .z-work-l23 {
+        flex-direction: column;
+    }
+    .apa001__detail {
+        width: 100%;
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .kpi-strip {
+        grid-template-columns: 1fr;
+    }
+    .z-cmd {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .z-cmd__btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .context-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .context-select {
+        width: 100%;
+    }
+    .stale-badge {
+        margin-left: 0;
+        margin-top: 8px;
+        align-self: flex-start;
+    }
+    .apa001__detail {
+        width: 100%;
+        position: static;
+    }
 }

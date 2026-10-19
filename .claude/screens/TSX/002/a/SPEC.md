@@ -17,15 +17,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional heatmap Δ% overlay.
 
-## 2. User story
+## §2 User story
 
 > Là **CFO**, tôi muốn **xem một lưới ROE, DSO, Z, OCF trên nhiều quý**, để **soát nhanh toàn bộ mô hình như spreadsheet**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ               | Điều kiện      | Đến tiếp        |
 |------------------|----------------|-----------------|
@@ -35,7 +35,7 @@ Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional
 
 > Legacy names mapped: "TS-01" → TSX-001; "SET-TS-01 preset" → TSX-101 (Bộ metric yêu thích & dải kỳ mặc định).
 
-## 4. Bố cục (wire) — SDL
+## §4 Bố cục (wire) — SDL
 
 > **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: `PATTERN-007 (List Table + Action Bar)` per domain §6.1 header.
 
@@ -104,7 +104,7 @@ FULL SCREEN (SDL-B / D1 — Analysis density)
 - Heatmap is client-side overlay only — does not modify source data
 
 
-## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
+## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
 
 | Key | vi | en |
 |---|---|---|
@@ -165,7 +165,7 @@ FULL SCREEN (SDL-B / D1 — Analysis density)
 | CERT badge | certificationId | GOV-001 |
 
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent hub**: [HOM-001](../HOM/001/a/SPEC.md) — Trung tâm Ra quyết định Tài chính (menu Phân tích đa kỳ)
 - **Domain**: [./domain/design.md](./domain/design.md) — BC Time Series Analytics (Core — Analysis Service)

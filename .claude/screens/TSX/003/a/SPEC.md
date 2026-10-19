@@ -17,22 +17,22 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 So sánh kỳ theo 4 chế độ — COMPARE_2 (2 kỳ tùy chọn), YoY (cùng mùa năm trước), TTM (trailing 12 tháng), CAGR (tăng trưởng kép) — bảng Δ/Δ% theo metric.
 
-## 2. User story
+## §2 User story
 
 > Là **CFO**, tôi muốn **so sánh Q2 năm nay với Q2 năm trước cho nhiều metric**, để **báo cáo biến động nhanh cho HĐQT**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện             | Đến tiếp |
 |-----------|-----------------------|----------|
 | TSX-001/a | Menu "Phân tích đa kỳ → So sánh kỳ" | TSX-003/a |
 | Deep-link | `?mode=YOY&from=&to=` | Prefill mode + dải |
 
-## 4. Bố cục (wire) — SDL
+## §4 Bố cục (wire) — SDL
 
 > **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: PATTERN-007 List Table + Action Bar (domain §6.1 header).
 
@@ -94,7 +94,7 @@ FULL SCREEN (SDL-B / D2 — Analytical density)
 - Period spine from TSX-102
 
 
-## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (19 keys per file)
+## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (19 keys per file)
 
 | Key | vi | en |
 |---|---|---|
@@ -146,7 +146,7 @@ FULL SCREEN (SDL-B / D2 — Analytical density)
 | Period ID | periodId | PeriodVO.periodId |
 
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent**: [TSX-001/a Workspace Dashboard](../TSX/001/a/SPEC.md) — menu entry "Phân tích đa kỳ → So sánh kỳ" + deep-link ?mode=YOY&from=&to=
 - **Upstream**: [TSX-101/a Metric Favorites](../TSX/101/a/SPEC.md) (metric selection source) + [TSX-102/a Period Spine](../TSX/102/a/SPEC.md) (period/grain source)

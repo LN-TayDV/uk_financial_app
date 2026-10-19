@@ -13,22 +13,22 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Tab quản lý thông tin cá nhân của người dùng hiện tại — avatar, họ tên, SĐT, ngày sinh, địa chỉ; hiển thị email (read-only, có xác thực) và thông tin tài khoản (ngày tham gia, trạng thái).
 
-## 2. User story
+## §2 User story
 
 > Là **người dùng**, tôi muốn **xem và cập nhật thông tin cá nhân**, để **quản lý tài khoản**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ | Điều kiện | Đến tiếp |
 |-----|-----------|-----------|
 | SET-001a | Click tab "Hồ sơ" | SET-001b |
 | Deep-link | `goToScreen('set-001', { tab: 'profile' })` / `/settings/profile` | SET-001b |
 
-## 4. Bố cục (wireframe — SDL-G: Form with Sections)
+## §4 Bố cục (wireframe — SDL-G: Form with Sections)
 
 > **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G — Form with Sections** (domain §6.1: PATTERN-006; anchor: profileForm; density D2). Phù hợp vì task = cập nhật profile cá nhân (form sections), không có table, không có master-detail.
 
@@ -140,7 +140,7 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 
 
 
-## 5. Trường & control
+## §5 Trường & control
 
 | Mã | Nhãn VN | Kiểu | Rule | Validation | DTO Field |
 |---------------------|-------------|----------|:--:|-------------------------|------------------------------|
@@ -155,7 +155,7 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 | `emailVerifiedBadge` | Đã xác thực | Badge | | emailVerified=true/false | `UserProfileDTO.emailVerified` |
 | `phoneVerifiedBadge` | Đã xác thực | Badge | | phoneVerified=true/false | `UserProfileDTO.phoneVerified` |
 
-## 6. Hành động
+## §6 Hành động
 
 | Nút | Kết quả | Quyền | Use Case | Domain Event |
 |------------------|----------------------------------|-------|--------------|-------------------|
@@ -166,7 +166,7 @@ ERROR:   "Đã xảy ra lỗi. [Thử lại]"
 | **Xác thực email** | Email verify flow | Edit | UC-SET001B-004 | `EmailVerified` |
 | **Xác thực SĐT** | Phone verify flow | Edit | UC-SET001B-005 | `PhoneVerified` |
 
-## 7. API / dữ liệu
+## §7 API / dữ liệu
 
 > **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
 ### 7.1 Request DTO
@@ -217,7 +217,7 @@ interface AvatarDTO {
 }
 ```
 
-## 8. Empty / Error / Loading
+## §8 Empty / Error / Loading
 
 | State | Copy | Domain Meaning |
 |---------------|--------------------------------------|----------------------|
@@ -230,7 +230,7 @@ interface AvatarDTO {
 | Success | Toast "Cập nhật thành công" + savedIndicator | SAVED |
 | Loading | Skeleton form | LOADING |
 
-## 9. State Machine
+## §9 State Machine
 
 > Canonical: `./domain/design.md` §7 Domain State (8 states).
 
@@ -256,7 +256,7 @@ SAVING/UPLOADING ──(API fail)──► ERROR
 
 ---
 
-## 10. §36A — Domain Traceability
+## §10 §36A — Domain Traceability
 
 > **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
 > Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (16 items).
@@ -287,7 +287,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 **Total: 16 items. Target: >= 10. Status: PASS.**
 
-## 11. §36B — Canonical Checklist
+## §11 §36B — Canonical Checklist
 
 | # | Item | Status | Evidence |
 |---|------|--------|---------|
@@ -310,7 +310,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 12. §36D — Damodaran BC Mapping
+## §12 §36D — Damodaran BC Mapping
 
 > Domain §1: **Damodaran BC = None** (pure user management — no financial calculation on this screen). Mappings là internal policy, mỗi row trace về real §36A item.
 
@@ -327,7 +327,12 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SET001_1": "title"
+```
+
 
 > **SoT:** `./i18n/vi.json` (actual — 21 keys + screenName). `en.json` chưa tồn tại — sẽ sinh khi code step-5; bảng en dưới đây là design SoT, keys khớp 1:1 với vi.json.
 > Domain §6.3 canonical namespace: `SET.profile.*`.
@@ -392,7 +397,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của SET-001B vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `SET001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-## 14. Liên kết
+## §14 Liên kết
 
 - Parent: [SET-001a — Settings Hub](../a/SPEC.md)
 - Domain: [./domain/design.md](./domain/design.md) (canonical §6.1: 16 items, §7: 8 states, §8: UserProfileService UC-SET001B-001..005, §10: ALGO index ALGO-SET001B-001..003)

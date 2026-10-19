@@ -1,30 +1,32 @@
 {
     "screenId": "FRM101",
-    "screenName": "FRM-101",
-    "fields": {
-        "MaBien": "Mã biến",
-        "TenBien": "Tên hiển thị",
-        "KieuDuLieu": "Kiểu",
-        "NguonDuLieu": "Nguồn",
-        "DuongDanBCTC": "Chỉ tiêu BCTC",
-        "MoTa": "Mô tả"
+    "screenName": "FRM-101 — System Variables Management",
+    "keys": {
+        "FRM101_1": "FRM-101 — System Variables Management",
+        "FRM101_2": "System Variables Management",
+        "FRM101_3": "Variable Code",
+        "FRM101_4": "Display Name",
+        "FRM101_5": "Type",
+        "FRM101_6": "Source",
+        "FRM101_7": "BCTC Indicator",
+        "FRM101_8": "Description",
+        "FRM101_9": "Loading...",
+        "FRM101_10": "Error occurred",
+        "FRM101_11": "No data",
+        "FRM101_12": "Save",
+        "FRM101_13": "Cancel",
+        "FRM101_14": "Delete",
+        "FRM101_15": "Edit",
+        "FRM101_16": "Add",
+        "FRM101_17": "Export Excel",
+        "FRM101_18": "Refresh",
+        "FRM101_19": "Search",
+        "FRM101_20": "Filter",
+        "FRM101_21": "Confirm",
+        "FRM101_22": "Success",
+        "FRM101_23": "Required",
+        "FRM101_24": "Invalid",
+        "FRM101_25": "Actions"
     },
-    "messages": {
-        "loading": "Loading...",
-        "error": "An error occurred",
-        "noData": "No data",
-        "save": "Save",
-        "cancel": "Cancel",
-        "delete": "Delete",
-        "edit": "Edit",
-        "add": "Add",
-        "export": "Export Excel",
-        "refresh": "Refresh",
-        "search": "Search",
-        "filter": "Filter",
-        "confirm": "Confirm",
-        "success": "Success",
-        "required": "Required",
-        "invalid": "Invalid"
-    }
+    "enum": {}
 }

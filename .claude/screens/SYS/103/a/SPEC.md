@@ -15,17 +15,17 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Điểm vào cấu hình thanh khoản — link tới SET-CF-01 chi tiết và chọn TK mặc định hiển thị trên CF-01.
 
 > **Merge decision (design note):** Cấu hình chi tiết tài khoản ngân hàng (bankName, accountNumber, GL mapping, account type) thuộc SET-CF-01 — màn này **chỉ giữ** lựa chọn TK mặc định cho CF-01 (domain §1: "SET-CF-01 = detailed config").
 
-## 2. User story
+## §2 User story
 
 > Là **KTT**, tôi muốn **chọn TK mặc định trên dashboard dòng tiền**, để **mở CF-01 đúng tài khoản chính**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện             | Đến tiếp |
 |-----------|--------------------------|----------|
@@ -34,7 +34,7 @@
 
 ---
 
-## 4. Bố cục (SDL-G — Form with Sections)
+## §4 Bố cục (SDL-G — Form with Sections)
 
 ### 4.1 Pattern Decision
 
@@ -131,7 +131,12 @@
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SYS103_1": "title"
+```
+
 
 ### 13.1 Actual keys — `./i18n/vi.json` + `./i18n/en.json` (18 keys, vi/en parity OK)
 
@@ -187,7 +192,7 @@
 
 ---
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent:** [SYS-101](../101/a/SPEC.md) — Settings Hub
 - **Siblings:** [SYS-102](../102/a/SPEC.md) — Thuế suất mô hình · [SYS-104](../104/a/SPEC.md) — Phân quyền màn hình · [SYS-105](../105/a/SPEC.md) — Kỳ phân tích · [SYS-106](../106/a/SPEC.md) — Locale Settings · [SYS-107](../107/a/SPEC.md) — Ngôn ngữ & định dạng

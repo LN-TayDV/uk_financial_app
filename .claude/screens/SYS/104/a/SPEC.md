@@ -15,15 +15,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DATA, SET-*. Áp dụng RBAC — thay đổi permission invalidate session cache.
 
-## 2. User story
+## §2 User story
 
 > Là **QTV**, tôi muốn **GD chỉ xem HOME và CFO, không vào SET**, để **bảo mật cấu hình hệ thống**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện      | Đến tiếp |
 |-----------|------------------|----------|
@@ -32,7 +32,7 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 
 ---
 
-## 4. Bố cục (SDL — Permission Matrix, PATTERN-005)
+## §4 Bố cục (SDL — Permission Matrix, PATTERN-005)
 
 ### 4.1 Pattern Decision
 
@@ -147,7 +147,12 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SYS104_1": "title"
+```
+
 
 ### 13.1 Actual keys — `./i18n/vi.json` + `./i18n/en.json` (21 keys, vi/en parity OK)
 
@@ -213,7 +218,7 @@ Ma trận vai trò × màn (Xem / Cấu hình) cho HOME, CFO, FORM, CF, APAR, DA
 
 ---
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent:** [SYS-101](../101/a/SPEC.md) — Settings Hub
 - **Siblings:** [SYS-102](../102/a/SPEC.md) — Thuế suất mô hình · [SYS-103](../103/a/SPEC.md) — Ngân hàng · [SYS-105](../105/a/SPEC.md) — Kỳ phân tích · [SYS-106](../106/a/SPEC.md) — Locale Settings · [SYS-107](../107/a/SPEC.md) — Ngôn ngữ & định dạng

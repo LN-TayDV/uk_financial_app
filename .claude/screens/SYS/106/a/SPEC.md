@@ -15,15 +15,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ file JSON. MVP lock ngôn ngữ về vi-VN, chỉ cho phép chỉnh định dạng hiển thị và ký hiệu tiền tệ.
 
-## 2. User story
+## §2 User story
 
 > Là **QTV**, tôi muốn **tải và chỉnh sửa dữ liệu locale từ file JSON**, để **thay đổi định dạng ngày/tháng/số trên toàn ứng dụng**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện      | Đến tiếp |
 |-----------|------------------|----------|
@@ -32,7 +32,7 @@ Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ fil
 
 ---
 
-## 4. Bố cục (SDL-G — Form with Sections)
+## §4 Bố cục (SDL-G — Form with Sections)
 
 ### 4.1 Pattern Decision
 
@@ -214,7 +214,7 @@ Z-WORK:
 
 ---
 
-## 11. §36B Canonical Checklist
+## §11 §36B Canonical Checklist
 
 | # | Checklist Item | Status | Evidence |
 |---|---|---|---|
@@ -237,7 +237,7 @@ Z-WORK:
 
 ---
 
-## 12. §36D Damodaran BC Mapping
+## §12 §36D Damodaran BC Mapping
 
 | Damodaran BC | §36A Item | Regulation / Source | Notes |
 |---|---|---|---|
@@ -251,7 +251,12 @@ Z-WORK:
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SYS106_1": "title"
+```
+
 
 > **⚠ i18n files missing:** `./i18n/vi.json` + `./i18n/en.json` **không tồn tại** cho SYS-106 (thư mục i18n không có). Bảng dưới đây là **planned keys (design SoT)** — generate trong step-5. Nguồn: domain §6.3 (`sys_106_*` scheme, 18 keys) + SPEC §5 fields + §8 error messages.
 
@@ -298,7 +303,7 @@ Z-WORK:
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của SYS-106A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `SYS106_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent:** [SYS-101](../101/a/SPEC.md) — Settings Hub
 - **Siblings:** [SYS-102](../102/a/SPEC.md) — Thuế suất mô hình · [SYS-103](../103/a/SPEC.md) — Ngân hàng · [SYS-104](../104/a/SPEC.md) — Phân quyền · [SYS-105](../105/a/SPEC.md) — Kỳ phân tích · [SYS-107](../107/a/SPEC.md) — Ngôn ngữ & định dạng (UI display, consumes SYS-106 locale data)

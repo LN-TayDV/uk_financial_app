@@ -17,15 +17,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart line/area; trái tim trải nghiệm table & time-series.
 
-## 2. User story
+## §2 User story
 
 > Là **CFO**, tôi muốn **chọn ROE và 2 metric khác trên 8 quý**, để **phân tích linh hoạt như Excel model có governance**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện                | Đến tiếp      |
 |-----------|--------------------------|---------------|
@@ -35,7 +35,7 @@ Workspace chọn metric + dải kỳ — bảng cột=kỳ đồng bộ chart li
 
 > **LINK-PENDING**: old SPEC §3 referenced "CFO-01" as entry source — CFO-01 is a runtime `cfo` program (15 programs), **no docs screen exists** in `.claude/screens/` → deep-link target pending step-2/step-5 confirmation.
 
-## 4. Bố cục (wire) — SDL
+## §4 Bố cục (wire) — SDL
 
 > **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: `PATTERN-004 (Dashboard + Chart + Table)` · **FB-12 Multi-Period Matrix** per domain §6.1 header.
 
@@ -241,7 +241,7 @@ Z-WORK:
 
 
 
-## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
+## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
 
 | Key | vi | en |
 |---|---|---|
@@ -283,7 +283,7 @@ Z-WORK:
 
 **§13 total: 21 actual keys + 28 planned = 49 keys.**
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent hub**: [HOM-001](../HOM/001/a/SPEC.md) — Trung tâm Ra quyết định Tài chính (lối tắt Đa kỳ)
 - **Domain**: [./domain/design.md](./domain/design.md) — BC Time Series Analytics (Core — Analysis Service)

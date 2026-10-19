@@ -1,4 +1,4 @@
-import {describe, it, expect} from 'vitest'
+import { describe, it, expect } from 'vitest'
 import * as vm from './cas001.vm'
 
 describe('CAS001a VM — Cash Position', () => {
@@ -48,5 +48,20 @@ describe('CAS001a VM — Cash Position', () => {
     it('onAdd sets toast', () => {
         vm.onAdd()
         expect(vm.showToast.value).toBe(true)
+    })
+
+    it('setActiveAccount changes active account', () => {
+        vm.setActiveAccount('2')
+        expect(vm.activeAccount.value).toBe('2')
+    })
+
+    it('viewForecast switches to forecast tab', () => {
+        vm.viewForecast()
+        expect(vm.activeTab.value).toBe('forecast')
+    })
+
+    it('goToAcc001 switches to detail tab', () => {
+        vm.goToAcc001('1')
+        expect(vm.activeTab.value).toBe('detail')
     })
 })

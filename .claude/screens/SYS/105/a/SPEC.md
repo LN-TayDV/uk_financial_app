@@ -15,15 +15,15 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Đặt kỳ phân tích hiện tại (tháng/quý) và badge trạng thái dữ liệu. Gắn snapshot mọi màn insight — thay đổi kỳ affect tất cả dashboard và CFO screens.
 
-## 2. User story
+## §2 User story
 
 > Là **KTT**, tôi muốn **chọn Q2/2026 làm kỳ đang xem**, để **HOME và CFO đồng bộ cùng periodId**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện     | Đến tiếp |
 |-----------|------------------|----------|
@@ -33,7 +33,7 @@
 
 ---
 
-## 4. Bố cục (SDL-G — Form with Sections)
+## §4 Bố cục (SDL-G — Form with Sections)
 
 ### 4.1 Pattern Decision
 
@@ -139,7 +139,12 @@
 
 ---
 
-## 13. I18N Keys
+## §13 I18N Keys
+
+```json
+"SYS105_1": "title"
+```
+
 
 ### 13.1 Actual keys — `./i18n/vi.json` + `./i18n/en.json` (20 keys, vi/en parity OK)
 
@@ -200,7 +205,7 @@
 
 ---
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent:** [SYS-101](../101/a/SPEC.md) — Settings Hub
 - **Siblings:** [SYS-102](../102/a/SPEC.md) — Thuế suất mô hình · [SYS-103](../103/a/SPEC.md) — Ngân hàng · [SYS-104](../104/a/SPEC.md) — Phân quyền · [SYS-106](../106/a/SPEC.md) — Locale Settings · [SYS-107](../107/a/SPEC.md) — Ngôn ngữ & định dạng

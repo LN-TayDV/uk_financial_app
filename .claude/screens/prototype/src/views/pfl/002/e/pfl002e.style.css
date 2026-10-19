@@ -1,0 +1,75 @@
+.pfl002e__header {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    margin-bottom: var(--gap);
+    flex-wrap: wrap;
+}
+
+.pfl002e__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+}
+
+.pfl002e__grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: var(--gap-lg);
+}
+
+.pfl002e__detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.pfl002e__detail-row:last-child {
+    border-bottom: none;
+}
+
+.pfl002e__label {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.pfl002e__value {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.pfl002e__value.cell-right {
+    text-align: right;
+}
+
+.pfl002e__detail-row--gain .pfl002e__value {
+    font-weight: 700;
+}
+
+.pfl002e__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state__title {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* CSS variables (shared with prototype theme) */
+:root {
+    --gap: 16px;
+    --gap-sm: 8px;
+    --gap-lg: 24px;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+}

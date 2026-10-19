@@ -1,157 +1,324 @@
 import {currentLang} from '@/composables/useLanguage'
 
-import {ref} from 'vue'
+import {computed, ref} from 'vue'
 
+// ============================================================
+// UID001 — KPI Explain Panel
+// ViewModel — Logic & State
+// Data Source: .claude/screens/UID/001/a/SPEC.md
+// Pattern: PATTERN-004 Detail + Tabs (S2 Detail Panel)
+// ============================================================
+
+// ============================================================
+// LAYER 1: I18N
+// ============================================================
 export const i18n = {
     vi: {
-        'UID001_TITLE': 'UID-001 — Giải thích KPI',
-        'UID001_LOADING': 'Đang tải...',
-        'UID001_ERROR': 'Đã xảy ra lỗi',
-        'UID001_NO_DATA': 'Không có dữ liệu',
-        'UID001_SAVE': 'Lưu',
-        'UID001_CANCEL': 'Hủy',
-        'UID001_DELETE': 'Xóa',
-        'UID001_EDIT': 'Sửa',
-        'UID001_ADD': 'Thêm',
-        'UID001_EXPORT': 'Xuất Excel',
-        'UID001_REFRESH': 'Làm mới',
-        'UID001_SEARCH': 'Tìm kiếm',
-        'UID001_FILTER': 'Lọc',
-        'UID001_CONFIRM': 'Xác nhận',
-        'UID001_SUCCESS': 'Thành công',
-        'UID001_REQUIRED': 'Bắt buộc',
-        'UID001_INVALID': 'Không hợp lệ',
-        'UID001_KPI_CODE': 'Mã chỉ tiêu',
-        'UID001_KPI_NAME': 'Tên chỉ tiêu',
-        'UID001_FORMULA_REF': 'Công thức',
-        'UID001_VALUE': 'Giá trị',
-        'UID001_UNIT': 'Đơn vị',
-        'UID001_PERIOD': 'Kỳ',
-        'UID001_CERTIFICATION': 'Chứng thực',
-        'UID001_AS_OF': 'Ngày',
-        'UID001_PARAM_HASH': 'Hash tham số'
+        // Panel
+        UID001_TITLE: 'Giải thích KPI',
+        UID001_CLOSE: 'Đóng',
+        UID001_KPI_NAME: 'Tên chỉ số',
+        UID001_KPI_CODE: 'Mã KPI',
+        UID001_FORMULA: 'Công thức',
+        UID001_VALUE: 'Giá trị',
+        UID001_UNIT: 'Đơn vị',
+        UID001_CATEGORY: 'Danh mục',
+        UID001_SOURCE: 'Nguồn',
+        UID001_PERIOD: 'Kỳ',
+        UID001_CERTIFICATION: 'Chứng thực',
+        UID001_CERTIFIED: 'Đã chứng thực',
+        UID001_UNCERTIFIED: 'Chưa chứng thực',
+        UID001_UPDATED_AT: 'Cập nhật lúc',
+        UID001_PARAM_HASH: 'Hash tham số',
+
+        // Input Breakdown
+        UID001_INPUT_BREAKDOWN: 'Phân tích đầu vào',
+        UID001_COMPONENT: 'Thành phần',
+        UID001_INPUT_VALUE: 'Giá trị',
+        UID001_INPUT_SOURCE: 'Nguồn',
+        UID001_INPUT_PERIOD: 'Kỳ',
+        UID001_INPUT_FORMULA: 'Công thức',
+        UID001_DRILL_DETAIL: 'Xem chi tiết',
+
+        // Calculation Lineage
+        UID001_CALCULATION_LINEAGE: 'Đường puits tính toán',
+        UID001_STEP: 'Bước',
+        UID001_COPY_FORMULA: 'Sao chép công thức',
+        UID001_VIEW_DETAIL: 'Xem chi tiết',
+
+        // States
+        UID001_LOADING: 'Đang tải giải thích...',
+        UID001_ERROR: 'Không thể tải giải thích KPI.',
+        UID001_KPI_NOT_FOUND: 'Không tìm thấy chỉ số KPI.',
+        UID001_RETRY: 'Thử lại',
+
+        // Scenarios
+        UID001_SCENARIO_ACTUAL: 'Thực tế',
+        UID001_SCENARIO_BUDGET: 'Ngân sách',
+        UID001_SCENARIO_FORECAST: 'Dự báo',
     },
     en: {
-        'UID001_TITLE': 'UID-001 — KPI Explanation',
-        'UID001_LOADING': 'Loading...',
-        'UID001_ERROR': 'An error occurred',
-        'UID001_NO_DATA': 'No data',
-        'UID001_SAVE': 'Save',
-        'UID001_CANCEL': 'Cancel',
-        'UID001_DELETE': 'Delete',
-        'UID001_EDIT': 'Edit',
-        'UID001_ADD': 'Add',
-        'UID001_EXPORT': 'Export Excel',
-        'UID001_REFRESH': 'Refresh',
-        'UID001_SEARCH': 'Search',
-        'UID001_FILTER': 'Filter',
-        'UID001_CONFIRM': 'Confirm',
-        'UID001_SUCCESS': 'Success',
-        'UID001_REQUIRED': 'Required',
-        'UID001_INVALID': 'Invalid',
-        'UID001_KPI_CODE': 'KPI Code',
-        'UID001_KPI_NAME': 'KPI Name',
-        'UID001_FORMULA_REF': 'Formula',
-        'UID001_VALUE': 'Value',
-        'UID001_UNIT': 'Unit',
-        'UID001_PERIOD': 'Period',
-        'UID001_CERTIFICATION': 'Certification',
-        'UID001_AS_OF': 'As of',
-        'UID001_PARAM_HASH': 'Param Hash'
-    }
+        UID001_TITLE: 'KPI Explanation',
+        UID001_CLOSE: 'Close',
+        UID001_KPI_NAME: 'KPI Name',
+        UID001_KPI_CODE: 'KPI Code',
+        UID001_FORMULA: 'Formula',
+        UID001_VALUE: 'Value',
+        UID001_UNIT: 'Unit',
+        UID001_CATEGORY: 'Category',
+        UID001_SOURCE: 'Source',
+        UID001_PERIOD: 'Period',
+        UID001_CERTIFICATION: 'Certification',
+        UID001_CERTIFIED: 'Certified',
+        UID001_UNCERTIFIED: 'Uncertified',
+        UID001_UPDATED_AT: 'Updated at',
+        UID001_PARAM_HASH: 'Param Hash',
+
+        UID001_INPUT_BREAKDOWN: 'Input Breakdown',
+        UID001_COMPONENT: 'Component',
+        UID001_INPUT_VALUE: 'Value',
+        UID001_INPUT_SOURCE: 'Source',
+        UID001_INPUT_PERIOD: 'Period',
+        UID001_INPUT_FORMULA: 'Formula',
+        UID001_DRILL_DETAIL: 'View Detail',
+
+        UID001_CALCULATION_LINEAGE: 'Calculation Lineage',
+        UID001_STEP: 'Step',
+        UID001_COPY_FORMULA: 'Copy Formula',
+        UID001_VIEW_DETAIL: 'View Detail',
+
+        UID001_LOADING: 'Loading explanation...',
+        UID001_ERROR: 'Cannot load KPI explanation.',
+        UID001_KPI_NOT_FOUND: 'KPI not found.',
+        UID001_RETRY: 'Retry',
+
+        UID001_SCENARIO_ACTUAL: 'Actual',
+        UID001_SCENARIO_BUDGET: 'Budget',
+        UID001_SCENARIO_FORECAST: 'Forecast',
+    },
 }
+
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
     return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
-export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
-export const toastMessage = ref('')
-export const toastType = ref<'success' | 'error'>('success')
-export const showToast = ref(false)
+// ============================================================
+// LAYER 2: DOMAIN TYPES
+// ============================================================
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR' | 'NOT_FOUND'
+export type Scenario = 'Actual' | 'Budget' | 'Forecast'
+export type CertStatus = 'CERTIFIED' | 'UNCERTIFIED'
+export type PanelSize = 'desktop' | 'mobile'
 
-export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg;
-    toastType.value = type;
-    showToast.value = true
-    setTimeout(() => {
-        showToast.value = false
-    }, 3000)
-}
-
-export function fmtMoney(n: number) {
-    if (Math.abs(n) >= 1e9) return `${(n / 1e9).toFixed(1)} Tỷ`
-    if (Math.abs(n) >= 1e6) return `${(n / 1e6).toFixed(0)} triệu`
-    return new Intl.NumberFormat('vi-VN').format(n) + ' đ'
-}
-
-export interface KpiRecord {
+export interface InputComponent {
     id: string
+    name: string
+    value: string
+    source: string
+    period: string
+    formulaRef: string
+    deepLink?: string
+}
+
+export interface LineageStep {
+    id: string
+    step: number
+    description: string
+    formula: string
+    result: string
+}
+
+export interface KPIIdentity {
     kpiCode: string
     kpiName: string
-    formulaRef: string
-    value: number
+    category: string
+    formula: string
+    value: string
     unit: string
-    periodId: string
-    certificationId: string
-    asOf: string
-    paramHash: string
+    source: string
+    period: string
+    scenario: Scenario
+    certificationId: string | null
+    certStatus: CertStatus
+    certifiedAt: string | null
+    certifiedBy: string | null
+    paramHash: string | null
+    updatedAt: string
 }
 
-export const kpiList = ref<KpiRecord[]>([
+export interface ExplainDTO {
+    kpiCode: string
+    identity: KPIIdentity
+    inputs: InputComponent[]
+    lineage: LineageStep[]
+}
+
+// ============================================================
+// LAYER 3: MOCK DATA
+// ============================================================
+export const isOpen = ref(false)
+export const screenState = ref<ScreenState>('INITIAL')
+export const errorMessage = ref('')
+export const kpiCode = ref<string | null>(null)
+export const periodId = ref<string | null>(null)
+export const scenario = ref<Scenario>('Actual')
+
+export const identity = ref<KPIIdentity>({
+    kpiCode: 'ROE',
+    kpiName: 'Return on Equity',
+    category: 'Profitability',
+    formula: '#30 = NetIncome / ShareholdersEquity',
+    value: '18.5%',
+    unit: '%',
+    source: 'CFN-001 Dupont analysis',
+    period: 'Q2-2026',
+    scenario: 'Actual',
+    certificationId: 'CERT-2025-Q2-001',
+    certStatus: 'CERTIFIED',
+    certifiedAt: '30/06/2026 14:23:00',
+    certifiedBy: 'Nguyễn Văn A (KTT)',
+    paramHash: 'sha256(a1b2c3d4e5f6...)',
+    updatedAt: 'Q2-2026',
+})
+
+export const inputs = ref<InputComponent[]>([
     {
-        id: '1',
-        kpiCode: 'ROE',
-        kpiName: 'Return on Equity',
-        formulaRef: 'NI/Avg(SE)',
-        value: 15.5,
-        unit: '%',
-        periodId: 'Q3/2024',
-        certificationId: 'CERT-001',
-        asOf: '30/09/2024',
-        paramHash: 'abc123'
+        id: 'IC-01',
+        name: 'NetIncome',
+        value: '1.234 Tỷ',
+        source: 'B02 KQHDKD',
+        period: 'Q2-2026',
+        formulaRef: '#31',
+        deepLink: '/view/dat/002/a',
     },
     {
-        id: '2',
-        kpiCode: 'ROA',
-        kpiName: 'Return on Assets',
-        formulaRef: 'NI/Avg(TA)',
-        value: 8.2,
-        unit: '%',
-        periodId: 'Q3/2024',
-        certificationId: 'CERT-001',
-        asOf: '30/09/2024',
-        paramHash: 'def456'
-    },
-    {
-        id: '3',
-        kpiCode: 'EBITDA',
-        kpiName: 'EBITDA Margin',
-        formulaRef: '(EBIT+D&A)/Revenue',
-        value: 22.1,
-        unit: '%',
-        periodId: 'Q3/2024',
-        certificationId: 'CERT-002',
-        asOf: '30/09/2024',
-        paramHash: 'ghi789'
+        id: 'IC-02',
+        name: 'ShareholdersEquity',
+        value: '6.678 Tỷ',
+        source: 'B01 CDKT',
+        period: 'Q2-2026',
+        formulaRef: '#50',
+        deepLink: '/view/dat/002/a',
     },
 ])
 
-export const selectedKpi = ref<KpiRecord | null>(null)
+export const lineage = ref<LineageStep[]>([
+    {
+        id: 'LS-01',
+        step: 1,
+        description: 'Lấy NetIncome',
+        formula: '#31 (B02 KQHDKD row)',
+        result: '1,234,000,000',
+    },
+    {
+        id: 'LS-02',
+        step: 2,
+        description: 'Lấy ShareholdersEquity',
+        formula: '#50 (B01 CDKT row)',
+        result: '6,678,000,000',
+    },
+    {
+        id: 'LS-03',
+        step: 3,
+        description: 'Tính ROE = NetIncome / ShareholdersEquity',
+        formula: '1,234,000,000 / 6,678,000,000',
+        result: '18.48%',
+    },
+    {
+        id: 'LS-04',
+        step: 4,
+        description: 'Làm tròn',
+        formula: '',
+        result: '18.5%',
+    },
+])
 
-export async function loadData() {
+export const allLineageSteps = computed(() => lineage.value)
+export const certifiedCount = computed(() => (identity.value.certStatus === 'CERTIFIED' ? 1 : 0))
+
+// ============================================================
+// LAYER 4: SCREEN STATE & ACTIONS
+// ============================================================
+export const loading = ref(false)
+
+export function openPanel(kpi: string, period: string, scen: Scenario) {
+    kpiCode.value = kpi
+    periodId.value = period
+    scenario.value = scen
     screenState.value = 'LOADING'
-    await new Promise(r => setTimeout(r, 300))
+    loading.value = true
+    isOpen.value = true
+}
+
+export async function loadExplain() {
+    screenState.value = 'LOADING'
+    loading.value = true
+    await new Promise(r => setTimeout(r, 600))
+    const notFound = Math.random() < 0.1 // 10% chance for demo
+    if (notFound) {
+        screenState.value = 'NOT_FOUND'
+        errorMessage.value = t('UID001_KPI_NOT_FOUND')
+        loading.value = false
+        return
+    }
     screenState.value = 'LOADED'
+    loading.value = false
 }
 
-export function onSelectKpi(kpi: KpiRecord) {
-    selectedKpi.value = kpi
+export function closePanel() {
+    isOpen.value = false
+    screenState.value = 'INITIAL'
+    kpiCode.value = null
+    periodId.value = null
+    errorMessage.value = ''
 }
 
-export function onExport() {
-    showToastMsg('Export đang được chuẩn bị...', 'success')
+export function setError(msg: string) {
+    screenState.value = 'ERROR'
+    errorMessage.value = msg
+    loading.value = false
 }
 
+export function retry() {
+    loadExplain()
+}
 
+export async function copyFormula() {
+    const formula = identity.value.formula
+    try {
+        await navigator.clipboard.writeText(formula)
+    } catch (err) {
+        // Fallback for older browsers
+        const textarea = document.createElement('textarea')
+        textarea.value = formula
+        document.body.appendChild(textarea)
+        textarea.select()
+        document.execCommand('copy')
+        document.body.removeChild(textarea)
+    }
+}
+
+export function drillToDetail(deepLink: string) {
+    // Navigate to source screen (DAT-002 etc.)
+    console.log('Drill to:', deepLink)
+}
+
+export function getCertBadgeClass(status: CertStatus): string {
+    return `cert-badge--${status.toLowerCase()}`
+}
+
+export function getScenarioLabel(s: Scenario): string {
+    const labels: Record<Scenario, string> = {
+        Actual: t('UID001_SCENARIO_ACTUAL'),
+        Budget: t('UID001_SCENARIO_BUDGET'),
+        Forecast: t('UID001_SCENARIO_FORECAST'),
+    }
+    return labels[s]
+}
+
+// Expose typed helpers
+export function tCert(status: CertStatus): string {
+    return status === 'CERTIFIED' ? t('UID001_CERTIFIED') : t('UID001_UNCERTIFIED')
+}

@@ -15,21 +15,21 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KPI × kỳ ra Excel/CSV/PDF/JSON với bộ lọc khoảng ngày tùy chọn.
 
-## 2. User story
+## §2 User story
 
 > Là **CFO**, tôi muốn **xuất bảng KPI 8 quý ra Excel** với định dạng chuẩn, để **chia sẻ với đồng nghiệp không cần vào app**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ        | Điều kiện              | Đến tiếp         |
 |-----------|--------------------------|-------------------|
 | TSX-001/a | Click tab "Xuất Dữ Liệu" | TSX-001/c (tab)  |
 
-## 4. Bố cục (wire) — SDL
+## §4 Bố cục (wire) — SDL
 
 > **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: export configuration dialog (Transaction Script — terminal action).
 
@@ -135,7 +135,7 @@ Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KP
 
 
 
-## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (14 keys per file)
+## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (14 keys per file)
 
 | Key | vi | en |
 |---|---|---|
@@ -168,7 +168,7 @@ Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KP
 
 > **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-001C vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Parent tab**: [TSX-001/a Workspace Đa kỳ](./a/SPEC.md) — provides time series metric data, date range, column definitions (domain §6.2 upstream; BR-TSX-001c-15)
 - **Domain**: [./domain/design.md](./domain/design.md) — BC TSX (Time Series), Subdomain Export, Pattern Transaction Script

@@ -1,16 +1,16 @@
-import {currentLang} from '@/composables/useLanguage'
+import { currentLang } from '@/composables/useLanguage'
 
 /**
  * CAS001 - Bảng điều khiển Dòng tiền
  * ViewModel
  */
-import {ref} from 'vue'
+import { computed, ref, watch } from 'vue'
 
 export const i18n = {
     vi: {
         CAS001_1: 'Bảng điều khiển Dòng tiền',
         CAS001_2: 'Tài khoản NH',
-        CAS001_3: 'Quỹ tiền mặt',
+        CAS001_3: 'Kỳ',
         CAS001_4: 'Thêm',
         CAS001_5: 'Tổng số dư khả dụng',
         CAS001_6: 'Dòng tiền thuần lũy kế',
@@ -48,7 +48,7 @@ export const i18n = {
     en: {
         CAS001_1: 'Cash Flow Dashboard',
         CAS001_2: 'Bank Account',
-        CAS001_3: 'Cash Fund',
+        CAS001_3: 'Period',
         CAS001_4: 'Add',
         CAS001_5: 'Total Available Balance',
         CAS001_6: 'Net Cash Flow YTD',
@@ -97,31 +97,43 @@ export const netCashFlow = ref(850000000)
 export const quickRatio = ref(1.45)
 export const cashRatio = ref(0.82)
 
+// Z-CMD state
+export const period = ref('Q2-2026')
+export const activeAccount = ref<string | null>(null)
+
+// Z-SUB state
+export const currency = ref('VND')
+export const fromDate = ref('')
+export const toDate = ref('')
+
+// Z-WORK state
+export const activeTab = ref<'summary' | 'forecast' | 'detail'>('summary')
+
 export interface BankAccount {
-    id: string;
-    name: string;
-    balance: number;
+    id: string
+    name: string
+    balance: number
     currency: string
 }
 
 export interface Transaction {
-    id: string;
-    date: string;
-    description: string;
-    inflow: number;
-    outflow: number;
+    id: string
+    date: string
+    description: string
+    inflow: number
+    outflow: number
     balance: number
 }
 
 export const accounts = ref<BankAccount[]>([
-    {id: '1', name: 'Vietcombank', balance: 8500000000, currency: 'VND'},
-    {id: '2', name: 'Techcombank', balance: 4000000000, currency: 'VND'},
+    { id: '1', name: 'Vietcombank', balance: 8500000000, currency: 'VND' },
+    { id: '2', name: 'Techcombank', balance: 4000000000, currency: 'VND' },
 ])
 
 export const transactions = ref<Transaction[]>([
-    {id: '1', date: '2025-07-15', description: 'Thu bán hàng', inflow: 150000000, outflow: 0, balance: 8500000000},
-    {id: '2', date: '2025-07-14', description: 'Thanh toán NCC', inflow: 0, outflow: 45000000, balance: 8350000000},
-    {id: '3', date: '2025-07-13', description: 'Thu cổ tức', inflow: 320000000, outflow: 0, balance: 8395000000},
+    { id: '1', date: '2025-07-15', description: 'Thu bán hàng', inflow: 150000000, outflow: 0, balance: 8500000000 },
+    { id: '2', date: '2025-07-14', description: 'Thanh toán NCC', inflow: 0, outflow: 45000000, balance: 8350000000 },
+    { id: '3', date: '2025-07-13', description: 'Thu cổ tức', inflow: 320000000, outflow: 0, balance: 8395000000 },
 ])
 
 export const toastMessage = ref('')
@@ -133,8 +145,8 @@ export function fmtMoney(n: number) {
 }
 
 export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg;
-    toastType.value = type;
+    toastMessage.value = msg
+    toastType.value = type
     showToast.value = true
     setTimeout(() => {
         showToast.value = false
@@ -143,12 +155,12 @@ export function showToastMsg(msg: string, type: 'success' | 'error' = 'success')
 
 export async function loadData() {
     screenState.value = 'LOADING'
-    await new Promise(r => setTimeout(r, 400))
+    await new Promise((r) => setTimeout(r, 400))
     screenState.value = 'LOADED'
 }
 
 export function onRefresh() {
-    loadData();
+    loadData()
     showToastMsg(`${t('CAS001_11')} ✓`, 'success')
 }
 
@@ -160,4 +172,29 @@ export function onAdd() {
     showToastMsg(`${t('CAS001_4')} ✓`, 'success')
 }
 
+export function setActiveAccount(id: string) {
+    activeAccount.value = id
+}
+
+export function goHome() {
+    // Navigate to HOM-001
+    showToastMsg('Điều hướng đến HOM-001 Trung tâm quyết định.', 'info')
+}
+
+export function viewB03() {
+    showToastMsg('Mở chi tiết B03 (CAS-003).', 'info')
+}
+
+export function viewForecast() {
+    activeTab.value = 'forecast'
+}
+
+export function goToAcc001(accountId: string) {
+    activeTab.value = 'detail'
+    showToastMsg(`Drill vào ACC-001 cho tài khoản ${accountId}.`, 'info')
+}
+
+export function openSource() {
+    showToastMsg('Mở nguồn dữ liệu (SET-CF-01).', 'info')
+}
 

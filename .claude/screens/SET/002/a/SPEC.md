@@ -17,22 +17,22 @@
 
 ---
 
-## 1. Mục đích
+## §1 Mục đích
 
 Cấu hình thông tin hệ thống cơ bản: tên công ty, mã số thuế, năm tài chính, đơn vị tiền tệ mặc định.
 
-## 2. User story
+## §2 User story
 
 > Là **QTV**, tôi muốn **cấu hình thông tin hệ thống**, để **dữ liệu tài chính được hiển thị đúng đơn vị và năm tài chính**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ              | Điều kiện         | Đến tiếp           |
 |-----------------|-------------------|---------------------|
 | Menu            | "Hệ thống → Cài đặt → Hệ thống" | SET-002A |
 | Deep-link       | `/view/set/002/a` | SET-002A            |
 
-## 4. Bố cục (wire)
+## §4 Bố cục (wire)
 
 **Pattern:** FB-15 Configuration Workspace (setting form).
 
@@ -53,7 +53,7 @@ FULL SCREEN
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 5. Truong & control
+## §5 Trường & control
 
 | Mã                     | Label VN            | Kieu        | Nguồn / Ghi chú                          |
 |------------------------|---------------------|-------------|--------------------------------------------|
@@ -62,13 +62,13 @@ FULL SCREEN
 | `fiscalYear`           | Năm tài chính       | Select      | 2024, 2023                                  |
 | `baseCurrency`         | Đơn vị tiền tệ      | Select      | VND, USD                                    |
 
-## 6. Hanh dong
+## §6 Hanh dong
 
 | Nut / Action          | Ket qua                              | Use Case     |
 |-----------------------|--------------------------------------|--------------|
 | **Lưu**               | Lưu cấu hình hệ thống                | UC-SET-002   |
 
-## 7. State Machine
+## §7 State Machine
 
 | State       | Trigger                | UI                                   |
 |-------------|------------------------|--------------------------------------|
@@ -78,7 +78,7 @@ FULL SCREEN
 | `SUCCESS`   | Save completed         | Toast success                        |
 | `ERROR`     | Save failed            | Error toast                          |
 
-## 8. I18N Keys
+## §8 I18N Keys
 
 | Key | Vietnamese | English | Notes |
 |-----|------------|---------|-------|
@@ -91,6 +91,6 @@ FULL SCREEN
 
 **Total: 6 keys. Target: >= 15. Status: Needs more keys.**
 
-## 9. Liên kết
+## §9 Liên kết
 
 - **Entity**: SystemSettings (companyName, taxId, fiscalYear, baseCurrency)

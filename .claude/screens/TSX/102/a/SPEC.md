@@ -16,22 +16,22 @@
 
 ---
 
-## 1. Mục đích (1–2 câu)
+## §1 Mục đích (1–2 câu)
 
 Cấu hình hệ thống spine kỳ: giới hạn lịch sử (60M/20Q/10Y), tháng bắt đầu năm tài chính (sync từ SYS-101) và quy tắc hiển thị nháp — thay đổi ảnh hưởng toàn cục mọi màn hình TS analytics.
 
-## 2. User story
+## §2 User story
 
 > Là **QTV**, tôi muốn **đặt horizon tối đa và tháng bắt đầu năm TC**, để **bulk DATA-06 và TS query nhất quán**.
 
-## 3. Điều kiện vào / Deep-link
+## §3 Điều kiện vào / Deep-link
 
 | Từ         | Điều kiện  | Đến tiếp |
 |------------|------------|----------|
 | Settings hub | Menu "Phân tích đa kỳ → Cài đặt → Period spine" | TSX-102/a |
 | Triển khai | Sau SYS-101/a (company settings — fiscalYearStartMonth source) | TSX-102/a |
 
-## 4. Bố cục (wire) — SDL
+## §4 Bố cục (wire) — SDL
 
 > **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: PATTERN-006 Form with Sections (domain §6.1 header).
 
@@ -104,7 +104,7 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - Horizon = 12Q default (3-year forward projection)
 
 
-## 13. §13 I18N Keys — actual ./i18n/vi.json + en.json (27 keys per file)
+## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (27 keys per file)
 
 | Key | vi | en |
 |---|---|---|
@@ -161,7 +161,7 @@ FULL SCREEN (SDL-A / D2 — Form density)
 | Period range | fromPeriodId / toPeriodId | PeriodSettingsVO |
 
 
-## 14. Liên kết
+## §14 Liên kết
 
 - **Settings hub menu**: Phân tích đa kỳ → Cài đặt → Period spine (legacy SET-TS-01 → TSX-102 per domain §1 screen mapping)
 - **Upstream**: [SYS-101/a Doanh nghiệp & chế độ BCTC](../SYS/101/a/SPEC.md) — fiscalYearStartMonth synced on every load (domain §9 lineage "SYS-01 Company settings"; BR-TSX102-006; entity "Sync: fiscalYearStartMonth from SET-SYS-01")

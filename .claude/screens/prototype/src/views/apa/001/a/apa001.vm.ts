@@ -1,5 +1,5 @@
-import {currentLang, setLanguage} from '@/composables/useLanguage'
-import {computed, reactive, ref} from 'vue'
+import { currentLang, setLanguage } from '@/composables/useLanguage'
+import { computed, reactive, ref } from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -7,35 +7,58 @@ import {computed, reactive, ref} from 'vue'
 export const i18n = {
     vi: {
         // Page
-        'APA001_1': 'Tuổi công nợ phải thu',
-        'APA001_2': 'Xuất Excel',
-        'APA001_3': 'Lọc quá hạn',
-        'APA001_50': 'Nguồn dữ liệu',
-        'APA001_51': 'Thao tác hàng loạt',
-        // KPIs
-        'APA001_10': 'Tổng công nợ mở',
-        'APA001_11': '▲ Quá hạn',
-        'APA001_12': 'Tất cả hóa đơn mở',
-        'APA001_13': 'DSO (ngày)',
-        'APA001_14': 'ngày',
-        'APA001_15': '▲ Từ kỳ trước',
-        'APA001_16': 'Lãi nhuận',
-        'APA001_17': 'Tổng quá hạn',
-        'APA001_18': 'Số hóa đơn',
-        'APA001_19': '▲ Quá hạn',
-        'APA001_20': 'Hóa đơn quá hạn',
-        'APA001_21': 'Số KH nợ',
-        'APA001_22': '▲ Có nợ',
-        'APA001_23': 'Khách hàng nợ',
-        // Search
-        'APA001_40': 'Tìm kiếm hóa đơn...',
-        'APA001_41': 'Lọc theo tuổi',
-        'APA001_42': 'Tất cả tuổi',
-        'APA001_43': 'Trong hạn',
-        'APA001_44': '1–30 ngày',
-        'APA001_45': '31–60 ngày',
-        'APA001_46': '61–90 ngày',
-        'APA001_47': 'Trên 90 ngày',
+        'APA001_1': 'Phải thu & Tuổi nợ',
+        'APA001_2': 'Ngày snapshot',
+        'APA001_3': 'Dải',
+        'APA001_4': 'Dải DSO',
+        'APA001_5': 'Tổng phải thu',
+        'APA001_6': 'Tỷ lệ quá hạn',
+        'APA001_7': 'Kỳ thu tiền BQ',
+        'APA001_8': 'Chu kỳ tiền mặt',
+        'APA001_9': 'tỷ VND',
+        'APA001_10': '%',
+        'APA001_11': 'ngày',
+        'APA001_12': 'Tất cả',
+        'APA001_13': 'Trong hạn',
+        'APA001_14': '1–30 ngày',
+        'APA001_15': '31–60 ngày',
+        'APA001_16': '61–90 ngày',
+        'APA001_17': '>90 ngày',
+        'APA001_18': 'Khách hàng',
+        'APA001_19': 'Hóa đơn',
+        'APA001_20': 'Ngày phát hành',
+        'APA001_21': 'Hạn thanh toán',
+        'APA001_22': 'Còn nợ',
+        'APA001_23': 'Quá hạn',
+        'APA001_24': 'Nhóm tuổi nợ',
+        'APA001_25': '% HM',
+        'APA001_26': 'Kỳ',
+        'APA001_27': 'DSO',
+        'APA001_28': 'Δ',
+        'APA001_29': 'YoY',
+        'APA001_30': 'Đã chứng thực',
+        'APA001_31': 'Xuất Excel',
+        'APA001_32': 'Lọc quá hạn',
+        'APA001_33': 'Mở nguồn dữ liệu',
+        'APA001_34': 'Đưa vào kế hoạch dòng tiền',
+        'APA001_35': 'Đang tải dữ liệu phải thu...',
+        'APA001_36': 'Không thể tải dữ liệu. Thử lại.',
+        'APA001_37': 'Chưa nạp phải thu mở.',
+        'APA001_38': 'Trong hạn',
+        'APA001_39': '1–30 ngày',
+        'APA001_40': '31–60 ngày',
+        'APA001_41': '61–90 ngày',
+        'APA001_42': '>90 ngày',
+        'APA001_43': 'Cơ cấu tuổi nợ 5 bucket + DSO 24 tháng',
+        'APA001_44': 'DSO thực tế',
+        'APA001_45': 'Số ngày phải thu bình quân (DSO) là gì?',
+        'APA001_46': 'Cập nhật ngày',
+        'APA001_47': 'Lọc',
+        'APA001_48': 'Đưa vào CF-02 thu',
+        'APA001_49': 'Dữ liệu mới',
+        'APA001_50': 'Cùng kỳ năm ngoái',
+        'APA001_51': 'DSO (ngày)',
+        'APA001_52': 'Số ngày phải thu bình quân',
         // Table
         'APA001_60': 'Số hóa đơn',
         'APA001_61': 'Khách hàng',
@@ -55,39 +78,62 @@ export const i18n = {
         'APA001_93': 'Xóa hóa đơn',
         // Toast
         'APA001_100': 'Thao tác thành công',
-        'APA001_101': 'Số tiền phải lớn hơn 0'
+        'APA001_101': 'Số tiền phải lớn hơn 0',
     },
     en: {
         // Page
-        'APA001_1': 'AR Aging Analysis',
-        'APA001_2': 'Export Excel',
-        'APA001_3': 'Filter Overdue',
-        'APA001_50': 'Data Source',
-        'APA001_51': 'Bulk Action',
-        // KPIs
-        'APA001_10': 'Total Open AR',
-        'APA001_11': '▲ Overdue',
-        'APA001_12': 'All open invoices',
-        'APA001_13': 'DSO (Days)',
-        'APA001_14': 'days',
-        'APA001_15': '▲ From prior period',
-        'APA001_16': 'P/L',
-        'APA001_17': 'Total Overdue',
-        'APA001_18': 'Invoice Count',
-        'APA001_19': '▲ Overdue',
-        'APA001_20': 'Overdue invoices',
-        'APA001_21': 'Customers with Debt',
-        'APA001_22': '▲ With debt',
-        'APA001_23': 'Debtor customers',
-        // Search
-        'APA001_40': 'Search invoices...',
-        'APA001_41': 'Filter by aging bucket',
-        'APA001_42': 'All buckets',
-        'APA001_43': 'Current',
-        'APA001_44': '1–30 days',
-        'APA001_45': '31–60 days',
-        'APA001_46': '61–90 days',
-        'APA001_47': 'Over 90 days',
+        'APA001_1': 'AR Aging & Overdue Analysis',
+        'APA001_2': 'Snapshot Date',
+        'APA001_3': 'Range',
+        'APA001_4': 'DSO Range',
+        'APA001_5': 'Total Receivables',
+        'APA001_6': 'Overdue Rate',
+        'APA001_7': 'DSO (Days)',
+        'APA001_8': 'Cash Conversion Cycle',
+        'APA001_9': 'billion VND',
+        'APA001_10': '%',
+        'APA001_11': 'days',
+        'APA001_12': 'All',
+        'APA001_13': 'Current',
+        'APA001_14': '1–30 days',
+        'APA001_15': '31–60 days',
+        'APA001_16': '61–90 days',
+        'APA001_17': 'Over 90 days',
+        'APA001_18': 'Customer',
+        'APA001_19': 'Invoice',
+        'APA001_20': 'Issue Date',
+        'APA001_21': 'Due Date',
+        'APA001_22': 'Open Amount',
+        'APA001_23': 'Days Past Due',
+        'APA001_24': 'Aging Bucket',
+        'APA001_25': 'Credit Util %',
+        'APA001_26': 'Period',
+        'APA001_27': 'DSO',
+        'APA001_28': 'Δ',
+        'APA001_29': 'YoY',
+        'APA001_30': 'Certified',
+        'APA001_31': 'Export Excel',
+        'APA001_32': 'Filter Overdue',
+        'APA001_33': 'Open Data Source',
+        'APA001_34': 'Add to Cash Flow Plan',
+        'APA001_35': 'Loading AR aging data...',
+        'APA001_36': 'Cannot load data. Retry.',
+        'APA001_37': 'No open receivables loaded.',
+        'APA001_38': 'Current',
+        'APA001_39': '1–30 days',
+        'APA001_40': '31–60 days',
+        'APA001_41': '61–90 days',
+        'APA001_42': 'Over 90 days',
+        'APA001_43': 'Aging bucket composition + DSO 24 months',
+        'APA001_44': 'Actual DSO',
+        'APA001_45': 'What is Days Sales Outstanding (DSO)?',
+        'APA001_46': 'Refresh date',
+        'APA001_47': 'Filter',
+        'APA001_48': 'Add to CF-02 cash flow',
+        'APA001_49': 'Data fresh',
+        'APA001_50': 'Same period last year',
+        'APA001_51': 'DSO (days)',
+        'APA001_52': 'Average days to collect receivables',
         // Table
         'APA001_60': 'Invoice No',
         'APA001_61': 'Customer',
@@ -107,8 +153,8 @@ export const i18n = {
         'APA001_93': 'Delete Invoice',
         // Toast
         'APA001_100': 'Action succeeded',
-        'APA001_101': 'Amount must be greater than 0'
-    }
+        'APA001_101': 'Amount must be greater than 0',
+    },
 }
 
 export function t(key: string): string {
@@ -127,25 +173,32 @@ export interface Invoice {
     id: string
     invoiceNumber: string
     customerName: string
+    issueDate: string
     dueDate: string
     openAmount: number
     amountDue: number
     daysPastDue: number
     bucket: 'CURRENT' | 'PD1_30' | 'PD31_60' | 'PD61_90' | 'PD90P'
+    creditLimit: number | null
+    creditLimitUtilizationPct: number | null
+    creditLimitStatus: 'WITHIN_LIMIT' | 'NEAR_LIMIT' | 'OVER_LIMIT' | 'UNKNOWN'
+    snapshotAt: string
+    dataFreshness: 'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA'
 }
 
-export interface InvoiceSummary {
-    totalOpenAmount: number
-    totalOverdue: number
+export interface ARSummary {
+    totalReceivables: number
+    overdueRate: number
     dsoDays: number
-    customerCount: number
+    cccDays: number
 }
 
-export interface DSOTrend {
+export interface DSOPoint {
     period: string
-    avgAR: number
-    dso: number
-    trend: string
+    dsoDays: number
+    deltaVsPrevMonth: number | null
+    deltaVsLastYear: number | null
+    certStatus: 'VERIFIED' | 'PENDING'
 }
 
 const _mockInvoices: Invoice[] = [
@@ -153,91 +206,110 @@ const _mockInvoices: Invoice[] = [
         id: 'inv-001',
         invoiceNumber: 'INV-2026-001',
         customerName: 'Công ty ABC',
-        dueDate: '05/09/2026',
+        issueDate: '01/05/2026',
+        dueDate: '31/05/2026',
         openAmount: 45000000,
         amountDue: 45000000,
-        daysPastDue: 5,
-        bucket: 'PD1_30'
+        daysPastDue: 30,
+        bucket: 'PD1_30',
+        creditLimit: 100000000,
+        creditLimitUtilizationPct: 45,
+        creditLimitStatus: 'WITHIN_LIMIT',
+        snapshotAt: '2026-06-30T08:00:00Z',
+        dataFreshness: 'FRESH',
     },
     {
         id: 'inv-002',
         invoiceNumber: 'INV-2026-002',
         customerName: 'Công ty XYZ',
-        dueDate: '15/09/2026',
-        openAmount: 120000000,
-        amountDue: 120000000,
-        daysPastDue: 0,
-        bucket: 'CURRENT'
+        issueDate: '15/04/2026',
+        dueDate: '15/05/2026',
+        openAmount: 300000000,
+        amountDue: 300000000,
+        daysPastDue: 46,
+        bucket: 'PD31_60',
+        creditLimit: 250000000,
+        creditLimitUtilizationPct: 120,
+        creditLimitStatus: 'OVER_LIMIT',
+        snapshotAt: '2026-06-30T08:00:00Z',
+        dataFreshness: 'FRESH',
     },
     {
         id: 'inv-003',
         invoiceNumber: 'INV-2026-003',
         customerName: 'Công ty MNO',
-        dueDate: '01/08/2026',
-        openAmount: 80000000,
-        amountDue: 80000000,
-        daysPastDue: 40,
-        bucket: 'PD31_60'
+        issueDate: '28/02/2026',
+        dueDate: '30/04/2026',
+        openAmount: 800000000,
+        amountDue: 800000000,
+        daysPastDue: 91,
+        bucket: 'PD90P',
+        creditLimit: 320000000,
+        creditLimitUtilizationPct: 250,
+        creditLimitStatus: 'OVER_LIMIT',
+        snapshotAt: '2026-06-30T08:00:00Z',
+        dataFreshness: 'FRESH',
     },
     {
         id: 'inv-004',
         invoiceNumber: 'INV-2026-004',
         customerName: 'Công ty PQR',
-        dueDate: '10/07/2026',
+        issueDate: '10/05/2026',
+        dueDate: '10/06/2026',
         openAmount: 200000000,
         amountDue: 200000000,
-        daysPastDue: 75,
-        bucket: 'PD61_90'
+        daysPastDue: 0,
+        bucket: 'CURRENT',
+        creditLimit: 900000000,
+        creditLimitUtilizationPct: 22,
+        creditLimitStatus: 'WITHIN_LIMIT',
+        snapshotAt: '2026-06-30T08:00:00Z',
+        dataFreshness: 'FRESH',
     },
     {
         id: 'inv-005',
         invoiceNumber: 'INV-2026-005',
         customerName: 'Công ty STU',
-        dueDate: '01/06/2026',
+        issueDate: '01/06/2026',
+        dueDate: '01/07/2026',
         openAmount: 150000000,
         amountDue: 150000000,
-        daysPastDue: 110,
-        bucket: 'PD90P'
-    }
+        daysPastDue: -30,
+        bucket: 'CURRENT',
+        creditLimit: 500000000,
+        creditLimitUtilizationPct: 30,
+        creditLimitStatus: 'WITHIN_LIMIT',
+        snapshotAt: '2026-06-30T08:00:00Z',
+        dataFreshness: 'FRESH',
+    },
 ]
 
-const _mockDSOTrend: DSOTrend[] = [
-    {period: 'Q2-2026', avgAR: 850000000, dso: 42, trend: '▲ 3'},
-    {period: 'Q3-2026', avgAR: 920000000, dso: 45, trend: '▲ 3'},
-    {period: 'Q4-2026', avgAR: 1050000000, dso: 48, trend: '▲ 3'}
+const _mockDSOTrend: DSOPoint[] = [
+    { period: '2025-Q2', dsoDays: 45, deltaVsPrevMonth: '+2', deltaVsLastYear: '-1', certStatus: 'VERIFIED' },
+    { period: '2025-Q3', dsoDays: 47, deltaVsPrevMonth: '+2', deltaVsLastYear: '0', certStatus: 'VERIFIED' },
+    { period: '2025-Q4', dsoDays: 52, deltaVsPrevMonth: '+5', deltaVsLastYear: '+2', certStatus: 'PENDING' },
 ]
 
-export function getInvoiceList(query?: { search?: string; bucket?: string }): Invoice[] {
+export function getInvoiceList(query?: { bucket?: string }): Invoice[] {
     let data = [..._mockInvoices]
-
-    if (query?.search?.trim()) {
-        const search = query.search.toLowerCase()
-        data = data.filter(r => r.invoiceNumber.toLowerCase().includes(search) || r.customerName.toLowerCase().includes(search))
-    }
-
     if (query?.bucket && query.bucket.length > 0) {
-        data = data.filter(r => r.bucket === query.bucket)
+        data = data.filter((r) => r.bucket === query.bucket)
     }
-
     return data
 }
 
-export function getInvoiceSummary(): InvoiceSummary {
+export function getInvoiceSummary(): ARSummary {
     const data = _mockInvoices
-    const totalOpenAmount = data.reduce((sum, inv) => sum + inv.openAmount, 0)
-    const totalOverdue = data.filter(inv => inv.daysPastDue > 0).reduce((sum, inv) => sum + inv.openAmount, 0)
+    const totalReceivables = data.reduce((sum, inv) => sum + inv.openAmount, 0)
+    const overdueAmount = data.filter((inv) => inv.daysPastDue > 0).reduce((sum, inv) => sum + inv.openAmount, 0)
+    const overdueRate = totalReceivables > 0 ? (overdueAmount / totalReceivables) * 100 : 0
     const avgDSO = Math.round(data.reduce((sum, inv) => sum + inv.daysPastDue, 0) / data.length)
-    const customerCount = new Set(data.map(inv => inv.customerName)).size
+    const cccDays = 67 // SPEC wireframe value
 
-    return {
-        totalOpenAmount,
-        totalOverdue,
-        dsoDays: avgDSO,
-        customerCount
-    }
+    return { totalReceivables, overdueRate, dsoDays: avgDSO, cccDays }
 }
 
-export function getDSOTrend(): DSOTrend[] {
+export function getDSOTrend(): DSOPoint[] {
     return [..._mockDSOTrend]
 }
 
@@ -250,34 +322,49 @@ export function bucketLabel(bucket: string): string {
         PD1_30: '1–30 ngày',
         PD31_60: '31–60 ngày',
         PD61_90: '61–90 ngày',
-        PD90P: 'Trên 90 ngày'
+        PD90P: 'Trên 90 ngày',
     }
     return labels[bucket] || bucket
+}
+
+export const buckets = [
+    { id: '', labelKey: 'APA001_12', label: 'Tất cả' },
+    { id: 'CURRENT', labelKey: 'APA001_13', label: 'Trong hạn' },
+    { id: 'PD1_30', labelKey: 'APA001_14', label: '1–30 ngày' },
+    { id: 'PD31_60', labelKey: 'APA001_15', label: '31–60 ngày' },
+    { id: 'PD61_90', labelKey: 'APA001_16', label: '61–90 ngày' },
+    { id: 'PD90P', labelKey: 'APA001_17', label: 'Trên 90 ngày' },
+]
+
+export function bucketCount(bucketId: string): number {
+    return getInvoiceList({ bucket: bucketId || undefined }).length
 }
 
 // ============================================================
 // LAYER 4: Screen State & Actions
 // ============================================================
 export const loading = ref(false)
-export const searchQuery = ref('')
+export const asOfDate = ref('30/06/2026')
+export const dsoRange = ref('24m')
 export const bucketFilter = ref('')
+export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'EMPTY' | 'ERROR'>('LOADED')
+export const dataFreshness = ref<'FRESH' | 'WARNING' | 'STALE' | 'FAILED' | 'NO_DATA'>('FRESH')
 
 export const summary = computed(() => getInvoiceSummary())
 export const dsoTrend = computed(() => getDSOTrend())
 
 export const filteredInvoices = computed<Invoice[]>(() => {
-    return getInvoiceList({
-        search: searchQuery.value,
-        bucket: bucketFilter.value
-    })
+    return getInvoiceList({ bucket: bucketFilter.value || undefined })
 })
 
-// Detail panel state (layout standard: click row → detail panel)
+export const asOfOptions = computed(() => ['30/06/2026', '31/05/2026', '30/04/2026'])
+
+// Detail panel state
 export const selectedInvoiceId = ref<string | null>(null)
 
 export const selectedInvoice = computed<Invoice | undefined>(() => {
     if (!selectedInvoiceId.value) return undefined
-    return filteredInvoices.value.find(inv => inv.id === selectedInvoiceId.value)
+    return filteredInvoices.value.find((inv) => inv.id === selectedInvoiceId.value)
 })
 
 export function openDetail(id: string): void {
@@ -292,158 +379,43 @@ export function closeDetail(): void {
 export const toast = ref<{ message: string; type: 'success' | 'error' | 'info' } | null>(null)
 
 export function showToast(message: string, type: 'success' | 'error' | 'info' = 'success') {
-    toast.value = {message, type}
+    toast.value = { message, type }
     setTimeout(() => {
         toast.value = null
     }, 4000)
 }
 
-// Modal state (kept from original, minimal)
-export const showCreateModal = ref(false)
-export const showDeleteModal = ref(false)
-export const showEditModal = ref(false)
-export const deleteTarget = ref<Invoice | null>(null)
-
-export function openCreateModal() {
-    showCreateModal.value = true
+export function reloadData(): void {
+    screenState.value = 'LOADING'
+    setTimeout(() => {
+        screenState.value = filteredInvoices.value.length > 0 ? 'LOADED' : 'EMPTY'
+    }, 600)
 }
 
-export function closeCreateModal() {
-    showCreateModal.value = false
+export function refreshData(): void {
+    reloadData()
 }
 
-export function confirmDelete(invoice: Invoice) {
-    deleteTarget.value = invoice
-    showDeleteModal.value = true
-}
-
-export function closeDeleteModal() {
-    showDeleteModal.value = false
-    deleteTarget.value = null
-}
-
-export function deleteInvoice() {
-    if (deleteTarget.value) {
-        const idx = _mockInvoices.findIndex(inv => inv.id === deleteTarget.value!.id)
-        if (idx !== -1) {
-            _mockInvoices.splice(idx, 1)
-        }
-    }
-    closeDeleteModal()
-    showToast('Đã xóa hóa đơn', 'success')
-}
-
-export const newInvoice = reactive<Partial<Invoice> & { customerName: string }>({
-    invoiceNumber: '',
-    customerName: '',
-    dueDate: '',
-    openAmount: 0,
-    amountDue: 0,
-    daysPastDue: 0,
-    bucket: 'CURRENT'
-})
-
-export const editingInvoice = ref<Invoice | null>(null)
-export const editForm = reactive<Partial<Invoice>>({
-    invoiceNumber: '',
-    customerName: '',
-    dueDate: '',
-    openAmount: 0,
-    amountDue: 0,
-    daysPastDue: 0,
-    bucket: 'CURRENT'
-})
-
-export function openEditModal() {
-    showEditModal.value = true
-}
-
-export function closeEditModal() {
-    showEditModal.value = false
-    editingInvoice.value = null
-    editForm.invoiceNumber = ''
-    editForm.customerName = ''
-    editForm.dueDate = ''
-    editForm.openAmount = 0
-    editForm.amountDue = 0
-    editForm.daysPastDue = 0
-    editForm.bucket = 'CURRENT'
-}
-
-export function editInvoice(invoice: Invoice) {
-    editingInvoice.value = invoice
-    editForm.invoiceNumber = invoice.invoiceNumber
-    editForm.customerName = invoice.customerName
-    editForm.dueDate = invoice.dueDate
-    editForm.openAmount = invoice.openAmount
-    editForm.amountDue = invoice.amountDue
-    editForm.daysPastDue = invoice.daysPastDue
-    editForm.bucket = invoice.bucket
-    showEditModal.value = true
-}
-
-export function saveEdit() {
-    if (!editingInvoice.value) return
-    const idx = _mockInvoices.findIndex(inv => inv.id === editingInvoice.value!.id)
-    if (idx === -1) return
-    _mockInvoices[idx] = {
-        ..._mockInvoices[idx],
-        invoiceNumber: editForm.invoiceNumber!,
-        customerName: editForm.customerName!,
-        dueDate: editForm.dueDate!,
-        openAmount: editForm.openAmount!,
-        amountDue: editForm.amountDue!,
-        daysPastDue: editForm.daysPastDue!,
-        bucket: editForm.bucket!
-    }
-    closeEditModal()
-    showToast('Đã cập nhật hóa đơn', 'success')
-}
-
-export function createInvoice() {
-    if (!newInvoice.invoiceNumber || !newInvoice.customerName || !newInvoice.openAmount) {
-        showToast('Vui lòng điền đầy đủ thông tin bắt buộc', 'error')
-        return
-    }
-    const created: Invoice = {
-        id: 'inv-new-' + Date.now(),
-        invoiceNumber: newInvoice.invoiceNumber,
-        customerName: newInvoice.customerName,
-        dueDate: newInvoice.dueDate || '',
-        openAmount: newInvoice.openAmount,
-        amountDue: newInvoice.openAmount,
-        daysPastDue: 0,
-        bucket: 'CURRENT'
-    }
-    _mockInvoices.push(created)
-    closeCreateModal()
-    showToast('Đã tạo hóa đơn mới', 'success')
-}
-
-export function filterOverdue() {
+export function filterOverdue(): void {
     bucketFilter.value = ''
-    searchQuery.value = ''
     showToast('Đã lọc hóa đơn quá hạn', 'success')
 }
 
-export function openSource() {
-    showToast('Mở nguồn dữ liệu gốc.', 'info')
-}
-
-export function exportExcel() {
-    const data = getInvoiceList({search: searchQuery.value, bucket: bucketFilter.value})
-    const headers = ['Số hóa đơn', 'Khách hàng', 'Ngày đáo hạn', 'Số tiền mở', 'Số tiền nợ', 'Ngày quá hạn', 'Tuổi nợ']
-    const rows = data.map(inv => [
-        inv.invoiceNumber,
+export function exportExcel(): void {
+    const data = getInvoiceList({ bucket: bucketFilter.value || undefined })
+    const headers = ['Khách hàng', 'Hóa đơn', 'Ngày phát hành', 'Hạn thanh toán', 'Còn nợ', 'Quá hạn', 'Nhóm tuổi nợ', '% HM']
+    const rows = data.map((inv) => [
         inv.customerName,
+        inv.invoiceNumber,
+        inv.issueDate,
         inv.dueDate,
         formatCurrency(inv.openAmount),
-        formatCurrency(inv.amountDue),
-        String(inv.daysPastDue),
-        bucketLabel(inv.bucket)
+        String(inv.daysPastDue > 0 ? inv.daysPastDue : '—'),
+        bucketLabel(inv.bucket),
+        String(inv.creditLimitUtilizationPct != null ? inv.creditLimitUtilizationPct.toFixed(0) : '—') + '%',
     ])
-    const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n')
-    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'})
+    const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
@@ -453,14 +425,24 @@ export function exportExcel() {
     showToast('Đã xuất Excel', 'success')
 }
 
+export function explainDso(): void {
+    showToast(t('APA001_45'), 'info')
+}
+
+export function openSource(): void {
+    showToast('Mở nguồn dữ liệu gốc (DATA-04 AR).', 'info')
+}
+
+export function goToCashFlow(): void {
+    showToast('Điều hướng đến CF-02 kế hoạch dòng tiền.', 'info')
+}
+
 // Format helpers
 export function formatCurrency(value: number): string {
     return value.toLocaleString('vi-VN')
 }
 
-// Navigation context (minimal, kept for compatibility)
+// Navigation context (kept for compatibility)
 export function updateCurrentParams(_params: Record<string, string>) {
-    // Navigation context update - kept for parity with PFL/ORD/SEC pattern
+    // Navigation context update
 }
-
-export const editModalOpen = showEditModal
