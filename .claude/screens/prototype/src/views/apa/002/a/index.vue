@@ -258,6 +258,7 @@ import {
     errorMessage,
     kpis,
     loadData,
+    loading,
     onDPOExplain,
     onExport,
     onFeedCashFlow,
@@ -267,6 +268,8 @@ import {
     scheduleItems,
     selectBucket,
     selectPeriodRange,
+    selectedBucket,
+    selectedPeriodRange,
     setSnapshotDate,
     snapshotDate,
     snapshotInfo,
@@ -299,15 +302,6 @@ function fmtMoney(n: number) {
     if (n >= 1e9) return `${(n / 1e9).toFixed(1)} Tỷ`
     if (n >= 1e6) return `${(n / 1e6).toFixed(0)} triệu`
     return n.toString()
-}
-
-function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg
-    toastType.value = type
-    showToast.value = true
-    setTimeout(() => {
-        showToast.value = false
-    }, 3000)
 }
 
 function onSnapshotChange(event: Event) {

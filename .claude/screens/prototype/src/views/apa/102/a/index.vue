@@ -53,7 +53,7 @@
 
             <!-- ===== Z-WORK: Form sections (only when LOADED/DIRTY/SAVED) ===== -->
             <section
-                v-if="screenState === 'LOADED' || screenState === 'DIRTY' || screenState === 'SAVED'"
+                v-if="screenState === 'LOADED' || screenState === 'DIRTY' || screenState === 'SAVED' || screenState === 'SAVING'"
                 class="z-work"
             >
                 <!-- Section 1: Stale Thresholds -->
@@ -237,6 +237,7 @@ import {
     cancel,
     cancelReset,
     confirmReset,
+    errorMessage,
     formErrors,
     formStale,
     formBuckets,
@@ -247,9 +248,9 @@ import {
     loadData,
     save,
     screenState,
+    settings,
     showResetConfirm,
     showToast,
-    showToastMsg,
     toastMessage,
     toastType,
     t,

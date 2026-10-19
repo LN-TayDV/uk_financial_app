@@ -1,5 +1,5 @@
 import { currentLang, setLanguage } from '@/composables/useLanguage'
-import { computed, reactive, ref } from 'vue'
+import { computed, ref } from 'vue'
 
 // ============================================================
 // LAYER 1: I18N
@@ -285,9 +285,9 @@ const _mockInvoices: Invoice[] = [
 ]
 
 const _mockDSOTrend: DSOPoint[] = [
-    { period: '2025-Q2', dsoDays: 45, deltaVsPrevMonth: '+2', deltaVsLastYear: '-1', certStatus: 'VERIFIED' },
-    { period: '2025-Q3', dsoDays: 47, deltaVsPrevMonth: '+2', deltaVsLastYear: '0', certStatus: 'VERIFIED' },
-    { period: '2025-Q4', dsoDays: 52, deltaVsPrevMonth: '+5', deltaVsLastYear: '+2', certStatus: 'PENDING' },
+    { period: '2025-Q2', dsoDays: 45, deltaVsPrevMonth: 2, deltaVsLastYear: -1, certStatus: 'VERIFIED' },
+    { period: '2025-Q3', dsoDays: 47, deltaVsPrevMonth: 2, deltaVsLastYear: 0, certStatus: 'VERIFIED' },
+    { period: '2025-Q4', dsoDays: 52, deltaVsPrevMonth: 5, deltaVsLastYear: 2, certStatus: 'PENDING' },
 ]
 
 export function getInvoiceList(query?: { bucket?: string }): Invoice[] {

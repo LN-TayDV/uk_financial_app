@@ -4,7 +4,7 @@ import { currentLang } from '@/composables/useLanguage'
  * CAS001 - Bảng điều khiển Dòng tiền
  * ViewModel
  */
-import { computed, ref, watch } from 'vue'
+import { ref } from 'vue'
 
 export const i18n = {
     vi: {
@@ -137,14 +137,14 @@ export const transactions = ref<Transaction[]>([
 ])
 
 export const toastMessage = ref('')
-export const toastType = ref<'success' | 'error'>('success')
+export const toastType = ref<'success' | 'error' | 'info'>('success')
 export const showToast = ref(false)
 
 export function fmtMoney(n: number) {
     return new Intl.NumberFormat('vi-VN').format(n) + ' VND'
 }
 
-export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
+export function showToastMsg(msg: string, type: 'success' | 'error' | 'info' = 'success') {
     toastMessage.value = msg
     toastType.value = type
     showToast.value = true

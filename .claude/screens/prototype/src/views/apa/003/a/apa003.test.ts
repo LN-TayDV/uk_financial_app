@@ -251,11 +251,11 @@ describe('APA003a VM — Ghi nhận & Đối soát Thu', () => {
     })
 
     it('t returns English i18n text when lang is en', async () => {
-        const {currentLang} = await import('@/composables/useLanguage')
-        currentLang.value = 'en'
+        const {setLanguage} = await import('@/composables/useLanguage')
+        setLanguage('en')
         expect(vm.t('APA003_1')).toBe('Receipt & Cash Application')
         expect(vm.t('APA003_29')).toBe('Auto Match')
-        currentLang.value = 'vi'
+        setLanguage('vi')
     })
 
     it('i18n keys APA003_N are present in both vi and en', () => {

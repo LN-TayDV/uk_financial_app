@@ -205,14 +205,16 @@ import './dat001.style.css'
 import {
     activeTab,
     certificationStatus,
+    downloadTemplate,
+    errorMessage,
     getCellStatusLabel,
     getCertLabel,
     getPackStatusLabel,
     historyItems,
-    i18n,
     loadData,
     loadHistory,
     matrixRows,
+    openSource,
     overallReadyPct,
     periods,
     refreshMatrix,
@@ -228,9 +230,9 @@ import {
 } from './dat001.vm'
 
 // Local UI state
-export const showToast = ref(false)
-export const toastMessage = ref('')
-export const toastType = ref<'success' | 'error'>('success')
+const showToast = ref(false)
+const toastMessage = ref('')
+const toastType = ref<'success' | 'error'>('success')
 
 // Pack status CSS class helper
 const packStatusClass = (status: string) => `pack-status--${status.toLowerCase()}`
@@ -244,42 +246,42 @@ function onPeriodChange(event: Event) {
 
 // Navigation actions
 function goToBCTC() {
-    showToast('Mở BCTC (DATA-02).', 'success')
+    showLocalToast('Mở BCTC (DATA-02).', 'success')
 }
 
 function goToNH() {
-    showToast('Mở NH (DATA-03).', 'success')
+    showLocalToast('Mở NH (DATA-03).', 'success')
 }
 
 function goToARAP() {
-    showToast('Mở AR/AP (DATA-04).', 'success')
+    showLocalToast('Mở AR/AP (DATA-04).', 'success')
 }
 
 function goToDrivers() {
-    showToast('Mở Drivers (DATA-05).', 'success')
+    showLocalToast('Mở Drivers (DATA-05).', 'success')
 }
 
 function goToHistoryImport() {
-    showToast('Mở Nạp lịch sử đa kỳ (DATA-06).', 'success')
+    showLocalToast('Mở Nạp lịch sử đa kỳ (DATA-06).', 'success')
 }
 
 function certifyPeriod() {
     if (certificationStatus.value === 'CERTIFIED') {
-        showToast('Kỳ đã được chốt số.', 'error')
+        showLocalToast('Kỳ đã được chốt số.', 'error')
         return
     }
     const hasError = matrixRows.value.some(row => row.overallStatus === 'ERROR')
     if (hasError) {
-        showToast('Không thể chốt: có ô Lỗi bắt buộc. Vui lòng sửa trước.', 'error')
+        showLocalToast('Không thể chốt: có ô Lỗi bắt buộc. Vui lòng sửa trước.', 'error')
         return
     }
     import('./dat001.vm').then(vm => {
         vm.publishDraft()
-        showToast('Đã publish nháp tổng hợp.', 'success')
+        showLocalToast('Đã publish nháp tổng hợp.', 'success')
     })
 }
 
-function showToast(msg: string, type: 'success' | 'error' = 'success') {
+function showLocalToast(msg: string, type: 'success' | 'error' = 'success') {
     toastMessage.value = msg
     toastType.value = type
     showToast.value = true

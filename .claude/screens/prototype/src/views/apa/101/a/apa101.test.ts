@@ -142,7 +142,6 @@ describe('APA101a VM — Hạn mức tín dụng & Kỳ hạn', () => {
     })
 
     it('loadData sets EMPTY when no partners', async () => {
-        const orig = vm.PartnerService.getPartners
         // Temporarily can't mock static easily; test via state directly
         vm.screenState.value = 'EMPTY'
         expect(vm.screenState.value).toBe('EMPTY')
@@ -304,11 +303,11 @@ describe('APA101a VM — Hạn mức tín dụng & Kỳ hạn', () => {
     })
 
     it('t returns English i18n text when lang is en', async () => {
-        const {currentLang} = await import('@/composables/useLanguage')
-        currentLang.value = 'en'
+        const {setLanguage} = await import('@/composables/useLanguage')
+        setLanguage('en')
         expect(vm.t('APA101_1')).toBe('Credit Limits & Payment Terms')
         expect(vm.t('APA101_44')).toBe('Partner added successfully')
-        currentLang.value = 'vi'
+        setLanguage('vi')
     })
 
     it('i18n keys APA101_N are present in both vi and en', () => {

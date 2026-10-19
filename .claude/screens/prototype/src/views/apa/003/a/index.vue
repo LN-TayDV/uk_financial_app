@@ -371,23 +371,28 @@ import './apa003.style.css'
 import {
     activeTab,
     applySelected,
+    cancelReceipt,
     cashPosition,
     closeModal,
     customers,
     customerWarningColor,
     editingReceipt,
+    errorMessage,
     filteredCustomers,
     filteredReceipts,
     filterStatus,
     formatDate,
     formatVND,
     loadData,
+    loading,
     matchedTotal,
     modalMode,
     modalOpen,
     openCreateModal,
+    openEditModal,
     openItems,
     receiptForm,
+    receipts,
     receiptStatusColor,
     recordForCustomer,
     retry,
@@ -405,7 +410,6 @@ import {
     showToastMsg,
     toastMessage,
     toastType,
-    tabs,
     t,
     toggleInvoiceSelection,
     totalAppliedFormatted,
@@ -427,7 +431,6 @@ const tabs = [
 ]
 
 const route = useRoute()
-const {updateCurrentParams} = useNavigationContext()
 const {updateCurrentParams} = useNavigationContext()
 
 // Restore tab from query when returning from child screen

@@ -226,9 +226,8 @@
                                 v-if="alert.actionKey"
                                 class="hom001__btn hom001__btn--primary hom001__btn--sm hom001__alert-action"
                                 type="button"
-                                @click="navigateTo(alert.targetScreen)"
-                                :disabled="screenState === 'LOADING'"
-                            >
+                                    @click="navigateTo(alert.targetScreen)"
+                                >
                                 {{ t(alert.actionKey) }}
                             </button>
                         </article>
@@ -277,8 +276,7 @@
 
 <script lang="ts" setup>
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {onMounted, ref, computed, watch} from 'vue'
-import {useRouter} from 'vue-router'
+import {onMounted} from 'vue'
 import {
     t,
     screenState,
@@ -307,8 +305,6 @@ import {
     toastType,
     dismissToast
 } from './hom001.vm'
-
-const router = useRouter()
 
 onMounted(() => {
     loadData()

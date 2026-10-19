@@ -6,7 +6,7 @@
             <div
                 v-if="isOpen"
                 class="backdrop"
-                @click="closePanel"
+                @click="closePanelExposed"
             ></div>
 
             <!-- Panel / Drawer -->
@@ -18,7 +18,7 @@
                 <!-- Z-HEADER: Panel title + close -->
                 <header class="z-header">
                     <div class="header-title">{{ t('UID001_TITLE') }}</div>
-                    <button class="close-btn" @click="closePanel" @keydown.esc="closePanel">✕</button>
+                    <button class="close-btn" @click="closePanelExposed" @keydown.esc="closePanelExposed">✕</button>
                 </header>
 
                 <!-- Z-IDENTITY: KPI identity block -->
@@ -186,8 +186,6 @@ import {
     openPanel,
     periodId,
     screenState,
-    selectedKpi: _unused,
-    setError,
     t,
     tCert,
 } from './uid001.vm'
@@ -195,12 +193,12 @@ import {
 import { scenario, errorMessage, allLineageSteps, certifiedCount, retry, closePanel as vmClosePanel } from './uid001.vm'
 
 // Local UI state
-export const showToast = ref(false)
-export const toastMessage = ref('')
-export const toastType = ref<'success' | 'error'>('success')
+const showToast = ref(false)
+const toastMessage = ref('')
+const toastType = ref<'success' | 'error'>('success')
 
 // Detect mobile
-export const isMobile = ref(false)
+const isMobile = ref(false)
 
 // Expose panel control to parent
 const openPanelExposed = (kpi: string, period: string, scen: string = 'Actual') => {

@@ -55,12 +55,12 @@ describe('APA102a VM — Cấu hình APAR (APAR Settings)', () => {
         })
 
         it('t returns English i18n text when lang is en', async () => {
-            const {currentLang} = await import('@/composables/useLanguage')
-            currentLang.value = 'en'
+            const {setLanguage} = await import('@/composables/useLanguage')
+            setLanguage('en')
             expect(vm.t('APA102_1')).toBe('APAR Configuration')
             expect(vm.t('APA102_4')).toBe('Reset to Defaults')
             expect(vm.t('APA102_40')).toBe('Loading Configuration...')
-            currentLang.value = 'vi'
+            setLanguage('vi')
         })
 
         it('i18n keys APA102_N are present in both vi and en', () => {

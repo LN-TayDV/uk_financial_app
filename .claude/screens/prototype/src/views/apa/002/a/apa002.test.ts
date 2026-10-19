@@ -180,12 +180,12 @@ describe('APA002a VM — Phải trả & Lịch đến hạn', () => {
     })
 
     it('t returns English i18n text when lang is en', async () => {
-        const {currentLang} = await import('@/composables/useLanguage')
-        currentLang.value = 'en'
+        const {setLanguage} = await import('@/composables/useLanguage')
+        setLanguage('en')
         expect(vm.t('APA002_1')).toBe('Accounts Payable & Aging Schedule')
         expect(vm.t('APA002_6')).toBe('Total Payable')
         expect(vm.t('APA002_31')).toBe('Export Payment Schedule')
-        currentLang.value = 'vi'
+        setLanguage('vi')
     })
 
     it('i18n keys APA002_N are present in both vi and en', () => {

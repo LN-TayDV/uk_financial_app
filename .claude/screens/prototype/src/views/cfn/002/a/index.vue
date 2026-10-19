@@ -295,7 +295,6 @@ import {
     exportExcel,
     fmtNum,
     gaugePointerLeft,
-    i18n,
     loadData,
     periodRange,
     screenState,
@@ -316,10 +315,10 @@ import {
 } from './cfn002.vm'
 
 const route = useRoute()
-const { updateCurrentParams: navUpdate } = useNavigationContext()
+useNavigationContext()
 
 // State
-export const activeTab = ref<'zscore' | 'covenant'>('zscore')
+const activeTab = ref<'zscore' | 'covenant'>('zscore')
 
 // Watch route params
 watch(

@@ -125,7 +125,7 @@
                         <div class="cert-actions">
                             <button
                                 class="cert-btn cert-btn--primary"
-                                :disabled="!canCertify.value || screenState === 'CERTIFYING'"
+                                :disabled="!canCertify || screenState === 'CERTIFYING'"
                                 @click="certifySingle"
                             >
                                 {{ screenState === 'CERTIFYING' ? t('GOV001_12') : t('GOV001_4') }}
@@ -277,6 +277,7 @@ import {
     certificationPanel,
     certifySingle,
     certifyWizard,
+    errorMessage,
     getReadinessIcon,
     getReadinessLabel,
     getStatusClass,
@@ -300,13 +301,13 @@ import {
 } from './gov001.vm'
 
 // Local UI state
-export const showToast = ref(false)
-export const toastMessage = ref('')
-export const toastType = ref<'success' | 'error'>('success')
+const showToast = ref(false)
+const toastMessage = ref('')
+const toastType = ref<'success' | 'error'>('success')
 
 // Wizard range form state (two-way bound to selects)
-export const wizardFrom = ref(wizardRange.value.fromPeriod || '')
-export const wizardTo = ref(wizardRange.value.toPeriod || '')
+const wizardFrom = ref(wizardRange.value.fromPeriod || '')
+const wizardTo = ref(wizardRange.value.toPeriod || '')
 
 // Watch wizard range changes
 watch(
@@ -320,22 +321,22 @@ watch(
 
 // Navigation actions
 function wizardNext() {
-    if (wizardStep.value < 3) setWizardStep(wizardStep.value + 1)
+    if (wizardStep.value < 3) setWizardStep((wizardStep.value + 1) as 1 | 2 | 3)
 }
 
 function wizardPrev() {
-    if (wizardStep.value > 1) setWizardStep(wizardStep.value - 1)
+    if (wizardStep.value > 1) setWizardStep((wizardStep.value - 1) as 1 | 2 | 3)
 }
 
 function onExport() {
-    showToast('Export báo cáo đang được chuẩn bị...', 'success')
+    showLocalToast('Export báo cáo đang được chuẩn bị...', 'success')
 }
 
 function goToRelated(url: string) {
-    showToast(`Điều hướng: ${url}`, 'success')
+    showLocalToast(`Điều hướng: ${url}`, 'success')
 }
 
-function showToast(msg: string, type: 'success' | 'error' = 'success') {
+function showLocalToast(msg: string, type: 'success' | 'error' = 'success') {
     toastMessage.value = msg
     toastType.value = type
     showToast.value = true
@@ -345,7 +346,7 @@ function showToast(msg: string, type: 'success' | 'error' = 'success') {
 }
 
 function certStatusClass(): string {
-    return `cert-badge--${certificationPanel.status.toLowerCase()}`
+    return `cert-badge--${certificationPanel.value.status.toLowerCase()}`
 }
 
 // Expose

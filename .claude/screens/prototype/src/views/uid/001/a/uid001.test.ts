@@ -1,4 +1,4 @@
-import {describe, it, expect} from 'vitest'
+import {describe, it, expect, vi} from 'vitest'
 import * as vm from './uid001.vm'
 
 describe('UID001a VM — KPI Explain Panel', () => {

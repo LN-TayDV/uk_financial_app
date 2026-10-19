@@ -268,7 +268,7 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, ref, watch} from 'vue'
+import {watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useNavigationContext} from '@/composables/useNavigationContext'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
@@ -298,7 +298,6 @@ import {
     showToastMsg,
     toastMessage,
     toastType,
-    tabs,
     t,
     partnerTypeLabel,
     partnerTypeColor,

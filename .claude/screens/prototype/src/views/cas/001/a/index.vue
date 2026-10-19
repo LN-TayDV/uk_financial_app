@@ -248,7 +248,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useNavigationContext } from '@/composables/useNavigationContext'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
@@ -277,12 +277,12 @@ const route = useRoute()
 const { updateCurrentParams: navUpdate } = useNavigationContext()
 
 // State
-export const period = ref('Q2-2026')
-export const currency = ref('VND')
-export const fromDate = ref('')
-export const toDate = ref('')
-export const activeAccount = ref<string | null>(null)
-export const activeTab = ref<'summary' | 'forecast' | 'detail'>('summary')
+const period = ref('Q2-2026')
+const currency = ref('VND')
+const fromDate = ref('')
+const toDate = ref('')
+const activeAccount = ref<string | null>(null)
+const activeTab = ref<'summary' | 'forecast' | 'detail'>('summary')
 
 // Initialize
 watch(
@@ -324,6 +324,11 @@ function goToAcc001(accountId: string) {
 
 function openSource() {
     showToastMsg('Mở nguồn dữ liệu (SET-CF-01).', 'info')
+}
+
+function applyFilter() {
+    // Apply currency and date range filter
+    navUpdate({ currency: currency.value, from: fromDate.value, to: toDate.value })
 }
 
 // Expose for template

@@ -35,7 +35,7 @@ describe('PFL002e — Position Detail component', () => {
     it('renders back button that calls goBack', async () => {
         const router = buildRouter({positionId: 'POS-001', portfolioId: 'pf-001'})
         await router.isReady()
-        const {useNavigationContext} = await vi.importActual('@/composables/useNavigationContext')
+        await vi.importActual('@/composables/useNavigationContext')
         // goBack is mocked above; assert the button exists and is wired
         const wrapper = mount(Pfl002e, {global: {plugins: [router]}})
         await wrapper.vm.$nextTick()

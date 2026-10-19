@@ -246,6 +246,7 @@ import {
     screenState,
     selectedInvoice,
     selectedInvoiceId,
+    toast,
     openDetail,
     closeDetail,
     exportExcel,
@@ -277,24 +278,4 @@ watch([asOfDate, dsoRange, bucketFilter], () => {
     navUpdate({ asOf: asOfDate.value, range: dsoRange.value, bucket: bucketFilter.value })
     reloadData()
 })
-
-function openDetail(id: string): void {
-    selectedInvoiceId.value = id
-}
-
-function closeDetail(): void {
-    selectedInvoiceId.value = null
-}
-
-function explainDso(): void {
-    // UI-EXPLAIN #17 DSO formula explanation
-}
-
-function openSource(): void {
-    // Open DATA-04 AR source
-}
-
-function goToCashFlow(): void {
-    // Deep-link to CF-02
-}
 </script>
