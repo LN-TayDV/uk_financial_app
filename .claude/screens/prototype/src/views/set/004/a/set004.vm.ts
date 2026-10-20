@@ -25,7 +25,10 @@ export const i18n = {
         'SET004_SESSION_TIMEOUT': 'Hết phiên sau (phút)',
         'SET004_PASSWORD_EXPIRY': 'Hết hạn mật khẩu (ngày)',
         'SET004_IP_WHITELIST': 'Danh sách IP cho phép',
-        'SET004_LOG_ACTIVITY': 'Ghi log hoạt động'
+        'SET004_LOG_ACTIVITY': 'Ghi log hoạt động',
+        'SET004_CHANGES_SAVED': 'Các thay đổi đã được lưu',
+        'SET004_CHANGES_DISCARDED': 'Đã hủy các thay đổi',
+        'SET004_RETRY': 'Thử lại'
     },
     en: {
         'SET004_TITLE': 'SET-004 — Security Settings',
@@ -49,7 +52,10 @@ export const i18n = {
         'SET004_SESSION_TIMEOUT': 'Session Timeout (minutes)',
         'SET004_PASSWORD_EXPIRY': 'Password Expiry (days)',
         'SET004_IP_WHITELIST': 'IP Whitelist',
-        'SET004_LOG_ACTIVITY': 'Activity Logging'
+        'SET004_LOG_ACTIVITY': 'Activity Logging',
+        'SET004_CHANGES_SAVED': 'Changes saved',
+        'SET004_CHANGES_DISCARDED': 'Changes discarded',
+        'SET004_RETRY': 'Retry'
     }
 }
 export type I18nKey = keyof typeof i18n.vi
@@ -58,14 +64,18 @@ export function t(key: I18nKey): string {
     return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
-export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'SAVING' | 'SUCCESS' | 'ERROR'
+
+export const screenState = ref<ScreenState>('INITIAL')
+export const isDirty = ref(false)
+
 export const toastMessage = ref('')
 export const toastType = ref<'success' | 'error'>('success')
 export const showToast = ref(false)
 
 export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg;
-    toastType.value = type;
+    toastMessage.value = msg
+    toastType.value = type
     showToast.value = true
     setTimeout(() => {
         showToast.value = false
@@ -78,22 +88,45 @@ export function fmtMoney(n: number) {
     return new Intl.NumberFormat('vi-VN').format(n)
 }
 
-export const securitySettings = ref({
+const BASE_SECURITY = {
     twoFactorEnabled: false,
     sessionTimeout: 30,
     passwordExpiry: 90,
     ipWhitelist: '',
     activityLogging: true
-})
+}
+
+export const securitySettings = ref({...BASE_SECURITY})
 
 export async function loadData() {
     screenState.value = 'LOADING'
     await new Promise(r => setTimeout(r, 300))
+    securitySettings.value = {...BASE_SECURITY}
+    isDirty.value = false
     screenState.value = 'LOADED'
 }
 
-export function onSave() {
-    showToastMsg(t('SET004_SUCCESS'), 'success')
+export function onFieldChange() {
+    isDirty.value = true
 }
 
+export async function onSave() {
+    screenState.value = 'SAVING'
+    try {
+        await new Promise(r => setTimeout(r, 400))
+        isDirty.value = false
+        screenState.value = 'SUCCESS'
+        showToastMsg(t('SET004_SUCCESS'), 'success')
+        setTimeout(() => {
+            screenState.value = 'LOADED'
+        }, 1500)
+    } catch {
+        screenState.value = 'ERROR'
+        showToastMsg(t('SET004_ERROR'), 'error')
+    }
+}
 
+export async function onCancel() {
+    await loadData()
+    showToastMsg(t('SET004_CHANGES_DISCARDED'), 'success')
+}

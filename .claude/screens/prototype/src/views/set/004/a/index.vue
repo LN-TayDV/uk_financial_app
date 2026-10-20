@@ -100,20 +100,7 @@
 <script lang="ts" setup>
 import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
-import {loadData, securitySettings, onSave, showToast, t, toastMessage, toastType} from './set004.vm'
-
-function onCancel() {
-    showToastMsg('Đã hủy thay đổi', 'success')
-}
-
-function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg;
-    toastType.value = type;
-    showToast.value = true
-    setTimeout(() => {
-        showToast.value = false
-    }, 3000)
-}
+import {loadData, securitySettings, onSave, onCancel, showToast, t, toastMessage, toastType} from './set004.vm'
 
 onMounted(() => {
     loadData()

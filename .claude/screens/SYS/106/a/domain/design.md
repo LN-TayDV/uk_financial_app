@@ -209,6 +209,36 @@ function previewLocaleOutput(
 | ALGO-SYS-106-001 | Locale Data Load | Load and parse locale JSON resource file, merge with defaults, validate all required keys present |
 | ALGO-SYS-106-002 | Locale Format Validation | Validate date pattern, currency format, number separators; return formatted preview |
 
+---
+
+## §6.1 Screen Item Traceability (canonical SoT)
+
+> **Screen**: SYS-106 — Locale Settings Data
+> **Screen Type**: S3 Settings | **Density**: D3 | **Anchor**: localeForm
+> **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
+|---|----------------|------|----------------|-----------|------|----------|-------|-------------|-----|
+| 1 | headerTitle | DISPLAY | Page title - Cài đặt Ngôn ngữ & Địa phương | — | — | Static | LOADED | — | — |
+| 2 | localeCodeDropdown | SELECT | LocaleSetting.localeId — mã địa phương | LocaleDataDTO.localeId | ALGO-SYS-106-001 | UC-SYS-106-002 | LOADED/EDITING | Change → reload locale JSON | BC-1 |
+| 3 | languageDisplay | DISPLAY | LocaleSetting.language — ISO 639-1 | LocaleDataDTO.language | — | UC-SYS-106-001 | LOADED | — (readonly, derived from localeId) | — |
+| 4 | countryDisplay | DISPLAY | LocaleSetting.country — ISO 3166-1 alpha-2 | LocaleDataDTO.country | — | UC-SYS-106-001 | LOADED | — (readonly, derived from localeId) | — |
+| 5 | dateFormatDropdown | SELECT | DatePatternVO.pattern | LocaleDataDTO.dateFormat.pattern | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | Change → recompute example | BC-1 |
+| 6 | dateExampleDisplay | DISPLAY | Computed sample date | — | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | — (computed) | — |
+| 7 | decimalSepDropdown | SELECT | LocaleSetting.decimalSeparator | LocaleDataDTO.decimalSeparator | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | Change → validate ≠ thousandSep | BC-1 |
+| 8 | thousandSepDropdown | SELECT | LocaleSetting.thousandSeparator | LocaleDataDTO.thousandSeparator | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | Change → validate ≠ decimalSep | BC-1 |
+| 9 | numberExampleDisplay | DISPLAY | Computed sample number | — | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | — (computed) | — |
+| 10 | currencySymbolInput | INPUT | CurrencyFormatVO.symbol — ISO 4217 | LocaleDataDTO.currencyFormat.symbol | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | Change → validate ISO 4217 | BC-1 |
+| 11 | symbolPositionDropdown | SELECT | CurrencyFormatVO.symbolPosition | LocaleDataDTO.currencyFormat.symbolPosition | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | Change → recompute example | BC-1 |
+| 12 | decimalPlacesDropdown | SELECT | CurrencyFormatVO.decimalPlaces 0–4 | LocaleDataDTO.currencyFormat.decimalPlaces | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | Change → recompute example | BC-1 |
+| 13 | currencyExampleDisplay | DISPLAY | Computed sample currency | — | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | — (computed) | — |
+| 14 | previewPanel | DISPLAY | LocaleFormat composite preview (number + date + currency) | — | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING | — (live computed) | — |
+| 15 | saveBtn | COMMAND | saveLocaleData + refreshLocaleCache | UpdateLocaleDataDTO | ALGO-SYS-106-001/002 | UC-SYS-106-002 | EDITING | Click → validate → save | BC-1 |
+| 16 | cancelBtn | COMMAND | DiscardChanges | — | — | — | EDITING | Click → discard → LOADED | — |
+| 17 | errorState | FEEDBACK | ValidationResult[] / LOCALE_FILE_INVALID | — | ALGO-SYS-106-001 | UC-SYS-106-001/002 | ERROR | — + retry | — |
+
+**Total: 17 screen items. Target: >= 10. Status: PASS.**
+
 ### ALGO-SYS-106-001: Locale Data Load
 
 ```

@@ -220,6 +220,43 @@ function calculateCrossRate(
 | ALGO-TSX-001b-003 | Display Mode Conversion | Convert values between raw/converted/percentage modes |
 | ALGO-TSX-001b-004 | FX Rate Freshness Check | Determine rate freshness, flag stale rates, trigger refresh warning |
 
+---
+
+## §6.1 Screen Item Traceability (canonical SoT)
+
+> **Screen**: TSX-001/b — Workspace Multi-Currency Tab
+> **Screen Type**: S1 Analysis (Tab) | **Density**: D2 | **Anchor**: convertedMatrix
+> **Screen Role**: tab | **Pattern**: PATTERN-004 (tab sub-variant)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
+|---|----------------|------|----------------|-----------|------|----------|-------|-------------|-----|
+| 1 | baseCurrencyDropdown | SELECT | CurrencyView.baseCurrency — tiền tệ gốc | CurrencyView.baseCurrency | loadCurrencyView | UC-TSX-001b | LOADED | Change → reload FX | BC-1 |
+| 2 | targetCurrencySelector | MULTI | CurrencyView.targetCurrencies[] — tiền tệ mục tiêu | CurrencyView.targetCurrencies | applyCurrencyFilter | UC-TSX-001b | LOADED | Add/remove (≥2, ≠ base) | BC-1 |
+| 3 | displayModeRadio | RADIO | CurrencyView.displayMode — raw/converted/percentage | CurrencyView.displayMode | toggleConversion | UC-TSX-001b | LOADED | Change → recompute | — |
+| 4 | refreshRatesBtn | COMMAND | Làm mới tỷ giá | — | refreshFXRates | UC-TSX-001b | LOADED | Click → FXRateRefreshed | BC-1 |
+| 5 | addCurrencyBtn | COMMAND | Thêm tiền tệ | — | applyCurrencyFilter | UC-TSX-001b | LOADED | Click → CurrencyFilterChanged | — |
+| 6 | convertedMatrix | TABLE | ConvertedValueVO[][] — bảng quy đổi KPI × kỳ | ConvertedValueVO[] | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 7 | convertedCell | TABLE-COL | ConvertedValueVO.convertedValue — giá trị quy đổi | ConvertedValueVO.convertedValue | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 8 | rawCell | TABLE-COL | ConvertedValueVO.originalValue — giá trị gốc | ConvertedValueVO.originalValue | loadCurrencyView | UC-TSX-001b | LOADED | — | — |
+| 9 | percentageCell | TABLE-COL | (converted − original) / original × 100 | — | loadCurrencyView | UC-TSX-001b | LOADED | — | — |
+| 10 | naCell | TABLE-COL | null FX rate → "N/A" | — | loadCurrencyView | UC-TSX-001b | LOADED | — | — |
+| 11 | crossRateBadge | STATUS | CrossRate VO — tỷ giá chéo | CrossRate | calculateCrossRate | UC-TSX-001b | LOADED | — | BC-1 |
+| 12 | fxRateTable | TABLE | FXRateVO[] — bảng tỷ giá | FXRateVO[] | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 13 | fxPairCol | TABLE-COL | CurrencyPairVO.pairCode — mã cặp | CurrencyPairVO.pairCode | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 14 | fxRateCol | TABLE-COL | FXRateVO.rate / mid — tỷ giá | FXRateVO.rate | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 15 | fxBidCol | TABLE-COL | FXRateVO.bid — giá mua | FXRateVO.bid | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 16 | fxAskCol | TABLE-COL | FXRateVO.ask — giá bán | FXRateVO.ask | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 17 | fxSpreadCol | TABLE-COL | FXRateVO.spread — chênh lệch | FXRateVO.spread | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 18 | fxSourceCol | TABLE-COL | FXRateVO.source — nguồn | FXRateVO.source | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 19 | fxAgeCol | TABLE-COL | FXRateVO.effectiveDate — độ tuổi | FXRateVO.effectiveDate | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
+| 20 | staleWarningBanner | STATUS | Tỷ giá cũ > 24h → stale | FreshnessReport.stalePairs | refreshFXRates | UC-TSX-001b | LOADED | Banner không block | BC-1 |
+| 21 | lastRefreshLabel | DISPLAY | CurrencyView.refreshedAt — cập nhật lần cuối | CurrencyView.refreshedAt | loadCurrencyView | UC-TSX-001b | LOADED | — | — |
+| 22 | loadingState | FEEDBACK | FX rates loading | — | loadCurrencyView | UC-TSX-001b | LOADING | — | — |
+| 23 | errorState | FEEDBACK | Error message | — | loadCurrencyView | UC-TSX-001b | ERROR | — + retry | — |
+
+**Total: 23 screen items. Target: >= 10. Status: PASS.**
+
+
 ### ALGO-TSX-001b-001: Multi-Currency Load
 
 ```

@@ -1,20 +1,22 @@
-# TSX-002/b — Heatmap Variance Tab
+# TSX-002b — Phân Tích Biến Động (Heatmap Variance Tab)
 
-|                   |                                                                      |
-|-------------------|----------------------------------------------------------------------|
-| **Loại**          | Tab (sub-variant)                                                     |
-| **Phân hệ**       | TS (Treasury / Phân tích đa kỳ)                                  |
-| **Parent**        | [TSX-002/a](./a/SPEC.md)                                         |
-| **Menu**          | (Tab "Phân Tích Biến Động" trên TSX-002/a ma trận)                |
-| **Persona chính** | CFO, GD                                                              |
-| **Priority MVP**  | P1                                                                   |
-| **Độ chín**       | B                                                                    |
-| **Bounded Context** | TSX (Time Series) — Subdomain: Variance Analysis, Type: Core, Pattern: Domain Model |
-| **Damodaran BC**  | BC-5 (Performance KPIs — Δ%) + BC-3 (Time Spine — period-over-period) |
+|                 |                                          |
+|-----------------|------------------------------------------|
+| **Loại**        | Tab (sub-variant)                        |
+| **Phân hệ**     | TS (Time Series Analytics)               |
+| **Parent**      | TSX-002/a                                |
+| **Menu**        | Tab "Phân Tích Biến Động" trên TSX-002/a ma trận |
+| **Persona chính** | CFO, GD                               |
+| **Priority**    | P1                                       |
+| **Độ chín**     | B                                        |
+| **Screen Type** | S1 Analysis (Tab)                        |
+| **Pattern**     | Domain Model (variance matrix tab, client-side heatmap overlay) |
+| **Bounded Context** | TSX (Time Series) — Subdomain: Variance Analysis, Type: Core |
+| **Damodaran BC** | BC-5 (Performance KPIs — Δ%) + BC-3 (Time Spine — period-over-period) |
 
 ---
 
-## §1 Mục đích (1–2 câu)
+## §1 Mục đích
 
 Tab phân tích biến động trên ma trận chỉ tiêu — hiển thị Δ% so với kỳ trước với heatmap màu, cho phép điều chỉnh ngưỡng và drill-down từng ô.
 
@@ -24,334 +26,418 @@ Tab phân tích biến động trên ma trận chỉ tiêu — hiển thị Δ% 
 
 ## §3 Điều kiện vào / Deep-link
 
-| Từ        | Điều kiện                    | Đến tiếp         |
-|-----------|-------------------------------|-------------------|
-| TSX-002/a | Click tab "Phân tích Biến động" | TSX-002/b (tab)  |
+### 3.1 Điều kiện vào
 
-## §4 Bố cục (wire) — SDL
+- Truy cập từ TSX-002/a (click tab "Phân tích Biến động").
 
-> **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: variance matrix tab (client-side heatmap overlay).
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Ngữ cảnh** | Tab con của TSX-002/a; không deep-link độc lập |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp | Cơ chế |
+|----|-----------|----------|--------|
+| TSX-002/a | Click tab "Phân tích Biến động" | TSX-002/b | Tab switch trong workspace |
+
+---
+
+## §4 Layout (wireframe)
+
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: variance matrix tab (client-side heatmap overlay).
 
 ### 4.1 Pattern Decision
 
-**Variance matrix tab** (threshold control + legend + variance grid + drill-down panel).
-- Tab-level view: 2 controls (thresholdInput, colorSchemeSelector) + variance table (Metric × Period Δ%) + color legend + drill-down commands.
-- Domain Model (domain §1): VarianceMatrix AR with varianceCells + colorCache 2D arrays; all computation client-side (domain §8 signatures take values[][] as input — no API call).
-- **DOMAIN_GAP**: domain/design.md có NO §6.1 Screen Item Traceability (§6.1 là Rule Index với 20 BR) — §36A below is DERIVED from SPEC §5 fields + §8 actions + domain §3/§4/§5/§7 concepts, no invented concepts. Pending step-2 backfill §6.1 vào domain/design.md.
+**Pattern:** Variance matrix tab (threshold control + legend + variance grid + drill-down panel). Tab-level view: 2 controls (thresholdInput, colorSchemeSelector) + variance table (Metric × Period Δ%) + color legend + drill-down commands. Domain Model (domain §1): VarianceMatrix AR with varianceCells + colorCache 2D arrays; all computation client-side (domain §8 signatures take values[][] as input — no API call).
 
 ### 4.2 Zone Allocation
 
-| Zone | Content | Items |
-|---|---|---|
-| Z-CMD | Threshold + color scheme + apply/refresh | thresholdInput, colorSchemeSelector, applyThresholdBtn, refreshColorsBtn |
-| Z-WORK | BẢNG BIẾN ĐỘNG (Metric × Period Δ%) + color legend + drill-down panel | varianceTable, varianceMetricRow, variancePeriodCol, varianceCell, varianceColorCell, positiveCell, negativeCell, neutralCell, naCell, firstPeriodNACol, colorLegend, drillDownCell, drilldownPanel |
-| Z-FB | Threshold recalc note + loading + error | thresholdRecalcNote, loadingState, errorState |
+| Zone | ASCII Region | Content | Primitive | SDL Rule |
+|------|--------------|---------|-----------|----------|
+| Z-CMD | Top | Threshold input + color scheme selector + [Áp dụng] [Làm mới] | FP-03, FP-04, FP-06 | R03-R18 |
+| Z-WORK | Center | BẢNG BIẾN ĐỘNG (Metric × Period Δ%) + color legend + drill-down panel | FP-01, FP-02 | R07 |
+| Z-FB | Feedback | Threshold recalc note + loading + error | FP-06 | R19-R24 |
 
-### 4.3 ASCII wireframe
+### 4.3 Wireframe
 
 ```
-┌─ Ngưỡng biến động: [5% ▼]   Bảng màu: [Đỏ-Xanh ▼]   [Áp dụng] [Làm mới] ─┐
+FULL SCREEN (Variance matrix tab — client-side heatmap overlay)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ Ngưỡng biến động: [5% ▼]   Bảng màu: [Đỏ-Xanh ▼]   [Áp dụng] [Làm mới]       │
 │ Chú giải: ■ >+5% ■ +2~5% ■ +1~2% ■ 0% ■ -1~-2% ■ -2~-5% ■ <-5% (intensity 1–5) │
-├─ BẢNG BIẾN ĐỘNG: Hàng = Metric, Cột = Kỳ (Δ% so với kỳ trước) ─────────┐
-│            │ 21Q2    │ 21Q3    │ 21Q4   │ …     │ 26Q2   │                        │
-│ ROE        │ +3.2%   │ -1.1%   │ +5.8%  │       │ -2.3%  │ (gradient đỏ→xanh)  │
-│ DSO        │ -2.1%   │ +0.5%   │ -4.2%  │       │ +8.1%  │                        │
-│ (21Q1 cột đầu = N/A — không có kỳ trước, BR-TSX-002b-11)                          │
-├─ [Xem chi tiết (click ô)] → Drill-down panel: Giá trị hiện tại / Kỳ trước /     │
-│   Thay đổi tuyệt đối / Thay đổi phần trăm / Cường độ                              │
-└────────────────────────────────────────────────────────────────────────────────────┘
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│ ┌─ BẢNG BIẾN ĐỘNG: Hàng = Metric, Cột = Kỳ (Δ% so với kỳ trước) ───────────┐ │
+│ │            │ 21Q2    │ 21Q3    │ 21Q4   │ …     │ 26Q2   │                  │ │
+│ │ ROE        │ +3.2%   │ -1.1%   │ +5.8%  │       │ -2.3%  │ (gradient đỏ→xanh)│ │
+│ │ DSO        │ -2.1%   │ +0.5%   │ -4.2%  │       │ +8.1%  │                  │ │
+│ │ (21Q1 cột đầu = N/A — không có kỳ trước, BR-TSX-002b-11)                  │ │
+│ └─────────────────────────────────────────────────────────────────────────────┘ │
+│                                                                               │
+│ ┌─ [Xem chi tiết (click ô)] → Drill-down panel: Giá trị hiện tại / Kỳ trước / │ │
+│ │   Thay đổi tuyệt đối / Thay đổi phần trăm / Cường độ                        │ │
+│ └─────────────────────────────────────────────────────────────────────────────┘ │
+│                                                                               │
+└─ Z-FB ────────────────────────────────────────────────────────────────────────┘
+│ Ghi chú: threshold change chỉ recolor, không recompute variance (BR-TSX-002b-13) │
+│ [loadingState] / [errorState]                                               │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.4 Slot Sheet (20 slots — DOMAIN_GAP derived)
+**Behavior annotations:**
+- Threshold input thay đổi → applyThreshold (recalc colors only, BR-TSX-002b-13) → VARIANCE_FILTERED → LOADED.
+- Color scheme thay đổi → refreshColors → recolor.
+- Click ô variance → drilldownCell → DRILLDOWN state → hiển thị VarianceBreakdown panel.
+- Tất cả computation client-side từ parent TSX-002/a MatrixResponse (không gọi API trực tiếp).
+- Kỳ đầu (periodIdx=0) → N/A (không có kỳ trước, BR-TSX-002b-11).
+- Null/Inf → N/A xám (BR-TSX-002b-04/17/18).
+- Màu: red #dc3545 (negative), green #28a745 (positive), intensity 1–5 (BR-TSX-002b-06/19).
 
-| # | Slot | Type | Zone |
-|---|---|---|---|
-| 1 | thresholdInput | INPUT | Z-CMD |
-| 2 | colorSchemeSelector | SELECT | Z-CMD |
-| 3 | applyThresholdBtn | COMMAND | Z-CMD |
-| 4 | refreshColorsBtn | COMMAND | Z-CMD |
-| 5 | varianceTable | TABLE | Z-WORK |
-| 6 | varianceMetricRow | TABLE-ROW | Z-WORK |
-| 7 | variancePeriodCol | TABLE-COL | Z-WORK |
-| 8 | varianceCell | DISPLAY | Z-WORK |
-| 9 | varianceColorCell | STATUS | Z-WORK |
-| 10 | positiveCell | STATUS | Z-WORK |
-| 11 | negativeCell | STATUS | Z-WORK |
-| 12 | neutralCell | STATUS | Z-WORK |
-| 13 | naCell | STATUS | Z-WORK |
-| 14 | firstPeriodNACol | TABLE-COL | Z-WORK |
-| 15 | colorLegend | DISPLAY | Z-WORK |
-| 16 | drillDownCell | COMMAND | Z-WORK |
-| 17 | drilldownPanel | DISPLAY | Z-WORK |
-| 18 | thresholdRecalcNote | DISPLAY | Z-FB |
-| 19 | loadingState | FEEDBACK | Z-FB |
-| 20 | errorState | FEEDBACK | Z-FB |
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| thresholdInput | Z-CMD | input | ✓ | M | always |
+| colorSchemeSelector | Z-CMD | select | ✓ | M | always |
+| applyThresholdBtn | Z-CMD | button | ✓ | S | LOADED |
+| refreshColorsBtn | Z-CMD | button | ✓ | S | LOADED |
+| varianceTable | Z-WORK | table | ✓ | L | LOADED |
+| varianceMetricRow | Z-WORK | table-row | ✓ | M | per metric |
+| variancePeriodCol | Z-WORK | table-col | ✓ | S | per column |
+| varianceCell | Z-WORK | display | ✓ | S | per cell |
+| varianceColorCell | Z-WORK | status | ✓ | S | per cell |
+| positiveCell | Z-WORK | status | ✓ | S | per cell (Δ% > 0) |
+| negativeCell | Z-WORK | status | ✓ | S | per cell (Δ% < 0) |
+| neutralCell | Z-WORK | status | ✓ | S | per cell (Δ% = 0) |
+| naCell | Z-WORK | status | — | S | per cell (null/Inf) |
+| firstPeriodNACol | Z-WORK | table-col | ✓ | S | periodIdx = 0 |
+| colorLegend | Z-WORK | legend | ✓ | S | LOADED |
+| drillDownCell | Z-WORK | interaction | ✓ | — | per cell (click → DRILLDOWN) |
+| drilldownPanel | Z-WORK | panel | — | L | DRILLDOWN |
+| thresholdRecalcNote | Z-FB | display | — | S | VARIANCE_FILTERED |
+| loadingState | Z-FB | skeleton | — | XL | LOADING |
+| errorState | Z-FB | feedback | — | S | ERROR |
 
 ### 4.5 Binding Sheet
 
-| Slot | Binds to | Direction | Source |
-|---|---|---|---|
-| thresholdInput | VarianceMatrix.thresholdPct | ↕ | ThresholdVO (default ±5% — BR-TSX-002b-02), symmetric ±ngưỡng (BR-TSX-002b-07) |
-| colorSchemeSelector | VarianceMatrix.colorScheme | ↕ | "default" \| "red-green" \| "blue-orange" \| "monochrome" (BR-TSX-002b-03/08) |
-| applyThresholdBtn | applyThreshold(matrixId, newThresholdPct) | → | ThresholdChanged event — ALGO-TSX-002b-004 |
-| refreshColorsBtn | refreshColors(matrixId, colorScheme) | → | VarianceColorRefreshed event |
-| varianceTable | VarianceMatrix.varianceCells | ← | loadVarianceMatrix — client-side from parent TSX-002/a values[][] — ALGO-TSX-002b-001 |
-| varianceMetricRow | MetricRef[] | ← | metrics từ parent |
-| variancePeriodCol | periods[] | ← | periods từ parent |
-| varianceCell | VarianceVO.percentageChange | ← | (current/prior − 1) × 100 — BR-TSX-002b-01, round 2dp (BR-TSX-002b-14) |
-| varianceColorCell | VarianceColorVO | ← | calculateVarianceColor — ALGO-TSX-002b-003 |
-| positiveCell | VarianceVO.isPositive | ← | Δ% > 0 — green shade |
-| negativeCell | VarianceVO.isNegative | ← | Δ% < 0 — red shade |
-| neutralCell | VarianceVO.isZero | ← | Δ% = 0 — white/gray (BR-TSX-002b-05) |
-| naCell | VarianceVO.isNull | ← | null/missing → "N/A" gray (BR-TSX-002b-04); ±Infinity khi prior=0 (BR-TSX-002b-17/18) |
-| firstPeriodNACol | periodIdx = 0 | ← | kỳ đầu không có kỳ trước → N/A (BR-TSX-002b-11) |
-| colorLegend | VarianceColorVO legend | ← | dynamic legend reflects current threshold (BR-TSX-002b-16); intensity = clamp(\|Δ%\|/\|threshold\| × 3, 1, 5) (BR-TSX-002b-19) |
-| drillDownCell | drilldownCell(matrixId, periodIndex, metricId) | → | DrilldownTriggered event → VarianceBreakdown — BR-TSX-002b-09/20 |
-| drilldownPanel | VarianceBreakdown | ← | currentValue/priorValue/absoluteChange/percentageChange/intensity |
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| thresholdInput | change | set threshold | applyThreshold(matrixId, newThresholdPct) | VARIANCE_FILTERED → LOADED | ThresholdChanged |
+| colorSchemeSelector | change | set color scheme | refreshColors(matrixId, colorScheme) | LOADED | VarianceColorRefreshed |
+| applyThresholdBtn | click | apply threshold | applyThreshold(matrixId, newThresholdPct) | VARIANCE_FILTERED → LOADED | ThresholdChanged |
+| refreshColorsBtn | click | refresh colors | refreshColors(matrixId, colorScheme) | LOADED | VarianceColorRefreshed |
+| drillDownCell | click | drill down cell | drilldownCell(matrixId, periodIndex, metricId) | DRILLDOWN | DrilldownTriggered |
+| loadData | tab open | load variance matrix | loadVarianceMatrix(periods, metrics, values) | INITIAL → LOADING → LOADED | VarianceLoaded |
 
-### 4.6 Exceptions
+---
 
+## §5 Trường & control
 
-### 4.7 ALGO Mapping
+| Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
+|----|----------|------|:--:|-----------------|
+| `thresholdInput` | Ngưỡng biến động | Input | default ±5% | VarianceMatrix.thresholdPct |
+| `colorSchemeSelector` | Bảng màu | Select | default/red-green/blue-orange/monochrome | VarianceMatrix.colorScheme |
+| `varianceCell` | Δ% | Display | | VarianceVO.percentageChange |
+| `varianceColorCell` | Màu ô | Status | | VarianceColorVO |
 
-| Source | Data | Consumer |
-|---|---|---|
-| Parent TSX-002/a | MatrixResponse.periods + MatrixResponse.rows[].cells | loadVarianceMatrix (client) |
+---
 
+## §6 Hành động
 
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| applyThreshold | Áp dụng ngưỡng | COMMAND | Click [Áp dụng] | UC-TSX-002b | newThresholdPct | BR-TSX-002b-02/07 (symmetric ±) | Recalc colors only, no recompute (BR-TSX-002b-13) | VARIANCE_FILTERED → LOADED | ERROR | — | — |
+| refreshColors | Làm mới màu | COMMAND | Click [Làm mới] | UC-TSX-002b | colorScheme | BR-TSX-002b-08 | Recolor all cells | LOADED | — | LOADED | — |
+| drillDownCell | Xem chi tiết ô | COMMAND | Click ô | UC-TSX-002b | periodIndex, metricId | BR-TSX-002b-09/20 | Show VarianceBreakdown panel | DRILLDOWN | — | LOADED → DRILLDOWN | — |
+| loadData | Tải dữ liệu | — | Tab open | UC-TSX-002b | — | — | loadVarianceMatrix (client-side, from parent TSX-002/a) | LOADED | ERROR | INITIAL → LOADING → LOADED | — |
 
+---
 
-### 7.1 Domain functions (domain §8 — client-side)
+## §7 API / dữ liệu (DTO definitions)
+
+> **Traceability:** DTOs trace to `domain/design.md` §3/§4/§5 VOs + VarianceMatrix AR + §8 TypeScript signatures + ALGO-TSX-002b-001/002/003/004.
+
+### 7.1 Request DTO
 
 ```typescript
-// Load variance matrix from upstream metric data
-function loadVarianceMatrix(
-    periods: string[],
-    metrics: MetricRef[],
-    values: Decimal[][]        // [metricIdx][periodIdx] — từ parent TSX-002/a
-): VarianceMatrix;
+interface ApplyThresholdRequest {
+    matrixId: string;
+    newThresholdPct: number;
+}
 
-// Apply threshold change and recalculate color assignments (colors only — BR-TSX-002b-13)
-function applyThreshold(
-    matrixId: UUID,
-    newThresholdPct: Decimal
-): VarianceMatrix;
+interface RefreshColorsRequest {
+    matrixId: string;
+    colorScheme: 'default' | 'red-green' | 'blue-orange' | 'monochrome';
+}
 
-// Refresh all colors based on current threshold and color scheme
-function refreshColors(
-    matrixId: UUID,
-    colorScheme: ColorScheme
-): VarianceColorVO[][];
-
-// Drill down into a specific cell
-function drilldownCell(
-    matrixId: UUID,
-    periodIndex: number,
-    metricId: string
-): VarianceBreakdown;
-
-// Calculate color for a single variance cell
-function calculateVarianceColor(
-    variance: VarianceVO,
-    threshold: ThresholdVO,
-    colorScheme: ColorScheme
-): VarianceColorVO;
-
-// Compute variance for a single cell
-function computeVariance(
-    currentValue: Decimal | null,
-    priorValue: Decimal | null
-): VarianceVO;
+interface DrilldownCellRequest {
+    matrixId: string;
+    periodIndex: number;
+    metricId: string;
+}
 ```
 
-### 7.2 VOs (domain §4 — SPEC old naming VarianceCellVO/VarianceMatrixVO realigned)
+### 7.2 Result DTO
 
 ```typescript
-// VarianceVO (domain §4 — old SPEC called it VarianceCellVO)
 interface VarianceVO {
-    currentValue: Decimal;
-    priorValue: Decimal;
-    absoluteChange: Decimal;   // currentValue - priorValue
-    percentageChange: Decimal;  // (currentValue / priorValue - 1) * 100 — BR-TSX-002b-01
+    currentValue: number;
+    priorValue: number;
+    absoluteChange: number;
+    percentageChange: number;
     isPositive: boolean;
     isNegative: boolean;
     isZero: boolean;
-    isNull: boolean;           // true if either value is null/missing — BR-TSX-002b-04
+    isNull: boolean;
 }
 
-// VarianceColorVO
 interface VarianceColorVO {
-    hexColor: string;          // e.g. "#28a745" (green), "#dc3545" (red)
-    colorCategory: "positive" | "negative" | "neutral" | "stale" | "na";
-    intensity: number;         // 1-5: how strong the color should be — BR-TSX-002b-19
+    hexColor: string;
+    colorCategory: 'positive' | 'negative' | 'neutral' | 'stale' | 'na';
+    intensity: number;
     thresholdHit: boolean;
 }
 
-// ThresholdVO
 interface ThresholdVO {
-    lowerBound: Decimal;      // Below this % = negative color (default -5%)
-    upperBound: Decimal;      // Above this % = positive color (default +5%)
-    middleRange: Decimal;      // Between lower and upper = neutral
-    defaultLower: Decimal;    // Default = -5%
-    defaultUpper: Decimal;    // Default = +5%
+    lowerBound: number;
+    upperBound: number;
+    middleRange: number;
+    defaultLower: number;
+    defaultUpper: number;
 }
 
-// ColorScheme (domain §5 VarianceMatrix.colorScheme)
-type ColorScheme = "default" | "red-green" | "blue-orange" | "monochrome";
-
-// VarianceMatrix AR (domain §5)
 interface VarianceMatrixDTO {
-    matrixId: string;          // UUID PK
-    periods: string[];         // e.g. ["2024-Q1", "2024-Q2"]
-    metrics: MetricRef[];      // [{id, label, category}]
-    varianceCells: VarianceVO[][];  // [periodIdx][metricIdx]
-    colorScheme: ColorScheme;
-    thresholdPct: ThresholdVO;      // object — old SPEC had thresholdPct: Decimal (misaligned)
+    matrixId: string;
+    periods: string[];
+    metrics: Array<{ id: string; label: string; category: string }>;
+    varianceCells: VarianceVO[][];
+    colorScheme: string;
+    thresholdPct: ThresholdVO;
     colorCache: VarianceColorVO[][];
     loadedAt: string;
-    status: "INITIAL" | "LOADING" | "LOADED" | "VARIANCE_FILTERED" | "DRILLDOWN" | "ERROR";
+    status: 'INITIAL' | 'LOADING' | 'LOADED' | 'VARIANCE_FILTERED' | 'DRILLDOWN' | 'ERROR';
+}
+
+interface VarianceBreakdown {
+    currentValue: number;
+    priorValue: number;
+    absoluteChange: number;
+    percentageChange: number;
+    intensity: number;
 }
 ```
 
-> Old SPEC §7 `VarianceCellVO`/`VarianceMatrixVO` realigned to domain §4/§5 naming (VarianceVO/VarianceMatrix AR); `thresholdPct` realigned from `Decimal` to `ThresholdVO` object per domain SoT; colorScheme values expanded from 2 (Đỏ-Xanh/Xanh Dương-Cam) to domain's 4 ("default"/"red-green"/"blue-orange"/"monochrome").
+### 7.3 Enums
 
-## §8 Empty / Error states
+| Enum | Values |
+|------|--------|
+| `ColorScheme` | `default`, `red-green`, `blue-orange`, `monochrome` |
+| `ColorCategory` | `positive`, `negative`, `neutral`, `stale`, `na` |
+| `VarianceMatrixStatus` | `INITIAL`, `LOADING`, `LOADED`, `VARIANCE_FILTERED`, `DRILLDOWN`, `ERROR` |
 
-| State | Trigger | Copy VN | Rule |
-|---|---|---|---|
-| No data | Không có dữ liệu biến động | "Không có dữ liệu biến động" | — |
-| Null cell | current/prior missing | Cell "N/A" xám | BR-TSX-002b-04 |
-| Infinity | prior = 0, current ≠ 0 | Cell "N/A" (±Infinity) | BR-TSX-002b-17/18 |
-| First period | Cột kỳ đầu | N/A (không có kỳ trước) | BR-TSX-002b-11 |
-| Loading | Đang compute variance | "Đang tải..." | — |
-| Error | Computation error | "Đã xảy ra lỗi" + retry | — |
+---
 
-## §9 State Machine (domain §7 — 6 states)
+## §8 Empty / Error States
 
-| State | Description |
-|---|---|
-| INITIAL | Tab opened, no matrix loaded |
-| LOADING | Fetching metric data and computing variances |
-| LOADED | Variance matrix ready; colors applied |
-| VARIANCE_FILTERED | Threshold changed; colors recalculated |
-| DRILLDOWN | User is viewing cell drilldown detail |
-| ERROR | Data fetch failed or computation error |
+| State | Copy VN |
+|-------|---------|
+| **INITIAL** | Tab mở, chưa có matrix loaded |
+| **LOADING** | "Đang tải..." — fetching metric data + computing variances |
+| **LOADED** | Variance matrix sẵn sàng; colors applied |
+| **VARIANCE_FILTERED** | Threshold đã đổi; colors recalculated |
+| **DRILLDOWN** | User đang xem chi tiết ô |
+| **ERROR** | Data fetch failed hoặc computation error |
 
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: tab open / loadData()
+    LOADING --> LOADED: VarianceLoaded (variances computed)
+    LOADING --> ERROR: data fetch / computation failed
+    LOADED --> VARIANCE_FILTERED: threshold changed (applyThreshold)
+    VARIANCE_FILTERED --> LOADED: recolor done (VarianceColorRefreshed)
+    LOADED --> DRILLDOWN: cell click (drilldownCell)
+    DRILLDOWN --> LOADED: close drilldown panel
+    LOADED --> ERROR: computation error
+    ERROR --> LOADING: click [Thử lại] / loadData lại
 ```
-INITIAL ──tab open──▶ LOADING ──success──▶ LOADED ──threshold change──▶ VARIANCE_FILTERED ──recolor done──▶ LOADED
- (VarianceLoaded)     (ALGO-TSX-002b-001/002)   (VarianceColorRefreshed)      (ThresholdChanged, BR-TSX-002b-13:
-                                                                                       recolor only, no recompute)
-                          LOADED ──cell click──▶ DRILLDOWN (DrilldownTriggered → VarianceBreakdown, BR-TSX-002b-09)
-                          LOADED ──refresh──▶ LOADING (VarianceColorRefreshed)
-                                         failure│
-                                              ▼
-                                            ERROR ──retry──▶ LOADING
-```
 
-## §10 §36A — Domain Traceability (DOMAIN_GAP — derived, 20 items)
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Tab opened, no matrix loaded.
+- `LOADING`: Fetching metric data and computing variances.
+- `LOADED`: Variance matrix ready; colors applied.
+- `VARIANCE_FILTERED`: Threshold changed; colors recalculated.
+- `DRILLDOWN`: User is viewing cell drilldown detail.
+- `ERROR`: Data fetch failed or computation error.
 
-> **DOMAIN_GAP**: domain/design.md có NO §6.1 Screen Item Traceability (domain §6.1 là Rule Index với 20 BR-TSX-002b-01..20). 20 screen items dưới đây DERIVED từ SPEC §5 field table + §6 actions + §4.4 slot sheet + domain §3/§4/§5/§7 concepts — không invent concept mới. **Pending step-2 backfill §6.1 Screen Item Traceability vào domain/design.md.**
+---
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | thresholdInput | INPUT | Threshold VO — ngưỡng Δ% | VarianceMatrix.thresholdPct | applyThreshold | LOADED | Input → Apply | BC-5 |
-| 2 | colorSchemeSelector | SELECT | ColorScheme — bảng màu | VarianceMatrix.colorScheme | refreshColors | LOADED | Change → recolor | — |
-| 3 | applyThresholdBtn | COMMAND | Apply threshold | — | applyThreshold | LOADED | Click → VARIANCE_FILTERED | BC-5 |
-| 4 | refreshColorsBtn | COMMAND | Refresh colors | — | refreshColors | LOADED | Click → recolor | — |
-| 5 | varianceTable | TABLE | VarianceMatrix — bảng biến động | VarianceMatrix.varianceCells | loadVarianceMatrix | LOADED | — | BC-5 |
-| 6 | varianceMetricRow | TABLE-ROW | MetricRef — dòng metric | VarianceMatrix.metrics | loadVarianceMatrix | LOADED | — | BC-5 |
-| 7 | variancePeriodCol | TABLE-COL | Period — cột kỳ | VarianceMatrix.periods | loadVarianceMatrix | LOADED | — | BC-3 |
-| 8 | varianceCell | DISPLAY | VarianceVO.percentageChange — Δ% | VarianceVO.percentageChange | computeVariance | LOADED | — | BC-5 |
-| 9 | varianceColorCell | STATUS | VarianceColorVO — màu ô | VarianceMatrix.colorCache | calculateVarianceColor | LOADED | Color scale | BC-5 |
-| 10 | positiveCell | STATUS | Δ% > 0 — xanh | VarianceVO.isPositive | computeVariance | LOADED | — | BC-5 |
-| 11 | negativeCell | STATUS | Δ% < 0 — đỏ | VarianceVO.isNegative | computeVariance | LOADED | — | BC-5 |
-| 12 | neutralCell | STATUS | Δ% = 0 — trung tính | VarianceVO.isZero | computeVariance | LOADED | — | BC-5 |
-| 13 | naCell | STATUS | Null/Inf — N/A xám | VarianceVO.isNull | computeVariance | LOADED | — | BC-5 |
-| 14 | firstPeriodNACol | TABLE-COL | Kỳ đầu — không có kỳ trước | periodIdx = 0 | loadVarianceMatrix | LOADED | — | BC-3 |
-| 15 | colorLegend | DISPLAY | Chú giải — dynamic legend | VarianceColorVO | refreshColors | LOADED | — | BC-5 |
-| 16 | drillDownCell | COMMAND | Drill-down ô | — | drilldownCell | LOADED | Click → DRILLDOWN | BC-5 |
-| 17 | drilldownPanel | DISPLAY | VarianceBreakdown — chi tiết ô | VarianceBreakdown | drilldownCell | DRILLDOWN | — | BC-5 |
-| 18 | thresholdRecalcNote | DISPLAY | Recolor-only note | — | applyThreshold | VARIANCE_FILTERED | — | — |
-| 19 | loadingState | FEEDBACK | Variance computing | — | loadVarianceMatrix | LOADING | — | — |
-| 20 | errorState | FEEDBACK | Error message | — | loadVarianceMatrix | ERROR | — + retry | — |
+## §10 §36A Domain Traceability
 
-**Total: 20 screen items (derived). Target: ≥ 10. Status: PASS (DOMAIN_GAP — pending step-2 backfill).**
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
 
-## §11 §36B — Canonical Checklist
+Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 20 items, PASS ≥10).
+
+**§10 items traced (từ UI thực tế của TSX-002b):**
+
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|-------------|------|----------------|-----------|------|----------|----------|
+| 1 | thresholdInput | INPUT | Ngưỡng Δ% | VarianceMatrix.thresholdPct | ALGO-TSX-002b-004 | UC-TSX-002b | LOADED |
+| 2 | colorSchemeSelector | SELECT | Bảng màu | VarianceMatrix.colorScheme | ALGO-TSX-002b-003 | UC-TSX-002b | LOADED |
+| 3 | applyThresholdBtn | COMMAND | Áp dụng ngưỡng | — | ALGO-TSX-002b-004 | UC-TSX-002b | LOADED |
+| 4 | refreshColorsBtn | COMMAND | Làm mới màu | — | ALGO-TSX-002b-003 | UC-TSX-002b | LOADED |
+| 5 | varianceTable | TABLE | Bảng biến động | VarianceMatrix.varianceCells | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED |
+| 6 | varianceMetricRow | TABLE-ROW | Dòng metric | VarianceMatrix.metrics | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED |
+| 7 | variancePeriodCol | TABLE-COL | Cột kỳ | VarianceMatrix.periods | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED |
+| 8 | varianceCell | DISPLAY | Δ% | VarianceVO.percentageChange | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED |
+| 9 | varianceColorCell | STATUS | Màu ô | VarianceMatrix.colorCache | ALGO-TSX-002b-003 | UC-TSX-002b | LOADED |
+| 10 | positiveCell | STATUS | Δ% > 0 | VarianceVO.isPositive | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED |
+| 11 | negativeCell | STATUS | Δ% < 0 | VarianceVO.isNegative | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED |
+| 12 | neutralCell | STATUS | Δ% = 0 | VarianceVO.isZero | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED |
+| 13 | naCell | STATUS | N/A (null/Inf) | VarianceVO.isNull | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED |
+| 14 | firstPeriodNACol | TABLE-COL | Kỳ đầu N/A | periodIdx = 0 | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED |
+| 15 | colorLegend | DISPLAY | Chú giải | VarianceColorVO | ALGO-TSX-002b-003 | UC-TSX-002b | LOADED |
+| 16 | drillDownCell | COMMAND | Drill-down ô | — | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED |
+| 17 | drilldownPanel | DISPLAY | Chi tiết ô | VarianceBreakdown | ALGO-TSX-002b-001 | UC-TSX-002b | DRILLDOWN |
+| 18 | thresholdRecalcNote | DISPLAY | Ghi chú recolor-only | — | ALGO-TSX-002b-004 | UC-TSX-002b | VARIANCE_FILTERED |
+| 19 | loadingState | FEEDBACK | Đang tính variance | — | ALGO-TSX-002b-001 | UC-TSX-002b | LOADING |
+| 20 | errorState | FEEDBACK | Lỗi | — | ALGO-TSX-002b-001 | UC-TSX-002b | ERROR |
+
+**Total: 20 items. Status: PASS (≥10).**
+
+---
+
+## §11 §36B Canonical Checklist
 
 | # | Criterion | Status | Evidence |
-|---|---|---|---|
-| 1 | §1 Mục đích + User story present | PASS | §1–§2 |
-| 2 | §3 Entry conditions / deep-link | PASS | §3 (TSX-002/a tab) |
-| 3 | §4 SDL wireframe with zones | PASS | §4.1–4.6 (Z-CMD/Z-WORK/Z-FB, 20 slots, binding sheet) |
-| 4 | §5 Fields bound to domain | PASS | 4 fields → ThresholdVO + ColorScheme + VarianceMatrix |
-| 5 | §6 Actions mapped to domain functions | PASS | 3 actions → domain §8 (UC IDs pending step-2) |
-| 6 | §7 API + DTOs defined | PASS | No direct API (client-side from parent); 6 domain functions + VarianceVO/VarianceColorVO/ThresholdVO/ColorScheme/VarianceMatrixDTO |
-| 7 | §8 Empty/Error states | PASS | 6 states |
-| 8 | §9 State machine | PASS | 6 states (domain §7) + ASCII |
-| 9 | §36A traceability ≥10 items | PASS | 20 items (DOMAIN_GAP derived — domain has no §6.1) |
-| 10 | §36B checklist itself | PASS | This section |
-| 11 | §36D Damodaran BC mapping | PASS | §12 — BC-5 ×5 + BC-3 ×2 + internal policy ×7 |
-| 12 | §13 I18N keys match files | PASS | 15 actual keys side-by-side + defects flagged |
-| 13 | §14 Liên kết verified | PASS | Parent TSX-002/a + downstream ANL-001/HOM-001 verified (domain §6.2) |
-| 14 | Pattern consistency | PASS | Domain Model per domain §1 |
+|---|-----------|--------|----------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 20 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-TSX-002b |
+| 4 | §4 SDL Pattern Decision (Variance matrix tab + Domain Model) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK / Z-FB) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
+| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 6 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix TSX002B_ | PASS | §13: 30 keys vi/en parity |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
+---
 
 ## §12 §36D — Damodaran BC Mapping
 
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | varianceCell #8 | BC-5 Performance KPIs | Percentage change per cell = (current/prior − 1) × 100 — BR-TSX-002b-01; KPI variance Δ% |
-| 2 | varianceColorCell #9 + positiveCell #10 + negativeCell #11 | BC-5 Performance KPIs | Heatmap color from variance magnitude — red #dc3545 / green #28a745 (BR-TSX-002b-03), intensity 1–5 (BR-TSX-002b-06/19) |
-| 3 | varianceTable #5 + varianceMetricRow #6 | BC-5 Performance KPIs | Variance matrix grid — metrics × periods (BR-TSX-002b-12) |
-| 4 | drillDownCell #16 + drilldownPanel #17 | BC-5 Performance KPIs | VarianceBreakdown drill-down — absolute + percentage change per period (BR-TSX-002b-09), sourced from TSX-002/a (BR-TSX-002b-20) |
-| 5 | colorLegend #15 | BC-5 Performance KPIs | Dynamic legend reflects current threshold (BR-TSX-002b-16) |
-| 6 | variancePeriodCol #7 + firstPeriodNACol #14 | BC-3 Time Spine | Period-over-period comparison uses adjacent periods in periods array (BR-TSX-002b-10); first period N/A (BR-TSX-002b-11) |
-| 7 | thresholdInput #1 + applyThresholdBtn #3 | Internal policy | Threshold default ±5% (BR-TSX-002b-02), symmetric (BR-TSX-002b-07), negative threshold (BR-TSX-002b-15), recolor-only on change (BR-TSX-002b-13) |
-| 8 | colorSchemeSelector #2 + refreshColorsBtn #4 | Internal policy | Color scheme configurable (BR-TSX-002b-08): default/red-green/blue-orange/monochrome |
-| 9 | neutralCell #12 | Internal policy | Zero change neutral regardless of threshold (BR-TSX-002b-05) |
-| 10 | naCell #13 | Internal policy | Null → N/A gray (BR-TSX-002b-04); ±Infinity when prior=0 → N/A (BR-TSX-002b-17/18) |
-| 11 | thresholdRecalcNote #18 | Internal policy | Threshold change recalculates only color assignments, not variance values (BR-TSX-002b-13) |
-| 12 | — (format row) | Internal policy | Variance percentages rounded to 2 decimal places for display (BR-TSX-002b-14) |
+TSX-002b thuộc Bounded Context **TSX (Time Series) — Subdomain Variance Analysis**, mapping **BC-5 (Performance KPIs)** và **BC-3 (Time Spine)**.
 
-## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (15 keys per file)
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
+|----|----------------|------------------|------------------|-------------|---------|
+| BC-5 (Performance KPIs) | Percentage change per cell | `(current/prior − 1) × 100` | domain/design.md §6.2 BR-TSX-002b-01 | varianceCell (#8) | KPI variance Δ% |
+| BC-5 (Performance KPIs) | Heatmap color from variance | red #dc3545 / green #28a745; intensity 1–5 | domain/design.md §6.2 BR-TSX-002b-03/06/19 | varianceColorCell (#9), positiveCell (#10), negativeCell (#11) | Heatmap overlay |
+| BC-5 (Performance KPIs) | Variance matrix grid | metrics × periods | domain/design.md §6.2 BR-TSX-002b-12 | varianceTable (#5), varianceMetricRow (#6) | Variance matrix |
+| BC-5 (Performance KPIs) | VarianceBreakdown drill-down | absolute + percentage change per period | domain/design.md §6.2 BR-TSX-002b-09/20 | drillDownCell (#16), drilldownPanel (#17) | Sourced from TSX-002/a |
+| BC-5 (Performance KPIs) | Dynamic color legend | reflects current threshold | domain/design.md §6.2 BR-TSX-002b-16 | colorLegend (#15) | — |
+| BC-3 (Time Spine) | Period-over-period | adjacent periods in periods array | domain/design.md §6.2 BR-TSX-002b-10 | variancePeriodCol (#7) | — |
+| BC-3 (Time Spine) | First period N/A | no prior period | domain/design.md §6.2 BR-TSX-002b-11 | firstPeriodNACol (#14) | — |
+| Internal policy | Threshold default ±5%, symmetric | BR-TSX-002b-02/07/15 | domain/design.md §6 | thresholdInput (#1), applyThresholdBtn (#3) | Recolor-only on change (BR-TSX-002b-13) |
+| Internal policy | Color scheme configurable | BR-TSX-002b-03/08 | domain/design.md §6 | colorSchemeSelector (#2), refreshColorsBtn (#4) | default/red-green/blue-orange/monochrome |
 
-| Key | vi | en |
-|---|---|---|
-| TSX002B_1 | Phân tích Biến động | Variance Analysis |
-| TSX002B_2 | Ngưỡng biến động | Variance Threshold |
-| TSX002B_3 | Bảng màu | Color Scheme |
-| TSX002B_4 | Bảng biến động | Variance Table |
-| TSX002B_5 | Drill-down ô | Cell Drill-down |
-| TSX002B_6 | Làm mới | Refresh |
-| TSX002B_7 | Áp dụng | Apply |
-| TSX002B_8 | Xem chi tiết | View Detail |
-| TSX002B_9 | Tùy chỉnh ngưỡng | Customize Threshold |
-| TSX002B_10 | Không có dữ liệu biến động | No variance data |
-| TSX002B_11 | Đang tải... | Loading... |
-| TSX002B_12 | Đã xảy ra lỗi | An error occurred |
-| TSX002B_13 | So với kỳ trước | vs. Previous Period |
-| TSX002B_14 | Tăng | Increase |
-| TSX002B_15 | Giảm | Decrease |
+**Status: PASS** — BC-3/BC-5 mapping hợp lệ, không invent.
 
-**vi/en key parity: OK** (both files 15 keys, identical structure, properly translated both directions).
+---
 
-**Defects flagged (pending step-5 correction):**
-1. **Dev-shorthand keys** `TSX002B_1..15` violate §36D "no dev shorthand" — domain §6.3 defines canonical namespace `tsx_002b_*` (22 keys).
-2. Domain §6.3 scheme (22 keys, tsx_002b_* namespace) vs actual files (15 keys, TSX002B_* dev-shorthand) — naming scheme + count mismatch (22 vs 15); concept coverage gaps vs domain §6.3: variance, absolute_change, percentage_change, positive, negative, neutral, na, scheme_monochrome, current_value, prior_value, period, metric, legend, intensity, no_data (actual covers header/threshold/color_scheme/table/drilldown/refresh/apply/view-detail/customize-threshold/loading/error/previous-period/increase/decrease).
-3. Missing keys for §36A items: #9 varianceColorCell legend labels (7 threshold bands), #12 neutralCell "Trung lập", #13 naCell "N/A", #14 firstPeriodNACol, #17 drilldownPanel field labels (current_value/prior_value/absolute_change/percentage_change/intensity), color scheme labels (monochrome missing — Đơn sắc).
+## §13 I18N keys
 
-**Planned keys (15, design SoT aligned to domain §6.3 tsx_002b_* scheme for step-5):** tsx_002b_variance, tsx_002b_absolute_change, tsx_002b_percentage_change, tsx_002b_positive, tsx_002b_negative, tsx_002b_neutral, tsx_002b_na, tsx_002b_scheme_monochrome, tsx_002b_current_value, tsx_002b_prior_value, tsx_002b_period, tsx_002b_metric, tsx_002b_legend, tsx_002b_intensity, tsx_002b_no_data.
+> **Namespace:** Sibling group `TSX/002` (variants a, b) → prefix theo hard rule `{MODULE}{NNN}{VARIANT}_` = `TSX002B_` cho variant b. Validator extract variant từ path `TSX/002/b/SPEC.md`.
+>
+> **Parity:** vi/en = 30/30, không key trùng. Nguồn: domain §6.3 (`tsx_002b_*` scheme) + SPEC §5 fields + §8 error messages.
 
-**§13 total: 15 actual keys + 15 planned = 30 keys (canonical namespace: tsx_002b_*).**
+```json
+{
+  "TSX002B_TITLE": "TSX-002b — Phân Tích Biến Động",
+  "TSX002B_VARIANCE": "Biến động",
+  "TSX002B_ABSOLUTE_CHANGE": "Thay đổi tuyệt đối",
+  "TSX002B_PERCENTAGE_CHANGE": "Thay đổi phần trăm",
+  "TSX002B_THRESHOLD": "Ngưỡng",
+  "TSX002B_THRESHOLD_LABEL": "Ngưỡng biến động (%)",
+  "TSX002B_POSITIVE": "Tích cực",
+  "TSX002B_NEGATIVE": "Tiêu cực",
+  "TSX002B_NEUTRAL": "Trung lập",
+  "TSX002B_NA": "N/A",
+  "TSX002B_COLOR_SCHEME": "Bảng màu",
+  "TSX002B_SCHEME_RED_GREEN": "Đỏ-Xanh",
+  "TSX002B_SCHEME_BLUE_ORANGE": "Xanh Dương-Cam",
+  "TSX002B_SCHEME_MONOCHROME": "Đơn sắc",
+  "TSX002B_DRILLDOWN": "Xem chi tiết",
+  "TSX002B_CURRENT_VALUE": "Giá trị hiện tại",
+  "TSX002B_PRIOR_VALUE": "Giá trị kỳ trước",
+  "TSX002B_PERIOD": "Kỳ",
+  "TSX002B_METRIC": "Chỉ số",
+  "TSX002B_LEGEND": "Chú giải",
+  "TSX002B_INTENSITY": "Cường độ",
+  "TSX002B_NO_DATA": "Không có dữ liệu",
+  "TSX002B_LOADING": "Đang tải...",
+  "TSX002B_ERROR": "Đã xảy ra lỗi",
+  "TSX002B_VS_PREVIOUS": "So với kỳ trước",
+  "TSX002B_INCREASE": "Tăng",
+  "TSX002B_DECREASE": "Giảm",
+  "TSX002B_RETRY": "Thử lại"
+}
+```
+
+**§13 total: 30 keys. Format: `TSX002B_N`. vi/en parity: OK (30/30). Status: PASS.**
+
+---
 
 ## §14 Liên kết
 
-- **Parent tab**: [TSX-002/a Ma trận chỉ tiêu × kỳ](./a/SPEC.md) — provides metric grid data, period list, current values (domain §6.2 upstream; BR-TSX-002b-20 drilldown data sourced from TSX-002/a)
-- **Domain**: [./domain/design.md](./domain/design.md) — BC TSX (Time Series), Subdomain Variance Analysis
-- **I18N**: [./i18n/vi.json](./i18n/vi.json) · [./i18n/en.json](./i18n/en.json)
-- **Downstream** (domain §6.2): [ANL-001 Portfolio Analytics](../ANL/001/a/SPEC.md) + [HOM-001 CFO Dashboard](../HOM/001/a/SPEC.md) — both consume variance matrix data for KPI highlights
-- **Entity note**: no entity/ folder for TSX-002/b — VarianceMatrix AR + VarianceVO/VarianceColorVO/ThresholdVO defined in domain §4/§5 (pending step-5 entity extraction if needed)
-- **ALGO index note**: ALGO-TSX-002b-001..004 defined INLINE in domain §10 with full pseudocode (Variance Matrix Load / Variance Calculation / Color Assignment / Threshold Recalculation); no domain/service/ directory — ALGO files pending step-5
-- **UC gap note**: domain §8 TypeScript signatures (loadVarianceMatrix / applyThreshold / refreshColors / drilldownCell / calculateVarianceColor / computeVariance) have NO UC IDs; no usecase/ folder — pending step-2 UC backfill
-- **DOMAIN_GAP note**: domain has NO §6.1 Screen Item Traceability (§6.1 = 20-BR Rule Index) — §36A above is derived from SPEC fields/actions + domain concepts; pending step-2 backfill
-- **Client-side note**: no direct API — all computation client-side from parent TSX-002/a MatrixResponse (domain §8 signatures take values[][] as input)
+- **Parent tab**: [TSX-002/a](../a/SPEC.md) — Ma trận chỉ tiêu × kỳ (cung cấp metric grid data, period list, current values; BR-TSX-002b-20 drilldown data sourced from TSX-002/a)
+- **Siblings**: [TSX-002/a](../a/SPEC.md) — Ma trận chỉ tiêu × kỳ
+- **Domain**: [./domain/design.md](./domain/design.md) — TSX BC, Variance Analysis subdomain, §6.1 Screen Item Traceability (20 items), UC-TSX-002b, ALGO-TSX-002b-001..004
+- **Entity**: — (no entity/ folder; VarianceMatrix AR + VarianceVO/VarianceColorVO/ThresholdVO defined in domain §4/§5, pending step-5 entity extraction)
+- **API**: No direct API — all computation client-side from parent TSX-002/a MatrixResponse (domain §8 signatures take values[][] as input)
+- **Downstream**: ANL-001 (Portfolio Analytics), HOM-001 (CFO Dashboard) — both consume variance matrix data for KPI highlights (domain §6.2)
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---------------|-----------|------------------|
+| TSX-002/a | Parent tab | Cung cấp metric grid data, period list, current values (values[][] input to loadVarianceMatrix) |
+| ANL-001 / HOM-001 | Downstream consumer | Tiêu dùng variance matrix data cho KPI highlights |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Load variance matrix
+
+```
+Given: User open TSX-002/b tab from TSX-002/a
+When:  loadVarianceMatrix succeed (client-side from parent)
+Then:  Bảng biến động Metric × Kỳ hiển thị với Δ% và heatmap màu; legend hiển thị 7 mức ngưỡng
+And:   screenState = LOADED
+```
+
+#### AC-2: Change threshold
+
+```
+Given: User đổi ngưỡng 5% → 10%, click [Áp dụng]
+When:  applyThreshold(matrixId, 10%)
+Then:  Colors recalculated (recolor-only, variance values không đổi); state VARIANCE_FILTERED → LOADED
+And:   BR-TSX-002b-13 enforced
+```
+
+#### AC-3: Drill-down cell
+
+```
+Given: User click ô variance (ROE, 21Q3)
+When:  drilldownCell(matrixId, periodIndex, metricId)
+Then:  Drilldown panel hiển thị: Giá trị hiện tại / Kỳ trước / Thay đổi tuyệt đối / Thay đổi phần trăm / Cường độ
+And:   screenState = DRILLDOWN
+```

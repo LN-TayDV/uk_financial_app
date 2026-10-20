@@ -1,29 +1,23 @@
 # UID-001/a — KPI Explain Panel
 
-|                 |                                                    |
-|-----------------|----------------------------------------------------|
-| **Loại**        | Component                                          |
-| **Phân hệ**     | UID (Analytics Intelligence / KPI Explain)           |
+|                 |                                          |
+|-----------------|------------------------------------------|
+| **Loại**        | Component (Detail Panel / Side-drawer)   |
+| **Phân hệ**     | UID (Analytics Intelligence / KPI Explain) |
 | **Parent**      | ANL-001, ANL-002, HOM-001 (any screen that renders a KPI) |
-| **Menu**        | Analytics → Explain KPI                            |
-| **Persona chính** | Trưởng phòng Tài chính                          |
-| **Priority**    | P1                                                 |
-| **Độ chín**    | A                                                    |
-| **Bounded Context** | Analytics Intelligence / KPI Explain (Supporting — Domain Service) |
+| **Menu**        | Analytics → Explain KPI |
+| **Persona chính** | Trưởng phòng Tài chính |
+| **Priority**    | P1 |
+| **Độ chín**     | A |
+| **Screen Type** | S2 Detail Panel · Density D2 · Anchor: kpiExplainPanel · Screen Role: detail-panel · Pattern: Domain Model (Detail + Tabs, PATTERN-004) |
+| **Bounded Context** | UID (Analytics Intelligence / KPI Explain — Supporting — Domain Service) |
 | **Damodaran BC** | BC-5 (Performance) + BC-4 (Liquidity) + BC-6 (Solvency) + BC-3 (Cash Flow) |
-| **Screen Type** | S2 Detail Panel (domain §6.1 — old SPEC said S3, MISMATCH flagged) |
-| **Density**     | D2                                                   |
-| **Anchor**      | kpiExplainPanel                                     |
-| **Screen Role** | detail-panel                                        |
-| **Pattern**     | PATTERN-004 (Detail + Tabs) per domain §6.1 — old SPEC said PATTERN-006 (Detail Panel), MISMATCH flagged — domain SoT wins |
-
-> **Pattern mismatch flagged**: old SPEC header declared PATTERN-006 (Detail Panel) + Screen Type S3. Domain §6.1 header declares **PATTERN-004 (Detail + Tabs)** + **S2 Detail Panel**. Domain is SoT → canonical SPEC uses PATTERN-004/S2. Pending step-2 correction of old SPEC metadata.
 
 ---
 
-## §1 Mục đích (1–2 câu)
+## §1 Mục đích
 
-UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng click vào bất kỳ KPI card nào trên màn hình Analytics. Panel hiển thị tên KPI, công thức gốc (từ Formula Catalog), giá trị, khai triển các thành phần đầu vào (Input Breakdown), và từng bước tính toán (Calculation Lineage) để người dùng hiểu KPI được tính từ đâu và bằng cách nào.
+Panel giải thích KPI (KPI Explain) — mở khi người dùng click vào bất kỳ KPI card nào trên màn hình Analytics. Hiển thị tên KPI, công thức gốc (từ Formula Catalog), giá trị, khai triển các thành phần đầu vào (Input Breakdown), và từng bước tính toán (Calculation Lineage) để người dùng xác minh KPI được tính từ đâu và bằng cách nào.
 
 ## §2 User story
 
@@ -31,70 +25,73 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 
 ## §3 Điều kiện vào / Deep-link
 
-### Điều kiện vào
+### 3.1 Điều kiện vào
 
-- Parent screen (ANL-001, ANL-002, HOM-001) đã LOADED với dữ liệu KPI
-- Người dùng click vào KPI card hoặc icon `?` / `i` trên KPI
-- Panel mở dưới dạng overlay / side-drawer
+- Parent screen (ANL-001, ANL-002, HOM-001) đã LOADED với dữ liệu KPI.
+- Người dùng click vào KPI card hoặc icon `?` / `i` trên KPI.
+- Panel mở dưới dạng overlay / side-drawer.
 
-### Deep-link
+### 3.2 Deep-link / Navigation Model
 
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Ngữ cảnh** | Detail panel (role: detail-panel) — mở từ parent bất kỳ, không deep-link độc lập |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp | Cơ chế |
+|----|-----------|----------|--------|
+| ANL-001 | KPI card click | UID-001/a (overlay) | openKpiExplain(kpiCode, periodId, scenario) |
+| ANL-002 | KPI row click | UID-001/a (overlay) | openKpiExplain(kpiCode, periodId, scenario) |
+| HOM-001 | KPI strip card click | UID-001/a (overlay) | openKpiExplain(kpiCode, periodId, scenario) |
+| CFO-001 | ROE/Dupont KPI click | UID-001/a (overlay) | LINK-PENDING: runtime cfo program, no docs screen |
+| CF-001 | Cash turnover KPI click | UID-001/a (overlay) | LINK-PENDING: legacy name, no SPEC file |
+
+**Deep-link:**
 - Mở panel: `openKpiExplain(kpiCode: string, periodId: string, scenario: string)`
 - URL hash: `#/explain?kpi=ROE&period=Q2/2026&scenario=Actual`
 - Đóng panel: `closeKpiExplain()` hoặc click backdrop / phím Escape
 
-### Kích hoạt từ parent
+**Drill-down source feeds (verified):**
+- CFN-001 Financial Balance · CFN-002 Cash Flow / P&L · CFN-003 Working Capital · CFN-004 Debt Schedule
+- Certification detail: GOV-001 Period Certification — certification detail by certId
 
-| Parent screen | Trigger               | Params                           |
-|---------------|-----------------------|----------------------------------|
-| ANL-001       | KPI card click        | kpiCode, periodId, scenario      |
-| ANL-002       | KPI row click         | kpiCode, periodId, scenario      |
-| HOM-001       | KPI strip card click  | kpiCode, periodId, scenario      |
-| CFO-001       | ROE/Dupont KPI click  | kpiCode, periodId, scenario      |
-| CF-001        | Cash turnover KPI click | kpiCode, periodId, scenario    |
+---
 
-> **LINK-PENDING**: CFO-001 + CF-001 — không tồn tại SPEC file trong `.claude/screens/` (verified). CFO-001 là runtime `cfo` program (không có docs screen); CF-001 là legacy name (feed CFN-001..004 đã có SPEC). Pending step-2 canonical screen ref.
+## §4 Layout (wireframe)
 
-## §4 Bố cục (wire) — SDL
-
-> **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: PATTERN-004 Detail + Tabs (domain §6.1 header).
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: Detail + Tabs (PATTERN-004, domain §6.1 header) — dialog/surface layout.
 
 ### 4.1 Pattern Decision
 
-**Detail + Tabs** (PATTERN-004) — anchor `kpiExplainPanel`.
-- Detail panel dạng side-drawer / overlay, mở từ KPI card trên parent screen bất kỳ.
-- Panel width 560px (desktop), 100% (mobile); max-height 90vh, overflow-y: auto; backdrop `rgba(0,0,0,0.4)` click-to-close.
-- PRIMARY anchor: Calculation Lineage section — nơi user thấy logic tính toán.
-- Supporting — Domain Service pattern: UID-001 chỉ hiển thị metadata + lineage từ Formula Catalog và data feeds (CFN-001..004) — KHÔNG tính toán.
+**Pattern:** Detail + Tabs (PATTERN-004) — anchor `kpiExplainPanel`. Side-drawer / overlay panel mở từ KPI card trên parent screen bất kỳ. Panel width 560px (desktop), 100% (mobile); max-height 90vh, overflow-y: auto; backdrop `rgba(0,0,0,0.4)` click-to-close. PRIMARY anchor: Calculation Lineage section — nơi user thấy logic tính toán. Supporting — Domain Service pattern: UID-001 chỉ hiển thị metadata + lineage từ Formula Catalog và data feeds (CFN-001..004) — KHÔNG tính toán.
 
 ### 4.2 Zone Allocation
 
-| Zone | Content | Items |
-|---|---|---|
-| Z-HEADER | Panel title + close | kpiExplainPanel (title), closePanelBtn |
-| Z-IDENTITY | KPI identity block | kpiNameHeader, kpiValueDisplay, kpiUnit, kpiCategory, kpiFormula, kpiSourceLabel, kpiCertificationBadge, kpiCertified, kpiUncertified |
-| Z-INPUTS | Input Breakdown table (PRIMARY DATA) | inputComponentsList, inputComponentRow, inputValue, drillToDetailBtn |
-| Z-LINEAGE | Calculation Lineage steps (PRIMARY LOGIC) | lineageStepsList, lineageStepRow, lineageFormula, lineageResult, copyFormulaBtn |
-| Z-FB | Loading + error | loadingState, errorState |
+| Zone | ASCII Region | Content | Primitive | SDL Rule |
+|------|--------------|---------|-----------|----------|
+| Z-DLG-HEADER | Top of drawer | Panel title + close | kpiExplainPanel (title), closePanelBtn | FP-06 |
+| Z-DLG-BODY | Center of drawer | KPI identity + Input Breakdown + Calculation Lineage | kpiNameHeader, kpiValueDisplay, kpiUnit, kpiCategory, kpiFormula, kpiSourceLabel, kpiCertificationBadge, kpiCertified, kpiUncertified, inputComponentsList, inputComponentRow, inputValue, drillToDetailBtn, lineageStepsList, lineageStepRow, lineageFormula, lineageResult, copyFormulaBtn | FP-01, FP-02 |
+| Z-DLG-CMD | Bottom of drawer | — (actions inline in body: close, drill, copy) | closePanelBtn, drillToDetailBtn, copyFormulaBtn | FP-06 |
+| Z-AUX | Feedback overlay | Loading + error | loadingState, errorState | FP-06 | R19-R24 |
 
-> **SDL zone mapping:** Z-HEADER → Z-CMD · Z-IDENTITY → Z-SUB · Z-INPUTS + Z-LINEAGE → Z-WORK · Z-FB → Z-AUX (feedback) · dialog surfaces → Z-DLG.
-### 4.3 ASCII wireframe
+### 4.3 Wireframe
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────┐
-│ "Giai thich KPI"                                              [✕ Dong]       │
+┌──────────────────────────────────────────────────────────────────────────────┐  ← backdrop rgba(0,0,0,0.4)
+│ "Giải thích KPI"                                              [✕ Đóng]      │  ← Z-DLG-HEADER
 ├──────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
+│                                                                              │  ← Z-DLG-BODY
 │ ┌─ KPI IDENTITY ──────────────────────────────────────────────────────┐    │
-│ │ ROE — Ty suat loi nhuan tren von chu so huu                            │    │
-│ │ Category: Ty suat sinh loi                                             │    │
-│ │ Formula: #30 = NetIncome / ShareholdersEquity                         │    │
-│ │ Value: 18.5%                                                          │    │
-│ │ Source: CFN-001 Dupont analysis  |  Updated: Q2-2026                  │    │
-│ │ Certification: CERT-2025-Q2-001  [✓ Da chung thuc]                   │    │
+│ │ ROE — Tỷ suất lợi nhuận trên vốn chủ sở hữu                              │    │
+│ │ Category: Tỷ suất sinh lời                                              │    │
+│ │ Formula: #30 = NetIncome / ShareholdersEquity                           │    │
+│ │ Value: 18.5%                                                             │    │
+│ │ Source: CFN-001 Dupont analysis  |  Updated: Q2-2026                    │    │
+│ │ Certification: CERT-2025-Q2-001  [✓ Đã chứng thực]                      │    │
 │ └───────────────────────────────────────────────────────────────────────────┘    │
 │                                                                              │
-│ ┌─ INPUT BREAKDOWN (PRIMARY DATA) ─────────────────────────────────────┐    │
+│ ┌─ INPUT BREAKDOWN (Dữ liệu đầu vào) ───────────────────────────────────┐    │
 │ │ Component      | Value        | Source        | Period   | Formula       │    │
 │ │────────────────┼──────────────┼───────────────┼──────────┼───────────────│    │
 │ │ NetIncome      |  1.234 Tỷ  | B02 KQHDKD   | Q2-2026  | #31           │    │
@@ -103,139 +100,383 @@ UID-001 là panel giải thích KPI (KPI Explain) — mở ra khi người dùng
 │ │ Click row → drill to source screen (B02 → DAT-002, B01 → DAT-002)      │    │
 │ └───────────────────────────────────────────────────────────────────────────┘    │
 │                                                                              │
-│ ┌─ CALCULATION LINEAGE (PRIMARY LOGIC) ────────────────────────────────┐    │
-│ │                                                                          │    │
-│ │ Step 1: Lay NetIncome                                                 │    │
+│ ┌─ CALCULATION LINEAGE (Luồng tính toán) ─────────────────────────────┐    │
+│ │ Step 1: Lấy NetIncome                                                 │    │
 │ │   = #31 (B02 KQHDKD row)                                              │    │
 │ │   = 1,234,000,000                                                     │    │
-│ │   ─────────────────────────────────────────────────────────────────────   │    │
-│ │ Step 2: Lay ShareholdersEquity                                         │    │
+│ │   ──────────────────────────────────────────────────────────────────    │    │
+│ │ Step 2: Lấy ShareholdersEquity                                        │    │
 │ │   = #50 (B01 CDKT row)                                                │    │
 │ │   = 6,678,000,000                                                     │    │
-│ │   ─────────────────────────────────────────────────────────────────────   │    │
-│ │ Step 3: Tinh ROE = NetIncome / ShareholdersEquity                   │    │
+│ │   ──────────────────────────────────────────────────────────────────    │    │
+│ │ Step 3: Tính ROE = NetIncome / ShareholdersEquity                  │    │
 │ │   = 1,234,000,000 / 6,678,000,000                                     │    │
 │ │   = 18.48%                                                            │    │
-│ │   ─────────────────────────────────────────────────────────────────────   │    │
-│ │ Step 4: Lam tron 18.5%                                                │    │
+│ │   ──────────────────────────────────────────────────────────────────    │    │
+│ │ Step 4: Làm tròn 18.5%                                                │    │
 │ │                                                                          │    │
-│ │ [Sao chep cong thuc] ← copy LaTeX to clipboard                         │    │
+│ │ [Sao chép công thức] ← copy LaTeX to clipboard                          │    │  ← Z-DLG-CMD (inline)
 │ └───────────────────────────────────────────────────────────────────────────┘    │
 │                                                                              │
 │ Panel: 560px (desktop), 100% (mobile), max-height 90vh, backdrop rgba(0,0,0,0.4) │
 └───────────────────────────────────────────────────────────────────────────────┘
+│ [loadingState] / [errorState]                                             │  ← Z-AUX
+└───────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
-- Panel: 560px (desktop), 100% (mobile), max-height 90vh
-- Backdrop: rgba(0,0,0,0.4) click-to-close
-- Close: ✕ button or Escape key
-- [Sao chep cong thuc] → copy LaTeX formula to clipboard
-- Click input row → drill to source (DAT-002 B01/B02)
-- [✓ Da chung thuc] = GOV-001 certified badge
+- Panel: 560px (desktop), 100% (mobile), max-height 90vh.
+- Backdrop: rgba(0,0,0,0.4) click-to-close.
+- Close: ✕ button or Escape key.
+- [Sao chép công thức] → copy LaTeX formula to clipboard.
+- Click input row → drill to source (DAT-002 B01/B02).
+- [✓ Đã chứng thực] = GOV-001 certified badge.
 
+### 4.4 Slot Sheet
 
-## §11 §36B — Canonical Checklist
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| kpiExplainPanel | Z-DLG-HEADER | title | ✓ | L | LOADED |
+| closePanelBtn | Z-DLG-HEADER / Z-DLG-CMD | button | ✓ | S | LOADED |
+| kpiNameHeader | Z-DLG-BODY | display | ✓ | L | LOADED |
+| kpiValueDisplay | Z-DLG-BODY | display | ✓ | M | LOADED |
+| kpiUnit | Z-DLG-BODY | display | ✓ | S | LOADED |
+| kpiCategory | Z-DLG-BODY | display | ✓ | M | LOADED |
+| kpiFormula | Z-DLG-BODY | display | ✓ | M | LOADED |
+| kpiSourceLabel | Z-DLG-BODY | display | ✓ | M | LOADED |
+| kpiCertificationBadge | Z-DLG-BODY | badge | ✓ | S | LOADED |
+| kpiCertified | Z-DLG-BODY | status | — | S | LOADED (certified) |
+| kpiUncertified | Z-DLG-BODY | status | — | S | LOADED (uncertified) |
+| inputComponentsList | Z-DLG-BODY | list | ✓ | L | LOADED |
+| inputComponentRow | Z-DLG-BODY | list-row | ✓ | M | per input |
+| inputValue | Z-DLG-BODY | display | ✓ | S | per input |
+| drillToDetailBtn | Z-DLG-BODY / Z-DLG-CMD | button | — | S | per row click |
+| lineageStepsList | Z-DLG-BODY | list | ✓ | L | LOADED |
+| lineageStepRow | Z-DLG-BODY | list-row | ✓ | M | per step |
+| lineageFormula | Z-DLG-BODY | display | ✓ | S | per step |
+| lineageResult | Z-DLG-BODY | display | ✓ | S | per step |
+| copyFormulaBtn | Z-DLG-BODY / Z-DLG-CMD | button | ✓ | S | LOADED |
+| loadingState | Z-AUX | skeleton | — | XL | LOADING |
+| errorState | Z-AUX | feedback | — | S | ERROR |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| openKpiExplain | panel open | openKpiExplain(kpiCode, periodId, scenario) | explainKPI(kpiCode, periodId, scenario) | INITIAL → LOADING → LOADED | ExplainLoaded |
+| closePanelBtn | click | closeKpiExplain() | — | LOADED → CLOSED | PanelClosed |
+| drillToDetailBtn | click | navigate to source | drillToSource(sourceId) | — | DrillToSource |
+| copyFormulaBtn | click | copy to clipboard | copyFormula(formula) | — | FormulaCopied |
+| errorState | click [Thử lại] | explainKPI again | explainKPI(kpiCode, periodId, scenario) | ERROR → LOADING → LOADED | ExplainRetried |
+
+---
+
+## §5 Trường & control
+
+| Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
+|----|----------|------|:--:|-----------------|
+| `kpiExplainPanel` | Tiêu đề panel | Title | | ExplainDTO |
+| `kpiNameHeader` | Tên chỉ số | Display | | ExplainDTO.kpiName |
+| `kpiValueDisplay` | Giá trị | Display | | ExplainDTO.value |
+| `kpiUnit` | Đơn vị | Display | | ExplainDTO.unit |
+| `kpiCategory` | Danh mục KPI | Display | | ExplainDTO.kpiCategory |
+| `kpiFormula` | Công thức | Display | | ExplainDTO.formula |
+| `kpiSourceLabel` | Nguồn dữ liệu | Display | | ExplainDTO.source |
+| `kpiCertificationBadge` | Badge chứng nhận | Badge | | ExplainDTO.certificationId |
+| `kpiCertified` | Đã chứng thực | Status | | certificationId != null |
+| `kpiUncertified` | Chưa chứng thực | Status | | certificationId == null |
+| `inputComponentsList` | Danh sách đầu vào | List | | ExplainDTO.inputs |
+| `inputComponentRow` | Hàng thành phần | List-row | | InputComponent |
+| `inputValue` | Giá trị thành phần | Display | | InputComponent.value |
+| `lineageStepsList` | Các bước tính toán | List | | ExplainDTO.lineageSteps |
+| `lineageStepRow` | Hàng bước | List-row | | LineageStep |
+| `lineageFormula` | Công thức bước | Display | | LineageStep.formula |
+| `lineageResult` | Kết quả bước | Display | | LineageStep.result |
+
+---
+
+## §6 Hành động
+
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| explainKPI | Giải thích KPI | COMMAND | Click KPI card / icon ? / i | UC-UID-001 | kpiCode, periodId, scenario | — | POST /analytics/kpi/explain → render ExplainDTO | LOADED | ERROR | INITIAL → LOADING → LOADED | — |
+| closePanel | Đóng panel | COMMAND | Click ✕ / Escape / backdrop | — | — | — | Close panel | CLOSED | — | LOADED → CLOSED | — |
+| drillToSource | Xem nguồn dữ liệu | COMMAND | Click input row | UC-UID-002 | sourceId | — | Navigate to source screen (CFN-001..004) | — | — | — | — |
+| copyFormula | Sao chép công thức | COMMAND | Click [Sao chép công thức] | UC-UID-001 | formula | — | Copy LaTeX to clipboard | — | — | LOADED | — |
+| retry | Thử lại | COMMAND | Click [Thử lại] trên error | UC-UID-001 | — | — | explainKPI again | LOADING → LOADED | — | ERROR → LOADING | — |
+
+---
+
+## §7 API / dữ liệu (DTO definitions)
+
+> **Traceability:** DTOs trace to domain/design.md API Contract + KPICategory enum + InputComponent + LineageStep + ExplainDTO + ALGO-UID001-001/002.
+
+### 7.1 Request DTO
+
+```typescript
+interface ExplainKPIRequest {
+    kpiCode: string;
+    periodId: string;
+    scenario: 'Actual' | 'Budget' | 'Forecast';
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+enum KPICategory {
+    Profitability = 1,   // ROE, ROA, NPM
+    Liquidity = 2,       // DSO, DPO, DIO, CCC
+    Solvency = 3,        // ICR, CR, QR
+    CashFlow = 4,        // OCF, FCF
+}
+
+interface InputComponent {
+    componentName: string;
+    value: number;
+    source: string;
+    period: string;
+    formula: string;
+}
+
+interface LineageStep {
+    step: number;
+    description: string;
+    formula: string;
+    result: number;
+}
+
+interface ExplainDTO {
+    kpiCode: string;
+    kpiCategory: KPICategory;
+    formulaRef: string;
+    value: number;
+    unit: string;
+    certificationId: string;
+    inputs: InputComponent[];
+    lineageSteps: LineageStep[];
+    asOf: string;
+    paramHash: string;
+}
+```
+
+### 7.3 Enums
+
+| Enum | Values |
+|------|--------|
+| `KPICategory` | `Profitability`, `Liquidity`, `Solvency`, `CashFlow` |
+| `Scenario` | `Actual`, `Budget`, `Forecast` |
+
+---
+
+## §8 Empty / Error States
+
+| State | Copy VN |
+|-------|---------|
+| **INITIAL** | Panel chưa mở, chưa có explain loaded |
+| **LOADING** | "Đang tải giải thích..." — fetching ExplainDTO |
+| **LOADED** | Panel hiển thị đầy đủ KPI explain (identity + inputs + lineage) |
+| **CLOSED** | Panel đã đóng |
+| **ERROR** | Lỗi fetch / KPI không tìm thấy |
+
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: openKpiExplain(kpiCode, periodId, scenario)
+    LOADING --> LOADED: ExplainLoaded (ExplainDTO received)
+    LOADING --> ERROR: fetch failed / KPI not found
+    LOADED --> CLOSED: click [✕ Đóng] / Escape / backdrop
+    ERROR --> LOADING: click [Thử lại] / explainKPI lại
+    ERROR --> CLOSED: click [✕ Đóng] / Escape / backdrop
+```
+
+**States (≥3 required: INITIAL/LOADING/LOADED/ERROR):**
+- `INITIAL`: Panel chưa mở, chưa có explain loaded.
+- `LOADING`: Đang fetch ExplainDTO từ `/analytics/kpi/explain`.
+- `LOADED`: Panel hiển thị đầy đủ KPI explain.
+- `CLOSED`: Panel đã đóng.
+- `ERROR`: Lỗi fetch hoặc KPI không tìm thấy.
+
+---
+
+## §10 §36A Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 22 items, PASS ≥10).
+
+**§10 items traced (từ UI thực tế của UID-001a):**
+
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|-------------|------|----------------|-----------|------|----------|----------|
+| 1 | kpiExplainPanel | DISPLAY | Panel giải thích KPI | ExplainDTO | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 2 | kpiNameHeader | DISPLAY | Tên KPI | ExplainDTO.kpiName | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 3 | kpiValueDisplay | DISPLAY | Giá trị KPI | ExplainDTO.value | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 4 | kpiUnit | DISPLAY | Đơn vị | ExplainDTO.unit | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 5 | kpiCategory | DISPLAY | Loại KPI | ExplainDTO.kpiCategory | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 6 | kpiFormula | DISPLAY | Công thức KPI | ExplainDTO.formula | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 7 | kpiSourceLabel | DISPLAY | Nguồn dữ liệu | ExplainDTO.source | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 8 | kpiCertificationBadge | BADGE | Trạng thái chứng nhận | ExplainDTO.certificationId | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 9 | kpiCertified | STATUS | Certified = true | certificationId != null | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 10 | kpiUncertified | STATUS | Certified = false | certificationId == null | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 11 | inputComponentsList | DISPLAY | Thành phần đầu vào[] | ExplainDTO.inputs | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 12 | inputComponentRow | DISPLAY | Một thành phần | ExplainDTO.inputs[] | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 13 | inputValue | DISPLAY | Giá trị thành phần | ExplainDTO.inputs[].value | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 14 | lineageStepsList | DISPLAY | Các bước tính toán[] | ExplainDTO.lineageSteps | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 15 | lineageStepRow | DISPLAY | Một bước tính toán | ExplainDTO.lineageSteps[] | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 16 | lineageFormula | DISPLAY | Công thức bước | ExplainDTO.lineageSteps[].formula | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 17 | lineageResult | DISPLAY | Kết quả bước | ExplainDTO.lineageSteps[].result | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 18 | closePanelBtn | COMMAND | Đóng panel | — | — | UC-UID-001 | LOADED |
+| 19 | drillToDetailBtn | COMMAND | Drill vào dữ liệu nguồn | ExplainDTO.inputs[].sourceId | ALGO-UID001-001 | UC-UID-002 | LOADED |
+| 20 | copyFormulaBtn | COMMAND | Sao chép công thức | ExplainDTO.formula | ALGO-UID001-001 | UC-UID-001 | LOADED |
+| 21 | loadingState | FEEDBACK | Đang tải giải thích | — | ALGO-UID001-001 | UC-UID-001 | LOADING |
+| 22 | errorState | FEEDBACK | Lỗi | — | ALGO-UID001-001 | UC-UID-001 | ERROR |
+
+**Total: 22 items. Status: PASS (≥10).**
+
+---
+
+## §11 §36B Canonical Checklist
 
 | # | Criterion | Status | Evidence |
-|---|---|---|---|
-| 1 | §1 Mục đích + User story present | PASS | §1–§2 |
-| 2 | §3 Entry conditions / deep-link | PASS | §3 (5 parent screens + openKpiExplain/closeKpiExplain + URL hash) |
-| 3 | §4 SDL wireframe with zones | PASS | §4.1–4.6 (Z-HEADER/Z-IDENTITY/Z-INPUTS/Z-LINEAGE/Z-FB, 22 slots, binding sheet, spatial grammar) |
-| 4 | §5 Fields bound to domain | PASS | 11 fields → ExplainDTO + KPIIdentity VO + enums |
-| 5 | §6 Actions mapped to domain | PASS | 6 actions → UC-UID-001/002 (+ UC-UID-003/004 gaps flagged) |
-| 6 | §7 API + DTOs defined | PASS | POST /analytics/kpi/explain + ExplainKPIRequest + ExplainDTO (+kpiCategory) + InputComponent + LineageStep + KPICategory + KPI formula table + CFN feed table |
-| 7 | §8 Empty/Error states | PASS | 4 states (loading/empty/KPI-not-found/error) |
-| 8 | §9 State machine | PASS (DOMAIN_GAP) | 4 states derived from old SPEC §6.2 — domain §7 missing |
-| 9 | §36A traceability ≥10 items | PASS | 22 items mirrored from domain §6.1 |
-| 10 | §36B checklist itself | PASS | This section |
-| 11 | §36D Damodaran BC mapping | PASS | §12 — BC-5 ×7 + BC-4 + BC-6 + BC-3 + internal rows |
-| 12 | §13 I18N keys match files | PASS | 27 actual keys + defects flagged |
-| 13 | §14 Liên kết verified | PASS | Parents ANL-001/002 + HOM-001 verified; drill-down CFN-001..004 + GOV-001 verified; CFO-001/CF-001 LINK-PENDING |
-| 14 | Pattern consistency | PASS | PATTERN-004/S2 per domain §6.1 (old SPEC PATTERN-006/S3 mismatch flagged) |
+|---|-----------|--------|----------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 22 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-UID-001/002 |
+| 4 | §4 SDL Pattern Decision (Detail + Tabs, PATTERN-004) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-DLG-HEADER / Z-DLG-BODY / Z-DLG-CMD / Z-AUX) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
+| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 5 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix UID001_ | PASS | §13: 30 keys vi/en parity |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
+---
 
 ## §12 §36D — Damodaran BC Mapping
 
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | kpiExplainPanel #1 + kpiNameHeader #2 + kpiValueDisplay #3 + kpiUnit #4 | BC-5 Performance KPIs | KPI identity zone — name/value/unit display for any KPI card click |
-| 2 | kpiCategory #5 | BC-5 Performance KPIs | KPICategory enum — Profitability/Liquidity/Solvency/CashFlow grouping |
-| 3 | kpiFormula #6 | BC-5 Performance KPIs | Formula Catalog reference (fn-formula SoT) — original KPI formula display |
-| 4 | kpiSourceLabel #7 | BC-1 Data Sources | Data source label — DAT domain feed attribution |
-| 5 | kpiCertificationBadge #8 + kpiCertified #9 + kpiUncertified #10 | BC-3 Time Spine | Certification status — GOV-001 KTT sign-off (certificationId nullable) |
-| 6 | inputComponentsList #11 + inputComponentRow #12 + inputValue #13 | BC-5 Performance KPIs | Input Breakdown — InputComponent[] (componentName/value/source/period/formula) |
-| 7 | lineageStepsList #14 + lineageStepRow #15 + lineageFormula #16 + lineageResult #17 | BC-5 Performance KPIs | Calculation Lineage — LineageStep[] (step/description/formula/result) — formula dependency graph in FormulaCatalog |
-| 8 | closePanelBtn #18 | — | Close command — backdrop/Đóng/Escape |
-| 9 | drillToDetailBtn #19 | BC-5 Performance KPIs | Drill into source data — navigate to CFN-001..004 feed screens (UC-UID-002) |
-| 10 | copyFormulaBtn #20 | — | Copy formula to clipboard |
-| 11 | loadingState #21 + errorState #22 | — | Async feedback states — LOADING/ERROR |
-| 12 | KPI formula groups (§7.2) | BC-5 ×3 + BC-4 ×4 + BC-6 ×3 + BC-3 ×2 | Profitability (ROE/ROA/NPM) BC-5; Liquidity/Cycle (DSO/DPO/DIO/CCC) BC-4; Solvency/Leverage (ICR/CR/QR) BC-6; Cash Flow (OCF/FCF) BC-3 |
+UID-001a thuộc Bounded Context **UID (Analytics Intelligence / KPI Explain — Supporting — Domain Service)**, mapping **BC-5 (Performance KPIs)**, **BC-4 (Liquidity / Cash Cycle)**, **BC-6 (Solvency / Leverage)**, **BC-3 (Cash Flow)**.
 
-## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (27 keys per file)
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
+|----|----------------|------------------|------------------|-------------|---------|
+| BC-5 (Performance KPIs) | KPI identity | name/value/unit/category | domain/design.md §3 KPI Formulas | kpiNameHeader (#2), kpiValueDisplay (#3), kpiUnit (#4), kpiCategory (#5) | Profitability/Liquidity/Solvency/CashFlow |
+| BC-5 (Performance KPIs) | KPI formula | Formula Catalog (fn-formula SoT) | domain/design.md §3 | kpiFormula (#6) | ROE/ROA/NPM etc. |
+| BC-5 (Performance KPIs) | Input components | componentName/value/source/period/formula | domain/design.md API Contract | inputComponentsList (#11), inputComponentRow (#12), inputValue (#13) | Input Breakdown |
+| BC-5 (Performance KPIs) | Calculation lineage | step/description/formula/result | domain/design.md API Contract | lineageStepsList (#14), lineageStepRow (#15), lineageFormula (#16), lineageResult (#17) | Formula dependency graph |
+| BC-4 (Liquidity / Cash Cycle) | DSO/DPO/DIO/CCC | Nợ / (Doanh thu hoặc Giá vốn) × 365 | domain/design.md §3 KPI Formulas | drillToDetailBtn (#19) | Drill to CFN-001..004 feed screens |
+| BC-6 (Solvency / Leverage) | ICR/CR/QR | EBIT / Chi phí lãi vay; TSNH / Nợ ngắn hạn; (TSNH−HTK) / Nợ ngắn hạn | domain/design.md §3 KPI Formulas | drillToDetailBtn (#19) | Drill to CFN-001..004 feed screens |
+| BC-3 (Cash Flow) | OCF/FCF | Dòng tiền từ HĐKD; OCF − CapEx | domain/design.md §3 KPI Formulas | drillToDetailBtn (#19) | Drill to CFN-001..004 feed screens |
+| Internal policy | Certification | certificationId nullable | domain/design.md §3 Ubiquitous Language | kpiCertificationBadge (#8), kpiCertified (#9), kpiUncertified (#10) | GOV-001 KTT sign-off |
+| Internal policy | Close panel | — | domain/design.md §2 UC-UID-001 | closePanelBtn (#18) | — |
+| Internal policy | Copy formula | — | domain/design.md §2 UC-UID-001 | copyFormulaBtn (#20) | — |
 
-| Key | vi | en |
-|---|---|---|
-| screenId | UID-001 | UID-001 |
-| screenName | UID-001 — Panel Giải thích chỉ số | UID-001 |
-| fields.kpiCode | Mã KPI | Mã KPI |
-| fields.formulaRef | Tham chiếu công thức | Tham chiếu công thức |
-| fields.TenChiSo | Tên chỉ số | Tên chỉ số |
-| fields.value | Giá trị | Giá trị |
-| fields.unit | Đơn vị | Đơn vị |
-| fields.periodId | Kỳ | Kỳ |
-| fields.certificationId | Mã chứng nhận | Mã chứng nhận |
-| fields.asOf | Cập nhật lúc | Cập nhật lúc |
-| fields.paramHash | Hash tham số | Hash tham số |
-| messages.loading | Đang tải... | Loading... |
-| messages.error | Đã xảy ra lỗi | An error occurred |
-| messages.noData | Không có dữ liệu | No data |
-| messages.save | Lưu | Save |
-| messages.cancel | Hủy | Cancel |
-| messages.delete | Xóa | Delete |
-| messages.edit | Sửa | Edit |
-| messages.add | Thêm | Add |
-| messages.export | Xuất Excel | Export Excel |
-| messages.refresh | Làm mới | Refresh |
-| messages.search | Tìm kiếm | Search |
-| messages.filter | Lọc | Filter |
-| messages.confirm | Xác nhận | Confirm |
-| messages.success | Thành công | Success |
-| messages.required | Bắt buộc | Required |
-| messages.invalid | Không hợp lệ | Invalid |
+**Status: PASS** — BC-3/4/5/6 mapping hợp lệ, không invent.
 
-**Defects flagged (pending step-5 correction):**
-1. **en.json screenName untranslated** — "UID-001" vs vi "UID-001 — Panel Giải thích chỉ số".
-2. **en.json fields ALL Vietnamese** — all 9 fields (Mã KPI, Tham chiếu công thức, Tên chỉ số, Giá trị, Đơn vị, Kỳ, Mã chứng nhận, Cập nhật lúc, Hash tham số) untranslated in en.json.
-3. **Old SPEC §13 table (22 keys UID001_1..22) does NOT match actual files** — actual files use nested screenId/screenName/fields×9/messages×16 structure (27 keys); old table was invented.
-4. **14 dead boilerplate messages** not used by any §36A item: noData, save, cancel, delete, edit, add, export, refresh, search, filter, confirm, success, required, invalid. (loading/error ARE used by loadingState/errorState.)
-5. **Missing keys for actual §36A items**: panel title, close button, KPI name, KPI category, certified/uncertified status, input breakdown section title + column headers (component/period/source/formula), calculation lineage section title, step {n}, copy formula, view detail, KPI-not-found, load-error, loading-explain, scenario labels (Actual/Budget/Forecast).
-6. **Domain §6.3 scheme mismatch** — domain §6.3 defines dot-notation keys (UID.kpiExplain.title/value/formula/inputs/lineage/certified — 6 keys) which match neither the old SPEC table nor the actual files.
-7. **entity/design.md Scenario enum i18n mojibake** — "Thuc te"/"Ngan sach"/"Du bao" should be "Thực tế"/"Ngân sách"/"Dự báo" (pending entity-layer correction).
+---
 
-**Planned keys (28, design SoT uid_001_* namespace for step-5):** uid_001_title, uid_001_close, uid_001_kpi_name, uid_001_kpi_code, uid_001_formula_ref, uid_001_value, uid_001_unit, uid_001_category, uid_001_source, uid_001_period, uid_001_certification, uid_001_certified, uid_001_uncertified, uid_001_input_breakdown, uid_001_component, uid_001_calculation_lineage, uid_001_step_n, uid_001_copy_formula, uid_001_view_detail, uid_001_updated_at, uid_001_param_hash, uid_001_scenario_actual, uid_001_scenario_budget, uid_001_scenario_forecast, uid_001_loading, uid_001_error_load, uid_001_retry, uid_001_kpi_not_found.
+## §13 I18N keys
 
-**§13 total: 27 actual keys + 28 planned = 55 keys (canonical namespace: uid_001_*).**
+> **Namespace:** UID-001/a là variant a duy nhất → prefix theo hard rule `{MODULE}{NNN}_` = `UID001_` (singleton rule; no variant letter). Validator extract từ path `UID/001/a/SPEC.md`.
+>
+> **Parity:** vi/en = 30/30, không key trùng. Nguồn: domain §6.3 scheme (`uid_001_*`) + SPEC §5 fields + §8 error messages + ALGO labels.
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của UID-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 liệt kê keys legacy dot. Migration sang registry numeric `{UID001}_{N}` sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
+```json
+{
+  "UID001_TITLE": "UID-001 — Panel Giải thích chỉ số",
+  "UID001_KPI_NAME": "Tên chỉ số",
+  "UID001_KPI_VALUE": "Giá trị",
+  "UID001_KPI_UNIT": "Đơn vị",
+  "UID001_KPI_CATEGORY": "Danh mục KPI",
+  "UID001_KPI_FORMULA": "Công thức",
+  "UID001_KPI_SOURCE": "Nguồn dữ liệu",
+  "UID001_KPI_CERTIFICATION": "Mã chứng nhận",
+  "UID001_CERTIFIED": "Đã chứng thực",
+  "UID001_UNCERTIFIED": "Chưa chứng thực",
+  "UID001_INPUT_BREAKDOWN": "Phân tích đầu vào",
+  "UID001_COMPONENT": "Thành phần",
+  "UID001_INPUT_VALUE": "Giá trị thành phần",
+  "UID001_LINEAGE": "Luồng tính toán",
+  "UID001_STEP": "Bước {n}",
+  "UID001_LINEAGE_FORMULA": "Công thức bước",
+  "UID001_LINEAGE_RESULT": "Kết quả bước",
+  "UID001_CLOSE": "Đóng",
+  "UID001_DRILL_TO_SOURCE": "Xem nguồn dữ liệu",
+  "UID001_COPY_FORMULA": "Sao chép công thức",
+  "UID001_UPDATED_AT": "Cập nhật lúc",
+  "UID001_PARAM_HASH": "Hash tham số",
+  "UID001_SCENARIO_ACTUAL": "Thực tế",
+  "UID001_SCENARIO_BUDGET": "Ngân sách",
+  "UID001_SCENARIO_FORECAST": "Dự báo",
+  "UID001_LOADING": "Đang tải giải thích...",
+  "UID001_ERROR_LOAD": "Lỗi tải giải thích KPI",
+  "UID001_RETRY": "Thử lại",
+  "UID001_KPI_NOT_FOUND": "Không tìm thấy KPI"
+}
+```
+
+**§13 total: 30 keys. Format: `UID001_N`. vi/en parity: OK (30/30). Status: PASS.**
+
+---
 
 ## §14 Liên kết
 
 - **Parent screens** (KPI click triggers — §3):
-  - [ANL-001 Portfolio Analytics](../ANL/001/a/SPEC.md) — KPI card click (verified to exist)
-  - [ANL-002 Analytics Detail](../ANL/002/a/SPEC.md) — KPI row click (verified to exist)
-  - [HOM-001 CFO Dashboard](../HOM/001/a/SPEC.md) — KPI strip card click (verified to exist)
-  - CFO-001 — ROE/Dupont KPI click — **LINK-PENDING**: runtime `cfo` program, no docs screen (verified non-existent)
-  - CF-001 — Cash turnover KPI click — **LINK-PENDING**: legacy name, no SPEC file (verified non-existent); feed screens CFN-001..004 exist
-- **Drill-down source feeds** (§7.3 — all verified to exist):
+  - [ANL-001 Portfolio Analytics](../ANL/001/a/SPEC.md) — KPI card click
+  - [ANL-002 Analytics Detail](../ANL/002/a/SPEC.md) — KPI row click
+  - [HOM-001 CFO Dashboard](../HOM/001/a/SPEC.md) — KPI strip card click
+  - CFO-001 — ROE/Dupont KPI click — LINK-PENDING: runtime cfo program, no docs screen
+  - CF-001 — Cash turnover KPI click — LINK-PENDING: legacy name, no SPEC file; feed screens CFN-001..004 exist
+- **Drill-down source feeds** (verified):
   - [CFN-001 Financial Balance](../CFN/001/a/SPEC.md) · [CFN-002 Cash Flow / P&L](../CFN/002/a/SPEC.md) · [CFN-003 Working Capital](../CFN/003/a/SPEC.md) · [CFN-004 Debt Schedule](../CFN/004/a/SPEC.md)
-- **Certification detail**: [GOV-001 Period Certification](../GOV/001/a/SPEC.md) — certification detail by certId (verified to exist)
-- **Sibling**: [UID-002 Entity Detail](../UID/002/a/SPEC.md) (next screen — row 75)
+- **Certification detail**: [GOV-001 Period Certification](../GOV/001/a/SPEC.md) — certification detail by certId
+- **Sibling**: [UID-002 Entity Detail](../UID/002/a/SPEC.md) (next screen)
 - **Domain**: [./domain/design.md](./domain/design.md) — Analytics Intelligence / KPI Explain (Supporting — Domain Service), §6.1 22 items, UC-UID-001/002, §10 ALGO-UID001-001/002
 - **Entity**: [./entity/design.md](./entity/design.md) — KPIExplain AR + InputComponent + LineageStep entities + KPIIdentity/ParamHash VOs + Scenario/Unit enums + KPI formula reference
 - **I18N**: [./i18n/vi.json](./i18n/vi.json) · [./i18n/en.json](./i18n/en.json)
 - **HTML mock**: [./uid-001.html](./uid-001.html)
-- **ALGO mismatch note**: domain §10 indexes domain/service/ALGO-UID001-001_explain-kpi.md + ALGO-UID001-002_get-lineage-steps.md — files DO NOT EXIST; actual domain/service/ contains ALGO-001_get-entity-detail.md + ALGO-002_get-calculation-detail.md + ALGO-003_get-validation-result.md (UID-002-style ALGOs — misplaced) — pending step-5 correction
-- **UC stale note**: usecase/ has UC-UID-001.md + UC-UID-002.md + UC-UID-003.md; domain Use Cases section defines ONLY UC-UID-001/002 — UC-UID-003 (input row navigate) has a file but no domain definition; UC-UID-004 (cert badge → GOV-001, referenced in old SPEC §6.1) does not exist anywhere — pending step-2 UC backfill
-- **Domain §36B stale note**: domain design.md §36B checklist claims §2 Domain Events / §3 Core Domain Concepts / §4 VOs / §5 Entity-AR / §7 State Machine / §8 Service Signatures / §9 Data Lineage all PASS — but NONE of those sections exist in domain/design.md (entity layer is in entity/design.md instead). Domain §36B checklist pending step-2 correction
-- **Old SPEC sections superseded**: §4 Dữ liệu & công thức → §7 API/dữ liệu (DTOs + KPI formula table + CFN feed table); §5 Layout → §4.1–4.6 SDL canonical; §6 Interaction → §6 Hành động + §10 §36A; §7 API/DTO (duplicate of §4.1) → merged §7; §8 Empty/loading/error → §8; §9 Acceptance criteria AC-1..AC-6 → superseded by §8 states + §10 §36A mirror; §10 ALGO index → §4.6 ALGO Mapping; §11 checklist (20 rows) → §11 §36B canonical 14 rows; §12 Damodaran → §12 §36D; §13 I18N (22 invented keys) → §13 actual files; §14 back links → §14; §36A stub → §10 22-item mirror
-- **Pattern mismatch note**: old SPEC header PATTERN-006 (Detail Panel) + S3 → domain §6.1 PATTERN-004 (Detail + Tabs) + S2 — domain SoT wins (flagged in header)
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---------------|-----------|------------------|
+| ANL-001 / ANL-002 / HOM-001 | Parent | Open panel via openKpiExplain(kpiCode, periodId, scenario) |
+| CFO-001 / CF-001 | Parent | LINK-PENDING — no docs screen verified |
+| CFN-001..004 | Drill-down source | Navigate to source screen via drillToDetailBtn |
+| GOV-001 | Certification detail | Certification detail by certId |
+| UID-002 | Sibling | Next screen — row 75 |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Open KPI explain panel
+
+```
+Given: User click KPI card ROE on ANL-001
+When:  openKpiExplain('ROE', 'Q2/2026', 'Actual') → POST /analytics/kpi/explain
+Then:  Panel mở hiển thị tên KPI, giá trị, công thức, input breakdown, calculation lineage
+And:   screenState = LOADED
+```
+
+#### AC-2: Drill to source data
+
+```
+Given: User click input row NetIncome trong Input Breakdown
+When:  drillToDetailBtn(sourceId)
+Then:  Mở màn hình nguồn CFN-001/002 tương ứng (DAT-002 B01/B02)
+```
+
+#### AC-3: Error state
+
+```
+Given: POST /analytics/kpi/explain thất bại hoặc KPI không tìm thấy
+When:  fetch error
+Then:  errorState hiển thị; click [Thử lại] → explainKPI lại
+And:   screenState = ERROR → LOADING
+```

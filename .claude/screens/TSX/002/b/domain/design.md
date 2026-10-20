@@ -226,6 +226,40 @@ function computeVariance(
 | ALGO-TSX-002b-003 | Color Assignment | Map variance value to color category and intensity based on threshold and color scheme |
 | ALGO-TSX-002b-004 | Threshold Recalculation | Recalculate color assignments when threshold changes without recomputing variances |
 
+---
+
+## §6.1 Screen Item Traceability (canonical SoT)
+
+> **Screen**: TSX-002/b — Heatmap Variance Tab
+> **Screen Type**: S1 Analysis (Tab) | **Density**: D2 | **Anchor**: varianceTable
+> **Screen Role**: tab | **Pattern**: Domain Model (client-side variance computation)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
+|---|----------------|------|----------------|-----------|------|----------|-------|-------------|-----|
+| 1 | thresholdInput | INPUT | Threshold VO — ngưỡng Δ% | VarianceMatrix.thresholdPct | ALGO-TSX-002b-004 | UC-TSX-002b | LOADED | Input → Apply threshold | BC-5 |
+| 2 | colorSchemeSelector | SELECT | ColorScheme — bảng màu | VarianceMatrix.colorScheme | ALGO-TSX-002b-003 | UC-TSX-002b | LOADED | Change → recolor | — |
+| 3 | applyThresholdBtn | COMMAND | Áp dụng ngưỡng | — | ALGO-TSX-002b-004 | UC-TSX-002b | LOADED | Click → VARIANCE_FILTERED | BC-5 |
+| 4 | refreshColorsBtn | COMMAND | Làm mới màu | — | ALGO-TSX-002b-003 | UC-TSX-002b | LOADED | Click → recolor | — |
+| 5 | varianceTable | TABLE | VarianceMatrix — bảng biến động | VarianceMatrix.varianceCells | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED | — | BC-5 |
+| 6 | varianceMetricRow | TABLE-ROW | MetricRef — dòng metric | VarianceMatrix.metrics | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED | — | BC-5 |
+| 7 | variancePeriodCol | TABLE-COL | Period — cột kỳ | VarianceMatrix.periods | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED | — | BC-3 |
+| 8 | varianceCell | DISPLAY | VarianceVO.percentageChange — Δ% | VarianceVO.percentageChange | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED | — | BC-5 |
+| 9 | varianceColorCell | STATUS | VarianceColorVO — màu ô | VarianceMatrix.colorCache | ALGO-TSX-002b-003 | UC-TSX-002b | LOADED | Color scale | BC-5 |
+| 10 | positiveCell | STATUS | Δ% > 0 — xanh | VarianceVO.isPositive | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED | — | BC-5 |
+| 11 | negativeCell | STATUS | Δ% < 0 — đỏ | VarianceVO.isNegative | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED | — | BC-5 |
+| 12 | neutralCell | STATUS | Δ% = 0 — trung tính | VarianceVO.isZero | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED | — | BC-5 |
+| 13 | naCell | STATUS | Null/Inf — N/A xám | VarianceVO.isNull | ALGO-TSX-002b-002 | UC-TSX-002b | LOADED | — | BC-5 |
+| 14 | firstPeriodNACol | TABLE-COL | Kỳ đầu — không có kỳ trước | periodIdx = 0 | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED | — | BC-3 |
+| 15 | colorLegend | DISPLAY | Chú giải — dynamic legend | VarianceColorVO | ALGO-TSX-002b-003 | UC-TSX-002b | LOADED | — | BC-5 |
+| 16 | drillDownCell | COMMAND | Drill-down ô | — | ALGO-TSX-002b-001 | UC-TSX-002b | LOADED | Click → DRILLDOWN | BC-5 |
+| 17 | drilldownPanel | DISPLAY | VarianceBreakdown — chi tiết ô | VarianceBreakdown | ALGO-TSX-002b-001 | UC-TSX-002b | DRILLDOWN | — | BC-5 |
+| 18 | thresholdRecalcNote | DISPLAY | Ghi chú recolor-only | — | ALGO-TSX-002b-004 | UC-TSX-002b | VARIANCE_FILTERED | — | — |
+| 19 | loadingState | FEEDBACK | Variance computing | — | ALGO-TSX-002b-001 | UC-TSX-002b | LOADING | — | — |
+| 20 | errorState | FEEDBACK | Lỗi thông báo | — | ALGO-TSX-002b-001 | UC-TSX-002b | ERROR | — + retry | — |
+
+**Total: 20 screen items. Target: >= 10. Status: PASS.**
+
+
 ### ALGO-TSX-002b-001: Variance Matrix Load
 
 ```

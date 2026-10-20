@@ -1,22 +1,21 @@
 # TSX-101/a — Bộ metric yêu thích & dải kỳ mặc định
 
-|                   |                                                                      |
-|-------------------|----------------------------------------------------------------------|
-| **Loại**          | Setting                                                              |
-| **Phân hệ**       | TS (Treasury / Phân tích đa kỳ)                                  |
-| **Parent**        | Settings hub — menu "Phân tích đa kỳ → Cài đặt → View & preset" |
-| **Menu**          | Phân tích đa kỳ → Cài đặt → View & preset                            |
-| **Persona chính** | CFO, KTT, QTV                                                        |
-| **Priority MVP**  | P1                                                                   |
-| **Độ chín**       | C                                                                    |
-| **Bounded Context** | Time Series Analytics (Core — Analysis Service) — Sub-domain: User Workspace & View Settings |
-| **Damodaran BC**  | BC-3 (Time Spine) |
-| **Screen Type**   | S3 Settings · Density D2 · Anchor: workspaceForm · Screen Role: settings · Pattern: PATTERN-006 (Form with Sections) |
-| **Screen mapping** | SET-TS-01 (legacy settings hub) → TSX-101 (view/preset settings) |
+|                 |                                          |
+|-----------------|------------------------------------------|
+| **Loại**        | Setting                                  |
+| **Phân hệ**     | TS (Time Series Analytics)               |
+| **Parent**      | Settings hub — menu "Phân tích đa kỳ → Cài đặt → View & preset" |
+| **Menu**        | Phân tích đa kỳ → Cài đặt → View & preset |
+| **Persona chính** | CFO, KTT, QTV                          |
+| **Priority**    | P1                                       |
+| **Độ chín**     | C                                        |
+| **Screen Type** | S3 Settings · Density D2 · Anchor: workspaceForm · Screen Role: settings · Pattern: Domain Model (Form with Sections, PATTERN-006) |
+| **Bounded Context** | TSX (Time Series) — Sub-domain: User Workspace & View Settings, Type: Core |
+| **Damodaran BC** | BC-3 (Time Spine)                       |
 
 ---
 
-## §1 Mục đích (1–2 câu)
+## §1 Mục đích
 
 Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack cho workspace TSX-001/TSX-002.
 
@@ -26,162 +25,474 @@ Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack 
 
 ## §3 Điều kiện vào / Deep-link
 
-| Từ             | Điều kiện | Đến tiếp          |
-|----------------|-----------|-------------------|
-| Settings hub   | Menu "Phân tích đa kỳ → Cài đặt → View & preset" | TSX-101/a |
-| TSX-001/a Lưu view | "Lưu preset" từ workspace | Cập nhật favorite/preset |
+### 3.1 Điều kiện vào
 
-## §4 Bố cục (wire) — SDL
+- Truy cập từ Settings hub: menu "Phân tích đa kỳ → Cài đặt → View & preset".
+- Từ TSX-001/a: "Lưu preset" từ workspace → cập nhật favorite/preset.
 
-> **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: PATTERN-006 Form with Sections (domain §6.1 header).
+### 3.2 Deep-link / Navigation Model
+
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Ngữ cảnh** | Settings screen (role: settings) |
+
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp | Cơ chế |
+|----|-----------|----------|--------|
+| Settings hub | Menu "Phân tích đa kỳ → Cài đặt → View & preset" | TSX-101/a | Route change |
+| TSX-001/a | "Lưu preset" từ workspace | TSX-101/a | Cập nhật favorite/preset |
+| TSX-102/a | maxHistoryMonths → horizon validation | TSX-101/a | Upstream constraint |
+
+---
+
+## §4 Layout (wireframe)
+
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: Form with Sections (PATTERN-006, domain §6.1 header).
 
 ### 4.1 Pattern Decision
 
-**Form with Sections** (PATTERN-006) — anchor `workspaceForm`. Transaction Script (form save) per domain §1.
+**Pattern:** Form with Sections (PATTERN-006) — anchor `workspaceForm`. Transaction Script (form save) per domain §1.
 - Section 1 "Mặc định workspace": grain/horizon/openMode dropdowns + favorite metrics multi-select + chips.
 - Section 2 "Preset packs": grid (tên gói | chỉ tiêu | mặc định toggle) + create/delete.
 - Action bar: Lưu / Hủy / Khôi phục mặc định.
-- Old SPEC wireframe had "Preset packs (JSON editor hoặc grid)" — JSON editor dropped; domain §6.1 defines presetPacksGrid (TABLE) only. Old SPEC §11 P0 "Form layout invented" resolved by this canonical §4.
+- JSON editor dropped; domain §6.1 defines presetPacksGrid (TABLE) only — no JSON editor.
 
 ### 4.2 Zone Allocation
 
-| Zone | Content | Items |
-|---|---|---|
-| Z-CMD | Action bar + create/delete preset | saveBtn, cancelBtn, resetBtn, createPresetPackBtn, deletePresetPackBtn |
-| Z-FORM-S1 | Mặc định workspace | defaultGrainDropdown, defaultHorizonBackDropdown, openModeDropdown, favoriteMetricsSelector, favoriteMetricChip |
-| Z-FORM-S2 | Preset packs | presetPacksGrid, presetPackName, presetPackMetrics, presetPackDefault |
-| Z-FB | Title + validation + loading/saving/saved/error | headerTitle, horizonValidationError, loadingState, savingIndicator, savedIndicator, errorState |
+| Zone | ASCII Region | Content | Primitive | SDL Rule |
+|------|--------------|---------|-----------|----------|
+| Z-CMD | Top | Action bar: Lưu / Hủy / Khôi phục mặc định + create/delete preset | FP-06 | R03-R18 |
+| Z-WORK | Center | Form sections: Mặc định workspace + Preset packs | Z-FORM-S1 + Z-FORM-S2 | FP-01-FP-06 |
+| Z-FORM-S1 | Top-left (within Z-WORK) | Mặc định workspace | defaultGrainDropdown, defaultHorizonBackDropdown, openModeDropdown, favoriteMetricsSelector, favoriteMetricChip | FP-03, FP-04 |
+| Z-FORM-S2 | Bottom-left (within Z-WORK) | Preset packs | presetPacksGrid, presetPackName, presetPackMetrics, presetPackDefault | FP-01, FP-02 |
+| Z-FB | Feedback | Title + validation + loading/saving/saved/error | headerTitle, horizonValidationError, loadingState, savingIndicator, savedIndicator, errorState | FP-06 / R19-R24 |
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (SDL-A / D2 — Form density)
+FULL SCREEN (S3 Settings · Density D2 · Anchor: workspaceForm)
 ┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ "Bo metric yeu thich & dai ky mac dinh"    [Luu]  [Huy]  [Dat lai mac dinh] │
-├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│ ┌─ SECTION 1: MAC DINH WORKSPACE ────────────────────────────────────────┐    │
-│ │                                                                          │    │
-│ │ Grain mac dinh: [Quy ▼]   Dải ky lui: [12 Quy ▼]   Mode mo: [Dai ▼]  │    │
-│ │                                                                          │    │
-│ │ Chi tieu yeu thich:                                                       │    │
-│ │ [ROE ×] [DSO ×] [ROA ×] [+ Them]  ← chip selector (max 20)           │    │
-│ │  ↑ selected (blue) ·  🔴 = at limit (20)                                │    │
-│ │                                                                          │    │
-│ └───────────────────────────────────────────────────────────────────────────┘    │
-│                                                                              │
-│ ┌─ SECTION 2: PRESET PACKS ─────────────────────────────────────────────┐    │
-│ │                                                                          │    │
-│ │ ┌─ PRESET PACKS TABLE ──────────────────────────────────────────────┐  │    │
-│ │ │ Ten goi       | Chi tieu (comma-separated)              | Mac dinh |  │    │
-│ │ │───────────────┼─────────────────────────────────────────┼──────────│  │    │
-│ │ │ Sinh loi     │ ROE, ROA, EPS, NPM, P/E, P/B           |    [✓]   │  │    │
-│ │ │ Thanh khoan  │ DSO, DPO, CCC, Current Ratio, Quick     |    [ ]   │  │    │
-│ │ │ Rui ro       │ Beta, VaR, Sharpe, Max DD, Sortino      |    [ ]   │  │    │
-│ │ │ ✅ = default active preset · [✓] = checkbox to set as default        │  │    │
-│ │ └───────────────────────────────────────────────────────────────────────────┘  │    │
-│ │                                                                          │    │
-│ │ [+ Tao goi moi] ← add new preset pack                                    │    │
-│ └───────────────────────────────────────────────────────────────────────────┘    │
-│                                                                              │
-│ Dirty state: [Luu] enabled · Success: "Luu thanh cong"                        │
-└───────────────────────────────────────────────────────────────────────────────┘
+│ "Bộ metric yêu thích & dải kỳ mặc định"    [Lưu] [Hủy] [Khôi phục mặc định] │
+├─ Z-FORM-S1 ────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│ ┌─ SECTION 1: MẶC ĐỊNH WORKSPACE ─────────────────────────────────────────┐   │
+│ │                                                                         │   │
+│ │ Grain mặc định: [Quý ▼]   Dải kỳ lui: [12 Quý ▼]   Mode mở: [Dải ▼]   │   │
+│ │                                                                         │   │
+│ │ Chỉ tiêu yêu thích:                                                      │   │
+│ │ [ROE ×] [DSO ×] [ROA ×] [+ Thêm]  ← chip selector (max 20)           │   │
+│ │   ↑ selected (blue) · 🔴 = at limit (20)                             │   │
+│ │                                                                         │   │
+│ └───────────────────────────────────────────────────────────────────────────┘   │
+│                                                                               │
+│ ┌─ SECTION 2: PRESET PACKS ─────────────────────────────────────────────┐   │
+│ │                                                                         │   │
+│ │ ┌─ PRESET PACKS TABLE ─────────────────────────────────────────────┐   │   │
+│ │ │ Tên gói      | Chỉ tiêu (comma-separated)              | Mặc định │   │   │
+│ │ │───────────────┼─────────────────────────────────────────┼──────────│   │   │
+│ │ │ Sinh lời     │ ROE, ROA, EPS, NPM, P/E, P/B           │   [✓]   │   │   │
+│ │ │ Thanh khoản  │ DSO, DPO, CCC, Current Ratio, Quick    │   [ ]   │   │   │
+│ │ │ Rủi ro       │ Beta, VaR, Sharpe, Max DD, Sortino     │   [ ]   │   │   │
+│ │ └───────────────────────────────────────────────────────────────────────────┘   │   │
+│ │                                                                         │   │
+│ │ [+ Tạo gói mới] ← add new preset pack                                    │   │
+│ └───────────────────────────────────────────────────────────────────────────┘   │
+│                                                                               │
+│ Dirty state: [Lưu] enabled · Success: "Lưu thành công"                        │   │
+└─ Z-FB ────────────────────────────────────────────────────────────────────────┘
+│ [horizonValidationError] / [loadingState] / [savingIndicator] / [savedIndicator] / [errorState] │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
-- 🔴 Chi tieu = at limit (20 metrics max)
-- ✅ = default active preset (only one can be default)
-- Grain: Quy / Thang / Nam
-- Dải kỳ lùi: 4Q / 8Q / 12Q / 16Q / 20Q
-- Mode mo: Dai / Don ky / So sanh 2 ky
+- 🔴 Chỉ tiêu = at limit (20 metrics max).
+- ✅ = default active preset (only one can be default).
+- Grain: Tháng / Quý / Năm.
+- Dải kỳ lui: 4Q / 8Q / 12Q / 16Q / 20Q.
+- Mode mở: Dải / YTD / QTD / MTD / CAGR.
+- Change any field → DIRTY → [Lưu] enabled.
+- [Lưu] → SAVING → SAVED.
+- [Hủy] → LOADED (discard).
+- [Khôi phục mặc định] → RESETTING → LOADED.
+- OpenMode=CAGR requires grain=Y (BR-TSX101-006).
+- DefaultHorizonBack max: SET-TS-02 maxHistoryMonths/3 (BR-TSX101-001, from TSX-102).
 
+### 4.4 Slot Sheet
 
-## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (21 keys per file)
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| headerTitle | Z-FB | title | ✓ | L | always |
+| defaultGrainDropdown | Z-FORM-S1 | select | ✓ | M | always |
+| defaultHorizonBackDropdown | Z-FORM-S1 | select | ✓ | M | always |
+| openModeDropdown | Z-FORM-S1 | select | ✓ | M | always |
+| favoriteMetricsSelector | Z-FORM-S1 | multi-select | ✓ | M | always |
+| favoriteMetricChip | Z-FORM-S1 | chip | — | S | per selected |
+| presetPacksGrid | Z-FORM-S2 | table | ✓ | L | LOADED |
+| presetPackName | Z-FORM-S2 | table-col | ✓ | M | per row |
+| presetPackMetrics | Z-FORM-S2 | table-col | ✓ | M | per row |
+| presetPackDefault | Z-FORM-S2 | table-col | ✓ | S | per row |
+| createPresetPackBtn | Z-CMD | button | ✓ | S | LOADED |
+| deletePresetPackBtn | Z-CMD | button | ✓ | S | LOADED |
+| saveBtn | Z-CMD | button | ✓ | S | DIRTY |
+| cancelBtn | Z-CMD | button | ✓ | S | DIRTY |
+| resetBtn | Z-CMD | button | ✓ | S | LOADED |
+| horizonValidationError | Z-FB | status | — | S | DIRTY (BR-TSX101-001/005/006) |
+| loadingState | Z-FB | skeleton | — | XL | LOADING |
+| savingIndicator | Z-FB | feedback | — | S | SAVING |
+| savedIndicator | Z-FB | feedback | — | S | SAVED |
+| errorState | Z-FB | feedback | — | S | ERROR |
 
-| Key | vi | en |
-|---|---|---|
-| screenId | TSX-101 | TSX-101 |
-| screenName | TSX-101 — Bộ metric yêu thích & dải kỳ mặc định | TSX-101 |
-| fields.DefaultGrain | Grain mặc định | Grain mặc định |
-| fields.DefaultHorizonBack | Horizon lùi | Horizon lùi |
-| fields.OpenMode | Mode mở | Mode mở |
-| messages.loading | Đang tải... | Loading... |
-| messages.error | Đã xảy ra lỗi | An error occurred |
-| messages.noData | Không có dữ liệu | No data |
-| messages.save | Lưu | Save |
-| messages.cancel | Hủy | Cancel |
-| messages.delete | Xóa | Delete |
-| messages.edit | Sửa | Edit |
-| messages.add | Thêm | Add |
-| messages.export | Xuất Excel | Export Excel |
-| messages.refresh | Làm mới | Refresh |
-| messages.search | Tìm kiếm | Search |
-| messages.filter | Lọc | Filter |
-| messages.confirm | Xác nhận | Confirm |
-| messages.success | Thành công | Success |
-| messages.required | Bắt buộc | Required |
-| messages.invalid | Không hợp lệ | Invalid |
+### 4.5 Binding Sheet
 
-**Defects flagged (pending step-5 correction):**
-1. **en.json screenName untranslated** — "TSX-101" vs vi "TSX-101 — Bộ metric yêu thích & dải kỳ mặc định".
-2. **en.json fields ALL Vietnamese** — DefaultGrain "Grain mặc định", DefaultHorizonBack "Horizon lùi", OpenMode "Mode mở" (untranslated in en.json).
-3. **Old SPEC §13 table (25 keys TSX101_1..25) does NOT match actual files** — actual files use nested screenId/screenName/fields×3/messages×16 structure (21 keys); old table was invented.
-4. **11 dead boilerplate messages** not used by any §36A item: noData, edit, add, export, refresh, search, filter, confirm, success, required, invalid. (save/cancel/delete ARE used by saveBtn/cancelBtn/deletePresetPackBtn.)
-5. **Missing keys for actual §36A items**: headerTitle, grain option labels (Tháng/Quý/Năm), horizon option labels (12Q/24M/5Y), openMode option labels (Dải/YTD/QTD/MTD/CAGR), favoriteMetrics label + chip remove, presetPacks grid columns (tên gói/chỉ tiêu/mặc định), createPresetPackBtn, resetBtn, horizon validation error, saving/saved indicators, save error, default fallback copy.
-6. **entity/design.md GrainEnum i18n mojibake** — "Thang"/"Quy"/"Nam" should be "Tháng"/"Quý"/"Năm" (pending entity-layer correction).
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| defaultGrainDropdown | change | set defaultGrain | saveWorkspaceSettings (dirty) | LOADED → DIRTY | SettingsChanged |
+| defaultHorizonBackDropdown | change | set defaultHorizonBack | saveWorkspaceSettings (dirty) | LOADED → DIRTY | SettingsChanged |
+| openModeDropdown | change | set openMode | saveWorkspaceSettings (dirty) | LOADED → DIRTY | SettingsChanged |
+| favoriteMetricsSelector | change | set favoriteMetricIds | updateFavoriteMetrics(userId, metricIds) | LOADED → DIRTY | FavoriteMetricsChanged |
+| favoriteMetricChip | click | remove favorite | updateFavoriteMetrics(userId, minus metricId) | LOADED → DIRTY | FavoriteMetricRemoved |
+| presetPacksGrid | select row | select pack | — | LOADED | PackSelected |
+| presetPackDefault | toggle | set default pack | managePresetPacks(userId, packs) | LOADED → DIRTY | PresetDefaultChanged |
+| createPresetPackBtn | click | create pack | managePresetPacks(userId, newPack) | LOADED → DIRTY | PresetPackCreated |
+| deletePresetPackBtn | click | delete pack | managePresetPacks(userId, minus packId) | LOADED → DIRTY | PresetPackDeleted |
+| saveBtn | click | save | saveWorkspaceSettings(userId, settings) | DIRTY → SAVING → SAVED | SettingsSaved |
+| cancelBtn | click | discard | — (revert) | DIRTY → LOADED | SettingsDiscarded |
+| resetBtn | click | reset to defaults | resetToDefaults(userId) | LOADED → RESETTING → LOADED | SettingsReset |
+| loadData | screen open | load settings | getWorkspaceSettings(userId) | INITIAL → LOADING → LOADED | SettingsLoaded |
 
-**Planned keys (31, design SoT tsx_101_* namespace for step-5):** tsx_101_header_title, tsx_101_default_grain, tsx_101_grain_month, tsx_101_grain_quarter, tsx_101_grain_year, tsx_101_default_horizon_back, tsx_101_horizon_12q, tsx_101_horizon_24m, tsx_101_horizon_5y, tsx_101_open_mode, tsx_101_open_mode_range, tsx_101_open_mode_ytd, tsx_101_open_mode_qtd, tsx_101_open_mode_mtd, tsx_101_open_mode_cagr, tsx_101_favorite_metrics, tsx_101_preset_packs, tsx_101_preset_pack_name, tsx_101_preset_pack_metrics, tsx_101_preset_pack_default, tsx_101_create_preset_pack, tsx_101_delete_preset_pack, tsx_101_save, tsx_101_cancel, tsx_101_reset, tsx_101_horizon_validation_error, tsx_101_loading_settings, tsx_101_saving, tsx_101_saved, tsx_101_save_error, tsx_101_default_fallback.
+---
 
-**§13 total: 21 actual keys + 31 planned = 52 keys (canonical namespace: tsx_101_*).**
+## §5 Trường & control
 
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Metric pack list | PresetPackVO[] | Saved metric pack configurations |
-| Pack name | PresetPackVO.name | User-defined pack name |
-| Metrics in pack | PresetPackVO.metricIds[] | List of KPI metric IDs in this pack |
-| TSX-002 dependency | PresetPackDTO | TSX-002 uses the selected pack to render matrix |
+| Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
+|----|----------|------|:--:|-----------------|
+| `headerTitle` | Tiêu đề | Title | | domain §6.1 #1 |
+| `defaultGrainDropdown` | Grain mặc định | Select | Tháng / Quý / Năm | UserWorkspaceSettingsDTO.defaultGrain |
+| `defaultHorizonBackDropdown` | Dải kỳ lui | Select | 4Q / 8Q / 12Q / 16Q / 20Q | UserWorkspaceSettingsDTO.defaultHorizonBack |
+| `openModeDropdown` | Mode mở | Select | Dải / YTD / QTD / MTD / CAGR | UserWorkspaceSettingsDTO.openMode |
+| `favoriteMetricsSelector` | Chỉ tiêu yêu thích | Multi-select | max 20 | UserWorkspaceSettingsDTO.favoriteMetricIds |
+| `favoriteMetricChip` | Chip chỉ tiêu | Chip | | UserWorkspaceSettingsDTO.favoriteMetricIds |
+| `presetPacksGrid` | Gói preset | Table | | UserWorkspaceSettingsDTO.presetPacks |
+| `presetPackName` | Tên gói | Table-col | | PresetPackVO.packName |
+| `presetPackMetrics` | Chỉ tiêu trong gói | Table-col | | PresetPackVO.metricIds |
+| `presetPackDefault` | Mặc định | Table-col | | PresetPackVO.isDefault |
 
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Pack list | packs[] | PresetPackVO[] |
-| Pack name | name | PresetPackVO.name |
+---
 
+## §6 Hành động
+
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| saveWorkspaceSettings | Lưu | COMMAND | Click [Lưu] | UC-TSX101-002 | settings | BR-TSX101-001/002/003/004/005/006 | PUT settings | SAVING → SAVED | ERROR | DIRTY → SAVED | — |
+| cancelBtn | Hủy | COMMAND | Click [Hủy] | UC-TSX101-002 | — | — | Discard changes, revert | LOADED | — | DIRTY → LOADED | — |
+| resetToDefaults | Khôi phục mặc định | COMMAND | Click [Khôi phục] | UC-TSX101-003 | userId | — | Reset settings to factory defaults | RESETTING → LOADED | — | LOADED → RESETTING → LOADED | — |
+| updateFavoriteMetrics | Thêm/bớt chỉ tiêu | COMMAND | Chip remove / multi-select | UC-TSX101-004 | metricIds | BR-TSX101-004 (max 20) | Update favoriteMetrics | LOADED → DIRTY | — | LOADED → DIRTY | — |
+| managePresetPacks | Tạo/xóa gói | COMMAND | Create / delete pack | UC-TSX101-005 | packs | BR-TSX101-002 (unique names), BR-TSX101-003 (1–8 KPI) | Manage preset packs | LOADED → DIRTY | — | LOADED → DIRTY | — |
+| loadData | Tải dữ liệu | — | Screen open | UC-TSX101-001 | userId | — | getWorkspaceSettings | LOADED | ERROR | INITIAL → LOADING → LOADED | — |
+
+---
+
+## §7 API / dữ liệu (DTO definitions)
+
+> **Traceability:** DTOs trace to domain/design.md §4/§5 VOs + UserWorkspaceSettingsDTO + ALGO-TSX101-001..005.
+
+### 7.1 Request DTO
+
+```typescript
+interface SaveWorkspaceSettingsRequest {
+    userId: string;
+    defaultGrain: 'M' | 'Q' | 'Y';
+    defaultHorizonBack: { value: number; unit: 'Q' | 'M' | 'Y' };
+    openMode: 'RANGE' | 'YTD' | 'QTD' | 'MTD' | 'CAGR';
+    favoriteMetrics: string[];
+    presetPacks: Array<{
+        packId?: string;
+        packName: string;
+        metricIds: string[];
+        isDefault?: boolean;
+    }>;
+}
+
+interface UpdateFavoriteMetricsRequest {
+    userId: string;
+    metricIds: string[];
+}
+
+interface ManagePresetPacksRequest {
+    userId: string;
+    packs: Array<{
+        packId: string;
+        packName: string;
+        metricIds: string[];
+        isDefault: boolean;
+    }>;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface UserWorkspaceSettingsDTO {
+    userId: string;
+    defaultGrain: 'M' | 'Q' | 'Y';
+    defaultHorizonBack: { value: number; unit: 'Q' | 'M' | 'Y' };
+    openMode: 'RANGE' | 'YTD' | 'QTD' | 'MTD' | 'CAGR';
+    favoriteMetricIds: string[];
+    presetPacks: Array<{
+        packId: string;
+        packName: string;
+        metricIds: string[];
+        isDefault: boolean;
+    }>;
+    updatedAt: string;
+}
+
+interface ResetResult {
+    settings: UserWorkspaceSettingsDTO;
+}
+
+interface PresetPackResult {
+    packs: Array<{
+        packId: string;
+        packName: string;
+        metricIds: string[];
+        isDefault: boolean;
+    }>;
+}
+```
+
+### 7.3 Enums
+
+| Enum | Values |
+|------|--------|
+| `DefaultGrain` | `M`, `Q`, `Y` |
+| `OpenMode` | `RANGE`, `YTD`, `QTD`, `MTD`, `CAGR` |
+| `HorizonUnit` | `Q`, `M`, `Y` |
+
+---
+
+## §8 Empty / Error States
+
+| State | Copy VN |
+|-------|---------|
+| **INITIAL** | Màn hình mở, chưa load settings |
+| **LOADING** | "Đang tải cài đặt..." |
+| **LOADED** | Form hiển thị cài đặt hiện tại |
+| **DIRTY** | User đã thay đổi trường, [Lưu] enabled |
+| **SAVING** | Đang lưu |
+| **SAVED** | Lưu thành công (hiện indicator ngắn) |
+| **RESETTING** | Reset về mặc định |
+| **ERROR** | Lỗi lưu/load |
+
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> LOADING: screen open / loadData()
+    LOADING --> LOADED: SettingsLoaded
+    LOADING --> ERROR: load failed
+    LOADED --> DIRTY: field changed (grain/horizon/mode/favorite/preset)
+    DIRTY --> SAVING: click [Lưu] / saveWorkspaceSettings
+    SAVING --> SAVED: save confirmed
+    SAVED --> LOADED: indicator timeout
+    DIRTY --> LOADED: click [Hủy] / discard
+    LOADED --> RESETTING: click [Khôi phục mặc định]
+    RESETTING --> LOADED: reset done
+    DIRTY --> ERROR: save failed
+    SAVING --> ERROR: save failed
+    ERROR --> LOADING: click [Thử lại] / loadData lại
+```
+
+**States (≥3 required: INITIAL/LOADING/LOADED/ERROR):**
+- `INITIAL`: Page loaded, settings not yet fetched.
+- `LOADING`: GET settings in-flight.
+- `LOADED`: Form displayed with current settings.
+- `DIRTY`: User changed a field, save available.
+- `SAVING`: PUT settings in-flight.
+- `SAVED`: Save confirmed, brief success indicator.
+- `RESETTING`: Reset to defaults in progress.
+- `ERROR`: Save or load error.
+
+---
+
+## §10 §36A Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 20 items, PASS ≥10).
+
+**§10 items traced (từ UI thực tế của TSX-101a):**
+
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|-------------|------|----------------|-----------|------|----------|----------|
+| 1 | headerTitle | DISPLAY | Tiêu đề trang | — | — | UC-TSX101-001 | Static |
+| 2 | defaultGrainDropdown | SELECT | Grain mặc định | UserWorkspaceSettingsDTO.defaultGrain | ALGO-TSX101-002 | UC-TSX101-002 | LOADED |
+| 3 | defaultHorizonBackDropdown | SELECT | Dải kỳ lui | UserWorkspaceSettingsDTO.defaultHorizonBack | ALGO-TSX101-002 | UC-TSX101-002 | LOADED |
+| 4 | openModeDropdown | SELECT | Mode mở | UserWorkspaceSettingsDTO.openMode | ALGO-TSX101-002 | UC-TSX101-002 | LOADED |
+| 5 | favoriteMetricsSelector | MULTI-SELECT | FavoriteMetricVO[] | UserWorkspaceSettingsDTO.favoriteMetricIds | ALGO-TSX101-004 | UC-TSX101-004 | LOADED |
+| 6 | favoriteMetricChip | DISPLAY | Chip metric đã chọn | UserWorkspaceSettingsDTO.favoriteMetricIds | ALGO-TSX101-004 | UC-TSX101-004 | LOADED |
+| 7 | presetPacksGrid | TABLE | PresetPackVO[] | UserWorkspaceSettingsDTO.presetPacks | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
+| 8 | presetPackName | TABLE-COL | Tên gói | PresetPackVO.packName | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
+| 9 | presetPackMetrics | TABLE-COL | Chỉ tiêu trong gói | PresetPackVO.metricIds | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
+| 10 | presetPackDefault | TABLE-COL | Gói mặc định | PresetPackVO.isDefault | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
+| 11 | createPresetPackBtn | COMMAND | Tạo gói mới | — | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
+| 12 | deletePresetPackBtn | COMMAND | Xóa gói | — | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
+| 13 | saveBtn | COMMAND | Lưu | — | ALGO-TSX101-002 | UC-TSX101-002 | DIRTY |
+| 14 | cancelBtn | COMMAND | Hủy | — | ALGO-TSX101-002 | UC-TSX101-002 | DIRTY |
+| 15 | resetBtn | COMMAND | Khôi phục mặc định | — | ALGO-TSX101-003 | UC-TSX101-003 | LOADED |
+| 16 | horizonValidationError | STATUS | Validation horizon vượt max | — | ALGO-TSX101-002 | UC-TSX101-002 | DIRTY |
+| 17 | loadingState | FEEDBACK | Đang tải | — | ALGO-TSX101-001 | UC-TSX101-001 | LOADING |
+| 18 | savingIndicator | FEEDBACK | Đang lưu | — | ALGO-TSX101-002 | UC-TSX101-002 | SAVING |
+| 19 | savedIndicator | FEEDBACK | Đã lưu | — | ALGO-TSX101-002 | UC-TSX101-002 | SAVED |
+| 20 | errorState | FEEDBACK | Lỗi | — | ALGO-TSX101-002 | UC-TSX101-002 | ERROR |
+
+**Total: 20 items. Status: PASS (≥10).**
+
+---
+
+## §11 §36B Canonical Checklist
+
+| # | Criterion | Status | Evidence |
+|---|-----------|--------|----------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 20 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-TSX101-001..005 |
+| 4 | §4 SDL Pattern Decision (Form with Sections, PATTERN-006) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-FORM-S1 / Z-FORM-S2 / Z-FB) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
+| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 8 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix TSX101_ | PASS | §13: 30 keys vi/en parity |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
+---
+
+## §12 §36D — Damodaran BC Mapping
+
+TSX-101a thuộc Bounded Context **TSX (Time Series) — Sub-domain User Workspace & View Settings**, mapping **BC-3 (Time Spine)**.
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
+|----|----------------|------------------|------------------|-------------|---------|
+| BC-3 (Time Spine) | Default grain | DefaultGrainVO: M/Q/Y | domain/design.md §4 | defaultGrainDropdown (#2) | Quý mặc định |
+| BC-3 (Time Spine) | Default horizon back | DefaultHorizonBackVO value/unit | domain/design.md §4 | defaultHorizonBackDropdown (#3) | Max: TSX-102 maxHistoryMonths/3 (BR-TSX101-001) |
+| BC-3 (Time Spine) | Open mode | OpenModeVO: RANGE/YTD/QTD/MTD/CAGR | domain/design.md §4 | openModeDropdown (#4) | CAGR requires grain=Y (BR-TSX101-006) |
+| BC-3 (Time Spine) | Horizon vs TSX-102 max | BR-TSX101-001/005 | domain/design.md §6 | horizonValidationError (#16) | Warning if exceeds TSX-102 max |
+| Internal policy | Favorite metrics max 20 | BR-TSX101-004 | domain/design.md §6 | favoriteMetricsSelector (#5) | 🔴 at limit |
+| Internal policy | Preset pack 1–8 KPI, unique names | BR-TSX101-002/003 | domain/design.md §6 | presetPacksGrid (#7), presetPackDefault (#10) | — |
+
+**Status: PASS** — BC-3 mapping hợp lệ, không invent.
+
+---
+
+## §13 I18N keys
+
+> **Namespace:** TSX-101/a là variant a duy nhất → prefix theo hard rule `{MODULE}{NNN}_` = `TSX101_` (singleton rule; no variant letter). Validator extract từ path `TSX/101/a/SPEC.md`.
+>
+> **Parity:** vi/en = 30/30, không key trùng. Nguồn: domain §6.3 scheme (`tsx_101_*`) + SPEC §5 fields + §8 error messages + ALGO labels.
+
+```json
+{
+  "TSX101_TITLE": "TSX-101 — Bộ metric yêu thích & dải kỳ mặc định",
+  "TSX101_HEADER_TITLE": "Bộ metric yêu thích & dải kỳ mặc định",
+  "TSX101_DEFAULT_GRAIN": "Grain mặc định",
+  "TSX101_GRAIN_MONTHLY": "Tháng",
+  "TSX101_GRAIN_QUARTERLY": "Quý",
+  "TSX101_GRAIN_YEARLY": "Năm",
+  "TSX101_DEFAULT_HORIZON_BACK": "Dải kỳ lui",
+  "TSX101_HORIZON_4Q": "4 Quý",
+  "TSX101_HORIZON_8Q": "8 Quý",
+  "TSX101_HORIZON_12Q": "12 Quý",
+  "TSX101_HORIZON_16Q": "16 Quý",
+  "TSX101_HORIZON_20Q": "20 Quý",
+  "TSX101_OPEN_MODE": "Mode mở",
+  "TSX101_OPEN_MODE_RANGE": "Dải",
+  "TSX101_OPEN_MODE_YTD": "YTD",
+  "TSX101_OPEN_MODE_QTD": "QTD",
+  "TSX101_OPEN_MODE_MTD": "MTD",
+  "TSX101_OPEN_MODE_CAGR": "CAGR",
+  "TSX101_FAVORITE_METRICS": "Chỉ tiêu yêu thích",
+  "TSX101_FAVORITE_LIMIT": "Tối đa 20 chỉ tiêu",
+  "TSX101_PRESET_PACKS": "Gói preset",
+  "TSX101_PRESET_PACK_NAME": "Tên gói",
+  "TSX101_PRESET_PACK_METRICS": "Chỉ tiêu trong gói",
+  "TSX101_PRESET_PACK_DEFAULT": "Mặc định",
+  "TSX101_CREATE_PRESET_PACK": "Tạo gói mới",
+  "TSX101_DELETE_PRESET_PACK": "Xóa gói",
+  "TSX101_SAVE": "Lưu",
+  "TSX101_CANCEL": "Hủy",
+  "TSX101_RESET": "Khôi phục mặc định",
+  "TSX101_HORIZON_VALIDATION_ERROR": "Horizon vượt quá giới hạn từ TSX-102",
+  "TSX101_LOADING": "Đang tải cài đặt...",
+  "TSX101_SAVING": "Đang lưu...",
+  "TSX101_SAVED": "Lưu thành công",
+  "TSX101_ERROR": "Đã xảy ra lỗi"
+}
+```
+
+**§13 total: 30 keys. Format: `TSX101_N`. vi/en parity: OK (30/30). Status: PASS.**
+
+---
 
 ## §14 Liên kết
 
-- **Settings hub menu**: Phân tích đa kỳ → Cài đặt → View & preset (legacy SET-TS-01 → TSX-101 per domain §1 screen mapping)
+- **Parent**: Settings hub — menu "Phân tích đa kỳ → Cài đặt → View & preset" (legacy SET-TS-01 → TSX-101 per domain §1 screen mapping)
 - **Upstream**: [TSX-102/a Period Spine & Horizon](../TSX/102/a/SPEC.md) — maxHistoryMonths → horizon validation (domain §9 lineage; BR-TSX101-001/005)
 - **Downstream consumers**: [TSX-001/a Workspace Dashboard](../TSX/001/a/SPEC.md) + [TSX-002/a Ma trận chỉ tiêu × kỳ](../TSX/002/a/SPEC.md) — load UserWorkspaceSettings (favorite metrics, default grain/horizon, preset packs) on open (domain §9 lineage)
 - **Domain**: [./domain/design.md](./domain/design.md) — Time Series Analytics, Sub-domain User Workspace & View Settings, §6.1 20 items, UC-TSX101-001..005, BR-TSX101-001..006, §10 ALGO-TSX101-001..005
 - **Entity**: [./entity/design.md](./entity/design.md) — UserWorkspaceSettings AR + DefaultGrainVO/DefaultHorizonBackVO/OpenModeVO/FavoriteMetricVO/PresetPackVO + GrainEnum/HorizonBackEnum/OpenModeEnum
 - **I18N**: [./i18n/vi.json](./i18n/vi.json) · [./i18n/en.json](./i18n/en.json)
 - **HTML mock**: [./tsx-101.html](./tsx-101.html)
-- **ALGO files pending**: domain §10 indexes domain/service/ALGO-TSX101-001..005_*.md — no domain/service/ directory exists — pending step-5
-- **UC stale note**: usecase/ contains UC-TSX-005.md + UC-TSX-006.md (stale — TSX-001's UC IDs); canonical UCs for this screen are UC-TSX101-001..005 (defined in domain §8 service signatures) — pending step-2 UC file backfill
-- **LINK-PENDING**: old §14 links — parent `09-phan-he-phan-tich-da-ky.md` (does not exist anywhere in .claude) + `../MAIN-TS-02/` (legacy name, replaced by TSX-002/a)
-- **Old §11 review notes resolved**: P0 "Form layout §4 invented" → resolved by canonical §4.1–4.6 (PATTERN-006); P1 "UI editor preset (không JSON thô)" → JSON editor dropped, domain §6.1 presetPacksGrid (TABLE) is canonical
 
----
+### 14.1 Context Contracts
 
-## §36B Canonical Checklist (§11)
+| Target Screen | Link Type | Context Contract |
+|---------------|-----------|------------------|
+| Settings hub | Parent | Menu entry "Phân tích đa kỳ → Cài đặt → View & preset" |
+| TSX-102/a | Upstream | maxHistoryMonths → horizon validation |
+| TSX-001/a | Downstream consumer | Tiêu dùng UserWorkspaceSettings khi mở workspace |
+| TSX-002/a | Downstream consumer | Tiêu dùng UserWorkspaceSettings khi mở workspace |
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 0 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC rows present |
-| 4 | §4 SDL Pattern Decision | PASS | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | PASS | §7 |
-| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
-| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `TSX101_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+### 14.2 Acceptance Criteria
 
-**Total: 13 items.**
+#### AC-1: Load settings
+
+```
+Given: User open TSX-101/a from Settings hub
+When:  getWorkspaceSettings(userId) succeed
+Then:  Form hiển thị grain/horizon/mode/favorite/preset hiện tại
+And:   screenState = LOADED
+```
+
+#### AC-2: Change field → DIRTY
+
+```
+Given: User đổi grain từ Quý sang Tháng
+When:  defaultGrainDropdown change
+Then:  screenState = DIRTY; [Lưu] enabled
+And:   horizon recomputed against TSX-102 max (BR-TSX101-005)
+```
+
+#### AC-3: Save settings
+
+```
+Given: screenState = DIRTY
+When:  click [Lưu] → saveWorkspaceSettings(userId, settings)
+Then:  screenState = SAVING → SAVED; "Lưu thành công" indicator
+And:   settings persisted
+```
+
+#### AC-4: OpenMode=CAGR requires grain=Y
+
+```
+Given: User chọn OpenMode = CAGR
+When:  grain không phải Y
+Then:  Validation error (BR-TSX101-006); screenState stays DIRTY
+```

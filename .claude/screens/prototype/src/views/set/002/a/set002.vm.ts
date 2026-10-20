@@ -28,7 +28,10 @@ export const i18n = {
         'SET002_DECIMAL_PLACES': 'Số thập phân',
         'SET002_DATE_FORMAT': 'Định dạng ngày',
         'SET002_SECTION_GENERAL': 'Thông tin chung',
-        'SET002_SECTION_FORMAT': 'Quy tắc định dạng'
+        'SET002_SECTION_FORMAT': 'Quy tắc định dạng',
+        'SET002_CHANGES_SAVED': 'Các thay đổi đã được lưu',
+        'SET002_CHANGES_DISCARDED': 'Đã hủy các thay đổi',
+        'SET002_RETRY': 'Thử lại',
     },
     en: {
         'SET002_TITLE': 'SET-002 — System Settings',
@@ -55,7 +58,10 @@ export const i18n = {
         'SET002_DECIMAL_PLACES': 'Decimal Places',
         'SET002_DATE_FORMAT': 'Date Format',
         'SET002_SECTION_GENERAL': 'General Information',
-        'SET002_SECTION_FORMAT': 'Format Rules'
+        'SET002_SECTION_FORMAT': 'Format Rules',
+        'SET002_CHANGES_SAVED': 'Changes saved',
+        'SET002_CHANGES_DISCARDED': 'Changes discarded',
+        'SET002_RETRY': 'Retry',
     }
 }
 export type I18nKey = keyof typeof i18n.vi
@@ -64,14 +70,18 @@ export function t(key: I18nKey): string {
     return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
-export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'SAVING' | 'SUCCESS' | 'ERROR'
+
+export const screenState = ref<ScreenState>('INITIAL')
+export const isDirty = ref(false)
+
 export const toastMessage = ref('')
 export const toastType = ref<'success' | 'error'>('success')
 export const showToast = ref(false)
 
 export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg;
-    toastType.value = type;
+    toastMessage.value = msg
+    toastType.value = type
     showToast.value = true
     setTimeout(() => {
         showToast.value = false
@@ -84,23 +94,61 @@ export function fmtMoney(n: number) {
     return new Intl.NumberFormat('vi-VN').format(n)
 }
 
-export const systemSettings = ref({
+const BASE_SETTINGS = {
     companyName: 'Công ty TNHH Đầu tư và Thương mại ABC',
     taxId: '0123456789',
     fiscalYear: '2024',
     baseCurrency: 'VND',
     decimalPlaces: 0,
-    dateFormat: 'DD/MM/YYYY'
-})
+    dateFormat: 'DD/MM/YYYY',
+}
+
+export const systemSettings = ref({...BASE_SETTINGS})
 
 export async function loadData() {
     screenState.value = 'LOADING'
     await new Promise(r => setTimeout(r, 300))
+    systemSettings.value = {...BASE_SETTINGS}
+    isDirty.value = false
     screenState.value = 'LOADED'
 }
 
-export function onSave() {
-    showToastMsg(t('SET002_SUCCESS'), 'success')
+export function onFieldChange() {
+    isDirty.value = true
 }
 
+export function validateRequired(): { valid: boolean; field?: string } {
+    if (!systemSettings.value.companyName?.trim()) {
+        return {valid: false, field: 'companyName'}
+    }
+    if (!systemSettings.value.taxId?.trim()) {
+        return {valid: false, field: 'taxId'}
+    }
+    return {valid: true}
+}
 
+export async function onSave() {
+    const validation = validateRequired()
+    if (!validation.valid) {
+        showToastMsg(t('SET002_REQUIRED'), 'error')
+        return
+    }
+    screenState.value = 'SAVING'
+    try {
+        await new Promise(r => setTimeout(r, 400))
+        isDirty.value = false
+        screenState.value = 'SUCCESS'
+        showToastMsg(t('SET002_SUCCESS'), 'success')
+        setTimeout(() => {
+            screenState.value = 'LOADED'
+        }, 1500)
+    } catch {
+        screenState.value = 'ERROR'
+        showToastMsg(t('SET002_ERROR'), 'error')
+    }
+}
+
+export async function onCancel() {
+    await loadData()
+    showToastMsg(t('SET002_CHANGES_DISCARDED'), 'success')
+}

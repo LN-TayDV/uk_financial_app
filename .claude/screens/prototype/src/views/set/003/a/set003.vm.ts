@@ -26,7 +26,10 @@ export const i18n = {
         'SET003_PUSH_NOTIF': 'Thông báo Push',
         'SET003_REPORT_ALERT': 'Cảnh báo Báo cáo',
         'SET003_PERIOD_LOCK': 'Nhắc Chốt kỳ',
-        'SET003_RECONCILIATION': 'Nhắc Đối soát'
+        'SET003_RECONCILIATION': 'Nhắc Đối soát',
+        'SET003_CHANGES_SAVED': 'Các thay đổi đã được lưu',
+        'SET003_CHANGES_DISCARDED': 'Đã hủy các thay đổi',
+        'SET003_RETRY': 'Thử lại'
     },
     en: {
         'SET003_TITLE': 'SET-003 — Notification Settings',
@@ -51,7 +54,10 @@ export const i18n = {
         'SET003_PUSH_NOTIF': 'Push Notifications',
         'SET003_REPORT_ALERT': 'Report Alerts',
         'SET003_PERIOD_LOCK': 'Period Lock Reminders',
-        'SET003_RECONCILIATION': 'Reconciliation Reminders'
+        'SET003_RECONCILIATION': 'Reconciliation Reminders',
+        'SET003_CHANGES_SAVED': 'Changes saved',
+        'SET003_CHANGES_DISCARDED': 'Changes discarded',
+        'SET003_RETRY': 'Retry'
     }
 }
 export type I18nKey = keyof typeof i18n.vi
@@ -60,14 +66,18 @@ export function t(key: I18nKey): string {
     return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
-export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'SAVING' | 'SUCCESS' | 'ERROR'
+
+export const screenState = ref<ScreenState>('INITIAL')
+export const isDirty = ref(false)
+
 export const toastMessage = ref('')
 export const toastType = ref<'success' | 'error'>('success')
 export const showToast = ref(false)
 
 export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg;
-    toastType.value = type;
+    toastMessage.value = msg
+    toastType.value = type
     showToast.value = true
     setTimeout(() => {
         showToast.value = false
@@ -80,23 +90,46 @@ export function fmtMoney(n: number) {
     return new Intl.NumberFormat('vi-VN').format(n)
 }
 
-export const notificationSettings = ref({
+const BASE_PREFERENCES = {
     emailEnabled: true,
     smsEnabled: false,
     pushEnabled: true,
     reportAlert: true,
     periodLockReminder: true,
     reconciliationReminder: true
-})
+}
+
+export const notificationSettings = ref({...BASE_PREFERENCES})
 
 export async function loadData() {
     screenState.value = 'LOADING'
     await new Promise(r => setTimeout(r, 300))
+    notificationSettings.value = {...BASE_PREFERENCES}
+    isDirty.value = false
     screenState.value = 'LOADED'
 }
 
-export function onSave() {
-    showToastMsg(t('SET003_SUCCESS'), 'success')
+export function onFieldChange() {
+    isDirty.value = true
 }
 
+export async function onSave() {
+    screenState.value = 'SAVING'
+    try {
+        await new Promise(r => setTimeout(r, 400))
+        isDirty.value = false
+        screenState.value = 'SUCCESS'
+        showToastMsg(t('SET003_SUCCESS'), 'success')
+        setTimeout(() => {
+            screenState.value = 'LOADED'
+        }, 1500)
+    } catch {
+        screenState.value = 'ERROR'
+        showToastMsg(t('SET003_ERROR'), 'error')
+    }
+}
 
+export async function onCancel() {
+    await loadData()
+    showToastMsg(t('SET003_CHANGES_DISCARDED'), 'success')
+}

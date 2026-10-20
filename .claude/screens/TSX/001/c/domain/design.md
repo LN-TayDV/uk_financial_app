@@ -221,6 +221,43 @@ function generateFilename(
 | ALGO-TSX-001c-002 | Export Execution | Execute export by fetching time series data, transforming to target format, writing file |
 | ALGO-TSX-001c-003 | Filename Generation | Generate valid filename from metric ID, date range, format; sanitize invalid characters |
 
+---
+
+## §6.1 Screen Item Traceability (canonical SoT)
+
+> **Screen**: TSX-001/c — Workspace Export Tab
+> **Screen Type**: S1 Analysis (Tab) | **Density**: D2 | **Anchor**: exportForm
+> **Screen Role**: tab | **Pattern**: Transaction Script (form → job → completion panel)
+
+| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
+|---|----------------|------|----------------|-----------|------|----------|-------|-------------|-----|
+| 1 | formatRadio | RADIO | ExportJob.format — định dạng xuất | ExportJob.format | configureExport | UC-TSX-001c | CONFIGURING | Change → revalidate | BC-1 |
+| 2 | dateFromInput | DATE | ExportRangeVO.startDate — từ ngày | ExportRangeVO.startDate | configureExport | UC-TSX-001c | CONFIGURING | Change → validate start ≤ end | BC-1 |
+| 3 | dateToInput | DATE | ExportRangeVO.endDate — đến ngày | ExportRangeVO.endDate | configureExport | UC-TSX-001c | CONFIGURING | Change → validate start ≤ end | BC-1 |
+| 4 | periodTypeSelect | SELECT | ExportRangeVO.periodType — loại kỳ | ExportRangeVO.periodType | configureExport | UC-TSX-001c | CONFIGURING | Change → recompute periods | — |
+| 5 | columnsCheckboxGroup | CHECKBOX | ColumnSelectionVO[] — cột chọn | ColumnSelectionVO[] | configureExport | UC-TSX-001c | CONFIGURING | Toggle → validate ≥1 | BC-1 |
+| 6 | selectAllCheckbox | CHECKBOX | columns[].visible = true | ColumnSelectionVO[].visible | configureExport | UC-TSX-001c | CONFIGURING | Click → all visible | — |
+| 7 | filenameInput | INPUT | ExportJob.filename — tên file | ExportJob.filename | generateFilename | UC-TSX-001c | CONFIGURING | Edit → validate pattern | BC-1 |
+| 8 | exportBtn | COMMAND | Thực thi xuất | — | triggerExport | UC-TSX-001c | CONFIGURING | Click → ExportTriggered | BC-1 |
+| 9 | cancelBtn | COMMAND | Hủy xuất | — | cancelExport | UC-TSX-001c | EXPORTING | Click → cancel job | — |
+| 10 | completionPanel | DISPLAY | ExportJob (COMPLETED) — file sẵn sàng | ExportJob.downloadUrl | checkExportStatus | UC-TSX-001c | COMPLETED | — | — |
+| 11 | fileSizeLabel | DISPLAY | Kích thước file | ExportJob.fileSize | checkExportStatus | UC-TSX-001c | COMPLETED | — | — |
+| 12 | rowCountLabel | DISPLAY | Số bản ghi | ExportJob.rowCount | checkExportStatus | UC-TSX-001c | COMPLETED | — | — |
+| 13 | expiryLabel | DISPLAY | Hết hạn download | ExportJob.downloadUrl (+24h) | ALGO-TSX-001c-002 | UC-TSX-001c | COMPLETED | — | BC-1 |
+| 14 | downloadBtn | COMMAND | Tải xuống | getDownloadUrl(jobId) | checkExportStatus | UC-TSX-001c | COMPLETED | Click → download | BC-1 |
+| 15 | closeBtn | COMMAND | Đóng | — | — | UC-TSX-001c | COMPLETED | Click → reset IDLE | — |
+| 16 | exportStatusBadge | STATUS | ExportJob.status | ExportJob.status | checkExportStatus | UC-TSX-001c | IDLE/CONFIGURING/EXPORTING/COMPLETED/FAILED | — | — |
+| 17 | progressIndicator | FEEDBACK | Tiến độ xuất | ExportJob progress | ALGO-TSX-001c-002 | UC-TSX-001c | EXPORTING | — | — |
+| 18 | emptyDataWarning | STATUS | Không có dữ liệu trong range | — | ALGO-TSX-001c-002 | UC-TSX-001c | COMPLETED | — | — |
+| 19 | columnValidationError | STATUS | Validation lỗi cột | — | configureExport | UC-TSX-001c | CONFIGURING | — | — |
+| 20 | filenameValidationError | STATUS | Validation lỗi tên file | — | validateFilename | UC-TSX-001c | CONFIGURING | — | BC-1 |
+| 21 | concurrentExportError | STATUS | 1 job EXPORTING/session | — | configureExport | UC-TSX-001c | CONFIGURING | — | — |
+| 22 | loadingState | FEEDBACK | Đang xuất... | — | ALGO-TSX-001c-002 | UC-TSX-001c | EXPORTING | — | — |
+| 23 | errorState | FEEDBACK | Lỗi xuất | ExportJob.errorMessage | ALGO-TSX-001c-002 | UC-TSX-001c | FAILED | — | — |
+
+**Total: 23 screen items. Target: >= 10. Status: PASS.**
+
+
 ### ALGO-TSX-001c-001: Export Job Configuration
 
 ```

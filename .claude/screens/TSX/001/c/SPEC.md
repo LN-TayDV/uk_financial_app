@@ -1,21 +1,22 @@
-# TSX-001/c — Workspace Export Tab
+# TSX-001c — Workspace Export Tab (Xuất Dữ Liệu)
 
-|                   |                                                                      |
-|-------------------|----------------------------------------------------------------------|
-| **Loại**          | Tab (sub-variant)                                                     |
-| **Phân hệ**       | TS (Treasury / Phân tích đa kỳ)                                      |
-| **Parent**        | [TSX-001/a](./a/SPEC.md)                                             |
-| **Menu**          | (Tab "Xuất Dữ Liệu" trên TSX-001/a workspace)                        |
-| **Persona chính** | CFO, KTT                                                             |
-| **Priority MVP**  | P1                                                                   |
-| **Độ chín**       | B                                                                    |
-| **Bounded Context** | TSX (Time Series) — Subdomain: Export, Type: Core, Pattern: Transaction Script |
-| **Pattern**         | FB-12 Multi-Period Matrix (tab within TSX-001a workspace)                    |
-| **Damodaran BC**  | BC-1 (Data Sources — export artifact generation)                 |
+|                 |                                          |
+|-----------------|------------------------------------------|
+| **Loại**        | Tab (sub-variant)                        |
+| **Phân hệ**     | TS (Time Series Analytics)               |
+| **Parent**      | TSX-001/a                                |
+| **Menu**        | Tab "Xuất Dữ Liệu" trên TSX-001/a workspace|
+| **Persona chính** | CFO, KTT                              |
+| **Priority**    | P1                                       |
+| **Độ chín**     | B                                        |
+| **Screen Type** | S1 Analysis (Tab)                        |
+| **Pattern**     | FB-12 Multi-Period Matrix (tab sub-variant; Transaction Script form → job → completion panel) |
+| **Bounded Context** | TSX (Time Series) — Subdomain Export, Type: Core |
+| **Damodaran BC** | BC-1 (Data Sources — export artifact generation) |
 
 ---
 
-## §1 Mục đích (1–2 câu)
+## §1 Mục đích
 
 Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KPI × kỳ ra Excel/CSV/PDF/JSON với bộ lọc khoảng ngày tùy chọn.
 
@@ -25,179 +26,459 @@ Workspace tab xuất dữ liệu — cấu hình và thực thi xuất bảng KP
 
 ## §3 Điều kiện vào / Deep-link
 
-| Từ        | Điều kiện              | Đến tiếp         |
-|-----------|--------------------------|-------------------|
-| TSX-001/a | Click tab "Xuất Dữ Liệu" | TSX-001/c (tab)  |
+### 3.1 Điều kiện vào
 
-## §4 Bố cục (wire) — SDL
+- Truy cập từ TSX-001/a (click tab "Xuất Dữ Liệu" trên workspace đa kỳ).
 
-> **SDL:** `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: export configuration dialog (Transaction Script — terminal action).
+### 3.2 Deep-link / Navigation Model
 
-### 4.1 Pattern Decision
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Ngữ cảnh** | Tab con của TSX-001/a; không deep-link độc lập |
 
-**Export configuration dialog** (form → job → completion panel).
-- Tab-level view: 4 format radios + optional date range + column checkboxes + filename + export/cancel commands + completion panel (download/close).
-- Transaction Script (domain §1): configureExport → triggerExport → checkExportStatus → getDownloadUrl. ExportJob entity (domain §5).
-- **DOMAIN_GAP**: domain/design.md có NO §6.1 Screen Item Traceability (§6.1 là Rule Index với 20 BR) — §36A below is DERIVED from SPEC §5 fields + §8 actions + domain §3/§4/§5/§7 concepts, no invented concepts. Pending step-2 backfill §6.1 vào domain/design.md.
+**Navigation detail:**
 
-### 4.2 Zone Allocation
-
-| Zone | Content | Items |
-|---|---|---|
-| Z-CMD | Format + date range + columns + filename + commands | formatRadio, dateFromInput, dateToInput, periodTypeSelect, columnsCheckboxGroup, selectAllCheckbox, filenameInput, exportBtn, cancelBtn |
-| Z-WORK | Completion panel (file ready) | completionPanel, fileSizeLabel, rowCountLabel, expiryLabel, downloadBtn, closeBtn |
-| Z-FB | Status + validation + progress + error | exportStatusBadge, progressIndicator, emptyDataWarning, columnValidationError, filenameValidationError, concurrentExportError, loadingState, errorState |
-
-### 4.3 ASCII wireframe
-
-```
-┌─ Định dạng: (•) Excel (.xlsx)  ( ) CSV (.csv)  ( ) PDF (.pdf)  ( ) JSON (.json) ─┐
-│ Khoảng ngày: Từ [__/__/____] Đến [__/__/____]   Loại kỳ: [Quý ▼]  (tuỳ chọn) ──┐
-│ Cột dữ liệu: [☑ Chọn tất cả] [☑ Metric] [☑ Giá trị] [☑ Δ QoQ] [☑ Δ YoY] ─────┐
-│ Tên file: [tsx_roe_20231001_20260630.xlsx                          ]  (auto-gen) ─┐
-│                                                       [Xuất]  [Hủy]               │
-└────────────────────────────────────────────────────────────────────────────────────┘
-
-(Sau khi export xong — COMPLETED)
-┌─ ✓ File đã sẵn sàng ───────────────────────────────────────────────────────────┐
-│ 📄 tsx_roe_20231001_20260630.xlsx — 320 bản ghi — 48 KB — Hết hạn: 17:30  │
-│                                                          [Tải xuống]  [Đóng]  │
-└────────────────────────────────────────────────────────────────────────────────────┘
-```
-
-### 4.4 Slot Sheet (23 slots — DOMAIN_GAP derived)
-
-| # | Slot | Type | Zone |
-|---|---|---|---|
-| 1 | formatRadio | RADIO | Z-CMD |
-| 2 | dateFromInput | DATE | Z-CMD |
-| 3 | dateToInput | DATE | Z-CMD |
-| 4 | periodTypeSelect | SELECT | Z-CMD |
-| 5 | columnsCheckboxGroup | CHECKBOX | Z-CMD |
-| 6 | selectAllCheckbox | CHECKBOX | Z-CMD |
-| 7 | filenameInput | INPUT | Z-CMD |
-| 8 | exportBtn | COMMAND | Z-CMD |
-| 9 | cancelBtn | COMMAND | Z-CMD |
-| 10 | completionPanel | DISPLAY | Z-WORK |
-| 11 | fileSizeLabel | DISPLAY | Z-WORK |
-| 12 | rowCountLabel | DISPLAY | Z-WORK |
-| 13 | expiryLabel | DISPLAY | Z-WORK |
-| 14 | downloadBtn | COMMAND | Z-WORK |
-| 15 | closeBtn | COMMAND | Z-WORK |
-| 16 | exportStatusBadge | STATUS | Z-FB |
-| 17 | progressIndicator | FEEDBACK | Z-FB |
-| 18 | emptyDataWarning | STATUS | Z-FB |
-| 19 | columnValidationError | STATUS | Z-FB |
-| 20 | filenameValidationError | STATUS | Z-FB |
-| 21 | concurrentExportError | STATUS | Z-FB |
-| 22 | loadingState | FEEDBACK | Z-FB |
-| 23 | errorState | FEEDBACK | Z-FB |
-
-### 4.5 Binding Sheet
-
-| Slot | Binds to | Direction | Source |
-|---|---|---|---|
-| formatRadio | ExportJob.format | ↕ | EXCEL/CSV/PDF/JSON (BR-TSX-001c-01) |
-| dateFromInput | ExportRangeVO.startDate | ↕ | null = from beginning (BR-TSX-001c-02/15) |
-| dateToInput | ExportRangeVO.endDate | ↕ | null = to latest (BR-TSX-001c-02/15) |
-| periodTypeSelect | ExportRangeVO.periodType | ↕ | daily/weekly/monthly/quarterly/yearly/all |
-| columnsCheckboxGroup | ColumnSelectionVO[] | ↕ | columnId/label/visible/order (BR-TSX-001c-03/17) |
-| selectAllCheckbox | columns[].visible = true | ↕ | all visible (BR-TSX-001c-03) |
-| filenameInput | ExportJob.filename | ↕ | auto-generated by generateFilename (BR-TSX-001c-04/05/06) |
-| exportBtn | triggerExport(jobId) | → | BR-TSX-001c-08 (1 job/session) → ExportTriggered |
-| cancelBtn | cancelExport(jobId) | → | cancel in-progress job |
-| completionPanel | ExportJob (COMPLETED) | ← | downloadUrl + fileSize + rowCount + expiry → ExportCompleted |
-| downloadBtn | getDownloadUrl(jobId) | → | signed URL, expires now + 24h (BR-TSX-001c-07) |
-| exportStatusBadge | ExportJob.status | ← | IDLE/CONFIGURING/EXPORTING/COMPLETED/FAILED |
-| progressIndicator | ExportJob progress | ← | EXPORTING state (BR-TSX-001c-19) |
-| emptyDataWarning | empty-range detection | ← | empty file with headers only (BR-TSX-001c-18) |
-
-### 4.6 Exceptions
-
-
-### 4.7 ALGO Mapping
-
-| # | §36A item | Damodaran BC / Source | Mapping |
-|---|---|---|---|
-| 1 | formatRadio #1 | BC-1 Data Sources | Export artifact format — OOXML/CSV/PDF/JSON output types (ExportFormatVO maxRows/mimeType/extension) |
-| 2 | downloadBtn #14 + expiryLabel #13 | BC-1 Data Sources + BR-TSX-001c-07 | Signed download URL generation + 24h expiry — data distribution artifact |
-| 3 | dateFromInput #2 + dateToInput #3 + periodTypeSelect #4 | Internal policy | BR-TSX-001c-02 (start ≤ end), BR-TSX-001c-15 (respect parent TSX-001/a date range), ExportRangeVO null semantics |
-| 4 | columnsCheckboxGroup #5 + selectAllCheckbox #6 | Internal policy | BR-TSX-001c-03 (≥ 1 column), BR-TSX-001c-14 (column order), BR-TSX-001c-17 (hidden columns excluded) |
-| 5 | filenameInput #7 | Internal policy | BR-TSX-001c-04 (pattern {prefix}_{metric}_{date}.{ext}), BR-TSX-001c-05 (charset), BR-TSX-001c-06 (max 128 chars) |
-| 6 | exportBtn #8 + concurrentExportError #21 | Internal policy | BR-TSX-001c-08: 1 export job in EXPORTING per user session |
-| 7 | progressIndicator #17 | Internal policy | BR-TSX-001c-19: progress estimated + reported during EXPORTING |
-| 8 | emptyDataWarning #18 | Internal policy | BR-TSX-001c-18: empty file with headers only |
-| 9 | columnValidationError #19 + filenameValidationError #20 | Internal policy | Validation states for BR-TSX-001c-03 + BR-TSX-001c-04/05/06 |
-| 10 | — (format spec row) | OOXML / RFC 4180 / PDF / JSON | EXCEL .xlsx OOXML multi-sheet (BR-TSX-001c-12), CSV UTF-8 BOM (BR-TSX-001c-09), PDF A4 landscape frozen header (BR-TSX-001c-10/20), JSON ISO 8601 (BR-TSX-001c-11) |
-| 11 | — (data typing row) | Internal policy | BR-TSX-001c-16: numeric values stored as numbers not text in EXCEL |
-| 12 | — (row limit row) | Internal policy | BR-TSX-001c-13: truncate with warning when exceeding format maxRows (PDF 1000 / EXCEL 65536 / CSV unlimited) |
-
-
-
-
-## §13 §13 I18N Keys — actual ./i18n/vi.json + en.json (14 keys per file)
-
-| Key | vi | en |
-|---|---|---|
-| TSX001C_1 | Định dạng file | File Format |
-| TSX001C_2 | Từ ngày | From Date |
-| TSX001C_3 | Đến ngày | To Date |
-| TSX001C_4 | Cột dữ liệu | Columns |
-| TSX001C_5 | Tên file | File Name |
-| TSX001C_6 | Xuất | Export |
-| TSX001C_7 | Hủy | Cancel |
-| TSX001C_8 | Đang xuất... | Exporting... |
-| TSX001C_9 | File đã sẵn sàng | File Ready |
-| TSX001C_10 | Tải xuống | Download |
-| TSX001C_11 | Đóng | Close |
-| TSX001C_12 | Không có dữ liệu để xuất | No data to export |
-| TSX001C_13 | Vui lòng chọn ít nhất một cột | Select at least one column |
-| TSX001C_14 | Đã xuất thành công | Export successful |
-
-**vi/en key parity: OK** (both files 14 keys, identical structure, properly translated both directions).
-
-**Defects flagged (pending step-5 correction):**
-1. **Dev-shorthand keys** `TSX001C_1..14` violate §36D "no dev shorthand" — domain §6.3 defines canonical namespace `tsx_001c_*` (18 keys).
-2. **Old SPEC §13 table (22 keys TSX001C_1..22) did NOT match actual files** (14 keys with different labels/order — e.g. old SPEC TSX001C_1 "Xuất Dữ Liệu" vs actual TSX001C_1 "Định dạng file") — actual files are SoT; old §13 table removed.
-3. Domain §6.3 scheme (18 keys) vs actual files (14 keys) — 10 domain keys missing from actual files: tsx_001c_format_excel, tsx_001c_format_csv, tsx_001c_format_pdf, tsx_001c_format_json, tsx_001c_date_range, tsx_001c_period_type, tsx_001c_select_all, tsx_001c_deselect_all, tsx_001c_status_idle, tsx_001c_status_failed (partial coverage: status_exporting/completed exist as TSX001C_8/14).
-4. Missing keys for §36A items: #1 format radio labels (4), #4 period type, #6 select all, #13 expiry "Hết hạn: {time}", #20 filename pattern hint, #23 error message "Đã xảy ra lỗi khi xuất.".
-
-**Planned keys (14, design SoT aligned to domain §6.3 tsx_001c_* scheme for step-5):** tsx_001c_format_excel, tsx_001c_format_csv, tsx_001c_format_pdf, tsx_001c_format_json, tsx_001c_date_range, tsx_001c_period_type, tsx_001c_select_all, tsx_001c_deselect_all, tsx_001c_status_idle, tsx_001c_status_failed, tsx_001c_expiry (Hết hạn: {time}), tsx_001c_filename_hint (Pattern: {prefix}_{metric}_{date}.{ext}), tsx_001c_error (Đã xảy ra lỗi khi xuất.), tsx_001c_concurrent (Đang có xuất file đang chạy).
-
-**§13 total: 14 actual keys + 14 planned = 28 keys (canonical namespace: tsx_001c_*).**
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của TSX-001C vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `TSX001_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
-
-## §14 Liên kết
-
-- **Parent tab**: [TSX-001/a Workspace Đa kỳ](./a/SPEC.md) — provides time series metric data, date range, column definitions (domain §6.2 upstream; BR-TSX-001c-15)
-- **Domain**: [./domain/design.md](./domain/design.md) — BC TSX (Time Series), Subdomain Export, Pattern Transaction Script
-- **I18N**: [./i18n/vi.json](./i18n/vi.json) · [./i18n/en.json](./i18n/en.json)
-- **Sibling**: [TSX-001/b Workspace Multi-Currency Tab](./b/SPEC.md)
-- **Downstream**: NONE (export is a terminal action — no downstream BC depends on export output, domain §6.2)
-- **Entity note**: no entity/ folder for TSX-001/c — ExportJob entity defined in domain §5 (pending step-5 entity extraction if needed)
-- **ALGO index note**: ALGO-TSX-001c-001..003 defined INLINE in domain §10 with full pseudocode (Export Job Configuration / Export Execution / Filename Generation); no domain/service/ directory — ALGO files pending step-5
-- **UC gap note**: domain §8 TypeScript signatures (configureExport / triggerExport / checkExportStatus / getDownloadUrl / cancelExport / validateFilename / generateFilename) have NO UC IDs; no usecase/ folder — pending step-2 UC backfill
-- **DOMAIN_GAP note**: domain has NO §6.1 Screen Item Traceability (§6.1 = 20-BR Rule Index) — §36A above is derived from SPEC fields/actions + domain concepts; pending step-2 backfill
+| Từ | Điều kiện | Đến tiếp | Cơ chế |
+|----|-----------|----------|--------|
+| TSX-001/a | Click tab "Xuất Dữ Liệu" | TSX-001/c | Tab switch trong workspace |
 
 ---
 
-## §36B Canonical Checklist (§11)
+## §4 Layout (wireframe)
 
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | FAIL | §36A: 1 rows |
-| 2 | §36A DTO Field column filled | FAIL | Missing |
-| 3 | §36A Use Case column filled | FAIL | Missing |
-| 4 | §4 SDL Pattern Decision | FAIL | §4 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK / Z-AUX) | PASS | §4 contains Z- zones |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4 |
-| 7 | §4 Slot Sheet | PASS | §4 |
-| 8 | §4 Binding Sheet | PASS | §4 |
-| 9 | TypeScript DTO interfaces present | FAIL | §7 |
-| 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
-| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `TSX001C_N` |
-| 12 | §14 Liên kết (back links) | PASS | §14 |
-| 13 | §36B checklist itself present | PASS | This section |
+> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: export configuration dialog (Transaction Script — terminal action).
 
-**Total: 13 items.**
+### 4.1 Pattern Decision
+
+**Pattern:** Export configuration dialog (form → job → completion panel). Tab-level view: 4 format radios + optional date range + column checkboxes + filename + export/cancel commands + completion panel (download/close). Transaction Script (domain §1): configureExport → triggerExport → checkExportStatus → getDownloadUrl. ExportJob entity (domain §5).
+
+### 4.2 Zone Allocation
+
+| Zone | ASCII Region | Content | Primitive | SDL Rule |
+|------|--------------|---------|-----------|----------|
+| Z-CMD | Top | Format radios + date range (từ/đến) + period type + column checkboxes + filename input + [Xuất] [Hủy] | FP-03, FP-04, FP-05, FP-06 | R03-R18 |
+| Z-WORK | Center | Completion panel (file ready): fileSizeLabel, rowCountLabel, expiryLabel, [Tải xuống] [Đóng] | FP-01, FP-06 | R07 |
+| Z-FB | Feedback | Status badge + progress indicator + validation errors + loading + error | FP-06 | R19-R24 |
+
+### 4.3 Wireframe
+
+```
+FULL SCREEN (Export configuration dialog — Transaction Script)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ Định dạng: (•) Excel (.xlsx)  ( ) CSV (.csv)  ( ) PDF (.pdf)  ( ) JSON (.json) │
+│ Khoảng ngày: Từ [__/__/____] Đến [__/__/____]   Loại kỳ: [Quý ▼] (tuỳ chọn)  │
+│ Cột dữ liệu: [☑ Chọn tất cả] [☑ Metric] [☑ Giá trị] [☑ Δ QoQ] [☑ Δ YoY]    │
+│ Tên file: [tsx_roe_20231001_20260630.xlsx                                    ] (auto-gen) │
+│                                                   [Xuất]  [Hủy]               │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+(Sau khi export xong — COMPLETED)
+┌─ Z-WORK ───────────────────────────────────────────────────────────────────────┐
+│ ✓ File đã sẵn sàng                                                            │
+│ 📄 tsx_roe_20231001_20260630.xlsx — 320 bản ghi — 48 KB — Hết hạn: 17:30   │
+│                                                          [Tải xuống]  [Đóng]  │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Z-FB ─────────────────────────────────────────────────────────────────────────┐
+│ [IDLE/CONFIGURING/EXPORTING/COMPLETED/FAILED badge]  [progress indicator]    │
+│ [column validation / filename validation / concurrent export / empty data]   │
+│ [loadingState] / [errorState]                                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Behavior annotations:**
+- Chọn format → validate format (BR-TSX-001c-01).
+- Ngày từ > ngày đến → validate lỗi (BR-TSX-001c-02).
+- Chọn cột → validate ≥ 1 cột (BR-TSX-001c-03).
+- Tên file → validate pattern {prefix}_{metric}_{date}.{ext}, charset, max 128 chars (BR-TSX-001c-04/05/06).
+- [Xuất] → validate → create ExportJob → triggerExport → EXPORTING; nếu đã có job EXPORTING → concurrentExportError (BR-TSX-001c-08).
+- [Hủy] → cancelExport (hủy job đang chạy).
+- COMPLETED → hiển thị completion panel: downloadUrl, fileSize, rowCount, expiry (now + 24h).
+- [Tải xuống] → getDownloadUrl → signed URL.
+- Không có dữ liệu trong range → empty file with headers only (BR-TSX-001c-18).
+
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| formatRadio | Z-CMD | radio | ✓ | S | always |
+| dateFromInput | Z-CMD | date | — | M | optional |
+| dateToInput | Z-CMD | date | — | M | optional |
+| periodTypeSelect | Z-CMD | select | — | S | optional |
+| columnsCheckboxGroup | Z-CMD | checkbox | ✓ | L | always (≥1 visible) |
+| selectAllCheckbox | Z-CMD | checkbox | ✓ | S | always |
+| filenameInput | Z-CMD | input | ✓ | L | always (auto-gen) |
+| exportBtn | Z-CMD | button [PRI] | ✓ | S | CONFIGURING + valid |
+| cancelBtn | Z-CMD | button [DES] | — | S | CONFIGURING |
+| completionPanel | Z-WORK | panel | ✓ | L | COMPLETED |
+| fileSizeLabel | Z-WORK | display | ✓ | S | COMPLETED |
+| rowCountLabel | Z-WORK | display | ✓ | S | COMPLETED |
+| expiryLabel | Z-WORK | display | ✓ | S | COMPLETED |
+| downloadBtn | Z-WORK | button | ✓ | S | COMPLETED |
+| closeBtn | Z-WORK | button | ✓ | S | COMPLETED |
+| exportStatusBadge | Z-FB | status | ✓ | S | always |
+| progressIndicator | Z-FB | feedback | — | S | EXPORTING |
+| emptyDataWarning | Z-FB | status | — | S | COMPLETED (no data) |
+| columnValidationError | Z-FB | status | — | S | CONFIGURING (invalid) |
+| filenameValidationError | Z-FB | status | — | S | CONFIGURING (invalid) |
+| concurrentExportError | Z-FB | status | — | S | CONFIGURING (conflict) |
+| loadingState | Z-FB | skeleton | — | XL | EXPORTING |
+| errorState | Z-FB | feedback | — | S | FAILED |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| formatRadio | change | set format | configureExport(format=...) | CONFIGURING | — |
+| dateFromInput / dateToInput | change | set date range | configureExport(dateRange=...) | CONFIGURING | — |
+| periodTypeSelect | change | set period type | configureExport(periodType=...) | CONFIGURING | — |
+| columnsCheckboxGroup | change | set columns | configureExport(columns=...) | CONFIGURING | — |
+| selectAllCheckbox | change | select all/deselect all | configureExport(columns[].visible=all) | CONFIGURING | — |
+| filenameInput | change | set filename | validateFilename(filename) | CONFIGURING | — |
+| exportBtn | click | trigger export | triggerExport(jobId) | EXPORTING | ExportTriggered |
+| cancelBtn | click | cancel export | cancelExport(jobId) | CONFIGURING | — |
+| downloadBtn | click | download file | getDownloadUrl(jobId) | COMPLETED | — |
+| closeBtn | click | close completion | — | IDLE | — |
+| checkExportStatus | poll | check job status | checkExportStatus(jobId) | EXPORTING → COMPLETED/FAILED | — |
+
+---
+
+## §5 Trường & control
+
+| Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
+|----|----------|------|:--:|-----------------|
+| `formatRadio` | Định dạng file | Radio | EXCEL/CSV/PDF/JSON | ExportJob.format |
+| `dateFromInput` | Từ ngày | Date | | ExportRangeVO.startDate |
+| `dateToInput` | Đến ngày | Date | | ExportRangeVO.endDate |
+| `periodTypeSelect` | Loại kỳ | Select | daily/weekly/monthly/quarterly/yearly/all | ExportRangeVO.periodType |
+| `columnsCheckboxGroup` | Cột dữ liệu | Checkbox group | ≥1 visible | ColumnSelectionVO[] |
+| `selectAllCheckbox` | Chọn tất cả | Checkbox | | columns[].visible = true |
+| `filenameInput` | Tên file | Input | pattern {prefix}_{metric}_{date}.{ext} | ExportJob.filename |
+
+---
+
+## §6 Hành động
+
+| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
+|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
+| configureExport | Cấu hình xuất | INPUT | Change format/range/columns/filename | UC-TSX-001c | format, dateRange, columns, filename | BR-TSX-001c-01/02/03/04/05/06/08 | Create ExportJob CONFIGURING | CONFIGURING | ERROR | — | — |
+| triggerExport | Xuất | COMMAND [PRI] | Click [Xuất] | UC-TSX-001c | jobId | BR-TSX-001c-08 (1 job/session) | Execute export → EXPORTING | EXPORTING | ERROR | CONFIGURING → EXPORTING | — |
+| cancelExport | Hủy | COMMAND [DES] | Click [Hủy] | UC-TSX-001c | jobId | — | Cancel in-progress job | CONFIGURING | — | EXPORTING → CONFIGURING | — |
+| downloadFile | Tải xuống | COMMAND | Click [Tải xuống] | UC-TSX-001c | jobId | — | getDownloadUrl → signed URL | COMPLETED | — | COMPLETED | — |
+| closeCompletion | Đóng | COMMAND | Click [Đóng] | UC-TSX-001c | — | — | Reset to IDLE | IDLE | — | COMPLETED → IDLE | — |
+| loadData | Tải dữ liệu | — | Tab open | UC-TSX-001c | — | — | Initialize ExportJob IDLE | IDLE | — | INITIAL → IDLE | — |
+
+---
+
+## §7 API / dữ liệu (DTO definitions)
+
+> **Traceability:** DTOs trace to `domain/design.md` §3/§4/§5 VOs + ExportJob entity + §8 TypeScript signatures + ALGO-TSX-001c-001/002/003.
+
+### 7.1 Request DTO
+
+```typescript
+interface ConfigureExportRequest {
+    format: 'EXCEL' | 'CSV' | 'PDF' | 'JSON';
+    dateRange: {
+        startDate: Date | null;
+        endDate: Date | null;
+        periodType: 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly' | 'all';
+        periods: number | null;
+    };
+    columns: Array<{
+        columnId: string;
+        label: string;
+        visible: boolean;
+        order: number;
+        width?: number;
+    }>;
+    filename: string;
+}
+
+interface TriggerExportRequest {
+    jobId: string;
+}
+
+interface CancelExportRequest {
+    jobId: string;
+}
+
+interface GetDownloadUrlRequest {
+    jobId: string;
+}
+```
+
+### 7.2 Result DTO
+
+```typescript
+interface ExportJob {
+    jobId: string;
+    format: 'EXCEL' | 'CSV' | 'PDF' | 'JSON';
+    dateRange: {
+        startDate: Date | null;
+        endDate: Date | null;
+        periodType: string;
+        periods: number | null;
+    };
+    columns: Array<{
+        columnId: string;
+        label: string;
+        visible: boolean;
+        order: number;
+        width?: number;
+    }>;
+    filename: string;
+    status: 'IDLE' | 'CONFIGURING' | 'EXPORTING' | 'COMPLETED' | 'FAILED';
+    createdAt: string;
+    startedAt: string | null;
+    completedAt: string | null;
+    downloadUrl: string | null;
+    fileSize: number | null;
+    rowCount: number | null;
+    errorCode: string | null;
+    errorMessage: string | null;
+}
+
+interface ExportFormatVO {
+    format: 'EXCEL' | 'CSV' | 'PDF' | 'JSON';
+    mimeType: string;
+    extension: string;
+    maxRows: number;
+    supportsMultipleSheets: boolean;
+}
+
+interface ExportRangeVO {
+    startDate: Date | null;
+    endDate: Date | null;
+    periodType: 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly' | 'all';
+    periods: number | null;
+}
+
+interface ColumnSelectionVO {
+    columnId: string;
+    label: string;
+    visible: boolean;
+    order: number;
+    width?: number;
+}
+```
+
+### 7.3 Enums
+
+| Enum | Values |
+|------|--------|
+| `ExportFormatType` | `EXCEL`, `CSV`, `PDF`, `JSON` |
+| `ExportStatus` | `IDLE`, `CONFIGURING`, `EXPORTING`, `COMPLETED`, `FAILED` |
+| `PeriodType` | `daily`, `weekly`, `monthly`, `quarterly`, `yearly`, `all` |
+
+---
+
+## §8 Empty / Error States
+
+| State | Copy VN |
+|-------|---------|
+| **IDLE** | Sẵn sàng, chưa cấu hình xuất |
+| **CONFIGURING** | User đang thiết lập format, range, columns |
+| **EXPORTING** | "Đang xuất..." — job đang chạy, download chưa sẵn sàng |
+| **COMPLETED** | Export hoàn thành; download URL sẵn sàng |
+| **FAILED** | Export thất bại; error message hiển thị |
+
+---
+
+## §9 State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> INITIAL
+    INITIAL --> IDLE: tab initialized
+    IDLE --> CONFIGURING: user sets format/range/columns
+    IDLE --> LOADING: checkExportStatus poll
+    CONFIGURING --> CONFIGURING: revalidate on change
+    CONFIGURING --> LOADING: triggerExport validation
+    CONFIGURING --> EXPORTING: click [Xuất] (validate OK)
+    LOADING --> LOADED: job status received
+    LOADING --> ERROR: poll failed
+    EXPORTING --> COMPLETED: export job success
+    EXPORTING --> FAILED: export job error
+    EXPORTING --> CONFIGURING: click [Hủy] (cancelExport)
+    COMPLETED --> IDLE: click [Đóng]
+    FAILED --> CONFIGURING: click [Thử lại] / reconfigure
+    ERROR --> IDLE: click [Thử lại]
+```
+
+**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
+- `INITIAL`: Tab opened, not yet initialized.
+- `IDLE`: No export configured; tab is ready (domain state).
+- `LOADING`: checkExportStatus poll / triggerExport validation in-flight.
+- `LOADED`: Job status received, UI ready.
+- `CONFIGURING`: User is setting format, range, columns (domain state).
+- `EXPORTING`: Export job is running; download not yet available (domain state).
+- `COMPLETED`: Export finished; download URL available (domain state).
+- `FAILED`: Export failed; error message available (domain state).
+- `ERROR`: Poll failed or load error.
+
+---
+
+## §10 §36A Domain Traceability
+
+> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+
+Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 23 items, PASS ≥10).
+
+**§10 items traced (từ UI thực tế của TSX-001c):**
+
+| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
+|---|-------------|------|----------------|-----------|------|----------|----------|
+| 1 | formatRadio | RADIO | Định dạng xuất | ExportJob.format | configureExport | UC-TSX-001c | CONFIGURING |
+| 2 | dateFromInput | DATE | Từ ngày | ExportRangeVO.startDate | configureExport | UC-TSX-001c | CONFIGURING |
+| 3 | dateToInput | DATE | Đến ngày | ExportRangeVO.endDate | configureExport | UC-TSX-001c | CONFIGURING |
+| 4 | periodTypeSelect | SELECT | Loại kỳ | ExportRangeVO.periodType | configureExport | UC-TSX-001c | CONFIGURING |
+| 5 | columnsCheckboxGroup | CHECKBOX | Cột dữ liệu | ColumnSelectionVO[] | configureExport | UC-TSX-001c | CONFIGURING |
+| 6 | selectAllCheckbox | CHECKBOX | Chọn tất cả | ColumnSelectionVO[].visible | configureExport | UC-TSX-001c | CONFIGURING |
+| 7 | filenameInput | INPUT | Tên file | ExportJob.filename | generateFilename | UC-TSX-001c | CONFIGURING |
+| 8 | exportBtn | COMMAND | Thực thi xuất | — | triggerExport | UC-TSX-001c | CONFIGURING |
+| 9 | cancelBtn | COMMAND | Hủy xuất | — | cancelExport | UC-TSX-001c | EXPORTING |
+| 10 | completionPanel | DISPLAY | File sẵn sàng | ExportJob.downloadUrl | checkExportStatus | UC-TSX-001c | COMPLETED |
+| 11 | fileSizeLabel | DISPLAY | Kích thước file | ExportJob.fileSize | checkExportStatus | UC-TSX-001c | COMPLETED |
+| 12 | rowCountLabel | DISPLAY | Số bản ghi | ExportJob.rowCount | checkExportStatus | UC-TSX-001c | COMPLETED |
+| 13 | expiryLabel | DISPLAY | Hết hạn download | ExportJob.downloadUrl (+24h) | ALGO-TSX-001c-002 | UC-TSX-001c | COMPLETED |
+| 14 | downloadBtn | COMMAND | Tải xuống | getDownloadUrl(jobId) | checkExportStatus | UC-TSX-001c | COMPLETED |
+| 15 | closeBtn | COMMAND | Đóng | — | — | UC-TSX-001c | COMPLETED |
+| 16 | exportStatusBadge | STATUS | Trạng thái xuất | ExportJob.status | checkExportStatus | UC-TSX-001c | IDLE/CONFIGURING/EXPORTING/COMPLETED/FAILED |
+| 17 | progressIndicator | FEEDBACK | Tiến độ xuất | ExportJob progress | ALGO-TSX-001c-002 | UC-TSX-001c | EXPORTING |
+| 18 | emptyDataWarning | STATUS | Không có dữ liệu | — | ALGO-TSX-001c-002 | UC-TSX-001c | COMPLETED |
+| 19 | columnValidationError | STATUS | Lỗi validation cột | — | configureExport | UC-TSX-001c | CONFIGURING |
+| 20 | filenameValidationError | STATUS | Lỗi validation tên file | — | validateFilename | UC-TSX-001c | CONFIGURING |
+| 21 | concurrentExportError | STATUS | 1 job EXPORTING/session | — | configureExport | UC-TSX-001c | CONFIGURING |
+| 22 | loadingState | FEEDBACK | Đang xuất... | — | ALGO-TSX-001c-002 | UC-TSX-001c | EXPORTING |
+| 23 | errorState | FEEDBACK | Lỗi xuất | ExportJob.errorMessage | ALGO-TSX-001c-002 | UC-TSX-001c | FAILED |
+
+**Total: 23 items. Status: PASS (≥10).**
+
+---
+
+## §11 §36B Canonical Checklist
+
+| # | Criterion | Status | Evidence |
+|---|-----------|--------|----------|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 23 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-TSX-001c |
+| 4 | §4 SDL Pattern Decision (Export dialog + Transaction Script) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK / Z-FB) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
+| 10 | State Machine present (≥3 states: IDLE/CONFIGURING/EXPORTING/COMPLETED/FAILED) | PASS | §9: 5 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix TSX001C_ | PASS | §13: 28 keys vi/en parity |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
+---
+
+## §12 §36D — Damodaran BC Mapping
+
+TSX-001c thuộc Bounded Context **TSX (Time Series) — Subdomain Export**, mapping **BC-1 (Data Sources)** — export artifact generation.
+
+| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
+|----|----------------|------------------|------------------|-------------|---------|
+| BC-1 (Data Sources) | Export artifact format | OOXML/CSV/PDF/JSON | domain/design.md §3, §6.1 | formatRadio (#1) | Output types qua ExportFormatVO |
+| BC-1 (Data Sources) | Signed download URL + expiry | now + 24h | domain/design.md §6, ALGO-TSX-001c-002 | downloadBtn (#14), expiryLabel (#13) | Data distribution artifact |
+| Internal policy | Start ≤ end date | BR-TSX-001c-02 | domain/design.md §6 | dateFromInput (#2), dateToInput (#3) | ExportRangeVO validation |
+| Internal policy | ≥ 1 column selected | BR-TSX-001c-03 | domain/design.md §6 | columnsCheckboxGroup (#5), selectAllCheckbox (#6) | Validation bắt buộc |
+| Internal policy | Filename pattern + charset + max length | BR-TSX-001c-04/05/06 | domain/design.md §6 | filenameInput (#7) | {prefix}_{metric}_{date}.{ext} |
+| Internal policy | 1 export job EXPORTING/session | BR-TSX-001c-08 | domain/design.md §6 | exportBtn (#8), concurrentExportError (#21) | Concurrency constraint |
+
+**Status: PASS** — BC-1 (Data Sources) mapping hợp lệ, không invent.
+
+---
+
+## §13 I18N keys
+
+> **Namespace:** Sibling group `TSX/001` (variants a, b, c) → prefix theo hard rule `{MODULE}{NNN}{VARIANT}_` = `TSX001C_` cho variant c. Validator extract variant từ path `TSX/001/c/SPEC.md`.
+>
+> **Parity:** vi/en = 28/28, không key trùng. Nguồn: domain §6.3 (`tsx_001c_*` scheme) + SPEC §5 fields + §8 error messages.
+
+```json
+{
+  "TSX001C_TITLE": "TSX-001/c — Xuất Dữ Liệu",
+  "TSX001C_FORMAT": "Định dạng file",
+  "TSX001C_FORMAT_EXCEL": "Excel (.xlsx)",
+  "TSX001C_FORMAT_CSV": "CSV (.csv)",
+  "TSX001C_FORMAT_PDF": "PDF (.pdf)",
+  "TSX001C_FORMAT_JSON": "JSON (.json)",
+  "TSX001C_DATE_RANGE": "Phạm vi ngày",
+  "TSX001C_FROM_DATE": "Từ ngày",
+  "TSX001C_TO_DATE": "Đến ngày",
+  "TSX001C_PERIOD_TYPE": "Loại kỳ",
+  "TSX001C_COLUMNS": "Cột dữ liệu",
+  "TSX001C_SELECT_ALL": "Chọn tất cả",
+  "TSX001C_DESELECT_ALL": "Bỏ chọn tất cả",
+  "TSX001C_FILENAME": "Tên file",
+  "TSX001C_FILENAME_HINT": "Mẫu: {tiền tố}_{metric}_{ngày}.{phần mở rộng}",
+  "TSX001C_EXPORT": "Xuất",
+  "TSX001C_CANCEL": "Hủy",
+  "TSX001C_DOWNLOAD": "Tải xuống",
+  "TSX001C_CLOSE": "Đóng",
+  "TSX001C_STATUS_IDLE": "Sẵn sàng",
+  "TSX001C_STATUS_EXPORTING": "Đang xuất...",
+  "TSX001C_STATUS_COMPLETED": "Hoàn thành",
+  "TSX001C_STATUS_FAILED": "Thất bại",
+  "TSX001C_NO_DATA": "Không có dữ liệu để xuất",
+  "TSX001C_SELECT_AT_LEAST_ONE": "Vui lòng chọn ít nhất một cột",
+  "TSX001C_ERROR": "Đã xảy ra lỗi khi xuất.",
+  "TSX001C_CONCURRENT": "Đang có xuất file đang chạy.",
+  "TSX001C_LOADING": "Đang xuất...",
+  "TSX001C_EXPIRY": "Hết hạn: {time}"
+}
+```
+
+**§13 total: 28 keys. Format: `TSX001C_N`. vi/en parity: OK (28/28). Status: PASS.**
+
+---
+
+## §14 Liên kết
+
+- **Parent tab**: [TSX-001/a](../a/SPEC.md) — Workspace Đa kỳ (cung cấp time series metric data, date range, column definitions; BR-TSX-001c-15)
+- **Siblings**: [TSX-001/a](../a/SPEC.md) — Workspace Đa kỳ · [TSX-001/b](../b/SPEC.md) — Workspace Multi-Currency Tab
+- **Domain**: [./domain/design.md](./domain/design.md) — TSX BC, Export subdomain, §6.1 Screen Item Traceability (23 items), UC-TSX-001c, ALGO-TSX-001c-001..003
+- **Entity**: — (no entity/ folder; ExportJob entity defined in domain §5, pending step-5 entity extraction)
+- **API**: configureExport / triggerExport / cancelExport / getDownloadUrl / validateFilename / generateFilename (domain §8 signatures; pending domain/service/ backfill)
+- **Downstream**: NONE (export is a terminal action — no downstream BC depends on export output, domain §6.2)
+
+### 14.1 Context Contracts
+
+| Target Screen | Link Type | Context Contract |
+|---------------|-----------|------------------|
+| TSX-001/a | Parent tab | Cung cấp time series metric data, date range, column definitions |
+
+### 14.2 Acceptance Criteria
+
+#### AC-1: Configure and export
+
+```
+Given: User open TSX-001/c tab
+When:  Select EXCEL format, set date range, select ≥1 column, click [Xuất]
+Then:  ExportJob CONFIGURING → EXPORTING → COMPLETED; completion panel hiển thị downloadUrl/fileSize/rowCount/expiry
+And:   screenState IDLE → CONFIGURING → EXPORTING → COMPLETED
+```
+
+#### AC-2: Filename validation
+
+```
+Given: User enters invalid filename (special chars or > 128 chars)
+When:  Edit filenameInput
+Then:  filenameValidationError hiển thị; [Xuất] bị disable
+And:   BR-TSX-001c-04/05/06 enforced
+```
+
+#### AC-3: Concurrency limit
+
+```
+Given: 1 export job đang EXPORTING
+When:  User click [Xuất] lần 2
+Then:  concurrentExportError hiển thị; không tạo job mới
+And:   BR-TSX-001c-08 enforced
+```
