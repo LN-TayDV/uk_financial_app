@@ -63,9 +63,9 @@
 | 27 | DAT\103 | a | DAT/103/a/SPEC.md | **PASS** | **PROTOTYPE_IMPLEMENTED** | P1 | SPEC fixed + Vue prototype (Stale thresholds) |
 | 27 | DAT\104 | a | DAT/104/a/SPEC.md | **PASS** | **SPEC_UPDATED** | P2 | Fixed § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts, proper Damodaran mappings |
 | 28 | FRM\001 | a | FRM/001/a/SPEC.md | **PASS** | **SPEC_UPDATED** | P0 | Fixed § headers, §13 JSON (FRM001_), §11 checklist, §12 Damodaran mappings (7 BCs), §14 contracts |
-| 29 | FRM\002 | a | FRM/002/a/SPEC.md | **FAIL** | **SPEC_REVIEWED** | P3 | Needs § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts |
-| 29 | FRM\101 | a | FRM/101/a/SPEC.md | **FAIL** | **SPEC_REVIEWED** | P3 | Needs § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts |
-| 30 | FRM\102 | a | FRM/102/a/SPEC.md | **FAIL** | **SPEC_REVIEWED** | P3 | Needs § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts |
+| 29 | FRM\002 | a | FRM/002/a/SPEC.md | **PASS** | **PROTOTYPE_IMPLEMENTED** | P3 | Validator 7/7 PASS. SPEC §13 uses `FRM002A_` (variant-specific per hard rule). VM i18n updated to `FRM002A_`. index.vue uses `FRM002A_` keys. |
+| 29 | FRM\101 | a | FRM/101/a/SPEC.md | **PASS** | **PROTOTYPE_IMPLEMENTED** | P3 | Validator 7/7 PASS. SPEC §13 uses `FRM101A_` (variant-specific per hard rule). VM i18n updated to `FRM101A_`. index.vue uses `FRM101A_` keys. |
+| 30 | FRM\102 | a | FRM/102/a/SPEC.md | **PASS** | **PROTOTYPE_IMPLEMENTED** | P3 | Validator 7/7 PASS. SPEC §13 uses `FRM102A_` (variant-specific per hard rule). VM i18n updated to `FRM102A_`. index.vue uses `FRM102A_` keys. |
 | 31 | GOV\001 | a | GOV/001/a/SPEC.md | **FAIL** | **SPEC_REVIEWED** | P3 | Needs § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts |
 | 32 | GOV\002 | a | GOV/002/a/SPEC.md | **FAIL** | **SPEC_REVIEWED** | P3 | Needs § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts |
 | 32 | ORD\001 | a | ORD/001/a/SPEC.md | **FAIL** | **SPEC_REVIEWED** | P3 | Needs § headers, §13 JSON, §4 slot/binding, §11 checklist, §14 contracts |
@@ -177,7 +177,7 @@
 | 2026-10-19 | PFL-CLOSE-03 | DOMAIN_GAP: SPEC §10/§14 reference ./domain/design.md and ./entity/design.md for PFL-002e/f, but only SPEC.md exists in PFL/002/e and PFL/002/f directories. Not creating placeholder/domain documents. |
 | 2026-10-19 | PFL-CLOSE-04 | Component mount tests added: pfl002e.component.test.ts (3 tests), pfl002f.component.test.ts (4 tests). Mount OK, loaded/empty/error render, no raw key, DEPOSIT/WITHDRAW no-symbol renders '—', back button wired, non-existent ID does not stick on loading. vitest.config.ts: added @vitejs/plugin-vue (in scope, devDependency existed) to enable .vue transform. |
 | 2026-10-19 | PFL-002e/f | **FIXED SPEC §13 i18n prefix** — Changed from `PFL002E_`/`PFL002F_` to `PFL002_` (validator-compliant). Updated SPEC, VM i18n bundles, and component templates. Component tests now pass (no raw i18n keys). Validator: **7/7 PASS** for both screens. | SPEC + VM + index.vue updated; 554/554 tests pass; vite build OK |
-| 2026-10-19 | T11-SLICE-03 | Lát T11: **ANL-002a portfolioId context read fix** — Added `computed portfolioId` from route query + `watch` to reload data when portfolioId changes. Matches PFL-002a context contract (§14.1: inherits portfolioId, requiredParams: portfolioId). 554/554 tests pass, vite build OK. |
+| 2026-10-19 | T11-SLICE-04 | Lát T11: **FRM-002, FRM-101, FRM-102 SPEC §13 i18n prefix fix** — Updated SPEC §13 to use variant-specific prefixes (`FRM002A_`, `FRM101A_`, `FRM102A_`) per hard rule. Updated VM i18n bundles and Vue templates accordingly. All 3 SPECs now PASS validator (7/7). 566/566 tests pass, vite build OK. |
 | 2026-10-19 | PFL-001a | SPEC §4.2-4.5/§6/§7.2/§10/§11/§13 hoàn chỉnh (30 traceability items, 98 key). VM: fix bug thật `_mockData` là array thường → `ref<Portfolio[]>` + `INITIAL_MOCK_DATA` + `resetMockData()`; thêm `deleteMode` ('single'\|'bulk'); export `.xls` thật; filter reset trang 1. index.vue: back, create/edit modal, bulk delete, bảng 9 cột, empty colspan 9. i18n: registry `.claude/screens/PFL/001/a/i18n/{vi,en}.json` (98 key) + bundle nhúng `pfl-001.html` (thêm cột "Lệnh chờ"/"Cấp phân thinh", remap key cũ 34/70-77/90/91, bổ sung dấu tiếng Việt cho fallback text). Validator 7/7 PASS. |
 | 2026-10-19 | PFL-002a | SPEC viết lại 14-section: §1, §3.2 (route `/view/pfl/002/a?portfolioId=`, context contract, navigation table PFL002C/PFL002D/ANL002A), §4.2 (3 tab inline + 2 tab điều hướng), §4.3 wireframe, §4.4 slot sheet (dedupe + ownership PFL-002c/d), §4.5 binding, §6 actions, §7.2, §8 states (NOT_FOUND PFL002A_96, DELETE_CONFIRMING, MODAL), §9 state machine 9 state, §10 traceability 25 dòng, §11 checklist, §13 101 key sinh từ runtime + mapping note, §14 + AC-1..AC-8. VM: bỏ dead code (uiError, runRebalance, edit/add-position modal state); NOT_FOUND ≠ ERROR; `retry(portfolioId)`; `exportExcel` tải `.xls` thật (escapeHtml + transactionTypeLabel) + toast PFL002A_99; delete = soft delete INACTIVE + toast PFL002A_98; thêm PFL002A_97/100 (vi+en), en bổ sung PFL002A_96. index.vue: bỏ local `activeTab` + 2 panel unreachable, tab → navigate PFL002C/D, rebalance → ANL002A + portfolioId, edit modal áp dụng name/status, delete → soft delete + goBack, retry(portfolioId). Validator 7/7 PASS. |
 | 2026-10-19 | T11-VERIFY | Evidence lát: `npx vue-tsc --noEmit` → **0 lỗi** (toàn prototype); `npx vitest run` → **36 files / 554 tests pass**; `npx vite build` → built in 3.36s (exit 0); `validate_spec_structure.py` → 7/7 PASS cho `PFL/001/a/SPEC.md` và `PFL/002/a/SPEC.md`. |
@@ -190,7 +190,7 @@
 ## Summary
 
 ### SPEC Validation Status (Current)
-- **44 screens** with SPEC fixes completed and validator PASS (7/7): HOM-001, ACC-001, ACC-002a/b/c, ACC-003, ACC-005, ACC-101, ACC-102, ANL-001, ANL-002, APA-001, APA-002, APA-003, APA-101, APA-102, CAS-001, CAS-002, CAS-003, CAS-101, CAS-102, CFN-001, CFN-002, CFN-003, CFN-004, CFN-101, CFN-102, DAT-001, DAT-002, DAT-003, DAT-004, DAT-005, DAT-006, DAT-101, DAT-102, DAT-103, DAT-104, FRM-001, UID-002, HOM-001, ACC-001, ACC-002a/b/c, ACC-003, ACC-005, ACC-101, ACC-102, ANL-001, ANL-002, APA-001, APA-002, APA-003, APA-101, APA-102, CAS-001, CAS-002, CAS-003, CAS-101, CAS-102, CFN-001, CFN-002, CFN-003, CFN-004, CFN-101, CFN-102, DAT-001-006, DAT-101-104, FRM-001, UID-002, **PFL-001a, PFL-002a, PFL-002b, PFL-002c, PFL-002d, PFL-002e, PFL-002f**
+- **47 screens** with SPEC fixes completed and validator PASS (7/7): HOM-001, ACC-001, ACC-002a/b/c, ACC-003, ACC-005, ACC-101, ACC-102, ANL-001, ANL-002, APA-001, APA-002, APA-003, APA-101, APA-102, CAS-001, CAS-002, CAS-003, CAS-101, CAS-102, CFN-001, CFN-002, CFN-003, CFN-004, CFN-101, CFN-102, DAT-001, DAT-002, DAT-003, DAT-004, DAT-005, DAT-006, DAT-101, DAT-102, DAT-103, DAT-104, FRM-001, FRM-002, FRM-101, FRM-102, UID-002, HOM-001, ACC-001, ACC-002a/b/c, ACC-003, ACC-005, ACC-101, ACC-102, ANL-001, ANL-002, APA-001, APA-002, APA-003, APA-101, APA-102, CAS-001, CAS-002, CAS-003, CAS-101, CAS-102, CFN-001, CFN-002, CFN-003, CFN-004, CFN-101, CFN-102, DAT-001-006, DAT-101-104, FRM-001, UID-002, **PFL-001a, PFL-002a, PFL-002b, PFL-002c, PFL-002d, PFL-002e, PFL-002f**
 - **All 81 screens** have Vue prototypes implemented in `.claude/screens/prototype/src/views/`
 
 ### Prototype Coverage
@@ -206,9 +206,8 @@
 - **APA**: Mappings to BC-2 (Working Capital - DSO, CCC, Aging)
 - **APA-101/102**: Partner config with proper domain structure
 
-### Remaining Work (37 SPECs)
+### Remaining Work (34 SPECs)
 The following domains still need SPEC restructuring to pass validator:
-- **FRM**: FRM-002, FRM-101, FRM-102 (3 screens)
 - **GOV**: GOV-001, GOV-002 (2 screens)
 - **ORD**: ORD-001, ORD-002a, ORD-002b (3 screens)
 - **SEC**: SEC-001, SEC-002a, SEC-002b, SEC-003 (4 screens)
@@ -247,11 +246,11 @@ The following domains still need SPEC restructuring to pass validator:
 
 ---
 
-## Next Actions (for remaining 42 SPECs)
+## Next Actions (for remaining 35 SPECs)
 
-0. **T11 lát kế tiếp**: FRM-002, FRM-101, FRM-102 (Formula domain — high Damodaran relevance)
+0. **T11 lát kế tiếp**: GOV-001, GOV-002 (Governance - certification workflows)
 1. Run validator on each failing SPEC to confirm specific errors
-2. Apply the 11-step fix pattern systematically (prioritize by domain: FRM → GOV → ORD → PFL → SEC → SET → SYS → TAX → TSX → UID)
+2. Apply the 11-step fix pattern systematically (prioritize by domain: GOV → ORD → PFL → SEC → SET → SYS → TAX → TSX → UID)
 3. Validate each after fix
 4. Verify prototype ↔ SPEC alignment per screen
 5. Update this TODO after each batch

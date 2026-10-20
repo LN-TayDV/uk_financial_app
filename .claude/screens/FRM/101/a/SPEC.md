@@ -388,35 +388,35 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 
 ```json
 {
-  "FRM101_1": "FRM-101 — Quản lý Biến số Hệ thống",
-  "FRM101_2": "Quản lý Biến số Hệ thống",
-  "FRM101_3": "Mã biến",
-  "FRM101_4": "Tên hiển thị",
-  "FRM101_5": "Kiểu",
-  "FRM101_6": "Nguồn",
-  "FRM101_7": "Chỉ tiêu BCTC",
-  "FRM101_8": "Mô tả",
-  "FRM101_9": "Đang tải...",
-  "FRM101_10": "Đã xảy ra lỗi",
-  "FRM101_11": "Không có dữ liệu",
-  "FRM101_12": "Lưu",
-  "FRM101_13": "Hủy",
-  "FRM101_14": "Xóa",
-  "FRM101_15": "Sửa",
-  "FRM101_16": "Thêm",
-  "FRM101_17": "Xuất Excel",
-  "FRM101_18": "Làm mới",
-  "FRM101_19": "Tìm kiếm",
-  "FRM101_20": "Lọc",
-  "FRM101_21": "Xác nhận",
-  "FRM101_22": "Thành công",
-  "FRM101_23": "Bắt buộc",
-  "FRM101_24": "Không hợp lệ",
-  "FRM101_25": "Hành động"
+  "FRM101A_1": "FRM-101 — Quản lý Biến số Hệ thống",
+  "FRM101A_2": "Quản lý Biến số Hệ thống",
+  "FRM101A_3": "Mã biến",
+  "FRM101A_4": "Tên hiển thị",
+  "FRM101A_5": "Kiểu",
+  "FRM101A_6": "Nguồn",
+  "FRM101A_7": "Chỉ tiêu BCTC",
+  "FRM101A_8": "Mô tả",
+  "FRM101A_9": "Đang tải...",
+  "FRM101A_10": "Đã xảy ra lỗi",
+  "FRM101A_11": "Không có dữ liệu",
+  "FRM101A_12": "Lưu",
+  "FRM101A_13": "Hủy",
+  "FRM101A_14": "Xóa",
+  "FRM101A_15": "Sửa",
+  "FRM101A_16": "Thêm",
+  "FRM101A_17": "Xuất Excel",
+  "FRM101A_18": "Làm mới",
+  "FRM101A_19": "Tìm kiếm",
+  "FRM101A_20": "Lọc",
+  "FRM101A_21": "Xác nhận",
+  "FRM101A_22": "Thành công",
+  "FRM101A_23": "Bắt buộc",
+  "FRM101A_24": "Không hợp lệ",
+  "FRM101A_25": "Hành động"
 }
 ```
 
-**§13 total: 25 keys. Format: `FRM101_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 25 keys. Format: `FRM101A_{N}`. vi/en parity: OK. Status: PASS.**
 
 ---
 

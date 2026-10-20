@@ -8,7 +8,7 @@
                         <h1 class="cmd-bar__title">{{ t('ANL002_1') }}</h1>
                     </div>
                     <div class="cmd-bar__right">
-                        <button class="btn btn--outline" @click="onCancel">{{ t('ANL002_29') }}</button>
+                        <button class="btn btn--outline" @click="handleCancel">{{ t('ANL002_29') }}</button>
                         <button class="btn btn--outline" @click="onUpdateTarget">{{ t('ANL002_30') }}</button>
                         <button class="btn btn--success" @click="onExecute">{{ t('ANL002_31') }}</button>
                     </div>
@@ -240,6 +240,12 @@ const portfolioId = computed(() => {
     const id = Array.isArray(raw) ? raw[0] : raw
     return id ? String(id) : ''
 })
+
+// Wrapper to call both VM onCancel and navigation goBack
+function handleCancel() {
+    onCancel()
+    goBack()
+}
 
 onMounted(() => {
     loadData()

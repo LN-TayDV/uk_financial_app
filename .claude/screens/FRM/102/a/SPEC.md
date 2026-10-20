@@ -365,33 +365,33 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 25 items, 
 
 ```json
 {
-  "FRM102_1": "FRM-102 — Môi trường Kiểm thử Công thức",
-  "FRM102_2": "Môi trường Kiểm thử Công thức",
-  "FRM102_3": "Công thức",
-  "FRM102_4": "Kỳ vọng",
-  "FRM102_5": "PASS/FAIL",
-  "FRM102_6": "Kết quả",
-  "FRM102_7": "Đang tải...",
-  "FRM102_8": "Đã xảy ra lỗi",
-  "FRM102_9": "Không có dữ liệu",
-  "FRM102_10": "Lưu",
-  "FRM102_11": "Hủy",
-  "FRM102_12": "Xóa",
-  "FRM102_13": "Sửa",
-  "FRM102_14": "Thêm",
-  "FRM102_15": "Xuất Excel",
-  "FRM102_16": "Làm mới",
-  "FRM102_17": "Tìm kiếm",
-  "FRM102_18": "Lọc",
-  "FRM102_19": "Xác nhận",
-  "FRM102_20": "Thành công",
-  "FRM102_21": "Bắt buộc",
-  "FRM102_22": "Không hợp lệ",
-  "FRM102_23": "Hành động"
+  "FRM102A_1": "FRM-102 — Môi trường Kiểm thử Công thức",
+  "FRM102A_2": "Môi trường Kiểm thử Công thức",
+  "FRM102A_3": "Công thức",
+  "FRM102A_4": "Kỳ vọng",
+  "FRM102A_5": "PASS/FAIL",
+  "FRM102A_6": "Kết quả",
+  "FRM102A_7": "Đang tải...",
+  "FRM102A_8": "Đã xảy ra lỗi",
+  "FRM102A_9": "Không có dữ liệu",
+  "FRM102A_10": "Lưu",
+  "FRM102A_11": "Hủy",
+  "FRM102A_12": "Xóa",
+  "FRM102A_13": "Sửa",
+  "FRM102A_14": "Thêm",
+  "FRM102A_15": "Xuất Excel",
+  "FRM102A_16": "Làm mới",
+  "FRM102A_17": "Tìm kiếm",
+  "FRM102A_18": "Lọc",
+  "FRM102A_19": "Xác nhận",
+  "FRM102A_20": "Thành công",
+  "FRM102A_21": "Bắt buộc",
+  "FRM102A_22": "Không hợp lệ",
+  "FRM102A_23": "Hành động"
 }
 ```
 
-**§13 total: 23 keys. Format: `FRM102_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 23 keys. Format: `FRM102A_{N}`. vi/en parity: OK. Status: PASS.**
 
 ---
 

@@ -1,37 +1,37 @@
 <template>
-    <screen-template :title="t('FRM102_1')" screen-id="FRM102A">
+    <screen-template :title="t('FRM102A_1')" screen-id="FRM102A">
         <template #actions>
-            <button class="btn btn--outline" @click="loadData()">{{ t('FRM102_16') }}</button>
+            <button class="btn btn--outline" @click="loadData()">{{ t('FRM102A_16') }}</button>
             <button :disabled="runningTests" class="btn btn--success" @click="runAllTests()">
                 {{ runningTests ? 'Đang chạy...' : 'Chạy tất cả' }}
             </button>
-            <button class="btn btn--primary" @click="addTestCase()">{{ t('FRM102_14') }}</button>
+            <button class="btn btn--primary" @click="addTestCase()">{{ t('FRM102A_14') }}</button>
         </template>
 
         <div class="frm102">
             <div class="card">
                 <div class="card__header">
-                    <h2 class="card__title">{{ t('FRM102_2') }}</h2>
+                    <h2 class="card__title">{{ t('FRM102A_2') }}</h2>
                     <button :disabled="runningTests" class="btn btn--success" @click="runAllTests()">
                         {{ runningTests ? 'Đang chạy...' : 'Chạy tất cả' }}
                     </button>
                 </div>
                 <div class="card__body">
                     <div v-if="loading" class="loading-state">
-                        {{ t('FRM102_7') }}
+                        {{ t('FRM102A_7') }}
                     </div>
                     <div v-else-if="testCases.length === 0" class="empty-state">
-                        {{ t('FRM102_9') }}
+                        {{ t('FRM102A_9') }}
                     </div>
                     <table v-else class="data-table">
                         <thead>
                         <tr>
-                            <th>{{ t('FRM102_3') }}</th>
-                            <th>{{ t('FRM102_4') }}</th>
-                            <th class="cell-right">{{ t('FRM102_6') }}</th>
-                            <th class="cell-right">{{ t('FRM102_4') }}</th>
-                            <th>{{ t('FRM102_5') }}</th>
-                            <th>{{ t('FRM102_15') }}</th>
+                            <th>{{ t('FRM102A_3') }}</th>
+                            <th>{{ t('FRM102A_4') }}</th>
+                            <th class="cell-right">{{ t('FRM102A_6') }}</th>
+                            <th class="cell-right">{{ t('FRM102A_4') }}</th>
+                            <th>{{ t('FRM102A_5') }}</th>
+                            <th>{{ t('FRM102A_15') }}</th>
                         </tr>
                         </thead>
                         <tbody>

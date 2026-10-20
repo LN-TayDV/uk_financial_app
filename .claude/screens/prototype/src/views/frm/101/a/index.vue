@@ -1,33 +1,33 @@
 <template>
-    <screen-template :title="t('FRM101_1')" screen-id="FRM101A">
+    <screen-template :title="t('FRM101A_1')" screen-id="FRM101A">
         <template #actions>
-            <button class="btn btn--outline" @click="loadData()">{{ t('FRM101_18') }}</button>
-            <button class="btn btn--primary" @click="addVariable()">{{ t('FRM101_16') }}</button>
+            <button class="btn btn--outline" @click="loadData()">{{ t('FRM101A_18') }}</button>
+            <button class="btn btn--primary" @click="addVariable()">{{ t('FRM101A_16') }}</button>
         </template>
 
         <div class="frm101">
             <div class="card">
                 <div class="card__header">
-                    <h2 class="card__title">{{ t('FRM101_2') }}</h2>
-                    <button class="btn btn--outline" @click="loadData()">{{ t('FRM101_18') }}</button>
+                    <h2 class="card__title">{{ t('FRM101A_2') }}</h2>
+                    <button class="btn btn--outline" @click="loadData()">{{ t('FRM101A_18') }}</button>
                 </div>
                 <div class="card__body">
                     <div v-if="loading" class="loading-state">
-                        {{ t('FRM101_9') }}
+                        {{ t('FRM101A_9') }}
                     </div>
                     <div v-else-if="variables.length === 0" class="empty-state">
-                        {{ t('FRM101_11') }}
+                        {{ t('FRM101A_11') }}
                     </div>
                     <table v-else class="data-table">
                         <thead>
                         <tr>
-                            <th>{{ t('FRM101_3') }}</th>
-                            <th>{{ t('FRM101_4') }}</th>
-                            <th>{{ t('FRM101_5') }}</th>
-                            <th>{{ t('FRM101_6') }}</th>
-                            <th>{{ t('FRM101_7') }}</th>
-                            <th>{{ t('FRM101_8') }}</th>
-                            <th>{{ t('FRM101_15') }}</th>
+                            <th>{{ t('FRM101A_3') }}</th>
+                            <th>{{ t('FRM101A_4') }}</th>
+                            <th>{{ t('FRM101A_5') }}</th>
+                            <th>{{ t('FRM101A_6') }}</th>
+                            <th>{{ t('FRM101A_7') }}</th>
+                            <th>{{ t('FRM101A_8') }}</th>
+                            <th>{{ t('FRM101A_15') }}</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -41,10 +41,10 @@
                             <td>
                                 <div style="display: flex; gap: 6px;">
                                     <button class="btn btn--outline" style="padding: 4px 10px; font-size: 11px;"
-                                            @click="editVariable(v)">{{ t('FRM101_15') }}
+                                            @click="editVariable(v)">{{ t('FRM101A_15') }}
                                     </button>
                                     <button class="btn btn--danger" style="padding: 4px 10px; font-size: 11px;"
-                                            @click="deleteVariable(v)">{{ t('FRM101_14') }}
+                                            @click="deleteVariable(v)">{{ t('FRM101A_14') }}
                                     </button>
                                 </div>
                             </td>
