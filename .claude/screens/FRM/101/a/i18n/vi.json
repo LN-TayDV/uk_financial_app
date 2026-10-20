@@ -26,7 +26,27 @@
         "FRM101_22": "Thành công",
         "FRM101_23": "Bắt buộc",
         "FRM101_24": "Không hợp lệ",
-        "FRM101_25": "Hành động"
+        "FRM101_25": "Hành động",
+        "FRM101_26": "Hệ thống",
+        "FRM101_27": "Tính toán",
+        "FRM101_28": "Người dùng",
+        "FRM101_29": "Đơn vị",
+        "FRM101_30": "Loại",
+        "FRM101_31": "Biểu thức nguồn",
+        "FRM101_32": "Thêm biến mới",
+        "FRM101_33": "Sửa biến",
+        "FRM101_34": "Xoá biến",
+        "FRM101_35": "Xác nhận xoá biến",
+        "FRM101_36": "không?",
+        "FRM101_37": "Bạn có chắc muốn xoá biến",
+        "FRM101_38": "Đã thêm biến",
+        "FRM101_39": "Đã sửa biến",
+        "FRM101_40": "Đã xoá biến",
+        "FRM101_41": "Trường bị khóa theo loại biến",
+        "FRM101_42": "Mã biến đã tồn tại",
+        "FRM101_43": "Biến hệ thống không thể xoá",
+        "FRM101_44": "Không có biến nào khớp",
+        "FRM101_45": "Biến số"
     },
     "enum": {}
 }

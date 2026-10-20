@@ -330,20 +330,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 19 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (19 items)
-- [x] §36A DTO Field column filled — All rows map to AccountSettingsDto or —
-- [x] §36A Use Case column filled — UC-ACC-101 on configurable items
-- [x] §4 SDL Pattern Decision (SDL-A rút gọn / T2) — §4.1
-- [x] §4 Zone Allocation (Z-CMD / Z-WORK) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.4
-- [x] State Machine present (≥3 states) — §9: 8 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 5 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 25 keys `ACC101_N` vi/en paired
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10 references domain/design.md §6.1 (19 items) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to AccountSettingsDto or — |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-101 on configurable items |
+| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.4 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 5 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `ACC101_N` vi/en paired |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
 
 ---
 

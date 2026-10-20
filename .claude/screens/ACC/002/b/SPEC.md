@@ -354,20 +354,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 17 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (17 items)
-- [x] §36A DTO Field column filled — All rows map to DTO or —
-- [x] §36A Use Case column filled — UC-ACC-002b
-- [x] §4 SDL Pattern Decision (SDL-G / T6) — §4.1
-- [x] §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.3
-- [x] State Machine present (≥3 states) — §9: 8 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 9 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 32 keys `ACC002B_N` vi/en paired
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10 references domain/design.md §6.1 (17 items) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-002b |
+| 4 | §4 SDL Pattern Decision (SDL-G / T6) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 9 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 32 keys `ACC002B_N` vi/en paired |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
 
 ---
 
@@ -391,46 +394,49 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 17 items, 
 
 ## §13 I18N keys
 
+> **Namespace:** SPEC và runtime dùng prefix `ACC002B_N` (screen ID = `ACC002B`).
+> Validator `.claude/skills/uk-design/scripts/validate_spec_structure.py` đọc prefix từ cấu trúc thư mục SPEC.
+>
+> **Parity:** vi/en = 32/32. Giá trị dưới đây lấy trực tiếp từ runtime `.claude/screens/prototype/src/views/acc/002/b/acc002b.vm.ts`.
+
 ```json
 {
-  "ACC002_1": "Nạp tiền",
-  "ACC002_2": "Tài khoản",
-  "ACC002_3": "Số tài khoản",
-  "ACC002_4": "Số tiền nạp",
-  "ACC002_5": "Phương thức thanh toán",
-  "ACC002_6": "Nội dung chuyển khoản",
-  "ACC002_7": "Thông tin chuyển khoản",
-  "ACC002_8": "Ngân hàng",
-  "ACC002_9": "Số tài khoản",
-  "ACC002_10": "Nội dung",
-  "ACC002_11": "Xác nhận nạp",
-  "ACC002_12": "Hủy",
-  "ACC002_13": "Số tiền phải lớn hơn 0",
-  "ACC002_14": "Số tiền vượt quá hạn mức",
-  "ACC002_15": "Vui lòng chọn phương thức",
-  "ACC002_16": "Nạp tiền thành công",
-  "ACC002_17": "Đã xảy ra lỗi khi nạp tiền",
-  "ACC002_18": "Đang xử lý...",
-  "ACC002_19": "Đóng",
-  "ACC002_20": "Số dư khả dụng",
-  "ACC002_21": "Nạp tối thiểu",
-  "ACC002_22": "Nạp tối đa",
-  "ACC002_23": "Đang xác thực...",
-  "ACC002_24": "Tài khoản nhận",
-  "ACC002_25": "Lưu ý",
-  "ACC002_26": "Vui lòng ghi đúng nội dung chuyển khoản để hệ thống tự động xử lý.",
-  "ACC002_27": "Copy",
-  "ACC002_28": "Số dư sau nạp",
-  "ACC002_29": "Mã giao dịch",
-  "ACC002_30": "Ngày giờ",
-  "ACC002_31": "Chuyển khoản ngân hàng",
-  "ACC002_32": "Thẻ"
+  "ACC002B_1": "Nạp tiền",
+  "ACC002B_2": "Tài khoản",
+  "ACC002B_3": "Số tài khoản",
+  "ACC002B_4": "Số tiền nạp",
+  "ACC002B_5": "Phương thức thanh toán",
+  "ACC002B_6": "Nội dung chuyển khoản",
+  "ACC002B_7": "Thông tin chuyển khoản",
+  "ACC002B_8": "Ngân hàng",
+  "ACC002B_9": "Số tài khoản",
+  "ACC002B_10": "Nội dung",
+  "ACC002B_11": "Xác nhận nạp",
+  "ACC002B_12": "Hủy",
+  "ACC002B_13": "Số tiền phải lớn hơn 0",
+  "ACC002B_14": "Số tiền vượt quá hạn mức",
+  "ACC002B_15": "Vui lòng chọn phương thức",
+  "ACC002B_16": "Nạp tiền thành công",
+  "ACC002B_17": "Đã xảy ra lỗi khi nạp tiền",
+  "ACC002B_18": "Đang xử lý...",
+  "ACC002B_19": "Đóng",
+  "ACC002B_20": "Số dư khả dụng",
+  "ACC002B_21": "Nạp tối thiểu",
+  "ACC002B_22": "Nạp tối đa",
+  "ACC002B_23": "Đang xác thực...",
+  "ACC002B_24": "Tài khoản nhận",
+  "ACC002B_25": "Lưu ý",
+  "ACC002B_26": "Vui lòng ghi đúng nội dung chuyển khoản để hệ thống tự động xử lý.",
+  "ACC002B_27": "Copy",
+  "ACC002B_28": "Số dư sau nạp",
+  "ACC002B_29": "Mã giao dịch",
+  "ACC002B_30": "Ngày giờ",
+  "ACC002B_31": "Chuyển khoản ngân hàng",
+  "ACC002B_32": "Thẻ"
 }
 ```
 
-**§13 total: 32 keys. Format: `ACC002_{N}`. vi/en parity: OK. Status: PASS.**
-
----
+**§13 total: 32 keys. Format: `ACC002B_N`. vi/en parity: OK (32/32). Status: PASS.**
 
 ## §14 Liên kết
 

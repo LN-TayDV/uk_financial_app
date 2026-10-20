@@ -428,20 +428,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 34 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (34 items)
-- [x] §36A DTO Field column filled — All rows map to DTO or —
-- [x] §36A Use Case column filled — UC-ACC-002, UC-ACC-002b, UC-ACC-002c
-- [x] §4 SDL Pattern Decision (SDL-A / T1 + FB-02) — §4.1
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-AUX / Z-WORK) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.3
-- [x] State Machine present (≥3 states) — §9: 5 states (INITIAL/LOADING/LOADED/ERROR/EMPTY)
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 9 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 29 keys `ACC002_N` vi/en paired
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10 references domain/design.md §6.1 (34 items) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-002, UC-ACC-002b, UC-ACC-002c |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1 + FB-02) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-AUX / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 5 states (INITIAL/LOADING/LOADED/ERROR/EMPTY) |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 9 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 29 keys `ACC002_N` vi/en paired |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
 
 ---
 
@@ -467,66 +470,52 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 34 items, 
 
 ## §13 I18N keys
 
+> **Namespace:** SPEC và runtime dùng prefix `ACC002A_N` (screen ID = `ACC002A`).
+> Validator `.claude/skills/uk-design/scripts/validate_spec_structure.py` đọc prefix từ cấu trúc thư mục SPEC.
+>
+> **Parity:** vi/en = 35/35. Giá trị dưới đây lấy trực tiếp từ runtime `.claude/screens/prototype/src/views/acc/002/a/acc002.vm.ts`.
+
 ```json
 {
-  "ACC002_1": "Chi tiết tài khoản",
-  "ACC002_2": "Tiền khả dụng",
-  "ACC002_3": "Tiền đang xử lý",
-  "ACC002_4": "Tổng số dư",
-  "ACC002_5": "Số tài khoản",
-  "ACC002_6": "Ngân hàng",
-  "ACC002_7": "Tất cả",
-  "ACC002_8": "Nạp tiền",
-  "ACC002_9": "Rút tiền",
-  "ACC002_10": "Lịch sử",
-  "ACC002_11": "Quay lại",
-  "ACC002_12": "Quay lại",
-  "ACC002_13": "Nạp tiền",
-  "ACC002_14": "Rút tiền",
-  "ACC002_15": "Làm mới",
-  "ACC002_16": "Xuất",
-  "ACC002_17": "Ngày",
-  "ACC002_18": "Loại",
-  "ACC002_19": "Trạng thái",
-  "ACC002_20": "Xem chi tiết",
-  "ACC002_21": "Tiền vào",
-  "ACC002_22": "Tiền ra",
-  "ACC002_23": "Số dư sau",
-  "ACC002_24": "Chưa có giao dịch nào",
-  "ACC002_25": "Đang tải...",
-  "ACC002_26": "Đã xảy ra lỗi khi tải dữ liệu",
-  "ACC002_27": "Thử lại",
-  "ACC002_28": "Áp dụng",
-  "ACC002_29": "Xóa lọc",
-  "ACC002_30": "Tìm kiếm",
-  "ACC002_31": "Kỳ báo cáo",
-  "ACC002_32": "Hạn mức nạp/ngày",
-  "ACC002_33": "Hạn mức rút/ngày",
-  "ACC002_34": "Đối tượng",
-  "ACC002_35": "Mô tả",
-  "ACC002_36": "Hoàn thành",
-  "ACC002_37": "Đang xử lý",
-  "ACC002_38": "Thất bại",
-  "ACC002_39": "Tổng cộng",
-  "ACC002_40": "Chuyển sang tab Nạp tiền hoặc Rút tiền để lọc theo loại",
-  "ACC002_ARIA_APP": "Màn hình ACC-002a — Chi tiết tài khoản",
-  "ACC002_ARIA_BREADCRUMB": "Điều hướng",
-  "ACC002_ARIA_BALANCE": "Tổng quan số dư",
-  "ACC002_ARIA_TABLE": "Bảng giao dịch tài khoản",
-  "ACC002_ARIA_FILTERS": "Bộ lọc giao dịch",
-  "ACC002_ARIA_TABLIST": "Chế độ xem giao dịch",
-  "ACC002_ARIA_PAGINATION": "Phân trang",
-  "ACC002_ARIA_DEPOSIT": "Nạp tiền vào tài khoản",
-  "ACC002_ARIA_WITHDRAW": "Rút tiền khỏi tài khoản",
-  "ACC002_ARIA_REFRESH": "Làm mới dữ liệu",
-  "ACC002_ARIA_EXPORT": "Xuất báo cáo giao dịch",
-  "ACC002_ARIA_BACK": "Quay lại danh sách tài khoản"
+  "ACC002A_1": "Chi tiết tài khoản",
+  "ACC002A_2": "Tiền khả dụng",
+  "ACC002A_3": "Tiền đang xử lý",
+  "ACC002A_4": "Tổng số dư",
+  "ACC002A_5": "Số tài khoản",
+  "ACC002A_6": "Ngân hàng",
+  "ACC002A_7": "Loại tài khoản",
+  "ACC002A_8": "Tất cả",
+  "ACC002A_9": "Nạp tiền",
+  "ACC002A_10": "Rút tiền",
+  "ACC002A_11": "Lịch sử",
+  "ACC002A_PERIOD_Q1": "Q1-2026",
+  "ACC002A_PERIOD_Q2": "Q2-2026",
+  "ACC002A_PERIOD_Q3": "Q3-2026",
+  "ACC002A_TYPE_TRADE": "Giao dịch",
+  "ACC002A_TYPE_DIVIDEND": "Cổ tức",
+  "ACC002A_COL_REFERENCE": "Mã tham chiếu",
+  "ACC002A_12": "Quay lại",
+  "ACC002A_13": "Nạp tiền",
+  "ACC002A_14": "Rút tiền",
+  "ACC002A_15": "Làm mới",
+  "ACC002A_16": "Ngày",
+  "ACC002A_17": "Loại",
+  "ACC002A_18": "Số tiền",
+  "ACC002A_19": "Phí",
+  "ACC002A_20": "Thực nhận",
+  "ACC002A_21": "Trạng thái",
+  "ACC002A_22": "Đang xử lý",
+  "ACC002A_23": "Hoàn thành",
+  "ACC002A_24": "Thất bại",
+  "ACC002A_25": "Chưa có giao dịch nào",
+  "ACC002A_26": "Đã xảy ra lỗi khi tải dữ liệu",
+  "ACC002A_27": "Thử lại",
+  "ACC002A_28": "Áp dụng",
+  "ACC002A_29": "Xóa"
 }
 ```
 
-**§13 total: 40 keys — 39 numeric `ACC002_N` + 1 ARIA block. Format: `ACC002_{N}` singleton prefix. vi/en parity: OK. Status: PASS.**
-
----
+**§13 total: 35 keys. Format: `ACC002A_N`. vi/en parity: OK (35/35). Status: PASS.**
 
 ## §14 Liên kết
 

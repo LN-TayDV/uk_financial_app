@@ -106,6 +106,74 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - Manual = user-entered · BCTC = from financial statements
 - Giá trị HT = current period value · Kỳ HT = current period
 
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| btnRefresh | Z-CMD | [SEC] | — | S | always |
+| btnAddVariable | Z-CMD | [PRI] | ✓ | S | LOADED |
+| searchInput | Z-SUB | [____] | — | M | always |
+| filterLoai | Z-SUB | [▼] | — | S | always |
+| filterNguon | Z-SUB | [▼] | — | S | always |
+| variableGrid | Z-WORK | grid | ✓ | XL | LOADED |
+| colMaBienSo | Z-WORK | grid-col | — | M | LOADED |
+| colTenBienSo | Z-WORK | grid-col | — | L | LOADED |
+| colLoaiBienSo | Z-WORK | grid-col badge | — | S | LOADED |
+| colNguonDuLieu | Z-WORK | grid-col | — | M | LOADED |
+| colDonVi | Z-WORK | grid-col | — | S | LOADED |
+| colMaChiTieuBCTC | Z-WORK | grid-col | — | S | LOADED |
+| colCongThucNguon | Z-WORK | grid-col | — | M | LOADED |
+| btnEdit | Z-WORK | [SEC] | ✓ | S | LOADED |
+| btnDelete | Z-WORK | [SEC] | ✓ | S | LOADED |
+| variableForm | Z-WORK | form | ✓ | XL | ADDING / EDITING |
+| frmMaBienSo | Z-WORK | [____] | ✓ | M | ADDING (read-only khi EDITING) |
+| frmTenBienSo | Z-WORK | [____] | ✓ | L | không khoá theo invariant |
+| frmLoaiBienSo | Z-WORK | [▼] | ✓ | S | SYSTEM/CALCULATED bị khoá |
+| frmNguonDuLieu | Z-WORK | [▼] | ✓ | S | SYSTEM/CALCULATED bị khoá |
+| frmDonVi | Z-WORK | [▼] | ✓ | S | CALCULATED bị khoá |
+| frmMaChiTieuBCTC | Z-WORK | [____] | — | S | CALCULATED bị khoá |
+| frmCongThucNguon | Z-WORK | [____] | — | L | chỉ CALCULATED mở |
+| frmMoTa | Z-WORK | [____] | — | L | CALCULATED bị khoá |
+| btnSave | Z-WORK | [PRI] | ✓ | S | ADDING / EDITING |
+| btnCancel | Z-WORK | [SEC] | ✓ | S | ADDING / EDITING |
+| deleteConfirmPanel | Z-WORK | panel | ✓ | M | DELETE_CONFIRMING |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| btnRefresh | click | reload | ALGO-FRM101-001 (list-variables) | LOADING → LOADED | FRM101_18 |
+| btnAddVariable | click | open form | — | ADDING | FRM101_32 |
+| searchInput | input | filter | ALGO-FRM101-001 | LOADED (filtered) | FRM101_19 |
+| filterLoai | change | filter | ALGO-FRM101-001 | LOADED (filtered) | FRM101_30 |
+| filterNguon | change | filter | ALGO-FRM101-001 | LOADED (filtered) | FRM101_6 |
+| btnEdit | click | open form | ALGO-FRM101-002 (get-variable) | EDITING | FRM101_33 |
+| btnDelete | click | confirm | — | DELETE_CONFIRMING | FRM101_35 |
+| btnSave | click | POST/PUT /variables | ALGO-FRM101-003 (save-variable) | SAVING → SAVED | FRM101_38 / FRM101_39 |
+| btnCancel | click | close form | — | LOADED | FRM101_13 |
+| deleteConfirm | click | DELETE /variables/{code} | ALGO-FRM101-004 (delete-variable) | DELETING → LOADED | FRM101_40 |
+| deleteConfirmPanel cancel | click | dismiss | — | LOADED | FRM101_13 |
+
+### 4.6 Exceptions
+
+| Tình huống | Xử lý | Trạng thái |
+|---|---|---|
+| Mã biến trùng | Báo lỗi, không tạo bản ghi mới | ADDING |
+| Mã biến không hợp lệ (ký tự đặc biệt) | Báo lỗi định dạng | ADDING |
+| Sửa field bị khoá theo loại biến | Bỏ qua field khoá, giữ nguyên giá trị cũ | SAVED |
+| Xoá biến SYSTEM | Báo lỗi — biến hệ thống không thể xoá | DELETE_CONFIRMING |
+| Xoá biến đang được dùng bởi công thức ACTIVE | Báo lỗi phụ thuộc (GOV-001) | DELETE_CONFIRMING |
+| Danh sách rỗng sau khi lọc | Hiển thị "không có biến nào khớp" | EMPTY |
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Variable Grid | ALGO-FRM101-001 | `VariableCatalogDTO.variables[]` |
+| Add/Edit Form | ALGO-FRM101-003 | `VariableDTO` |
+| Delete Confirmation | ALGO-FRM101-004 | — |
+| Filter Bar | ALGO-FRM101-001 | `VariableQuery.loaiBienSo/nguonDuLieu/q` |
+
 ---
 
 ## §5 Trường & control
@@ -355,22 +423,22 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 35 rows
-- [x] §36A DTO Field column filled — All rows map to VariableDTO / VariableCatalogDTO / commands
-- [x] §36A Use Case column filled — UC-FRM-101…104
-- [x] §4 SDL Pattern Decision (SDL-A / T1) — §4
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.3
-- [x] State Machine present (≥3 states) — §9: 9 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 5 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 36 keys `FRM101_N`
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
-
----
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 35 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to VariableDTO / VariableCatalogDTO / commands |
+| 3 | §36A Use Case column filled | PASS | UC-FRM-101…104 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 5 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 45 keys `FRM101_N` |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
 
 ## §12 Damodaran BC Mapping
 
@@ -388,38 +456,57 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 35 items, 
 
 ```json
 {
-  "FRM101A_1": "FRM-101 — Quản lý Biến số Hệ thống",
-  "FRM101A_2": "Quản lý Biến số Hệ thống",
-  "FRM101A_3": "Mã biến",
-  "FRM101A_4": "Tên hiển thị",
-  "FRM101A_5": "Kiểu",
-  "FRM101A_6": "Nguồn",
-  "FRM101A_7": "Chỉ tiêu BCTC",
-  "FRM101A_8": "Mô tả",
-  "FRM101A_9": "Đang tải...",
-  "FRM101A_10": "Đã xảy ra lỗi",
-  "FRM101A_11": "Không có dữ liệu",
-  "FRM101A_12": "Lưu",
-  "FRM101A_13": "Hủy",
-  "FRM101A_14": "Xóa",
-  "FRM101A_15": "Sửa",
-  "FRM101A_16": "Thêm",
-  "FRM101A_17": "Xuất Excel",
-  "FRM101A_18": "Làm mới",
-  "FRM101A_19": "Tìm kiếm",
-  "FRM101A_20": "Lọc",
-  "FRM101A_21": "Xác nhận",
-  "FRM101A_22": "Thành công",
-  "FRM101A_23": "Bắt buộc",
-  "FRM101A_24": "Không hợp lệ",
-  "FRM101A_25": "Hành động"
+  "FRM101_1": "FRM-101 — Quản lý Biến số Hệ thống",
+  "FRM101_2": "Quản lý Biến số Hệ thống",
+  "FRM101_3": "Mã biến",
+  "FRM101_4": "Tên hiển thị",
+  "FRM101_5": "Kiểu",
+  "FRM101_6": "Nguồn",
+  "FRM101_7": "Chỉ tiêu BCTC",
+  "FRM101_8": "Mô tả",
+  "FRM101_9": "Đang tải...",
+  "FRM101_10": "Đã xảy ra lỗi",
+  "FRM101_11": "Không có dữ liệu",
+  "FRM101_12": "Lưu",
+  "FRM101_13": "Hủy",
+  "FRM101_14": "Xóa",
+  "FRM101_15": "Sửa",
+  "FRM101_16": "Thêm",
+  "FRM101_17": "Xuất Excel",
+  "FRM101_18": "Làm mới",
+  "FRM101_19": "Tìm kiếm",
+  "FRM101_20": "Lọc",
+  "FRM101_21": "Xác nhận",
+  "FRM101_22": "Thành công",
+  "FRM101_23": "Bắt buộc",
+  "FRM101_24": "Không hợp lệ",
+  "FRM101_25": "Hành động",
+  "FRM101_26": "Hệ thống",
+  "FRM101_27": "Tính toán",
+  "FRM101_28": "Người dùng",
+  "FRM101_29": "Đơn vị",
+  "FRM101_30": "Loại",
+  "FRM101_31": "Biểu thức nguồn",
+  "FRM101_32": "Thêm biến mới",
+  "FRM101_33": "Sửa biến",
+  "FRM101_34": "Xoá biến",
+  "FRM101_35": "Xác nhận xoá biến",
+  "FRM101_36": "không?",
+  "FRM101_37": "Bạn có chắc muốn xoá biến",
+  "FRM101_38": "Đã thêm biến",
+  "FRM101_39": "Đã sửa biến",
+  "FRM101_40": "Đã xoá biến",
+  "FRM101_41": "Trường bị khóa theo loại biến",
+  "FRM101_42": "Mã biến đã tồn tại",
+  "FRM101_43": "Biến hệ thống không thể xoá",
+  "FRM101_44": "Không có biến nào khớp",
+  "FRM101_45": "Biến số"
 }
 ```
 
-**§13 total: 25 keys. Format: `FRM101A_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 45 keys. Format: `FRM101_{N}`. vi/en parity: OK. Status: PASS.**
 
----
-
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`keys.*`). SPEC §13 dùng keys numeric `FRM101_{N}` (singleton prefix rule). Nội dung registry đã đồng bộ với ViewModel; migration sang registry numeric sẽ thực hiện cùng bước step-5 (code).
 ## §14 Liên kết
 
 - **Parent**: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)

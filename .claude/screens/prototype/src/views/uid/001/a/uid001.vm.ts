@@ -243,10 +243,22 @@ export const certifiedCount = computed(() => (identity.value.certStatus === 'CER
 // ============================================================
 export const loading = ref(false)
 
+/**
+ * Registry of KPI codes the explain panel can resolve.
+ * Deterministic on purpose: a code outside this set resolves to NOT_FOUND.
+ * (The previous implementation used Math.random() < 0.1, which made the
+ * screen state non-deterministic and the unit test flaky.)
+ */
+export const knownKpiCodes = ['ROE', 'ROA', 'EPS', 'NPM', 'EBITDA_MARGIN', 'DE', 'WACC'] as const
+
+/** Last request issued by openPanel() — kept across closePanel() so retry() re-resolves the same KPI. */
+export const lastRequest = ref<{kpi: string; period: string; scen: Scenario} | null>(null)
+
 export function openPanel(kpi: string, period: string, scen: Scenario) {
     kpiCode.value = kpi
     periodId.value = period
     scenario.value = scen
+    lastRequest.value = {kpi, period, scen}
     screenState.value = 'LOADING'
     loading.value = true
     isOpen.value = true
@@ -256,8 +268,8 @@ export async function loadExplain() {
     screenState.value = 'LOADING'
     loading.value = true
     await new Promise(r => setTimeout(r, 600))
-    const notFound = Math.random() < 0.1 // 10% chance for demo
-    if (notFound) {
+    const code = lastRequest.value?.kpi ?? kpiCode.value
+    if (!code || !(knownKpiCodes as readonly string[]).includes(code)) {
         screenState.value = 'NOT_FOUND'
         errorMessage.value = t('UID001_KPI_NOT_FOUND')
         loading.value = false

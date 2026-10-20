@@ -82,6 +82,19 @@ describe('UID001a VM — KPI Explain Panel', () => {
         expect(vm.screenState.value).toBe('LOADED')
     })
 
+    it('loadExplain resolves NOT_FOUND for an unknown KPI code (deterministic)', async () => {
+        vm.openPanel('UNKNOWN_KPI', 'Q2-2026', 'Actual')
+        await vm.loadExplain()
+        expect(vm.screenState.value).toBe('NOT_FOUND')
+        expect(vm.errorMessage.value).toBe(vm.t('UID001_KPI_NOT_FOUND'))
+    })
+
+    it('loadExplain resolves LOADED for a known KPI code', async () => {
+        vm.openPanel('ROE', 'Q2-2026', 'Actual')
+        await vm.loadExplain()
+        expect(vm.screenState.value).toBe('LOADED')
+    })
+
     it('getCertBadgeClass returns CSS class', () => {
         expect(vm.getCertBadgeClass('CERTIFIED')).toBe('cert-badge--certified')
         expect(vm.getCertBadgeClass('UNCERTIFIED')).toBe('cert-badge--uncertified')

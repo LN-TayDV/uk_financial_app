@@ -121,6 +121,65 @@ FULL SCREEN (SDL-A / T2 / D2 — Form density)
 - Checklist items: ✅ OK · ⏳ Warning · 🔴 Blocker (cannot certify)
 - Wizard: Step indicator (1→2→3), back/next navigation, confirm modal at Step 3
 
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| tabSingle | Z-CMD | tab | ✓ | S | always |
+| tabWizard | Z-CMD | tab | ✓ | S | always |
+| btnExportReport | Z-CMD | [SEC] | ✓ | S | LOADED |
+| periodChipGroup | Z-SUB | chip-group | ✓ | XL | LOADED |
+| periodChip | Z-SUB | chip | ✓ | S | LOADED |
+| readinessCard | Z-SUB | card | ✓ | XL | single mode |
+| readinessItem | Z-SUB | list-item | ✓ | L | single mode |
+| readinessLink | Z-SUB | link | — | S | item.relatedScreen ≠ null |
+| certPanel | Z-WORK | card | ✓ | XL | LOADED |
+| certStatusBadge | Z-WORK | badge | ✓ | S | LOADED |
+| certRow | Z-WORK | display-row | ✓ | M | LOADED |
+| paramHashRow | Z-WORK | display-row | ✓ | M | CERTIFIED |
+| btnCertify | Z-WORK | [PRI] | ✓ | S | canCertify |
+| btnReopen | Z-WORK | [SEC] | ✓ | S | period certified |
+| wizardStepper | Z-WORK | stepper | ✓ | M | wizard mode |
+| wizardRangePicker | Z-WORK | range | ✓ | M | WIZARD_STEP1 |
+| wizardConfirmModal | Z-WORK | modal | ✓ | M | WIZARD_STEP3 |
+| toastMessage | Z-AUX | toast | — | M | toast ≠ null |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| tabSingle | click | setMode | — | LOADED | GOV001_2 |
+| tabWizard | click | setMode | — | WIZARD_STEP1 | GOV001_3 |
+| btnExportReport | click | export | — | LOADED | GOV001_7 |
+| periodChip | click | selectPeriod | — | LOADING → LOADED | GOV001_11 |
+| readinessLink | click | navigate | — | → màn hình liên quan | GOV001_10 |
+| btnCertify | click | POST /certifications | certifyPeriod (BR-GOV-001) | CERTIFYING → CERTIFIED | GOV001_20 |
+| btnReopen | click | POST /certifications/:id/reopen | reopenPeriod | REOPENING → LOADED | GOV001_21 |
+| wizardRangePicker | change | setWizardRange | validateRange | WIZARD_STEP1 | GOV001_23 |
+| wizardStepper | click | setWizardStep | — | WIZARD_STEPn | GOV001_3 |
+| wizardConfirmModal | confirm | POST /certifications/batch | certifyRange | CERTIFYING → CERTIFIED | GOV001_22 |
+
+### 4.6 Exceptions
+
+| Tình huống | Xử lý | Trạng thái |
+|---|---|---|
+| Readiness có BLOCKER | Chặn chốt, hiện badge blocker, nút [Chốt kỳ] disabled | BLOCKED |
+| Dải kỳ `fromPeriod` ≥ `toPeriod` | Báo lỗi thứ tự kỳ, không gọi API | WIZARD_STEP1 |
+| Chốt kỳ đã CERT | Từ chối, giữ nguyên certification hiện tại | LOADED |
+| Mở lại kỳ chưa CERT | Từ chối, không đổi trạng thái | LOADED |
+| paramHash đã khoá sau khi chốt | Mọi thay đổi tham số sau chốt → bắt buộc mở lại kỳ | LOADED |
+| API lỗi | Toast lỗi + nút [Thử lại] | ERROR |
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Period Chip Group | ALGO-GOV001-001 (list-periods) | `PeriodChip[]` |
+| Readiness Card | ALGO-GOV001-002 (get-readiness-checklist) | `ReadinessItemDTO[]` |
+| Cert Panel | ALGO-GOV001-003 (get-certification) | `CertificationPanelDTO` |
+| Certify | ALGO-GOV001-004 (certify-period) | `CertificationDTO` |
+| Reopen | ALGO-GOV001-005 (reopen-period) | `CertificationDTO` |
+
 ---
 
 ## §5 Trường & control
@@ -354,21 +413,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 28 items, 
 ---
 
 ## §11 §36B Canonical Checklist
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 20 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-GOV-001…004 |
+| 4 | §4 SDL Pattern Decision (SDL-A rút gọn / T2 + wizard S9) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 8 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 25 keys `GOV001_N` |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 20 rows
-- [x] §36A DTO Field column filled — All rows map to DTO or —
-- [x] §36A Use Case column filled — UC-GOV-001…004
-- [x] §4 SDL Pattern Decision (SDL-A rút gọn / T2 + wizard S9) — §4
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7
-- [x] State Machine present (≥3 states) — §9: 8 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 8 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 25 keys `GOV001_N`
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
 
 ---
 
@@ -395,54 +456,38 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 28 items, 
 
 ```json
 {
-  "GOV001_1": "Chốt số kỳ báo cáo",
+  "GOV001_1": "Chốt kỳ báo cáo",
   "GOV001_2": "Chốt một kỳ",
   "GOV001_3": "Wizard dải kỳ",
-  "GOV001_4": "Đã chốt {period}",
-  "GOV001_5": "Chưa chốt",
-  "GOV001_6": "Mở lại",
-  "GOV001_7": "Chốt kỳ",
-  "GOV001_8": "Mở lại kỳ",
-  "GOV001_9": "Export báo cáo",
-  "GOV001_10": "Readiness Checklist (VAS compliance)",
-  "GOV001_11": "# Giao dịch",
-  "GOV001_12": "# Điều chỉnh",
-  "GOV001_13": "Cập nhật lần cuối",
-  "GOV001_14": "Chọn kỳ",
-  "GOV001_15": "Xác nhận",
-  "GOV001_16": "Kết quả",
-  "GOV001_17": "Mở lại kỳ báo cáo",
-  "GOV001_18": "Lý do mở lại",
-  "GOV001_25": "Đã chốt kỳ thành công",
-  "GOV001_26": "Đã mở lại kỳ thành công",
-  "GOV001_27": "Đang tải",
-  "GOV001_28": "Đang xử lý",
-  "GOV001_30": "CERT",
-  "GOV001_31": "Trạng thái",
-  "GOV001_32": "Hành động",
-  "GOV001_LOADING": "Đang tải...",
-  "GOV001_ERROR": "Đã xảy ra lỗi",
-  "GOV001_NO_DATA": "Không có dữ liệu",
-  "GOV001_SAVE": "Lưu",
-  "GOV001_CANCEL": "Hủy",
-  "GOV001_DELETE": "Xóa",
-  "GOV001_EDIT": "Sửa",
-  "GOV001_ADD": "Thêm",
-  "GOV001_EXPORT": "Xuất Excel",
-  "GOV001_REFRESH": "Làm mới",
-  "GOV001_SEARCH": "Tìm kiếm",
-  "GOV001_FILTER": "Lọc",
-  "GOV001_CONFIRM": "Xác nhận",
-  "GOV001_SUCCESS": "Thành công",
-  "GOV001_REQUIRED": "Bắt buộc",
-  "GOV001_INVALID": "Không hợp lệ"
+  "GOV001_4": "Chốt kỳ",
+  "GOV001_5": "Mở lại kỳ",
+  "GOV001_6": "Mở lại kỳ",
+  "GOV001_7": "Xuất báo cáo",
+  "GOV001_8": "Xuất wizard",
+  "GOV001_9": "Chốt dải",
+  "GOV001_10": "Mở lại dải",
+  "GOV001_11": "Kỳ",
+  "GOV001_12": "Đang tải...",
+  "GOV001_13": "Không có dữ liệu",
+  "GOV001_14": "Đã chốt",
+  "GOV001_15": "Đã mở lại",
+  "GOV001_16": "Có blocker",
+  "GOV001_17": "Tất cả OK",
+  "GOV001_18": "Đang tải...",
+  "GOV001_19": "Có blocker — không thể chốt",
+  "GOV001_20": "Đã chốt kỳ {period} lúc {time} bởi {user}",
+  "GOV001_21": "Đã mở lại kỳ {period}",
+  "GOV001_22": "Có blocker trong dải kỳ — không thể chốt dải",
+  "GOV001_23": "Kỳ từ phải trước kỳ đến",
+  "GOV001_24": "Không thể chốt/mở lại kỳ",
+  "GOV001_25": "Thử lại",
+  "GOV001_26": "Đóng"
 }
 ```
 
-**§13 total: 41 keys. Format: `GOV001_{N}` plus semantic `GOV001_*` keys. vi/en parity: OK. Status: PASS.**
+**§13 total: 26 keys. Format: `GOV001_{N}`. vi/en parity: OK. Status: PASS.**
 
----
-
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của GOV-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`keys.*`). SPEC §13 dùng keys numeric `GOV001_{N}` (singleton prefix rule). Nội dung registry đã đồng bộ với ViewModel; migration sang registry numeric sẽ thực hiện cùng bước step-5 (code).
 ## §14 Liên kết
 
 - **Parent**: -- (entry point)

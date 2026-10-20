@@ -31,9 +31,20 @@ export const i18n = {
         'ORD001_22': 'Đã ghi nhận',
         'ORD001_23': 'Cần theo dõi',
         'ORD001_50': 'Xuất',
-        'ORD001_51': 'Thao tác hàng loạt',
         'ORD001_52': 'Đóng',
         'ORD001_53': 'Hủy lệnh',
+        'ORD001_54': 'Đang tải danh sách lệnh...',
+        'ORD001_55': 'Chưa có lệnh nào',
+        'ORD001_56': 'Không có lệnh khớp bộ lọc',
+        'ORD001_57': 'Đã xảy ra lỗi khi tải lệnh',
+        'ORD001_58': 'Thử lại',
+        'ORD001_59': 'Danh sách lệnh',
+        'ORD001_60': 'Chi tiết lệnh',
+        'ORD001_61': 'Lọc trạng thái',
+        'ORD001_62': 'Tìm theo mã lệnh hoặc mã chứng khoán',
+        'ORD001_63': 'Đã hủy lệnh',
+        'ORD001_64': 'Chỉ lệnh đang chờ mới được hủy',
+        'ORD001_65': 'Đã xuất danh sách lệnh',
     },
     en: {
         'ORD001_1': 'Order List',
@@ -60,9 +71,20 @@ export const i18n = {
         'ORD001_22': 'Recorded',
         'ORD001_23': 'Needs Attention',
         'ORD001_50': 'Export',
-        'ORD001_51': 'Bulk Action',
         'ORD001_52': 'Close',
         'ORD001_53': 'Cancel Order',
+        'ORD001_54': 'Loading orders...',
+        'ORD001_55': 'No orders yet',
+        'ORD001_56': 'No orders match the filter',
+        'ORD001_57': 'An error occurred while loading orders',
+        'ORD001_58': 'Retry',
+        'ORD001_59': 'Order list',
+        'ORD001_60': 'Order detail',
+        'ORD001_61': 'Filter by status',
+        'ORD001_62': 'Search by order ID or ticker',
+        'ORD001_63': 'Order cancelled',
+        'ORD001_64': 'Only pending orders can be cancelled',
+        'ORD001_65': 'Order list exported',
     }
 }
 
@@ -80,8 +102,16 @@ export function setLang(lang: 'vi' | 'en') {
 // ============================================================
 // LAYER 2: STATE
 // ============================================================
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'EMPTY' | 'ERROR'
+
+export const screenState = ref<ScreenState>('INITIAL')
+export const errorMessage = ref('')
 export const loading = ref(false)
 export const statusFilter = ref('')
+export const searchInput = ref('')
+
+/** Test hook — forces the next loadOrders() to fail with the ERROR state. */
+export const mockFailure = ref(false)
 
 export const kpis = computed(() => {
     const isEn = currentLang.value === 'en'
@@ -205,6 +235,103 @@ export function getStatusClass(status: string): string {
     return 'pill-gray'
 }
 
+/**
+ * Danh sách lệnh đã lọc — nguồn sự thật duy nhất cho bảng.
+ * `statusFilter` dùng giá trị enum domain (PENDING/FILLED/CANCELLED).
+ */
+export const filteredOrders = computed<OrderRecord[]>(() => {
+    const status = statusFilter.value.trim().toUpperCase()
+    const keyword = searchInput.value.trim().toLowerCase()
+    return orders.value.filter((o) => {
+        const statusOk = !status || o.status.toUpperCase() === status
+        const keywordOk = !keyword ||
+            o.id.toLowerCase().includes(keyword) ||
+            o.ticker.toLowerCase().includes(keyword)
+        return statusOk && keywordOk
+    })
+})
+
+/** Tải danh sách lệnh — mô phỏng latency + nhánh lỗi. */
+export async function loadOrders(): Promise<void> {
+    screenState.value = 'LOADING'
+    loading.value = true
+    errorMessage.value = ''
+    await new Promise((r) => setTimeout(r, 300))
+
+    if (mockFailure.value) {
+        loading.value = false
+        screenState.value = 'ERROR'
+        errorMessage.value = t('ORD001_57')
+        return
+    }
+
+    loading.value = false
+    screenState.value = filteredOrders.value.length === 0 ? 'EMPTY' : 'LOADED'
+}
+
+export function retryLoad(): void {
+    void loadOrders()
+}
+
+/** Đặt lại bộ lọc (dùng cho empty state "Không có lệnh khớp bộ lọc"). */
+export function clearFilters(): void {
+    statusFilter.value = ''
+    searchInput.value = ''
+    void loadOrders()
+}
+
+/**
+ * Hủy lệnh — chỉ lệnh PENDING mới được hủy (BR-ORD-20, UC-ORD-004).
+ * Trả về thông điệp để caller hiển thị toast.
+ */
+export function cancelOrder(orderId: string): {ok: boolean; message: string} {
+    const target = orders.value.find((o) => o.id === orderId)
+    if (!target) return {ok: false, message: t('ORD001_57')}
+    if (target.status !== 'PENDING') return {ok: false, message: t('ORD001_64')}
+    target.status = 'CANCELLED'
+    target.filledPrice = null
+    target.value = null
+    return {ok: true, message: t('ORD001_63')}
+}
+
+/** Xuất danh sách lệnh (đang lọc) ra CSV — file thật được tải xuống. */
+export function exportCsv(): void {
+    const header = [
+        t('ORD001_9'),
+        t('ORD001_10'),
+        t('ORD001_11'),
+        t('ORD001_12'),
+        t('ORD001_13'),
+        t('ORD001_14'),
+        t('ORD001_15'),
+        t('ORD001_16'),
+        t('ORD001_17'),
+    ]
+    const rows = filteredOrders.value.map((o) => [
+        o.id,
+        o.date,
+        o.ticker,
+        displayType(o.type),
+        o.quantity,
+        o.price,
+        o.filledPrice ?? '',
+        o.value ?? '',
+        displayStatus(o.status),
+    ])
+    const csv = [header, ...rows]
+        .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+        .join('\n')
+    const blob = new Blob([`﻿${csv}`], {type: 'text/csv;charset=utf-8;'})
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `orders-${new Date().toISOString().slice(0, 10)}.csv`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+}
+
 export function displayType(type: string): string {
     if (type === 'BUY') return currentLang.value === 'en' ? 'Buy' : 'Mua'
     if (type === 'SELL') return currentLang.value === 'en' ? 'Sell' : 'Bán'
@@ -219,7 +346,8 @@ export function displayStatus(status: string): string {
 }
 
 export function viewDetail(router: any, row: OrderRecord) {
-    router.push({name: 'ORD002A', query: {id: row.id}})
+    // Context contract ORD-002A: `orderId` là param canonical (SPEC §3.2)
+    router.push({name: 'ORD002A', query: {orderId: row.id}})
 }
 
 export function openNewOrder(router: any) {

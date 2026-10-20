@@ -108,6 +108,67 @@ FULL SCREEN (SDL-A / D2 — Form density)
 - [Chạy tất cả UC] → POST /formulas/{id}/evaluate-batch
 - Restore UC-FRM-102 = test case DTO (FRM-102 domain)
 
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| navBackBtn | Z-CMD | [NAV] | ✓ | S | always |
+| formulaSelector | Z-CMD | [▼] | ✓ | M | LOADED |
+| btnRunAll | Z-CMD | [PRI] | ✓ | S | LOADED |
+| btnExport | Z-CMD | [SEC] | — | S | LOADED |
+| summaryBar | Z-SUB | badge-row | — | M | LOADED |
+| testCaseGrid | Z-SUB | grid | ✓ | XL | LOADED |
+| colFormulaCode | Z-SUB | grid-col | — | S | LOADED |
+| colFormulaName | Z-SUB | grid-col | — | M | LOADED |
+| colExpected | Z-SUB | grid-col | — | S | LOADED |
+| colTolerance | Z-SUB | grid-col | — | S | LOADED |
+| colResult | Z-SUB | grid-col | — | S | LOADED |
+| colStatus | Z-SUB | grid-col badge | — | S | LOADED |
+| btnRun | Z-SUB | [SEC] | ✓ | S | LOADED |
+| btnAddTestCase | Z-SUB | [SEC] | ✓ | S | LOADED |
+| btnDeleteTestCase | Z-SUB | [SEC] | ✓ | S | LOADED |
+| inputValueEditor | Z-WORK | form | ✓ | XL | LOADED |
+| inputSource | Z-WORK | [▼] | — | M | LOADED |
+| expectedValue | Z-WORK | [____] | ✓ | S | LOADED |
+| toleranceValue | Z-WORK | [____] | — | S | LOADED |
+| resultPanel | Z-WORK | display | — | XL | sau khi chạy |
+| lineageLog | Z-WORK | log | — | XL | sau khi chạy |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| navBackBtn | click | navigate | — | → FRM-002 (`formulaId`) | FRM102_37 |
+| formulaSelector | change | load | ALGO-FRM102-001 (get-formula-detail) | LOADING → LOADED | FRM102_39 |
+| btnRun | click | POST /formulas/{id}/evaluate | ALGO-FRM102-001 (calculateFormula) | RUNNING → LOADED | FRM102_24 / FRM102_26 |
+| btnRunAll | click | POST /formulas/{id}/evaluate-batch | ALGO-FRM102-002 (run-formula-batch) | RUN_ALL → LOADED | FRM102_25 |
+| btnAddTestCase | click | add | ALGO-FRM102-003 (create-test-case) | LOADED | FRM102_42 |
+| btnDeleteTestCase | click | remove | — | LOADED | FRM102_12 |
+| expectedValue | input | bind | — | LOADED | FRM102_41 |
+| toleranceValue | input | bind | — | LOADED | FRM102_30 |
+| inputValueEditor | input | bind | — | LOADED | FRM102_31 |
+
+### 4.6 Exceptions
+
+| Tình huống | Xử lý | Trạng thái |
+|---|---|---|
+| Không có `formulaId` trong query | Banner "chưa chọn công thức", không seed test case | EMPTY |
+| `formulaId` không tồn tại trong catalog | Banner lỗi, danh sách test case rỗng | EMPTY |
+| Biến đầu vào thiếu khi chạy | Test case ERROR + thông báo giải thích được (không có số) | LOADED |
+| Chia cho 0 | Test case ERROR + thông báo "chia cho 0" | LOADED |
+| Kết quả lệch kỳ vọng quá dung sai | Test case FAIL, hiển thị giá trị thực tế | LOADED |
+| Kỳ vọng không phải số | Chặn thêm test case, báo lỗi | LOADED |
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Formula Selector | ALGO-FRM001-002 (get-formula-detail) | `FormulaDTO` |
+| Test Cases Grid | ALGO-FRM102-001 | `TestCaseDTO[]` |
+| Run Button | ALGO-FRM102-001 (calculateFormula) | `CalculationResponse.result/inputs` |
+| Run All | ALGO-FRM102-002 (run-formula-batch) | `CalculationResponse[]` |
+| Lineage Log | ALGO-FRM102-001 | `CalculationResponse.inputs[]` |
+
 ---
 
 ## §5 Trường & control
@@ -325,22 +386,22 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 25 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 29 rows
-- [x] §36A DTO Field column filled — All rows map to TestCaseDTO / commands
-- [x] §36A Use Case column filled — UC-FRM-102…104
-- [x] §4 SDL Pattern Decision (SDL-A / T1) — §4
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.3
-- [x] State Machine present (≥3 states) — §9: 8 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 6 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 30 keys `FRM102_N`
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
-
----
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 29 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to TestCaseDTO / commands |
+| 3 | §36A Use Case column filled | PASS | UC-FRM-102…104 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 6 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 45 keys `FRM102_N` |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
 
 ## §12 Damodaran BC Mapping
 
@@ -365,36 +426,57 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 25 items, 
 
 ```json
 {
-  "FRM102A_1": "FRM-102 — Môi trường Kiểm thử Công thức",
-  "FRM102A_2": "Môi trường Kiểm thử Công thức",
-  "FRM102A_3": "Công thức",
-  "FRM102A_4": "Kỳ vọng",
-  "FRM102A_5": "PASS/FAIL",
-  "FRM102A_6": "Kết quả",
-  "FRM102A_7": "Đang tải...",
-  "FRM102A_8": "Đã xảy ra lỗi",
-  "FRM102A_9": "Không có dữ liệu",
-  "FRM102A_10": "Lưu",
-  "FRM102A_11": "Hủy",
-  "FRM102A_12": "Xóa",
-  "FRM102A_13": "Sửa",
-  "FRM102A_14": "Thêm",
-  "FRM102A_15": "Xuất Excel",
-  "FRM102A_16": "Làm mới",
-  "FRM102A_17": "Tìm kiếm",
-  "FRM102A_18": "Lọc",
-  "FRM102A_19": "Xác nhận",
-  "FRM102A_20": "Thành công",
-  "FRM102A_21": "Bắt buộc",
-  "FRM102A_22": "Không hợp lệ",
-  "FRM102A_23": "Hành động"
+  "FRM102_1": "FRM-102 — Môi trường Kiểm thử Công thức",
+  "FRM102_2": "Môi trường Kiểm thử Công thức",
+  "FRM102_3": "Công thức",
+  "FRM102_4": "Kỳ vọng",
+  "FRM102_5": "PASS/FAIL",
+  "FRM102_6": "Kết quả",
+  "FRM102_7": "Đang tải...",
+  "FRM102_8": "Đã xảy ra lỗi",
+  "FRM102_9": "Không có dữ liệu",
+  "FRM102_10": "Lưu",
+  "FRM102_11": "Hủy",
+  "FRM102_12": "Xóa",
+  "FRM102_13": "Sửa",
+  "FRM102_14": "Thêm",
+  "FRM102_15": "Xuất Excel",
+  "FRM102_16": "Làm mới",
+  "FRM102_17": "Tìm kiếm",
+  "FRM102_18": "Lọc",
+  "FRM102_19": "Xác nhận",
+  "FRM102_20": "Thành công",
+  "FRM102_21": "Bắt buộc",
+  "FRM102_22": "Không hợp lệ",
+  "FRM102_23": "Hành động",
+  "FRM102_24": "Chạy",
+  "FRM102_25": "Chạy tất cả",
+  "FRM102_26": "Đang chạy...",
+  "FRM102_27": "Chưa chạy",
+  "FRM102_28": "Đạt",
+  "FRM102_29": "Không đạt",
+  "FRM102_30": "Dung sai",
+  "FRM102_31": "Biến đầu vào",
+  "FRM102_32": "Tổng số",
+  "FRM102_33": "Số đạt",
+  "FRM102_34": "Số không đạt",
+  "FRM102_35": "Chưa có công thức nào được chọn.",
+  "FRM102_36": "Lỗi khi chạy công thức",
+  "FRM102_37": "Quay lại",
+  "FRM102_38": "Thêm test case",
+  "FRM102_39": "Mã công thức",
+  "FRM102_40": "Tên công thức",
+  "FRM102_41": "Giá trị kỳ vọng",
+  "FRM102_42": "Đã thêm test case",
+  "FRM102_43": "Nguồn dữ liệu",
+  "FRM102_44": "Nhập tay",
+  "FRM102_45": "Chưa chạy test case nào"
 }
 ```
 
-**§13 total: 23 keys. Format: `FRM102A_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 45 keys. Format: `FRM102_{N}`. vi/en parity: OK. Status: PASS.**
 
----
-
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-102A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`keys.*`). SPEC §13 dùng keys numeric `FRM102_{N}` (singleton prefix rule). Nội dung registry đã đồng bộ với ViewModel; migration sang registry numeric sẽ thực hiện cùng bước step-5 (code).
 ## §14 Liên kết
 
 - **Parent**: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)

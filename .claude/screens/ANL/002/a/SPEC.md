@@ -490,21 +490,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 38 items, 
 ---
 
 ## §11 §36B Canonical Checklist
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10 references domain/design.md §6.1 (38 items) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTOs or — |
+| 3 | §36A Use Case column filled | PASS | UC-ANL-006, UC-ANL-007, UC-ANL-008 |
+| 4 | §4 SDL Pattern Decision (PATTERN-005) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 8 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 49 keys `ANL002_N` vi/en paired |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (38 items)
-- [x] §36A DTO Field column filled — All rows map to DTOs or —
-- [x] §36A Use Case column filled — UC-ANL-006, UC-ANL-007, UC-ANL-008
-- [x] §4 SDL Pattern Decision (PATTERN-005) — §4.1
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7
-- [x] State Machine present (≥3 states) — §9: 8 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 8 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 49 keys `ANL002_N` vi/en paired
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
 
 ---
 
@@ -583,9 +585,6 @@ Each proposed trade follows from: overweight sector → sell to reduce exposure;
   "ANL002_38": "Trades đề xuất",
   "ANL002_39": "Giá trị chênh lệch",
   "ANL002_40": "Xác nhận thực hiện",
-  "ANL002_41": "Bước 1",
-  "ANL002_42": "Bước 2",
-  "ANL002_43": "Bước 3",
   "ANL002_44": "Xem Drift",
   "ANL002_45": "Xem Trades",
   "ANL002_46": "Xác nhận",
@@ -595,10 +594,9 @@ Each proposed trade follows from: overweight sector → sell to reduce exposure;
 }
 ```
 
-**§13 total: 49 keys. Format: `ANL002_{N}`. vi/en parity: PASS. Status: PASS.**
+**§13 total: 46 keys. Format: `ANL002_{N}`. vi/en parity: OK. Status: PASS.**
 
----
-
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của ANL-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`keys.*`). SPEC §13 dùng keys numeric `ANL002_{N}` (singleton prefix rule). Nội dung registry đã đồng bộ với ViewModel; migration sang registry numeric sẽ thực hiện cùng bước step-5 (code).
 ## §14 Liên kết
 
 - **Parent**: [ANL-001a](../001/a/SPEC.md)

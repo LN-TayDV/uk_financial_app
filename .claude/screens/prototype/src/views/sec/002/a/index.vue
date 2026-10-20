@@ -1,10 +1,10 @@
 <template>
     <screen-template>
-        <div :aria-label="t('SEC002_ARIA_APP')" class="sec002" role="main">
+        <div :aria-label="t('SEC002A_ARIA_APP')" class="sec002" role="main">
             <!-- Header -->
             <header class="screen-header">
                 <div class="screen-header__left">
-                    <button class="btn btn--outline" type="button" @click="goBack">{{ t('SEC002_2') }}</button>
+                    <button class="btn btn--outline" type="button" @click="goBack">{{ t('SEC002A_2') }}</button>
                     <div class="header__info">
                         <span class="header__symbol">{{ security.symbol }}</span>
                         <span class="header__name">{{ security.name }}</span>
@@ -12,21 +12,21 @@
                 </div>
                 <div class="screen-actions">
                     <button
-                        :aria-label="t('SEC002_ARIA_WATCHLIST')"
+                        :aria-label="t('SEC002A_ARIA_WATCHLIST')"
                         :class="{ active: inWatchlist }"
-                        :title="t('SEC002_ARIA_WATCHLIST')"
+                        :title="t('SEC002A_ARIA_WATCHLIST')"
                         class="watchlist-btn"
                         type="button"
                         @click="toggleWatchlist()"
                     >{{ inWatchlist ? '★' : '☆' }}
                     </button>
-                    <button class="btn btn--success" type="button" @click="buy()">{{ t('SEC002_3') }}</button>
-                    <button class="btn btn--danger" type="button" @click="sell()">{{ t('SEC002_4') }}</button>
+                    <button class="btn btn--success" type="button" @click="buy()">{{ t('SEC002A_3') }}</button>
+                    <button class="btn btn--danger" type="button" @click="sell()">{{ t('SEC002A_4') }}</button>
                 </div>
             </header>
 
             <!-- Price header (anchor) -->
-            <section :aria-label="t('SEC002_ARIA_PRICE')" class="price-header" role="region">
+            <section :aria-label="t('SEC002A_ARIA_PRICE')" class="price-header" role="region">
                 <div class="price-header__main">
                     <span class="price-header__price">{{ fmtNum(security.price) }} đ</span>
                     <span :class="changeClass" class="price-header__change">{{ changeText }}</span>
@@ -37,7 +37,7 @@
             </section>
 
             <!-- Tabs -->
-            <div :aria-label="t('SEC002_ARIA_TABS')" class="tabs" role="tablist">
+            <div :aria-label="t('SEC002A_ARIA_TABS')" class="tabs" role="tablist">
                 <button
                     v-for="def in tabDefs"
                     :key="def.id"
@@ -52,10 +52,10 @@
             </div>
 
             <!-- Overview tab -->
-            <div v-if="activeTab === 'overview'" :aria-label="t('SEC002_ARIA_OVERVIEW')" role="tabpanel">
+            <div v-if="activeTab === 'overview'" :aria-label="t('SEC002A_ARIA_OVERVIEW')" role="tabpanel">
                 <div class="card">
                     <div class="card__header">
-                        <h2 class="card__title">{{ t('SEC002_14') }}</h2>
+                        <h2 class="card__title">{{ t('SEC002A_14') }}</h2>
                     </div>
                     <div class="card__body">
                         <div class="stats-grid">
@@ -68,19 +68,19 @@
                 </div>
                 <div class="card">
                     <div class="card__header">
-                        <h2 class="card__title">{{ t('SEC002_16') }}</h2>
+                        <h2 class="card__title">{{ t('SEC002A_16') }}</h2>
                     </div>
                     <div class="card__body">
-                        <p class="about-text">{{ t('SEC002_17') }}</p>
+                        <p class="about-text">{{ t('SEC002A_17') }}</p>
                     </div>
                 </div>
             </div>
 
             <!-- Chart tab -->
-            <div v-if="activeTab === 'chart'" :aria-label="t('SEC002_ARIA_CHART')" role="tabpanel">
+            <div v-if="activeTab === 'chart'" :aria-label="t('SEC002A_ARIA_CHART')" role="tabpanel">
                 <div class="card">
                     <div class="card__header">
-                        <h2 class="card__title">{{ t('SEC002_18') }}</h2>
+                        <h2 class="card__title">{{ t('SEC002A_18') }}</h2>
                         <div class="period-selector">
                             <button
                                 v-for="p in periodDefs"
@@ -96,17 +96,17 @@
                     <div class="card__body">
                         <div class="chart-placeholder">
                             <span aria-hidden="true" class="chart-placeholder__icon">📈</span>
-                            <span>{{ t('SEC002_19') }}</span>
+                            <span>{{ t('SEC002A_19') }}</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Statistics tab -->
-            <div v-if="activeTab === 'statistics'" :aria-label="t('SEC002_ARIA_STATS')" role="tabpanel">
+            <div v-if="activeTab === 'statistics'" :aria-label="t('SEC002A_ARIA_STATS')" role="tabpanel">
                 <div class="card">
                     <div class="card__header">
-                        <h2 class="card__title">{{ t('SEC002_12') }}</h2>
+                        <h2 class="card__title">{{ t('SEC002A_12') }}</h2>
                     </div>
                     <div class="card__body">
                         <div class="metrics-grid">
@@ -123,18 +123,18 @@
             </div>
 
             <!-- Corporate Actions tab -->
-            <div v-if="activeTab === 'corporate'" :aria-label="t('SEC002_ARIA_CORP')" role="tabpanel">
+            <div v-if="activeTab === 'corporate'" :aria-label="t('SEC002A_ARIA_CORP')" role="tabpanel">
                 <div class="card">
                     <div class="card__header">
-                        <h2 class="card__title">{{ t('SEC002_25') }}</h2>
+                        <h2 class="card__title">{{ t('SEC002A_25') }}</h2>
                     </div>
                     <div class="card__body card__body--flush">
                         <table class="corp-table">
                             <thead>
                             <tr>
-                                <th class="corp-table__th">{{ t('SEC002_26') }}</th>
-                                <th class="corp-table__th">{{ t('SEC002_27') }}</th>
-                                <th class="corp-table__th corp-table__th--right">{{ t('SEC002_28') }}</th>
+                                <th class="corp-table__th">{{ t('SEC002A_26') }}</th>
+                                <th class="corp-table__th">{{ t('SEC002A_27') }}</th>
+                                <th class="corp-table__th corp-table__th--right">{{ t('SEC002A_28') }}</th>
                             </tr>
                             </thead>
                             <tbody>

@@ -26,7 +26,21 @@
         "FRM001_22": "Không tìm thấy công thức.",
         "FRM001_23": "Không thể tính — kiểm tra biến đầu vào.",
         "FRM001_24": "Đang tải...",
-        "FRM001_25": "Đang tính..."
+        "FRM001_25": "Đang tính...",
+        "FRM001_26": "Hoạt động",
+        "FRM001_27": "Nháp",
+        "FRM001_28": "Đóng băng",
+        "FRM001_29": "Đóng",
+        "FRM001_30": "Phụ thuộc",
+        "FRM001_31": "Thử lại",
+        "FRM001_32": "Nguồn",
+        "FRM001_33": "Kết quả",
+        "FRM001_34": "Đã kiểm chứng",
+        "FRM001_35": "Suy ra",
+        "FRM001_36": "Tham khảo tài chính",
+        "FRM001_37": "Dữ liệu giả lập",
+        "FRM001_38": "Thiếu nguồn nghiệp vụ",
+        "FRM001_39": "Dòng tiền"
     },
     "enum": {}
 }

@@ -362,20 +362,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 30 rows
-- [x] §36A DTO Field column filled — All rows map to PortfolioAggregateDTO/PortfolioSummaryDTO or —
-- [x] §36A Use Case column filled — UC-PFL-001/002/003/004/005 on command items
-- [x] §4 SDL Pattern Decision (SDL-A / T1 + FB-01) — §4.1
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-AUX / Z-WORK) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1 / §7.2 / §7.3
-- [x] State Machine present (≥3 states) — §9: 6 states
-- [x] §36D Damodaran / Regulatory BC Mapping — §12
-- [x] I18N keys ≥15 with screen prefix — §13: 98 keys `PFL001_N` + `PFL001_ARIA_*` (vi/en parity 98/98)
-- [x] §14 Liên kết (back links) — §14
-- [x] §11 checklist itself present — This section
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 30 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to PortfolioAggregateDTO/PortfolioSummaryDTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-PFL-001/002/003/004/005 on command items |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1 + FB-01) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-AUX / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 6 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 98 keys `PFL001_N` + `PFL001_ARIA_*` (vi/en parity 98/98) |
+| 13 | §14 Liên kết (back links) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
 
 ---
 

@@ -297,20 +297,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 15 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (15 items)
-- [x] §36A DTO Field column filled — All rows map to ExportRequest/ExportResponse or —
-- [x] §36A Use Case column filled — UC-ACC-003 on export-related items
-- [x] §4 SDL Pattern Decision (SDL-G / T6) — §4.1
-- [x] §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1 / §7.2
-- [x] State Machine present (≥3 states) — §9: 9 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 3 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 23 keys `ACC003_N` vi/en paired
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10 references domain/design.md §6.1 (15 items) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to ExportRequest/ExportResponse or — |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-003 on export-related items |
+| 4 | §4 SDL Pattern Decision (SDL-G / T6) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 3 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 23 keys `ACC003_N` vi/en paired |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
 
 ---
 

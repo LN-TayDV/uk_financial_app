@@ -358,7 +358,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 ## §13 I18N Keys
 
 ```json
-"SEC002_1": "Bieu do gia"
+"SEC002B_1": "Bieu do gia"
 ```
 
 
@@ -368,7 +368,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `SEC002_1` | Biểu đồ giá | Tab title |
+| `SEC002B_1` | Biểu đồ giá | Tab title |
 | `SEC002B_2` | Loại biểu đồ | Chart type label |
 | `SEC002B_3` | Đường | Chart type button |
 | `SEC002B_4` | Nến | Chart type button |
@@ -377,16 +377,16 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `SEC002B_7` | 1 ngày | Period button |
 | `SEC002B_8` | 1 tuần | Period button |
 | `SEC002B_9` | 1 tháng | Period button |
-| `SEC002_10` | 3 tháng | Period button |
-| `SEC002_11` | 6 tháng | Period button |
-| `SEC002_12` | 1 năm | Period button |
-| `SEC002_13` | Tất cả | Period button |
-| `SEC002_14` | Khối lượng | Volume toggle |
-| `SEC002_15` | Khối lượng | Volume axis label |
-| `SEC002_16` | Ngày \| Mở \| Cao \| Thấp \| Đóng \| KLGD | Hover tooltip |
-| `SEC002_17` | Giá điều chỉnh | Adjusted close (LINE series) |
-| `SEC002_18` | Phóng to/thu nhỏ | Zoom control |
-| `SEC002_19` | Đang tải... | Loading |
+| `SEC002B_10` | 3 tháng | Period button |
+| `SEC002B_11` | 6 tháng | Period button |
+| `SEC002B_12` | 1 năm | Period button |
+| `SEC002B_13` | Tất cả | Period button |
+| `SEC002B_14` | Khối lượng | Volume toggle |
+| `SEC002B_15` | Khối lượng | Volume axis label |
+| `SEC002B_16` | Ngày \| Mở \| Cao \| Thấp \| Đóng \| KLGD | Hover tooltip |
+| `SEC002B_17` | Giá điều chỉnh | Adjusted close (LINE series) |
+| `SEC002B_18` | Phóng to/thu nhỏ | Zoom control |
+| `SEC002B_19` | Đang tải... | Loading |
 | `SEC002B_20` | Không có dữ liệu giá cho kỳ này | Empty state |
 | `SEC002B_21` | Đã xảy ra lỗi | Error state |
 | `SEC002B_22` | Thử lại | Retry button |
@@ -402,7 +402,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `SEC002_1` | Price Chart | Tab title |
+| `SEC002B_1` | Price Chart | Tab title |
 | `SEC002B_2` | Chart Type | Chart type label |
 | `SEC002B_3` | Line | Chart type button |
 | `SEC002B_4` | Candle | Chart type button |
@@ -411,16 +411,16 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `SEC002B_7` | 1 Day | Period button |
 | `SEC002B_8` | 1 Week | Period button |
 | `SEC002B_9` | 1 Month | Period button |
-| `SEC002_10` | 3 Months | Period button |
-| `SEC002_11` | 6 Months | Period button |
-| `SEC002_12` | 1 Year | Period button |
-| `SEC002_13` | All | Period button |
-| `SEC002_14` | Volume | Volume toggle |
-| `SEC002_15` | Volume | Volume axis label |
-| `SEC002_16` | Date \| Open \| High \| Low \| Close \| Volume | Hover tooltip |
-| `SEC002_17` | Adjusted Close | Adjusted close (LINE series) |
-| `SEC002_18` | Zoom | Zoom control |
-| `SEC002_19` | Loading... | Loading |
+| `SEC002B_10` | 3 Months | Period button |
+| `SEC002B_11` | 6 Months | Period button |
+| `SEC002B_12` | 1 Year | Period button |
+| `SEC002B_13` | All | Period button |
+| `SEC002B_14` | Volume | Volume toggle |
+| `SEC002B_15` | Volume | Volume axis label |
+| `SEC002B_16` | Date \| Open \| High \| Low \| Close \| Volume | Hover tooltip |
+| `SEC002B_17` | Adjusted Close | Adjusted close (LINE series) |
+| `SEC002B_18` | Zoom | Zoom control |
+| `SEC002B_19` | Loading... | Loading |
 | `SEC002B_20` | No price data for this period | Empty state |
 | `SEC002B_21` | Error occurred | Error state |
 | `SEC002B_22` | Retry | Retry button |
@@ -432,7 +432,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | `SEC002B_28` | 1 year, daily | Interval info |
 | `SEC002B_29` | Full history, weekly | Interval info |
 
-**Total: 29 I18N keys (vi/en paired, identical key sets — duplicate `SEC002_13` removed). Target: >= 15. Status: PASS.**
+**Total: 29 I18N keys (vi/en paired, identical key sets — duplicate `SEC002B_13` removed). Target: >= 15. Status: PASS.**
 
 ---
 

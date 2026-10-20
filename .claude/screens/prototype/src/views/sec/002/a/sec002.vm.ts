@@ -21,86 +21,86 @@ import {computed, ref} from 'vue'
 // ============================================================
 export const i18n = {
     vi: {
-        'SEC002_1': 'SEC-002 — Chi tiết chứng khoán',
-        'SEC002_2': 'Quay lại',
-        'SEC002_3': 'Mua',
-        'SEC002_4': 'Bán',
-        'SEC002_5': 'Open',
-        'SEC002_6': 'High',
-        'SEC002_7': 'Low',
-        'SEC002_8': 'Volume',
-        'SEC002_9': 'Market Cap',
-        'SEC002_10': 'Overview',
-        'SEC002_11': 'Chart',
-        'SEC002_12': 'Statistics',
-        'SEC002_13': 'Corporate Actions',
-        'SEC002_14': 'Key Statistics',
-        'SEC002_15': 'Close',
-        'SEC002_16': 'About Company',
-        'SEC002_17': 'Vinamilk (Vietnam Dairy Products JSC) là công ty sữa lớn nhất Việt Nam, được thành lập năm 1976. Công ty sản xuất và phân phối các sản phẩm sữa, nước giải khát và các sản phẩm từ sữa trên toàn quốc và xuất khẩu.',
-        'SEC002_18': 'Price Chart',
-        'SEC002_19': 'Price Chart - VNM',
-        'SEC002_20': 'Valuation',
-        'SEC002_21': 'Profitability',
-        'SEC002_22': 'Dividends',
-        'SEC002_23': 'Financial Health',
-        'SEC002_24': 'Trading',
-        'SEC002_25': 'Corporate Actions',
-        'SEC002_26': 'Date',
-        'SEC002_27': 'Type',
-        'SEC002_28': 'Amount',
-        'SEC002_29': 'Cash Dividend',
-        'SEC002_30': 'Đã thêm vào danh sách theo dõi',
-        'SEC002_31': 'Đã xóa khỏi danh sách theo dõi',
-        'SEC002_ARIA_APP': 'Màn hình SEC-002 — Chi tiết chứng khoán',
-        'SEC002_ARIA_WATCHLIST': 'Theo dõi chứng khoán',
-        'SEC002_ARIA_PRICE': 'Giá chứng khoán',
-        'SEC002_ARIA_TABS': 'Các tab xem',
-        'SEC002_ARIA_OVERVIEW': 'Tổng quan',
-        'SEC002_ARIA_CHART': 'Biểu đồ giá',
-        'SEC002_ARIA_STATS': 'Thống kê',
-        'SEC002_ARIA_CORP': 'Hành động công ty'
+        'SEC002A_1': 'SEC-002 — Chi tiết chứng khoán',
+        'SEC002A_2': 'Quay lại',
+        'SEC002A_3': 'Mua',
+        'SEC002A_4': 'Bán',
+        'SEC002A_5': 'Open',
+        'SEC002A_6': 'High',
+        'SEC002A_7': 'Low',
+        'SEC002A_8': 'Volume',
+        'SEC002A_9': 'Market Cap',
+        'SEC002A_10': 'Overview',
+        'SEC002A_11': 'Chart',
+        'SEC002A_12': 'Statistics',
+        'SEC002A_13': 'Corporate Actions',
+        'SEC002A_14': 'Key Statistics',
+        'SEC002A_15': 'Close',
+        'SEC002A_16': 'About Company',
+        'SEC002A_17': 'Vinamilk (Vietnam Dairy Products JSC) là công ty sữa lớn nhất Việt Nam, được thành lập năm 1976. Công ty sản xuất và phân phối các sản phẩm sữa, nước giải khát và các sản phẩm từ sữa trên toàn quốc và xuất khẩu.',
+        'SEC002A_18': 'Price Chart',
+        'SEC002A_19': 'Price Chart - VNM',
+        'SEC002A_20': 'Valuation',
+        'SEC002A_21': 'Profitability',
+        'SEC002A_22': 'Dividends',
+        'SEC002A_23': 'Financial Health',
+        'SEC002A_24': 'Trading',
+        'SEC002A_25': 'Corporate Actions',
+        'SEC002A_26': 'Date',
+        'SEC002A_27': 'Type',
+        'SEC002A_28': 'Amount',
+        'SEC002A_29': 'Cash Dividend',
+        'SEC002A_30': 'Đã thêm vào danh sách theo dõi',
+        'SEC002A_31': 'Đã xóa khỏi danh sách theo dõi',
+        'SEC002A_ARIA_APP': 'Màn hình SEC-002 — Chi tiết chứng khoán',
+        'SEC002A_ARIA_WATCHLIST': 'Theo dõi chứng khoán',
+        'SEC002A_ARIA_PRICE': 'Giá chứng khoán',
+        'SEC002A_ARIA_TABS': 'Các tab xem',
+        'SEC002A_ARIA_OVERVIEW': 'Tổng quan',
+        'SEC002A_ARIA_CHART': 'Biểu đồ giá',
+        'SEC002A_ARIA_STATS': 'Thống kê',
+        'SEC002A_ARIA_CORP': 'Hành động công ty'
     },
     en: {
-        'SEC002_1': 'SEC-002 — Security Detail',
-        'SEC002_2': 'Back',
-        'SEC002_3': 'Buy',
-        'SEC002_4': 'Sell',
-        'SEC002_5': 'Open',
-        'SEC002_6': 'High',
-        'SEC002_7': 'Low',
-        'SEC002_8': 'Volume',
-        'SEC002_9': 'Market Cap',
-        'SEC002_10': 'Overview',
-        'SEC002_11': 'Chart',
-        'SEC002_12': 'Statistics',
-        'SEC002_13': 'Corporate Actions',
-        'SEC002_14': 'Key Statistics',
-        'SEC002_15': 'Close',
-        'SEC002_16': 'About Company',
-        'SEC002_17': 'Vinamilk (Vietnam Dairy Products JSC) is the largest dairy company in Vietnam, established in 1976.',
-        'SEC002_18': 'Price Chart',
-        'SEC002_19': 'Price Chart - VNM',
-        'SEC002_20': 'Valuation',
-        'SEC002_21': 'Profitability',
-        'SEC002_22': 'Dividends',
-        'SEC002_23': 'Financial Health',
-        'SEC002_24': 'Trading',
-        'SEC002_25': 'Corporate Actions',
-        'SEC002_26': 'Date',
-        'SEC002_27': 'Type',
-        'SEC002_28': 'Amount',
-        'SEC002_29': 'Cash Dividend',
-        'SEC002_30': 'Added to watchlist',
-        'SEC002_31': 'Removed from watchlist',
-        'SEC002_ARIA_APP': 'SEC-002 screen — Security Detail',
-        'SEC002_ARIA_WATCHLIST': 'Watch security',
-        'SEC002_ARIA_PRICE': 'Security price',
-        'SEC002_ARIA_TABS': 'View tabs',
-        'SEC002_ARIA_OVERVIEW': 'Overview',
-        'SEC002_ARIA_CHART': 'Price chart',
-        'SEC002_ARIA_STATS': 'Statistics',
-        'SEC002_ARIA_CORP': 'Corporate actions'
+        'SEC002A_1': 'SEC-002 — Security Detail',
+        'SEC002A_2': 'Back',
+        'SEC002A_3': 'Buy',
+        'SEC002A_4': 'Sell',
+        'SEC002A_5': 'Open',
+        'SEC002A_6': 'High',
+        'SEC002A_7': 'Low',
+        'SEC002A_8': 'Volume',
+        'SEC002A_9': 'Market Cap',
+        'SEC002A_10': 'Overview',
+        'SEC002A_11': 'Chart',
+        'SEC002A_12': 'Statistics',
+        'SEC002A_13': 'Corporate Actions',
+        'SEC002A_14': 'Key Statistics',
+        'SEC002A_15': 'Close',
+        'SEC002A_16': 'About Company',
+        'SEC002A_17': 'Vinamilk (Vietnam Dairy Products JSC) is the largest dairy company in Vietnam, established in 1976.',
+        'SEC002A_18': 'Price Chart',
+        'SEC002A_19': 'Price Chart - VNM',
+        'SEC002A_20': 'Valuation',
+        'SEC002A_21': 'Profitability',
+        'SEC002A_22': 'Dividends',
+        'SEC002A_23': 'Financial Health',
+        'SEC002A_24': 'Trading',
+        'SEC002A_25': 'Corporate Actions',
+        'SEC002A_26': 'Date',
+        'SEC002A_27': 'Type',
+        'SEC002A_28': 'Amount',
+        'SEC002A_29': 'Cash Dividend',
+        'SEC002A_30': 'Added to watchlist',
+        'SEC002A_31': 'Removed from watchlist',
+        'SEC002A_ARIA_APP': 'SEC-002 screen — Security Detail',
+        'SEC002A_ARIA_WATCHLIST': 'Watch security',
+        'SEC002A_ARIA_PRICE': 'Security price',
+        'SEC002A_ARIA_TABS': 'View tabs',
+        'SEC002A_ARIA_OVERVIEW': 'Overview',
+        'SEC002A_ARIA_CHART': 'Price chart',
+        'SEC002A_ARIA_STATS': 'Statistics',
+        'SEC002A_ARIA_CORP': 'Corporate actions'
     }
 }
 
@@ -165,7 +165,7 @@ const DomainDataSource = {
     // Statistics tab — 5 metric cards (from HTML mock)
     statisticsCards: [
         {
-            titleKey: 'SEC002_20',
+            titleKey: 'SEC002A_20',
             rows: [
                 {label: 'P/E', value: '18.5'},
                 {label: 'P/B', value: '4.2'},
@@ -174,7 +174,7 @@ const DomainDataSource = {
             ]
         },
         {
-            titleKey: 'SEC002_21',
+            titleKey: 'SEC002A_21',
             rows: [
                 {label: 'Profit Margin', value: '15.2%'},
                 {label: 'ROE', value: '22.5%'},
@@ -183,7 +183,7 @@ const DomainDataSource = {
             ]
         },
         {
-            titleKey: 'SEC002_22',
+            titleKey: 'SEC002A_22',
             rows: [
                 {label: 'Div Yield', value: '3.5%'},
                 {label: 'Annual Div', value: '2.975'},
@@ -191,7 +191,7 @@ const DomainDataSource = {
             ]
         },
         {
-            titleKey: 'SEC002_23',
+            titleKey: 'SEC002A_23',
             rows: [
                 {label: 'D/E', value: '0.5'},
                 {label: 'Current', value: '1.8'},
@@ -199,7 +199,7 @@ const DomainDataSource = {
             ]
         },
         {
-            titleKey: 'SEC002_24',
+            titleKey: 'SEC002A_24',
             rows: [
                 {label: '52W High', value: '95.000'},
                 {label: '52W Low', value: '65.000'},
@@ -210,9 +210,9 @@ const DomainDataSource = {
     ] as MetricCardData[],
     // Corporate Actions tab — cash dividends (from HTML mock)
     corporateActions: [
-        {date: '15/08/2026', typeKey: 'SEC002_29', amount: 750},
-        {date: '15/05/2026', typeKey: 'SEC002_29', amount: 700},
-        {date: '15/02/2026', typeKey: 'SEC002_29', amount: 750}
+        {date: '15/08/2026', typeKey: 'SEC002A_29', amount: 750},
+        {date: '15/05/2026', typeKey: 'SEC002A_29', amount: 700},
+        {date: '15/02/2026', typeKey: 'SEC002A_29', amount: 750}
     ] as CorporateAction[]
 }
 
@@ -230,10 +230,10 @@ export const activePeriod = ref('1M')
 export const inWatchlist = ref(DomainDataSource.security.inWatchlist)
 
 export const tabDefs: { id: TabId; key: string }[] = [
-    {id: 'overview', key: 'SEC002_10'},
-    {id: 'chart', key: 'SEC002_11'},
-    {id: 'statistics', key: 'SEC002_12'},
-    {id: 'corporate', key: 'SEC002_13'}
+    {id: 'overview', key: 'SEC002A_10'},
+    {id: 'chart', key: 'SEC002A_11'},
+    {id: 'statistics', key: 'SEC002A_12'},
+    {id: 'corporate', key: 'SEC002A_13'}
 ]
 
 export const periodDefs: string[] = ['1D', '1W', '1M', '3M', '6M', '1Y', 'ALL']
@@ -248,7 +248,7 @@ export function setPeriod(periodId: string) {
 
 export function toggleWatchlist() {
     inWatchlist.value = !inWatchlist.value
-    alert(inWatchlist.value ? t('SEC002_30') : t('SEC002_31'))
+    alert(inWatchlist.value ? t('SEC002A_30') : t('SEC002A_31'))
 }
 
 export function buy() {
@@ -279,23 +279,23 @@ export const changeClass = computed<string>(() =>
 export const priceMetaItems = computed<{ label: string; value: string }[]>(() => {
     const s = DomainDataSource.security
     return [
-        {label: t('SEC002_5'), value: fmtNum(s.open)},
-        {label: t('SEC002_6'), value: fmtNum(s.high)},
-        {label: t('SEC002_7'), value: fmtNum(s.low)},
-        {label: t('SEC002_8'), value: fmtNum(s.volume)},
-        {label: t('SEC002_9'), value: s.marketCap}
+        {label: t('SEC002A_5'), value: fmtNum(s.open)},
+        {label: t('SEC002A_6'), value: fmtNum(s.high)},
+        {label: t('SEC002A_7'), value: fmtNum(s.low)},
+        {label: t('SEC002A_8'), value: fmtNum(s.volume)},
+        {label: t('SEC002A_9'), value: s.marketCap}
     ]
 })
 
 export const statsItems = computed<{ label: string; value: string }[]>(() => {
     const s = DomainDataSource.security
     return [
-        {label: t('SEC002_5'), value: fmtNum(s.open)},
-        {label: t('SEC002_6'), value: fmtNum(s.high)},
-        {label: t('SEC002_7'), value: fmtNum(s.low)},
-        {label: t('SEC002_15'), value: fmtNum(s.price)},
-        {label: t('SEC002_8'), value: fmtNum(s.volume)},
-        {label: t('SEC002_9'), value: s.marketCap},
+        {label: t('SEC002A_5'), value: fmtNum(s.open)},
+        {label: t('SEC002A_6'), value: fmtNum(s.high)},
+        {label: t('SEC002A_7'), value: fmtNum(s.low)},
+        {label: t('SEC002A_15'), value: fmtNum(s.price)},
+        {label: t('SEC002A_8'), value: fmtNum(s.volume)},
+        {label: t('SEC002A_9'), value: s.marketCap},
         {label: 'P/E', value: String(s.pe)},
         {label: 'P/B', value: String(s.pb)}
     ]

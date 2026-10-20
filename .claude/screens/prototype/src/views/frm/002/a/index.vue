@@ -1,95 +1,113 @@
 <template>
-    <screen-template :title="t('FRM002A_1')" screen-id="FRM002A">
+    <screen-template :title="t('FRM002_1')" screen-id="FRM002A">
         <template #actions>
-            <button class="btn btn--outline" @click="checkSyntax()">{{ t('FRM002A_11') }}</button>
-            <button class="btn btn--outline" @click="testRun()">{{ t('FRM002A_20') }}</button>
-            <button class="btn btn--warning" @click="saveDraft()">{{ t('FRM002A_14') }}</button>
-            <button class="btn btn--success" @click="saveAndActivate()">{{ t('FRM002A_19') }}</button>
+            <button class="btn btn--outline" @click="onBack">{{ t('FRM002_43') }}</button>
+            <button class="btn btn--outline" :disabled="loading" @click="onCheckSyntax">{{ t('FRM002_11') }}</button>
+            <button class="btn btn--outline" :disabled="loading" @click="onTestRun">{{ t('FRM002_20') }}</button>
+            <button class="btn btn--warning" :disabled="loading" @click="onSaveDraft">{{ t('FRM002_14') }}</button>
+            <button class="btn btn--success" :disabled="loading" @click="onSaveAndActivate">{{ t('FRM002_19') }}</button>
         </template>
 
         <div class="frm002">
-            <!-- Basic Info -->
-            <div class="card">
-                <div class="card__header">
-                    <h2 class="card__title">Thông tin cơ bản</h2>
-                </div>
-                <div class="card__body">
-                    <div class="grid-2">
-                        <div class="form-group">
-                            <label>{{ t('FRM002A_3') }}</label>
-                            <input v-model="formData.name" placeholder="VD: ROE - Return on Equity" type="text"/>
-                        </div>
-                        <div class="form-group">
-                            <label>{{ t('FRM002A_4') }}</label>
-                            <input v-model="formData.code" placeholder="VD: ROE" type="text"/>
-                        </div>
-                        <div class="form-group">
-                            <label>{{ t('FRM002A_5') }}</label>
-                            <select v-model="formData.group">
-                                <option value="">-- Chọn nhóm --</option>
-                                <option v-for="group in groups" :key="group.id" :value="group.id">{{ group.name }}</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>{{ t('FRM002A_6') }}</label>
-                            <select v-model="formData.status">
-                                <option value="draft">{{ t('FRM002A_7') }}</option>
-                                <option value="active">{{ t('FRM002A_8') }}</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
+            <!-- Source / provenance banner -->
+            <div v-if="sourceFormula" class="banner banner--info">
+                <span class="banner__label">{{ t('FRM002_54') }}</span>
+                <span class="banner__value">{{ sourceFormula.maCongThuc }} · {{ sourceFormula.tenCongThuc }}</span>
+                <span class="badge" :class="'badge--' + sourceFormula.provenance.toLowerCase()">
+                    {{ formatProvenanceLabel(sourceFormula.provenance) }}
+                </span>
+                <span class="banner__meta">{{ t('FRM002_48') }}: {{ draft?.phienBan ?? '—' }}</span>
             </div>
 
-            <!-- Variable Library -->
-            <div class="card">
-                <div class="card__header">
-                    <h2 class="card__title">{{ t('FRM002A_9') }}</h2>
-                </div>
-                <div class="card__body">
-                    <div class="var-grid">
-                        <button
-                            v-for="v in variables"
-                            :key="v.code"
-                            :title="v.name"
-                            class="var-chip"
-                            @click="insertVariable(v.code)"
-                        >
-                            { {{ v.code }} }
-                        </button>
-                    </div>
-                </div>
+            <div v-if="errorMessage" class="banner banner--error">
+                <span class="banner__value">{{ errorMessage }}</span>
             </div>
 
-            <!-- Expression -->
-            <div class="card">
-                <div class="card__header">
-                    <h2 class="card__title">{{ t('FRM002A_10') }}</h2>
-                </div>
-                <div class="card__body">
-                    <div class="form-group">
-                        <textarea v-model="formData.expression" :placeholder="t('FRM002A_10') + '... (VD: {NI} / {Equity} * 100)'"></textarea>
-                    </div>
-                    <div v-if="formData.expression" class="expression-preview">
-                        {{ formData.expression }}
-                    </div>
-                    <div v-if="syntaxValid !== null" class="syntax-status">
-                        <span :class="syntaxValid ? 'syntax-status__icon--valid' : 'syntax-status__icon--invalid'" class="syntax-status__icon"></span>
-                        <span :class="syntaxValid ? 'syntax-status__text--valid' : 'syntax-status__text--invalid'" class="syntax-status__text">
-                            {{ syntaxValid ? t('FRM002A_37') : t('FRM002A_38') }}
-                        </span>
-                    </div>
-                </div>
+            <div v-if="toastMessage" class="banner banner--success">
+                <span class="banner__value">{{ toastMessage }}</span>
             </div>
 
-            <!-- Description -->
-            <div class="card">
-                <div class="card__header">
-                    <h2 class="card__title">{{ t('FRM002A_12') }}</h2>
-                </div>
-                <div class="card__body">
-                    <div class="form-group">
-                        <textarea v-model="formData.description" :placeholder="t('FRM002A_12') + '...'" style="min-height: 80px;"></textarea>
+            <div class="frm002__body">
+                <!-- Z-SUB: Variable library (FRM-101 catalog) -->
+                <aside class="frm002__vars">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 class="card__title">{{ t('FRM002_9') }}</h2>
+                        </div>
+                        <div class="card__body">
+                            <ul class="var-list">
+                                <li v-for="v in variableLibrary" :key="v.maBienSo">
+                                    <button class="var-chip" :title="v.tenBienSo" @click="insertVariable(v.maBienSo)">
+                                        {{ v.maBienSo }}
+                                    </button>
+                                    <span class="var-list__name">{{ v.tenBienSo }}</span>
+                                    <span v-if="v.maChiTieuBCTC" class="var-list__bctc">
+                                        {{ t('FRM002_44') }} {{ v.maChiTieuBCTC }}
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Z-WORK: Editor -->
+                <div class="frm002__work">
+                    <div class="card">
+                        <div class="card__header">
+                            <h2 class="card__title">{{ t('FRM002_2') }}</h2>
+                        </div>
+                        <div class="card__body">
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label>{{ t('FRM002_3') }}</label>
+                                    <input v-model="formData.name" type="text"/>
+                                </div>
+                                <div class="form-group">
+                                    <label>{{ t('FRM002_4') }}</label>
+                                    <input v-model="formData.code" type="text"/>
+                                </div>
+                                <div class="form-group">
+                                    <label>{{ t('FRM002_5') }}</label>
+                                    <select v-model="formData.group">
+                                        <option value="">--</option>
+                                        <option v-for="g in groupOptions" :key="g.id" :value="g.id">
+                                            {{ t(g.labelKey) }}
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>{{ t('FRM002_6') }}</label>
+                                    <span class="form-static">{{ formatStatusLabel(draft?.trangThai ?? 'DRAFT') }}</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>{{ t('FRM002_10') }}</label>
+                                <textarea v-model="formData.expression" rows="3"></textarea>
+                            </div>
+
+                            <div v-if="validation" class="syntax-status" :class="validation.isValid ? 'is-valid' : 'is-invalid'">
+                                <ul v-if="validation.errors.length" class="syntax-status__list">
+                                    <li v-for="(e, i) in validation.errors" :key="i">{{ e.message }} ({{ e.code }})</li>
+                                </ul>
+                                <p v-else>{{ t('FRM002_45') }}</p>
+                                <ul v-if="validation.warnings.length" class="syntax-status__warnings">
+                                    <li v-for="(w, i) in validation.warnings" :key="i">
+                                        {{ t('FRM002_46') }}: {{ w.message }}
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="form-group">
+                                <label>{{ t('FRM002_12') }}</label>
+                                <textarea v-model="formData.description" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn--outline" @click="onCancel">{{ t('FRM002_13') }}</button>
+                                <button v-if="draft" class="btn btn--danger" @click="onDelete">{{ t('FRM002_25') }}</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -99,24 +117,75 @@
 
 <script lang="ts" setup>
 import {onMounted} from 'vue'
+import {useRoute} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import {useNavigation} from '@/composables/useNavigation'
 import {
+    cancelEdit,
     checkSyntax,
+    deleteCurrentFormula,
+    draft,
+    errorMessage,
     formData,
-    groups,
+    formatProvenanceLabel,
+    formatStatusLabel,
     insertVariable,
     loadData,
+    loading,
     saveAndActivate,
     saveDraft,
-    syntaxValid,
+    sourceFormula,
     t,
-    testRun,
-    variables
+    toastMessage,
+    validation,
+    variableLibrary,
 } from './frm002.vm'
 
-onMounted(() => {
-    loadData()
+const route = useRoute()
+const {navigateTo} = useNavigation()
+
+const groupOptions = [
+    {id: 'RATIO', labelKey: 'FRM002_18'},
+    {id: 'GROWTH', labelKey: 'FRM002_15'},
+    {id: 'LEVERAGE', labelKey: 'FRM002_17'},
+    {id: 'CASH_FLOW', labelKey: 'FRM002_16'},
+]
+
+onMounted(async () => {
+    const formulaId = (route.query.formulaId as string) ?? null
+    const mode = (route.query.mode as string) ?? null
+    await loadData(formulaId, mode)
 })
+
+function onBack() {
+    navigateTo('/view/frm/001/a')
+}
+
+function onCheckSyntax() {
+    checkSyntax()
+}
+
+function onSaveDraft() {
+    saveDraft()
+}
+
+function onSaveAndActivate() {
+    saveAndActivate()
+}
+
+function onCancel() {
+    cancelEdit()
+}
+
+function onDelete() {
+    deleteCurrentFormula()
+}
+
+function onTestRun() {
+    const formulaId = draft.value?.id ?? sourceFormula.value?.id
+    if (!formulaId) return
+    navigateTo(`/view/frm/102/a?formulaId=${encodeURIComponent(formulaId)}`)
+}
 </script>
 
 <style scoped src="./frm002.style.css"></style>

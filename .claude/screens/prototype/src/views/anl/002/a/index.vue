@@ -20,6 +20,7 @@
                     <select v-model="selectedPortfolio" class="form-select" @change="onPortfolioChange">
                         <option v-for="p in portfolios" :key="p.value" :value="p.value">{{ p.label }}</option>
                     </select>
+                    <span v-if="currentPortfolioId" class="portfolio-bar__id">{{ currentPortfolioId }}</span>
                 </div>
 
                 <!-- KPI Strip -->
@@ -208,6 +209,7 @@ import {useNavigationContext} from '@/composables/useNavigationContext'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
     allocations,
+    currentPortfolioId,
     currentStep,
     driftClass,
     fmtMoney,
@@ -248,13 +250,13 @@ function handleCancel() {
 }
 
 onMounted(() => {
-    loadData()
+    loadData(portfolioId.value)
 })
 
 // Watch for portfolioId changes (e.g., when coming from different portfolio)
 watch(portfolioId, (newId) => {
     if (newId) {
-        loadData()
+        loadData(newId)
     }
 })
 </script>

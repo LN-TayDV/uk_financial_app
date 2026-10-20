@@ -195,6 +195,11 @@ export const portfolios = [
 export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
 export const currentStep = ref<Step>(1)
 export const selectedPortfolio = ref('main')
+/**
+ * Context contract (SPEC §3.2 / §14.1): `portfolioId` là param bắt buộc,
+ * được truyền từ PFL-001a / ANL-001a và khôi phục khi quay lại (restoreOnBack).
+ */
+export const currentPortfolioId = ref('')
 export const kpi = ref<KPI | null>(null)
 export const allocations = ref<AllocationRow[]>([])
 export const trades = ref<TradeRow[]>([])
@@ -273,17 +278,30 @@ export function onConfirmExecute() {
 }
 
 export function onRetry() {
-    loadData()
+    loadData(currentPortfolioId.value)
 }
 
 export function onPortfolioChange() {
-    loadData()
+    currentPortfolioId.value = selectedPortfolio.value
+    loadData(currentPortfolioId.value)
 }
 
-export async function loadData(): Promise<void> {
+/**
+ * Nạp dữ liệu rebalance theo context contract.
+ * @param portfolioId — `portfolioId` từ query (bắt buộc theo SPEC §14.1).
+ */
+export async function loadData(portfolioId?: string | null): Promise<void> {
     screenState.value = 'LOADING'
     try {
         await new Promise(r => setTimeout(r, 400))
+        if (portfolioId) {
+            currentPortfolioId.value = portfolioId
+            // Đồng bộ selector khi id truyền vào khớp một danh mục trong catalog.
+            const match = portfolios.find(
+                p => p.value === portfolioId || p.value.toLowerCase() === portfolioId.toLowerCase(),
+            )
+            if (match) selectedPortfolio.value = match.value
+        }
         kpi.value = MOCK_KPI
         allocations.value = MOCK_ALLOCATIONS
         trades.value = MOCK_TRADES

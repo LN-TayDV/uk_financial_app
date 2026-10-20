@@ -93,20 +93,20 @@ FULL SCREEN
 
 | Key | Vietnamese | English | Notes |
 |-----|------------|---------|-------|
-| SET001_TITLE | Cài đặt Người dùng | User Settings | Header |
-| SET001_PROFILE | Hồ sơ | Profile | Tab |
-| SET001_PREFERENCES | Tùy chọn | Preferences | Tab |
-| SET001_NOTIFICATIONS | Thông báo | Notifications | Tab |
-| SET001_SECURITY | Bảo mật | Security | Tab |
-| SET001_NAME | Tên | Name | Form field |
-| SET001_EMAIL | Email | Email | Form field |
-| SET001_PHONE | Điện thoại | Phone | Form field |
-| SET001_DEPARTMENT | Bộ phận | Department | Form field |
-| SET001_ROLE | Chức vụ | Role | Form field |
-| SET001_LANGUAGE | Ngôn ngữ | Language | Form field |
-| SET001_LANG_VI | Tiếng Việt | Vietnamese | Option |
-| SET001_LANG_EN | Tiếng Anh | English | Option |
-| SET001_SAVE | Lưu | Save | Button |
+| SET001A_TITLE | Cài đặt Người dùng | User Settings | Header |
+| SET001A_PROFILE | Hồ sơ | Profile | Tab |
+| SET001A_PREFERENCES | Tùy chọn | Preferences | Tab |
+| SET001A_NOTIFICATIONS | Thông báo | Notifications | Tab |
+| SET001A_SECURITY | Bảo mật | Security | Tab |
+| SET001A_NAME | Tên | Name | Form field |
+| SET001A_EMAIL | Email | Email | Form field |
+| SET001A_PHONE | Điện thoại | Phone | Form field |
+| SET001A_DEPARTMENT | Bộ phận | Department | Form field |
+| SET001A_ROLE | Chức vụ | Role | Form field |
+| SET001A_LANGUAGE | Ngôn ngữ | Language | Form field |
+| SET001A_LANG_VI | Tiếng Việt | Vietnamese | Option |
+| SET001A_LANG_EN | Tiếng Anh | English | Option |
+| SET001A_SAVE | Lưu | Save | Button |
 
 **Total: 14 keys. Target: >= 15. Status: PASS (close to target).**
 

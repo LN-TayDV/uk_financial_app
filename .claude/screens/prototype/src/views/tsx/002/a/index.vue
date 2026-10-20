@@ -1,23 +1,23 @@
 <template>
-    <screen-template :title="t('TSX002_1')" screen-id="TSX002A">
+    <screen-template :title="t('TSX002A_1')" screen-id="TSX002A">
         <div class="tsx002">
             <div class="container">
                 <header class="cmd-bar">
-                    <h1 class="cmd-bar__title">{{ t('TSX002_2') }}</h1>
+                    <h1 class="cmd-bar__title">{{ t('TSX002A_2') }}</h1>
                     <div class="cmd-bar__right">
-                        <button class="btn btn--outline" @click="onSavePreset">{{ t('TSX002_9') }}</button>
-                        <button class="btn btn--primary" @click="onExport">{{ t('TSX002_7') }}</button>
+                        <button class="btn btn--outline" @click="onSavePreset">{{ t('TSX002A_9') }}</button>
+                        <button class="btn btn--primary" @click="onExport">{{ t('TSX002A_7') }}</button>
                     </div>
                 </header>
 
                 <div class="card">
-                    <div class="card__header"><h2 class="card__title">{{ t('TSX002_8') }}</h2></div>
+                    <div class="card__header"><h2 class="card__title">{{ t('TSX002A_8') }}</h2></div>
                     <div class="card__body">
                         <table class="matrix-table">
                             <thead>
                             <tr>
-                                <th>{{ t('TSX002_10') }}</th>
-                                <th>{{ t('TSX002_11') }}</th>
+                                <th>{{ t('TSX002A_10') }}</th>
+                                <th>{{ t('TSX002A_11') }}</th>
                                 <th v-for="col in periodColumns" :key="col">{{ col }}</th>
                             </tr>
                             </thead>

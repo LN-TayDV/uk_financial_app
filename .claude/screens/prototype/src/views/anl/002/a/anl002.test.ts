@@ -28,6 +28,7 @@ describe('ANL002a — Portfolio Rebalance component', () => {
         vm.screenState.value = 'INITIAL'
         vm.currentStep.value = 1
         vm.selectedPortfolio.value = 'main'
+        vm.currentPortfolioId.value = ''
         vm.kpi.value = null
         vm.allocations.value = []
         vm.trades.value = []
@@ -70,9 +71,32 @@ describe('ANL002a — Portfolio Rebalance component', () => {
         await waitForLoaded(wrapper)
         const html = wrapper.html()
 
+        // Context contract: portfolioId phải được nạp vào VM (SPEC §14.1)
+        expect(vm.currentPortfolioId.value).toBe('pfl-002')
+        expect(html).toContain('pfl-002')
         expect(html).toContain('Cân bằng lại danh mục')
         expect(html).toContain('Danh mục:')
         wrapper.unmount()
+    })
+
+    it('keeps the portfolioId across a portfolio selector change', async () => {
+        const wrapper = await mountScreen('pfl-001')
+        await waitForLoaded(wrapper)
+        expect(vm.currentPortfolioId.value).toBe('pfl-001')
+
+        vm.selectedPortfolio.value = 'longterm'
+        vm.onPortfolioChange()
+        await waitForLoaded(wrapper)
+
+        expect(vm.currentPortfolioId.value).toBe('longterm')
+        expect(vm.selectedPortfolio.value).toBe('longterm')
+        wrapper.unmount()
+    })
+
+    it('syncs the selector when the inherited portfolioId matches a catalog entry', async () => {
+        await vm.loadData('main')
+        expect(vm.currentPortfolioId.value).toBe('main')
+        expect(vm.selectedPortfolio.value).toBe('main')
     })
 
     it('shows portfolio selector with correct options', async () => {

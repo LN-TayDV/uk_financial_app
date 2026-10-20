@@ -123,6 +123,15 @@
     color: var(--uk-app-text-muted);
 }
 
+.anl002 .portfolio-bar__id {
+    font-size: 11px;
+    font-family: var(--uk-app-font-mono, monospace);
+    color: var(--uk-app-text-muted);
+    padding: 2px 8px;
+    border: 1px solid var(--uk-app-border);
+    border-radius: 999px;
+}
+
 .anl002 .form-select {
     height: 36px;
     padding: 0 12px;

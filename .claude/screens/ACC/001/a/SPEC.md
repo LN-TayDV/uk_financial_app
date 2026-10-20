@@ -550,22 +550,25 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (47 items)
-- [x] §36A DTO Field column filled — All rows map to DTO or —
-- [x] §36A Use Case column filled — UC-ACC-001, UC-ACC-002, UC-ACC-003, UC-ACC-004
-- [x] §4 SDL Pattern Decision (SDL-A / T1 + FB-07) — §4.1
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-AUX / Z-WORK) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.4
-- [x] State Machine present (≥3 states) — §9: 8 states (INITIAL/LOADING/LOADED/ERROR/EMPTY/BREACH/PARTIAL_LOAD/EXPORTING)
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 11 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 102 keys `ACC001_N` vi/en paired
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
-- [x] Responsive behavior specified — §8
-- [x] Accessibility (A11Y) specified — §8
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10 references domain/design.md §6.1 (47 items) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-001, UC-ACC-002, UC-ACC-003, UC-ACC-004 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1 + FB-07) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-AUX / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.4 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states (INITIAL/LOADING/LOADED/ERROR/EMPTY/BREACH/PARTIAL_LOAD/EXPORTING) |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 11 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 102 keys `ACC001_N` vi/en paired |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+| 15 | Responsive behavior specified | PASS | §8 |
+| 16 | Accessibility (A11Y) specified | PASS | §8 |
+
 
 ---
 

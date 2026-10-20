@@ -231,17 +231,32 @@ interface FormulaQuery {
 ### 7.2 Result DTO
 
 ```typescript
+type Provenance = 'VERIFIED' | 'DERIVED' | 'FINANCIAL_REFERENCE' | 'MOCK' | 'DOMAIN_GAP';
+
 interface FormulaDTO {
+    id: string;
     maCongThuc: string;
     tenCongThuc: string;
     theLoai: 'RATIO' | 'GROWTH' | 'LEVERAGE' | 'CASH_FLOW' | 'CUSTOM';
     bieuThuc: string;
+    /** Biểu thức gốc trong tài liệu (dùng \\over) — giữ để đối chiếu nguồn. */
+    bieuThucGoc?: string;
     bienSo: string[];
     moTa: string;
     viDuSo?: string;
+    /** Giá trị ví dụ (luôn dạng thập phân gốc: 0.1848 = 18,48%). */
+    exampleValue?: number;
+    donVi?: 'PCT' | 'X' | 'LAN' | 'VND';
+    /** Bộ giá trị đầu vào ví dụ — dùng để chạy thử ngay trên FRM-001/FRM-102. */
+    exampleInputs?: Record<string, number>;
     phienBan: string;
     trangThai: 'ACTIVE' | 'DRAFT' | 'DEPRECATED';
     damodaranRef?: string;
+    /** Evidence marker — mức độ chắc chắn của định nghĩa công thức. */
+    provenance: Provenance;
+    /** Ghi chú truy vết tới artifact nguồn (EXTRACTION_MATRIX / CONCEPT_CATALOG). */
+    provenanceNote?: string;
+    dependencies: Array<{variable: string; derivedFrom?: string}>;
     createdAt: string;
     updatedAt: string;
 }
@@ -380,22 +395,22 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 22 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 22 rows
-- [x] §36A DTO Field column filled — All rows map to FormulaDTO / FormulaCatalogDTO / commands
-- [x] §36A Use Case column filled — UC-FRM-001…004
-- [x] §4 SDL Pattern Decision (SDL-A / T1) — §4.1
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.3
-- [x] State Machine present (≥3 states) — §9: 9 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 5 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 25 keys `FRM001_N`
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
-
----
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 22 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to FormulaDTO / FormulaCatalogDTO / commands |
+| 3 | §36A Use Case column filled | PASS | UC-FRM-001…004 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 5 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 38 keys `FRM001_N` |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
 
 ## §12 Damodaran BC Mapping
 
@@ -442,17 +457,30 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 22 items, 
   "FRM001_19": "Mô tả",
   "FRM001_20": "Biến đầu vào",
   "FRM001_21": "Ví dụ số",
-  "FRM001_22": "Không tìm thấy công thức",
-  "FRM001_23": "Không thể tính — kiểm tra biến đầu vào",
+  "FRM001_22": "Không tìm thấy công thức.",
+  "FRM001_23": "Không thể tính — kiểm tra biến đầu vào.",
   "FRM001_24": "Đang tải...",
-  "FRM001_25": "Đang tính..."
+  "FRM001_25": "Đang tính...",
+  "FRM001_26": "Hoạt động",
+  "FRM001_27": "Nháp",
+  "FRM001_28": "Đóng băng",
+  "FRM001_29": "Đóng",
+  "FRM001_30": "Phụ thuộc",
+  "FRM001_31": "Thử lại",
+  "FRM001_32": "Nguồn",
+  "FRM001_33": "Kết quả",
+  "FRM001_34": "Đã kiểm chứng",
+  "FRM001_35": "Suy ra",
+  "FRM001_36": "Tham khảo tài chính",
+  "FRM001_37": "Dữ liệu giả lập",
+  "FRM001_38": "Thiếu nguồn nghiệp vụ",
+  "FRM001_39": "Dòng tiền"
 }
 ```
 
-**§13 total: 25 keys. Format: `FRM001_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 39 keys. Format: `FRM001_{N}`. vi/en parity: OK. Status: PASS.**
 
----
-
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-001A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`keys.*`). SPEC §13 dùng keys numeric `FRM001_{N}` (singleton prefix rule). Nội dung registry đã đồng bộ với ViewModel; migration sang registry numeric sẽ thực hiện cùng bước step-5 (code).
 ## §14 Liên kết
 
 - **Parent**: [06-phan-he-cong-thuc.md](../../06-phan-he-cong-thuc.md)

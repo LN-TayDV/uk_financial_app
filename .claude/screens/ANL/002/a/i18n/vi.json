@@ -3,7 +3,7 @@
     "screenName": "Cân bằng lại danh mục",
     "keys": {
         "ANL002_1": "Cân bằng lại danh mục",
-        "ANL002_2": "Danh mục",
+        "ANL002_2": "Danh mục:",
         "ANL002_3": "Danh mục chính",
         "ANL002_4": "Danh mục dài hạn",
         "ANL002_5": "Nợ/Vốn hiện tại",
@@ -42,9 +42,6 @@
         "ANL002_38": "Trades đề xuất",
         "ANL002_39": "Giá trị chênh lệch",
         "ANL002_40": "Xác nhận thực hiện",
-        "ANL002_41": "Bước 1",
-        "ANL002_42": "Bước 2",
-        "ANL002_43": "Bước 3",
         "ANL002_44": "Xem Drift",
         "ANL002_45": "Xem Trades",
         "ANL002_46": "Xác nhận",

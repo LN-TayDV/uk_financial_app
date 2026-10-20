@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title data-i18n="ORD002_1">ORD-002 — Chi tiết lệnh</title>
+    <title data-i18n="ORD002A_1">ORD-002 — Chi tiết lệnh</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /*
@@ -385,6 +385,97 @@
             display: block;
         }
 
+        /* === State / empty / toast / modal === */
+        .state-empty {
+            padding: 28px 20px;
+            text-align: center;
+            color: var(--uk-app-text-muted);
+            font-size: 14px;
+        }
+
+        .progress-label {
+            font-size: 13px;
+            color: var(--uk-app-text-muted);
+            white-space: nowrap;
+        }
+
+        .badge--partial {
+            background: var(--uk-app-warning-bg);
+            color: var(--uk-app-warning);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 60;
+            padding: 12px 18px;
+            border-radius: var(--uk-app-radius-sm);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+            font-size: 14px;
+            font-weight: 500;
+            background: var(--uk-app-success-bg);
+            color: var(--uk-app-success);
+        }
+
+        .toast--error {
+            background: var(--uk-app-danger-bg);
+            color: var(--uk-app-danger);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 70;
+            padding: 24px;
+        }
+
+        .modal-backdrop[hidden] {
+            display: none;
+        }
+
+        .modal {
+            background: var(--uk-app-surface);
+            border-radius: var(--uk-app-radius-lg);
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.24);
+            padding: 24px;
+            width: min(420px, 100%);
+        }
+
+        .modal__title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--uk-app-text);
+            margin-bottom: 10px;
+        }
+
+        .modal__body {
+            font-size: 14px;
+            color: var(--uk-app-text-muted);
+            margin-bottom: 6px;
+        }
+
+        .modal__body--strong {
+            color: var(--uk-app-text);
+            font-weight: 600;
+        }
+
+        .modal__actions {
+            display: flex;
+            gap: var(--uk-app-gap-sm);
+            margin-top: 18px;
+            justify-content: flex-end;
+        }
+
         @media (max-width: 768px) {
             .detail-grid {
                 grid-template-columns: 1fr;
@@ -393,120 +484,129 @@
     </style>
 </head>
 <body>
-<div class="container" id="app" role="main" data-i18n-aria="ORD002_ARIA_APP">
+<div class="container" id="app" role="main" data-i18n-aria="ORD002A_35">
+
+    <div class="toast" id="toast" hidden></div>
 
     <header class="header">
         <div class="header__left">
-            <button class="back-btn" data-i18n="ORD002_2">← Quay lại</button>
+            <button class="back-btn" data-i18n="ORD002A_2">← Quay lại</button>
             <div class="header__info">
-                <span class="header__title" id="order-id" data-i18n="ORD002_3">ORD-001</span>
-                <span class="header__subtitle type-buy" id="order-side" data-i18n="ORD002_4">Mua VNM</span>
+                <span class="header__title" id="order-id">ORD-2026-045</span>
+                <span class="header__subtitle type-buy" id="order-side">Mua VCB</span>
             </div>
         </div>
-        <div class="header__actions">
-            <button class="btn btn--primary" data-i18n="ORD002_5">+ Lệnh mới</button>
-            <button class="btn btn--danger" id="btn-cancel-order" data-i18n="ORD002_6">Hủy lệnh</button>
+        <div class="header__actions" role="group" data-i18n-aria="ORD002A_36">
+            <button class="btn btn--primary" data-i18n="ORD002A_31">+ Lệnh mới</button>
+            <button class="btn btn--outline" id="btn-modify-order" data-i18n="ORD002A_33">Sửa lệnh</button>
+            <button class="btn btn--danger" id="btn-cancel-order" data-i18n="ORD002A_32">Hủy lệnh"></button>
+            <button class="btn btn--outline" id="btn-export-order" data-i18n="ORD002A_34">Xuất CSV</button>
         </div>
     </header>
 
     <section class="status-card">
         <div class="status-card__header">
-            <span class="status-card__label" data-i18n="ORD002_7">Trạng thái</span>
-            <span class="badge badge--pending" id="status-badge" data-i18n="ORD002_8">Khớp một phần</span>
+            <span class="status-card__label" data-i18n="ORD002A_4">Trạng thái</span>
+            <span class="badge badge--pending" id="status-badge">Chờ</span>
         </div>
         <div class="status-card__progress">
+            <span class="progress-label" data-i18n="ORD002A_58">Tiến độ khớp</span>
             <div class="progress-bar">
-                <div class="progress-bar__fill progress-bar__fill--partial" id="progress-fill" style="width: 50%;"></div>
+                <div class="progress-bar__fill" id="progress-fill" style="width: 0%;"></div>
             </div>
-            <span class="progress-text" id="progress-text" data-i18n="ORD002_9">50% (50/100)</span>
+            <span class="progress-text" id="progress-text">0% (0/300)</span>
         </div>
     </section>
 
     <div class="detail-grid">
         <div class="detail-card">
-            <div class="detail-card__title" data-i18n="ORD002_10">Thông tin lệnh</div>
+            <div class="detail-card__title" data-i18n="ORD002A_19">Thông tin lệnh</div>
             <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_11">Mã lệnh</span>
-                <span class="detail-row__value" id="detail-order-id">ORD-001</span>
+                <span class="detail-row__label" data-i18n="ORD002A_3">Mã lệnh</span>
+                <span class="detail-row__value" id="detail-order-id">ORD-2026-045</span>
             </div>
             <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_12">Loại</span>
+                <span class="detail-row__label" data-i18n="ORD002A_5">Loại</span>
                 <span class="detail-row__value type-buy" id="detail-side">Mua</span>
             </div>
             <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_13">Order Type</span>
-                <span class="detail-row__value" id="detail-order-type" data-i18n="ORD002_13a">Thị trường</span>
+                <span class="detail-row__label" data-i18n="ORD002A_6">Kiểu giá</span>
+                <span class="detail-row__value" id="detail-order-type">Giá giới hạn</span>
             </div>
             <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_14">Thời gian</span>
-                <span class="detail-row__value" id="detail-time">19/09/2026 10:30</span>
+                <span class="detail-row__label" data-i18n="ORD002A_7">Thời gian tạo</span>
+                <span class="detail-row__value" id="detail-time">2026-10-11 08:48</span>
             </div>
-        </div>
-
-        <div class="detail-card">
-            <div class="detail-card__title" data-i18n="ORD002_15">Chứng khoán</div>
-            <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_16">Mã</span>
-                <span class="detail-row__value detail-row__value--link" id="detail-symbol">VNM</span>
-            </div>
-            <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_17">Tên</span>
-                <span class="detail-row__value" id="detail-symbol-name">Vinamilk</span>
-            </div>
-            <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_18">Giá</span>
-                <span class="detail-row__value" id="detail-price">85.000 đ</span>
+            <div class="detail-row" id="row-cancel-reason" hidden>
+                <span class="detail-row__label" data-i18n="ORD002A_55">Lý do hủy</span>
+                <span class="detail-row__value detail-row__value--danger" id="detail-cancel-reason"></span>
             </div>
         </div>
 
         <div class="detail-card">
-            <div class="detail-card__title" data-i18n="ORD002_19">Số lượng</div>
+            <div class="detail-card__title" data-i18n="ORD002A_8">Chứng khoán</div>
             <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_20">Yêu cầu</span>
-                <span class="detail-row__value" id="detail-qty-required">100</span>
+                <span class="detail-row__label" data-i18n="ORD002A_9">Mã</span>
+                <span class="detail-row__value detail-row__value--link" id="detail-symbol">VCB</span>
             </div>
             <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_21">Đã khớp</span>
-                <span class="detail-row__value detail-row__value--success" id="detail-qty-filled">50</span>
+                <span class="detail-row__label" data-i18n="ORD002A_10">Tên</span>
+                <span class="detail-row__value" id="detail-symbol-name">Ngân hàng TMCP Ngoại thương VN</span>
             </div>
             <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_22">Còn lại</span>
-                <span class="detail-row__value" id="detail-qty-remaining">50</span>
+                <span class="detail-row__label" data-i18n="ORD002A_11">Giá</span>
+                <span class="detail-row__value" id="detail-price">89.000 đ</span>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-card__title" data-i18n="ORD002A_12">Số lượng</div>
+            <div class="detail-row">
+                <span class="detail-row__label" data-i18n="ORD002A_12">Số lượng</span>
+                <span class="detail-row__value" id="detail-qty-required">300</span>
             </div>
             <div class="detail-row">
-                <span class="detail-row__label" data-i18n="ORD002_23">Tổng</span>
-                <span class="detail-row__value" id="detail-total">4.250.000 đ</span>
+                <span class="detail-row__label" data-i18n="ORD002A_13">Đã khớp</span>
+                <span class="detail-row__value detail-row__value--success" id="detail-qty-filled">0</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-row__label" data-i18n="ORD002A_14">Còn lại</span>
+                <span class="detail-row__value" id="detail-qty-remaining">300</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-row__label" data-i18n="ORD002A_15">Tổng giá trị</span>
+                <span class="detail-row__value" id="detail-total">26.700.000 đ</span>
             </div>
         </div>
     </div>
 
-    <div class="tabs" role="tablist" data-i18n-aria="ORD002_ARIA_TABS">
-        <button class="tab active" role="tab" id="tab-btn-details" data-tab="details" data-i18n="ORD002_24" onclick="ScreenController.switchTab('details')">Chi tiết</button>
-        <button class="tab" role="tab" id="tab-btn-fills" data-tab="fills" data-i18n="ORD002_25" onclick="ScreenController.switchTab('fills')">Fills</button>
+    <div class="tabs" role="tablist" data-i18n-aria="ORD002A_37">
+        <button class="tab active" role="tab" id="tab-btn-details" data-tab="details" data-i18n="ORD002A_20" onclick="ScreenController.switchTab('details')">Chi tiết</button>
+        <button class="tab" role="tab" id="tab-btn-fills" data-tab="fills" data-i18n="ORD002A_21" onclick="ScreenController.switchTab('fills')">Lịch sử khớp</button>
     </div>
 
     <div class="tab-content active" id="tab-details" role="tabpanel">
         <div class="card">
             <div class="card__header">
-                <h2 class="card__title" data-i18n="ORD002_26">Thông tin đầy đủ</h2>
+                <h2 class="card__title" data-i18n="ORD002A_22">Thông tin đầy đủ</h2>
             </div>
             <div class="card__body">
                 <div class="detail-grid" style="margin-bottom: 0;">
                     <div class="detail-row">
-                        <span class="detail-row__label" data-i18n="ORD002_27">Danh mục</span>
-                        <span class="detail-row__value" id="detail-portfolio" data-i18n="ORD002_27a">Danh mục chính</span>
+                        <span class="detail-row__label" data-i18n="ORD002A_17">Danh mục</span>
+                        <span class="detail-row__value" id="detail-portfolio">Danh mục chính</span>
                     </div>
                     <div class="detail-row">
-                        <span class="detail-row__label" data-i18n="ORD002_28">Giá thực hiện</span>
-                        <span class="detail-row__value" id="detail-exec-price">85.000 đ</span>
+                        <span class="detail-row__label" data-i18n="ORD002A_18">Giá khớp bình quân</span>
+                        <span class="detail-row__value" id="detail-exec-price">0 đ</span>
                     </div>
                     <div class="detail-row">
-                        <span class="detail-row__label" data-i18n="ORD002_29">Tổng giá trị</span>
-                        <span class="detail-row__value" id="detail-total-value">8.500.000 đ</span>
+                        <span class="detail-row__label" data-i18n="ORD002A_57">Số tiền đã khớp</span>
+                        <span class="detail-row__value" id="detail-filled-amount">0 đ</span>
                     </div>
                     <div class="detail-row">
-                        <span class="detail-row__label" data-i18n="ORD002_30">Phí giao dịch</span>
-                        <span class="detail-row__value" id="detail-fee">25.500 đ</span>
+                        <span class="detail-row__label" data-i18n="ORD002A_16">Phí giao dịch</span>
+                        <span class="detail-row__value" id="detail-fee">0 đ</span>
                     </div>
                 </div>
             </div>
@@ -516,22 +616,36 @@
     <div class="tab-content" id="tab-fills" role="tabpanel">
         <div class="card">
             <div class="card__header">
-                <h2 class="card__title" data-i18n="ORD002_31">Lịch sử Fill</h2>
+                <h2 class="card__title" data-i18n="ORD002A_21">Lịch sử khớp</h2>
             </div>
             <div class="card__body" style="padding: 0;">
+                <p class="state-empty" id="fills-empty" data-i18n="ORD002A_42" hidden>Chưa có lịch sử khớp</p>
                 <table class="data-table" id="fills-table">
                     <thead>
                     <tr>
-                        <th data-i18n="ORD002_32">Thời gian</th>
-                        <th data-i18n="ORD002_33">Giá</th>
-                        <th data-i18n="ORD002_34">Số lượng</th>
-                        <th data-i18n="ORD002_35">Tổng</th>
-                        <th data-i18n="ORD002_36">Phí</th>
+                        <th data-i18n="ORD002A_50">Thời gian</th>
+                        <th data-i18n="ORD002A_51">Giá</th>
+                        <th data-i18n="ORD002A_52">Số lượng</th>
+                        <th data-i18n="ORD002A_53">Tổng</th>
+                        <th data-i18n="ORD002A_54">Phí</th>
                     </tr>
                     </thead>
                     <tbody id="fills-tbody">
                     </tbody>
                 </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Z-DLG: cancel confirmation -->
+    <div class="modal-backdrop" id="cancel-modal" role="dialog" aria-modal="true" data-i18n-aria="ORD002A_43" hidden>
+        <div class="modal">
+            <h2 class="modal__title" data-i18n="ORD002A_43">Xác nhận hủy lệnh</h2>
+            <p class="modal__body" data-i18n="ORD002A_44">Bạn có chắc muốn hủy lệnh này?</p>
+            <p class="modal__body modal__body--strong" id="cancel-modal-order-id"></p>
+            <div class="modal__actions">
+                <button class="btn btn--danger" id="btn-confirm-cancel" data-i18n="ORD002A_45">Xác nhận</button>
+                <button class="btn btn--outline" id="btn-close-cancel" data-i18n="ORD002A_46">Không hủy</button>
             </div>
         </div>
     </div>
@@ -554,102 +668,126 @@
 // ============================================================
 var i18nData = {
     vi: {
-        "ORD002_1": "ORD-002 — Chi tiết lệnh",
-        "ORD002_2": "← Quay lại",
-        "ORD002_3": "ORD-001",
-        "ORD002_4": "Mua VNM",
-        "ORD002_5": "+ Lệnh mới",
-        "ORD002_6": "Hủy lệnh",
-        "ORD002_7": "Trạng thái",
-        "ORD002_8": "Khớp một phần",
-        "ORD002_9": "50% (50/100)",
-        "ORD002_10": "Thông tin lệnh",
-        "ORD002_11": "Mã lệnh",
-        "ORD002_12": "Loại",
-        "ORD002_13": "Order Type",
-        "ORD002_13a": "Thị trường",
-        "ORD002_14": "Thời gian",
-        "ORD002_15": "Chứng khoán",
-        "ORD002_16": "Mã",
-        "ORD002_17": "Tên",
-        "ORD002_18": "Giá",
-        "ORD002_19": "Số lượng",
-        "ORD002_20": "Yêu cầu",
-        "ORD002_21": "Đã khớp",
-        "ORD002_22": "Còn lại",
-        "ORD002_23": "Tổng",
-        "ORD002_24": "Chi tiết",
-        "ORD002_25": "Fills",
-        "ORD002_26": "Thông tin đầy đủ",
-        "ORD002_27": "Danh mục",
-        "ORD002_27a": "Danh mục chính",
-        "ORD002_28": "Giá thực hiện",
-        "ORD002_29": "Tổng giá trị",
-        "ORD002_30": "Phí giao dịch",
-        "ORD002_31": "Lịch sử Fill",
-        "ORD002_32": "Thời gian",
-        "ORD002_33": "Giá",
-        "ORD002_34": "Số lượng",
-        "ORD002_35": "Tổng",
-        "ORD002_36": "Phí",
-        "ORD002_37": "Khớp một phần",
-        "ORD002_38": "Đã khớp",
-        "ORD002_39": "Đang chờ",
-        "ORD002_40": "Đã hủy",
-        "ORD002_41": "Mua",
-        "ORD002_42": "Bán",
-        "ORD002_ARIA_APP": "Màn hình ORD-002 — Chi tiết lệnh",
-        "ORD002_ARIA_TOOLBAR": "Chức năng",
-        "ORD002_ARIA_TABS": "Tab chi tiết lệnh"
+        "ORD002A_1": "ORD-002 — Chi tiết lệnh",
+        "ORD002A_2": "← Quay lại",
+        "ORD002A_3": "Mã lệnh",
+        "ORD002A_4": "Trạng thái",
+        "ORD002A_5": "Loại",
+        "ORD002A_6": "Kiểu giá",
+        "ORD002A_7": "Thời gian tạo",
+        "ORD002A_8": "Chứng khoán",
+        "ORD002A_9": "Mã",
+        "ORD002A_10": "Tên",
+        "ORD002A_11": "Giá",
+        "ORD002A_12": "Số lượng",
+        "ORD002A_13": "Đã khớp",
+        "ORD002A_14": "Còn lại",
+        "ORD002A_15": "Tổng giá trị",
+        "ORD002A_16": "Phí giao dịch",
+        "ORD002A_17": "Danh mục",
+        "ORD002A_18": "Giá khớp bình quân",
+        "ORD002A_19": "Thông tin lệnh",
+        "ORD002A_20": "Chi tiết",
+        "ORD002A_21": "Lịch sử khớp",
+        "ORD002A_22": "Thông tin đầy đủ",
+        "ORD002A_23": "Chờ",
+        "ORD002A_24": "Khớp một phần",
+        "ORD002A_25": "Đã khớp",
+        "ORD002A_26": "Đã hủy",
+        "ORD002A_27": "Mua",
+        "ORD002A_28": "Bán",
+        "ORD002A_29": "Giá thị trường",
+        "ORD002A_30": "Giá giới hạn",
+        "ORD002A_31": "+ Lệnh mới",
+        "ORD002A_32": "Hủy lệnh",
+        "ORD002A_33": "Sửa lệnh",
+        "ORD002A_34": "Xuất CSV",
+        "ORD002A_35": "Màn hình ORD-002 — Chi tiết lệnh",
+        "ORD002A_36": "Chức năng",
+        "ORD002A_37": "Tab chi tiết lệnh",
+        "ORD002A_38": "Đang tải chi tiết lệnh...",
+        "ORD002A_39": "Không tìm thấy lệnh này",
+        "ORD002A_40": "Không thể tải chi tiết lệnh.",
+        "ORD002A_41": "Thử lại",
+        "ORD002A_42": "Chưa có lịch sử khớp",
+        "ORD002A_43": "Xác nhận hủy lệnh",
+        "ORD002A_44": "Bạn có chắc muốn hủy lệnh này?",
+        "ORD002A_45": "Xác nhận",
+        "ORD002A_46": "Không hủy",
+        "ORD002A_47": "Đã hủy lệnh",
+        "ORD002A_48": "Lệnh đã khớp hoặc đã hủy, không thể hủy",
+        "ORD002A_49": "Chỉ lệnh đang chờ mới được sửa",
+        "ORD002A_50": "Thời gian",
+        "ORD002A_51": "Giá",
+        "ORD002A_52": "Số lượng",
+        "ORD002A_53": "Tổng",
+        "ORD002A_54": "Phí",
+        "ORD002A_55": "Lý do hủy",
+        "ORD002A_56": "Đã xuất lệnh",
+        "ORD002A_57": "Số tiền đã khớp",
+        "ORD002A_58": "Tiến độ khớp",
+        "ORD002A_59": "Hủy lệnh chỉ áp dụng cho lệnh đang chờ"
     },
     en: {
-        "ORD002_1": "ORD-002 — Order Detail",
-        "ORD002_2": "← Back",
-        "ORD002_3": "ORD-001",
-        "ORD002_4": "Buy VNM",
-        "ORD002_5": "+ New Order",
-        "ORD002_6": "Cancel Order",
-        "ORD002_7": "Status",
-        "ORD002_8": "Partial Fill",
-        "ORD002_9": "50% (50/100)",
-        "ORD002_10": "Order Information",
-        "ORD002_11": "Order ID",
-        "ORD002_12": "Side",
-        "ORD002_13": "Order Type",
-        "ORD002_13a": "Market",
-        "ORD002_14": "Time",
-        "ORD002_15": "Securities",
-        "ORD002_16": "Symbol",
-        "ORD002_17": "Name",
-        "ORD002_18": "Price",
-        "ORD002_19": "Quantity",
-        "ORD002_20": "Required",
-        "ORD002_21": "Filled",
-        "ORD002_22": "Remaining",
-        "ORD002_23": "Total",
-        "ORD002_24": "Details",
-        "ORD002_25": "Fills",
-        "ORD002_26": "Full Information",
-        "ORD002_27": "Portfolio",
-        "ORD002_27a": "Main Portfolio",
-        "ORD002_28": "Execution Price",
-        "ORD002_29": "Total Value",
-        "ORD002_30": "Transaction Fee",
-        "ORD002_31": "Fill History",
-        "ORD002_32": "Time",
-        "ORD002_33": "Price",
-        "ORD002_34": "Quantity",
-        "ORD002_35": "Total",
-        "ORD002_36": "Fee",
-        "ORD002_37": "Partial Fill",
-        "ORD002_38": "Filled",
-        "ORD002_39": "Pending",
-        "ORD002_40": "Cancelled",
-        "ORD002_41": "Buy",
-        "ORD002_42": "Sell",
-        "ORD002_ARIA_APP": "ORD-002 screen — Order Detail",
-        "ORD002_ARIA_TOOLBAR": "Actions",
-        "ORD002_ARIA_TABS": "Order detail tabs"
+        "ORD002A_1": "ORD-002 — Order Detail",
+        "ORD002A_2": "← Back",
+        "ORD002A_3": "Order ID",
+        "ORD002A_4": "Status",
+        "ORD002A_5": "Side",
+        "ORD002A_6": "Order Type",
+        "ORD002A_7": "Created at",
+        "ORD002A_8": "Securities",
+        "ORD002A_9": "Symbol",
+        "ORD002A_10": "Name",
+        "ORD002A_11": "Price",
+        "ORD002A_12": "Quantity",
+        "ORD002A_13": "Filled",
+        "ORD002A_14": "Remaining",
+        "ORD002A_15": "Total Value",
+        "ORD002A_16": "Transaction Fee",
+        "ORD002A_17": "Portfolio",
+        "ORD002A_18": "Average Fill Price",
+        "ORD002A_19": "Order Information",
+        "ORD002A_20": "Details",
+        "ORD002A_21": "Fills",
+        "ORD002A_22": "Full Information",
+        "ORD002A_23": "Pending",
+        "ORD002A_24": "Partial Fill",
+        "ORD002A_25": "Filled",
+        "ORD002A_26": "Cancelled",
+        "ORD002A_27": "Buy",
+        "ORD002A_28": "Sell",
+        "ORD002A_29": "Market",
+        "ORD002A_30": "Limit",
+        "ORD002A_31": "+ New Order",
+        "ORD002A_32": "Cancel Order",
+        "ORD002A_33": "Modify Order",
+        "ORD002A_34": "Export CSV",
+        "ORD002A_35": "ORD-002 screen — Order Detail",
+        "ORD002A_36": "Actions",
+        "ORD002A_37": "Order detail tabs",
+        "ORD002A_38": "Loading order detail...",
+        "ORD002A_39": "Order not found",
+        "ORD002A_40": "Cannot load order detail.",
+        "ORD002A_41": "Retry",
+        "ORD002A_42": "No executions yet",
+        "ORD002A_43": "Confirm order cancellation",
+        "ORD002A_44": "Are you sure you want to cancel this order?",
+        "ORD002A_45": "Confirm",
+        "ORD002A_46": "Keep order",
+        "ORD002A_47": "Order cancelled",
+        "ORD002A_48": "Filled or cancelled orders cannot be cancelled",
+        "ORD002A_49": "Only pending orders can be modified",
+        "ORD002A_50": "Time",
+        "ORD002A_51": "Price",
+        "ORD002A_52": "Quantity",
+        "ORD002A_53": "Total",
+        "ORD002A_54": "Fee",
+        "ORD002A_55": "Cancellation reason",
+        "ORD002A_56": "Order exported",
+        "ORD002A_57": "Filled amount",
+        "ORD002A_58": "Fill progress",
+        "ORD002A_59": "Only pending orders can be cancelled"
     }
 };
 
@@ -680,38 +818,49 @@ function i18nApplyAll() {
 var DomainDataSource = {
     // ALGO-ORD04: getOrderDetail
     getOrderDetail: function(orderId) {
-        var order = this._getMockData().find(function(o) { return o.orderId === orderId; }) || this._getMockData()[0];
-        return order;
+        var orders = this._getMockData();
+        for (var i = 0; i < orders.length; i++) {
+            if (orders[i].orderId === orderId) return orders[i];
+        }
+        return null;
     },
 
     // ALGO-ORD05: getFillHistory
     getFillHistory: function(orderId) {
-        return this._getMockFills();
+        return this._getMockFills()[orderId] || [];
     },
 
     _getMockData: function() {
-        return {
-            orderId: 'ORD-001',
-            date: '2026-09-19 10:30',
-            symbol: 'VNM',
-            symbolName: 'Vinamilk',
-            side: 'BUY',
-            orderType: 'MARKET',
-            quantity: 100,
-            filledQty: 50,
-            price: 85000,
-            total: 8500000,
-            filledTotal: 4250000,
-            fee: 25500,
-            portfolio: 'Danh mục chính',
-            status: 'PARTIAL'
-        };
+        return [
+            {
+                orderId: 'ORD-2026-048', date: '2026-10-12 09:12', symbol: 'FPT',
+                symbolName: 'Công ty CP FPT', side: 'BUY', orderType: 'LIMIT',
+                quantity: 200, filledQty: 200, price: 135000, total: 27000000,
+                filledTotal: 27000000, fee: 81000, portfolio: 'Danh mục chính', status: 'FILLED'
+            },
+            {
+                orderId: 'ORD-2026-045', date: '2026-10-11 08:48', symbol: 'VCB',
+                symbolName: 'Ngân hàng TMCP Ngoại thương VN', side: 'BUY', orderType: 'LIMIT',
+                quantity: 300, filledQty: 0, price: 89000, total: 26700000,
+                filledTotal: 0, fee: 0, portfolio: 'Danh mục chính', status: 'PENDING'
+            },
+            {
+                orderId: 'ORD-2026-043', date: '2026-10-10 09:05', symbol: 'MWG',
+                symbolName: 'Công ty CP Thế Giới Di Động', side: 'BUY', orderType: 'MARKET',
+                quantity: 1000, filledQty: 0, price: 24500, total: 24500000,
+                filledTotal: 0, fee: 0, portfolio: 'Danh mục phụ', status: 'CANCELLED',
+                cancelReason: 'Đã hủy lệnh'
+            }
+        ];
     },
 
     _getMockFills: function() {
-        return [
-            { time: '2026-09-19 10:30:05', price: 85000, quantity: 50, total: 4250000, fee: 12750 }
-        ];
+        return {
+            'ORD-2026-048': [
+                { time: '2026-10-12 09:14:02', price: 135000, quantity: 120, total: 16200000, fee: 48600 },
+                { time: '2026-10-12 09:16:31', price: 135000, quantity: 80, total: 10800000, fee: 32400 }
+            ]
+        };
     }
 };
 
@@ -719,10 +868,33 @@ var DomainDataSource = {
 // LAYER 3: Dialog Service
 // ============================================================
 var DialogService = {
-    showCancelConfirm: function(orderId) {
-        if (confirm(i18nGetText('ORD002_6') + ' ' + orderId + '?')) {
-            alert('Order cancelled: ' + orderId);
+    showCancelConfirm: function(orderId, onConfirm) {
+        var modal = document.getElementById('cancel-modal');
+        var idEl = document.getElementById('cancel-modal-order-id');
+        if (idEl) idEl.textContent = orderId;
+        if (modal) modal.hidden = false;
+        var confirmBtn = document.getElementById('btn-confirm-cancel');
+        var closeBtn = document.getElementById('btn-close-cancel');
+        function cleanup() {
+            if (modal) modal.hidden = true;
+            if (confirmBtn) confirmBtn.removeEventListener('click', onConfirmClick);
+            if (closeBtn) closeBtn.removeEventListener('click', cleanup);
         }
+        function onConfirmClick() {
+            cleanup();
+            onConfirm();
+        }
+        if (confirmBtn) confirmBtn.addEventListener('click', onConfirmClick);
+        if (closeBtn) closeBtn.addEventListener('click', cleanup);
+    },
+
+    showToast: function(message, type) {
+        var toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.className = 'toast' + (type === 'error' ? ' toast--error' : '');
+        toast.hidden = false;
+        setTimeout(function() { toast.hidden = true; }, 3000);
     }
 };
 
@@ -731,12 +903,10 @@ var DialogService = {
 // ============================================================
 var MockService = {
     loadOrderDetail: function(orderId, callback) {
-        var resp = DomainDataSource.getOrderDetail(orderId);
-        callback(resp);
+        callback(DomainDataSource.getOrderDetail(orderId));
     },
     loadFills: function(orderId, callback) {
-        var resp = DomainDataSource.getFillHistory(orderId);
-        callback(resp);
+        callback(DomainDataSource.getFillHistory(orderId));
     }
 };
 
@@ -745,7 +915,7 @@ var MockService = {
 // ============================================================
 var ComponentFactory = {
     renderOrderDetail: function(data) {
-        var sideText = data.side === 'BUY' ? i18nGetText('ORD002_41') : i18nGetText('ORD002_42');
+        var sideText = data.side === 'BUY' ? i18nGetText('ORD002A_27') : i18nGetText('ORD002A_28');
         var sideClass = data.side === 'BUY' ? 'type-buy' : 'type-sell';
 
         // Header
@@ -755,14 +925,14 @@ var ComponentFactory = {
         orderSide.className = 'header__subtitle ' + sideClass;
 
         // Status
-        var statusText = data.status === 'PARTIAL' ? i18nGetText('ORD002_37') :
-                        data.status === 'FILLED' ? i18nGetText('ORD002_38') :
-                        data.status === 'PENDING' ? i18nGetText('ORD002_39') :
-                        i18nGetText('ORD002_40');
+        var statusText = data.status === 'PARTIAL' ? i18nGetText('ORD002A_24') :
+                        data.status === 'FILLED' ? i18nGetText('ORD002A_25') :
+                        data.status === 'PENDING' ? i18nGetText('ORD002A_23') :
+                        i18nGetText('ORD002A_26');
         document.getElementById('status-badge').textContent = statusText;
 
         // Progress
-        var pct = Math.round((data.filledQty / data.quantity) * 100);
+        var pct = data.quantity ? Math.round((data.filledQty / data.quantity) * 100) : 0;
         var progressFill = document.getElementById('progress-fill');
         progressFill.style.width = pct + '%';
         progressFill.className = 'progress-bar__fill' + (pct < 100 ? ' progress-bar__fill--partial' : '');
@@ -773,34 +943,73 @@ var ComponentFactory = {
         var detailSide = document.getElementById('detail-side');
         detailSide.textContent = sideText;
         detailSide.className = 'detail-row__value ' + sideClass;
+        document.getElementById('detail-order-type').textContent =
+            data.orderType === 'MARKET' ? i18nGetText('ORD002A_29') : i18nGetText('ORD002A_30');
         document.getElementById('detail-time').textContent = data.date;
         document.getElementById('detail-symbol').textContent = data.symbol;
         document.getElementById('detail-symbol-name').textContent = data.symbolName;
-        document.getElementById('detail-price').textContent = data.price.toLocaleString() + ' đ';
+        document.getElementById('detail-price').textContent = data.price.toLocaleString('vi-VN') + ' đ';
         document.getElementById('detail-qty-required').textContent = data.quantity;
         document.getElementById('detail-qty-filled').textContent = data.filledQty;
         document.getElementById('detail-qty-remaining').textContent = data.quantity - data.filledQty;
-        document.getElementById('detail-total').textContent = data.filledTotal.toLocaleString() + ' đ';
+        document.getElementById('detail-total').textContent = data.total.toLocaleString('vi-VN') + ' đ';
         document.getElementById('detail-portfolio').textContent = data.portfolio;
-        document.getElementById('detail-exec-price').textContent = data.price.toLocaleString() + ' đ';
-        document.getElementById('detail-total-value').textContent = data.total.toLocaleString() + ' đ';
-        document.getElementById('detail-fee').textContent = data.fee.toLocaleString() + ' đ';
+        document.getElementById('detail-filled-amount').textContent = data.filledTotal.toLocaleString('vi-VN') + ' đ';
+
+        // AF-2: lý do hủy (chỉ lệnh CANCELLED)
+        var reasonRow = document.getElementById('row-cancel-reason');
+        if (reasonRow) {
+            reasonRow.hidden = data.status !== 'CANCELLED';
+            if (data.status === 'CANCELLED') {
+                document.getElementById('detail-cancel-reason').textContent = data.cancelReason || i18nGetText('ORD002A_47');
+            }
+        }
+
+        // BR-ORD-20: chỉ lệnh PENDING mới được hủy / sửa
+        var isPending = data.status === 'PENDING';
+        var cancelBtn = document.getElementById('btn-cancel-order');
+        var modifyBtn = document.getElementById('btn-modify-order');
+        if (cancelBtn) {
+            cancelBtn.disabled = !isPending;
+            cancelBtn.setAttribute('title', isPending ? '' : i18nGetText('ORD002A_59'));
+        }
+        if (modifyBtn) {
+            modifyBtn.hidden = !isPending;
+        }
     },
 
     renderFills: function(fills) {
         var tbody = document.getElementById('fills-tbody');
+        var empty = document.getElementById('fills-empty');
+        var table = document.getElementById('fills-table');
         if (!tbody) return;
         tbody.innerHTML = '';
 
-        fills.forEach(function(f) {
+        // AF-1: lệnh chưa có khớp
+        if (empty) empty.hidden = fills.length > 0;
+        if (table) table.hidden = fills.length === 0;
+
+        fills.slice().sort(function(a, b) { return a.time.localeCompare(b.time); }).forEach(function(f) {
             var tr = document.createElement('tr');
             tr.innerHTML = '<td>' + f.time + '</td>' +
-                          '<td>' + f.price.toLocaleString() + ' đ</td>' +
+                          '<td>' + f.price.toLocaleString('vi-VN') + ' đ</td>' +
                           '<td>' + f.quantity + '</td>' +
-                          '<td>' + f.total.toLocaleString() + ' đ</td>' +
-                          '<td>' + f.fee.toLocaleString() + ' đ</td>';
+                          '<td>' + f.total.toLocaleString('vi-VN') + ' đ</td>' +
+                          '<td>' + f.fee.toLocaleString('vi-VN') + ' đ</td>';
             tbody.appendChild(tr);
         });
+
+        // BR-ORD-17: giá khớp bình quân + tổng phí
+        var totalQty = 0, weighted = 0, totalFee = 0;
+        fills.forEach(function(f) {
+            totalQty += f.quantity;
+            weighted += f.price * f.quantity;
+            totalFee += f.fee;
+        });
+        var avgEl = document.getElementById('detail-exec-price');
+        var feeEl = document.getElementById('detail-fee');
+        if (avgEl) avgEl.textContent = totalQty ? Math.round(weighted / totalQty).toLocaleString('vi-VN') + ' đ' : '0 đ';
+        if (feeEl) feeEl.textContent = totalFee.toLocaleString('vi-VN') + ' đ';
     }
 };
 
@@ -809,7 +1018,8 @@ var ComponentFactory = {
 // ============================================================
 var ScreenController = {
     state: 'INITIAL',
-    currentOrderId: 'ORD-001',
+    currentOrderId: 'ORD-2026-045',
+    order: null,
 
     init: function() {
         i18nApplyAll();
@@ -821,21 +1031,34 @@ var ScreenController = {
         var self = this;
         this.state = 'LOADING';
 
-        MockService.loadOrderDetail(this.currentOrderId, function(data) {
-            ComponentFactory.renderOrderDetail(data);
-            self.state = 'LOADED';
-        });
+        var data = DomainDataSource.getOrderDetail(this.currentOrderId);
+        if (!data) {
+            this.state = 'NOT_FOUND';
+            return;
+        }
+        this.order = data;
+        ComponentFactory.renderOrderDetail(data);
+        this.state = 'LOADED';
 
-        MockService.loadFills(this.currentOrderId, function(fills) {
-            ComponentFactory.renderFills(fills);
-        });
+        var fills = DomainDataSource.getFillHistory(this.currentOrderId);
+        ComponentFactory.renderFills(fills);
     },
 
     _bindEvents: function() {
         var cancelBtn = document.getElementById('btn-cancel-order');
+        var self = this;
         if (cancelBtn) {
             cancelBtn.addEventListener('click', function() {
-                DialogService.showCancelConfirm(ScreenController.currentOrderId);
+                if (!self.order || self.order.status !== 'PENDING') {
+                    DialogService.showToast(i18nGetText('ORD002A_48'), 'error');
+                    return;
+                }
+                DialogService.showCancelConfirm(self.currentOrderId, function() {
+                    self.order.status = 'CANCELLED';
+                    self.order.cancelReason = i18nGetText('ORD002A_47');
+                    ComponentFactory.renderOrderDetail(self.order);
+                    DialogService.showToast(i18nGetText('ORD002A_47'), 'success');
+                });
             });
         }
     },

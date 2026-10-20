@@ -25,6 +25,8 @@ const SCREENS_DIR = path.join(ROOT, '.claude', 'screens');
 // Fall back to .claude/MATRIX.md only if the workspace copy does not exist.
 const MATRIX_CANDIDATES = [
   path.join(ROOT, '.claude', 'step3', 'MATRIX.md'),
+  path.join(ROOT, '.claude', 'workflows', 'step3', 'MATRIX.md'),
+  path.join(ROOT, '.claude', 'screens', 'MATRIX.md'),
   path.join(ROOT, '.claude', 'MATRIX.md'),
 ];
 const MATRIX = MATRIX_CANDIDATES.find(p => fs.existsSync(p))

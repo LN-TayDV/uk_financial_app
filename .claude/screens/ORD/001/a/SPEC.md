@@ -118,9 +118,10 @@ FULL SCREEN (SDL-A / D1 — List density)
 | statusFilter | Z-SUB | [▼] | ✓ | M | always |
 | dateFrom | Z-SUB | date | — | M | always |
 | dateTo | Z-SUB | date | — | M | always |
-| searchInput | Z-SUB | [____] | — | M | always |
+| searchInput | Z-SUB | [____] | — | M | always — lọc theo mã lệnh / mã CK |
 | searchBtn | Z-SUB | [Search] | — | S | always |
 | symbolFilter | Z-SUB | [____] | — | M | always |
+| exportBtn | Z-CMD | [SEC] | — | S | always — tải CSV thật (ORD001_50) |
 | ordersTable | Z-WORK | table | ✓ | XL | LOADED state |
 | colCreatedAt | Z-WORK | column | — | M | — |
 | colSymbol | Z-WORK | column | — | M | — |
@@ -144,9 +145,20 @@ FULL SCREEN (SDL-A / D1 — List density)
 | dateTo | change | reload | — | LOADED | — |
 | searchInput | input | debounce search | — | LOADED | — |
 | searchBtn | click | reload | — | LOADED | ORD001_8 |
-| orderRow | click | navigate | — | → ORD-002 | ORD001_9 |
+| orderRow | click | navigate `ORD-002` với `?orderId={id}` | — | → ORD-002 | ORD001_9 |
 | cancelBtn | click | PUT /cancel | UC-ORD-004 | CANCELLING → LOADED | ORD001_20 |
 | pagination | click | load page | — | LOADED | — |
+
+### 4.6 Exceptions
+
+| Exception | Điều kiện | Xử lý runtime | Message |
+|-----------|-----------|---------------|---------|
+| **LOADING** | Đang tải danh sách lệnh | State box "Đang tải danh sách lệnh..." | ORD001_54 |
+| **EMPTY** | Chưa có lệnh nào trong hệ thống | Empty state "Chưa có lệnh nào" | ORD001_55 |
+| **EMPTY_FILTER** | Filter không khớp lệnh nào | Empty state "Không có lệnh khớp bộ lọc" + [Xóa bộ lọc] | ORD001_56 |
+| **ERROR** | API/network error | Error box "Đã xảy ra lỗi khi tải lệnh" + [Thử lại] | ORD001_57 / ORD001_58 |
+| **Lệnh không hủy được** | `status ≠ PENDING` | Toast lỗi, lệnh giữ nguyên | ORD001_64 |
+| **Deep-link không hợp lệ** | `?orderId` không tồn tại khi quay lại | Dùng filter mặc định, không crash | — |
 
 ---
 
@@ -251,14 +263,14 @@ interface OrderDTO {
 
 ## §8 Empty / Error States
 
-| State | Copy VN |
-|-------|---------|
-| **LOADING** | "Đang tải danh sách lệnh..." (ORD001_18) |
-| **LOADED** | Table populated, filters pristine |
-| **EMPTY** | "Chưa có lệnh nào. [Tạo lệnh mới]" (ORD001_17) |
-| **ERROR** | "Đã xảy ra lỗi khi tải lệnh" (ORD001_17) + [Thử lại] (ORD001_19) |
-| **CANCELLING** | Spinner on row [Hủy lệnh] |
-| **EMPTY_FILTER** | "Không có lệnh khớp bộ lọc." + [Xóa bộ lọc] |
+| State | Copy VN | I18N Key |
+|-------|---------|----------|
+| **LOADING** | "Đang tải danh sách lệnh..." | ORD001_54 |
+| **LOADED** | Table populated, filters pristine | — |
+| **EMPTY** | "Chưa có lệnh nào" | ORD001_55 |
+| **EMPTY_FILTER** | "Không có lệnh khớp bộ lọc" + [Xóa bộ lọc] | ORD001_56 |
+| **ERROR** | "Đã xảy ra lỗi khi tải lệnh" + [Thử lại] | ORD001_57 / ORD001_58 |
+| **CANCELLING** | Lệnh đang hủy — [Hủy lệnh] disabled | ORD001_63 |
 
 ---
 
@@ -334,20 +346,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 24 rows
-- [x] §36A DTO Field column filled — All rows map to OrderDTO or —
-- [x] §36A Use Case column filled — UC-ORD-001/002/003/004 on command items
-- [x] §4 SDL Pattern Decision (SDL-A / T1) — §4
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1 / §7.2
-- [x] State Machine present (≥3 states) — §9: 7 states
-- [x] §36D Damodaran / Regulatory BC Mapping — §12
-- [x] I18N keys ≥15 with screen prefix — §13: 20 keys `ORD001_N`
-- [x] §14 Liên kết (back links) — §14
-- [x] §11 checklist itself present — This section
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 24 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to OrderDTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-ORD-001/002/003/004 on command items |
+| 4 | §4 SDL Pattern Decision (SDL-A / T1) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 7 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 20 keys `ORD001_N` |
+| 13 | §14 Liên kết (back links) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
 
 ---
 
@@ -393,13 +408,27 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical).
   "ORD001_22": "Đã ghi nhận",
   "ORD001_23": "Cần theo dõi",
   "ORD001_50": "Xuất",
-  "ORD001_51": "Thao tác hàng loạt",
   "ORD001_52": "Đóng",
-  "ORD001_53": "Hủy lệnh"
+  "ORD001_53": "Hủy lệnh",
+  "ORD001_54": "Đang tải danh sách lệnh...",
+  "ORD001_55": "Chưa có lệnh nào",
+  "ORD001_56": "Không có lệnh khớp bộ lọc",
+  "ORD001_57": "Đã xảy ra lỗi khi tải lệnh",
+  "ORD001_58": "Thử lại",
+  "ORD001_59": "Danh sách lệnh",
+  "ORD001_60": "Chi tiết lệnh",
+  "ORD001_61": "Lọc trạng thái",
+  "ORD001_62": "Tìm theo mã lệnh hoặc mã chứng khoán",
+  "ORD001_63": "Đã hủy lệnh",
+  "ORD001_64": "Chỉ lệnh đang chờ mới được hủy",
+  "ORD001_65": "Đã xuất danh sách lệnh"
 }
 ```
 
-**§13 total: 27 keys. Format: `ORD001_N`. vi/en parity: OK. Status: PASS.**
+**§13 total: 40 keys. Format: `ORD001_N` (numeric thuần).**
+**Registry: `.claude/screens/ORD/001/a/i18n/vi.json` + `en.json` (cùng key set, vi/en parity OK).**
+**Runtime: `prototype/src/views/ord/001/a/ord001.vm.ts` — khớp 100% với SPEC.**
+**Ghi chú: `ORD001_51` (Thao tác hàng loạt) đã bị gỡ — không có UC nào hỗ trợ bulk action, nút "ảo" bị loại khỏi runtime + SPEC.**
 
 ---
 

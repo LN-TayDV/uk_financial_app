@@ -97,6 +97,62 @@ FULL SCREEN (SDL-A / D2 — List density)
 - Nút [Làm mới] tải lại dữ liệu
 - Nút [Xuất Excel] xuất bảng trạng thái
 
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| navBackBtn | Z-CMD | [NAV] | ✓ | S | always |
+| btnRefresh | Z-CMD | [PRI] | ✓ | S | LOADED |
+| btnExport | Z-CMD | [SEC] | ✓ | S | LOADED |
+| filterUnit | Z-SUB | [▼] | — | M | LOADED |
+| filterStatus | Z-SUB | [▼] | — | M | LOADED |
+| summaryStrip | Z-SUB | badge-row | ✓ | M | LOADED |
+| summaryTotal | Z-SUB | kpi | ✓ | S | LOADED |
+| summaryDone | Z-SUB | kpi | ✓ | S | LOADED |
+| summaryProcessing | Z-SUB | kpi | ✓ | S | LOADED |
+| summaryPending | Z-SUB | kpi | ✓ | S | LOADED |
+| consolidationGrid | Z-WORK | grid | ✓ | XL | LOADED |
+| colUnitName | Z-WORK | grid-col | — | L | LOADED |
+| colUnitCode | Z-WORK | grid-col | — | S | LOADED |
+| colPeriod | Z-WORK | grid-col | — | S | LOADED |
+| colStatus | Z-WORK | grid-col badge | — | S | LOADED |
+| colProgress | Z-WORK | grid-col progress | — | M | LOADED |
+| colLastUpdated | Z-WORK | grid-col | — | M | LOADED |
+| stateLoading | Z-WORK | display | — | XL | LOADING |
+| stateEmpty | Z-WORK | display | — | XL | EMPTY |
+| errorBanner | Z-WORK | banner | — | XL | ERROR |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| navBackBtn | click | navigate | — | → GOV-001 | GOV002_4 |
+| btnRefresh | click | reload | ALGO-GOV002-001 (get-consolidation-status) | LOADING → LOADED | GOV002_2 |
+| btnExport | click | export | — | LOADED | GOV002_3 |
+| filterUnit | change | filter | ALGO-GOV002-001 | LOADED (filtered) | GOV002_21 |
+| filterStatus | change | filter | ALGO-GOV002-001 | LOADED (filtered) | GOV002_22 |
+| summaryStrip | — | derive | ConsolidationStatusDTO.summary | LOADED | GOV002_20 |
+| consolidationGrid row | — | render | ConsolidationStatusDTO.items[] | LOADED | GOV002_5 |
+| errorBanner retry | click | reload | ALGO-GOV002-001 | LOADING → LOADED | GOV002_19 |
+
+### 4.6 Exceptions
+
+| Tình huống | Xử lý | Trạng thái |
+|---|---|---|
+| Không có `periodId` trong query | Dùng kỳ mặc định hiện tại, vẫn tải được | LOADED |
+| API lỗi | Banner lỗi + nút [Thử lại] | ERROR |
+| Không có đơn vị nào trong kỳ | Hiển thị "Không có dữ liệu" | EMPTY |
+| Lọc không khớp đơn vị/trạng thái | Grid rỗng + thông báo empty | LOADED (filtered) |
+| `progress` ngoài khoảng 0–100 | Clamp về 0–100 khi render | LOADED |
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Consolidation Grid | ALGO-GOV002-001 | `ConsolidationStatusDTO.items[]` |
+| Summary Strip | ALGO-GOV002-001 | `ConsolidationStatusDTO.summary` |
+| Filter Bar | ALGO-GOV002-001 | `ConsolidationStatusQuery.unitId/status` |
+
 ---
 
 ## §5 Trường & control
@@ -116,7 +172,7 @@ FULL SCREEN (SDL-A / D2 — List density)
 
 | Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
 |-----------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| navBack | ← Back | NAV | Click [NAV ← Back] | — | — | — | Navigate to GOV-001 | GOV-001 loaded | — | LOADED | GOV002_1 |
+| navBack | ← Back | NAV | Click [NAV ← Back] | — | — | — | Navigate to GOV-001 | GOV-001 loaded | — | LOADED | GOV002_4 |
 | refresh | Làm mới | PRI | Click [PRI Làm mới] | UC-GOV-002 | — | — | Reload consolidation data | LOADING → LOADED | ERROR | LOADING→LOADED | GOV002_2 |
 | exportExcel | Xuất Excel | SEC | Click [Xuất Excel] | UC-GOV-002 | — | — | Export status grid to Excel | File downloaded | ERROR | LOADED | GOV002_3 |
 
@@ -174,10 +230,10 @@ interface ConsolidationStatusDTO {
 
 | State | Copy VN |
 |-------|---------|
-| **LOADING** | "Đang tải trạng thái hợp nhất..." (GOV002_18) |
+| **LOADING** | "Đang tải trạng thái hợp nhất..." (GOV002_17) |
 | **LOADED** | Table populated with badges |
-| **EMPTY** | "Không có dữ liệu hợp nhất cho kỳ này." (GOV002_18) |
-| **ERROR** | "Không thể tải trạng thái hợp nhất." (GOV002_19) + [Thử lại] (GOV002_20) |
+| **EMPTY** | "Không có dữ liệu hợp nhất cho kỳ này." (GOV002_16) |
+| **ERROR** | "Không thể tải trạng thái hợp nhất." (GOV002_18) + [Thử lại] (GOV002_19) |
 
 ---
 
@@ -239,21 +295,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 18 items, 
 ---
 
 ## §11 §36B Canonical Checklist
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 17 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-GOV-002 |
+| 4 | §4 SDL Pattern Decision (SDL-A) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 5 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 4 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 22 keys `GOV002_N` |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 17 rows
-- [x] §36A DTO Field column filled — All rows map to DTO or —
-- [x] §36A Use Case column filled — UC-GOV-002
-- [x] §4 SDL Pattern Decision (SDL-A) — §4
-- [x] §4 Zone Allocation (Z-CMD / Z-WORK) — §4
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7
-- [x] State Machine present (≥3 states) — §9: 5 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 4 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 22 keys `GOV002_N`
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
 
 ---
 
@@ -303,8 +361,7 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 18 items, 
 
 **§13 total: 22 keys. Format: `GOV002_{N}`. vi/en parity: OK. Status: PASS.**
 
----
-
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của GOV-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`keys.*`). SPEC §13 dùng keys numeric `GOV002_{N}` (singleton prefix rule). Nội dung registry đã đồng bộ với ViewModel; migration sang registry numeric sẽ thực hiện cùng bước step-5 (code).
 ## §14 Liên kết
 
 - **Parent**: [GOV-001a](./../001/a/SPEC.md) — Chốt kỳ báo cáo

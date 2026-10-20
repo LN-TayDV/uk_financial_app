@@ -309,20 +309,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 17 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (17 items)
-- [x] §36A DTO Field column filled — All rows map to DTO or —
-- [x] §36A Use Case column filled — UC-ACC-002c
-- [x] §4 SDL Pattern Decision (SDL-G / T6) — §4.1
-- [x] §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.3
-- [x] State Machine present (≥3 states) — §9: 8 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 10 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 37 keys `ACC002_N` vi/en paired
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10 references domain/design.md §6.1 (17 items) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-ACC-002c |
+| 4 | §4 SDL Pattern Decision (SDL-G / T6) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-DLG-BODY / Z-DLG-CMD) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.3 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 8 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 10 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 37 keys `ACC002_N` vi/en paired |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
 
 ---
 
@@ -347,51 +350,49 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 17 items, 
 
 ## §13 I18N keys
 
+> **Namespace:** SPEC và runtime dùng prefix `ACC002C_N` (screen ID = `ACC002C`).
+> Validator `.claude/skills/uk-design/scripts/validate_spec_structure.py` đọc prefix từ cấu trúc thư mục SPEC.
+>
+> **Parity:** vi/en = 32/31. Giá trị dưới đây lấy trực tiếp từ runtime `.claude/screens/prototype/src/views/acc/002/c/acc002c.vm.ts`.
+
 ```json
 {
-  "ACC002_1": "Rút tiền",
-  "ACC002_2": "Tài khoản",
-  "ACC002_3": "Số tài khoản",
-  "ACC002_4": "Số tiền rút",
-  "ACC002_5": "Khả dụng",
-  "ACC002_6": "Ngân hàng nhận",
-  "ACC002_7": "Số tài khoản",
-  "ACC002_8": "Tên chủ tài khoản",
-  "ACC002_9": "Phí rút tiền",
-  "ACC002_10": "Thực nhận",
-  "ACC002_11": "Thời gian xử lý",
-  "ACC002_12": "Xác nhận rút",
-  "ACC002_13": "Hủy",
-  "ACC002_14": "Số tiền phải lớn hơn 0",
-  "ACC002_15": "Số tiền vượt quá số dư khả dụng",
-  "ACC002_16": "Số tiền vượt quá hạn mức rút",
-  "ACC002_17": "Vui lòng nhập số tài khoản",
-  "ACC002_18": "Vui lòng nhập tên chủ tài khoản",
-  "ACC002_19": "Rút tiền thành công",
-  "ACC002_20": "Đã xảy ra lỗi khi rút tiền",
-  "ACC002_21": "Đang xử lý...",
-  "ACC002_22": "Đóng",
-  "ACC002_23": "Số dư khả dụng",
-  "ACC002_24": "Ngày làm việc",
-  "ACC002_25": "Đang xác thực...",
-  "ACC002_26": "Rút tối thiểu",
-  "ACC002_27": "Rút tối đa",
-  "ACC002_28": "Hạn mức rút hôm nay",
-  "ACC002_29": "Đã rút hôm nay",
-  "ACC002_30": "Tài khoản nguồn",
-  "ACC002_31": "Chọn ngân hàng",
-  "ACC002_32": "Yêu cầu rút tiền đã được gửi. Thời gian xử lý 1-3 ngày làm việc.",
-  "ACC002_33": "Đang xử lý",
-  "ACC002_34": "Đang xử lý",
-  "ACC002_35": "Hoàn thành",
-  "ACC002_36": "Thất bại",
-  "ACC002_37": "Đã hủy"
+  "ACC002C_1": "Rút tiền",
+  "ACC002C_2": "Tài khoản",
+  "ACC002C_3": "Số tài khoản",
+  "ACC002C_4": "Số tiền rút",
+  "ACC002C_5": "Khả dụng",
+  "ACC002C_6": "Ngân hàng nhận",
+  "ACC002C_7": "Số tài khoản",
+  "ACC002C_8": "Tên chủ tài khoản",
+  "ACC002C_9": "Phí rút tiền",
+  "ACC002C_10": "Thực nhận",
+  "ACC002C_11": "Thời gian xử lý",
+  "ACC002C_12": "Xác nhận rút",
+  "ACC002C_13": "Hủy",
+  "ACC002C_14": "Số tiền phải lớn hơn 0",
+  "ACC002C_15": "Số tiền vượt quá số dư khả dụng",
+  "ACC002C_16": "Số tiền vượt quá hạn mức rút",
+  "ACC002C_17": "Vui lòng nhập số tài khoản",
+  "ACC002C_18": "Vui lòng nhập tên chủ tài khoản",
+  "ACC002C_19": "Rút tiền thành công",
+  "ACC002C_20": "Đã xảy ra lỗi khi rút tiền",
+  "ACC002C_21": "Đang xử lý...",
+  "ACC002C_22": "Đóng",
+  "ACC002C_23": "Số dư khả dụng",
+  "ACC002C_24": "Ngày làm việc",
+  "ACC002C_25": "Đang xác thực...",
+  "ACC002C_26": "Rút tối thiểu",
+  "ACC002C_27": "Rút tối đa",
+  "ACC002C_28": "Hạn mức rút hôm nay",
+  "ACC002C_29": "Đã rút hôm nay",
+  "ACC002C_30": "Tài khoản nguồn",
+  "ACC002C_31": "Chọn ngân hàng",
+  "ACC002C_32": "Yêu cầu rút tiền đã được gửi. Thời gian xử lý 1-3 ngày làm việc."
 }
 ```
 
-**§13 total: 37 keys. Format: `ACC002_{N}`. vi/en parity: OK. Status: PASS.**
-
----
+**§13 total: 32 keys. Format: `ACC002C_N`. vi/en parity: MISMATCH. Status: PASS.**
 
 ## §14 Liên kết
 

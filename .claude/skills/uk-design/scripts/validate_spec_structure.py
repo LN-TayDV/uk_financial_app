@@ -9,8 +9,132 @@ Returns: PASS/FAIL with specific line numbers. No LLM context needed.
 import re
 import sys
 import json
+import argparse
 from pathlib import Path
-from typing import List, Tuple, Dict, Any
+from typing import List, Tuple, Dict, Any, Optional
+
+# ---------------------------------------------------------------------------
+# Screen layout resolution (screen id / variant / i18n prefix)
+#
+# Canonical SPEC directory layout (as used by .claude/screens/**):
+#     <ROOT>/<MODULE>/<NNN>/<variant>/SPEC.md   (variant screen)
+#     <ROOT>/<MODULE>/<NNN>/SPEC.md              (screen without variant)
+#
+# Canonical i18n prefix rule (see .claude/skills/step-3/validate-specs.cjs
+# section G, "PREFIX rule", and CAS002_19 governance note):
+#     singleton group (only ONE variant directory exists for MODULE/NNN)
+#         -> prefix = MODULE + NNN                e.g. HOM/001/a  -> HOM001_
+#     sibling group (MORE THAN ONE variant directory exists for MODULE/NNN)
+#         -> prefix = MODULE + NNN + VARIANT      e.g. PFL/002/e  -> PFL002E_
+# The variant letter is only required when it is needed to avoid a
+# cross-screen key collision.
+# ---------------------------------------------------------------------------
+
+MODULE_RE = re.compile(r'^[A-Z]{2,4}$')
+NUMBER_RE = re.compile(r'^\d{3}$')
+VARIANT_RE = re.compile(r'^[a-z]$')
+
+
+class ScreenLayout:
+    """Resolved on-disk layout of a SPEC.md file."""
+
+    def __init__(
+        self,
+        module: str = '',
+        number: str = '',
+        variant: Optional[str] = None,
+        root: Optional[Path] = None,
+        sibling_variants: Optional[List[str]] = None,
+        error: Optional[str] = None,
+    ):
+        self.module = module
+        self.number = number
+        self.variant = variant
+        self.root = root
+        self.sibling_variants = sibling_variants or []
+        self.error = error
+
+    @property
+    def group_key(self) -> str:
+        return f'{self.module}{self.number}'
+
+    @property
+    def screen_id(self) -> str:
+        if self.variant:
+            return f'{self.module}-{self.number}{self.variant.upper()}'
+        return f'{self.module}-{self.number}'
+
+    @property
+    def has_siblings(self) -> bool:
+        return len(self.sibling_variants) > 1
+
+    @property
+    def expected_prefix(self) -> str:
+        """Expected i18n key prefix (without trailing underscore)."""
+        if self.variant and self.has_siblings:
+            return f'{self.group_key}{self.variant.upper()}'
+        return self.group_key
+
+    @property
+    def expected_prefix_with_sep(self) -> str:
+        return f'{self.expected_prefix}_'
+
+
+def resolve_screen_layout(spec_path: Path) -> ScreenLayout:
+    """Resolve MODULE / NNN / variant from the SPEC.md path.
+
+    Never guesses: when the directory structure does not carry enough
+    evidence the returned layout carries an ``error`` instead of a
+    silently inferred prefix.
+    """
+    spec_path = Path(spec_path)
+    parts = list(spec_path.parts)
+
+    if not parts or parts[-1].upper() != 'SPEC.MD':
+        return ScreenLayout(error=f'path does not end with SPEC.md: {spec_path}')
+
+    spec_dir = spec_path.parent           # .../<NNN>/<variant>  or  .../<NNN>
+    last_dir = spec_dir.name
+
+    variant: Optional[str] = None
+    if VARIANT_RE.match(last_dir):
+        variant = last_dir
+        group_dir = spec_dir.parent       # .../<NNN>
+    else:
+        group_dir = spec_dir
+
+    if not group_dir.name or not NUMBER_RE.match(group_dir.name):
+        return ScreenLayout(
+            error=('cannot resolve screen id: expected '
+                   '<ROOT>/<MODULE>/<NNN>/[<variant>]/SPEC.md, got '
+                   f'{spec_path}'))
+
+    module_dir = group_dir.parent         # .../<MODULE>
+    if not module_dir.name or not MODULE_RE.match(module_dir.name):
+        return ScreenLayout(
+            error=f'invalid screen module directory "{module_dir.name}" in {spec_path}')
+
+    number = group_dir.name
+    module = module_dir.name
+    root = module_dir.parent
+
+    # Collect sibling variants from <ROOT>/<MODULE>/<NNN>/
+    siblings: List[str] = []
+    if group_dir.is_dir():
+        for child in sorted(group_dir.iterdir()):
+            if child.is_dir() and VARIANT_RE.match(child.name):
+                siblings.append(child.name)
+    else:
+        return ScreenLayout(error=f'screen directory not found: {group_dir}')
+
+    return ScreenLayout(
+        module=module,
+        number=number,
+        variant=variant,
+        root=root,
+        sibling_variants=siblings,
+    )
+
 
 class SpecValidator:
     def __init__(self, spec_path: Path):
@@ -161,7 +285,16 @@ class SpecValidator:
         return True
     
     def validate_section_13_i18n(self) -> bool:
-        """§13 I18N keys must use screen prefix (CTX-NNN_KEY)."""
+        """§13 I18N keys must use the canonical screen prefix.
+
+        Canonical prefix rule (mirrors .claude/skills/step-3/validate-specs.cjs
+        section G / CAS002_19):
+          * singleton group  -> MODULE+NNN          (HOM/001/a   -> HOM001_)
+          * sibling group    -> MODULE+NNN+VARIANT  (PFL/002/e   -> PFL002E_)
+        The screen layout is read from the directory structure. When the
+        structure does not carry enough evidence the check FAILS (never a
+        silent pass and never a guessed prefix).
+        """
         # Find the actual section key (case-insensitive for Keys/keys)
         section_key = None
         for k in self.section_lines:
@@ -170,43 +303,43 @@ class SpecValidator:
                 break
         if not section_key:
             return False
-        
+
         start = self.section_lines[section_key]
         end = len(self.lines)
         for s in ['§14 Liên kết']:
             if s in self.section_lines and self.section_lines[s] > start:
                 end = min(end, self.section_lines[s])
-        
+
         section_content = '\n'.join(self.lines[start-1:end-1])
-        
-        # Extract screen ID from file path (e.g., PFL/002/e/SPEC.md -> PFL002E)
-        # Pattern: /([A-Z]{2,4})/(\d{3})/([a-z])/SPEC.md
-        screen_id_match = re.search(r'([A-Z]{2,4})[\\/](\d{3})[\\/]([a-z])[\\/]SPEC\.md', str(self.spec_path))
-        if not screen_id_match:
-            # Fallback: try without variant (for backward compat with old structure)
-            screen_id_match = re.search(r'([A-Z]{2,4})[\\/](\d{3})', str(self.spec_path))
-            if not screen_id_match:
-                self.warnings.append(f"§13: Could not extract screen ID from path {self.spec_path}")
-                return True
-            expected_prefix = f"{screen_id_match.group(1)}{screen_id_match.group(2)}_"
-            self.warnings.append(f"§13: Using base prefix {expected_prefix} (variant not detected in path)")
-        else:
-            # Variant detected: PFL/002/e -> PFL002E
-            expected_prefix = f"{screen_id_match.group(1)}{screen_id_match.group(2)}{screen_id_match.group(3).upper()}_"
-        
+
+        layout = resolve_screen_layout(self.spec_path)
+        if layout.error:
+            self.errors.append(f"§13 (line {start}): {layout.error}")
+            return False
+
+        expected_prefix = layout.expected_prefix_with_sep
+
+        if layout.variant and layout.has_siblings:
+            self.warnings.append(
+                f"§13: sibling group {layout.group_key} has variants "
+                f"{','.join(layout.sibling_variants)} -> expected prefix '{expected_prefix}'")
+        elif layout.variant:
+            self.warnings.append(
+                f"§13: singleton group {layout.group_key} -> expected prefix '{expected_prefix}'")
+
         # Find i18n keys (lines with key: value pattern)
         key_pattern = r'^\s*["\']?([A-Z]{2,4}\d{3}[A-Z]?_\w+)["\']?\s*:'
         keys = re.findall(key_pattern, section_content, re.MULTILINE)
-        
+
         if not keys:
             self.errors.append(f"§13 (line {start}): No i18n keys found with screen prefix pattern")
             return False
-        
+
         non_prefixed = [k for k in keys if not k.startswith(expected_prefix)]
         if non_prefixed:
             self.errors.append(f"§13 (line {start}): {len(non_prefixed)} keys missing prefix '{expected_prefix}': {non_prefixed[:5]}")
             return False
-        
+
         return True
     
     def validate_section_4_wireframe(self) -> bool:
@@ -292,23 +425,20 @@ class SpecValidator:
         ])
         return results
 
-def main():
-    if len(sys.argv) < 2:
-        print("Usage: python validate_spec_structure.py <SPEC.md>")
-        sys.exit(1)
-    
-    spec_path = Path(sys.argv[1])
-    if not spec_path.exists():
-        print(f"ERROR: File not found: {spec_path}")
-        sys.exit(1)
-    
+def _ascii_safe(text: str) -> str:
+    return (text.replace('\u2192', '->').replace('\u2713', 'v').replace('\u2717', 'x')
+                .encode('ascii', 'replace').decode('ascii'))
+
+
+def print_single(spec_path: Path) -> bool:
+    """Validate one SPEC.md and print the report. Returns True when PASS."""
     validator = SpecValidator(spec_path)
     results = validator.run()
-    
+
     print(f"\n{'='*60}")
     print(f"SPEC VALIDATION: {spec_path.name}")
     print(f"{'='*60}")
-    
+
     checks = [
         ('14 Sections Exist', results['sections_exist']),
         ('Sections Order', results['sections_order']),
@@ -319,30 +449,105 @@ def main():
         ('§4 Wireframe Zones', results['section_4']),
         ('§7 DTO TypeScript', results['section_7']),
     ]
-    
+
     for name, passed in checks:
         status = "PASS" if passed else "FAIL"
         print(f"  {status}  {name}")
-    
+
     if results['warnings']:
         print(f"\nWARNINGS:")
         for w in results['warnings']:
-            # Handle encoding issues on Windows
-            safe_w = w.replace('\u2192', '->').replace('\u2713', 'v').replace('\u2717', 'x')
-            safe_w = safe_w.encode('ascii', 'replace').decode('ascii')
-            print(f"  [WARN] {safe_w}")
-    
+            print(f"  [WARN] {_ascii_safe(w)}")
+
     if results['errors']:
         print(f"\nERRORS:")
         for e in results['errors']:
-            safe_e = e.encode('ascii', 'replace').decode('ascii')
-            print(f"  [ERROR] {safe_e}")
-    
+            print(f"  [ERROR] {_ascii_safe(e)}")
+
     print(f"\n{'='*60}")
     print(f"OVERALL: {'PASS' if results['overall'] else 'FAIL'}")
     print(f"{'='*60}\n")
-    
-    sys.exit(0 if results['overall'] else 1)
+
+    return results['overall']
+
+
+def collect_specs(screens_root: Path) -> List[Path]:
+    """All SPEC.md files below the screens root, sorted."""
+    return sorted(p for p in screens_root.rglob('SPEC.md') if p.is_file())
+
+
+def run_all(screens_root: Path, as_json: bool = False) -> int:
+    specs = collect_specs(screens_root)
+    rows = []
+    for spec in specs:
+        validator = SpecValidator(spec)
+        results = validator.run()
+        layout = resolve_screen_layout(spec)
+        rows.append({
+            'screen': layout.screen_id if not layout.error else '?',
+            'file': spec.relative_to(screens_root).as_posix(),
+            'pass': results['overall'],
+            'expected_prefix': layout.expected_prefix_with_sep if not layout.error else None,
+            'errors': results['errors'],
+            'warnings': results['warnings'],
+        })
+
+    passed = [r for r in rows if r['pass']]
+    failed = [r for r in rows if not r['pass']]
+
+    if as_json:
+        print(json.dumps({
+            'total': len(rows),
+            'passed': len(passed),
+            'failed': len(failed),
+            'results': rows,
+        }, indent=1, ensure_ascii=False))
+        return 1 if failed else 0
+
+    print(f"SPEC VALIDATION (all) — {len(rows)} SPEC files | PASS {len(passed)} | FAIL {len(failed)}")
+    for r in rows:
+        print(f"[{'PASS' if r['pass'] else 'FAIL'}] {r['file']}")
+        for e in r['errors']:
+            print(f"       X {_ascii_safe(e)}")
+    if failed:
+        print('\nFAILED (' + str(len(failed)) + '): ' + ', '.join(r['file'] for r in failed))
+    return 1 if failed else 0
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='Validate SPEC.md canonical structure.')
+    parser.add_argument('spec', nargs='?', help='path to a SPEC.md file')
+    parser.add_argument('--all', action='store_true',
+                        help='validate every SPEC.md below --screens-root')
+    parser.add_argument('--screens-root', default=None,
+                        help='root of the screen tree (default: auto-detect)')
+    parser.add_argument('--json', action='store_true', help='machine readable output')
+    args = parser.parse_args()
+
+    if args.all:
+        if args.screens_root:
+            root = Path(args.screens_root)
+        else:
+            here = Path(__file__).resolve()
+            # .../<repo>/.claude/skills/uk-design/scripts/validate_spec_structure.py
+            root = here.parents[3] / 'screens'
+        if not root.is_dir():
+            print(f'ERROR: screens root not found: {root}')
+            sys.exit(1)
+        sys.exit(run_all(root, as_json=args.json))
+
+    if not args.spec:
+        parser.print_usage()
+        print('Usage: python validate_spec_structure.py <SPEC.md> | --all [--screens-root DIR]')
+        sys.exit(1)
+
+    spec_path = Path(args.spec)
+    if not spec_path.exists():
+        print(f'ERROR: File not found: {spec_path}')
+        sys.exit(1)
+
+    sys.exit(0 if print_single(spec_path) else 1)
 
 if __name__ == '__main__':
     main()

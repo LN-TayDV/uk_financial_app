@@ -318,20 +318,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 21 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 21 rows
-- [x] §36A DTO Field column filled — All rows map to CreateOrderDTO or —
-- [x] §36A Use Case column filled — UC-ORD-003
-- [x] §4 SDL Pattern Decision (SDL-G) — §4.1
-- [x] §4 Zone Allocation (Z-DLG-TITLE / Z-DLG-BODY / Z-DLG-CMD) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1 / §7.2
-- [x] State Machine present (≥3 states) — §9: 7 states
-- [x] §36D Damodaran / Regulatory BC Mapping — §12
-- [x] I18N keys ≥15 with screen prefix — §13: 26 keys `ORD002B_N`
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 21 rows |
+| 2 | §36A DTO Field column filled | PASS | All rows map to CreateOrderDTO or — |
+| 3 | §36A Use Case column filled | PASS | UC-ORD-003 |
+| 4 | §4 SDL Pattern Decision (SDL-G) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-DLG-TITLE / Z-DLG-BODY / Z-DLG-CMD) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 7 states |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 26 keys `ORD002B_N` |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
 
 ---
 
@@ -355,36 +358,36 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 21 items, 
 
 ```json
 {
-  "ORD002_1": "Tạo lệnh",
-  "ORD002_2": "Loại",
-  "ORD002_3": "Mua",
-  "ORD002_4": "Bán",
-  "ORD002_5": "Mã chứng khoán",
-  "ORD002_6": "Loại lệnh",
-  "ORD002_7": "Thị trường",
-  "ORD002_8": "Giới hạn",
-  "ORD002_9": "Số lượng",
-  "ORD002_10": "Giá (nếu giới hạn)",
-  "ORD002_11": "Danh mục",
-  "ORD002_12": "Tổng",
-  "ORD002_13": "Phí ước tính",
-  "ORD002_14": "Hủy",
-  "ORD002_15": "Đặt lệnh",
-  "ORD002_16": "Vui lòng nhập mã chứng khoán",
-  "ORD002_17": "Vui lòng chọn Mua hoặc Bán",
-  "ORD002_18": "Số lượng phải lớn hơn 0",
-  "ORD002_19": "Giá phải lớn hơn 0",
-  "ORD002_20": "Vui lòng chọn danh mục",
-  "ORD002_21": "Số dư không đủ",
-  "ORD002_22": "Không đủ cổ phiếu để bán",
-  "ORD002_23": "Đang tải...",
-  "ORD002_24": "Thử lại",
-  "ORD002_25": "Thành công",
-  "ORD002_26": "Đóng"
+  "ORD002B_1": "Tạo lệnh",
+  "ORD002B_2": "Loại",
+  "ORD002B_3": "Mua",
+  "ORD002B_4": "Bán",
+  "ORD002B_5": "Mã chứng khoán",
+  "ORD002B_6": "Loại lệnh",
+  "ORD002B_7": "Thị trường",
+  "ORD002B_8": "Giới hạn",
+  "ORD002B_9": "Số lượng",
+  "ORD002B_10": "Giá (nếu giới hạn)",
+  "ORD002B_11": "Danh mục",
+  "ORD002B_12": "Tổng",
+  "ORD002B_13": "Phí ước tính",
+  "ORD002B_14": "Hủy",
+  "ORD002B_15": "Đặt lệnh",
+  "ORD002B_16": "Vui lòng nhập mã chứng khoán",
+  "ORD002B_17": "Vui lòng chọn Mua hoặc Bán",
+  "ORD002B_18": "Số lượng phải lớn hơn 0",
+  "ORD002B_19": "Giá phải lớn hơn 0",
+  "ORD002B_20": "Vui lòng chọn danh mục",
+  "ORD002B_21": "Số dư không đủ",
+  "ORD002B_22": "Không đủ cổ phiếu để bán",
+  "ORD002B_23": "Đang tải...",
+  "ORD002B_24": "Thử lại",
+  "ORD002B_25": "Thành công",
+  "ORD002B_26": "Đóng"
 }
 ```
 
-**§13 total: 26 keys. Format: `ORD002_N`. vi/en parity: OK. Status: PASS.**
+**§13 total: 26 keys. Format: `ORD002B_N`. vi/en parity: OK. Status: PASS.**
 
 ---
 

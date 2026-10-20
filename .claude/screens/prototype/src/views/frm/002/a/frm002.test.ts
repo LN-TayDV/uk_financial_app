@@ -1,57 +1,115 @@
-import {describe, it, expect, vi} from 'vitest'
+import {describe, it, expect, beforeEach} from 'vitest'
 import * as vm from './frm002.vm'
-
-globalThis.alert = vi.fn()
+import {formulas, getFormulaById} from '@/domain/formula/catalog'
 
 describe('FRM002a VM — Formula Editor', () => {
-    it('groups has 4 entries', () => {
-        expect(vm.groups.value).toHaveLength(4)
-        expect(vm.groups.value.map(g => g.id)).toEqual(['profitability', 'liquidity', 'risk', 'financials'])
+    beforeEach(async () => {
+        await vm.loadData(null, null)
     })
 
-    it('variables has 7 entries', () => {
-        expect(vm.variables.value).toHaveLength(7)
+    it('loads an empty editor when no formulaId is provided', async () => {
+        await vm.loadData(null, null)
+        expect(vm.sourceFormula.value).toBeNull()
+        expect(vm.formData.value.name).toBe('')
+        expect(vm.screenState.value).toBe('LOADED')
     })
 
-    it('insertVariable appends {code} to expression', () => {
-        vm.insertVariable('NI')
-        expect(vm.formData.value.expression).toContain('{NI}')
-        vm.insertVariable('Revenue')
-        expect(vm.formData.value.expression).toContain('{Revenue}')
+    it('loads the catalog formula referenced by formulaId', async () => {
+        await vm.loadData('30', 'edit')
+        expect(vm.sourceFormula.value?.maCongThuc).toBe('#30')
+        expect(vm.formData.value.name).toBe('ROE — Lợi nhuận trên vốn chủ sở hữu')
+        expect(vm.formData.value.expression).toContain('NetIncome')
     })
 
-    it('checkSyntax sets syntaxValid true for valid expression', () => {
-        vm.formData.value.expression = 'NI / Revenue'
-        vm.checkSyntax()
-        expect(vm.syntaxValid.value).toBe(true)
+    it('reports NOT_FOUND for an unknown formulaId', async () => {
+        await vm.loadData('does-not-exist', 'edit')
+        expect(vm.screenState.value).toBe('NOT_FOUND')
+        expect(vm.errorMessage.value).toBeTruthy()
     })
 
-    it('checkSyntax sets syntaxValid false for double braces', () => {
-        vm.formData.value.expression = 'NI {{ broken'
-        vm.checkSyntax()
-        expect(vm.syntaxValid.value).toBe(false)
+    it('clone mode produces an independent draft with a new version and DRAFT status', async () => {
+        await vm.loadData('30', 'clone')
+        expect(vm.isClone.value).toBe(true)
+        expect(vm.draft.value?.id).not.toBe('30')
+        expect(vm.draft.value?.phienBan).toBe('v1.1')
+        expect(vm.draft.value?.trangThai).toBe('DRAFT')
+        // source formula untouched
+        expect(getFormulaById('30')!.trangThai).toBe('ACTIVE')
+        expect(getFormulaById('30')!.phienBan).toBe('1.0')
     })
 
-    it('checkSyntax sets syntaxValid false for empty expression', () => {
-        vm.formData.value.expression = ''
-        vm.checkSyntax()
-        expect(vm.syntaxValid.value).toBe(false)
+    it('editing the clone and saving does not change the source formula', async () => {
+        await vm.loadData('30', 'clone')
+        vm.formData.value.name = 'ROE bản sao'
+        vm.formData.value.expression = 'NetIncome / TotalAssets'
+        const result = vm.saveAndActivate()
+        expect(result.ok).toBe(true)
+
+        const source = getFormulaById('30')!
+        expect(source.tenCongThuc).toBe('ROE — Lợi nhuận trên vốn chủ sở hữu')
+        expect(source.bieuThuc).toBe('NetIncome / ShareholdersEquity')
+
+        const saved = formulas.value.find(f => f.id === vm.draft.value!.id)!
+        expect(saved.tenCongThuc).toBe('ROE bản sao')
+        expect(saved.trangThai).toBe('ACTIVE')
     })
 
-    it('saveDraft does not change status when name is empty', () => {
+    it('rejects a save when the name is missing', async () => {
+        await vm.loadData('30', 'clone')
         vm.formData.value.name = ''
-        vm.saveDraft()
-        expect(vm.formData.value.status).toBe('draft')
+        const result = vm.saveDraft()
+        expect(result.ok).toBe(false)
+        expect(result.errors.length).toBeGreaterThan(0)
     })
 
-    it('saveAndActivate sets status to active when name provided', () => {
-        vm.formData.value.name = 'Test Formula'
-        vm.saveAndActivate()
-        expect(vm.formData.value.status).toBe('active')
+    it('rejects a save when the expression is invalid', async () => {
+        await vm.loadData('30', 'clone')
+        vm.formData.value.expression = 'NetIncome / '
+        const result = vm.saveDraft()
+        expect(result.ok).toBe(false)
     })
 
-    it('testRun does nothing when expression is empty', () => {
-        vm.formData.value.expression = ''
-        vm.testRun()
+    it('checkSyntax reports an invalid expression', async () => {
+        await vm.loadData('30', 'clone')
+        vm.formData.value.expression = 'NetIncome / '
+        const validation = vm.checkSyntax()
+        expect(validation.isValid).toBe(false)
+        expect(validation.errors.length).toBeGreaterThan(0)
+    })
+
+    it('checkSyntax reports a valid expression and lists used variables', async () => {
+        await vm.loadData('30', 'clone')
+        vm.formData.value.expression = 'NetIncome / ShareholdersEquity'
+        const validation = vm.checkSyntax()
+        expect(validation.isValid).toBe(true)
+        expect(validation.variables).toEqual(['NetIncome', 'ShareholdersEquity'])
+    })
+
+    it('cancel restores the values loaded from the source formula', async () => {
+        await vm.loadData('30', 'edit')
+        const original = vm.formData.value.expression
+        vm.formData.value.expression = 'Revenue / TotalAssets'
+        vm.cancelEdit()
+        expect(vm.formData.value.expression).toBe(original)
+    })
+
+    it('insertVariable appends the variable code to the expression', async () => {
+        await vm.loadData(null, null)
+        vm.insertVariable('NetIncome')
+        expect(vm.formData.value.expression).toContain('NetIncome')
+    })
+
+    it('exposes the FRM-101 variable library (shared catalog)', () => {
+        expect(vm.variableLibrary.value.length).toBeGreaterThan(0)
+        expect(vm.variableLibrary.value.some(v => v.maBienSo === 'NetIncome')).toBe(true)
+        expect(vm.variableLibrary.value.some(v => v.maChiTieuBCTC)).toBe(true)
+    })
+
+    it('saves a draft as DRAFT in the catalog', async () => {
+        await vm.loadData('30', 'clone')
+        vm.formData.value.name = 'Bản nháp'
+        const result = vm.saveDraft()
+        expect(result.ok).toBe(true)
+        expect(vm.draft.value?.trangThai).toBe('DRAFT')
     })
 })

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="TSX002_1">TSX-002 — Ma tran Chi tieu</title>
+    <title data-i18n="TSX002A_1">TSX-002 — Ma tran Chi tieu</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /*
@@ -163,33 +163,33 @@
     </style>
 </head>
 <body>
-<div class="container" id="app" role="main" data-i18n-aria="TSX002_ARIA_APP">
+<div class="container" id="app" role="main" data-i18n-aria="TSX002A_ARIA_APP">
     <div class="header" role="banner">
-        <h1 class="header__title" data-i18n="TSX002_2">Ma tran Chi tieu × Ky</h1>
+        <h1 class="header__title" data-i18n="TSX002A_2">Ma tran Chi tieu × Ky</h1>
         <div class="header__controls">
-            <select class="select" id="select-pack" data-i18n-aria="TSX002_ARIA_PACK">
-                <option value="profit" data-i18n="TSX002_3">Pack Sinh loi</option>
-                <option value="liquidity" data-i18n="TSX002_4">Pack Thanh khoan</option>
-                <option value="leverage" data-i18n="TSX002_5">Pack Don bay</option>
+            <select class="select" id="select-pack" data-i18n-aria="TSX002A_ARIA_PACK">
+                <option value="profit" data-i18n="TSX002A_3">Pack Sinh loi</option>
+                <option value="liquidity" data-i18n="TSX002A_4">Pack Thanh khoan</option>
+                <option value="leverage" data-i18n="TSX002A_5">Pack Don bay</option>
             </select>
             <input class="input" style="width: 180px;" type="text" value="2021-Q1 → 2026-Q2">
             <label style="display: flex; align-items: center; gap: 6px; font-size: 14px;">
-                <input checked type="checkbox"> <span data-i18n="TSX002_6">Heatmap D%</span>
+                <input checked type="checkbox"> <span data-i18n="TSX002A_6">Heatmap D%</span>
             </label>
-            <button class="btn btn--primary" id="btn-export" type="button" data-i18n="TSX002_7">Xuat Excel</button>
+            <button class="btn btn--primary" id="btn-export" type="button" data-i18n="TSX002A_7">Xuat Excel</button>
         </div>
     </div>
 
     <div class="card">
         <div class="card__header">
-            <h2 class="card__title" data-i18n="TSX002_8">Financial Metrics Matrix</h2>
-            <button class="btn btn--outline" style="padding: 6px 12px; font-size: 13px;" id="btn-save-preset" type="button" data-i18n="TSX002_9">Luu preset</button>
+            <h2 class="card__title" data-i18n="TSX002A_8">Financial Metrics Matrix</h2>
+            <button class="btn btn--outline" style="padding: 6px 12px; font-size: 13px;" id="btn-save-preset" type="button" data-i18n="TSX002A_9">Luu preset</button>
         </div>
         <div class="card__body">
             <table class="matrix" id="matrix-table" role="grid">
                 <thead>
                 <tr role="row">
-                    <th scope="col" role="columnheader" data-i18n="TSX002_10">Metric</th>
+                    <th scope="col" role="columnheader" data-i18n="TSX002A_10">Metric</th>
                     <th scope="col" role="columnheader">21Q1</th>
                     <th scope="col" role="columnheader">21Q2</th>
                     <th scope="col" role="columnheader">22Q1</th>
@@ -221,32 +221,32 @@
 // LAYER 1: I18N
 var i18nData = {
     vi: {
-        "TSX002_1": "TSX-002 — Ma tran Chi tieu",
-        "TSX002_2": "Ma tran Chi tieu × Ky",
-        "TSX002_3": "Pack Sinh loi",
-        "TSX002_4": "Pack Thanh khoan",
-        "TSX002_5": "Pack Don bay",
-        "TSX002_6": "Heatmap D%",
-        "TSX002_7": "Xuat Excel",
-        "TSX002_8": "Financial Metrics Matrix",
-        "TSX002_9": "Luu preset",
-        "TSX002_10": "Metric",
-        "TSX002_ARIA_APP": "Man hinh TSX-002 — Ma tran Chi tieu",
-        "TSX002_ARIA_PACK": "Chon pack"
+        "TSX002A_1": "TSX-002 — Ma tran Chi tieu",
+        "TSX002A_2": "Ma tran Chi tieu × Ky",
+        "TSX002A_3": "Pack Sinh loi",
+        "TSX002A_4": "Pack Thanh khoan",
+        "TSX002A_5": "Pack Don bay",
+        "TSX002A_6": "Heatmap D%",
+        "TSX002A_7": "Xuat Excel",
+        "TSX002A_8": "Financial Metrics Matrix",
+        "TSX002A_9": "Luu preset",
+        "TSX002A_10": "Metric",
+        "TSX002A_ARIA_APP": "Man hinh TSX-002 — Ma tran Chi tieu",
+        "TSX002A_ARIA_PACK": "Chon pack"
     },
     en: {
-        "TSX002_1": "TSX-002 — Metrics Matrix",
-        "TSX002_2": "Metrics Matrix × Period",
-        "TSX002_3": "Profit Pack",
-        "TSX002_4": "Liquidity Pack",
-        "TSX002_5": "Leverage Pack",
-        "TSX002_6": "Heatmap D%",
-        "TSX002_7": "Export Excel",
-        "TSX002_8": "Financial Metrics Matrix",
-        "TSX002_9": "Save preset",
-        "TSX002_10": "Metric",
-        "TSX002_ARIA_APP": "TSX-002 screen — Metrics Matrix",
-        "TSX002_ARIA_PACK": "Select pack"
+        "TSX002A_1": "TSX-002 — Metrics Matrix",
+        "TSX002A_2": "Metrics Matrix × Period",
+        "TSX002A_3": "Profit Pack",
+        "TSX002A_4": "Liquidity Pack",
+        "TSX002A_5": "Leverage Pack",
+        "TSX002A_6": "Heatmap D%",
+        "TSX002A_7": "Export Excel",
+        "TSX002A_8": "Financial Metrics Matrix",
+        "TSX002A_9": "Save preset",
+        "TSX002A_10": "Metric",
+        "TSX002A_ARIA_APP": "TSX-002 screen — Metrics Matrix",
+        "TSX002A_ARIA_PACK": "Select pack"
     }
 };
 

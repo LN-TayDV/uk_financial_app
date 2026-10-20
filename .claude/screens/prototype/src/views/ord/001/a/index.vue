@@ -12,8 +12,7 @@
                 <div class="ord001__toolbar-left">
                     <strong>{{ t('ORD001_1') }}</strong>
                     <span aria-hidden="true">|</span>
-                    <span>{{ t('ORD001_18') }}: {{ orders.length }}</span>
-                </div>
+                    <span>{{ t('ORD001_18') }}: {{ orders.length }}</span>                </div>
                 <div class="ord001__toolbar-right">
                     <button
                         class="ord001__btn ord001__btn--primary"
@@ -29,13 +28,6 @@
                     >
                         {{ t('ORD001_50') }}
                     </button>
-                    <button
-                        class="ord001__btn"
-                        type="button"
-                        @click="onBulkAction()"
-                    >
-                        {{ t('ORD001_51') }}
-                    </button>
                 </div>
             </div>
 
@@ -43,10 +35,10 @@
             <div class="ord001__filters" role="search">
                 <div class="ord001__filter ord001__search">
                     <input
-                        v-model="statusFilter"
-                        :placeholder="t('ORD001_4')"
+                        v-model="searchInput"
+                        :placeholder="t('ORD001_62')"
                         type="search"
-                        aria-label="Lọc trạng thái"
+                        :aria-label="t('ORD001_62')"
                     />
                 </div>
                 <div class="ord001__filter">
@@ -63,10 +55,10 @@
             <!-- Main split: table + detail panel -->
             <div class="ord001__main">
                 <!-- Data Table -->
-                <div class="ord001__table-wrap" role="region" aria-label="Danh sách lệnh">
+                <div class="ord001__table-wrap" role="region" :aria-label="t('ORD001_59')">
                     <finora-table
                         :columns="columns"
-                        :data="orders"
+                        :data="filteredOrders"
                         :loading="loading"
                         :page-size="15"
                         :show-pagination="true"
@@ -104,18 +96,33 @@
                             <span :class="getStatusClass(value)" class="pill">{{ value }}</span>
                         </template>
 
-                        <template #cell-date>
-                            <span class="text-sm">12/10/2026</span>
+                        <template #cell-date="{ value }">
+                            <span class="text-sm">{{ formatDate(value) }}</span>
                         </template>
                     </finora-table>
 
-                    <div v-if="orders.length === 0" class="ord001__empty">
-                        {{ t('ORD001_3') }} — không có lệnh khớp
+                    <!-- LOADING -->
+                    <div v-if="screenState === 'LOADING' || screenState === 'INITIAL'" class="ord001__empty">
+                        {{ t('ORD001_54') }}
+                    </div>
+
+                    <!-- ERROR -->
+                    <div v-else-if="screenState === 'ERROR'" class="ord001__empty">
+                        <p>{{ errorMessage }}</p>
+                        <button class="ord001__btn" type="button" @click="retryLoad()">{{ t('ORD001_58') }}</button>
+                    </div>
+
+                    <!-- EMPTY / EMPTY_FILTER -->
+                    <div v-else-if="filteredOrders.length === 0" class="ord001__empty">
+                        <p>{{ hasFilters ? t('ORD001_56') : t('ORD001_55') }}</p>
+                        <button v-if="hasFilters" class="ord001__btn" type="button" @click="clearFilters()">
+                            {{ t('ORD001_4') }}
+                        </button>
                     </div>
                 </div>
 
                 <!-- Detail Panel -->
-                <aside v-if="selectedOrder" class="ord001__detail" aria-label="Chi tiết lệnh">
+                <aside v-if="selectedOrder" class="ord001__detail" :aria-label="t('ORD001_60')">
                     <div class="ord001__detail-header">
                         <h3 class="ord001__detail-title">{{ selectedOrder.id }}</h3>
                         <button
@@ -179,20 +186,30 @@
 
 <script lang="ts" setup>
 import {useRouter} from 'vue-router'
-import {ref} from 'vue'
+import {computed, onMounted, ref} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import FinoraMetrics from '@/components/ui/FinoraMetrics.vue'
 import FinoraTable from '@/components/ui/FinoraTable.vue'
 import {
+    clearFilters,
     columns,
+    errorMessage,
+    exportCsv,
+    filteredOrders,
+    formatDate,
     getStatusClass,
     getTickerStyle,
     kpis,
+    loadOrders,
     loading,
     openNewOrder,
     orders,
+    retryLoad,
+    screenState,
+    searchInput,
     statusFilter,
     t,
+    cancelOrder,
 } from './ord001.vm'
 
 const router = useRouter()
@@ -211,16 +228,21 @@ function onRowClick(row: any): void {
     selectedOrder = row
 }
 
-function onExport(): void {
-    // Placeholder for export
-}
+const hasFilters = computed(() => statusFilter.value.trim() !== '' || searchInput.value.trim() !== '')
 
-function onBulkAction(): void {
-    // Placeholder for bulk actions
+onMounted(() => {
+    void loadOrders()
+})
+
+function onExport(): void {
+    exportCsv()
+    showToast(t('ORD001_65'), 'success')
 }
 
 function onCancelOrder(orderId: string): void {
-    showToast('Đã hủy lệnh ' + orderId, 'success')
+    const result = cancelOrder(orderId)
+    showToast(result.message, result.ok ? 'success' : 'error')
+    if (result.ok) selectedOrder = null
 }
 
 // Template-bound refs (read to satisfy noUnusedLocals; invoked in template)
@@ -230,7 +252,8 @@ void getTickerStyle
 void kpis
 void loading
 void openNewOrder
-void orders
+void screenState
+void searchInput
 void statusFilter
 void t
 </script>

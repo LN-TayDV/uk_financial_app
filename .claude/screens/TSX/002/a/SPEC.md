@@ -196,7 +196,7 @@ FULL SCREEN (SDL-B / D1 — Analysis density)
 | 8 | §4 Binding Sheet | PASS | §4 |
 | 9 | TypeScript DTO interfaces present | PASS | §7 |
 | 10 | State Machine present (≥3 states) | FAIL | §9: 0 states |
-| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `TSX002_N` |
+| 11 | I18N keys ≥15 with screen prefix | FAIL | §13: 0 keys `TSX002A_N` |
 | 12 | §14 Liên kết (back links) | PASS | §14 |
 | 13 | §36B checklist itself present | PASS | This section |
 

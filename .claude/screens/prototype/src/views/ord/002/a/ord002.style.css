@@ -367,8 +367,119 @@
     font-weight: 600;
 }
 
-/* === Tabs === */
-.ord002 .tabs {
+/* === State boxes (LOADING / NOT_FOUND / ERROR) === */
+.ord002 .state-box {
+    background: var(--uk-app-surface);
+    border: 1px solid var(--uk-app-border);
+    border-radius: var(--uk-app-radius-lg);
+    padding: 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--uk-app-gap);
+}
+
+.ord002 .state-box__text {
+    font-size: 15px;
+    color: var(--uk-app-text-muted);
+}
+
+.ord002 .state-box__actions {
+    display: flex;
+    gap: var(--uk-app-gap-sm);
+}
+
+.ord002 .state-empty {
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--uk-app-text-muted);
+    font-size: 14px;
+}
+
+/* === Toast === */
+.ord002 .toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 60;
+    padding: 12px 18px;
+    border-radius: var(--uk-app-radius-sm);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--uk-app-success-bg);
+    color: var(--uk-app-success);
+}
+
+.ord002 .toast--error {
+    background: var(--uk-app-danger-bg);
+    color: var(--uk-app-danger);
+}
+
+/* === Modal (Z-DLG) === */
+.ord002 .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 70;
+    padding: 24px;
+}
+
+.ord002 .modal {
+    background: var(--uk-app-surface);
+    border-radius: var(--uk-app-radius-lg);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.24);
+    padding: 24px;
+    width: min(420px, 100%);
+}
+
+.ord002 .modal__title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--uk-app-text);
+    margin-bottom: 10px;
+}
+
+.ord002 .modal__body {
+    font-size: 14px;
+    color: var(--uk-app-text-muted);
+    margin-bottom: 6px;
+}
+
+.ord002 .modal__body--strong {
+    color: var(--uk-app-text);
+    font-weight: 600;
+}
+
+.ord002 .modal__actions {
+    display: flex;
+    gap: var(--uk-app-gap-sm);
+    margin-top: 18px;
+    justify-content: flex-end;
+}
+
+/* === Disabled button === */
+.ord002 .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ord002 .progress-label {
+    font-size: 13px;
+    color: var(--uk-app-text-muted);
+    white-space: nowrap;
+}
+
+.ord002 .badge--partial {
+    background: var(--uk-app-warning-bg);
+    color: var(--uk-app-warning);
+}
+
+/* === Tabs === */.ord002 .tabs {
     display: flex;
     gap: 4px;
     margin-bottom: var(--uk-app-gap-lg);

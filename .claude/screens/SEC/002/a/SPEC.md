@@ -438,7 +438,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 | 10 | TypeScript DTO interfaces present | PASS | §5 (SecurityDetailDTO, ValuationMetricsDTO, SecurityStatisticsDTO, CorporateActionDTO, PriceHistoryDTO, QuoteDTO) |
 | 11 | State Machine present (≥3 states) | PASS | §9: 7 states (canonical domain §7) |
 | 12 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 67 keys `SEC002_` (vi/en paired) |
+| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 67 keys `SEC002A_` (vi/en paired) |
 | 14 | §14 Liên kết (back links) | PASS | §14: SEC-001a, SEC-002b, domain, entity, UCs |
 
 **Checklist Result: 14/14 PASS**
@@ -469,7 +469,7 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 ## §13 I18N Keys
 
 ```json
-"SEC002_1": "Chi tiet chung khoan"
+"SEC002A_1": "Chi tiet chung khoan"
 ```
 
 
@@ -479,147 +479,147 @@ Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
 
 | Key | Vietnamese | Notes |
 |-----|------------|-------|
-| `SEC002_fields.symbol` | Mã | Header badge |
-| `SEC002_fields.name` | Tên | Header |
-| `SEC002_fields.currentPrice` | Giá hiện tại | KPI card |
-| `SEC002_fields.dayChange` | Thay đổi | KPI card |
-| `SEC002_fields.dayChangePercent` | % Thay đổi | KPI card |
-| `SEC002_fields.open` | Mở cửa | Metric |
-| `SEC002_fields.high` | Cao nhất | Metric |
-| `SEC002_fields.low` | Thấp nhất | Metric |
-| `SEC002_fields.close` | Đóng cửa | Metric |
-| `SEC002_fields.volume` | Khối lượng | KPI card / metric |
-| `SEC002_fields.avgVolume` | KLGD TB | Metric |
-| `SEC002_fields.marketCap` | Vốn hóa | KPI card |
-| `SEC002_fields.pe` | P/E | Metric |
-| `SEC002_fields.pb` | P/B | Metric |
-| `SEC002_fields.ps` | P/S | Metric |
-| `SEC002_fields.eps` | EPS | Metric |
-| `SEC002_fields.evEbitda` | EV/EBITDA | Metric |
-| `SEC002_fields.beta` | Beta | Metric |
-| `SEC002_fields.week52High` | 52W cao | Metric |
-| `SEC002_fields.week52Low` | 52W thấp | Metric |
-| `SEC002_fields.dividendYield` | Cổ tức | Metric |
-| `SEC002_fields.annualDividend` | Cổ tức năm | Metric |
-| `SEC002_fields.payoutRatio` | Tỷ lệ chi trả | Metric |
-| `SEC002_fields.exDividendDate` | Ngày không hưởng quyền | Metric |
-| `SEC002_fields.bid` | Giá mua | Bid/Ask display |
-| `SEC002_fields.ask` | Giá bán | Bid/Ask display |
-| `SEC002_fields.profitMargin` | Biên lợi nhuận | Stats tab |
-| `SEC002_fields.operatingMargin` | Biên hoạt động | Stats tab |
-| `SEC002_fields.roe` | ROE | Stats tab |
-| `SEC002_fields.roa` | ROA | Stats tab |
-| `SEC002_fields.roic` | ROIC | Stats tab |
-| `SEC002_fields.debtEquity` | Nợ/Vốn | Stats tab |
-| `SEC002_fields.currentRatio` | Hệ số thanh toán | Stats tab |
-| `SEC002_fields.quickRatio` | Hệ số thanh toán nhanh | Stats tab |
-| `SEC002_fields.totalDebt` | Tổng nợ | Stats tab |
-| `SEC002_fields.totalCash` | Tiền mặt | Stats tab |
-| `SEC002_fields.totalAssets` | Tổng tài sản | Stats tab |
-| `SEC002_messages.back` | Quay lại | Back button |
-| `SEC002_messages.buy` | Mua | Action |
-| `SEC002_messages.sell` | Bán | Action |
-| `SEC002_messages.addToWatchlist` | Thêm vào watchlist | Watchlist ☆ |
-| `SEC002_messages.removeFromWatchlist` | Xóa khỏi watchlist | Watchlist ★ |
-| `SEC002_messages.export` | Xuất Excel | Export |
-| `SEC002_messages.loading` | Đang tải... | Loading |
-| `SEC002_messages.error` | Đã xảy ra lỗi | Error |
-| `SEC002_messages.noData` | Không có dữ liệu | Empty |
-| `SEC002_sections.overview` | Tổng quan | Tab |
-| `SEC002_sections.chart` | Biểu đồ | Tab |
-| `SEC002_sections.statistics` | Thống kê | Tab |
-| `SEC002_sections.corporateActions` | Sự kiện DN | Tab |
-| `SEC002_sections.aboutCompany` | Giới thiệu | Section |
-| `SEC002_tabs.overview` | Overview | Tab (en label) |
-| `SEC002_tabs.chart` | Chart | Tab (en label) |
-| `SEC002_tabs.statistics` | Statistics | Tab (en label) |
-| `SEC002_tabs.corporateActions` | Corporate Actions | Tab (en label) |
-| `SEC002_ENUM.ASSET_CLASS.STOCK` | Cổ phiếu | Asset class badge |
-| `SEC002_ENUM.ASSET_CLASS.ETF` | ETF | Asset class badge |
-| `SEC002_ENUM.ASSET_CLASS.BOND` | Trái phiếu | Asset class badge |
-| `SEC002_ENUM.ASSET_CLASS.FUND` | Quỹ | Asset class badge |
-| `SEC002_ENUM.EXCHANGE.HOSE` | HOSE | Exchange badge |
-| `SEC002_ENUM.EXCHANGE.HNX` | HNX | Exchange badge |
-| `SEC002_ENUM.EXCHANGE.UPCOM` | UPCOM | Exchange badge |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.DIVIDEND` | Cổ tức | Corporate action type |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.STOCK_SPLIT` | Tách cổ phiếu | Corporate action type |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.RIGHTS_ISSUE` | Quyền mua | Corporate action type |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.MERGER` | Sáp nhập | Corporate action type |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.SPINOFF` | Tách doanh nghiệp | Corporate action type |
+| `SEC002A_fields.symbol` | Mã | Header badge |
+| `SEC002A_fields.name` | Tên | Header |
+| `SEC002A_fields.currentPrice` | Giá hiện tại | KPI card |
+| `SEC002A_fields.dayChange` | Thay đổi | KPI card |
+| `SEC002A_fields.dayChangePercent` | % Thay đổi | KPI card |
+| `SEC002A_fields.open` | Mở cửa | Metric |
+| `SEC002A_fields.high` | Cao nhất | Metric |
+| `SEC002A_fields.low` | Thấp nhất | Metric |
+| `SEC002A_fields.close` | Đóng cửa | Metric |
+| `SEC002A_fields.volume` | Khối lượng | KPI card / metric |
+| `SEC002A_fields.avgVolume` | KLGD TB | Metric |
+| `SEC002A_fields.marketCap` | Vốn hóa | KPI card |
+| `SEC002A_fields.pe` | P/E | Metric |
+| `SEC002A_fields.pb` | P/B | Metric |
+| `SEC002A_fields.ps` | P/S | Metric |
+| `SEC002A_fields.eps` | EPS | Metric |
+| `SEC002A_fields.evEbitda` | EV/EBITDA | Metric |
+| `SEC002A_fields.beta` | Beta | Metric |
+| `SEC002A_fields.week52High` | 52W cao | Metric |
+| `SEC002A_fields.week52Low` | 52W thấp | Metric |
+| `SEC002A_fields.dividendYield` | Cổ tức | Metric |
+| `SEC002A_fields.annualDividend` | Cổ tức năm | Metric |
+| `SEC002A_fields.payoutRatio` | Tỷ lệ chi trả | Metric |
+| `SEC002A_fields.exDividendDate` | Ngày không hưởng quyền | Metric |
+| `SEC002A_fields.bid` | Giá mua | Bid/Ask display |
+| `SEC002A_fields.ask` | Giá bán | Bid/Ask display |
+| `SEC002A_fields.profitMargin` | Biên lợi nhuận | Stats tab |
+| `SEC002A_fields.operatingMargin` | Biên hoạt động | Stats tab |
+| `SEC002A_fields.roe` | ROE | Stats tab |
+| `SEC002A_fields.roa` | ROA | Stats tab |
+| `SEC002A_fields.roic` | ROIC | Stats tab |
+| `SEC002A_fields.debtEquity` | Nợ/Vốn | Stats tab |
+| `SEC002A_fields.currentRatio` | Hệ số thanh toán | Stats tab |
+| `SEC002A_fields.quickRatio` | Hệ số thanh toán nhanh | Stats tab |
+| `SEC002A_fields.totalDebt` | Tổng nợ | Stats tab |
+| `SEC002A_fields.totalCash` | Tiền mặt | Stats tab |
+| `SEC002A_fields.totalAssets` | Tổng tài sản | Stats tab |
+| `SEC002A_messages.back` | Quay lại | Back button |
+| `SEC002A_messages.buy` | Mua | Action |
+| `SEC002A_messages.sell` | Bán | Action |
+| `SEC002A_messages.addToWatchlist` | Thêm vào watchlist | Watchlist ☆ |
+| `SEC002A_messages.removeFromWatchlist` | Xóa khỏi watchlist | Watchlist ★ |
+| `SEC002A_messages.export` | Xuất Excel | Export |
+| `SEC002A_messages.loading` | Đang tải... | Loading |
+| `SEC002A_messages.error` | Đã xảy ra lỗi | Error |
+| `SEC002A_messages.noData` | Không có dữ liệu | Empty |
+| `SEC002A_sections.overview` | Tổng quan | Tab |
+| `SEC002A_sections.chart` | Biểu đồ | Tab |
+| `SEC002A_sections.statistics` | Thống kê | Tab |
+| `SEC002A_sections.corporateActions` | Sự kiện DN | Tab |
+| `SEC002A_sections.aboutCompany` | Giới thiệu | Section |
+| `SEC002A_tabs.overview` | Overview | Tab (en label) |
+| `SEC002A_tabs.chart` | Chart | Tab (en label) |
+| `SEC002A_tabs.statistics` | Statistics | Tab (en label) |
+| `SEC002A_tabs.corporateActions` | Corporate Actions | Tab (en label) |
+| `SEC002A_ENUM.ASSET_CLASS.STOCK` | Cổ phiếu | Asset class badge |
+| `SEC002A_ENUM.ASSET_CLASS.ETF` | ETF | Asset class badge |
+| `SEC002A_ENUM.ASSET_CLASS.BOND` | Trái phiếu | Asset class badge |
+| `SEC002A_ENUM.ASSET_CLASS.FUND` | Quỹ | Asset class badge |
+| `SEC002A_ENUM.EXCHANGE.HOSE` | HOSE | Exchange badge |
+| `SEC002A_ENUM.EXCHANGE.HNX` | HNX | Exchange badge |
+| `SEC002A_ENUM.EXCHANGE.UPCOM` | UPCOM | Exchange badge |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.DIVIDEND` | Cổ tức | Corporate action type |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.STOCK_SPLIT` | Tách cổ phiếu | Corporate action type |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.RIGHTS_ISSUE` | Quyền mua | Corporate action type |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.MERGER` | Sáp nhập | Corporate action type |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.SPINOFF` | Tách doanh nghiệp | Corporate action type |
 
 ### en.json
 
 | Key | English | Notes |
 |-----|---------|-------|
-| `SEC002_fields.symbol` | Symbol | Header badge |
-| `SEC002_fields.name` | Name | Header |
-| `SEC002_fields.currentPrice` | Current Price | KPI card |
-| `SEC002_fields.dayChange` | Change | KPI card |
-| `SEC002_fields.dayChangePercent` | Change % | KPI card |
-| `SEC002_fields.open` | Open | Metric |
-| `SEC002_fields.high` | High | Metric |
-| `SEC002_fields.low` | Low | Metric |
-| `SEC002_fields.close` | Close | Metric |
-| `SEC002_fields.volume` | Volume | KPI card / metric |
-| `SEC002_fields.avgVolume` | Avg Volume | Metric |
-| `SEC002_fields.marketCap` | Market Cap | KPI card |
-| `SEC002_fields.pe` | P/E | Metric |
-| `SEC002_fields.pb` | P/B | Metric |
-| `SEC002_fields.ps` | P/S | Metric |
-| `SEC002_fields.eps` | EPS | Metric |
-| `SEC002_fields.evEbitda` | EV/EBITDA | Metric |
-| `SEC002_fields.beta` | Beta | Metric |
-| `SEC002_fields.week52High` | 52W High | Metric |
-| `SEC002_fields.week52Low` | 52W Low | Metric |
-| `SEC002_fields.dividendYield` | Dividend Yield | Metric |
-| `SEC002_fields.annualDividend` | Annual Dividend | Metric |
-| `SEC002_fields.payoutRatio` | Payout Ratio | Metric |
-| `SEC002_fields.exDividendDate` | Ex-Dividend Date | Metric |
-| `SEC002_fields.bid` | Bid | Bid/Ask display |
-| `SEC002_fields.ask` | Ask | Bid/Ask display |
-| `SEC002_fields.profitMargin` | Profit Margin | Stats tab |
-| `SEC002_fields.operatingMargin` | Operating Margin | Stats tab |
-| `SEC002_fields.roe` | ROE | Stats tab |
-| `SEC002_fields.roa` | ROA | Stats tab |
-| `SEC002_fields.roic` | ROIC | Stats tab |
-| `SEC002_fields.debtEquity` | Debt/Equity | Stats tab |
-| `SEC002_fields.currentRatio` | Current Ratio | Stats tab |
-| `SEC002_fields.quickRatio` | Quick Ratio | Stats tab |
-| `SEC002_fields.totalDebt` | Total Debt | Stats tab |
-| `SEC002_fields.totalCash` | Total Cash | Stats tab |
-| `SEC002_fields.totalAssets` | Total Assets | Stats tab |
-| `SEC002_messages.back` | Back | Back button |
-| `SEC002_messages.buy` | Buy | Action |
-| `SEC002_messages.sell` | Sell | Action |
-| `SEC002_messages.addToWatchlist` | Add to watchlist | Watchlist ☆ |
-| `SEC002_messages.removeFromWatchlist` | Remove from watchlist | Watchlist ★ |
-| `SEC002_messages.export` | Export | Export |
-| `SEC002_messages.loading` | Loading... | Loading |
-| `SEC002_messages.error` | An error occurred | Error |
-| `SEC002_messages.noData` | No data | Empty |
-| `SEC002_sections.overview` | Overview | Tab |
-| `SEC002_sections.chart` | Chart | Tab |
-| `SEC002_sections.statistics` | Statistics | Tab |
-| `SEC002_sections.corporateActions` | Corporate Actions | Tab |
-| `SEC002_sections.aboutCompany` | About | Section |
-| `SEC002_tabs.overview` | Overview | Tab (en label) |
-| `SEC002_tabs.chart` | Chart | Tab (en label) |
-| `SEC002_tabs.statistics` | Statistics | Tab (en label) |
-| `SEC002_tabs.corporateActions` | Corporate Actions | Tab (en label) |
-| `SEC002_ENUM.ASSET_CLASS.STOCK` | Stock | Asset class badge |
-| `SEC002_ENUM.ASSET_CLASS.ETF` | ETF | Asset class badge |
-| `SEC002_ENUM.ASSET_CLASS.BOND` | Bond | Asset class badge |
-| `SEC002_ENUM.ASSET_CLASS.FUND` | Fund | Asset class badge |
-| `SEC002_ENUM.EXCHANGE.HOSE` | HOSE | Exchange badge |
-| `SEC002_ENUM.EXCHANGE.HNX` | HNX | Exchange badge |
-| `SEC002_ENUM.EXCHANGE.UPCOM` | UPCOM | Exchange badge |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.DIVIDEND` | Dividend | Corporate action type |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.STOCK_SPLIT` | Stock Split | Corporate action type |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.RIGHTS_ISSUE` | Rights Issue | Corporate action type |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.MERGER` | Merger | Corporate action type |
-| `SEC002_ENUM.CORPORATE_ACTION_TYPE.SPINOFF` | Spinoff | Corporate action type |
+| `SEC002A_fields.symbol` | Symbol | Header badge |
+| `SEC002A_fields.name` | Name | Header |
+| `SEC002A_fields.currentPrice` | Current Price | KPI card |
+| `SEC002A_fields.dayChange` | Change | KPI card |
+| `SEC002A_fields.dayChangePercent` | Change % | KPI card |
+| `SEC002A_fields.open` | Open | Metric |
+| `SEC002A_fields.high` | High | Metric |
+| `SEC002A_fields.low` | Low | Metric |
+| `SEC002A_fields.close` | Close | Metric |
+| `SEC002A_fields.volume` | Volume | KPI card / metric |
+| `SEC002A_fields.avgVolume` | Avg Volume | Metric |
+| `SEC002A_fields.marketCap` | Market Cap | KPI card |
+| `SEC002A_fields.pe` | P/E | Metric |
+| `SEC002A_fields.pb` | P/B | Metric |
+| `SEC002A_fields.ps` | P/S | Metric |
+| `SEC002A_fields.eps` | EPS | Metric |
+| `SEC002A_fields.evEbitda` | EV/EBITDA | Metric |
+| `SEC002A_fields.beta` | Beta | Metric |
+| `SEC002A_fields.week52High` | 52W High | Metric |
+| `SEC002A_fields.week52Low` | 52W Low | Metric |
+| `SEC002A_fields.dividendYield` | Dividend Yield | Metric |
+| `SEC002A_fields.annualDividend` | Annual Dividend | Metric |
+| `SEC002A_fields.payoutRatio` | Payout Ratio | Metric |
+| `SEC002A_fields.exDividendDate` | Ex-Dividend Date | Metric |
+| `SEC002A_fields.bid` | Bid | Bid/Ask display |
+| `SEC002A_fields.ask` | Ask | Bid/Ask display |
+| `SEC002A_fields.profitMargin` | Profit Margin | Stats tab |
+| `SEC002A_fields.operatingMargin` | Operating Margin | Stats tab |
+| `SEC002A_fields.roe` | ROE | Stats tab |
+| `SEC002A_fields.roa` | ROA | Stats tab |
+| `SEC002A_fields.roic` | ROIC | Stats tab |
+| `SEC002A_fields.debtEquity` | Debt/Equity | Stats tab |
+| `SEC002A_fields.currentRatio` | Current Ratio | Stats tab |
+| `SEC002A_fields.quickRatio` | Quick Ratio | Stats tab |
+| `SEC002A_fields.totalDebt` | Total Debt | Stats tab |
+| `SEC002A_fields.totalCash` | Total Cash | Stats tab |
+| `SEC002A_fields.totalAssets` | Total Assets | Stats tab |
+| `SEC002A_messages.back` | Back | Back button |
+| `SEC002A_messages.buy` | Buy | Action |
+| `SEC002A_messages.sell` | Sell | Action |
+| `SEC002A_messages.addToWatchlist` | Add to watchlist | Watchlist ☆ |
+| `SEC002A_messages.removeFromWatchlist` | Remove from watchlist | Watchlist ★ |
+| `SEC002A_messages.export` | Export | Export |
+| `SEC002A_messages.loading` | Loading... | Loading |
+| `SEC002A_messages.error` | An error occurred | Error |
+| `SEC002A_messages.noData` | No data | Empty |
+| `SEC002A_sections.overview` | Overview | Tab |
+| `SEC002A_sections.chart` | Chart | Tab |
+| `SEC002A_sections.statistics` | Statistics | Tab |
+| `SEC002A_sections.corporateActions` | Corporate Actions | Tab |
+| `SEC002A_sections.aboutCompany` | About | Section |
+| `SEC002A_tabs.overview` | Overview | Tab (en label) |
+| `SEC002A_tabs.chart` | Chart | Tab (en label) |
+| `SEC002A_tabs.statistics` | Statistics | Tab (en label) |
+| `SEC002A_tabs.corporateActions` | Corporate Actions | Tab (en label) |
+| `SEC002A_ENUM.ASSET_CLASS.STOCK` | Stock | Asset class badge |
+| `SEC002A_ENUM.ASSET_CLASS.ETF` | ETF | Asset class badge |
+| `SEC002A_ENUM.ASSET_CLASS.BOND` | Bond | Asset class badge |
+| `SEC002A_ENUM.ASSET_CLASS.FUND` | Fund | Asset class badge |
+| `SEC002A_ENUM.EXCHANGE.HOSE` | HOSE | Exchange badge |
+| `SEC002A_ENUM.EXCHANGE.HNX` | HNX | Exchange badge |
+| `SEC002A_ENUM.EXCHANGE.UPCOM` | UPCOM | Exchange badge |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.DIVIDEND` | Dividend | Corporate action type |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.STOCK_SPLIT` | Stock Split | Corporate action type |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.RIGHTS_ISSUE` | Rights Issue | Corporate action type |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.MERGER` | Merger | Corporate action type |
+| `SEC002A_ENUM.CORPORATE_ACTION_TYPE.SPINOFF` | Spinoff | Corporate action type |
 
-**Total: 67 I18N keys (vi/en paired, identical key sets with SEC002_ prefix). Target: >= 15. Status: PASS.**
+**Total: 67 I18N keys (vi/en paired, identical key sets with SEC002A_ prefix). Target: >= 15. Status: PASS.**
 
 ---
 

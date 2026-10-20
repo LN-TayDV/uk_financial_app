@@ -114,6 +114,64 @@ FULL SCREEN (SDL-A / T2 / D2 — Form density)
 - Dependency graph = fn-formula.md §dependency tree
 - Catalog SSOT = fn-formula.md Python FormulaCatalog (#1-521)
 
+### 4.4 Slot Sheet
+
+| Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
+|------|------|-------|----------|------------------|-------------|
+| navBackBtn | Z-CMD | [NAV] | ✓ | S | always |
+| btnCheckSyntax | Z-CMD | [SEC] | ✓ | S | LOADED |
+| btnTestRun | Z-CMD | [SEC] | ✓ | S | LOADED |
+| btnSaveDraft | Z-CMD | [SEC] | ✓ | S | LOADED |
+| btnSaveActivate | Z-CMD | [PRI] | ✓ | S | LOADED |
+| bannerSource | Z-CMD | banner | — | XL | sourceFormula ≠ null |
+| varLibrary | Z-SUB | list | ✓ | M | LOADED |
+| varChip | Z-SUB | chip | ✓ | S | LOADED |
+| frmName | Z-WORK | [____] | ✓ | L | LOADED |
+| frmCode | Z-WORK | [____] | — | S | LOADED |
+| frmGroup | Z-WORK | [▼] | ✓ | M | LOADED |
+| frmStatus | Z-WORK | display | — | S | LOADED |
+| frmExpression | Z-WORK | textarea | ✓ | XL | LOADED |
+| syntaxStatus | Z-WORK | status | — | XL | validation ≠ null |
+| frmDescription | Z-WORK | textarea | — | XL | LOADED |
+| btnCancel | Z-WORK | [SEC] | ✓ | S | LOADED |
+| btnDelete | Z-WORK | [SEC] | ✓ | S | draft ≠ null |
+
+### 4.5 Binding Sheet
+
+| Slot | Event | App Operation | Domain Operation | Next UI State | Message |
+|------|-------|---------------|------------------|---------------|---------|
+| navBackBtn | click | navigate | — | → FRM-001 | FRM002_43 |
+| btnCheckSyntax | click | validate | ALGO-FRM002-002 (validateExpression) | VALIDATING → LOADED | FRM002_37 / FRM002_38 |
+| btnTestRun | click | navigate | — | → FRM-102 (`formulaId`) | FRM002_20 |
+| btnSaveDraft | click | POST /formulas | ALGO-FRM002-003 (upsertFormula) | SAVING → SAVED | FRM002_56 |
+| btnSaveActivate | click | POST /formulas | ALGO-FRM002-003 + setFormulaStatus(ACTIVE) | SAVING → SAVED | FRM002_36 |
+| varChip | click | append to expression | — | LOADED | FRM002_42 |
+| frmName | input | bind | — | LOADED | — |
+| frmExpression | input | bind | — | LOADED | — |
+| btnCancel | click | restore form | — | LOADED | FRM002_41 |
+| btnDelete | click | DELETE /formulas/{id} | ALGO-FRM002-004 | → FRM-001 | FRM002_25 |
+
+### 4.6 Exceptions
+
+| Tình huống | Xử lý | Trạng thái |
+|---|---|---|
+| `formulaId` không tồn tại trong catalog | Banner lỗi, không mở editor | NOT_FOUND |
+| Không có `formulaId` | Tạo công thức mới (draft rỗng) | LOADED |
+| Biểu thức không hợp lệ | Hiển thị danh sách lỗi (code + message), chặn lưu | VALIDATING → LOADED |
+| Biến chưa biết trong biểu thức | Cảnh báo UNDEFINED_VARIABLE, chặn lưu | VALIDATING → LOADED |
+| Trùng mã công thức | Báo lỗi, không ghi đè bản gốc | LOADED |
+| Clone mode | Bản nháp độc lập (v1.1, DRAFT); công thức nguồn không đổi | LOADED |
+
+### 4.7 ALGO Mapping in Wireframe
+
+| Wireframe Element | ALGO Source | DTO Output Field |
+|---|---|---|
+| Variable Library | ALGO-FRM002-001 (list-variables) | `SystemVariable[]` |
+| Expression Editor | ALGO-FRM002-002 (validate-expression) | `ValidationResult.errors/warnings/variables` |
+| Save Draft / Save & Activate | ALGO-FRM002-003 (save-formula) | `FormulaDTO` |
+| Delete | ALGO-FRM002-004 (delete-formula) | — |
+| Test Run | ALGO-FRM102-001 (run-formula-batch) | `CalculationResponse` |
+
 ---
 
 ## §5 Trường & control
@@ -321,22 +379,22 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 15 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10 references domain/design.md §6.1 (15 items)
-- [x] §36A DTO Field column filled — All rows map to FormulaDTO / CreateFormulaDTO / commands
-- [x] §36A Use Case column filled — UC-FRM-001…005
-- [x] §4 SDL Pattern Decision (SDL-A / T2) — §4
-- [x] §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) — §4
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.4
-- [x] State Machine present (≥3 states) — §9: 10 states
-- [x] §12 Damodaran / Regulatory BC Mapping — §12: 5 mappings
-- [x] I18N keys ≥15 with screen prefix — §13: 25 keys `FRM002_N`
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
-
----
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10 references domain/design.md §6.1 (15 items) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to FormulaDTO / CreateFormulaDTO / commands |
+| 3 | §36A Use Case column filled | PASS | UC-FRM-001…005 |
+| 4 | §4 SDL Pattern Decision (SDL-A / T2) | PASS | §4 |
+| 5 | §4 Zone Allocation (Z-CMD / Z-SUB / Z-WORK) | PASS | §4 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.4 |
+| 10 | State Machine present (≥3 states) | PASS | §9: 10 states |
+| 11 | §12 Damodaran / Regulatory BC Mapping | PASS | §12: 5 mappings |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 56 keys `FRM002_N` |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
 
 ## §12 Damodaran BC Mapping
 
@@ -362,52 +420,68 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 15 items, 
 
 ```json
 {
-  "FRM002A_1": "FRM-002 — Soạn thảo Công thức",
-  "FRM002A_2": "Soạn thảo Công thức",
-  "FRM002A_3": "Tên công thức *",
-  "FRM002A_4": "Mã",
-  "FRM002A_5": "Nhóm *",
-  "FRM002A_6": "Trạng thái",
-  "FRM002A_7": "Nháp",
-  "FRM002A_8": "Hoạt động",
-  "FRM002A_9": "Thư viện biến",
-  "FRM002A_10": "Biểu thức",
-  "FRM002A_11": "Kiểm tra cú pháp",
-  "FRM002A_12": "Mô tả nghiệp vụ",
-  "FRM002A_13": "Hủy",
-  "FRM002A_14": "Lưu nháp",
-  "FRM002A_15": "Khả năng sinh lời",
-  "FRM002A_16": "Thanh khoản",
-  "FRM002A_17": "Rủi ro & Vốn",
-  "FRM002A_18": "BCTC & Ross",
-  "FRM002A_19": "Lưu & Kích hoạt",
-  "FRM002A_20": "Chạy thử",
-  "FRM002A_21": "Đang tải...",
-  "FRM002A_22": "Đã xảy ra lỗi",
-  "FRM002A_23": "Không có dữ liệu",
-  "FRM002A_24": "Lưu",
-  "FRM002A_25": "Xóa",
-  "FRM002A_26": "Sửa",
-  "FRM002A_27": "Thêm",
-  "FRM002A_28": "Xuất Excel",
-  "FRM002A_29": "Làm mới",
-  "FRM002A_30": "Tìm kiếm",
-  "FRM002A_31": "Lọc",
-  "FRM002A_32": "Xác nhận",
-  "FRM002A_33": "Thành công",
-  "FRM002A_34": "Bắt buộc",
-  "FRM002A_35": "Không hợp lệ",
-  "FRM002A_36": "Lưu & Kích hoạt thành công",
-  "FRM002A_37": "Cú pháp hợp lệ",
-  "FRM002A_38": "Cú pháp không hợp lệ",
-  "FRM002A_ARIA_APP": "Màn hình FRM-002 — Soạn thảo Công thức"
+  "FRM002_1": "FRM-002 — Soạn thảo Công thức",
+  "FRM002_2": "Soạn thảo Công thức",
+  "FRM002_3": "Tên công thức *",
+  "FRM002_4": "Mã",
+  "FRM002_5": "Nhóm *",
+  "FRM002_6": "Trạng thái",
+  "FRM002_7": "Nháp",
+  "FRM002_8": "Hoạt động",
+  "FRM002_9": "Thư viện biến",
+  "FRM002_10": "Biểu thức",
+  "FRM002_11": "Kiểm tra cú pháp",
+  "FRM002_12": "Mô tả nghiệp vụ",
+  "FRM002_13": "Hủy",
+  "FRM002_14": "Lưu nháp",
+  "FRM002_15": "Tăng trưởng",
+  "FRM002_16": "Dòng tiền",
+  "FRM002_17": "Rủi ro & Vốn",
+  "FRM002_18": "BCTC & Ross",
+  "FRM002_19": "Lưu & Kích hoạt",
+  "FRM002_20": "Chạy thử",
+  "FRM002_21": "Đang tải...",
+  "FRM002_22": "Đã xảy ra lỗi",
+  "FRM002_23": "Không có dữ liệu",
+  "FRM002_24": "Lưu",
+  "FRM002_25": "Xóa",
+  "FRM002_26": "Sửa",
+  "FRM002_27": "Thêm",
+  "FRM002_28": "Xuất Excel",
+  "FRM002_29": "Làm mới",
+  "FRM002_30": "Tìm kiếm",
+  "FRM002_31": "Lọc",
+  "FRM002_32": "Xác nhận",
+  "FRM002_33": "Thành công",
+  "FRM002_34": "Bắt buộc",
+  "FRM002_35": "Không hợp lệ",
+  "FRM002_36": "Lưu & Kích hoạt thành công",
+  "FRM002_37": "Cú pháp hợp lệ",
+  "FRM002_38": "Cú pháp không hợp lệ",
+  "FRM002_39": "Chưa có công thức nguồn — tạo công thức mới.",
+  "FRM002_40": "Biểu thức không hợp lệ",
+  "FRM002_41": "Đã hủy — không có thay đổi nào được lưu.",
+  "FRM002_42": "Chèn biến",
+  "FRM002_43": "Quay lại",
+  "FRM002_44": "Mã chỉ tiêu BCTC",
+  "FRM002_45": "Cú pháp hợp lệ — biểu thức dùng các biến đã biết.",
+  "FRM002_46": "Cảnh báo",
+  "FRM002_47": "Nguồn",
+  "FRM002_48": "Phiên bản",
+  "FRM002_49": "Đã kiểm chứng",
+  "FRM002_50": "Suy ra",
+  "FRM002_51": "Tham khảo tài chính",
+  "FRM002_52": "Dữ liệu giả lập",
+  "FRM002_53": "Thiếu nguồn nghiệp vụ",
+  "FRM002_54": "Bản sao của",
+  "FRM002_55": "Chưa lưu",
+  "FRM002_56": "Công thức đã lưu"
 }
 ```
 
-**§13 total: 39 keys. Format: `FRM002A_{N}`. vi/en parity: OK. Status: PASS.**
+**§13 total: 56 keys. Format: `FRM002_{N}`. vi/en parity: OK. Status: PASS.**
 
----
-
+> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của FRM-002A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`keys.*`). SPEC §13 dùng keys numeric `FRM002_{N}` (singleton prefix rule). Nội dung registry đã đồng bộ với ViewModel; migration sang registry numeric sẽ thực hiện cùng bước step-5 (code).
 ## §14 Liên kết
 
 - **Parent**: [FRM-001a](./../001/a/SPEC.md)

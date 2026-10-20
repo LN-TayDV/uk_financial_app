@@ -381,20 +381,23 @@ Xem: `domain/design.md` §6.1 Screen Item Traceability (canonical — 23 items, 
 
 ## §11 §36B Canonical Checklist
 
-- [x] §36A Domain Traceability present (≥10 rows) — §10: 23 rows (mirror domain §6.1)
-- [x] §36A DTO Field column filled — All rows map to DTO field or —
-- [x] §36A Use Case column filled — UC-PFL002B-001..004 / UC-PFL-001/003
-- [x] §4 SDL Pattern Decision (SDL-G + FB-04) — §4.1
-- [x] §4 Zone Allocation (Z-DLG-TITLE / Z-DLG-BODY / Z-DLG-CMD) — §4.2
-- [x] §4 ASCII Wireframe (SDL glyphs) — §4.3 (create + edit + nested dialogs)
-- [x] §4 Slot Sheet — §4.4
-- [x] §4 Binding Sheet — §4.5
-- [x] TypeScript DTO interfaces present — §7.1–7.4 (4 interfaces)
-- [x] State Machine present (≥3 states) — §9: 9 states (canonical domain §7)
-- [x] §36D Damodaran / Regulatory BC Mapping — §12
-- [x] I18N keys ≥15 with screen prefix — §13: 36 keys `PFL002_N`
-- [x] §14 Links (hierarchy + cross-link + context contract) — §14
-- [x] §11 checklist itself present — This section
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 23 rows (mirror domain §6.1) |
+| 2 | §36A DTO Field column filled | PASS | All rows map to DTO field or — |
+| 3 | §36A Use Case column filled | PASS | UC-PFL002B-001..004 / UC-PFL-001/003 |
+| 4 | §4 SDL Pattern Decision (SDL-G + FB-04) | PASS | §4.1 |
+| 5 | §4 Zone Allocation (Z-DLG-TITLE / Z-DLG-BODY / Z-DLG-CMD) | PASS | §4.2 |
+| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 (create + edit + nested dialogs) |
+| 7 | §4 Slot Sheet | PASS | §4.4 |
+| 8 | §4 Binding Sheet | PASS | §4.5 |
+| 9 | TypeScript DTO interfaces present | PASS | §7.1–7.4 (4 interfaces) |
+| 10 | State Machine present (≥3 states) | PASS | §9: 9 states (canonical domain §7) |
+| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
+| 12 | I18N keys ≥15 with screen prefix | PASS | §13: 36 keys `PFL002_N` |
+| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
+| 14 | §11 checklist itself present | PASS | This section |
+
 
 ---
 
