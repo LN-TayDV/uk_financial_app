@@ -1,498 +1,468 @@
-# TSX-101/a — Bộ metric yêu thích & dải kỳ mặc định
+﻿# TSX-101a — Metric yêu thích & dải kỳ mặc định
 
 |                 |                                          |
 |-----------------|------------------------------------------|
-| **Loại**        | Setting                                  |
-| **Phân hệ**     | TS (Time Series Analytics)               |
-| **Parent**      | Settings hub — menu "Phân tích đa kỳ → Cài đặt → View & preset" |
-| **Menu**        | Phân tích đa kỳ → Cài đặt → View & preset |
-| **Persona chính** | CFO, KTT, QTV                          |
-| **Priority**    | P1                                       |
+| **Loại**        | Main Entry (Settings / Command)           |
+| **Phân hệ**     | TSX — Time Series Analytics (Core)        |
+| **Parent**      | — (main entry độc lập trong feature `analysis`) |
+| **Menu**        | Phân tích đa kỳ → Metric yêu thích & dải kỳ mặc định |
+| **Persona chính** | CFO, KTT                              |
+| **Priority**    | P2                                       |
 | **Độ chín**     | C                                        |
-| **Screen Type** | S3 Settings · Density D2 · Anchor: workspaceForm · Screen Role: settings · Pattern: Domain Model (Form with Sections, PATTERN-006) |
-| **Bounded Context** | TSX (Time Series) — Sub-domain: User Workspace & View Settings, Type: Core |
-| **Damodaran BC** | BC-3 (Time Spine)                       |
+| **Screen Type** | S1 Analysis                              |
+| **Pattern**     | R-fin-L-10 Settings             |
+| **Bounded Context** | FRM — Formula Registry (Core · Catalog) + SYS (Period Spine) |
+| **Damodaran BC** | BC-3 (Time Spine) · BC-5 (Performance KPIs) |
+| **Route**       | `/view/tsx/101/a`                        |
+| **API**         | `POST /api/v1/formulas/catalog` · `GET /api/v1/sys/period` |
+| **Nguồn SoT**   | `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T1, T3, T5) · §5 (BR-TSX-001, 002, 003, 012) · §8 (GAP-01) |
 
 ---
 
 ## §1 Mục đích
 
-Lưu grain/horizon mặc định, mode mở, metric yêu thích và preset pack cho workspace TSX-001/TSX-002.
+Chọn **chỉ tiêu yêu thích** (tối đa **8**) và **dải kỳ mặc định** cho Workspace đa kỳ (TSX-001a),
+rồi lưu lại làm **mặc định mở app**.
+
+Màn gồm 4 phần:
+
+1. **Chỉ tiêu khả dụng** — bảng catalog (`#mã` · tên · nhóm · phase · trạng thái), chỉ `active`
+   mới được chọn (BR-TSX-001/002).
+2. **Dải kỳ mặc định** — [Từ kỳ] · [Đến kỳ] từ `sys/period.availablePeriods`.
+3. **Nơi lưu** — nhãn tường minh: dữ liệu nằm **trên máy này**, không có máy chủ lưu view.
+4. **Thanh hành động** — [Đặt lại] · [Hủy] · [Lưu].
+
+> ⚠ **DOMAIN_GAP-TSX-01 — không có endpoint saved view.**
+> `PUT /settings/ts/views` chỉ tồn tại trong SPEC cũ — **không hề có** ở backend.
+> → Màn lưu **user preference trên máy** (`localStorage`, khoá `finora.tsx.views`) và **ghi rõ
+> trên UI** rằng dữ liệu chỉ nằm trên máy này. Đây là giới hạn thật, không phải lựa chọn thiết kế.
 
 ## §2 User story
 
-> Là **CFO**, tôi muốn **mở TS Hub với 12 quý và pack Sinh lời sẵn**, để **không phải chọn lại mỗi lần**.
+> Là **KTT**, tôi muốn **đặt sẵn bộ chỉ tiêu và dải kỳ tôi hay xem**,
+> để **mỗi lần mở Workspace đa kỳ đã đúng ý mình**.
 
 ## §3 Điều kiện vào / Deep-link
 
 ### 3.1 Điều kiện vào
 
-- Truy cập từ Settings hub: menu "Phân tích đa kỳ → Cài đặt → View & preset".
-- Từ TSX-001/a: "Lưu preset" từ workspace → cập nhật favorite/preset.
+- Người dùng đã xác thực.
+- Truy cập từ **sidebar** feature `analysis` → "Metric yêu thích & dải kỳ mặc định",
+  hoặc deep-link `/view/tsx/101/a`.
+- **Không** yêu cầu tham số bắt buộc.
 
 ### 3.2 Deep-link / Navigation Model
 
 | Loại quan hệ | Khai báo |
 |--------------|----------|
-| **Ngữ cảnh** | Settings screen (role: settings) |
+| **Deep-link** | `/view/tsx/101/a` → TSX-101a (không cần param) |
+| **Entry point** | **Có** — `isMainEntry: true`, mở trực tiếp từ sidebar feature `analysis` |
+| **Phân cấp** | **Không có cha** — `parentScreen` không được khai báo (main entry độc lập) |
+| **Ngữ cảnh** | `inherits = []`, `requiredParams = []` |
+| **restoreOnBack** | `[]` — màn không có cha để quay lại |
 
 **Navigation detail:**
 
 | Từ | Điều kiện | Đến tiếp | Cơ chế |
 |----|-----------|----------|--------|
-| Settings hub | Menu "Phân tích đa kỳ → Cài đặt → View & preset" | TSX-101/a | Route change |
-| TSX-001/a | "Lưu preset" từ workspace | TSX-101/a | Cập nhật favorite/preset |
-| TSX-102/a | maxHistoryMonths → horizon validation | TSX-101/a | Upstream constraint |
+| Sidebar `analysis` | click "Metric yêu thích & dải kỳ mặc định" | TSX-101a | `router.push({name:'TSX101A'})` |
+| TSX-001a | (không có nút trỏ tới) | — | — |
+| TSX-101a | [Hủy] / [Lưu] | TSX-001a (tuỳ chọn, theo ngữ cảnh quay lại từ sidebar) | `router.push({name:'TSX001A'})` |
 
----
+> Màn này **không** có nút quay lại riêng trong Z-CMD — điều hướng quay lại nằm ở
+> Z-ACTION sau khi lưu/hủy (theo pattern SYS settings).
 
 ## §4 Layout (wireframe)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: Form with Sections (PATTERN-006, domain §6.1 header).
+> **Business Pattern:** R-fin-L-10 Settings — bảng chọn + form dải kỳ + notice nơi lưu.
+> **Không tab.**
 
 ### 4.1 Pattern Decision
 
-**Pattern:** Form with Sections (PATTERN-006) — anchor `workspaceForm`. Transaction Script (form save) per domain §1.
-- Section 1 "Mặc định workspace": grain/horizon/openMode dropdowns + favorite metrics multi-select + chips.
-- Section 2 "Preset packs": grid (tên gói | chỉ tiêu | mặc định toggle) + create/delete.
-- Action bar: Lưu / Hủy / Khôi phục mặc định.
-- JSON editor dropped; domain §6.1 defines presetPacksGrid (TABLE) only — no JSON editor.
+**Pattern:** R-fin-L-10 Settings.
+**Phù hợp vì:** màn là **bảng chọn có điều kiện** (chỉ `active` mới chọn được) + 2 select ngày —
+1 pattern bảng là đủ, tab sẽ làm rối quy tắc trạng thái.
 
 ### 4.2 Zone Allocation
 
-| Zone | ASCII Region | Content | Primitive | SDL Rule |
-|------|--------------|---------|-----------|----------|
-| Z-CMD | Top | Action bar: Lưu / Hủy / Khôi phục mặc định + create/delete preset | FP-06 | R03-R18 |
-| Z-WORK | Center | Form sections: Mặc định workspace + Preset packs | Z-FORM-S1 + Z-FORM-S2 | FP-01-FP-06 |
-| Z-FORM-S1 | Top-left (within Z-WORK) | Mặc định workspace | defaultGrainDropdown, defaultHorizonBackDropdown, openModeDropdown, favoriteMetricsSelector, favoriteMetricChip | FP-03, FP-04 |
-| Z-FORM-S2 | Bottom-left (within Z-WORK) | Preset packs | presetPacksGrid, presetPackName, presetPackMetrics, presetPackDefault | FP-01, FP-02 |
-| Z-FB | Feedback | Title + validation + loading/saving/saved/error | headerTitle, horizonValidationError, loadingState, savingIndicator, savedIndicator, errorState | FP-06 / R19-R24 |
+| Zone | ASCII Region | Content | Primitive | Note |
+|------|--------------|---------|-----------|------|
+| Z-CMD | Top | H1 + subtitle | FP-06, FP-07 | 1 `<h1>` duy nhất |
+| Z-WORK | Center | Section chỉ tiêu khả dụng (bảng) · Section dải kỳ mặc định · Section nơi lưu | FP-01, FP-02 | Bảng cuộn ngang |
+| Z-ACTION | Bottom | Trạng thái + [Đặt lại] [Hủy] [Lưu] + toast | FP-06 | Toast `role="status"` |
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (S3 Settings · Density D2 · Anchor: workspaceForm)
-┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ "Bộ metric yêu thích & dải kỳ mặc định"    [Lưu] [Hủy] [Khôi phục mặc định] │
-├─ Z-FORM-S1 ────────────────────────────────────────────────────────────────────┤
-│                                                                               │
-│ ┌─ SECTION 1: MẶC ĐỊNH WORKSPACE ─────────────────────────────────────────┐   │
-│ │                                                                         │   │
-│ │ Grain mặc định: [Quý ▼]   Dải kỳ lui: [12 Quý ▼]   Mode mở: [Dải ▼]   │   │
-│ │                                                                         │   │
-│ │ Chỉ tiêu yêu thích:                                                      │   │
-│ │ [ROE ×] [DSO ×] [ROA ×] [+ Thêm]  ← chip selector (max 20)           │   │
-│ │   ↑ selected (blue) · 🔴 = at limit (20)                             │   │
-│ │                                                                         │   │
-│ └───────────────────────────────────────────────────────────────────────────┘   │
-│                                                                               │
-│ ┌─ SECTION 2: PRESET PACKS ─────────────────────────────────────────────┐   │
-│ │                                                                         │   │
-│ │ ┌─ PRESET PACKS TABLE ─────────────────────────────────────────────┐   │   │
-│ │ │ Tên gói      | Chỉ tiêu (comma-separated)              | Mặc định │   │   │
-│ │ │───────────────┼─────────────────────────────────────────┼──────────│   │   │
-│ │ │ Sinh lời     │ ROE, ROA, EPS, NPM, P/E, P/B           │   [✓]   │   │   │
-│ │ │ Thanh khoản  │ DSO, DPO, CCC, Current Ratio, Quick    │   [ ]   │   │   │
-│ │ │ Rủi ro       │ Beta, VaR, Sharpe, Max DD, Sortino     │   [ ]   │   │   │
-│ │ └───────────────────────────────────────────────────────────────────────────┘   │   │
-│ │                                                                         │   │
-│ │ [+ Tạo gói mới] ← add new preset pack                                    │   │
-│ └───────────────────────────────────────────────────────────────────────────┘   │
-│                                                                               │
-│ Dirty state: [Lưu] enabled · Success: "Lưu thành công"                        │   │
-└─ Z-FB ────────────────────────────────────────────────────────────────────────┘
-│ [horizonValidationError] / [loadingState] / [savingIndicator] / [savedIndicator] / [errorState] │
-└─────────────────────────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (R-fin-L-10 Settings)
+┌─ Z-CMD ─────────────────────────────────────────────────────────────────────────────┐
+│ Metric yêu thích & dải kỳ mặc định                                                  │
+│ Chọn chỉ tiêu và khoảng kỳ mặc định cho Workspace đa kỳ                            │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────────┤
+│ Chỉ tiêu khả dụng                                            Đã chọn 3/8 chỉ tiêu  │
+│ ┌───┬──────┬────────────────────────┬────────────┬───────┬──────────┐                │
+│ │ ☐ │ Mã  │ Tên chỉ tiêu           │ Nhóm       │ Phase │ Trạng thái│               │
+│ │ ☑ │ #30  │ ROE (DuPont)           │ BCTC & Ross│ P1    │[Đang dùng]│               │
+│ │ ☑ │ #234 │ ROIC                   │ Vốn        │ P1    │[Đang dùng]│               │
+│ │ ☑ │ #233 │ Spread ROIC−WACC       │ Vốn        │ P1    │[Đang dùng]│               │
+│ │ ☐ │ #141 │ EVA                    │ Vốn        │ P1    │[Đang dùng]│               │
+│ │ ☐ │ #1   │ NWC — Vốn lưu động ròng│ Vốn lưu động│ P1  │[Đang dùng]│               │
+│ │ ☐ │ #77  │ Chỉ số đang khoá      │ Vốn        │ P1    │[Đã khoá] │ ← disabled     │
+│ │ ☐ │ #88  │ Chỉ số bản nháp       │ Vốn        │ P1    │[Bản nháp]│ ← disabled     │
+│ └───┴──────┴────────────────────────┴────────────┴───────┴──────────┘                │
+│ Dải kỳ mặc định                                                                      │
+│ Từ kỳ [2026-Q1 ▾]   Đến kỳ [2026-06 ▾]   ← lấy từ sys/period.availablePeriods    │
+│ Nơi lưu                                                                              │
+│ Lưu trên máy này (không có máy chủ lưu view).                                        │
+│ Khoá lưu trên máy: finora.tsx.views                                                   │
+├─ Z-ACTION ──────────────────────────────────────────────────────────────────────────┤
+│                                                                    [Đặt lại][Hủy][Lưu] │
+└───────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
-- 🔴 Chỉ tiêu = at limit (20 metrics max).
-- ✅ = default active preset (only one can be default).
-- Grain: Tháng / Quý / Năm.
-- Dải kỳ lui: 4Q / 8Q / 12Q / 16Q / 20Q.
-- Mode mở: Dải / YTD / QTD / MTD / CAGR.
-- Change any field → DIRTY → [Lưu] enabled.
-- [Lưu] → SAVING → SAVED.
-- [Hủy] → LOADED (discard).
-- [Khôi phục mặc định] → RESETTING → LOADED.
-- OpenMode=CAGR requires grain=Y (BR-TSX101-006).
-- DefaultHorizonBack max: SET-TS-02 maxHistoryMonths/3 (BR-TSX101-001, from TSX-102).
+- 2 nguồn gọi **song song** khi mount (`formulas/catalog` + `sys/period`).
+- Mặc định khi **chưa** có view đã lưu: chọn **3** metric `active` đầu tiên + toàn bộ dải kỳ.
+- Khi **đã** có view đã lưu: khôi phục, **lọc bỏ** metric không còn `active` (đã bị khoá).
+- Metric `frozen` / `draft` → checkbox **disabled** + `title` giải thích lý do (BR-TSX-002).
+- Chọn vượt **8** metric → chặn ngay khi toggle (không cho thêm) + hiện lỗi (BR-TSX-012).
+- [Hủy] chỉ bật khi `hasChanges` → khôi phục giá trị đã lưu.
+- [Lưu] bật khi `canSave` (≥ 1 metric, ≤ 8 metric, dải hợp lệ, không đang SAVING).
+- Toast tự ẩn sau **3 giây**, `role="status"`.
+- Màn hiện **toast** "Đã lưu lựa chọn trên máy này" — nhấn mạnh tính chất client-side.
 
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
-| headerTitle | Z-FB | title | ✓ | L | always |
-| defaultGrainDropdown | Z-FORM-S1 | select | ✓ | M | always |
-| defaultHorizonBackDropdown | Z-FORM-S1 | select | ✓ | M | always |
-| openModeDropdown | Z-FORM-S1 | select | ✓ | M | always |
-| favoriteMetricsSelector | Z-FORM-S1 | multi-select | ✓ | M | always |
-| favoriteMetricChip | Z-FORM-S1 | chip | — | S | per selected |
-| presetPacksGrid | Z-FORM-S2 | table | ✓ | L | LOADED |
-| presetPackName | Z-FORM-S2 | table-col | ✓ | M | per row |
-| presetPackMetrics | Z-FORM-S2 | table-col | ✓ | M | per row |
-| presetPackDefault | Z-FORM-S2 | table-col | ✓ | S | per row |
-| createPresetPackBtn | Z-CMD | button | ✓ | S | LOADED |
-| deletePresetPackBtn | Z-CMD | button | ✓ | S | LOADED |
-| saveBtn | Z-CMD | button | ✓ | S | DIRTY |
-| cancelBtn | Z-CMD | button | ✓ | S | DIRTY |
-| resetBtn | Z-CMD | button | ✓ | S | LOADED |
-| horizonValidationError | Z-FB | status | — | S | DIRTY (BR-TSX101-001/005/006) |
-| loadingState | Z-FB | skeleton | — | XL | LOADING |
-| savingIndicator | Z-FB | feedback | — | S | SAVING |
-| savedIndicator | Z-FB | feedback | — | S | SAVED |
-| errorState | Z-FB | feedback | — | S | ERROR |
+| pageTitle | Z-CMD | title | ✓ | S | always |
+| pageSubtitle | Z-CMD | subtitle | ✓ | M | always |
+| metricsSection | Z-WORK | section | ✓ | L | LOADED |
+| metricsCountLabel | Z-WORK | hint | ✓ | S | LOADED — `{count}/{max}` |
+| metricsTable | Z-WORK | table | ✓ | L | LOADED |
+| metricsCheckbox | Z-WORK | checkbox | ✓ | S | chỉ `active` |
+| metricsStatusBadge | Z-WORK | badge | ✓ | S | mỗi dòng |
+| metricsStatusReason | Z-WORK | tooltip | — | S | `frozen` / `draft` |
+| metricsError | Z-WORK | text | — | M | validate lỗi |
+| rangeSection | Z-WORK | section | ✓ | M | LOADED |
+| fieldFrom | Z-WORK | select | ✓ | S | LOADED |
+| fieldTo | Z-WORK | select | ✓ | S | LOADED |
+| rangeError | Z-WORK | text | — | M | validate lỗi |
+| storageSection | Z-WORK | section | ✓ | M | LOADED |
+| storageNote | Z-WORK | text | ✓ | M | LOADED — nói rõ client-side |
+| storageKey | Z-WORK | hint | ✓ | S | LOADED — khoá localStorage |
+| actionResetBtn | Z-ACTION | [GHO] | ✓ | S | always |
+| actionCancelBtn | Z-ACTION | [DES] | ✓ | S | `hasChanges` |
+| actionSaveBtn | Z-ACTION | [PRI] | ✓ | S | `canSave` |
+| toastMessage | Z-ACTION | toast | — | M | sau khi lưu / đặt lại |
+| mockNotice | Z-ACTION | text | — | M | hiển thị khi API đang ở chế độ mock (GAP-06) |
+| loadingState | Z-WORK | skeleton | — | XL | LOADING |
+| errorState | Z-WORK | alert | — | L | ERROR **và** chưa có catalog |
 
 ### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| defaultGrainDropdown | change | set defaultGrain | saveWorkspaceSettings (dirty) | LOADED → DIRTY | SettingsChanged |
-| defaultHorizonBackDropdown | change | set defaultHorizonBack | saveWorkspaceSettings (dirty) | LOADED → DIRTY | SettingsChanged |
-| openModeDropdown | change | set openMode | saveWorkspaceSettings (dirty) | LOADED → DIRTY | SettingsChanged |
-| favoriteMetricsSelector | change | set favoriteMetricIds | updateFavoriteMetrics(userId, metricIds) | LOADED → DIRTY | FavoriteMetricsChanged |
-| favoriteMetricChip | click | remove favorite | updateFavoriteMetrics(userId, minus metricId) | LOADED → DIRTY | FavoriteMetricRemoved |
-| presetPacksGrid | select row | select pack | — | LOADED | PackSelected |
-| presetPackDefault | toggle | set default pack | managePresetPacks(userId, packs) | LOADED → DIRTY | PresetDefaultChanged |
-| createPresetPackBtn | click | create pack | managePresetPacks(userId, newPack) | LOADED → DIRTY | PresetPackCreated |
-| deletePresetPackBtn | click | delete pack | managePresetPacks(userId, minus packId) | LOADED → DIRTY | PresetPackDeleted |
-| saveBtn | click | save | saveWorkspaceSettings(userId, settings) | DIRTY → SAVING → SAVED | SettingsSaved |
-| cancelBtn | click | discard | — (revert) | DIRTY → LOADED | SettingsDiscarded |
-| resetBtn | click | reset to defaults | resetToDefaults(userId) | LOADED → RESETTING → LOADED | SettingsReset |
-| loadData | screen open | load settings | getWorkspaceSettings(userId) | INITIAL → LOADING → LOADED | SettingsLoaded |
+| mount | mount | `getMetricCatalog()` + `getPeriodSpine()` (song song) | ALGO-TSX101-001 | INITIAL → LOADING → LOADED | TSX101_LOADING |
+| metricsCheckbox | change | toggle + validate | ALGO-TSX101-002 | LOADED → DIRTY | TSX101_ERROR_MAX / _EMPTY |
+| fieldFrom / fieldTo | change | set range + validate | ALGO-TSX101-002 | LOADED → DIRTY | TSX101_ERROR_RANGE |
+| actionSaveBtn | click | `writeSavedView()` (localStorage) | ALGO-TSX101-003 | DIRTY → SAVING → SAVED | TSX101_SAVED |
+| actionCancelBtn | click | khôi phục từ view đã lưu | ALGO-TSX101-004 | DIRTY → LOADED | — |
+| actionResetBtn | click | `clearSavedView()` + đặt lại mặc định | ALGO-TSX101-004 | * → LOADED | TSX101_RESET_DONE |
+| retry | click | reload | ALGO-TSX101-001 | LOADING → LOADED | TSX101_RETRY |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Không có endpoint saved view | backend không có `PUT /settings/ts/views` (GAP-01) | Lưu client-side, nhãn "Lưu trên máy này" | Ghi rõ khoá `finora.tsx.views` |
+| `localStorage` bị chặn | private mode / policy | Ghi bỏ qua im lặng, **không** làm hỏng luồng chính | `try/catch` trong `writeSavedView` |
+| View đã lưu bị hỏng (JSON sai) | `JSON.parse` lỗi hoặc thiếu `metricCodes` | Coi như **chưa có** view → dùng mặc định | `readSavedView()` trả `null` |
+| Metric đã lưu không còn `active` | catalog thay đổi sau khi lưu | Bị lọc bỏ khi khôi phục | Đồng bộ với `BR-TSX-001` |
+| Chọn > 8 metric | giới hạn thiết kế (BR-TSX-012) | Chặn ngay khi toggle + hiện lỗi | Nút [Lưu] disabled |
+| Dải kỳ đảo | `from > to` | Lỗi "Dải kỳ không hợp lệ…" | Nút [Lưu] disabled |
+
+### 4.7 ALGO Mapping
+
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| metricsSection · metricsTable · metricsCountLabel | ALGO-TSX101-001 | Nạp catalog + spine & dựng mặc định |
+| metricsCheckbox · fieldFrom · fieldTo | ALGO-TSX101-002 | Chọn metric & dải kỳ + validate |
+| actionSaveBtn | ALGO-TSX101-003 | Ghi view lên máy (`localStorage`) |
+| actionCancelBtn · actionResetBtn | ALGO-TSX101-004 | Khôi phục / xoá view & đặt lại mặc định |
 
 ---
 
 ## §5 Trường & control
 
 | Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|----------|------|:--:|-----------------|
-| `headerTitle` | Tiêu đề | Title | | domain §6.1 #1 |
-| `defaultGrainDropdown` | Grain mặc định | Select | Tháng / Quý / Năm | UserWorkspaceSettingsDTO.defaultGrain |
-| `defaultHorizonBackDropdown` | Dải kỳ lui | Select | 4Q / 8Q / 12Q / 16Q / 20Q | UserWorkspaceSettingsDTO.defaultHorizonBack |
-| `openModeDropdown` | Mode mở | Select | Dải / YTD / QTD / MTD / CAGR | UserWorkspaceSettingsDTO.openMode |
-| `favoriteMetricsSelector` | Chỉ tiêu yêu thích | Multi-select | max 20 | UserWorkspaceSettingsDTO.favoriteMetricIds |
-| `favoriteMetricChip` | Chip chỉ tiêu | Chip | | UserWorkspaceSettingsDTO.favoriteMetricIds |
-| `presetPacksGrid` | Gói preset | Table | | UserWorkspaceSettingsDTO.presetPacks |
-| `presetPackName` | Tên gói | Table-col | | PresetPackVO.packName |
-| `presetPackMetrics` | Chỉ tiêu trong gói | Table-col | | PresetPackVO.metricIds |
-| `presetPackDefault` | Mặc định | Table-col | | PresetPackVO.isDefault |
+|----|----------|------|----|-----------------|
+| F1 | Mã | table cell | — | `catalog.metrics[].code` |
+| F2 | Tên chỉ tiêu | table cell | — | `catalog.metrics[].name` |
+| F3 | Nhóm | table cell | — | `catalog.metrics[].group` |
+| F4 | Phase | table cell | — | `catalog.metrics[].phase` |
+| F5 | Trạng thái | badge | — | `catalog.metrics[].status` → `active`/`frozen`/`draft` |
+| F6 | Từ kỳ | select | ✓ | `sys/period.availablePeriods` |
+| F7 | Đến kỳ | select | ✓ | `sys/period.availablePeriods` · BR-TSX-003 |
 
----
+> ⚠ **Không** có cột `version` / `feeds` trong bảng — chúng tồn tại trong DTO nhưng không cần thiết
+> cho thao tác chọn; màn chỉ hiện những gì quyết định được chọn hay không (`status`).
 
 ## §6 Hành động
 
-| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
-|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| saveWorkspaceSettings | Lưu | COMMAND | Click [Lưu] | UC-TSX101-002 | settings | BR-TSX101-001/002/003/004/005/006 | PUT settings | SAVING → SAVED | ERROR | DIRTY → SAVED | — |
-| cancelBtn | Hủy | COMMAND | Click [Hủy] | UC-TSX101-002 | — | — | Discard changes, revert | LOADED | — | DIRTY → LOADED | — |
-| resetToDefaults | Khôi phục mặc định | COMMAND | Click [Khôi phục] | UC-TSX101-003 | userId | — | Reset settings to factory defaults | RESETTING → LOADED | — | LOADED → RESETTING → LOADED | — |
-| updateFavoriteMetrics | Thêm/bớt chỉ tiêu | COMMAND | Chip remove / multi-select | UC-TSX101-004 | metricIds | BR-TSX101-004 (max 20) | Update favoriteMetrics | LOADED → DIRTY | — | LOADED → DIRTY | — |
-| managePresetPacks | Tạo/xóa gói | COMMAND | Create / delete pack | UC-TSX101-005 | packs | BR-TSX101-002 (unique names), BR-TSX101-003 (1–8 KPI) | Manage preset packs | LOADED → DIRTY | — | LOADED → DIRTY | — |
-| loadData | Tải dữ liệu | — | Screen open | UC-TSX101-001 | userId | — | getWorkspaceSettings | LOADED | ERROR | INITIAL → LOADING → LOADED | — |
+| Mã | Hành động | Loại | Command/Query | Điều kiện | Tác động |
+|----|-----------|------|---------------|-----------|----------|
+| A1 | Nạp catalog & period spine | query | `POST /api/v1/formulas/catalog` + `GET /api/v1/sys/period` | mount / retry | LOADING → LOADED |
+| A2 | Chọn / bỏ chọn metric | ui | — | LOADED | Cập nhật tập chỉ tiêu, state → DIRTY |
+| A3 | Đổi dải kỳ | ui | — | LOADED | Cập nhật dải, state → DIRTY |
+| A4 | Lưu | command (client-side) | `localStorage['finora.tsx.views']` | `canSave` | SAVING → SAVED + toast |
+| A5 | Hủy | command (client-side) | đọc lại `localStorage` | `hasChanges` | → LOADED |
+| A6 | Đặt lại | command (client-side) | `localStorage.removeItem` | always | → LOADED + toast |
+| A7 | Thử lại | retry | A1 | ERROR | LOADING → LOADED |
 
----
+> A4/A5/A6 là **client-side** — không phải command API. Được nêu rõ trong section "Nơi lưu".
 
 ## §7 API / dữ liệu (DTO definitions)
-
-> **Traceability:** DTOs trace to domain/design.md §4/§5 VOs + UserWorkspaceSettingsDTO + ALGO-TSX101-001..005.
 
 ### 7.1 Request DTO
 
 ```typescript
-interface SaveWorkspaceSettingsRequest {
-    userId: string;
-    defaultGrain: 'M' | 'Q' | 'Y';
-    defaultHorizonBack: { value: number; unit: 'Q' | 'M' | 'Y' };
-    openMode: 'RANGE' | 'YTD' | 'QTD' | 'MTD' | 'CAGR';
-    favoriteMetrics: string[];
-    presetPacks: Array<{
-        packId?: string;
-        packName: string;
-        metricIds: string[];
-        isDefault?: boolean;
-    }>;
-}
-
-interface UpdateFavoriteMetricsRequest {
-    userId: string;
-    metricIds: string[];
-}
-
-interface ManagePresetPacksRequest {
-    userId: string;
-    packs: Array<{
-        packId: string;
-        packName: string;
-        metricIds: string[];
-        isDefault: boolean;
-    }>;
-}
+// POST /api/v1/formulas/catalog — body rỗng
+interface MetricCatalogRequest {}
 ```
 
 ### 7.2 Result DTO
 
 ```typescript
-interface UserWorkspaceSettingsDTO {
-    userId: string;
-    defaultGrain: 'M' | 'Q' | 'Y';
-    defaultHorizonBack: { value: number; unit: 'Q' | 'M' | 'Y' };
-    openMode: 'RANGE' | 'YTD' | 'QTD' | 'MTD' | 'CAGR';
-    favoriteMetricIds: string[];
-    presetPacks: Array<{
-        packId: string;
-        packName: string;
-        metricIds: string[];
-        isDefault: boolean;
-    }>;
-    updatedAt: string;
+interface MetricDef {
+  id: number;
+  code: string;                // '#30'
+  name: string;
+  group: string;
+  phase: string;               // 'P1'
+  status: string;              // 'active' | 'frozen' | 'draft' — BR-TSX-001/002
+  version: string;
+  feeds?: string[];
 }
 
-interface ResetResult {
-    settings: UserWorkspaceSettingsDTO;
+interface MetricCatalog {
+  totalSlots: number;
+  activeCount: number;
+  metrics: MetricDef[];
+  links: ...;
 }
 
-interface PresetPackResult {
-    packs: Array<{
-        packId: string;
-        packName: string;
-        metricIds: string[];
-        isDefault: boolean;
-    }>;
+interface PeriodSpine {
+  periodId: string;
+  periodLabel: string;
+  asOf: string;
+  grain: string;
+  compareSpan: string;
+  dataStatus: string;
+  availablePeriods: string[];
 }
 ```
 
 ### 7.3 Enums
 
-| Enum | Values |
-|------|--------|
-| `DefaultGrain` | `M`, `Q`, `Y` |
-| `OpenMode` | `RANGE`, `YTD`, `QTD`, `MTD`, `CAGR` |
-| `HorizonUnit` | `Q`, `M`, `Y` |
+```typescript
+// metric.status : 'active' | 'frozen' | 'draft'
+```
 
----
+### 7.4 Client-side DTO (không có endpoint)
 
-## §8 Empty / Error States
+```typescript
+interface SavedView {
+  metricCodes: string[];   // tối đa 8 (BR-TSX-012)
+  from: string;
+  to: string;
+  savedAt: string;         // ISO 8601
+}
+// lưu tại localStorage['finora.tsx.views']
+```
 
-| State | Copy VN |
-|-------|---------|
-| **INITIAL** | Màn hình mở, chưa load settings |
-| **LOADING** | "Đang tải cài đặt..." |
-| **LOADED** | Form hiển thị cài đặt hiện tại |
-| **DIRTY** | User đã thay đổi trường, [Lưu] enabled |
-| **SAVING** | Đang lưu |
-| **SAVED** | Lưu thành công (hiện indicator ngắn) |
-| **RESETTING** | Reset về mặc định |
-| **ERROR** | Lỗi lưu/load |
+## §8 Empty / Error states
 
----
+| State | Điều kiện | Copy (vi) | Hành vi |
+|-------|-----------|-----------|---------|
+| `LOADING` | đang gọi 2 nguồn | "Đang tải catalog chỉ tiêu…" | skeleton + `role="status"` |
+| `ERROR` | 1 nguồn lỗi **và** chưa có catalog | "Không tải được catalog chỉ tiêu" + [Thử lại] | `role="alert"` |
+| Chưa chọn metric | `selectedCodes.length === 0` | "Chọn ít nhất một chỉ tiêu." | `role="alert"`, nút [Lưu] disabled |
+| Chọn quá 8 metric | `selectedCodes.length > 8` | "Chỉ chọn tối đa 8 chỉ tiêu." | `role="alert"`, nút [Lưu] disabled |
+| Dải kỳ đảo | `from > to` | "Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc." | `role="alert"`, nút [Lưu] disabled |
+| View hỏng | JSON lỗi / thiếu `metricCodes` | "Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định." | reset về mặc định, thông báo |
+| Lưu xong | `writeSavedView` thành công | "Đã lưu lựa chọn trên máy này" | toast `role="status"`, tự ẩn 3s |
+| Đặt lại xong | `clearSavedView` | "Đã đặt lại về mặc định" | toast `role="status"`, tự ẩn 3s |
+| Nơi lưu | luôn | "Lưu trên máy này (không có máy chủ lưu view)." + "Khoá lưu trên máy: finora.tsx.views" | 2 dòng note |
 
 ## §9 State Machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> INITIAL
-    INITIAL --> LOADING: screen open / loadData()
-    LOADING --> LOADED: SettingsLoaded
-    LOADING --> ERROR: load failed
-    LOADED --> DIRTY: field changed (grain/horizon/mode/favorite/preset)
-    DIRTY --> SAVING: click [Lưu] / saveWorkspaceSettings
-    SAVING --> SAVED: save confirmed
-    SAVED --> LOADED: indicator timeout
-    DIRTY --> LOADED: click [Hủy] / discard
-    LOADED --> RESETTING: click [Khôi phục mặc định]
-    RESETTING --> LOADED: reset done
-    DIRTY --> ERROR: save failed
-    SAVING --> ERROR: save failed
-    ERROR --> LOADING: click [Thử lại] / loadData lại
+```
+INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶ DIRTY
+                        │              ▲                │
+                        │              └────cancel──────┤
+                        │                               │ save
+                        │                               ▼
+                        └──error──▶ ERROR ◀───────── SAVING ──ok──▶ SAVED
+                                                              │ edit
+                                                              └──▶ DIRTY
 ```
 
-**States (≥3 required: INITIAL/LOADING/LOADED/ERROR):**
-- `INITIAL`: Page loaded, settings not yet fetched.
-- `LOADING`: GET settings in-flight.
-- `LOADED`: Form displayed with current settings.
-- `DIRTY`: User changed a field, save available.
-- `SAVING`: PUT settings in-flight.
-- `SAVED`: Save confirmed, brief success indicator.
-- `RESETTING`: Reset to defaults in progress.
-- `ERROR`: Save or load error.
+| State   | Mô tả |
+|---------|-------|
+| INITIAL | Màn vừa mở, chưa gọi API |
+| LOADING | 2 nguồn đang chạy song song |
+| LOADED  | Form hiển thị, chưa sửa gì |
+| DIRTY   | Người dùng đã đổi lựa chọn → cần lưu hoặc hủy |
+| SAVING  | Đang ghi view lên máy |
+| SAVED   | Đã lưu → hiện toast |
+| ERROR   | Lỗi nạp / lỗi validate → [Thử lại] |
 
----
+> Màn có **command** nhưng **không** ghi server-side — `SAVING`/`SAVED` là trạng thái client-side.
 
 ## §10 §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+| UI element | DTO field | Domain concept | ALGO | Use Case |
+|------------|-----------|----------------|------|----------|
+| metricsTable | `catalog.metrics` | MetricCatalog | ALGO-TSX101-001 | UC-TSX-005-001 |
+| metricsCheckbox | `metric.status` | MetricDefinition | ALGO-TSX101-002 | UC-TSX-005-002 |
+| metricsStatusBadge | `metric.status` | MetricLifecycleStatus | ALGO-TSX101-001 | UC-TSX-005-001 |
+| metricsStatusReason | `metric.status` | MetricLifecycleStatus | ALGO-TSX101-001 | UC-TSX-005-001 |
+| metricsCountLabel | `selectedCodes.length` | SelectedMetricSet | ALGO-TSX101-002 | UC-TSX-005-002 |
+| fieldFrom / fieldTo | `spine.availablePeriods` | PeriodSpine | ALGO-TSX101-001 | UC-TSX-005-001 |
+| storageNote / storageKey | `localStorage` key | LocalPreferenceStore | ALGO-TSX101-003 | UC-TSX-005-003 |
+| actionSaveBtn | `SavedView` | SavedView | ALGO-TSX101-003 | UC-TSX-005-003 |
+| actionCancelBtn | `SavedView` | SavedView | ALGO-TSX101-004 | UC-TSX-005-004 |
+| actionResetBtn | — | LocalPreferenceStore | ALGO-TSX101-004 | UC-TSX-005-004 |
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 20 items, PASS ≥10).
-
-**§10 items traced (từ UI thực tế của TSX-101a):**
-
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|---|-------------|------|----------------|-----------|------|----------|----------|
-| 1 | headerTitle | DISPLAY | Tiêu đề trang | — | — | UC-TSX101-001 | Static |
-| 2 | defaultGrainDropdown | SELECT | Grain mặc định | UserWorkspaceSettingsDTO.defaultGrain | ALGO-TSX101-002 | UC-TSX101-002 | LOADED |
-| 3 | defaultHorizonBackDropdown | SELECT | Dải kỳ lui | UserWorkspaceSettingsDTO.defaultHorizonBack | ALGO-TSX101-002 | UC-TSX101-002 | LOADED |
-| 4 | openModeDropdown | SELECT | Mode mở | UserWorkspaceSettingsDTO.openMode | ALGO-TSX101-002 | UC-TSX101-002 | LOADED |
-| 5 | favoriteMetricsSelector | MULTI-SELECT | FavoriteMetricVO[] | UserWorkspaceSettingsDTO.favoriteMetricIds | ALGO-TSX101-004 | UC-TSX101-004 | LOADED |
-| 6 | favoriteMetricChip | DISPLAY | Chip metric đã chọn | UserWorkspaceSettingsDTO.favoriteMetricIds | ALGO-TSX101-004 | UC-TSX101-004 | LOADED |
-| 7 | presetPacksGrid | TABLE | PresetPackVO[] | UserWorkspaceSettingsDTO.presetPacks | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
-| 8 | presetPackName | TABLE-COL | Tên gói | PresetPackVO.packName | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
-| 9 | presetPackMetrics | TABLE-COL | Chỉ tiêu trong gói | PresetPackVO.metricIds | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
-| 10 | presetPackDefault | TABLE-COL | Gói mặc định | PresetPackVO.isDefault | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
-| 11 | createPresetPackBtn | COMMAND | Tạo gói mới | — | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
-| 12 | deletePresetPackBtn | COMMAND | Xóa gói | — | ALGO-TSX101-005 | UC-TSX101-005 | LOADED |
-| 13 | saveBtn | COMMAND | Lưu | — | ALGO-TSX101-002 | UC-TSX101-002 | DIRTY |
-| 14 | cancelBtn | COMMAND | Hủy | — | ALGO-TSX101-002 | UC-TSX101-002 | DIRTY |
-| 15 | resetBtn | COMMAND | Khôi phục mặc định | — | ALGO-TSX101-003 | UC-TSX101-003 | LOADED |
-| 16 | horizonValidationError | STATUS | Validation horizon vượt max | — | ALGO-TSX101-002 | UC-TSX101-002 | DIRTY |
-| 17 | loadingState | FEEDBACK | Đang tải | — | ALGO-TSX101-001 | UC-TSX101-001 | LOADING |
-| 18 | savingIndicator | FEEDBACK | Đang lưu | — | ALGO-TSX101-002 | UC-TSX101-002 | SAVING |
-| 19 | savedIndicator | FEEDBACK | Đã lưu | — | ALGO-TSX101-002 | UC-TSX101-002 | SAVED |
-| 20 | errorState | FEEDBACK | Lỗi | — | ALGO-TSX101-002 | UC-TSX101-002 | ERROR |
-
-**Total: 20 items. Status: PASS (≥10).**
-
----
+> Chi tiết: `domain/design.md` §6.1 (27 screen items).
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|-----------|--------|----------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 20 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-TSX101-001..005 |
-| 4 | §4 SDL Pattern Decision (Form with Sections, PATTERN-006) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-FORM-S1 / Z-FORM-S2 / Z-FB) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
-| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 8 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix TSX101_ | PASS | §13: 30 keys vi/en parity |
-| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
-| 14 | §11 checklist itself present | PASS | This section |
+| # | Checklist Item | Status | Evidence |
+|---|----------------|--------|----------|
+| 1 | §1 Mục đích | PASS | §1 |
+| 2 | §2 User story | PASS | §2 |
+| 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 — hierarchy + context + deep-link |
+| 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
+| 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F7) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A7; A4–A6 client-side được ghi rõ) |
+| 7 | §7 API/DTO đúng contract | PASS | §7 (`formulas/catalog` + `sys/period` + client DTO) |
+| 8 | §8 Empty/Error states | PASS | §8 |
+| 9 | §9 State machine | PASS | §9 (7 states) |
+| 10 | §10 §36A Domain Traceability | PASS | §10 |
+| 11 | §11 Checklist | PASS | This section |
+| 12 | §12 Damodaran BC Mapping | PASS | §12 |
+| 13 | §13 I18N keys (JSON) | PASS | §13 — prefix `TSX101_` |
+| 14 | §14 Liên kết (parent/cross-link/context) | PASS | §14 |
+| 15 | Không có nút giả / tab giả | PASS | §6 — 3 nút thật (lưu/hủy/đặt lại) |
+| 16 | TNCN / portfolio metrics | N/A | TSX không xử lý TNCN / danh mục chứng khoán |
 
----
+**Checklist Result: 15 PASS / 1 N/A / 0 FAIL**
 
 ## §12 §36D — Damodaran BC Mapping
 
-TSX-101a thuộc Bounded Context **TSX (Time Series) — Sub-domain User Workspace & View Settings**, mapping **BC-3 (Time Spine)**.
-
-| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
-|----|----------------|------------------|------------------|-------------|---------|
-| BC-3 (Time Spine) | Default grain | DefaultGrainVO: M/Q/Y | domain/design.md §4 | defaultGrainDropdown (#2) | Quý mặc định |
-| BC-3 (Time Spine) | Default horizon back | DefaultHorizonBackVO value/unit | domain/design.md §4 | defaultHorizonBackDropdown (#3) | Max: TSX-102 maxHistoryMonths/3 (BR-TSX101-001) |
-| BC-3 (Time Spine) | Open mode | OpenModeVO: RANGE/YTD/QTD/MTD/CAGR | domain/design.md §4 | openModeDropdown (#4) | CAGR requires grain=Y (BR-TSX101-006) |
-| BC-3 (Time Spine) | Horizon vs TSX-102 max | BR-TSX101-001/005 | domain/design.md §6 | horizonValidationError (#16) | Warning if exceeds TSX-102 max |
-| Internal policy | Favorite metrics max 20 | BR-TSX101-004 | domain/design.md §6 | favoriteMetricsSelector (#5) | 🔴 at limit |
-| Internal policy | Preset pack 1–8 KPI, unique names | BR-TSX101-002/003 | domain/design.md §6 | presetPacksGrid (#7), presetPackDefault (#10) | — |
-
-**Status: PASS** — BC-3 mapping hợp lệ, không invent.
-
----
+| BC | Vai trò với màn | Bằng chứng |
+|----|------------------|------------|
+| BC-5 (Performance KPIs) | Catalog là **nguồn chân lý** cho "chỉ tiêu nào được phép dùng" — `status` quyết định chọn được hay không | `form-metric-catalog.json` (`status: active\|frozen\|draft`) |
+| BC-3 (Time Spine) | Dải kỳ mặc định lấy từ `sys/period.availablePeriods` — cùng nguồn với SYS-105 | `sys-period.json` |
 
 ## §13 I18N keys
 
-> **Namespace:** TSX-101/a là variant a duy nhất → prefix theo hard rule `{MODULE}{NNN}_` = `TSX101_` (singleton rule; no variant letter). Validator extract từ path `TSX/101/a/SPEC.md`.
->
-> **Parity:** vi/en = 30/30, không key trùng. Nguồn: domain §6.3 scheme (`tsx_101_*`) + SPEC §5 fields + §8 error messages + ALGO labels.
+> Nguồn chuẩn: `.claude/screens/TSX/101/a/i18n/vi.json` + `en.json` — **sinh từ**
+> `src/views/tsx/101/a/tsx101.vm.ts` (`export const i18n`), khớp 1–1 vi/en.
+> Namespace: `TSX101_*` — màn **singleton** → **không** kèm hậu tố variant.
 
 ```json
 {
-  "TSX101_TITLE": "TSX-101 — Bộ metric yêu thích & dải kỳ mặc định",
-  "TSX101_HEADER_TITLE": "Bộ metric yêu thích & dải kỳ mặc định",
-  "TSX101_DEFAULT_GRAIN": "Grain mặc định",
-  "TSX101_GRAIN_MONTHLY": "Tháng",
-  "TSX101_GRAIN_QUARTERLY": "Quý",
-  "TSX101_GRAIN_YEARLY": "Năm",
-  "TSX101_DEFAULT_HORIZON_BACK": "Dải kỳ lui",
-  "TSX101_HORIZON_4Q": "4 Quý",
-  "TSX101_HORIZON_8Q": "8 Quý",
-  "TSX101_HORIZON_12Q": "12 Quý",
-  "TSX101_HORIZON_16Q": "16 Quý",
-  "TSX101_HORIZON_20Q": "20 Quý",
-  "TSX101_OPEN_MODE": "Mode mở",
-  "TSX101_OPEN_MODE_RANGE": "Dải",
-  "TSX101_OPEN_MODE_YTD": "YTD",
-  "TSX101_OPEN_MODE_QTD": "QTD",
-  "TSX101_OPEN_MODE_MTD": "MTD",
-  "TSX101_OPEN_MODE_CAGR": "CAGR",
-  "TSX101_FAVORITE_METRICS": "Chỉ tiêu yêu thích",
-  "TSX101_FAVORITE_LIMIT": "Tối đa 20 chỉ tiêu",
-  "TSX101_PRESET_PACKS": "Gói preset",
-  "TSX101_PRESET_PACK_NAME": "Tên gói",
-  "TSX101_PRESET_PACK_METRICS": "Chỉ tiêu trong gói",
-  "TSX101_PRESET_PACK_DEFAULT": "Mặc định",
-  "TSX101_CREATE_PRESET_PACK": "Tạo gói mới",
-  "TSX101_DELETE_PRESET_PACK": "Xóa gói",
-  "TSX101_SAVE": "Lưu",
-  "TSX101_CANCEL": "Hủy",
-  "TSX101_RESET": "Khôi phục mặc định",
-  "TSX101_HORIZON_VALIDATION_ERROR": "Horizon vượt quá giới hạn từ TSX-102",
-  "TSX101_LOADING": "Đang tải cài đặt...",
-  "TSX101_SAVING": "Đang lưu...",
-  "TSX101_SAVED": "Lưu thành công",
-  "TSX101_ERROR": "Đã xảy ra lỗi"
+  "TSX101_TITLE": "Metric yêu thích & dải kỳ mặc định",
+  "TSX101_SUBTITLE": "Chọn chỉ tiêu và khoảng kỳ mặc định cho Workspace đa kỳ",
+  "TSX101_LOADING": "Đang tải catalog chỉ tiêu…",
+  "TSX101_ERROR": "Không tải được catalog chỉ tiêu",
+  "TSX101_RETRY": "Thử lại",
+  "TSX101_SECTION_METRICS": "Chỉ tiêu khả dụng",
+  "TSX101_SECTION_RANGE": "Dải kỳ mặc định",
+  "TSX101_SECTION_STORAGE": "Nơi lưu",
+  "TSX101_FIELD_FROM": "Từ kỳ",
+  "TSX101_FIELD_TO": "Đến kỳ",
+  "TSX101_COL_CODE": "Mã",
+  "TSX101_COL_NAME": "Tên chỉ tiêu",
+  "TSX101_COL_GROUP": "Nhóm",
+  "TSX101_COL_PHASE": "Phase",
+  "TSX101_COL_STATUS": "Trạng thái",
+  "TSX101_STATUS_ACTIVE": "Đang dùng",
+  "TSX101_STATUS_FROZEN": "Đã khoá",
+  "TSX101_STATUS_DRAFT": "Bản nháp",
+  "TSX101_STATUS_REASON_FROZEN": "Chỉ tiêu đã khoá — không dùng được cho phân tích.",
+  "TSX101_STATUS_REASON_DRAFT": "Chỉ tiêu còn bản nháp — chưa dùng được cho phân tích.",
+  "TSX101_STORAGE_NOTE": "Lưu trên máy này (không có máy chủ lưu view).",
+  "TSX101_STORAGE_KEY": "Khoá lưu trên máy: finora.tsx.views",
+  "TSX101_COUNT": "Đã chọn {count}/{max} chỉ tiêu",
+  "TSX101_ACTION_SAVE": "Lưu",
+  "TSX101_ACTION_CANCEL": "Hủy",
+  "TSX101_ACTION_RESET": "Đặt lại",
+  "TSX101_SAVED": "Đã lưu lựa chọn trên máy này",
+  "TSX101_RESET_DONE": "Đã đặt lại về mặc định",
+  "TSX101_ERROR_MAX": "Chỉ chọn tối đa {max} chỉ tiêu.",
+  "TSX101_ERROR_EMPTY": "Chọn ít nhất một chỉ tiêu.",
+  "TSX101_ERROR_RANGE": "Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc.",
+  "TSX101_ERROR_FORMAT": "Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định.",
+  "TSX101_NO_VALUE": "—",
+  "TSX101_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
 }
 ```
 
-**§13 total: 30 keys. Format: `TSX101_N`. vi/en parity: OK (30/30). Status: PASS.**
-
----
-
 ## §14 Liên kết
 
-- **Parent**: Settings hub — menu "Phân tích đa kỳ → Cài đặt → View & preset" (legacy SET-TS-01 → TSX-101 per domain §1 screen mapping)
-- **Upstream**: [TSX-102/a Period Spine & Horizon](../TSX/102/a/SPEC.md) — maxHistoryMonths → horizon validation (domain §9 lineage; BR-TSX101-001/005)
-- **Downstream consumers**: [TSX-001/a Workspace Dashboard](../TSX/001/a/SPEC.md) + [TSX-002/a Ma trận chỉ tiêu × kỳ](../TSX/002/a/SPEC.md) — load UserWorkspaceSettings (favorite metrics, default grain/horizon, preset packs) on open (domain §9 lineage)
-- **Domain**: [./domain/design.md](./domain/design.md) — Time Series Analytics, Sub-domain User Workspace & View Settings, §6.1 20 items, UC-TSX101-001..005, BR-TSX101-001..006, §10 ALGO-TSX101-001..005
-- **Entity**: [./entity/design.md](./entity/design.md) — UserWorkspaceSettings AR + DefaultGrainVO/DefaultHorizonBackVO/OpenModeVO/FavoriteMetricVO/PresetPackVO + GrainEnum/HorizonBackEnum/OpenModeEnum
-- **I18N**: [./i18n/vi.json](./i18n/vi.json) · [./i18n/en.json](./i18n/en.json)
-- **HTML mock**: [./tsx-101.html](./tsx-101.html)
+### 14.1 Liên kết
 
-### 14.1 Context Contracts
+| Màn | Loại quan hệ | Nội dung | Cơ chế |
+|-----|--------------|-----------|--------|
+| FRM | **producer** | Formula catalog (định nghĩa & trạng thái chỉ tiêu) | `POST /api/v1/formulas/catalog` |
+| SYS | **producer** | Period spine (dải kỳ khả dụng) | `GET /api/v1/sys/period` |
+| TSX-001a | **consumer** | Áp dụng tập chỉ tiêu & dải kỳ mặc định khi mở Workspace đa kỳ | đọc `localStorage['finora.tsx.views']` |
 
-| Target Screen | Link Type | Context Contract |
-|---------------|-----------|------------------|
-| Settings hub | Parent | Menu entry "Phân tích đa kỳ → Cài đặt → View & preset" |
-| TSX-102/a | Upstream | maxHistoryMonths → horizon validation |
-| TSX-001/a | Downstream consumer | Tiêu dùng UserWorkspaceSettings khi mở workspace |
-| TSX-002/a | Downstream consumer | Tiêu dùng UserWorkspaceSettings khi mở workspace |
+### 14.2 Context Contracts
 
-### 14.2 Acceptance Criteria
+| Screen | inherits | requiredParams | restoreOnBack | Bằng chứng |
+|--------|----------|----------------|---------------|-----------|
+| TSX001A | `[]` | `[]` | `[]` | Entry point — không có cha |
+| TSX101A | `[]` | `[]` | `[]` | `screen-tree.ts` (main entry độc lập) |
+| TSX102A | `[]` | `[]` | `[]` | `screen-tree.ts` (main entry độc lập) |
 
-#### AC-1: Load settings
+### 14.3 Acceptance Criteria
 
-```
-Given: User open TSX-101/a from Settings hub
-When:  getWorkspaceSettings(userId) succeed
-Then:  Form hiển thị grain/horizon/mode/favorite/preset hiện tại
-And:   screenState = LOADED
-```
+#### AC-1: Chỉ `active` mới chọn được
 
-#### AC-2: Change field → DIRTY
+- **Given** catalog có metric `status = "frozen"` hoặc `"draft"`
+- **Then** checkbox của metric đó **disabled**, có `title` giải thích lý do.
 
-```
-Given: User đổi grain từ Quý sang Tháng
-When:  defaultGrainDropdown change
-Then:  screenState = DIRTY; [Lưu] enabled
-And:   horizon recomputed against TSX-102 max (BR-TSX101-005)
-```
+#### AC-2: Giới hạn 8 chỉ tiêu
 
-#### AC-3: Save settings
+- **Given** đã chọn 8 chỉ tiêu
+- **When** bấm checkbox chỉ tiêu thứ 9
+- **Then** **không** thêm vào tập chọn, hiện lỗi "Chỉ chọn tối đa 8 chỉ tiêu."
 
-```
-Given: screenState = DIRTY
-When:  click [Lưu] → saveWorkspaceSettings(userId, settings)
-Then:  screenState = SAVING → SAVED; "Lưu thành công" indicator
-And:   settings persisted
-```
+#### AC-3: Lưu client-side có ghi rõ
 
-#### AC-4: OpenMode=CAGR requires grain=Y
+- **Given** bấm [Lưu]
+- **Then** ghi `localStorage['finora.tsx.views']`, hiện toast "Đã lưu lựa chọn trên máy này",
+  và section "Nơi lưu" nói rõ "Lưu trên máy này (không có máy chủ lưu view)."
 
-```
-Given: User chọn OpenMode = CAGR
-When:  grain không phải Y
-Then:  Validation error (BR-TSX101-006); screenState stays DIRTY
-```
+#### AC-4: View hỏng → đặt lại mặc định
+
+- **Given** `localStorage['finora.tsx.views']` chứa JSON sai
+- **When** mở màn
+- **Then** dùng mặc định (3 metric `active` đầu + toàn dải), hiện "Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định."
+
+#### AC-5: Khôi phục bỏ metric không còn active
+
+- **Given** view đã lưu chứa `#77` (nay đã `frozen`)
+- **When** mở màn
+- **Then** `#77` **không** còn trong tập chọn.
+
+#### AC-6: Hủy khôi phục
+
+- **Given** đã đổi lựa chọn (state `DIRTY`)
+- **When** bấm [Hủy]
+- **Then** tập chỉ tiêu & dải kỳ trở về giá trị đã lưu, state → `LOADED`.

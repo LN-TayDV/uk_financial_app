@@ -1,77 +1,103 @@
 # SYS-105 — Entity Design
 
-**Screen:** Kỳ phân tích & báo cáo
-**Bounded Context:** Settings (Supporting — Generic)
+**Screen:** SYS-105 — Kỳ phân tích
+**Bounded Context:** SYS — System Configuration (shared platform)
 **Spec:** `../SPEC.md` §5, §7
+**Contract:** `uk.core/fixtures/api_registry/sys-period.json`
 
 ---
 
 ## Value Objects
 
-### CurrentPeriodVO
+### PeriodSettingsVO
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| periodId | string | required, in spine | e.g., "2026-Q2" | UI dropdown |
-| periodLabel | string | computed | e.g., "Q2/2026" | from periodDTO |
-| year | number | computed | 2026 | parsed |
-| quarter | number | nullable | 1-4 | parsed |
+| periodId | string | required, phải ∈ `availablePeriods` (BR-SYS105-01) | Kỳ phân tích hiện tại | `periodId` |
+| periodLabel | string | required | Nhãn kỳ ("Quý II/2026") | `periodLabel` |
+| asOf | string | ISO date | Ngày chốt dữ liệu | `asOf` |
+| grain | string | `'Q' \| 'M' \| 'Y'` | Độ mịn kỳ | `grain` |
+| compareSpan | string | required | Khoảng so sánh (qoq…) | `compareSpan` |
+| dataStatus | string | required | Trạng thái dữ liệu thô | `dataStatus` |
+| availablePeriods | string[] | required, có thể rỗng | Danh sách kỳ khả dụng | `availablePeriods[]` |
 
-### DataReadinessVO
+> ⚠ `availablePeriods` là `string[]` (không phải `PeriodVO[]`) → nhãn được **parse từ id** (GAP-08).
 
-| Field | Type | Description | Source |
-|---|---|---|---|
-| status | DataStatusEnum | Trạng thái dữ liệu | GET /data/readiness/summary |
-| lastUpdated | date | Last data update | API |
-| completenessPercent | number | % complete | API |
+### DataReadinessVO (enum chuẩn hoá)
 
-### AnnualDeadlineVO
+| Value | Ánh xạ từ `dataStatus` | Nhãn |
+|---|---|---|
+| `READY` | `has_bctc` | "Đã có BCTC" |
+| `INCOMPLETE` | `incomplete` | "Thiếu dữ liệu" |
+| `STALE` | `stale` | "Dữ liệu cũ" |
+| `UNKNOWN` | bất kỳ giá trị khác | "Chưa xác định" |
 
-| Field | Type | Validation | Description | Source |
-|---|---|---|---|---|
-| deadline | date | optional | Hạn nộp BCTC năm | UI date picker |
-| reminderEnabled | boolean | computed | Has deadline? | deadline != null |
+> ⚠ **DOMAIN_GAP-05**: contract chỉ có `has_bctc` → 3 trạng thái còn lại chưa kiểm chứng được.
 
-### CurrentPeriodSettings (Aggregate Root)
+### PeriodLabelVO (parse từ id)
 
-| Field | Type | Validation | Description | Source |
-|---|---|---|---|---|
-| settingsId | string | PK | Settings identity | system |
-| currentPeriodId | CurrentPeriodVO | required | Kỳ phân tích hiện tại | UI dropdown |
-| annualDeadline | AnnualDeadlineVO | nullable | Hạn nộp BCTC | UI |
-| updatedAt | date | required | Last modified | system |
-
-**Invariant:** `currentPeriodId` must exist in period spine
-**Side effect:** Saving `currentPeriodId` broadcasts to HOME, CFO, all dashboard screens
+| Id | Nhãn |
+|---|---|
+| `2026-Q2` | `Q2/2026` |
+| `2026-06` | `06/2026` |
+| id lạ | trả về nguyên id |
 
 ---
 
-## Enums
+## Entity (Aggregate Root)
 
-### DataStatusEnum
+### CurrentPeriod
 
-| Value | i18n | Badge color | Description |
-|---|---|---|---|
-| READY | Co BCTC | green | BCTC available for period |
-| INCOMPLETE | Thieu | amber | BCTC incomplete |
-| STALE | Stale | red | Data stale |
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| periodId | string | required, FK → `availablePeriods[]` | Kỳ phân tích hiện tại | contract |
+| periodLabel | string | required | Nhãn kỳ | contract (kỳ hiện tại) / parse (kỳ khác) |
+| asOf | string | ISO date | Ngày chốt dữ liệu | contract |
+| grain | string | required | Độ mịn kỳ | contract |
+| compareSpan | string | required | Khoảng so sánh | contract |
+| dataStatus | string | required | Trạng thái dữ liệu thô | contract |
+| availablePeriods | string[] | required | Danh sách kỳ khả dụng | contract |
+| updatedAt | string | read-only | Thời điểm sửa | system (chưa có trong contract) |
+| updatedBy | string | read-only | Người sửa | system (chưa có trong contract) |
+
+**Invariants**
+- `periodId` phải nằm trong `availablePeriods[]` — BR-SYS105-01.
+- `annualDeadline` **không có trong contract** → bỏ khỏi form MVP (GAP-06).
 
 ---
 
-## DTOs (from SPEC.md §7)
+## DTOs (SPEC §7 — contract thật)
+
+### Response DTO
 
 | DTO | Fields | Source |
 |---|---|---|
-| `CurrentPeriodSettingsDTO` | currentPeriodId, currentPeriodLabel, annualDeadline?, updatedAt | GET /settings/sys/current-period |
-| `UpdateCurrentPeriodSettingsDTO` | currentPeriodId?, annualDeadline? | PUT /settings/sys/current-period |
-| `DataReadinessDTO` | periodId, status, lastUpdated, completenessPercent? | GET /data/readiness/summary |
-| `PeriodDTO[]` | id, label, year, quarter?, month?, type | GET /data/periods |
+| `PeriodResponse` | sourceClass, source, how, periodId, periodLabel, asOf, grain, compareSpan, dataStatus, availablePeriods[], links | `GET /api/v1/sys/period` |
+
+### Request DTO
+
+| DTO | Fields | Usage |
+|---|---|---|
+| `PeriodUpdateRequest` | periodId, periodLabel | `PUT /api/v1/sys/period` |
+
+> ⚠ `PUT` là fixture passthrough (overlay in-memory, không persist, không validate) — GAP-01.
+
+---
+
+## Empty / Error States
+
+| State | Copy (vi) | Domain Meaning |
+|---|---|---|
+| `EMPTY` | "Chưa có kỳ phân tích nào trong hệ thống. Hãy import BCTC để tạo kỳ." | `availablePeriods[]` rỗng |
+| `ERROR` (load) | "Đã xảy ra lỗi. [Thử lại]" | `GET` thất bại |
+| `ERROR` (save) | "Không lưu được kỳ phân tích." | `PUT` thất bại |
+| validation | "Vui lòng chọn một kỳ phân tích." / "Kỳ đã chọn không nằm trong danh sách kỳ khả dụng." | BR-SYS105-01 |
 
 ---
 
 ## Data Source
 
-- **Period spine:** from DAT domain (GET /data/periods)
-- **Data readiness:** from DAT domain (GET /data/readiness/summary)
-- **BC Reference:** BC-3 (Time Spine) for periodId; DAT domain for readiness
-- **Side effects:** Global periodId change propagates to all screens consuming it
+- **Kỳ hiện tại + danh sách kỳ:** `GET /api/v1/sys/period`.
+- **BC Reference:** BC-1 (Data Sources).
+- **Consumed by:** HOME / CFO-* / FORM-* / CF-* / APAR-* / DATA-* — tải lại theo `periodId`.
+- **Quan hệ:** TSX-102 dùng cùng họ kỳ (period spine) — không phải parent của SYS-105.

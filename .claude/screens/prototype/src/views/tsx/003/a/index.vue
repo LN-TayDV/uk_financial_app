@@ -1,151 +1,167 @@
 <template>
-    <screen-template :title="t('screenName')" screen-id="TSX003A">
-        <div class="tsx003a">
+    <screen-template>
+        <div class="tsx-shared-page tsx003">
+            <!-- Z-CMD -->
+            <header class="tsx-shared-cmd">
+                <div class="tsx-shared-header-left">
+                    <h1 class="tsx-shared-title">{{ t('TSX003_TITLE') }}</h1>
+                    <p class="tsx-shared-subtitle">{{ t('TSX003_SUBTITLE') }}</p>
+                </div>
 
-            <!-- Z-CMD: Action bar -->
-            <div class="cmd-bar">
-                <button class="btn btn--primary" @click="exportExcel">
-                    {{ t('messages.export') }}
-                </button>
-                <button class="btn btn--outline" @click="backToWorkspace">
-                    ← TSX-001
-                </button>
-                <div class="cmd-bar__divider"></div>
-                <span class="cmd-label">Pack:</span>
-                <select v-model="mode" class="cmd-select">
-                    <option v-for="m in modeOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
-                </select>
-                <span class="cmd-label">Kỳ A:</span>
-                <select :value="periodA" class="cmd-select"
-                        @change="setPeriodA(($event.target as HTMLSelectElement).value)">
-                    <option
-                        v-for="p in ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2']"
-                        :key="p" :value="p">{{ p }}
-                    </option>
-                </select>
-                <span class="cmd-label">Kỳ B:</span>
-                <select :value="periodB" class="cmd-select"
-                        @change="setPeriodB(($event.target as HTMLSelectElement).value)">
-                    <option
-                        v-for="p in ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2']"
-                        :key="p" :value="p">{{ p }}
-                    </option>
-                </select>
-            </div>
+                <div class="tsx-shared-header-right">
+                    <div class="tsx-shared-filters">
+                        <label class="tsx-shared-field">
+                            <span class="tsx-shared-field__label">{{ t('TSX003_FIELD_BASE') }}</span>
+                            <select
+                                id="tsx003-base"
+                                class="tsx-shared-select"
+                                :value="basePeriod"
+                                :disabled="isLoading"
+                                @change="onBaseChange"
+                            >
+                                <option v-for="p in allPeriodIds" :key="`base-${p}`" :value="p">{{ p }}</option>
+                            </select>
+                        </label>
 
-            <!-- Loading -->
-            <div v-if="screenState === 'LOADING'" class="state-loading">
-                {{ t('messages.loading') }}
-            </div>
-
-            <!-- Error -->
-            <div v-else-if="screenState === 'ERROR'" class="state-error">
-                <p>{{ errorMessage }}</p>
-                <button class="btn btn--primary" @click="retry">{{ t('messages.refresh') }}</button>
-            </div>
-
-            <!-- No data -->
-            <div v-else-if="!hasResults" class="state-empty">
-                {{ t('messages.noData') }}
-            </div>
-
-            <!-- Main content -->
-            <div v-else class="tsx003a__content">
-
-                <!-- Z-WORK: Comparison table -->
-                <div class="card work-card">
-                    <h3 class="section-header">{{ t('screenName') }}</h3>
-                    <div class="matrix-scroll">
-                        <table class="data-table">
-                            <thead>
-                            <tr>
-                                <th>Chỉ tiêu</th>
-                                <th class="text-right">{{ periodA }}</th>
-                                <th class="text-right">{{ periodB }}</th>
-                                <th class="text-right">Δ</th>
-                                <th class="text-right">Δ%</th>
-                                <th v-if="mode === 'CAGR'" class="text-right">CAGR 3Y</th>
-                                <th v-if="mode === 'TTM'" class="text-right">TTM</th>
-                                <th>Trạng thái</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr v-for="r in results" :key="r.metricId">
-                                <td class="link-cell">{{ r.metricLabel }}</td>
-                                <td class="text-right">{{ formatValue(r.valueA) }}</td>
-                                <td class="text-right">{{ formatValue(r.valueB) }}</td>
-                                <td :class="deltaColor(r.delta)" class="text-right">
-                                    {{ r.delta > 0 ? '+' : '' }}{{ formatValue(r.delta) }}
-                                </td>
-                                <td :class="deltaColor(r.deltaPct)" class="text-right">
-                                    {{ formatPct(r.deltaPct) }}
-                                </td>
-                                <td v-if="mode === 'CAGR'" class="text-right">
-                                    <span v-if="r.cagr !== undefined" :class="deltaColor(r.cagr)">{{
-                                            formatPct(r.cagr)
-                                        }}</span>
-                                    <span v-else class="text-muted">—</span>
-                                </td>
-                                <td v-if="mode === 'TTM'" class="text-right">
-                                    <span v-if="r.ttm !== undefined">{{ formatValue(r.ttm) }}</span>
-                                    <span v-else class="text-muted">—</span>
-                                </td>
-                                <td>
-                                        <span :class="badgeClass(r.delta)">
-                                            {{ badgeText(r.delta) }}
-                                        </span>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
+                        <label class="tsx-shared-field">
+                            <span class="tsx-shared-field__label">{{ t('TSX003_FIELD_COMPARE') }}</span>
+                            <select
+                                id="tsx003-compare"
+                                class="tsx-shared-select"
+                                :value="comparePeriod"
+                                :disabled="isLoading"
+                                @change="onCompareChange"
+                            >
+                                <option v-for="p in allPeriodIds" :key="`compare-${p}`" :value="p">{{ p }}</option>
+                            </select>
+                        </label>
                     </div>
 
-                    <!-- Formula legend -->
-                    <div class="formula-legend">
-                        <div v-if="mode === 'CAGR'">CAGR 3Y = (({{ periodB }} / {{ periodA }})^(1/3) − 1) × 100</div>
-                        <div v-else-if="mode === 'YOY'">YoY% = (current − same prior year) / |prior year| × 100</div>
-                        <div v-else-if="mode === 'TTM'">TTM = trailing 12 months</div>
-                        <div v-else>QoQ% = (current − prev quarter) / |prev| × 100</div>
-                    </div>
-
-                    <div class="delta-legend">
-                        🔴 = decline · 🟡 = marginal change (0-2%) · ✅ = improvement (&gt; 2%)
+                    <div class="tsx-shared-actions">
+                        <button class="tsx-shared-btn tsx-shared-btn--outline" type="button" @click="goBack">
+                            {{ t('TSX003_BACK') }}
+                        </button>
                     </div>
                 </div>
-            </div>
+            </header>
+
+            <!-- Z-WORK -->
+            <main class="tsx-shared-work">
+                <div v-if="isLoading" class="tsx-shared-loading" role="status" :aria-label="t('TSX003_LOADING')">
+                    <div class="tsx-shared-skeleton"></div>
+                </div>
+
+                <div v-else-if="isError" class="tsx-shared-error-state" role="alert">
+                    <span class="tsx-shared-error-icon" aria-hidden="true">⚠</span>
+                    <p class="tsx-shared-error-message">{{ getStateLabel }}</p>
+                    <button class="tsx-shared-btn tsx-shared-btn--primary" type="button" @click="onRetry">
+                        {{ t('TSX003_RETRY') }}
+                    </button>
+                </div>
+
+                <div v-else-if="isEmpty" class="tsx-shared-empty">
+                    <p class="tsx-shared-empty__title">{{ t('TSX003_EMPTY') }}</p>
+                </div>
+
+                <div v-else class="tsx-shared-content">
+                    <section class="tsx-shared-section tsx-shared-card" aria-labelledby="tsx003-table-heading">
+                        <h2 id="tsx003-table-heading" class="tsx-shared-section-title">
+                            {{ t('TSX003_SECTION_TABLE') }}
+                        </h2>
+
+                        <div class="tsx-shared-table-scroll">
+                            <table class="tsx-shared-table">
+                                <caption class="tsx-shared-sr-only">{{ t('TSX003_SECTION_TABLE') }}</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">{{ t('TSX003_COL_METRIC') }}</th>
+                                        <th scope="col">{{ t('TSX003_COL_BASE') }}</th>
+                                        <th scope="col">{{ t('TSX003_COL_COMPARE') }}</th>
+                                        <th scope="col">{{ t('TSX003_COL_DELTA') }}</th>
+                                        <th scope="col">{{ t('TSX003_COL_YOY') }}</th>
+                                        <th scope="col">{{ t('TSX003_COL_TTM') }}</th>
+                                        <th scope="col">{{ t('TSX003_COL_CAGR') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="row in comparisonRows" :key="row.code">
+                                        <th scope="row">
+                                            <span class="tsx003-code">{{ row.code }}</span>
+                                            <span class="tsx003-label">{{ row.label }}</span>
+                                        </th>
+                                        <td :title="row.base.reason">
+                                            {{ fmtValue(row.base.value, row.unit, row.scale) }}
+                                        </td>
+                                        <td :title="row.compare.reason">
+                                            {{ fmtValue(row.compare.value, row.unit, row.scale) }}
+                                        </td>
+                                        <td :title="row.delta.reason">{{ fmtDelta(row.delta.value) }}</td>
+                                        <td :title="row.yoy.reason">{{ fmtDelta(row.yoy.value) }}</td>
+                                        <td :title="row.ttm.reason">
+                                            {{ fmtValue(row.ttm.value, row.unit, row.scale) }}
+                                        </td>
+                                        <td :title="row.cagr.reason">{{ fmtDelta(row.cagr.value) }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="tsx-shared-hint">{{ t('TSX003_NOTE') }}</p>
+                    </section>
+                </div>
+            </main>
+
+            <!-- Z-ACTION -->
+            <footer v-if="!isLoading" class="tsx-shared-action-bar">
+                <p class="tsx-shared-hint">{{ t('TSX003_ACTION_HINT') }}</p>
+                    <span v-if="isMock" class="tsx-shared-mock-notice"> · {{ t('TSX003_MOCK_NOTICE') }}</span>
+                <button class="tsx-shared-btn tsx-shared-btn--outline" type="button" @click="goBack">
+                    {{ t('TSX003_BACK') }}
+                </button>
+            </footer>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
 import {onMounted} from 'vue'
+import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    backToWorkspace,
-    badgeClass,
-    badgeText,
-    deltaColor,
-    errorMessage,
-    exportExcel,
-    formatPct,
-    formatValue,
-    hasResults,
+    allPeriodIds,
+    basePeriod,
+    comparePeriod,
+    comparisonRows,
+    fmtDelta,
+    fmtValue,
+    getStateLabel,
+    isEmpty,
+    isError,
+    isLoading,
+    isMock,
     loadData,
-    mode,
-    modeOptions,
-    periodA,
-    periodB,
-    results,
-    retry,
-    screenState,
-    setPeriodA,
-    setPeriodB,
-    t
-} from './tsx003a.vm'
+    onRetry,
+    t,
+} from './tsx003.vm'
+
+const router = useRouter()
+
+function onBaseChange(event: Event) {
+    basePeriod.value = (event.target as HTMLSelectElement).value
+}
+
+function onCompareChange(event: Event) {
+    comparePeriod.value = (event.target as HTMLSelectElement).value
+}
+
+function goBack() {
+    router.push({name: 'TSX001A'})
+}
 
 onMounted(() => {
     loadData()
 })
 </script>
 
-<style scoped src="./tsx003a.style.css"></style>
+<style src="../../tsx.shared.css"></style>
+<style scoped src="./tsx003.style.css"></style>

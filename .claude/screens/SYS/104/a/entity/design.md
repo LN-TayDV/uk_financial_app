@@ -1,118 +1,98 @@
 # SYS-104 — Entity Design
 
-**Screen:** Phân quyền màn hình
-**Bounded Context:** Settings (Supporting — Generic / RBAC)
+**Screen:** SYS-104 — Phân quyền màn hình
+**Bounded Context:** SYS — System Configuration (shared platform)
 **Spec:** `../SPEC.md` §5, §7
-
----
-
-## Entities
-
-### ScreenPermission (Aggregate Root)
-
-| Field | Type | Validation | Description | Source |
-|---|---|---|---|---|
-| screenId | string | PK | Mã màn hình | system |
-| screenName | string | required | Tên màn hình | screen registry |
-| permissions | Record<Role, PermissionLevel> | required | Ma trận quyền per role | UI matrix |
-
-### PermissionMatrix (View Model)
-
-| Field | Type | Description | Source |
-|---|---|---|---|
-| roles | Role[] | Danh sách vai trò | Role enum |
-| screens | ScreenPermission[] | Danh sách màn × quyền | Permission matrix |
-| defaultMatrix | boolean | true = factory default | system |
+**Contract:** `uk.core/fixtures/api_registry/sys-rbac.json`
 
 ---
 
 ## Value Objects
 
-### RoleVO
+### PermissionLevelVO (enum theo contract)
 
-| Field | Type | Description | Notes |
-|---|---|---|---|
-| value | RoleEnum | Mã vai trò | KTT/CFO/GD/QTV |
-| label | string | Tên hiển thị | i18n |
-
-### PermissionLevelVO
-
-| Field | Type | Description | Notes |
-|---|---|---|---|
-| value | PermissionLevelEnum | Mức quyền | NONE/VIEW/EDIT |
-| symbol | string | Biểu tượng | ✗/○/● |
-
----
-
-## Enums
-
-### RoleEnum
-
-| Value | i18n | Description |
+| Value | Nghĩa | Ghi chú |
 |---|---|---|
-| KTT | Kế toán trưởng | Full access |
-| CFO | CFO | Configurable |
-| GD | Giám đốc | Configurable |
-| QTV | Quản trị viên | Full access — cannot be restricted |
+| `none` | Không có quyền | Đầu chu kỳ |
+| `view` | Chỉ xem | |
+| `config` | Cấu hình (đọc + ghi) | Cuối chu kỳ |
+| `partial` | Cấu hình một phần | **Ngoài chu kỳ** (màn `SET-*`) |
+| `partial-cfo` | Cấu hình một phần, giới hạn CFO | **Ngoài chu kỳ** (màn `SET-*`) |
 
-### PermissionLevelEnum
+> ⚠ Domain cũ dùng `NONE | VIEW | EDIT` → **sai với contract**. Đã sửa theo `sys-rbac.json`.
 
-| Value | i18n | Symbol | Description |
-|---|---|---|---|
-| NONE | Không | ✗ | No access |
-| VIEW | Xem | ○ | Read-only |
-| EDIT | Cau hinh | ● | Full access |
+### RbacRowVO
+
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| screen | string | required, unique | Nhóm màn hình (HOME, CFO-*, SET-*…) | `matrix[].screen` |
+| KTT | PermissionLevelVO | required | Quyền của Kế toán trưởng | `matrix[].KTT` |
+| CFO | PermissionLevelVO | required | Quyền của CFO | `matrix[].CFO` |
+| GD | PermissionLevelVO | required | Quyền của Giám đốc | `matrix[].GD` |
+| QTV | PermissionLevelVO | **luôn `config`**, không sửa (BR-SYS104-01) | Quyền của Quản trị viên | `matrix[].QTV` |
+
+### RbacMatrixVO
+
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| roles | string[] | required, ≥ 1 | Danh sách vai trò | `roles[]` |
+| matrix | RbacRowVO[] | required, ≥ 1 dòng | Ma trận quyền | `matrix[]` |
 
 ---
 
-## Relationships
+## Entity (Aggregate Root)
 
-```
-PermissionMatrix (aggregate root)
-  1──n ScreenPermission
-        └── permissions: Record<Role, PermissionLevel>
-  1──n RoleVO
-  1──n PermissionLevelVO
-```
+### PermissionMatrix
+
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| matrixId | string | PK, cố định `'default'` | Định danh singleton | system |
+| roles | string[] | required | Vai trò hệ thống | contract |
+| rows | RbacRowVO[] | required | Ma trận quyền | contract |
+| updatedAt | string | read-only | Thời điểm sửa | system (chưa có trong contract) |
+| updatedBy | string | read-only | Người sửa | system (chưa có trong contract) |
+
+**Invariants**
+- Ô của vai trò `QTV` luôn bằng `config` — BR-SYS104-01 (fixture: `ERR_QTV_SELF_LOCK`).
+- Chu kỳ ô quyền: `none → view → config` — BR-SYS104-04.
+- Nhóm `HOME` luôn `view` cho mọi vai trò — BR-SYS104-05.
+- Mức `partial` / `partial-cfo` nằm ngoài chu kỳ → khi sửa ô khác phải giữ nguyên.
 
 ---
 
-## DTOs (from SPEC.md §7)
+## DTOs (SPEC §7 — contract thật)
+
+### Response DTO
 
 | DTO | Fields | Source |
 |---|---|---|
-| `PermissionMatrixDTO` | roles[], screens[], defaultMatrix, updatedAt | GET /settings/sys/permissions |
-| `UpdatePermissionMatrixDTO` | permissions[] {screenId, role, level} | PUT /settings/sys/permissions |
+| `RbacResponse` | sourceClass, source, how, roles[], matrix[], links | `GET /api/v1/sys/rbac` |
 
----
+### Request DTO
 
-## Business Rules
-
-| Rule ID | Description | Constraint |
+| DTO | Fields | Usage |
 |---|---|---|
-| BR-SYS-104-01 | QTV always EDIT | QTV permission cannot be reduced below EDIT |
-| BR-SYS-104-02 | Session cache invalidates on change | RBAC change requires session re-auth |
+| `RbacUpdateRequest` | matrix[] | `PUT /api/v1/sys/rbac` |
+
+> ⚠ `PUT` là fixture passthrough (overlay in-memory, không persist, không validate) — GAP-01.
+> ⚠ **Không có endpoint invalidate session** → sau khi lưu, UI chỉ **cảnh báo** người dùng
+> đăng nhập lại (BR-SYS104-02 **UNVERIFIED**, GAP-07).
 
 ---
 
-## Default Permission Matrix
+## Empty / Error States
 
-```
-          │ KTT │ CFO │ GD │ QTV
-──────────┼─────┼─────┼─────┼────
-HOME      │ ●   │ ●   │ ○   │ ●
-CFO-*     │ ●   │ ●   │ ○   │ ●
-FORM      │ ●   │ ○   │ ✗   │ ●
-CF        │ ●   │ ●   │ ✗   │ ●
-APAR      │ ●   │ ●   │ ✗   │ ●
-DATA      │ ●   │ ✗   │ ✗   │ ●
-SET-*     │ ●   │ ✗   │ ✗   │ ●
-```
+| State | Copy (vi) | Domain Meaning |
+|---|---|---|
+| `ERROR` (load) | "Đã xảy ra lỗi. [Thử lại]" | `GET` thất bại |
+| `ERROR` (save) | "Không lưu được ma trận phân quyền." | `PUT` thất bại |
+| sau khi lưu | "Các phiên đang mở cần đăng nhập lại để áp dụng quyền mới." | BR-SYS104-02 — **chưa có endpoint** (GAP-07) |
+| hint | "Cột QTV luôn ở mức Cấu hình và không thể sửa." | BR-SYS104-01 |
 
 ---
 
 ## Data Source
 
-- **Persistence:** System-level RBAC matrix
-- **BC Reference:** RBAC — cross-cutting concern
-- **Side effect:** Session cache invalidation on save
+- **Ma trận:** `GET /api/v1/sys/rbac` → `roles[]` + `matrix[]`.
+- **BC Reference:** — (hạ tầng truy cập, không thuộc bài toán Damodaran).
+- **Consumed by:** RBAC runtime — mọi màn hình kiểm tra `(role, screenGroup) → level`.

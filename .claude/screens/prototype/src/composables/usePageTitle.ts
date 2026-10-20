@@ -89,27 +89,27 @@ const screenTitles: Record<string, { vi: string; en: string }> = {
     'SET001D': {vi: 'Bảo mật', en: 'Security'},
 
     // SYS - System
-    'SYS101A': {vi: 'Doanh nghiệp & Chế độ BCTC', en: 'Company & Accounting Regime'},
-    'SYS102A': {vi: 'Thuế suất Mô hình (TNDN / VAT)', en: 'Model Tax Rates (CIT / VAT)'},
-    'SYS103A': {vi: 'Tài khoản Ngân hàng (Nguồn thanh khoản)', en: 'Bank Accounts (Liquidity Sources)'},
-    'SYS104A': {vi: 'Phân quyền Màn hình', en: 'Screen Permissions'},
-    'SYS105A': {vi: 'Kỳ Phân tích & Báo cáo', en: 'Analysis & Reporting Periods'},
-    'SYS106A': {vi: 'Cài đặt Locale', en: 'Locale Settings'},
-    'SYS107A': {vi: 'Ngôn ngữ & Định dạng', en: 'Language & Formats'},
+    'SYS101A': {vi: 'Cấu hình doanh nghiệp', en: 'Company configuration'},
+    'SYS102A': {vi: 'Tham số thuế mô hình', en: 'Model tax parameters'},
+    'SYS103A': {vi: 'Tài khoản thanh khoản mặc định', en: 'Default liquidity account'},
+    'SYS104A': {vi: 'Phân quyền màn hình', en: 'Screen permissions'},
+    'SYS105A': {vi: 'Kỳ phân tích', en: 'Analysis period'},
+    'SYS106A': {vi: 'Chính sách hiển thị', en: 'Display policy'},
+    // SYS-107 bị loại: hợp nhất vào SYS-106 (cùng ghi resource /sys/locale).
 
     // TAX - Tax
     'TAX001A': {vi: 'Quản lý Thuế', en: 'Tax Management'},
     'TAX002A': {vi: 'Báo cáo Thuế', en: 'Tax Reports'},
 
-    // TSX - Transactions
-    'TSX001A': {vi: 'Workspace Đa kỳ (Bảng × Chart)', en: 'Multi-Period Workspace (Table × Chart)'},
-    'TSX001B': {vi: 'Workspace Multi-Currency', en: 'Multi-Currency Workspace'},
-    'TSX001C': {vi: 'Workspace Export', en: 'Workspace Export'},
-    'TSX002A': {vi: 'Ma trận Chỉ tiêu × Kỳ (Heatmap)', en: 'Metric × Period Matrix (Heatmap)'},
-    'TSX002B': {vi: 'Heatmap Variance', en: 'Heatmap Variance'},
-    'TSX003A': {vi: 'So sánh Kỳ & YoY / TTM / CAGR', en: 'Period Comparison & YoY / TTM / CAGR'},
-    'TSX101A': {vi: 'Bộ Metric Yêu thích & Dải kỳ Mặc định', en: 'Favorite Metrics & Default Period Ranges'},
-    'TSX102A': {vi: 'Period Spine & Horizon Hệ thống', en: 'Period Spine & System Horizon'},
+    // TSX - Analysis (Time Series Analytics)
+    'TSX001A': {vi: 'Workspace đa kỳ', en: 'Multi-period workspace'},
+    'TSX001B': {vi: 'Quy đổi đa tiền tệ', en: 'Multi-currency conversion'},
+    'TSX001C': {vi: 'Xuất dữ liệu', en: 'Data export'},
+    'TSX002A': {vi: 'Ma trận chỉ tiêu × kỳ', en: 'Metric × period matrix'},
+    'TSX002B': {vi: 'Biến động theo kỳ', en: 'Period variance'},
+    'TSX003A': {vi: 'So sánh kỳ', en: 'Period comparison'},
+    'TSX101A': {vi: 'Metric yêu thích', en: 'Favourite metrics'},
+    'TSX102A': {vi: 'Period spine', en: 'Period spine'},
 
     // UID - UI Design
     'UID001A': {vi: 'KPI Explain Panel', en: 'KPI Explain Panel'},

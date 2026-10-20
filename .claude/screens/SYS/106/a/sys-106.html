@@ -3,895 +3,330 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SYS-106 — Cài đặt Ngôn ngữ & Địa phương</title>
+    <title>SYS-106 — Chính sách hiển thị</title>
+    <!-- @screen SYS-106 | @pattern R-fin-L-10 Param/Settings + live preview | @density D2 | @anchor form | @domain SYS — System Configuration | @api GET/PUT /api/v1/sys/locale -->
     <style>
-        /*
-         * SYS-106 — Cai dat Ngon ngu & Dia phuong
-         * Screen Type: S3 Settings Form
-         * Pattern: SDL-G / T3 (Settings with Sections)
-         * Density: D3 (Settings density)
-         * Anchor: localeForm (primary)
-         *
-         * Domain trace:
-         *   ALGO-SYS-106-001: Locale Data Load
-         *   ALGO-SYS-106-002: Locale Format Validation
-         *   previewLocaleOutput() -> previewPanel
-         *
-         * §36B Canonical: 17/14 items
-         */
         :root {
-            --uk-app-primary:        #2563eb;
-            --uk-app-primary-hover:  #1d4ed8;
-            --uk-app-success:        #16a34a;
-            --uk-app-success-bg:     #dcfce7;
-            --uk-app-danger:         #dc2626;
-            --uk-app-danger-bg:      #fee2e2;
-            --uk-app-warning:        #d97706;
-            --uk-app-warning-bg:     #fef3c7;
-            --uk-app-info:           #3b82f6;
-            --uk-app-info-bg:        #dbeafe;
-            --uk-app-canvas:         #f8fafc;
-            --uk-app-surface:        #ffffff;
-            --uk-app-surface-sunken: #f8fafc;
-            --uk-app-border:         #e2e8f0;
-            --uk-app-border-hover:   #cbd5e1;
-            --uk-app-text:          #1e293b;
-            --uk-app-text-muted:    #64748b;
-            --uk-app-text-lv3:      #94a3b8;
-            --uk-app-radius-lg:      10px;
-            --uk-app-radius-sm:      6px;
-            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
-            --uk-app-gap-xs:         8px;
-            --uk-app-gap-sm:        12px;
-            --uk-app-gap:           15px;
-            --uk-app-gap-lg:        24px;
-            --uk-app-action-height:  36px;
-            --uk-app-card-pad:       16px;
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-error: #dc2626;
+            --uk-app-bg: #f8fafc;
+            --uk-app-card-bg: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-light: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --uk-app-transition: 150ms ease;
         }
 
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
-            background: var(--uk-app-canvas);
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-bg);
             color: var(--uk-app-text);
-            font-size: 13px;
-            line-height: 1.5;
+            font-size: 14px;
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: var(--uk-app-gap-lg);
-        }
-
-        /* Layout: form + preview side by side */
-        .settings-layout {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: var(--uk-app-gap-lg);
-        }
-
-        /* Section header */
-        .section-header {
+        /* ===== Z-CMD ===== */
+        .z-cmd {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: var(--uk-app-gap-lg);
-        }
-
-        .section-header__title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--uk-app-text);
-        }
-
-        .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: var(--uk-app-text-muted);
-            margin-top: 4px;
-        }
-        .breadcrumb a { color: var(--uk-app-text-muted); text-decoration: none; }
-        .breadcrumb a:hover { text-decoration: underline; }
-
-        /* Z-CMD */
-        .cmd-bar {
-            display: flex;
-            gap: var(--uk-app-gap-xs);
-            margin-bottom: var(--uk-app-gap);
-        }
-
-        .btn {
-            height: var(--uk-app-action-height);
-            padding: 0 16px;
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            border: 1px solid transparent;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-        .btn--outline {
-            background: var(--uk-app-surface);
-            color: var(--uk-app-text);
-            border-color: var(--uk-app-border);
-        }
-        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
-        .btn--primary {
-            background: var(--uk-app-primary);
-            color: white;
-        }
-        .btn--primary:hover { background: var(--uk-app-primary-hover); }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        /* Settings form */
-        .settings-form {
-            flex: 1;
-        }
-
-        .settings-card {
-            background: var(--uk-app-surface);
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-lg);
-            padding: var(--uk-app-card-pad);
-            margin-bottom: var(--uk-app-gap);
-        }
-
-        .settings-section {
-            margin-bottom: var(--uk-app-gap-lg);
-        }
-        .settings-section:last-child { margin-bottom: 0; }
-
-        .settings-section__title {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--uk-app-text);
-            margin-bottom: var(--uk-app-gap-sm);
-            padding-bottom: 8px;
+            padding: 16px 24px;
+            background: var(--uk-app-card-bg);
             border-bottom: 1px solid var(--uk-app-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 16px;
         }
 
-        /* Form rows */
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--uk-app-gap-sm);
-            margin-bottom: var(--uk-app-gap-sm);
-        }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-light); margin-top: 2px; }
 
-        .form-group {
+        /* ===== Z-WORK ===== */
+        .z-work {
+            padding: 24px;
+            max-width: 900px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 20px;
         }
 
-        .form-label {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--uk-app-text-muted);
-        }
-
-        .form-select {
-            height: 36px;
-            padding: 0 10px;
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 13px;
-            background: var(--uk-app-surface);
-            color: var(--uk-app-text);
-            cursor: pointer;
-        }
-        .form-select:focus {
-            outline: 2px solid var(--uk-app-primary);
-            outline-offset: 1px;
-            border-color: var(--uk-app-primary);
-        }
-
-        .form-input {
-            height: 36px;
-            padding: 0 10px;
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 13px;
-            background: var(--uk-app-surface);
-            color: var(--uk-app-text);
-        }
-        .form-input:focus {
-            outline: 2px solid var(--uk-app-primary);
-            outline-offset: 1px;
-            border-color: var(--uk-app-primary);
-        }
-
-        .form-display {
-            height: 36px;
-            padding: 0 10px;
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 13px;
-            background: var(--uk-app-surface-sunken);
-            color: var(--uk-app-text-muted);
-            display: flex;
-            align-items: center;
-        }
-
-        /* Example display */
-        .example-display {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--uk-app-text);
-            padding: var(--uk-app-gap-xs) 0;
-        }
-
-        /* Warning/error message */
-        .warning-message {
-            font-size: 12px;
-            color: var(--uk-app-warning);
-            margin-top: 4px;
-            display: none;
-        }
-        .warning-message.visible { display: block; }
-
-        .error-message {
-            font-size: 12px;
-            color: var(--uk-app-danger);
-            margin-top: 4px;
-            display: none;
-        }
-        .error-message.visible { display: block; }
-
-        /* Error banner */
-        .error-banner {
-            background: var(--uk-app-danger-bg);
-            border: 1px solid var(--uk-app-danger);
-            border-radius: var(--uk-app-radius-sm);
-            padding: var(--uk-app-gap-sm);
-            margin-bottom: var(--uk-app-gap);
-            display: none;
-        }
-        .error-banner.visible { display: block; }
-        .error-banner__text { color: var(--uk-app-danger); font-size: 13px; }
-
-        /* Preview panel */
-        .preview-panel {
-            position: sticky;
-            top: var(--uk-app-gap-lg);
-        }
-
-        .preview-card {
-            background: var(--uk-app-surface);
+        .section {
+            background: var(--uk-app-card-bg);
             border: 1px solid var(--uk-app-border);
             border-radius: var(--uk-app-radius-lg);
-            overflow: hidden;
+            padding: 24px;
         }
 
-        .preview-header {
-            padding: var(--uk-app-card-pad);
-            background: var(--uk-app-surface-sunken);
+        .section__title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
             border-bottom: 1px solid var(--uk-app-border);
         }
 
-        .preview-title {
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .label { font-size: 13px; font-weight: 500; color: var(--uk-app-text-light); }
+
+        .input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
             font-size: 14px;
-            font-weight: 600;
+            font-family: inherit;
             color: var(--uk-app-text);
+            background: var(--uk-app-card-bg);
         }
 
-        .preview-body {
-            padding: var(--uk-app-card-pad);
+        .input:focus { outline: none; border-color: var(--uk-app-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .input:disabled { background: var(--uk-app-bg); cursor: not-allowed; }
+        .input--code { max-width: 160px; text-transform: uppercase; }
+
+        .check { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 13px; }
+        .check input { width: 16px; height: 16px; accent-color: var(--uk-app-primary); }
+
+        /* ===== Definition list (read-only ở MVP) ===== */
+        .deflist { display: flex; flex-direction: column; gap: 10px; }
+        .deflist__row { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: baseline; }
+        .deflist__row dt { font-size: 13px; color: var(--uk-app-text-light); font-weight: 500; }
+
+        .lock-tag {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            background: rgba(100, 116, 139, 0.14);
+            color: var(--uk-app-text-light);
         }
 
-        .preview-row {
+        .deflist__row dd { margin: 0; font-size: 14px; font-weight: 600; }
+
+        /* ===== Z-AUX: live preview ===== */
+        .preview {
+            background: linear-gradient(135deg, #eff6ff, #f8fafc);
+            border: 1px solid #bfdbfe;
+        }
+
+        .preview__row {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 12px;
+            align-items: baseline;
+            padding: 8px 0;
+            border-bottom: 1px dashed #bfdbfe;
+        }
+
+        .preview__row:last-child { border-bottom: none; }
+        .preview__row dt { font-size: 13px; color: var(--uk-app-text-light); }
+        .preview__row dd { margin: 0; font-size: 20px; font-weight: 700; color: var(--uk-app-primary-hover); }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 0;
-            border-bottom: 1px dashed var(--uk-app-border);
+            padding: 20px 24px;
+            background: var(--uk-app-card-bg);
+            border-top: 1px solid var(--uk-app-border);
+            position: sticky;
+            bottom: 0;
+            flex-wrap: wrap;
+            gap: 16px;
         }
-        .preview-row:last-child { border-bottom: none; }
 
-        .preview-label {
-            font-size: 12px;
-            color: var(--uk-app-text-muted);
-        }
+        .action-hint { font-size: 13px; color: var(--uk-app-text-light); }
 
-        .preview-value {
+        /* ===== Buttons ===== */
+        .actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
             font-size: 14px;
-            font-weight: 600;
-            color: var(--uk-app-text);
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: all var(--uk-app-transition);
+            white-space: nowrap;
         }
 
-        /* Toast */
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-bg); border-color: var(--uk-app-text-light); }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* ===== Feedback ===== */
         .toast {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: var(--uk-app-success);
-            color: white;
-            padding: var(--uk-app-gap-sm) var(--uk-app-gap);
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 13px;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            padding: 12px 20px;
+            border-radius: var(--uk-app-radius);
             font-weight: 500;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.3s;
-            z-index: 1000;
+            background: var(--uk-app-success);
+            color: #fff;
+            box-shadow: var(--uk-app-shadow-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
         }
-        .toast.visible {
-            transform: translateY(0);
-            opacity: 1;
+
+        .toast__sub { font-size: 12px; font-weight: 400; opacity: 0.9; }
+        .form-error { display: block; margin: 12px 0 0; font-size: 13px; color: var(--uk-app-error); }
+
+        @media (max-width: 768px) {
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .actions { width: 100%; justify-content: flex-end; }
+            .z-work { padding: 16px; }
+            .section { padding: 16px; }
+            .grid { grid-template-columns: 1fr; }
+            .deflist__row, .preview__row { grid-template-columns: 1fr; }
+            .z-action { flex-direction: column; align-items: stretch; }
         }
     </style>
 </head>
 <body>
-<div class="container" id="app" state="LOADED">
-
-    <!-- Page Header -->
-    <div class="section-header">
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
         <div>
-            <h1 class="section-header__title">Cài đặt Ngôn ngữ & Địa phương</h1>
-            <nav class="breadcrumb">
-                <a href="#">Trang chủ</a>
-                <span>/</span>
-                <a href="#">Cài đặt</a>
-                <span>/</span>
-                <span>Ngôn ngữ & Địa phương</span>
-            </nav>
+            <h1 class="z-cmd__title">Chính sách hiển thị</h1>
+            <p class="z-cmd__subtitle">Định dạng ngày, số và tiền tệ dùng trên toàn hệ thống</p>
         </div>
-    </div>
-
-    <!-- Error Banner -->
-    <div class="error-banner" id="error-banner">
-        <span class="error-banner__text" id="error-text"></span>
-    </div>
-
-    <!-- Z-CMD -->
-    <div class="cmd-bar">
-        <button id="btn-save" class="btn btn--primary" type="button" data-i18n="messages.save" disabled>Lưu</button>
-        <button id="btn-cancel" class="btn btn--outline" type="button" data-i18n="messages.cancel" disabled>Hủy</button>
-    </div>
-
-    <div class="settings-layout">
-        <!-- Settings Form -->
-        <form id="locale-form" class="settings-form">
-            <!-- Section 1: Locale Identity -->
-            <div class="settings-card">
-                <div class="settings-section">
-                    <div class="settings-section__title" data-i18n="sections.localeIdentity">Định danh địa phương</div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.localeCode">Mã địa phương</label>
-                            <select id="locale-code" class="form-select">
-                                <option value="vi-VN" selected>vi-VN</option>
-                                <option value="en-US">en-US</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.language">Ngôn ngữ</label>
-                            <div class="form-display" id="language-display">Tiếng Việt</div>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.country">Quốc gia</label>
-                            <div class="form-display" id="country-display">Việt Nam</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 2: Date Format -->
-            <div class="settings-card">
-                <div class="settings-section">
-                    <div class="settings-section__title" data-i18n="sections.dateFormat">Định dạng ngày</div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.datePattern">Pattern ngày</label>
-                            <select id="date-format" class="form-select">
-                                <option value="dd/MM/yyyy" selected>dd/MM/yyyy</option>
-                                <option value="MM/dd/yyyy">MM/dd/yyyy</option>
-                                <option value="yyyy-MM-dd">yyyy-MM-dd</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.dateExample">Ví dụ ngày</label>
-                            <div class="example-display" id="date-example">06/10/2026</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 3: Number Format -->
-            <div class="settings-card">
-                <div class="settings-section">
-                    <div class="settings-section__title" data-i18n="sections.numberFormat">Định dạng số</div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.decimalSeparator">Dấu thập phân</label>
-                            <select id="decimal-sep" class="form-select">
-                                <option value="," selected>Dấu phẩy (,)</option>
-                                <option value=".">Dấu chấm (.)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.thousandSeparator">Dấu phân nghìn</label>
-                            <select id="thousand-sep" class="form-select">
-                                <option value="." selected>Dấu chấm (.)</option>
-                                <option value=",">Dấu phẩy (,)</option>
-                                <option value=" ">Dấu cách</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="warning-message" id="separator-warning" data-i18n="messages.separatorConflict">Dấu thập phân và dấu phân nghìn phải khác nhau</div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.numberExample">Ví dụ số</label>
-                            <div class="example-display" id="number-example">1.234.567</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 4: Currency Format -->
-            <div class="settings-card">
-                <div class="settings-section">
-                    <div class="settings-section__title" data-i18n="sections.currencyFormat">Định dạng tiền tệ</div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.currencySymbol">Ký hiệu tiền tệ</label>
-                            <input type="text" id="currency-symbol" class="form-input" value="VND" maxlength="3">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.symbolPosition">Vị trí ký hiệu</label>
-                            <select id="symbol-position" class="form-select">
-                                <option value="before" selected>Trước số tiền</option>
-                                <option value="after">Sau số tiền</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.decimalPlaces">Số thập phân</label>
-                            <select id="decimal-places" class="form-select">
-                                <option value="0" selected>0</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fields.currencyExample">Ví dụ tiền tệ</label>
-                            <div class="example-display" id="currency-example">VND 1.234.567</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </form>
-
-        <!-- Preview Panel -->
-        <div class="preview-panel">
-            <div class="preview-card">
-                <div class="preview-header">
-                    <div class="preview-title" data-i18n="sections.preview">Xem trước</div>
-                </div>
-                <div class="preview-body">
-                    <div class="preview-row">
-                        <span class="preview-label" data-i18n="sections.numberFormat">Số</span>
-                        <span class="preview-value" id="preview-number">1.234.567</span>
-                    </div>
-                    <div class="preview-row">
-                        <span class="preview-label" data-i18n="sections.dateFormat">Ngày</span>
-                        <span class="preview-value" id="preview-date">06/10/2026</span>
-                    </div>
-                    <div class="preview-row">
-                        <span class="preview-label" data-i18n="sections.currencyFormat">Tiền</span>
-                        <span class="preview-value" id="preview-currency">VND 1.234.567</span>
-                    </div>
-                </div>
-            </div>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
         </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <!-- Section 1: locale identity (read-only ở MVP) -->
+        <section class="section">
+            <h2 class="section__title">Định danh địa phương</h2>
+            <dl class="deflist">
+                <div class="deflist__row">
+                    <dt>Mã địa phương <span class="lock-tag">Khoá ở MVP</span></dt>
+                    <dd>vi-VN</dd>
+                </div>
+                <div class="deflist__row">
+                    <dt>Ngôn ngữ <span class="lock-tag">Khoá ở MVP</span></dt>
+                    <dd>Tiếng Việt</dd>
+                </div>
+                <div class="deflist__row">
+                    <dt>Định dạng ngày <span class="lock-tag">Khoá ở MVP</span></dt>
+                    <dd>dd/MM/yyyy</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Section 2: number format -->
+        <section class="section">
+            <h2 class="section__title">Định dạng số</h2>
+
+            <div class="field">
+                <label class="label" for="number-format">Mẫu định dạng số</label>
+                <input class="input" id="number-format" type="text" value="#.###">
+            </div>
+
+            <div class="grid" style="margin-top: 16px;">
+                <div class="field">
+                    <label class="label" for="thousands">Dấu phân nghìn</label>
+                    <select class="input" id="thousands">
+                        <option value="." selected>.</option>
+                        <option value=",">,</option>
+                        <option value=" ">space</option>
+                        <option value="'">'</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="label" for="decimal">Dấu thập phân</label>
+                    <select class="input" id="decimal">
+                        <option value="," selected>,</option>
+                        <option value=".">.</option>
+                    </select>
+                </div>
+            </div>
+
+            <label class="check">
+                <input type="checkbox">
+                <span>Hiển thị phần thập phân</span>
+            </label>
+
+            <!-- Biến thể lỗi (BR-SYS106-04 — 2 dấu phân cách bằng nhau): -->
+            <!-- <p class="form-error">Dấu thập phân và dấu phân nghìn phải khác nhau.</p> -->
+        </section>
+
+        <!-- Section 3: currency -->
+        <section class="section">
+            <h2 class="section__title">Định dạng tiền tệ</h2>
+            <div class="grid">
+                <div class="field">
+                    <label class="label" for="symbol">Ký hiệu tiền tệ</label>
+                    <input class="input" id="symbol" type="text" value="₫">
+                </div>
+                <div class="field">
+                    <label class="label" for="code">Mã tiền tệ (ISO 4217)</label>
+                    <input class="input input--code" id="code" type="text" maxlength="3" value="VND">
+                </div>
+            </div>
+        </section>
+
+        <!-- Z-AUX: live preview -->
+        <section class="section preview" aria-labelledby="preview-heading">
+            <h2 id="preview-heading" class="section__title">Xem trước</h2>
+            <dl>
+                <div class="preview__row">
+                    <dt>Ví dụ số</dt>
+                    <dd>1.234.568</dd>
+                </div>
+                <div class="preview__row">
+                    <dt>Ví dụ ngày</dt>
+                    <dd>20/10/2026</dd>
+                </div>
+                <div class="preview__row">
+                    <dt>Ví dụ tiền tệ</dt>
+                    <dd>₫ 1.234.568</dd>
+                </div>
+            </dl>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="action-hint">Định dạng áp dụng cho mọi báo cáo, bảng và file xuất.</p>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </footer>
+
+    <!-- ===== Z-AUX: toast SAVED (hiển thị khi state = SAVED) ===== -->
+    <!--
+    <div class="toast">
+        ✓ Đã lưu chính sách hiển thị
+        <span class="toast__sub">Các màn hình khác sẽ áp dụng định dạng mới.</span>
     </div>
-
-    <!-- Toast -->
-    <div class="toast" id="toast">Đã lưu cài đặt ngôn ngữ</div>
-</div>
-
-<script>
-/* ====================================================================
- *  SYS-106 — Screen Controller
- *  5-Layer Architecture:
- *    1. I18N
- *    2. DomainDataSource
- *    3. DialogService
- *    4. MockService
- *    5. ComponentFactory
- *    → ScreenController
- * ==================================================================== */
-
-// ============================================================
-// LAYER 1: I18N
-// ============================================================
-var i18nData = {
-    vi: {
-        "screenName": "Cài đặt Ngôn ngữ & Địa phương",
-        "fields.localeCode": "Mã địa phương",
-        "fields.language": "Ngôn ngữ",
-        "fields.country": "Quốc gia",
-        "sections.localeIdentity": "Định danh địa phương",
-        "sections.dateFormat": "Định dạng ngày",
-        "fields.datePattern": "Pattern ngày",
-        "fields.dateExample": "Ví dụ ngày",
-        "sections.numberFormat": "Định dạng số",
-        "fields.decimalSeparator": "Dấu thập phân",
-        "fields.thousandSeparator": "Dấu phân nghìn",
-        "fields.numberExample": "Ví dụ số",
-        "sections.currencyFormat": "Định dạng tiền tệ",
-        "fields.currencySymbol": "Ký hiệu tiền tệ",
-        "fields.symbolPosition": "Vị trí ký hiệu",
-        "fields.decimalPlaces": "Số thập phân",
-        "fields.currencyExample": "Ví dụ tiền tệ",
-        "sections.preview": "Xem trước",
-        "messages.save": "Lưu",
-        "messages.cancel": "Hủy",
-        "messages.separatorConflict": "Dấu thập phân và dấu phân nghìn phải khác nhau",
-        "messages.invalidSymbol": "Ký hiệu tiền tệ phải là mã ISO 4217 (3 chữ cái)",
-        "messages.invalidPattern": "Pattern ngày không hợp lệ",
-        "messages.fileLoadError": "Không tải được file locale.",
-        "messages.saved": "Đã lưu cài đặt ngôn ngữ"
-    },
-    en: {
-        "screenName": "Language & Locale Settings",
-        "fields.localeCode": "Locale code",
-        "fields.language": "Language",
-        "fields.country": "Country",
-        "sections.localeIdentity": "Locale Identity",
-        "sections.dateFormat": "Date Format",
-        "fields.datePattern": "Date pattern",
-        "fields.dateExample": "Date example",
-        "sections.numberFormat": "Number Format",
-        "fields.decimalSeparator": "Decimal separator",
-        "fields.thousandSeparator": "Thousand separator",
-        "fields.numberExample": "Number example",
-        "sections.currencyFormat": "Currency Format",
-        "fields.currencySymbol": "Currency symbol",
-        "fields.symbolPosition": "Symbol position",
-        "fields.decimalPlaces": "Decimal places",
-        "fields.currencyExample": "Currency example",
-        "sections.preview": "Preview",
-        "messages.save": "Save",
-        "messages.cancel": "Cancel",
-        "messages.separatorConflict": "Decimal and thousand separators must differ",
-        "messages.invalidSymbol": "Currency symbol must be a valid ISO 4217 code (3 letters)",
-        "messages.invalidPattern": "Invalid date pattern",
-        "messages.fileLoadError": "Cannot load locale file.",
-        "messages.saved": "Locale settings saved"
-    }
-};
-
-var currentLang = 'vi';
-
-function i18nGetText(key) {
-    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
-}
-
-function i18nApplyAll() {
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        el.textContent = i18nGetText(key);
-    });
-}
-
-// ============================================================
-// LAYER 2: Domain Data Source
-// ============================================================
-var DomainDataSource = {
-    // Hardcoded vi-VN locale data
-    getLocaleData: function() {
-        return {
-            localeId: 'vi-VN',
-            language: 'Tiếng Việt',
-            languageCode: 'vi',
-            country: 'Việt Nam',
-            countryCode: 'VN',
-            dateFormat: {
-                pattern: 'dd/MM/yyyy'
-            },
-            numberFormat: {
-                decimalSeparator: ',',
-                thousandSeparator: '.'
-            },
-            currencyFormat: {
-                symbol: 'VND',
-                symbolPosition: 'before',
-                decimalPlaces: 0
-            }
-        };
-    },
-
-    // previewLocaleOutput() - live-computed preview
-    previewLocaleOutput: function(settings, sampleNumber, sampleDate) {
-        var decSep = settings.decimalSeparator || ',';
-        var thouSep = settings.thousandSeparator || '.';
-        var symbol = settings.currencySymbol || 'VND';
-        var symbolPos = settings.symbolPosition || 'before';
-        var decPlaces = settings.decimalPlaces || 0;
-
-        // Format number
-        var numStr = sampleNumber.toFixed(decPlaces);
-        var parts = numStr.split('.');
-        var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, thouSep);
-        var formattedNumber = decPlaces > 0 ? intPart + decSep + parts[1] : intPart;
-
-        // Format date (simplified)
-        var datePattern = settings.dateFormat || 'dd/MM/yyyy';
-        var d = sampleDate.getDate();
-        var m = sampleDate.getMonth() + 1;
-        var y = sampleDate.getFullYear();
-        var formattedDate = datePattern
-            .replace('dd', String(d).padStart(2, '0'))
-            .replace('MM', String(m).padStart(2, '0'))
-            .replace('yyyy', y);
-
-        // Format currency
-        var currencyStr = symbolPos === 'before'
-            ? symbol + ' ' + formattedNumber
-            : formattedNumber + ' ' + symbol;
-
-        return {
-            number: formattedNumber,
-            date: formattedDate,
-            currency: currencyStr
-        };
-    },
-
-    validateSettings: function(settings) {
-        var errors = [];
-
-        // Separator must differ
-        if (settings.decimalSeparator === settings.thousandSeparator) {
-            errors.push({ field: 'separator', message: i18nGetText('messages.separatorConflict') });
-        }
-
-        // Currency symbol must be 3 letters
-        if (!/^[A-Z]{3}$/i.test(settings.currencySymbol)) {
-            errors.push({ field: 'symbol', message: i18nGetText('messages.invalidSymbol') });
-        }
-
-        return errors;
-    }
-};
-
-// ============================================================
-// LAYER 3: Dialog Service
-// ============================================================
-var DialogService = {
-    showAlert: function(message) { alert(message); }
-};
-
-// ============================================================
-// LAYER 4: Mock Service
-// ============================================================
-var MockService = {
-    loadLocale: function(callback) {
-        setTimeout(function() {
-            callback(DomainDataSource.getLocaleData());
-        }, 300);
-    },
-    saveLocale: function(settings, callback) {
-        setTimeout(function() {
-            callback({ success: true });
-        }, 500);
-    }
-};
-
-// ============================================================
-// LAYER 5: Component Factory
-// ============================================================
-var ComponentFactory = {
-    populateForm: function(data) {
-        document.getElementById('locale-code').value = data.localeId;
-        document.getElementById('language-display').textContent = data.language;
-        document.getElementById('country-display').textContent = data.country;
-        document.getElementById('date-format').value = data.dateFormat.pattern;
-        document.getElementById('decimal-sep').value = data.numberFormat.decimalSeparator;
-        document.getElementById('thousand-sep').value = data.numberFormat.thousandSeparator;
-        document.getElementById('currency-symbol').value = data.currencyFormat.symbol;
-        document.getElementById('symbol-position').value = data.currencyFormat.symbolPosition;
-        document.getElementById('decimal-places').value = data.currencyFormat.decimalPlaces;
-    },
-
-    updatePreview: function(settings) {
-        var sampleNumber = 1234567;
-        var sampleDate = new Date(2026, 9, 6); // Oct 6, 2026
-
-        var preview = DomainDataSource.previewLocaleOutput(settings, sampleNumber, sampleDate);
-
-        document.getElementById('preview-number').textContent = preview.number;
-        document.getElementById('preview-date').textContent = preview.date;
-        document.getElementById('preview-currency').textContent = preview.currency;
-
-        // Also update inline examples
-        document.getElementById('date-example').textContent = preview.date;
-        document.getElementById('number-example').textContent = preview.number;
-        document.getElementById('currency-example').textContent = preview.currency;
-    },
-
-    showError: function(message) {
-        var banner = document.getElementById('error-banner');
-        var text = document.getElementById('error-text');
-        text.textContent = message;
-        banner.classList.add('visible');
-    },
-
-    hideError: function() {
-        document.getElementById('error-banner').classList.remove('visible');
-    },
-
-    showToast: function(message) {
-        var toast = document.getElementById('toast');
-        toast.textContent = message;
-        toast.classList.add('visible');
-        setTimeout(function() { toast.classList.remove('visible'); }, 3000);
-    },
-
-    setFormDirty: function(isDirty) {
-        document.getElementById('btn-save').disabled = !isDirty;
-        document.getElementById('btn-cancel').disabled = !isDirty;
-    },
-
-    showValidationError: function(field, message) {
-        var warning = document.getElementById(field + '-warning');
-        if (warning) {
-            warning.textContent = message;
-            warning.classList.add('visible');
-        }
-    },
-
-    hideValidationError: function(field) {
-        var warning = document.getElementById(field + '-warning');
-        if (warning) {
-            warning.classList.remove('visible');
-        }
-    }
-};
-
-// ============================================================
-// SCREEN CONTROLLER
-// ============================================================
-var ScreenController = {
-    state: 'INITIAL',
-    originalSettings: null,
-    currentSettings: null,
-
-    init: function() {
-        i18nApplyAll();
-        this._bindEvents();
-        this._loadData();
-    },
-
-    _loadData: function() {
-        var self = this;
-        this.state = 'LOADING';
-
-        MockService.loadLocale(function(data) {
-            self.currentSettings = data;
-            self.originalSettings = JSON.parse(JSON.stringify(data));
-            ComponentFactory.populateForm(data);
-            ComponentFactory.updatePreview(data);
-            self.state = 'LOADED';
-            ComponentFactory.setFormDirty(false);
-        });
-    },
-
-    _bindEvents: function() {
-        var self = this;
-
-        // All form inputs
-        var inputs = document.querySelectorAll('#locale-form input, #locale-form select');
-        inputs.forEach(function(input) {
-            input.addEventListener('change', function() { self._onFormChange(); });
-            input.addEventListener('input', function() { self._onFormChange(); });
-        });
-
-        // Save button
-        document.getElementById('btn-save').addEventListener('click', function() {
-            self._save();
-        });
-
-        // Cancel button
-        document.getElementById('btn-cancel').addEventListener('click', function() {
-            self._cancel();
-        });
-    },
-
-    _onFormChange: function() {
-        this.state = 'EDITING';
-        ComponentFactory.setFormDirty(true);
-        this._validateAndPreview();
-    },
-
-    _validateAndPreview: function() {
-        var settings = this._getCurrentSettings();
-        var errors = DomainDataSource.validateSettings(settings);
-
-        // Clear previous errors
-        ComponentFactory.hideValidationError('separator');
-        ComponentFactory.hideValidationError('symbol');
-
-        // Show errors
-        errors.forEach(function(err) {
-            ComponentFactory.showValidationError(err.field, err.message);
-        });
-
-        // Update preview
-        ComponentFactory.updatePreview(settings);
-    },
-
-    _getCurrentSettings: function() {
-        return {
-            localeId: document.getElementById('locale-code').value,
-            dateFormat: {
-                pattern: document.getElementById('date-format').value
-            },
-            decimalSeparator: document.getElementById('decimal-sep').value,
-            thousandSeparator: document.getElementById('thousand-sep').value,
-            currencySymbol: document.getElementById('currency-symbol').value,
-            symbolPosition: document.getElementById('symbol-position').value,
-            decimalPlaces: parseInt(document.getElementById('decimal-places').value) || 0
-        };
-    },
-
-    _save: function() {
-        var self = this;
-        var settings = this._getCurrentSettings();
-        var errors = DomainDataSource.validateSettings(settings);
-
-        if (errors.length > 0) {
-            ComponentFactory.showError(errors[0].message);
-            return;
-        }
-
-        ComponentFactory.hideError();
-        this.state = 'SAVING';
-
-        MockService.saveLocale(settings, function(result) {
-            if (result.success) {
-                self.state = 'SAVED';
-                self.originalSettings = settings;
-                ComponentFactory.showToast(i18nGetText('messages.saved'));
-                ComponentFactory.setFormDirty(false);
-                self.state = 'LOADED';
-            } else {
-                self.state = 'ERROR';
-                ComponentFactory.showError('Không thể lưu cài đặt');
-            }
-        });
-    },
-
-    _cancel: function() {
-        if (this.originalSettings) {
-            ComponentFactory.populateForm(this.originalSettings);
-            ComponentFactory.updatePreview(this.originalSettings);
-        }
-        this.state = 'LOADED';
-        ComponentFactory.setFormDirty(false);
-        ComponentFactory.hideError();
-    }
-};
-
-// ============================================================
-// BOOT
-// ============================================================
-document.addEventListener('DOMContentLoaded', function() {
-    ScreenController.init();
-});
-</script>
+    -->
 </body>
 </html>

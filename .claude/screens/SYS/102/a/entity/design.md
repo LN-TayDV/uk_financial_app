@@ -1,99 +1,103 @@
 # SYS-102 — Entity Design
 
-**Screen:** Thuế suất mô hình (TNDN / VAT tham chiếu)
-**Bounded Context:** Settings (Supporting — Generic)
+**Screen:** SYS-102 — Tham số thuế mô hình
+**Bounded Context:** SYS — System Configuration (shared platform)
 **Spec:** `../SPEC.md` §5, §7
+**Contract:** `uk.core/fixtures/api_registry/sys-tax-params.json`
 
 ---
 
 ## Value Objects
 
-### TaxRateVO
+### CitLadderEntryVO
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| rate | number | required, 0..50 | Thuế suất TNDN (%) | UI number input |
-| unit | string | fixed '%' | Đơn vị | UI |
-| defaultRate | number | fixed 20 | Giá trị mặc định | WACC model |
+| year | number | integer 2000–2100; ladder liên tục (BR-SYS102-05) | Năm tài chính | `citLadder[].year` |
+| citPct | number | 0–50 (BR-SYS102-01) | Thuế suất TNDN (%) | `citLadder[].citPct` |
+| sourceClass | string | `'A'` (luật) hoặc `'D'` (desk) | Phân loại nguồn | `citLadder[].sourceClass` |
+| current | boolean | optional | Năm hiện hành → nguồn của `(1−T)` | `citLadder[].current` |
 
-**Invariant:** `rate >= 0 AND rate <= 50` (BR-SYS-102-01)
-
-### VatMethodVO
-
-| Field | Type | Validation | Description | Source |
-|---|---|---|---|---|
-| value | VatMethodEnum | required | Phương pháp VAT | UI dropdown |
-
-### VatPeriodVO
+### VatReferenceVO
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| value | VatPeriodEnum | required | Kỳ kê khai VAT | UI dropdown |
+| method | string | read-only | Phương pháp GTGT (deduction…) | `vatReference.method` |
+| filingPeriod | string | read-only | Kỳ kê khai (Q/M) | `vatReference.filingPeriod` |
+| note | string | read-only | "Reference only — not in WACC formula" | `vatReference.note` |
 
-### TaxModelSettings (Aggregate Root)
+> ⚠ BR-SYS102-04: VAT **chỉ là tham chiếu** — không tham gia công thức WACC → hiển thị read-only.
+
+### PolicyBaselineVO
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| settingsId | string | PK | Settings identity | system |
-| taxRate | TaxRateVO | required, default 20 | Thuế suất TNDN | UI |
-| vatMethod | VatMethodVO | nullable | PP VAT | UI dropdown |
-| vatPeriod | VatPeriodVO | nullable | Kỳ kê khai VAT | UI dropdown |
-| updatedAt | date | required | Last modified | system |
-| updatedBy | string | required | Last modifier | system |
+| sourceClass | string | — | Phân loại nguồn | `policyBaseline.sourceClass` |
+| source | string | — | Mô tả nguồn | `policyBaseline.source` |
+| defaultCitPct | number | 0–50 | CIT mặc định khi thêm năm mới (BR-SYS102-02) | `policyBaseline.defaultCitPct` |
 
-**Invariant:** `taxRate.rate` used in WACC: `Rd × (1 - T)` — must be accurate
-**Invariant:** `vatMethod` and `vatPeriod` are meta-reference only (no calculation dependency)
+### AfterTaxFactorVO (computed)
+
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| value | number | 0.5–1 (với CIT 0–50) | Hệ số `(1−T)` = `1 − citPct/100` | derived từ `citLadder[current]` |
 
 ---
 
-## Enums
+## Entity (Aggregate Root)
 
-### VatMethodEnum
+### ModelTaxParams
 
-| Value | i18n | Description |
-|---|---|---|
-| DIRECT | Truc tiep | Phương pháp khấu trừ trực tiếp |
-| INDIRECT | Gian tiep | Phương pháp khấu trừ gián tiếp |
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| paramsId | string | PK, cố định `'default'` | Định danh singleton | system |
+| policyBaseline | PolicyBaselineVO | required | Mức CIT mặc định | contract |
+| citLadder | CitLadderEntryVO[] | required, ≥ 1 dòng, liên tục | Thang CIT theo năm | contract |
+| vatReference | VatReferenceVO | required, read-only | Tham chiếu GTGT | contract |
+| updatedAt | string | read-only | Thời điểm sửa | system (chưa có trong contract) |
+| updatedBy | string | read-only | Người sửa | system (chưa có trong contract) |
 
-### VatPeriodEnum
-
-| Value | i18n | Description |
-|---|---|---|
-| MONTHLY | Hang thang | Kê khai hàng tháng |
-| QUARTERLY | Hang quy | Kê khai hàng quý |
+**Invariants**
+- Mọi `citPct` ∈ [0, 50] — BR-SYS102-01.
+- Các năm trong `citLadder` **liên tục** (không lỗ hổng) — BR-SYS102-05.
+- `vatReference` không ảnh hưởng `afterTaxFactor()` — BR-SYS102-04.
 
 ---
 
-## DTOs (from SPEC.md §7)
+## DTOs (SPEC §7 — contract thật)
 
-### Result DTO
+### Response DTO
 
 | DTO | Fields | Source |
 |---|---|---|
-| `TaxModelSettingsDTO` | taxRate, vatMethod, vatPeriod, updatedAt, updatedBy | GET /settings/sys/tax-model |
+| `TaxParamsResponse` | sourceClass, source, how, policyBaseline{...}, citLadder[], vatReference{...}, links | `GET /api/v1/sys/tax` |
 
 ### Request DTO
 
 | DTO | Fields | Usage |
 |---|---|---|
-| `UpdateTaxModelSettingsDTO` | taxRate?, vatMethod?, vatPeriod? | PUT /settings/sys/tax-model |
+| `TaxParamsUpdateRequest` | citLadder[], vatReference{...} | `PUT /api/v1/sys/tax` |
+
+> ⚠ `PUT` là fixture passthrough (overlay in-memory, không persist, không validate) — GAP-01.
 
 ---
 
-## Downstream Consumers
+## Empty / Error States
 
-| Screen | Usage | Formula Reference |
+| State | Copy (vi) | Domain Meaning |
 |---|---|---|
-| CFN-001 (WACC tab) | Cost of debt: `Rd × (1 - T)` | TaxModelSettings.taxRate |
-| CFN-101 (WACC) | WACC calculation | TaxModelSettings.taxRate |
-| CFN-003 (NPV) | NPV discount factor | TaxModelSettings.taxRate |
-| Tax domain | Metadata reference | TaxModelSettings.vatMethod, vatPeriod |
+| `ERROR` (load) | "Đã xảy ra lỗi. [Thử lại]" | `GET` thất bại |
+| `ERROR` (save) | "Không lưu được tham số thuế." | `PUT` thất bại |
+| validation dải | "Thuế suất phải nằm trong khoảng 0–50%." | BR-SYS102-01 |
+| validation lỗ hổng | "Thang thuế suất không được thiếu năm." | BR-SYS102-05 |
+| validation năm | "Năm không hợp lệ." | year ngoài 2000–2100 |
 
 ---
 
 ## Data Source
 
-- **Tax rate:** used in WACC formula — feeds into `(1 − T)` in cost of debt
-- **VAT fields:** meta-reference only, no calculation dependency
-- **BC Reference:** BC-1 (WACC / Cost of Capital)
-- **Default:** 20% (standard Vietnamese CIT rate)
+- **Thang CIT:** `GET /api/v1/sys/tax` → `citLadder[]`.
+- **Baseline:** `policyBaseline.defaultCitPct` (20) — giá trị điền khi thêm năm mới.
+- **VAT:** `vatReference{}` — read-only.
+- **BC Reference:** BC-1 (Data Sources) — tham số đầu vào WACC.
+- **Consumed by:** CFN-101 (tính lại WACC khi đổi CIT — BR-SYS102-03).

@@ -43,6 +43,9 @@
                     <button class="cmd-btn" @click="goToNH">NH</button>
                     <button class="cmd-btn" @click="goToARAP">AR/AP</button>
                     <button class="cmd-btn" @click="goToDrivers">Drivers</button>
+
+
+
                     <button class="cmd-btn cmd-btn--primary" @click="loadHistory">{{ t('DAT001_11') }}</button>
                     <button class="cmd-btn cmd-btn--primary" @click="certifyPeriod">{{ t('DAT001_13') }}</button>
                     <button class="cmd-btn cmd-btn--outline" @click="downloadTemplate">{{ t('DAT001_14') }}</button>
@@ -116,7 +119,7 @@
                                                 v-for="cell in row.cells"
                                                 :key="cell.sourceId"
                                                 class="cell"
-                                                @click="cell.deepLink ? openSource(cell.deepLink) : null"
+                                                @click="cell.deepLink ? openSourceLink(cell.deepLink) : null"
                                                 :class="[ 'cell--' + cell.status.toLowerCase(), cell.deepLink ? 'cell--clickable' : '' ]"
                                             >
                                                 <span class="cell-badge">{{ cell.coveragePct }}%</span>
@@ -149,7 +152,7 @@
                                     >
                                         <span class="todo-priority" :class="todoPriorityClass(todo.priority)"></span>
                                         <span class="todo-text">{{ todo.action }}</span>
-                                        <a v-if="todo.deepLink" @click="openSource(todo.deepLink)" class="todo-link">→</a>
+                                        <a v-if="todo.deepLink" @click="openSourceLink(todo.deepLink)" class="todo-link">→</a>
                                     </li>
                                 </ul>
                                 <div v-if="todoItems.length === 0" class="empty-todo">
@@ -200,6 +203,7 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import './dat001.style.css'
 import {
@@ -214,7 +218,6 @@ import {
     loadData,
     loadHistory,
     matrixRows,
-    openSource,
     overallReadyPct,
     periods,
     refreshMatrix,
@@ -233,6 +236,7 @@ import {
 const showToast = ref(false)
 const toastMessage = ref('')
 const toastType = ref<'success' | 'error'>('success')
+const router = useRouter()
 
 // Pack status CSS class helper
 const packStatusClass = (status: string) => `pack-status--${status.toLowerCase()}`
@@ -246,23 +250,28 @@ function onPeriodChange(event: Event) {
 
 // Navigation actions
 function goToBCTC() {
-    showLocalToast('Mở BCTC (DATA-02).', 'success')
+    router.push('/view/dat/002/a')
 }
 
 function goToNH() {
-    showLocalToast('Mở NH (DATA-03).', 'success')
+    router.push('/view/dat/003/a')
 }
 
 function goToARAP() {
-    showLocalToast('Mở AR/AP (DATA-04).', 'success')
+    router.push('/view/dat/004/a')
 }
 
 function goToDrivers() {
-    showLocalToast('Mở Drivers (DATA-05).', 'success')
+    router.push('/view/dat/005/a')
 }
 
 function goToHistoryImport() {
-    showLocalToast('Mở Nạp lịch sử đa kỳ (DATA-06).', 'success')
+    router.push('/view/dat/006/a')
+}
+
+
+function openSourceLink(deepLink: string) {
+    router.push(deepLink)
 }
 
 function certifyPeriod() {

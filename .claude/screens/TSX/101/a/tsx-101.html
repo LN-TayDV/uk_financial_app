@@ -1,472 +1,322 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="TSX101_1">TSX-101 — Bo metric yeu thich & dai ky mac dinh</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title data-i18n="TSX101_TITLE">TSX-101a — Metric yêu thích &amp; dải kỳ mặc định</title>
+    <!-- @screen TSX-101a | @pattern R-fin-L-10 Settings | @density D2 | @anchor metric-table | @domain TSX — Time Series Analytics | @api POST /api/v1/formulas/catalog + GET /api/v1/sys/period -->
     <style>
         /*
-         * TSX-101 — Bo metric yeu thich & dai ky mac dinh
-         * Screen Type: S2 — Workspace Settings
-         * Pattern: R-tsx-WS-S-01 (Workspace Settings)
-         * Density: D2
-         * Anchor: form (primary)
+         * TSX-101a — Metric yêu thích & dải kỳ mặc định
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-10 Settings | Density: D2 | Anchor: metric-table
+         *
+         * Domain trace (xem ../domain/design.md §6.1 — 26 screen items):
+         *   ALGO-TSX101-001: loadSelectionSource → metricsTable · metricCodeCell · fieldFrom · fieldTo
+         *   ALGO-TSX101-002: applySelection     → metricCheckbox · metricsCountLabel · metricsError · rangeError
+         *   ALGO-TSX101-003: saveLocalView      → actionSaveBtn · storageNote · storageKey · toastMessage
+         *   ALGO-TSX101-004: restoreLocalView   → actionCancelBtn · actionResetBtn
+         *
+         * ⚠ BR-TSX-001/002 — chỉ metric `status = "active"` mới được chọn.
+         * ⚠ BR-TSX-012/032 — tối đa 8 chỉ tiêu; vượt ngưỡng → từ chối ngay khi toggle.
+         * ⚠ BR-TSX-033 — KHÔNG có endpoint saved view → lưu client-side, UI nói rõ.
          */
         :root {
-            --uk-app-primary:        #2563eb;
-            --uk-app-primary-hover:  #1d4ed8;
-            --uk-app-success:        #16a34a;
-            --uk-app-success-bg:     #dcfce7;
-            --uk-app-danger:         #dc2626;
-            --uk-app-danger-bg:      #fee2e2;
-            --uk-app-warning:        #d97706;
-            --uk-app-warning-bg:     #fef3c7;
-            --uk-app-canvas:         #f8fafc;
-            --uk-app-surface:        #ffffff;
-            --uk-app-surface-sunken: #f8fafc;
-            --uk-app-border:         #e2e8f0;
-            --uk-app-text:          #1e293b;
-            --uk-app-text-muted:    #64748b;
-            --uk-app-radius-lg:      10px;
-            --uk-app-radius-sm:      6px;
-            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.08);
-            --uk-app-gap-xs:         8px;
-            --uk-app-gap-sm:        12px;
-            --uk-app-gap:           15px;
-            --uk-app-gap-lg:        24px;
-            --uk-app-action-height:  36px;
-            --uk-app-card-pad:       16px;
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-warning: #b45309;
+            --uk-app-danger: #dc2626;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', system-ui, sans-serif;
             background: var(--uk-app-canvas);
             color: var(--uk-app-text);
             font-size: 14px;
-            line-height: 1.5;
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: var(--uk-app-gap-lg);
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--uk-app-gap-lg);
-            padding-bottom: var(--uk-app-gap);
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
             border-bottom: 1px solid var(--uk-app-border);
         }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
 
-        .header__title { font-size: 22px; font-weight: 700; }
-
-        .header__meta { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 4px; }
-
-        .header__actions {
-            display: flex;
-            gap: var(--uk-app-gap-sm);
-            align-items: center;
+        /* ===== Z-WORK ===== */
+        .z-work {
+            padding: 24px; max-width: 1100px; margin: 0 auto;
+            display: flex; flex-direction: column; gap: 20px;
+        }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
+        }
+        .section__title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+        .section__hint { font-size: 12px; color: var(--uk-app-text-muted); margin-top: -8px; margin-bottom: 12px; }
+        .muted { font-size: 13px; color: var(--uk-app-text-muted); }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+        .mock-notice { color: var(--uk-app-warning); font-style: italic; }
+        .hint code {
+            font-family: 'Noto Sans Mono', monospace; font-size: 11px;
+            background: var(--uk-app-canvas); padding: 1px 5px; border-radius: 4px;
         }
 
-        .kpi-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--uk-app-gap-sm);
-            margin-bottom: var(--uk-app-gap-lg);
+        /* ===== Table ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 9px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: left; white-space: nowrap;
+        }
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
+        }
+        tbody th { font-weight: 500; }
+        .metric-code {
+            font-family: 'Noto Sans Mono', monospace; font-size: 11px; color: var(--uk-app-text-muted);
+        }
+        .is-disabled { color: var(--uk-app-text-muted); }
+        input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; }
+        input[type="checkbox"]:disabled { cursor: not-allowed; }
+
+        .badge {
+            display: inline-block; padding: 2px 8px; border-radius: 999px;
+            font-size: 11px; font-weight: 600;
+        }
+        .badge--ok { background: #dcfce7; color: #15803d; }
+        .badge--warn { background: #fef3c7; color: #b45309; }
+
+        /* ===== Form ===== */
+        .range-row { display: flex; gap: 16px; flex-wrap: wrap; }
+        .field { display: flex; flex-direction: column; gap: 2px; }
+        .field__label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .4px; color: var(--uk-app-text-muted);
+        }
+        .select {
+            padding: 6px 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 13px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text); min-width: 130px;
         }
 
-        .kpi-card {
-            background: var(--uk-app-surface);
-            border-radius: var(--uk-app-radius-lg);
-            padding: var(--uk-app-card-pad);
-            box-shadow: var(--uk-app-shadow-sm);
+        /* ===== Feedback ===== */
+        .form-error { margin-top: 10px; font-size: 12px; color: var(--uk-app-danger); }
+        .notice {
+            margin-top: 10px; font-size: 12px; color: var(--uk-app-warning);
+            background: #fffbeb; border: 1px solid #fde68a;
+            border-radius: var(--uk-app-radius); padding: 8px 10px;
         }
 
-        .kpi-card__label { font-size: 13px; color: var(--uk-app-text-muted); margin-bottom: 4px; }
-
-        .kpi-card__value { font-size: 22px; font-weight: 700; }
-
-        .kpi-card__change { font-size: 12px; margin-top: 4px; }
-        .kpi-card__change--up { color: var(--uk-app-success); }
-        .kpi-card__change--down { color: var(--uk-app-danger); }
-
-        .filters {
-            display: flex;
-            gap: var(--uk-app-gap-sm);
-            margin-bottom: var(--uk-app-gap);
-            flex-wrap: wrap;
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
         }
-
-        .filter-control {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .filter-control label { font-size: 12px; color: var(--uk-app-text-muted); font-weight: 500; }
-
-        .filter-control input, .filter-control select {
-            padding: 8px 12px;
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 13px;
-            min-width: 140px;
-        }
-
-        .wire-block {
-            background: var(--uk-app-surface);
-            border-radius: var(--uk-app-radius-lg);
-            padding: 20px;
-            margin-bottom: var(--uk-app-gap-lg);
-            border: 1px solid var(--uk-app-border);
-        }
-
-        .wire-block__label {
-            font-size: 11px;
-            color: var(--uk-app-text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 12px;
-        }
-
-        .wire-block__content {
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            line-height: 1.6;
-            white-space: pre-wrap;
-            color: var(--uk-app-text);
-            background: var(--uk-app-surface-sunken);
-            padding: 16px;
-            border-radius: var(--uk-app-radius-sm);
-            border: 1px dashed var(--uk-app-border);
-            overflow-x: auto;
-        }
-
-        .wire-block__content mark {
-            background: #fef9c3;
-            padding: 0 4px;
-            border-radius: 3px;
-        }
-
-        .form-section {
-            background: var(--uk-app-surface);
-            border-radius: var(--uk-app-radius-lg);
-            padding: 20px;
-            margin-bottom: var(--uk-app-gap);
-            border: 1px solid var(--uk-app-border);
-        }
-
-        .form-section__title { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .form-group { display: flex; flex-direction: column; }
-        .form-group--span2 { grid-column: span 2; }
-
-        .form-label { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
-        .form-label .required { color: #dc2626; margin-left: 2px; }
-
-        .form-input, .form-select {
-            width: 100%;
-            height: 36px;
-            padding: 0 12px;
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 14px;
-            background: var(--uk-app-surface);
-            color: var(--uk-app-text);
-        }
-
-        .form-input:focus, .form-select:focus {
-            outline: none;
-            border-color: var(--uk-app-primary);
-            box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
-        }
-
-        .form-hint { font-size: 12px; color: var(--uk-app-text-muted); margin-top: 4px; }
-
-        .preset-packs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 12px;
-        }
-
-        .preset-pack {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            border: 1px solid var(--uk-app-border);
-            border-radius: 20px;
-            background: var(--uk-app-surface);
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .preset-pack:hover { border-color: var(--uk-app-primary); }
-        .preset-pack.active { background: var(--uk-app-primary); color: white; border-color: var(--uk-app-primary); }
-
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            font-weight: 500;
-            padding: 4px 12px;
-            border-radius: 20px;
-        }
-
-        .status--draft { background: #fef3c7; color: #92400e; }
-        .status--ready { background: var(--uk-app-success-bg); color: #166534; }
-
+        .z-action__actions { display: flex; gap: 10px; }
         .btn {
-            height: var(--uk-app-action-height);
-            padding: 0 20px;
-            border-radius: var(--uk-app-radius-sm);
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            font-size: 14px;
-            transition: all 0.2s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
         }
-
-        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
         .btn--primary:hover { background: var(--uk-app-primary-hover); }
         .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
-        .btn--outline:hover { background: var(--uk-app-surface-sunken); }
+        .btn--outline:hover { background: var(--uk-app-canvas); }
+        .btn--ghost { background: transparent; color: var(--uk-app-text-muted); }
+        .btn--ghost:hover { color: var(--uk-app-text); }
+        .btn[disabled] { opacity: .5; cursor: not-allowed; }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
 
-        .action-bar {
-            display: flex;
-            justify-content: flex-end;
-            gap: var(--uk-app-gap-sm);
-            padding-top: var(--uk-app-gap);
-            border-top: 1px solid var(--uk-app-border);
-            margin-top: var(--uk-app-gap);
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed; right: 24px; bottom: 88px;
+            background: var(--uk-app-success); color: #fff;
+            padding: 10px 16px; border-radius: var(--uk-app-radius);
+            font-size: 13px; box-shadow: var(--uk-app-shadow);
         }
 
-        @media (max-width: 768px) {
-            .form-grid { grid-template-columns: 1fr; }
-            .form-group--span2 { grid-column: span 1; }
+        /* ===== A11y ===== */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .z-work { padding: 16px; }
+            .z-action { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
 <body>
-<div class="container" id="app" role="main" data-i18n-aria="TSX101_ARIA_APP">
-    <div class="header" role="banner">
+<div class="container" id="app" role="main">
+
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
         <div>
-            <div class="header__title" data-i18n="TSX101_2">TSX-101</div>
-            <div class="header__meta" data-i18n="TSX101_3">Bo metric yeu thich & dai ky mac dinh</div>
+            <h1 class="z-cmd__title" data-i18n="TSX101_TITLE">Metric yêu thích &amp; dải kỳ mặc định</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX101_SUBTITLE">Chọn chỉ tiêu và khoảng kỳ mặc định cho Workspace đa kỳ</p>
         </div>
-        <div class="header__actions">
-            <span class="status status--draft" id="status-badge" data-i18n="TSX101_4">Draft</span>
-            <button class="btn btn--outline" id="btn-export" type="button" data-i18n="TSX101_5">Xuat Excel</button>
-            <button class="btn btn--primary" id="btn-refresh" type="button" data-i18n="TSX101_6">Lam moi</button>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+
+        <!-- Metrics -->
+        <section class="card" aria-labelledby="tsx101-metrics-heading">
+            <h2 class="section__title" id="tsx101-metrics-heading" data-i18n="TSX101_SECTION_METRICS">Chỉ tiêu khả dụng</h2>
+            <p class="section__hint" data-i18n="TSX101_COUNT">Đã chọn 3/8 chỉ tiêu</p>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only" data-i18n="TSX101_SECTION_METRICS">Chỉ tiêu khả dụng</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="sr-only">—</span></th>
+                            <th scope="col" data-i18n="TSX101_COL_CODE">Mã</th>
+                            <th scope="col" data-i18n="TSX101_COL_NAME">Tên chỉ tiêu</th>
+                            <th scope="col" data-i18n="TSX101_COL_GROUP">Nhóm</th>
+                            <th scope="col" data-i18n="TSX101_COL_PHASE">Phase</th>
+                            <th scope="col" data-i18n="TSX101_COL_STATUS">Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" checked aria-label="ROE (DuPont)"></td>
+                            <th scope="row"><span class="metric-code">#30</span></th>
+                            <td>ROE (DuPont)</td>
+                            <td>BCTC &amp; Ross</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" checked aria-label="ROIC"></td>
+                            <th scope="row"><span class="metric-code">#234</span></th>
+                            <td>ROIC</td>
+                            <td>Vốn</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" checked aria-label="Spread ROIC−WACC"></td>
+                            <th scope="row"><span class="metric-code">#233</span></th>
+                            <td>Spread ROIC−WACC</td>
+                            <td>Vốn</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" aria-label="EVA"></td>
+                            <th scope="row"><span class="metric-code">#141</span></th>
+                            <td>EVA</td>
+                            <td>Vốn</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" aria-label="NWC — Vốn lưu động ròng"></td>
+                            <th scope="row"><span class="metric-code">#1</span></th>
+                            <td>NWC — Vốn lưu động ròng</td>
+                            <td>Vốn lưu động</td>
+                            <td>P1</td>
+                            <td><span class="badge badge--ok" data-i18n="TSX101_STATUS_ACTIVE">Đang dùng</span></td>
+                        </tr>
+                        <!-- ⚠ BR-TSX-002 — frozen / draft: disabled + lý do ở title -->
+                        <tr class="is-disabled">
+                            <td><input type="checkbox" disabled title="Chỉ tiêu đã khoá — không dùng được cho phân tích." aria-label="WACC"></td>
+                            <th scope="row"><span class="metric-code">#88</span></th>
+                            <td>WACC</td>
+                            <td>Vốn</td>
+                            <td>P2</td>
+                            <td><span class="badge badge--warn" data-i18n="TSX101_STATUS_FROZEN">Đã khoá</span></td>
+                        </tr>
+                        <tr class="is-disabled">
+                            <td><input type="checkbox" disabled title="Chỉ tiêu còn bản nháp — chưa dùng được cho phân tích." aria-label="ROE nội bộ (điều chỉnh)"></td>
+                            <th scope="row"><span class="metric-code">#530</span></th>
+                            <td>ROE nội bộ (điều chỉnh)</td>
+                            <td>BCTC &amp; Ross</td>
+                            <td>P2</td>
+                            <td><span class="badge badge--warn" data-i18n="TSX101_STATUS_DRAFT">Bản nháp</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Hiện khi validate lỗi (ALGO-TSX101-002) -->
+            <p class="form-error" role="alert" data-i18n="TSX101_ERROR_MAX">Chỉ chọn tối đa 8 chỉ tiêu.</p>
+        </section>
+
+        <!-- Default range -->
+        <section class="card" aria-labelledby="tsx101-range-heading">
+            <h2 class="section__title" id="tsx101-range-heading" data-i18n="TSX101_SECTION_RANGE">Dải kỳ mặc định</h2>
+
+            <div class="range-row">
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX101_FIELD_FROM">Từ kỳ</span>
+                    <select class="select" id="tsx101-from">
+                        <!-- ⚠ lấy từ sys/period.availablePeriods -->
+                        <option selected>2026-Q1</option>
+                        <option>2026-Q2</option>
+                        <option>2026-Q3</option>
+                        <option>2026-06</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX101_FIELD_TO">Đến kỳ</span>
+                    <select class="select" id="tsx101-to">
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                        <option>2026-Q3</option>
+                        <option selected>2026-06</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="form-error" role="alert" data-i18n="TSX101_ERROR_RANGE">Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc.</p>
+        </section>
+
+        <!-- Storage notice -->
+        <section class="card" aria-labelledby="tsx101-storage-heading">
+            <h2 class="section__title" id="tsx101-storage-heading" data-i18n="TSX101_SECTION_STORAGE">Nơi lưu</h2>
+            <!-- ⚠ BR-TSX-033 — không có máy chủ lưu view; phải nói rõ trên UI -->
+            <p class="muted" data-i18n="TSX101_STORAGE_NOTE">Lưu trên máy này (không có máy chủ lưu view).</p>
+            <p class="hint"><span data-i18n="TSX101_STORAGE_KEY">Khoá lưu trên máy: finora.tsx.views</span></p>
+            <div class="notice">
+                ⚠ <span data-i18n="TSX101_ERROR_FORMAT">Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định.</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+                    <span data-i18n="TSX101_SAVED">Đã lưu lựa chọn trên máy này</span>
+                    <span class="mock-notice" data-i18n="TSX101_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+                </p>
+        <div class="z-action__actions">
+            <button class="btn btn--ghost" type="button" data-i18n="TSX101_ACTION_RESET">Đặt lại</button>
+            <button class="btn btn--outline" type="button" data-i18n="TSX101_ACTION_CANCEL">Hủy</button>
+            <button class="btn btn--primary" type="button" data-i18n="TSX101_ACTION_SAVE">Lưu</button>
         </div>
-    </div>
+    </footer>
 
-    <div class="wire-block">
-        <div class="wire-block__label" data-i18n="TSX101_7">Wire — SPEC 4</div>
-        <div class="wire-block__content" data-i18n="TSX101_8">-- Mac dinh workspace
-            --------------------------------------------------------------
-            - Grain mac dinh | Horizon lui | Mode mo | Metric yeu thich (multi) -
-            -- Preset packs (JSON editor hoac grid) -------------------------------------------|
-            -
-            <mark>Luu</mark> <mark>Huy</mark> <mark>Khoi phuc mac dinh</mark>
-            -
-            ------------------------------------------------------------------------------------</div>
-    </div>
-
-    <div class="form-section">
-        <h2 class="form-section__title" data-i18n="TSX101_9">Cau hinh mac dinh</h2>
-        <div class="form-grid">
-            <div class="form-group">
-                <label class="form-label" for="select-grain" data-i18n="TSX101_10">Grain mac dinh</label>
-                <select class="form-select" id="select-grain">
-                    <option value="Q" data-i18n="TSX101_11">Quy</option>
-                    <option value="M">Thang</option>
-                    <option value="Y">Nam</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="select-horizon" data-i18n="TSX101_12">Horizon</label>
-                <select class="form-select" id="select-horizon">
-                    <option value="backward" data-i18n="TSX101_13">Lui</option>
-                    <option value="forward">Tien</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label class="form-label for="select-mode" data-i18n="TSX101_14">Mode</label>
-                <select class="form-select" id="select-mode">
-                    <option value="RANGE" data-i18n="TSX101_15">RANGE</option>
-                    <option value="TTM">TTM</option>
-                    <option value="FWD">FWD</option>
-                </select>
-            </div>
-            <div class="form-group form-group--span2">
-                <label class="form-label" data-i18n="TSX101_16">Metric yeu thich</label>
-                <div class="preset-packs">
-                    <span class="preset-pack active">#30 ROE</span>
-                    <span class="preset-pack active">#17 DSO</span>
-                    <span class="preset-pack active">#25 Gross Margin</span>
-                    <span class="preset-pack">#18 Net Margin</span>
-                    <span class="preset-pack">#45 Current Ratio</span>
-                    <span class="preset-pack">#50 Quick Ratio</span>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="select-preset" data-i18n="TSX101_17">Preset mac dinh</label>
-                <select class="form-select" id="select-preset">
-                    <option value="5Y" data-i18n="TSX101_18">5Y</option>
-                    <option value="8Q">8Q</option>
-                    <option value="24M">24M</option>
-                </select>
-            </div>
-        </div>
-    </div>
-
-    <div class="form-section">
-        <h2 class="form-section__title" data-i18n="TSX101_19">Preset Packs</h2>
-        <div class="form-hint" data-i18n="TSX101_20">Chon cac preset goi metric cho nhanh</div>
-        <div class="preset-packs" style="margin-top: 16px;">
-            <span class="preset-pack" data-pack="profit">Pack Sinh loi</span>
-            <span class="preset-pack" data-pack="liquidity">Pack Thanh khoan</span>
-            <span class="preset-pack" data-pack="leverage">Pack Don bay</span>
-            <span class="preset-pack" data-pack="growth">Pack Tang truong</span>
-        </div>
-    </div>
-
-    <div class="action-bar">
-        <button class="btn btn--outline" id="btn-reset" type="button" data-i18n="TSX101_21">Khoi phuc mac dinh</button>
-        <button class="btn btn--outline" id="btn-cancel" type="button" data-i18n="TSX101_22">Huy</button>
-        <button class="btn btn--primary" id="btn-save" type="button" data-i18n="TSX101_23">Luu</button>
-    </div>
+    <!-- Toast (tự ẩn sau 3s) -->
+    <div class="toast" role="status" data-i18n="TSX101_SAVED">Đã lưu lựa chọn trên máy này</div>
 </div>
-
-<script>
-// ====================================================================
-// TSX-101 — Screen Controller
-// 5-Layer Architecture
-// ====================================================================
-
-var i18nData = {
-    vi: {
-        "TSX101_1": "TSX-101 — Bo metric yeu thich & dai ky mac dinh",
-        "TSX101_2": "TSX-101",
-        "TSX101_3": "Bo metric yeu thich & dai ky mac dinh",
-        "TSX101_4": "Draft",
-        "TSX101_5": "Xuat Excel",
-        "TSX101_6": "Lam moi",
-        "TSX101_7": "Wire — SPEC 4",
-        "TSX101_8": "-- Mac dinh workspace\n--------------------------------------------------------------\n- Grain mac dinh | Horizon lui | Mode mo | Metric yeu thich (multi) -\n-- Preset packs (JSON editor hoac grid) -------------------------------------------\n-\nLuu Huy Khoi phuc mac dinh\n-\n------------------------------------------------------------------------------------",
-        "TSX101_9": "Cau hinh mac dinh",
-        "TSX101_10": "Grain mac dinh",
-        "TSX101_11": "Quy",
-        "TSX101_12": "Horizon",
-        "TSX101_13": "Lui",
-        "TSX101_14": "Mode",
-        "TSX101_15": "RANGE",
-        "TSX101_16": "Metric yeu thich",
-        "TSX101_17": "Preset mac dinh",
-        "TSX101_18": "5Y",
-        "TSX101_19": "Preset Packs",
-        "TSX101_20": "Chon cac preset goi metric cho nhanh",
-        "TSX101_21": "Khoi phuc mac dinh",
-        "TSX101_22": "Huy",
-        "TSX101_23": "Luu",
-        "TSX101_ARIA_APP": "Man hinh TSX-101 — Cau hinh workspace"
-    },
-    en: {
-        "TSX101_1": "TSX-101 — Favorite metrics & default period range",
-        "TSX101_2": "TSX-101",
-        "TSX101_3": "Favorite metrics & default period range",
-        "TSX101_4": "Draft",
-        "TSX101_5": "Export Excel",
-        "TSX101_6": "Refresh",
-        "TSX101_7": "Wire — SPEC 4",
-        "TSX101_8": "-- Default workspace\n-- Grain | Horizon back | Mode open | Favorite metrics (multi) -\n-- Preset packs ---\nSave Cancel Restore defaults",
-        "TSX101_9": "Default Configuration",
-        "TSX101_10": "Default Grain",
-        "TSX101_11": "Quarter",
-        "TSX101_12": "Horizon",
-        "TSX101_13": "Backward",
-        "TSX101_14": "Mode",
-        "TSX101_15": "RANGE",
-        "TSX101_16": "Favorite Metrics",
-        "TSX101_17": "Default Preset",
-        "TSX101_18": "5Y",
-        "TSX101_19": "Preset Packs",
-        "TSX101_20": "Select metric packs for quick access",
-        "TSX101_21": "Restore defaults",
-        "TSX101_22": "Cancel",
-        "TSX101_23": "Save",
-        "TSX101_ARIA_APP": "TSX-101 screen — Workspace settings"
-    }
-};
-
-var currentLang = 'vi';
-
-function i18nGetText(key) {
-    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
-}
-
-function i18nApplyAll() {
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        el.textContent = i18nGetText(key);
-    });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n-aria');
-        el.setAttribute('aria-label', i18nGetText(key));
-    });
-}
-
-var DialogService = {
-    showToast: function(message) { alert(message); }
-};
-
-var ScreenController = {
-    state: 'INITIAL',
-    init: function() {
-        i18nApplyAll();
-        this._bindEvents();
-    },
-    _bindEvents: function() {
-        var self = this;
-        document.getElementById('btn-save').addEventListener('click', function() {
-            DialogService.showToast('Luu cau hinh...');
-        });
-        document.getElementById('btn-cancel').addEventListener('click', function() {
-            DialogService.showToast('Huy thay doi...');
-        });
-        document.getElementById('btn-reset').addEventListener('click', function() {
-            DialogService.showToast('Khoi phuc mac dinh...');
-        });
-        document.getElementById('btn-export').addEventListener('click', function() {
-            DialogService.showToast('Dang xuat Excel...');
-        });
-        document.querySelectorAll('.preset-pack').forEach(function(pack) {
-            pack.addEventListener('click', function() {
-                this.classList.toggle('active');
-            });
-        });
-    }
-};
-
-document.addEventListener('DOMContentLoaded', function() {
-    ScreenController.init();
-});
-</script>
 </body>
 </html>

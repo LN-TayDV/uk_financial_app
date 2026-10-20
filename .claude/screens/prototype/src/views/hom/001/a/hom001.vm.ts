@@ -417,11 +417,11 @@ export interface ShortcutItem {
 }
 
 export const shortcuts = ref<ShortcutItem[]>([
-    {id: 'cf001', icon: '💰', labelKey: 'HOM001_75', targetScreen: '/view/cf/001/a'},
-    {id: 'cf002', icon: '📈', labelKey: 'HOM001_112', targetScreen: '/view/cf/002/a'},
-    {id: 'cfo001', icon: '🔍', labelKey: 'HOM001_72', targetScreen: '/view/cfo/001/a'},
-    {id: 'cfo002', icon: '📊', labelKey: 'HOM001_115', targetScreen: '/view/cfo/002/a'},
+    {id: 'cas001', icon: '💰', labelKey: 'HOM001_75', targetScreen: '/view/cas/001/a'},
+    {id: 'apa001', icon: '📈', labelKey: 'HOM001_76', targetScreen: '/view/apa/001/a'},
+    {id: 'cfn001', icon: '🔍', labelKey: 'HOM001_72', targetScreen: '/view/cfn/001/a'},
     {id: 'tsx001', icon: '📊', labelKey: 'HOM001_73', targetScreen: '/view/tsx/001/a'},
+    {id: 'tsx002', icon: '📊', labelKey: 'HOM001_73', targetScreen: '/view/tsx/001/a'},
     {id: 'frm001', icon: 'ƒ', labelKey: 'HOM001_74', targetScreen: '/view/frm/001/a'},
     {id: 'dat001', icon: '📁', labelKey: 'HOM001_77', targetScreen: '/view/dat/001/a'},
     {id: 'gov001', icon: '⚙', labelKey: 'HOM001_78', targetScreen: '/view/gov/001/a'}

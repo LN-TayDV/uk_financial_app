@@ -1,418 +1,265 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
- * TSX-002.b — Heatmap Variance Tab
- * ViewModel — Logic & State
+ * TSX002B ViewModel — Biến động theo kỳ (Period-over-period variance)
  *
- * SPEC:   .claude/screens/TSX/002/b/SPEC.md
- * DOMAIN: .claude/screens/TSX/002/b/domain/design.md
- *   - Bounded Context: TSX (Time Series) — Subdomain Variance Analysis
- *   - BC-5 (Performance KPIs Δ%) + BC-3 (Time Spine)
- *   - Use cases: loadVarianceMatrix · applyThreshold · refreshColors · drilldownCell · calculateVarianceColor · computeVariance
- *   - ALGO: ALGO-TSX-002b-001 (load) · ALGO-TSX-002b-002 (variance) · ALGO-TSX-002b-003 (color) · ALGO-TSX-002b-004 (threshold)
- * ENTITY: VarianceMatrix AR (VarianceVO/VarianceColorVO/ThresholdVO) — domain §4/§5
+ * Capability: T2 (chuỗi chỉ tiêu) — **derived**, không có endpoint riêng.
+ * Contract:   `POST /api/v1/insight/dupont|roic|zscore` (giống TSX-002a)
+ * Parent:     TSX-002a (màn con — có nút quay lại).
  *
- * Pattern: Variance matrix tab (client-side heatmap overlay)
- * Zone: Z-CMD + Z-WORK + Z-FB
- * State: INITIAL → LOADING → LOADED → VARIANCE_FILTERED → DRILLDOWN → ERROR
+ * ⚠ BR-TSX-006 — `Δ% kỳ t = (v_t − v_{t−1}) / |v_{t−1}|`.
+ *   Mẫu số = 0 hoặc thiếu dữ liệu → `null` → hiển thị "—".
+ *   **Không** coi kỳ thiếu pack là 0 (sẽ sinh Δ% sai).
+ *
+ * Bằng chứng: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §5 (BR-TSX-006)
+ * Thiết kế:   `.claude/screens/TSX/TSX_SCREEN_SYSTEM_DESIGN.md` §7.5
  */
 
 import {computed, ref} from 'vue'
-import {currentLang} from '@/composables/useLanguage'
+import {
+    comparePeriodIds,
+    getDupontRange,
+    getInsightPeriods,
+    getPeriodSpine,
+    getRoicRange,
+    getZScoreRange,
+    isTsxApiMock,
+} from '@/services/tsxApi'
+import type {DupontPoint, InsightPeriodStatus, PeriodSpine, RoicPoint, ZScorePoint} from '@/services/tsxFixtures'
+import {buildTsxMetricRows, applyRangeFromQuery, deltaPctBetween, type TsxMetricRow} from '@/views/tsx/tsxSeries'
 
-// ============================================================
-// LAYER 1: I18N — vi.json keys (15 keys, pattern TSX002B_{N})
-// ============================================================
+// ============ Types ============
+
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'
+
+export interface VarianceCell {
+    /** Δ% so với kỳ trước trong chuỗi — `null` khi không tính được. */
+    deltaPct: number | null
+    missing: boolean
+}
+
+export interface VarianceRow {
+    code: string
+    label: string
+    unit: string
+    scale: number
+    cells: VarianceCell[]
+}
+
+export interface VarianceHighlight {
+    code: string
+    label: string
+    periodId: string
+    deltaPct: number
+    unit: string
+}
+
+// ============ i18n ============
+
 export const i18n = {
     vi: {
-        'TSX002B_1': 'Phân tích Biến động',
-        'TSX002B_2': 'Ngưỡng biến động',
-        'TSX002B_3': 'Bảng màu',
-        'TSX002B_4': 'Bảng biến động',
-        'TSX002B_5': 'Drill-down ô',
-        'TSX002B_6': 'Làm mới',
-        'TSX002B_7': 'Áp dụng',
-        'TSX002B_8': 'Xem chi tiết',
-        'TSX002B_9': 'Tùy chỉnh ngưỡng',
-        'TSX002B_10': 'Không có dữ liệu biến động',
-        'TSX002B_11': 'Đang tải...',
-        'TSX002B_12': 'Đã xảy ra lỗi',
-        'TSX002B_13': 'So với kỳ trước',
-        'TSX002B_14': 'Tăng',
-        'TSX002B_15': 'Giảm'
+        TSX002B_TITLE: 'Biến động theo kỳ',
+        TSX002B_SUBTITLE: 'Mức thay đổi % của từng chỉ tiêu so với kỳ liền trước',
+        TSX002B_BACK: 'Quay lại Ma trận chỉ tiêu',
+        TSX002B_LOADING: 'Đang tải biến động…',
+        TSX002B_ERROR: 'Không tải được dữ liệu biến động',
+        TSX002B_RETRY: 'Thử lại',
+        TSX002B_FILTER_FROM: 'Từ kỳ',
+        TSX002B_FILTER_TO: 'Đến kỳ',
+        TSX002B_SECTION_VARIANCE: 'Bảng biến động',
+        TSX002B_SECTION_HIGHLIGHT: 'Biến động nổi bật',
+        TSX002B_HIGHLIGHT_EMPTY: 'Chưa đủ dữ liệu để tính biến động nổi bật.',
+        TSX002B_HIGHLIGHT_RANK: 'Hạng',
+        TSX002B_HIGHLIGHT_METRIC: 'Chỉ tiêu',
+        TSX002B_HIGHLIGHT_PERIOD: 'Kỳ',
+        TSX002B_HIGHLIGHT_DELTA: 'Biến động',
+        TSX002B_METHOD: 'Công thức: Δ% kỳ t = (v_t − v_{t−1}) ÷ |v_{t−1}|. Mẫu số bằng 0 hoặc thiếu dữ liệu thì không tính.',
+        TSX002B_MISSING: 'Kỳ thiếu pack dữ liệu',
+        TSX002B_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
+        TSX002B_NO_VALUE: '—',
+        TSX002B_EMPTY: 'Chưa có kỳ nào trong dải đã chọn',
+        TSX002B_ACTION_HINT: 'Nguồn: /api/v1/insight/dupont · roic · zscore (biến động tính tại UI)',
     },
     en: {
-        'TSX002B_1': 'Variance Analysis',
-        'TSX002B_2': 'Variance Threshold',
-        'TSX002B_3': 'Color Scheme',
-        'TSX002B_4': 'Variance Table',
-        'TSX002B_5': 'Cell Drill-down',
-        'TSX002B_6': 'Refresh',
-        'TSX002B_7': 'Apply',
-        'TSX002B_8': 'View Detail',
-        'TSX002B_9': 'Customize Threshold',
-        'TSX002B_10': 'No variance data',
-        'TSX002B_11': 'Loading...',
-        'TSX002B_12': 'An error occurred',
-        'TSX002B_13': 'vs. Previous Period',
-        'TSX002B_14': 'Increase',
-        'TSX002B_15': 'Decrease'
-    }
-}
-
-export function t(key: string): string {
-    const langData = i18n[currentLang.value]
-    return langData?.[key as keyof typeof langData] || key
-}
-
-export function setLang(_lang: 'vi' | 'en') {
-}
-
-// ============================================================
-// LAYER 2: DOMAIN TYPES
-// ============================================================
-
-export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'VARIANCE_FILTERED' | 'DRILLDOWN' | 'ERROR'
-export type ColorScheme = 'default' | 'red-green' | 'blue-orange' | 'monochrome'
-
-/** VarianceVO — per domain §4 */
-export interface VarianceVO {
-    currentValue: number
-    priorValue: number
-    absoluteChange: number
-    percentageChange: number
-    isPositive: boolean
-    isNegative: boolean
-    isZero: boolean
-    isNull: boolean
-}
-
-/** VarianceColorVO — per domain §4 */
-export interface VarianceColorVO {
-    hexColor: string
-    colorCategory: 'positive' | 'negative' | 'neutral' | 'stale' | 'na'
-    intensity: number
-    thresholdHit: boolean
-}
-
-/** ThresholdVO — per domain §4 */
-export interface ThresholdVO {
-    lowerBound: number
-    upperBound: number
-    middleRange: number
-    defaultLower: number
-    defaultUpper: number
-}
-
-/** VarianceMatrix — per domain §5 */
-export interface VarianceMatrix {
-    id: string
-    periods: string[]
-    metrics: { id: string, label: string }[]
-    varianceCells: VarianceVO[][]
-    colorScheme: ColorScheme
-    thresholdPct: ThresholdVO
-    colorCache: VarianceColorVO[][]
-    status: ScreenState
-    loadedAt: string
-}
-
-// ============================================================
-// LAYER 3: DOMAIN SERVICE — UC-TSX-002b
-// ============================================================
-
-const DEFAULT_THRESHOLD: ThresholdVO = {
-    lowerBound: -5,
-    upperBound: 5,
-    middleRange: 2,
-    defaultLower: -5,
-    defaultUpper: 5
-}
-
-const PALETTES = {
-    'default': {
-        pos: ['#d1fae5', '#6ee7b7', '#34d399', '#10b981', '#059669'],
-        neg: ['#fee2e2', '#fca5a5', '#f87171', '#ef4444', '#dc2626'],
-        neutral: '#f3f4f6',
-        na: '#e5e7eb'
+        TSX002B_TITLE: 'Period-over-period variance',
+        TSX002B_SUBTITLE: 'Percentage change of every metric against the immediately preceding period',
+        TSX002B_BACK: 'Back to metric matrix',
+        TSX002B_LOADING: 'Loading variance…',
+        TSX002B_ERROR: 'Could not load the variance data',
+        TSX002B_RETRY: 'Retry',
+        TSX002B_FILTER_FROM: 'From period',
+        TSX002B_FILTER_TO: 'To period',
+        TSX002B_SECTION_VARIANCE: 'Variance table',
+        TSX002B_SECTION_HIGHLIGHT: 'Notable variance',
+        TSX002B_HIGHLIGHT_EMPTY: 'Not enough data yet to rank the notable variance.',
+        TSX002B_HIGHLIGHT_RANK: 'Rank',
+        TSX002B_HIGHLIGHT_METRIC: 'Metric',
+        TSX002B_HIGHLIGHT_PERIOD: 'Period',
+        TSX002B_HIGHLIGHT_DELTA: 'Variance',
+        TSX002B_METHOD: 'Formula: Δ% at period t = (v_t − v_{t−1}) ÷ |v_{t−1}|. A zero or missing denominator yields no value.',
+        TSX002B_MISSING: 'Period has no data pack',
+        TSX002B_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
+        TSX002B_NO_VALUE: '—',
+        TSX002B_EMPTY: 'No period in the selected range',
+        TSX002B_ACTION_HINT: 'Source: /api/v1/insight/dupont · roic · zscore (variance computed in the UI)',
     },
-    'red-green': {
-        pos: ['#fef3c7', '#fde68a', '#fcd34d', '#fbbf24', '#d97706'],
-        neg: ['#fee2e2', '#fca5a5', '#f87171', '#ef4444', '#dc2626'],
-        neutral: '#f3f4f6',
-        na: '#e5e7eb'
-    },
-    'blue-orange': {
-        pos: ['#dbeafe', '#93c5fd', '#3b82f6', '#1d4ed8', '#1e3a8a'],
-        neg: ['#ffedd5', '#fed7aa', '#fb923c', '#ea580c', '#9a3412'],
-        neutral: '#f3f4f6',
-        na: '#e5e7eb'
-    },
-    'monochrome': {
-        pos: ['#f3f4f6', '#d1d5db', '#9ca3af', '#6b7280', '#374151'],
-        neg: ['#f3f4f6', '#d1d5db', '#9ca3af', '#6b7280', '#374151'],
-        neutral: '#f3f4f6',
-        na: '#e5e7eb'
-    }
 } as const
 
-export class VarianceMatrixService {
+export type I18nKey = keyof typeof i18n.vi
 
-    /**
-     * loadVarianceMatrix — client-side from parent TSX-002/a values
-     */
-    static loadMatrix(_matrixId: string, periods: string[], metrics: {
-        id: string,
-        label: string
-    }[], values: number[][]): VarianceMatrix {
-        const varianceCells: VarianceVO[][] = []
-        for (let m = 0; m < metrics.length; m++) {
-            const row: VarianceVO[] = []
-            for (let p = 0; p < periods.length; p++) {
-                if (p === 0) {
-                    row.push({
-                        currentValue: values[m][p] || 0,
-                        priorValue: 0,
-                        absoluteChange: 0,
-                        percentageChange: 0,
-                        isPositive: false,
-                        isNegative: false,
-                        isZero: true,
-                        isNull: true
-                    })
-                    continue
-                }
-                const current = values[m][p] || 0
-                const prior = values[m][p - 1] || 0
-                row.push(this.computeVariance(current, prior))
-            }
-            varianceCells.push(row)
-        }
-        const colorCache = this.calculateColors(varianceCells, DEFAULT_THRESHOLD, 'default')
-        return {
-            id: _matrixId,
-            periods,
-            metrics,
-            varianceCells,
-            colorScheme: 'default',
-            thresholdPct: DEFAULT_THRESHOLD,
-            colorCache,
-            status: 'LOADED',
-            loadedAt: new Date().toISOString()
-        }
-    }
-
-    /**
-     * computeVariance — BR-TSX-002b-01
-     */
-    static computeVariance(currentValue: number, priorValue: number): VarianceVO {
-        if (priorValue === 0) {
-            return {
-                currentValue,
-                priorValue,
-                absoluteChange: currentValue,
-                percentageChange: 0,
-                isPositive: currentValue > 0,
-                isNegative: currentValue < 0,
-                isZero: currentValue === 0,
-                isNull: true
-            }
-        }
-        const percentageChange = ((currentValue / priorValue) - 1) * 100
-        const absoluteChange = currentValue - priorValue
-        return {
-            currentValue,
-            priorValue,
-            absoluteChange,
-            percentageChange: Math.round(percentageChange * 100) / 100,
-            isPositive: percentageChange > 0,
-            isNegative: percentageChange < 0,
-            isZero: percentageChange === 0,
-            isNull: false
-        }
-    }
-
-    /**
-     * calculateVarianceColor — ALGO-TSX-002b-003
-     */
-    static calculateColor(variance: VarianceVO, threshold: ThresholdVO, colorScheme: ColorScheme): VarianceColorVO {
-        if (variance.isNull) return {
-            hexColor: PALETTES[colorScheme].na,
-            colorCategory: 'na',
-            intensity: 0,
-            thresholdHit: false
-        }
-        if (variance.isZero) return {
-            hexColor: PALETTES[colorScheme].neutral,
-            colorCategory: 'neutral',
-            intensity: 0,
-            thresholdHit: false
-        }
-        const isPos = variance.isPositive
-        const isOverThreshold = isPos ? variance.percentageChange > threshold.upperBound : -variance.percentageChange > -threshold.lowerBound
-        const ratio = Math.min(Math.abs(variance.percentageChange) / Math.abs(isPos ? threshold.upperBound : threshold.lowerBound), 1)
-        const intensity = Math.max(1, Math.min(5, Math.round(ratio * 5)))
-        const palette = isPos ? PALETTES[colorScheme].pos : PALETTES[colorScheme].neg
-        const hexColor = isOverThreshold ? palette[Math.min(intensity - 1, 4)] : palette[0]
-        return {hexColor, colorCategory: isPos ? 'positive' : 'negative', intensity, thresholdHit: isOverThreshold}
-    }
-
-    static calculateColors(cells: VarianceVO[][], threshold: ThresholdVO, scheme: ColorScheme): VarianceColorVO[][] {
-        return cells.map(row => row.map(c => this.calculateColor(c, threshold, scheme)))
-    }
-
-    /**
-     * applyThreshold — ALGO-TSX-002b-004 (recolor only, BR-TSX-002b-13)
-     */
-    static applyThreshold(matrix: VarianceMatrix, newThresholdPct: number): VarianceMatrix {
-        const newThreshold: ThresholdVO = {
-            lowerBound: -Math.abs(newThresholdPct),
-            upperBound: Math.abs(newThresholdPct),
-            middleRange: Math.abs(newThresholdPct) * 0.4,
-            defaultLower: -5, defaultUpper: 5
-        }
-        const colorCache = this.calculateColors(matrix.varianceCells, newThreshold, matrix.colorScheme)
-        return {...matrix, thresholdPct: newThreshold, colorCache, status: 'VARIANCE_FILTERED'}
-    }
-
-    /**
-     * refreshColors
-     */
-    static refreshColors(matrix: VarianceMatrix): VarianceMatrix {
-        const colorCache = this.calculateColors(matrix.varianceCells, matrix.thresholdPct, matrix.colorScheme)
-        return {...matrix, colorCache, status: 'LOADED'}
-    }
+export function t(key: I18nKey): string {
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
-// ============================================================
-// LAYER 4: STATE
-// ============================================================
+// ============ State ============
 
-const screenState = ref<ScreenState>('INITIAL')
-const matrix = ref<VarianceMatrix | null>(null)
-const errorMessage = ref('')
-const drilldownCell = ref<{
-    metricId: string,
-    periodLabel: string,
-    variance: VarianceVO,
-    color: VarianceColorVO
-} | null>(null)
-const thresholdInput = ref(5)
-const colorSchemeInput = ref<ColorScheme>('default')
+export const screenState = ref<ScreenState>('INITIAL')
 
-// ============================================================
-// LAYER 5: COMPUTED
-// ============================================================
+/** GAP-TSX-06 — nhãn "dữ liệu mô phỏng" chỉ hiện khi API đang chạy ở chế độ mock. */
+export const isMock = computed((): boolean => isTsxApiMock())
+export const loadError = ref<string | null>(null)
 
-const colorSchemeOptions: ColorScheme[] = ['default', 'red-green', 'blue-orange', 'monochrome']
+export const periods = ref<InsightPeriodStatus[]>([])
+export const dupontPoints = ref<DupontPoint[]>([])
+export const roicPoints = ref<RoicPoint[]>([])
+export const zscorePoints = ref<ZScorePoint[]>([])
+export const spine = ref<PeriodSpine | null>(null)
 
-const legendBands = computed(() => {
-    if (!matrix.value) return []
-    const t = Math.abs(matrix.value.thresholdPct.upperBound)
-    return [
-        {label: `>+${t}%`, color: PALETTES[matrix.value.colorScheme].pos[4]},
-        {label: `+${(t * 0.6).toFixed(1)}~${t}%`, color: PALETTES[matrix.value.colorScheme].pos[2]},
-        {label: `+${(t * 0.2).toFixed(1)}~${(t * 0.6).toFixed(1)}%`, color: PALETTES[matrix.value.colorScheme].pos[0]},
-        {label: '0%', color: PALETTES[matrix.value.colorScheme].neutral},
-        {label: `-${(t * 0.2).toFixed(1)}~${(t * 0.6).toFixed(1)}%`, color: PALETTES[matrix.value.colorScheme].neg[0]},
-        {label: `-${(t * 0.6).toFixed(1)}~${t}%`, color: PALETTES[matrix.value.colorScheme].neg[2]},
-        {label: `<-${t}%`, color: PALETTES[matrix.value.colorScheme].neg[4]}
-    ]
+export const fromPeriod = ref('')
+export const toPeriod = ref('')
+
+// ============ Computed ============
+
+export const isLoading = computed((): boolean => screenState.value === 'LOADING')
+export const isError = computed((): boolean => screenState.value === 'ERROR')
+
+export const getStateLabel = computed((): string => {
+    if (screenState.value === 'LOADING') return t('TSX002B_LOADING')
+    if (screenState.value === 'ERROR') return loadError.value || t('TSX002B_ERROR')
+    return ''
 })
 
-// ============================================================
-// LAYER 6: ACTIONS
-// ============================================================
+export const availablePeriods = computed<string[]>(() => {
+    const ids = new Set<string>(spine.value?.availablePeriods ?? [])
+    for (const p of periods.value) ids.add(p.periodId)
+    return [...ids].sort(comparePeriodIds)
+})
 
-async function loadData() {
-    screenState.value = 'LOADING'
-    errorMessage.value = ''
-    try {
-        const periods = ['21Q1', '21Q2', '21Q3', '21Q4', '22Q1', '22Q2', '22Q3', '22Q4', '23Q1', '23Q2', '23Q3', '23Q4', '24Q1', '24Q2', '24Q3', '24Q4', '25Q1', '25Q2', '25Q3', '25Q4', '26Q1', '26Q2']
-        const metrics = [
-            {id: 'roe', label: 'ROE'},
-            {id: 'dso', label: 'DSO'},
-            {id: 'npm', label: 'NPM'},
-            {id: 'bv', label: 'Biên LN ròng'},
-            {id: 'at', label: 'Vòng quay TS'}
-        ]
-        const values = metrics.map(() => periods.map(() => 0.1 + Math.random() * 0.3))
-        const result = VarianceMatrixService.loadMatrix('vm-001', periods, metrics, values)
-        matrix.value = result
-        screenState.value = 'LOADED'
-    } catch (_e) {
-        screenState.value = 'ERROR'
-        errorMessage.value = t('TSX002B_12')
+export const visiblePeriods = computed<InsightPeriodStatus[]>(() =>
+    periods.value
+        .filter(p => (fromPeriod.value ? comparePeriodIds(p.periodId, fromPeriod.value) >= 0 : true))
+        .filter(p => (toPeriod.value ? comparePeriodIds(p.periodId, toPeriod.value) <= 0 : true))
+        .filter(p => p.readiness !== 'Trống')
+        .sort((a, b) => comparePeriodIds(a.periodId, b.periodId)),
+)
+
+export const orderedPeriodIds = computed<string[]>(() => visiblePeriods.value.map(p => p.periodId))
+
+export const isEmpty = computed(
+    (): boolean => screenState.value === 'LOADED' && visiblePeriods.value.length === 0,
+)
+
+const ROW_LABELS: Record<string, string> = {
+    '#30.1': 'Biên lợi nhuận ròng',
+    '#30.2': 'Vòng quay tài sản',
+    '#30.3': 'Đòn bẩy tài chính',
+    '#30': 'ROE',
+    '#234': 'ROIC',
+    '#233': 'Spread ROIC−WACC',
+    '#141': 'EVA',
+    '#257': 'Altman Z″',
+}
+
+export const metricRows = computed<TsxMetricRow[]>(() =>
+    buildTsxMetricRows({
+        periodIds: orderedPeriodIds.value,
+        dupont: dupontPoints.value,
+        roic: roicPoints.value,
+        zscore: zscorePoints.value,
+        labels: ROW_LABELS,
+    }),
+)
+
+export const varianceRows = computed<VarianceRow[]>(() =>
+    metricRows.value.map(row => {
+        const cells: VarianceCell[] = row.values.map((value, index) => {
+            if (value === null) return {deltaPct: null, missing: true}
+            const previous = index > 0 ? row.values[index - 1] : null
+            return {deltaPct: deltaPctBetween(value, previous), missing: false}
+        })
+        return {code: row.code, label: row.label, unit: row.unit, scale: row.scale, cells}
+    }),
+)
+
+/** 3 biến động lớn nhất theo trị tuyệt đối. */
+export const highlights = computed<VarianceHighlight[]>(() => {
+    const items: VarianceHighlight[] = []
+    for (const row of varianceRows.value) {
+        row.cells.forEach((cell, index) => {
+            if (cell.deltaPct === null) return
+            items.push({
+                code: row.code,
+                label: row.label,
+                periodId: orderedPeriodIds.value[index] ?? '',
+                deltaPct: cell.deltaPct,
+                unit: row.unit,
+            })
+        })
     }
-}
+    return items
+        .sort((a, b) => Math.abs(b.deltaPct) - Math.abs(a.deltaPct))
+        .slice(0, 3)
+})
 
-function applyThreshold() {
-    if (!matrix.value) return
-    const result = VarianceMatrixService.applyThreshold(matrix.value, thresholdInput.value)
-    matrix.value = result
-}
+// ============ Formatting ============
 
-function setColorScheme(scheme: ColorScheme) {
-    if (!matrix.value) return
-    colorSchemeInput.value = scheme
-    const updated = {...matrix.value, colorScheme: scheme}
-    matrix.value = VarianceMatrixService.refreshColors(updated)
-}
-
-function refreshColors() {
-    if (!matrix.value) return
-    matrix.value = VarianceMatrixService.refreshColors(matrix.value)
-}
-
-function drilldown(metricId: string, periodIdx: number) {
-    if (!matrix.value) return
-    const mIdx = matrix.value.metrics.findIndex(m => m.id === metricId)
-    if (mIdx === -1) return
-    const variance = matrix.value.varianceCells[mIdx]?.[periodIdx]
-    const color = matrix.value.colorCache[mIdx]?.[periodIdx]
-    if (!variance || !color) return
-    drilldownCell.value = {
-        metricId, periodLabel: matrix.value.periods[periodIdx], variance, color
-    }
-    screenState.value = 'DRILLDOWN'
-}
-
-function closeDrilldown() {
-    drilldownCell.value = null
-    screenState.value = 'LOADED'
-}
-
-function retry() {
-    loadData()
-}
-
-function formatPct(value: number): string {
+export function fmtDelta(value: number | null): string {
+    if (value === null || !Number.isFinite(value)) return t('TSX002B_NO_VALUE')
     const sign = value > 0 ? '+' : ''
-    return sign + value.toFixed(2) + '%'
+    return `${sign}${value.toFixed(2)}%`
 }
 
-function formatValue(value: number): string {
-    return new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 2}).format(value)
+export function deltaClass(value: number | null): string {
+    if (value === null || !Number.isFinite(value)) return 'is-flat'
+    if (value > 0) return 'is-up'
+    if (value < 0) return 'is-down'
+    return 'is-flat'
 }
 
-// ============================================================
-// EXPORTS
-// ============================================================
+// ============ Actions ============
 
-export {
-    screenState,
-    matrix,
-    errorMessage,
-    drilldownCell,
-    thresholdInput,
-    colorSchemeInput,
-    colorSchemeOptions,
-    legendBands,
-    loadData,
-    applyThreshold,
-    setColorScheme,
-    refreshColors,
-    drilldown,
-    closeDrilldown,
-    retry,
-    formatPct,
-    formatValue
+export async function loadData(): Promise<void> {
+    screenState.value = 'LOADING'
+    loadError.value = null
+
+    try {
+        const [spineRes, periodRes, dupontRes, roicRes, zscoreRes] = await Promise.all([
+            getPeriodSpine(),
+            getInsightPeriods(),
+            getDupontRange({}),
+            getRoicRange({}),
+            getZScoreRange({}),
+        ])
+
+        spine.value = spineRes
+        periods.value = periodRes
+        dupontPoints.value = dupontRes
+        roicPoints.value = roicRes
+        zscorePoints.value = zscoreRes
+
+        const available = availablePeriods.value
+        // Deep-link: màn cha TSX-002a truyền `?from=&to=` — ưu tiên giá trị trong URL.
+        const range = applyRangeFromQuery(available)
+        fromPeriod.value = range.from
+        toPeriod.value = range.to
+
+        screenState.value = 'LOADED'
+    } catch {
+        loadError.value = t('TSX002B_ERROR')
+        screenState.value = 'ERROR'
+    }
+}
+
+export async function onRetry(): Promise<void> {
+    await loadData()
 }

@@ -3,756 +3,425 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="TSX001A_1">TSX-001 — Workspace Đa kỳ</title>
+    <title data-i18n="TSX001A_TITLE">TSX-001a — Workspace đa kỳ</title>
+    <!-- @screen TSX-001a | @pattern R-fin-L-12 Dashboard/Matrix | @density D2 | @anchor workspace | @domain TSX — Time Series Analytics | @api POST /api/v1/insight/{periods,dupont,roic,zscore,explain} + POST /api/v1/formulas/catalog + GET /api/v1/sys/period -->
     <style>
         /*
-         * TSX-001a — Workspace Đa kỳ (bảng × chart)
-         * Screen Type: S2 — Multi-period Workspace
-         * Pattern: R-tsx-WS-01 (Time Series Workspace)
-         * Density: D2
-         * Anchor: dataTable (primary)
+         * TSX-001a — Workspace đa kỳ
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-12 Dashboard/Matrix | Density: D2 | Anchor: workspace
          *
-         * Domain trace:
-         *   ALGO-TSX001-001: getTaxSummary -> kpiTomTatStrip (kpiLatest/kpiQoQ/kpiYoY/kpiCagr)
-         *   ALGO-TSX001-002: getMatrix -> workspaceMatrix (metricRowLabel x periodColHeader)
-         *   ALGO-TSX001-003: exportMatrix -> exportBtn
+         * Domain trace (xem ../domain/design.md §6.1 — 26 screen items):
+         *   ALGO-TSX001-001: loadWorkspace  → kpiTiles · chartSeries · metricTable · catalogList
+         *   ALGO-TSX001-002: filterRange    → fromFilter · toFilter · certifiedOnlyFilter · kpiCertBadge
+         *   ALGO-TSX001-003: getExplainCard → explainSection · explainStubBadge
          *
-         * §6.1 Screen Item Traceability: 29 items
+         * ⚠ Không có endpoint /api/v1/tsx — màn tiêu thụ 3 pack insight/* + formulas/catalog + sys/period.
          */
         :root {
-            --uk-app-primary:        #2563eb;
-            --uk-app-primary-hover:  #1d4ed8;
-            --uk-app-success:        #16a34a;
-            --uk-app-success-bg:     #dcfce7;
-            --uk-app-danger:         #dc2626;
-            --uk-app-danger-bg:      #fee2e2;
-            --uk-app-warning:        #d97706;
-            --uk-app-warning-bg:     #fef3c7;
-            --uk-app-info:           #3b82f6;
-            --uk-app-info-bg:        #dbeafe;
-            --uk-app-canvas:         #f8fafc;
-            --uk-app-surface:        #ffffff;
-            --uk-app-surface-sunken: #f8fafc;
-            --uk-app-border:         #e2e8f0;
-            --uk-app-border-hover:   #cbd5e1;
-            --uk-app-text:          #1e293b;
-            --uk-app-text-muted:    #64748b;
-            --uk-app-text-lv3:      #94a3b8;
-            --uk-app-radius-lg:     10px;
-            --uk-app-radius-sm:     6px;
-            --uk-app-shadow-sm:     0 1px 3px rgba(0,0,0,0.1);
-            --uk-app-gap-xs:         8px;
-            --uk-app-gap-sm:         12px;
-            --uk-app-gap:            15px;
-            --uk-app-gap-lg:         24px;
-            --uk-app-action-height:  36px;
-            --uk-app-card-pad:       16px;
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-success-bg: #dcfce7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-bg: #fee2e2;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-info-bg: #dbeafe;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', system-ui, sans-serif;
             background: var(--uk-app-canvas);
             color: var(--uk-app-text);
             font-size: 14px;
-            line-height: 1.5;
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: var(--uk-app-gap-lg);
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--uk-app-gap);
-            flex-wrap: wrap;
-            gap: var(--uk-app-gap-sm);
-        }
-
-        .header__title { font-size: 24px; font-weight: 700; }
-
-        .header__controls {
-            display: flex;
-            gap: var(--uk-app-gap-sm);
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .header__actions {
-            display: flex;
-            gap: var(--uk-app-gap-xs);
-        }
-
-        .kpi-strip {
-            display: flex;
-            gap: var(--uk-app-gap-sm);
-            margin-bottom: var(--uk-app-gap);
-            align-items: stretch;
-        }
-
-        .kpi-box {
-            background: var(--uk-app-surface);
-            border-radius: var(--uk-app-radius-lg);
-            padding: 12px 20px;
-            box-shadow: var(--uk-app-shadow-sm);
-            flex: 1;
-            text-align: center;
-        }
-
-        .kpi-box__label {
-            font-size: 11px;
-            color: var(--uk-app-text-muted);
-            text-transform: uppercase;
-        }
-
-        .kpi-box__value { font-size: 18px; font-weight: 700; }
-        .kpi-box__value--up { color: var(--uk-app-success); }
-        .kpi-box__value--down { color: var(--uk-app-danger); }
-
-        .kpi-explain-btn { align-self: center; }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--uk-app-gap-lg);
-            margin-bottom: var(--uk-app-gap);
-        }
-
-        .card {
-            background: var(--uk-app-surface);
-            border-radius: var(--uk-app-radius-lg);
-            box-shadow: var(--uk-app-shadow-sm);
-            overflow: hidden;
-        }
-
-        .card__header {
-            padding: var(--uk-app-card-pad);
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
             border-bottom: 1px solid var(--uk-app-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
+        .z-cmd__right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .z-cmd__filters { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+        .z-cmd__actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-        .card__title { font-size: 15px; font-weight: 600; }
-
-        .card__body { padding: 0; }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
+        .field { display: flex; flex-direction: column; gap: 2px; }
+        .field__label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .4px; color: var(--uk-app-text-muted);
         }
-
-        .data-table th, .data-table td {
-            text-align: right;
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--uk-app-border);
-            font-size: 13px;
+        .select {
+            padding: 6px 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 12px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text); min-width: 118px;
         }
-
-        .data-table th {
-            text-align: center;
-            background: var(--uk-app-surface-sunken);
-            color: var(--uk-app-text-muted);
-            font-weight: 500;
-        }
-
-        .data-table th:first-child { text-align: left; }
-        .data-table td:first-child { text-align: left; font-weight: 500; }
-        .data-table tr:last-child td { border-bottom: none; }
-        .data-table .metric-row { background: #f0f9ff; font-weight: 600; }
-        .data-table .delta-positive { color: var(--uk-app-success); }
-        .data-table .delta-negative { color: var(--uk-app-danger); }
-
-        .chart-placeholder {
-            height: 250px;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--uk-app-text-muted);
-            border-radius: var(--uk-app-radius-sm);
-            margin: var(--uk-app-card-pad);
-        }
-
-        .chart-brush-hint {
-            font-size: 12px;
-            color: var(--uk-app-text-lv3);
-            padding: 0 var(--uk-app-card-pad) var(--uk-app-card-pad);
-            margin-top: calc(-1 * var(--uk-app-card-pad) + 4px);
-        }
-
-        .radio-group { display: flex; gap: var(--uk-app-gap-sm); }
-
-        .radio-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        .input, .select {
-            padding: 8px 12px;
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 14px;
-            background: var(--uk-app-surface);
-            color: var(--uk-app-text);
-        }
+        .checkbox { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--uk-app-text-muted); }
 
         .btn {
-            height: var(--uk-app-action-height);
-            padding: 0 16px;
-            border-radius: var(--uk-app-radius-sm);
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            font-size: 14px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
+            transition: background .15s ease;
         }
-
-        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
         .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
-        .btn--sm { padding: 4px 8px; font-size: 12px; height: auto; }
+        .btn--outline:hover { background: var(--uk-app-canvas); }
+        .btn--ghost { background: transparent; color: var(--uk-app-primary); height: 28px; padding: 0 8px; font-size: 12px; }
+        .btn--ghost:hover { background: #eff6ff; }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
 
-        .metric-tag {
-            display: inline-block;
-            background: var(--uk-app-surface-sunken);
-            color: var(--uk-app-text-muted);
-            border: 1px solid var(--uk-app-border);
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            margin-right: 4px;
-            cursor: pointer;
+        /* ===== Z-WORK ===== */
+        .z-work { padding: 24px; max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .section { display: flex; flex-direction: column; gap: 12px; }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
         }
-        .metric-tag--selected {
-            background: var(--uk-app-success-bg);
-            color: var(--uk-app-success);
-            border-color: var(--uk-app-success);
+        .section__title { font-size: 15px; font-weight: 600; }
+        .subsection__title { font-size: 13px; font-weight: 600; color: var(--uk-app-text-muted); margin-top: 8px; }
+
+        /* ===== KPI ===== */
+        .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .kpi {
+            display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 14px; box-shadow: var(--uk-app-shadow);
+        }
+        .kpi__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+        .kpi__label { font-size: 12px; font-weight: 600; color: var(--uk-app-text-muted); }
+        .kpi__value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .kpi__delta { font-size: 12px; font-variant-numeric: tabular-nums; }
+        .kpi__delta.is-up { color: var(--uk-app-success); }
+        .kpi__delta.is-down { color: var(--uk-app-danger); }
+        .kpi__delta.is-flat { color: var(--uk-app-text-muted); }
+        .kpi__zone { font-size: 11px; color: var(--uk-app-warning); }
+
+        .badge {
+            display: inline-flex; align-items: center; height: 20px; padding: 0 8px;
+            border-radius: 999px; font-size: 11px; font-weight: 600;
+            background: #e2e8f0; color: var(--uk-app-text-muted);
+        }
+        .badge--ok { background: var(--uk-app-success-bg); color: #15803d; }
+        .badge--warn { background: var(--uk-app-warning-bg); color: #92400e; }
+
+        /* ===== Chart ===== */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .chart { width: 100%; height: 220px; }
+        .chart__axis { stroke: var(--uk-app-border); stroke-width: 1; }
+        .chart__line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+        .legend { list-style: none; display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+        .legend li { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--uk-app-text-muted); }
+        .legend__swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+        /* ===== Explain card ===== */
+        .explain__decision { font-weight: 600; margin-bottom: 8px; }
+        .explain__formula { font-size: 12px; color: var(--uk-app-text-muted); margin-bottom: 8px; }
+        .explain__label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--uk-app-text-muted); }
+        .explain__note { font-size: 12px; color: var(--uk-app-text-muted); margin-top: 8px; }
+        .deflist { display: flex; flex-direction: column; gap: 4px; }
+        .deflist__row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed var(--uk-app-border); }
+        .deflist__row dt { color: var(--uk-app-text-muted); }
+        .deflist__row dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+        /* ===== Table ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
+        }
+        thead th:first-child, tbody th { text-align: left; }
+        tbody th { font-weight: 500; white-space: normal; }
+        td.is-missing { color: var(--uk-app-text-muted); }
+        .metric-code { font-size: 11px; color: var(--uk-app-text-muted); display: inline-block; min-width: 48px; }
+        .metric-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+        .metric-list li { display: flex; gap: 8px; align-items: baseline; font-size: 12px; }
+        .muted { color: var(--uk-app-text-muted); font-size: 13px; }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
+        }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+.mock-notice { color: var(--uk-app-warning); font-style: italic; }
+
+        /* ===== A11y ===== */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
         }
 
-        .table-status {
-            padding: 8px 12px;
-            font-size: 12px;
-            color: var(--uk-app-text-muted);
-            display: none;
-        }
-        .table-status.visible { display: block; }
-
-        .state-error { padding: 40px 20px; text-align: center; }
-        .state-error__message { font-size: 14px; margin-bottom: 12px; color: var(--uk-app-danger); }
-        .state-empty { padding: 40px 20px; text-align: center; }
-        .state-empty__message { font-size: 14px; margin-bottom: 12px; color: var(--uk-app-text-muted); }
-
-        .skeleton {
-            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-            background-size: 200% 100%;
-            animation: skeleton-shimmer 1.5s infinite;
-            border-radius: 4px;
-            height: 16px;
-        }
-        @keyframes skeleton-shimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
-        @media (max-width: 1024px) {
+        @media (max-width: 1199px) {
             .grid-2 { grid-template-columns: 1fr; }
-            .kpi-strip { flex-wrap: wrap; }
+            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 767px) {
+            .kpi-row { grid-template-columns: 1fr; }
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .z-cmd__right { align-items: flex-start; }
+            .z-work { padding: 16px; }
         }
     </style>
 </head>
 <body>
-<div class="container" id="app" role="main" data-i18n-aria="TSX001A_46">
-    <div class="header" role="banner">
-        <h1 class="header__title" data-i18n="TSX001A_2">Workspace Đa kỳ</h1>
-        <div class="header__controls">
-            <div class="radio-group">
-                <label class="radio-item"><input name="grain" type="radio" data-i18n-aria="TSX001A_48"> <span data-i18n="TSX001A_3">Tháng</span></label>
-                <label class="radio-item"><input name="grain" type="radio" checked data-i18n-aria="TSX001A_49"> <span data-i18n="TSX001A_4">Quý</span></label>
-                <label class="radio-item"><input name="grain" type="radio" data-i18n-aria="TSX001A_50"> <span data-i18n="TSX001A_5">Năm</span></label>
+<div class="container" id="app" role="main">
+
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title" data-i18n="TSX001A_TITLE">Workspace đa kỳ</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX001A_SUBTITLE">Chuỗi chỉ tiêu theo kỳ: DuPont · ROIC · Spread · EVA · Altman Z</p>
+        </div>
+
+        <div class="z-cmd__right">
+            <div class="z-cmd__filters">
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001A_FILTER_FROM">Từ kỳ</span>
+                    <select class="select" id="from-period">
+                        <option>2024-Q4</option>
+                        <option selected>2025-Q1</option>
+                        <option>2025-Q2</option>
+                        <option>2025-Q3</option>
+                        <option>2025-Q4</option>
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001A_FILTER_TO">Đến kỳ</span>
+                    <select class="select" id="to-period">
+                        <option>2024-Q4</option>
+                        <option>2025-Q1</option>
+                        <option>2025-Q2</option>
+                        <option>2025-Q3</option>
+                        <option selected>2025-Q4</option>
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                    </select>
+                </label>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="certified-only">
+                    <span data-i18n="TSX001A_FILTER_CERTIFIED_ONLY">Chỉ hiện kỳ đã chứng thực</span>
+                </label>
             </div>
-            <input class="input" style="width: 110px;" type="text" id="from-period" value="2023-Q1" data-i18n-aria="TSX001A_6">
-            <span style="color: var(--uk-app-text-muted);">→</span>
-            <input class="input" style="width: 110px;" type="text" id="to-period" value="2026-Q2" data-i18n-aria="TSX001A_7">
-            <select class="select" id="analysis-mode" data-i18n-aria="TSX001A_8">
-                <option value="RANGE" data-i18n="TSX001A_9">Dải</option>
-                <option value="YTD" data-i18n="TSX001A_10">YTD</option>
-                <option value="QTD" data-i18n="TSX001A_11">QTD</option>
-                <option value="CAGR" data-i18n="TSX001A_12">CAGR</option>
-            </select>
-        </div>
-        <div class="header__actions">
-            <button class="btn btn--outline" id="btn-add" type="button" data-i18n="TSX001A_13">+ Thêm series</button>
-            <button class="btn btn--outline" id="btn-save-view" type="button" data-i18n="TSX001A_14">Lưu view</button>
-            <button class="btn btn--outline" id="btn-send-cfo" type="button" data-i18n="TSX001A_15">Gửi sang phân tích CFO</button>
-            <button class="btn btn--primary" id="btn-export" type="button" data-i18n="TSX001A_16">Xuất Excel</button>
-        </div>
-    </div>
 
-    <div class="header" style="margin-bottom: 12px;">
-        <div style="display: flex; gap: var(--uk-app-gap-xs); align-items: center; flex-wrap: wrap;">
-            <span style="font-size: 14px; color: var(--uk-app-text-muted);" data-i18n="TSX001A_17">Chỉ tiêu:</span>
-            <span class="metric-tag metric-tag--selected" data-metric="#30">#30 ROE</span>
-            <span class="metric-tag metric-tag--selected" data-metric="#17">#17 DSO</span>
-            <span class="metric-tag" data-metric="#25">#25 Gross Margin</span>
-            <select class="select" style="width: 150px;" id="scenario" data-i18n-aria="TSX001A_18">
-                <option value="ACTUAL" data-i18n="TSX001A_19">Thực tế</option>
-                <option value="BUDGET" data-i18n="TSX001A_20">Ngân sách</option>
-                <option value="FORECAST" data-i18n="TSX001A_21">Dự báo</option>
-            </select>
-            <label style="display: flex; align-items: center; gap: 4px; font-size: 14px;">
-                <input checked type="checkbox" id="certified-only"> <span data-i18n="TSX001A_22">Chỉ kỳ đã chứng thực</span>
-            </label>
-        </div>
-    </div>
-
-    <div class="kpi-strip" role="region" data-i18n-aria="TSX001A_47">
-        <div class="kpi-box">
-            <div class="kpi-box__label" data-i18n="TSX001A_23">Kỳ cuối</div>
-            <div class="kpi-box__value" id="kpi-latest">12.5%</div>
-        </div>
-        <div class="kpi-box">
-            <div class="kpi-box__label" data-i18n="TSX001A_24">Biến động quý (QoQ)</div>
-            <div class="kpi-box__value kpi-box__value--up" id="kpi-qoq">+0.5%</div>
-        </div>
-        <div class="kpi-box">
-            <div class="kpi-box__label" data-i18n="TSX001A_25">Biến động năm (YoY)</div>
-            <div class="kpi-box__value kpi-box__value--up" id="kpi-yoy">+2.1%</div>
-        </div>
-        <div class="kpi-box">
-            <div class="kpi-box__label" data-i18n="TSX001A_26">Tăng trưởng kép (CAGR)</div>
-            <div class="kpi-box__value" id="kpi-cagr">8.3%</div>
-        </div>
-        <button class="btn btn--outline kpi-explain-btn" id="btn-kpi-explain" type="button" data-i18n="TSX001A_27">Mở giải thích KPI</button>
-    </div>
-
-    <div class="grid-2">
-        <div class="card">
-            <div class="card__header">
-                <h2 class="card__title" data-i18n="TSX001A_28">Bảng dữ liệu</h2>
+            <div class="z-cmd__actions">
+                <button class="btn btn--outline" type="button" data-i18n="TSX001A_ACTION_MATRIX">Ma trận chỉ tiêu</button>
+                <button class="btn btn--outline" type="button" data-i18n="TSX001A_ACTION_COMPARE">So sánh kỳ</button>
+                <button class="btn btn--primary" type="button" data-i18n="TSX001A_ACTION_EXPORT">Xuất dữ liệu</button>
             </div>
-            <div class="table-status" id="table-status"></div>
-            <table class="data-table" id="data-table" role="grid">
-                <thead>
-                    <tr>
-                        <th data-i18n="TSX001A_29">Chỉ tiêu</th>
-                        <th>2023</th>
-                        <th>2024</th>
-                        <th>2025</th>
-                        <th>2026</th>
-                    </tr>
-                </thead>
-                <tbody id="table-body">
-                </tbody>
-            </table>
+        </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+
+        <!-- KPI row -->
+        <section class="section" aria-labelledby="kpi-heading">
+            <h2 class="section__title" id="kpi-heading" data-i18n="TSX001A_SECTION_KPI">Chỉ số chính</h2>
+
+            <div class="kpi-row">
+                <article class="kpi">
+                    <header class="kpi__head">
+                        <span class="kpi__label" data-i18n="TSX001A_KPI_ROE">ROE</span>
+                        <span class="badge badge--warn" data-i18n="TSX001A_CERT_DRAFT">Bản nháp</span>
+                    </header>
+                    <p class="kpi__value">9.29%</p>
+                    <p class="kpi__delta is-up">+2.84%</p>
+                    <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_OPEN">Xem thẻ giải thích</button>
+                </article>
+
+                <article class="kpi">
+                    <header class="kpi__head">
+                        <span class="kpi__label" data-i18n="TSX001A_KPI_ROIC">ROIC</span>
+                        <span class="badge badge--warn" data-i18n="TSX001A_CERT_DRAFT">Bản nháp</span>
+                    </header>
+                    <p class="kpi__value">4.84%</p>
+                    <p class="kpi__delta is-up">+0.20%</p>
+                    <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_OPEN">Xem thẻ giải thích</button>
+                </article>
+
+                <article class="kpi">
+                    <header class="kpi__head">
+                        <span class="kpi__label" data-i18n="TSX001A_KPI_SPREAD">Spread ROIC−WACC</span>
+                        <span class="badge badge--warn" data-i18n="TSX001A_CERT_DRAFT">Bản nháp</span>
+                    </header>
+                    <p class="kpi__value">−6.31%</p>
+                    <p class="kpi__delta is-down">+0.03%</p>
+                    <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_OPEN">Xem thẻ giải thích</button>
+                </article>
+
+                <article class="kpi">
+                    <header class="kpi__head">
+                        <span class="kpi__label" data-i18n="TSX001A_KPI_ZSCORE">Altman Z″</span>
+                        <span class="badge badge--warn" data-i18n="TSX001A_CERT_DRAFT">Bản nháp</span>
+                    </header>
+                    <p class="kpi__value">2.42</p>
+                    <p class="kpi__delta is-down">−0.03</p>
+                    <p class="kpi__zone">Cảnh báo</p>
+                    <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_OPEN">Xem thẻ giải thích</button>
+                </article>
+            </div>
+        </section>
+
+        <div class="grid-2">
+            <!-- Chart -->
+            <section class="section card" aria-labelledby="chart-heading">
+                <h2 class="section__title" id="chart-heading" data-i18n="TSX001A_SECTION_CHART">Diễn biến theo kỳ</h2>
+
+                <svg class="chart" viewBox="0 0 640 220" role="img" aria-label="Diễn biến theo kỳ">
+                    <title>Diễn biến theo kỳ</title>
+                    <line class="chart__axis" x1="28" y1="192" x2="612" y2="192"></line>
+                    <!-- ROE (%) — đứt đường ở kỳ thiếu pack (2026-Q1) -->
+                    <polyline class="chart__line" stroke="#2f6feb" points="28,150 137,138 246,132 355,126 464,120 573,114"></polyline>
+                    <!-- ROIC (%) -->
+                    <polyline class="chart__line" stroke="#1f9d55" points="28,178 137,177 246,176 355,175 464,175 573,170"></polyline>
+                    <!-- WACC (%) — hằng số -->
+                    <polyline class="chart__line" stroke="#d97706" points="28,160 137,160 246,160 355,160 464,160 573,160"></polyline>
+                </svg>
+
+                <ul class="legend">
+                    <li><span class="legend__swatch" style="background:#2f6feb"></span><span data-i18n="TSX001A_CHART_ROE">ROE (%)</span></li>
+                    <li><span class="legend__swatch" style="background:#1f9d55"></span><span data-i18n="TSX001A_CHART_ROIC">ROIC (%)</span></li>
+                    <li><span class="legend__swatch" style="background:#d97706"></span><span data-i18n="TSX001A_CHART_WACC">WACC (%)</span></li>
+                </ul>
+            </section>
+
+            <!-- Explain card -->
+            <section class="section card" aria-labelledby="explain-heading">
+                <h2 class="section__title" id="explain-heading" data-i18n="TSX001A_SECTION_EXPLAIN">Thẻ giải thích chỉ tiêu</h2>
+
+                <p class="explain__decision">Lợi nhuận trên vốn chủ — kỳ 2025-Q4</p>
+                <p class="explain__formula">
+                    <span class="explain__label" data-i18n="TSX001A_EXPLAIN_FORMULA">Công thức</span>
+                    ROE = Biên LN ròng × Vòng quay TS × Đòn bẩy
+                </p>
+
+                <h3 class="subsection__title" data-i18n="TSX001A_EXPLAIN_INPUTS">Đầu vào</h3>
+                <dl class="deflist">
+                    <div class="deflist__row"><dt>Doanh thu</dt><dd>180.000.000.000</dd></div>
+                    <div class="deflist__row"><dt>LN sau thuế</dt><dd>40.700.000.000</dd></div>
+                    <div class="deflist__row"><dt>Tổng tài sản</dt><dd>500.000.000.000</dd></div>
+                    <div class="deflist__row"><dt>Vốn CSH</dt><dd>220.000.000.000</dd></div>
+                    <div class="deflist__row"><dt>ROE</dt><dd>0.185</dd></div>
+                </dl>
+
+                <p class="explain__note">
+                    <span class="explain__label" data-i18n="TSX001A_EXPLAIN_NOTE">Ghi chú</span>
+                    Lineage: BCTC → pack Dupont → #30.
+                </p>
+
+                <p><span class="badge badge--warn" data-i18n="TSX001A_EXPLAIN_STUB">Số liệu mô phỏng theo contract backend</span></p>
+                <button class="btn btn--ghost" type="button" data-i18n="TSX001A_EXPLAIN_CLOSE">Đóng thẻ giải thích</button>
+            </section>
         </div>
 
-        <div class="card">
-            <div class="card__header">
-                <h2 class="card__title" data-i18n="TSX001A_30">Xu hướng chỉ tiêu theo thời gian</h2>
-                <div style="display: flex; gap: var(--uk-app-gap-xs);">
-                    <button class="btn btn--outline btn--sm btn--active" data-chart-type="line" data-i18n="TSX001A_31">Đường</button>
-                    <button class="btn btn--outline btn--sm" data-chart-type="area" data-i18n="TSX001A_32">Vùng</button>
-                </div>
+        <!-- Metric table -->
+        <section class="section card" aria-labelledby="table-heading">
+            <h2 class="section__title" id="table-heading" data-i18n="TSX001A_SECTION_TABLE">Bảng chỉ tiêu theo kỳ</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only">Bảng chỉ tiêu theo kỳ</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-i18n="TSX001A_CATALOG_ACTIVE">Chỉ tiêu khả dụng</th>
+                            <th scope="col">2024-Q4</th>
+                            <th scope="col">2025-Q1</th>
+                            <th scope="col">2025-Q2</th>
+                            <th scope="col">2025-Q3</th>
+                            <th scope="col">2025-Q4</th>
+                            <th scope="col">2026-Q1</th>
+                            <th scope="col">2026-Q2</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.1</span>Biên lợi nhuận ròng</th>
+                            <td>10.00%</td><td>10.67%</td><td>10.89%</td><td>10.91%</td><td>11.14%</td>
+                            <td class="is-missing" title="Kỳ thiếu pack dữ liệu">—</td><td>22.61%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.2</span>Vòng quay tài sản</th>
+                            <td>0.32×</td><td>0.33×</td><td>0.34×</td><td>0.35×</td><td>0.36×</td>
+                            <td class="is-missing" title="Kỳ thiếu pack dữ liệu">—</td><td>0.36×</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.3</span>Đòn bẩy tài chính</th>
+                            <td>2.38×</td><td>2.37×</td><td>2.36×</td><td>2.35×</td><td>2.31×</td>
+                            <td class="is-missing" title="Kỳ thiếu pack dữ liệu">—</td><td>2.27×</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30</span>ROE</th>
+                            <td>7.57%</td><td>8.42%</td><td>8.82%</td><td>9.00%</td><td>9.29%</td>
+                            <td class="is-missing" title="Kỳ thiếu pack dữ liệu">—</td><td>18.50%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#234</span>ROIC</th>
+                            <td>4.35%</td><td>4.64%</td><td>4.73%</td><td>4.81%</td><td>4.84%</td>
+                            <td>4.61%</td><td>14.27%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#233</span>Spread ROIC−WACC</th>
+                            <td>−6.80%</td><td>−6.51%</td><td>−6.42%</td><td>−6.34%</td><td>−6.31%</td>
+                            <td>−6.54%</td><td>3.12%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#141</span>EVA</th>
+                            <td>−27,54 tỷ</td><td>−26,96 tỷ</td><td>−27,19 tỷ</td><td>−27,41 tỷ</td><td>−28,15 tỷ</td>
+                            <td>−29,46 tỷ</td><td>4,28 tỷ</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#257</span>Altman Z″</th>
+                            <td>2.55</td><td>2.54</td><td>2.49</td><td>2.45</td><td>2.42</td>
+                            <td>2.41</td><td>2.33</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="chart-placeholder" role="img" data-i18n-aria="TSX001A_51" data-i18n="TSX001A_34">[Biểu đồ đường đa series]</div>
-            <div class="chart-brush-hint" data-i18n="TSX001A_33">Kéo trên biểu đồ để lọc bảng</div>
-        </div>
-    </div>
+
+            <h3 class="subsection__title" data-i18n="TSX001A_CATALOG_ACTIVE">Chỉ tiêu khả dụng</h3>
+            <ul class="metric-list">
+                <li><span class="metric-code">#30</span><span>ROE (DuPont)</span><span class="muted">BCTC &amp; Ross · P1</span></li>
+                <li><span class="metric-code">#234</span><span>ROIC</span><span class="muted">Vốn · P1</span></li>
+                <li><span class="metric-code">#233</span><span>Spread ROIC−WACC</span><span class="muted">Vốn · P1</span></li>
+                <li><span class="metric-code">#141</span><span>EVA</span><span class="muted">Vốn · P1</span></li>
+                <li><span class="metric-code">#1</span><span>NWC — Vốn lưu động ròng</span><span class="muted">Vốn lưu động · P1</span></li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+            <span data-i18n="TSX001A_ACTION_HINT">Nguồn: /api/v1/insight · /api/v1/formulas/catalog · /api/v1/sys/period</span>
+            <span class="mock-notice" data-i18n="TSX001A_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+        </p>
+        <button class="btn btn--outline" type="button" data-i18n="TSX001A_ACTION_FX">Quy đổi đa tiền tệ</button>
+    </footer>
 </div>
-
-<script>
-// ====================================================================
-// TSX-001a — Screen Controller
-// 5-Layer Architecture:
-//   1. I18N
-//   2. DomainDataSource
-//   3. DialogService
-//   4. MockService
-//   5. ComponentFactory
-//   -> ScreenController
-// ====================================================================
-
-// ============================================================
-// LAYER 1: I18N
-// ============================================================
-var i18nData = {
-    vi: {
-        "TSX001A_1": "TSX-001 — Workspace Đa kỳ",
-        "TSX001A_2": "Workspace Đa kỳ",
-        "TSX001A_3": "Tháng",
-        "TSX001A_4": "Quý",
-        "TSX001A_5": "Năm",
-        "TSX001A_6": "Từ kỳ",
-        "TSX001A_7": "Đến kỳ",
-        "TSX001A_8": "Chế độ",
-        "TSX001A_9": "Dải",
-        "TSX001A_10": "YTD",
-        "TSX001A_11": "QTD",
-        "TSX001A_12": "CAGR",
-        "TSX001A_13": "+ Thêm series",
-        "TSX001A_14": "Lưu view",
-        "TSX001A_15": "Gửi sang phân tích CFO",
-        "TSX001A_16": "Xuất Excel",
-        "TSX001A_17": "Chỉ tiêu:",
-        "TSX001A_18": "Kịch bản",
-        "TSX001A_19": "Thực tế",
-        "TSX001A_20": "Ngân sách",
-        "TSX001A_21": "Dự báo",
-        "TSX001A_22": "Chỉ kỳ đã chứng thực",
-        "TSX001A_23": "Kỳ cuối",
-        "TSX001A_24": "Biến động quý (QoQ)",
-        "TSX001A_25": "Biến động năm (YoY)",
-        "TSX001A_26": "Tăng trưởng kép (CAGR)",
-        "TSX001A_27": "Mở giải thích KPI",
-        "TSX001A_28": "Bảng dữ liệu",
-        "TSX001A_29": "Chỉ tiêu",
-        "TSX001A_30": "Xu hướng chỉ tiêu theo thời gian",
-        "TSX001A_31": "Đường",
-        "TSX001A_32": "Vùng",
-        "TSX001A_33": "Kéo trên biểu đồ để lọc bảng",
-        "TSX001A_34": "[Biểu đồ đường đa series]",
-        "TSX001A_35": "Đang tải...",
-        "TSX001A_36": "Đã xảy ra lỗi",
-        "TSX001A_37": "Không có dữ liệu",
-        "TSX001A_38": "Chọn ít nhất một chỉ tiêu.",
-        "TSX001A_39": "Không có dữ liệu trên dải — ",
-        "TSX001A_40": "Nạp lịch sử",
-        "TSX001A_41": "Thử lại",
-        "TSX001A_42": "Thêm series mới...",
-        "TSX001A_43": "Đang xuất Excel...",
-        "TSX001A_44": "Đã lưu view",
-        "TSX001A_45": "Đã gửi sang phân tích CFO",
-        "TSX001A_46": "Màn hình TSX-001 — Workspace Đa kỳ",
-        "TSX001A_47": "Tổng quan KPI",
-        "TSX001A_48": "Chọn tháng",
-        "TSX001A_49": "Chọn quý",
-        "TSX001A_50": "Chọn năm",
-        "TSX001A_51": "Biểu đồ"
-    },
-    en: {
-        "TSX001A_1": "TSX-001 — Multi-period Workspace",
-        "TSX001A_2": "Multi-period Workspace",
-        "TSX001A_3": "Month",
-        "TSX001A_4": "Quarter",
-        "TSX001A_5": "Year",
-        "TSX001A_6": "From period",
-        "TSX001A_7": "To period",
-        "TSX001A_8": "Mode",
-        "TSX001A_9": "Range",
-        "TSX001A_10": "YTD",
-        "TSX001A_11": "QTD",
-        "TSX001A_12": "CAGR",
-        "TSX001A_13": "+ Add series",
-        "TSX001A_14": "Save view",
-        "TSX001A_15": "Send to CFO analysis",
-        "TSX001A_16": "Export Excel",
-        "TSX001A_17": "Metric:",
-        "TSX001A_18": "Scenario",
-        "TSX001A_19": "Actual",
-        "TSX001A_20": "Budget",
-        "TSX001A_21": "Forecast",
-        "TSX001A_22": "Certified periods only",
-        "TSX001A_23": "Latest",
-        "TSX001A_24": "Quarterly change (QoQ)",
-        "TSX001A_25": "Yearly change (YoY)",
-        "TSX001A_26": "Compound growth (CAGR)",
-        "TSX001A_27": "Open KPI explanation",
-        "TSX001A_28": "Data Table",
-        "TSX001A_29": "Metric",
-        "TSX001A_30": "Metric trend over time",
-        "TSX001A_31": "Line",
-        "TSX001A_32": "Area",
-        "TSX001A_33": "Drag on chart to filter table",
-        "TSX001A_34": "[Multi-series line chart]",
-        "TSX001A_35": "Loading...",
-        "TSX001A_36": "An error occurred",
-        "TSX001A_37": "No data",
-        "TSX001A_38": "Select at least one metric.",
-        "TSX001A_39": "No data on range — ",
-        "TSX001A_40": "Load history",
-        "TSX001A_41": "Retry",
-        "TSX001A_42": "Adding new series...",
-        "TSX001A_43": "Exporting Excel...",
-        "TSX001A_44": "View saved",
-        "TSX001A_45": "Sent to CFO analysis",
-        "TSX001A_46": "TSX-001 screen — Multi-period Workspace",
-        "TSX001A_47": "KPI Summary",
-        "TSX001A_48": "Select month",
-        "TSX001A_49": "Select quarter",
-        "TSX001A_50": "Select year",
-        "TSX001A_51": "Chart"
-    }
-};
-
-var currentLang = 'vi';
-
-function i18nGetText(key) {
-    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
-}
-
-function i18nApplyAll() {
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        el.textContent = i18nGetText(key);
-    });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n-aria');
-        el.setAttribute('aria-label', i18nGetText(key));
-    });
-}
-
-// ============================================================
-// LAYER 2: Domain Data Source
-// ============================================================
-var DomainDataSource = {
-    getMatrix: function(query) {
-        // Mock: metric x period matrix (grain=Q, 2023-Q1..2026-Q2 subset shown as yearly cols)
-        return [
-            { metric: '#30 ROE (%)', cells: ['10.2', '10.8', '11.5', '12.0'] },
-            { metric: '#17 DSO (ngày)', cells: ['20', '19', '18', '17'] }
-        ];
-    },
-    getKpiSummary: function(matrix) {
-        // ALGO-TSX001-001: latest = last cell; QoQ/YoY/CAGR deltas
-        var lastRow = matrix[matrix.length - 1];
-        var latest = parseFloat(lastRow.cells[lastRow.cells.length - 1]);
-        var prev = parseFloat(lastRow.cells[lastRow.cells.length - 2]);
-        var first = parseFloat(lastRow.cells[0]);
-        var qoq = latest - prev;
-        var yoy = latest - first;
-        var n = lastRow.cells.length - 1;
-        var cagr = first > 0 ? (Math.pow(latest / first, 1 / n) - 1) * 100 : 0;
-        return {
-            latest: latest.toFixed(1) + '%',
-            qoq: (qoq >= 0 ? '+' : '') + qoq.toFixed(1) + '%',
-            yoy: (yoy >= 0 ? '+' : '') + yoy.toFixed(1) + '%',
-            cagr: cagr.toFixed(1) + '%',
-            qoqUp: qoq >= 0,
-            yoyUp: yoy >= 0
-        };
-    }
-};
-
-// ============================================================
-// LAYER 3: Dialog Service
-// ============================================================
-var DialogService = {
-    showToast: function(messageKey) {
-        alert(i18nGetText(messageKey));
-    }
-};
-
-// ============================================================
-// LAYER 4: Mock Service
-// ============================================================
-var MockService = {
-    loadMatrix: function(query, callback) {
-        var self = this;
-        setTimeout(function() {
-            callback(DomainDataSource.getMatrix(query));
-        }, 500);
-    }
-};
-
-// ============================================================
-// LAYER 5: Component Factory
-// ============================================================
-var ComponentFactory = {
-    showLoading: function() {
-        var tbody = document.getElementById('table-body');
-        var status = document.getElementById('table-status');
-        status.textContent = i18nGetText('TSX001A_35');
-        status.classList.add('visible');
-        tbody.innerHTML = '';
-        for (var i = 0; i < 4; i++) {
-            var tr = document.createElement('tr');
-            tr.innerHTML = '<td><div class="skeleton" style="width:120px"></div></td>' +
-                '<td><div class="skeleton" style="width:50px"></div></td>' +
-                '<td><div class="skeleton" style="width:50px"></div></td>' +
-                '<td><div class="skeleton" style="width:50px"></div></td>' +
-                '<td><div class="skeleton" style="width:50px"></div></td>';
-            tbody.appendChild(tr);
-        }
-    },
-
-    showError: function() {
-        var tbody = document.getElementById('table-body');
-        var status = document.getElementById('table-status');
-        status.classList.remove('visible');
-        tbody.innerHTML = '<tr><td colspan="5"><div class="state-error"><div class="state-error__message">' + i18nGetText('TSX001A_36') + '</div><button class="btn btn--outline" onclick="ScreenController._loadData()">' + i18nGetText('TSX001A_41') + '</button></div></td></tr>';
-    },
-
-    showEmpty: function() {
-        var tbody = document.getElementById('table-body');
-        var status = document.getElementById('table-status');
-        status.classList.remove('visible');
-        tbody.innerHTML = '<tr><td colspan="5"><div class="state-empty"><div class="state-empty__message">' + i18nGetText('TSX001A_39') + '</div><button class="btn btn--outline" onclick="ScreenController._loadHistory()">' + i18nGetText('TSX001A_40') + '</button></div></td></tr>';
-    },
-
-    renderTable: function(matrix) {
-        var tbody = document.getElementById('table-body');
-        var status = document.getElementById('table-status');
-        status.classList.remove('visible');
-        tbody.innerHTML = '';
-        matrix.forEach(function(row, idx) {
-            // metric row label
-            var mtr = document.createElement('tr');
-            mtr.className = 'metric-row';
-            mtr.innerHTML = '<td colspan="5">' + row.metric + '</td>';
-            tbody.appendChild(mtr);
-            // value row
-            var tr = document.createElement('tr');
-            var html = '<td>' + (idx === 0 ? 'Q1' : 'Q2') + '</td>';
-            row.cells.forEach(function(cell) {
-                html += '<td>' + cell + '</td>';
-            });
-            tr.innerHTML = html;
-            tbody.appendChild(tr);
-        });
-    },
-
-    renderKpi: function(summary) {
-        document.getElementById('kpi-latest').textContent = summary.latest;
-        var qoqEl = document.getElementById('kpi-qoq');
-        qoqEl.textContent = summary.qoq;
-        qoqEl.className = 'kpi-box__value ' + (summary.qoqUp ? 'kpi-box__value--up' : 'kpi-box__value--down');
-        var yoyEl = document.getElementById('kpi-yoy');
-        yoyEl.textContent = summary.yoy;
-        yoyEl.className = 'kpi-box__value ' + (summary.yoyUp ? 'kpi-box__value--up' : 'kpi-box__value--down');
-        document.getElementById('kpi-cagr').textContent = summary.cagr;
-    }
-};
-
-// ============================================================
-// SCREEN CONTROLLER
-// ============================================================
-var ScreenController = {
-    state: 'INITIAL',
-    selectedMetrics: ['#30', '#17'],
-
-    init: function() {
-        i18nApplyAll();
-        this._bindEvents();
-        this._loadData();
-    },
-
-    _loadData: function() {
-        var self = this;
-        this.state = 'LOADING';
-        ComponentFactory.showLoading();
-
-        // Domain rule BR-TSX-001: at least one metric selected
-        if (this.selectedMetrics.length === 0) {
-            DialogService.showToast('TSX001A_38');
-            ComponentFactory.showEmpty();
-            this.state = 'EMPTY';
-            return;
-        }
-
-        var query = {
-            grain: this._getGrain(),
-            fromPeriodId: document.getElementById('from-period').value,
-            toPeriodId: document.getElementById('to-period').value,
-            certifiedOnly: document.getElementById('certified-only').checked,
-            scenario: document.getElementById('scenario').value,
-            metrics: this.selectedMetrics.slice()
-        };
-
-        MockService.loadMatrix(query, function(matrix) {
-            self.state = 'LOADED';
-            if (!matrix || matrix.length === 0) {
-                ComponentFactory.showEmpty();
-            } else {
-                ComponentFactory.renderTable(matrix);
-            }
-            ComponentFactory.renderKpi(DomainDataSource.getKpiSummary(matrix));
-        });
-    },
-
-    _loadHistory: function() {
-        // Wireframe stub: reload with history backfill
-        this._loadData();
-    },
-
-    _getGrain: function() {
-        var checked = document.querySelector('input[name="grain"]:checked');
-        return checked ? checked.nextElementSibling.textContent.trim() : 'Quý';
-    },
-
-    _bindEvents: function() {
-        var self = this;
-
-        document.getElementById('btn-add').addEventListener('click', function() {
-            DialogService.showToast('TSX001A_42');
-        });
-        document.getElementById('btn-save-view').addEventListener('click', function() {
-            DialogService.showToast('TSX001A_44');
-        });
-        document.getElementById('btn-send-cfo').addEventListener('click', function() {
-            DialogService.showToast('TSX001A_45');
-        });
-        document.getElementById('btn-export').addEventListener('click', function() {
-            DialogService.showToast('TSX001A_43');
-        });
-        document.getElementById('btn-kpi-explain').addEventListener('click', function() {
-            // Domain flow: openKpiExplain(kpiCode, periodId, scenario) -> UID-001
-            DialogService.showToast('TSX001A_27');
-        });
-
-        // Metric tag toggle (BR-TSX-001: max 8 metrics/series)
-        document.querySelectorAll('.metric-tag').forEach(function(tag) {
-            tag.addEventListener('click', function() {
-                var metricId = tag.getAttribute('data-metric');
-                var idx = self.selectedMetrics.indexOf(metricId);
-                if (idx >= 0) {
-                    self.selectedMetrics.splice(idx, 1);
-                    tag.classList.remove('metric-tag--selected');
-                } else {
-                    if (self.selectedMetrics.length >= 8) {
-                        return;
-                    }
-                    self.selectedMetrics.push(metricId);
-                    tag.classList.add('metric-tag--selected');
-                }
-                self._loadData();
-            });
-        });
-
-        // Filter controls -> reload
-        ['from-period', 'to-period', 'analysis-mode', 'scenario', 'certified-only'].forEach(function(id) {
-            var el = document.getElementById(id);
-            el.addEventListener('change', function() { self._loadData(); });
-            el.addEventListener('input', function() { self._loadData(); });
-        });
-        document.querySelectorAll('input[name="grain"]').forEach(function(radio) {
-            radio.addEventListener('change', function() { self._loadData(); });
-        });
-
-        // Chart type toggle
-        document.querySelectorAll('[data-chart-type]').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('[data-chart-type]').forEach(function(b) {
-                    b.classList.remove('btn--primary');
-                    b.classList.add('btn--outline');
-                });
-                btn.classList.remove('btn--outline');
-                btn.classList.add('btn--primary');
-            });
-        });
-    }
-};
-
-document.addEventListener('DOMContentLoaded', function() {
-    ScreenController.init();
-});
-</script>
 </body>
 </html>

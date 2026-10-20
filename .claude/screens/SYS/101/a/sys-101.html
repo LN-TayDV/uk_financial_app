@@ -3,499 +3,406 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SYS-101 — Doanh nghiệp &amp; BCTC</title>
-    <!-- @screen SYS-101 | @pattern PATTERN-005 master-detail-crud | @density D2 | @anchor form | @domain SYS-101 / Data Governance -->
+    <title>SYS-101 — Cấu hình doanh nghiệp</title>
+    <!-- @screen SYS-101 | @pattern R-fin-L-10 Param/Settings + Z-AUX status strip | @density D2 | @anchor form | @domain SYS — System Configuration | @api GET/PUT /api/v1/sys/enterprise -->
     <style>
         :root {
-            --uk-app-bg: #f8fafc;
-            --uk-app-surface: #ffffff;
-            --uk-app-border: #e2e8f0;
-            --uk-app-text: #1e293b;
-            --uk-app-text-secondary: #64748b;
             --uk-app-primary: #2563eb;
             --uk-app-primary-hover: #1d4ed8;
-            --uk-app-warning-bg: #fef3c7;
-            --uk-app-warning-border: #d97706;
-            --uk-app-warning-text: #92400e;
-            --uk-app-radius-lg: 10px;
-            --uk-app-radius-md: 6px;
-            --uk-app-gap: 15px;
-            --uk-app-gap-sm: 12px;
-            --uk-app-action-height: 36px;
-            --uk-app-section-gap: 15px;
+            --uk-app-success: #16a34a;
+            --uk-app-error: #dc2626;
+            --uk-app-bg: #f8fafc;
+            --uk-app-card-bg: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-light: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --uk-app-transition: 150ms ease;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', system-ui, sans-serif;
             background: var(--uk-app-bg);
             color: var(--uk-app-text);
+            font-size: 14px;
             min-height: 100vh;
-            font-size: 14px;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--uk-app-card-bg);
+            border-bottom: 1px solid var(--uk-app-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-light); margin-top: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work {
             padding: 24px;
-        }
-
-        .page-header {
-            margin-bottom: 20px;
-        }
-
-        .page-title {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--uk-app-text);
-            /* i18n: sys101.title */
-        }
-
-        .page-subtitle {
-            font-size: 14px;
-            color: var(--uk-app-text-secondary);
-            margin-top: 4px;
-            /* i18n: sys101.subtitle */
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
         .section {
-            background: var(--uk-app-surface);
+            background: var(--uk-app-card-bg);
+            border: 1px solid var(--uk-app-border);
             border-radius: var(--uk-app-radius-lg);
-            padding: 20px;
-            margin-bottom: var(--uk-app-section-gap);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            padding: 24px;
         }
 
         .section__title {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 600;
-            color: var(--uk-app-text);
-            margin-bottom: 16px;
-            padding-bottom: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
             border-bottom: 1px solid var(--uk-app-border);
         }
 
-        .form-grid {
+        /* ===== Z-AUX: status strip ===== */
+        .tiles {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
         }
 
-        .form-grid--2col {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-
-        .form-group {
+        .tile {
             display: flex;
             flex-direction: column;
-        }
-
-        .form-group--span2 { grid-column: span 2; }
-        .form-group--span3 { grid-column: span 3; }
-
-        .form-label {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--uk-app-text);
-            margin-bottom: 5px;
-        }
-
-        .form-label .required {
-            color: #dc2626;
-            margin-left: 2px;
-        }
-
-        .form-hint {
-            font-size: 12px;
-            color: var(--uk-app-text-secondary);
-            margin-top: 4px;
-        }
-
-        .form-input, .form-select {
-            width: 100%;
-            height: 36px;
-            padding: 0 12px;
+            gap: 4px;
+            align-items: flex-start;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: var(--uk-app-radius);
             border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-md);
-            font-size: 14px;
-            background: var(--uk-app-surface);
-            color: var(--uk-app-text);
+            background: var(--uk-app-card-bg);
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--uk-app-transition);
         }
 
-        .form-input:focus, .form-select:focus {
-            outline: none;
-            border-color: var(--uk-app-primary);
-            box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
-        }
+        .tile:hover { border-color: var(--uk-app-primary); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12); }
 
-        .form-input--error {
-            border-color: #dc2626;
-        }
-
-        .form-error {
+        .tile__label {
             font-size: 12px;
-            color: #dc2626;
-            margin-top: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--uk-app-text-light);
         }
 
-        .alert {
-            padding: 12px 16px;
-            border-radius: var(--uk-app-radius-md);
-            background: var(--uk-app-warning-bg);
-            border: 1px solid var(--uk-app-warning-border);
-            font-size: 13px;
-            color: var(--uk-app-warning-text);
-            margin-bottom: var(--uk-app-section-gap);
-            /* i18n: sys101.alert.ttChange */
+        .tile__value { font-size: 18px; font-weight: 700; }
+        .tile__detail { font-size: 12px; color: var(--uk-app-text-light); }
+        .tile__target { font-size: 10px; font-family: monospace; color: var(--uk-app-primary); margin-top: 2px; }
+
+        .tile--unavailable { opacity: 0.65; border-style: dashed; }
+
+        /* ===== Form ===== */
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field--span2 { grid-column: span 2; }
+        .label { font-size: 13px; font-weight: 500; color: var(--uk-app-text-light); }
+        .required { color: var(--uk-app-error); }
+
+        .input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--uk-app-text);
+            background: var(--uk-app-card-bg);
         }
 
-        .alert__icon { margin-right: 6px; }
+        .input:focus { outline: none; border-color: var(--uk-app-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .input:disabled { background: var(--uk-app-bg); cursor: not-allowed; }
+        .input--error { border-color: var(--uk-app-error); }
+        .form-error { margin: 0; font-size: 12px; color: var(--uk-app-error); }
+        .hint { margin: 0; font-size: 11px; color: var(--uk-app-text-light); }
 
-        .action-bar {
+        /* ===== Z-ACTION ===== */
+        .z-action {
             display: flex;
-            justify-content: flex-end;
-            gap: var(--uk-app-gap-sm);
-            padding-top: 16px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: var(--uk-app-card-bg);
             border-top: 1px solid var(--uk-app-border);
+            position: sticky;
+            bottom: 0;
+            flex-wrap: wrap;
+            gap: 16px;
         }
+
+        .action-hint { font-size: 13px; color: var(--uk-app-text-light); }
+
+        /* ===== Buttons ===== */
+        .actions { display: flex; align-items: center; gap: 12px; }
 
         .btn {
-            height: var(--uk-app-action-height);
-            padding: 0 20px;
-            border-radius: var(--uk-app-radius-md);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--uk-app-radius);
             font-weight: 500;
+            font-size: 14px;
+            font-family: inherit;
             cursor: pointer;
             border: none;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            transition: all var(--uk-app-transition);
+            white-space: nowrap;
         }
 
-        .btn--primary {
-            background: var(--uk-app-primary);
-            color: #fff;
-        }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-bg); border-color: var(--uk-app-text-light); }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .btn--primary:hover {
-            background: var(--uk-app-primary-hover);
-        }
-
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--uk-app-border);
-            color: var(--uk-app-text);
-        }
-
-        .btn--outline:hover {
-            background: var(--uk-app-bg);
-        }
-
-        /* Badge states */
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 12px;
+        /* ===== Z-AUX: toast + modal ===== */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            padding: 12px 20px;
+            border-radius: var(--uk-app-radius);
             font-weight: 500;
+            background: var(--uk-app-success);
+            color: #fff;
+            box-shadow: var(--uk-app-shadow-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
         }
 
-        .badge--info {
-            background: #eff6ff;
-            color: #1d4ed8;
+        .toast__sub { font-size: 12px; font-weight: 400; opacity: 0.9; }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 24px;
         }
+
+        .modal {
+            background: var(--uk-app-card-bg);
+            border-radius: var(--uk-app-radius-lg);
+            padding: 28px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: var(--uk-app-shadow-lg);
+        }
+
+        .modal__title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+        .modal__body { font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+        .modal__actions { display: flex; justify-content: flex-end; gap: 12px; }
 
         @media (max-width: 768px) {
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .actions { width: 100%; justify-content: flex-end; }
+            .z-work { padding: 16px; }
+            .section { padding: 16px; }
             .form-grid { grid-template-columns: 1fr; }
-            .form-grid--2col { grid-template-columns: 1fr; }
-            .form-group--span2 { grid-column: span 1; }
-            .form-group--span3 { grid-column: span 1; }
+            .field--span2 { grid-column: span 1; }
+            .z-action { flex-direction: column; align-items: stretch; }
         }
     </style>
 </head>
 <body>
-<div class="container">
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title">Cấu hình doanh nghiệp</h1>
+            <p class="z-cmd__subtitle">Danh tính pháp lý, chế độ BCTC và trạng thái cấu hình hệ thống</p>
+        </div>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </header>
 
-    <div class="page-header">
-        <h1 class="page-title" data-i18n="sys101.title">Doanh nghiệp &amp; chế độ BCTC</h1>
-        <p class="page-subtitle" data-i18n="sys101.subtitle">Thông tin pháp lý và thông tư BCTC — theo TT 99/2025</p>
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <!-- Z-AUX: status strip (6 capability) -->
+        <section class="section">
+            <h2 class="section__title">Trạng thái cấu hình</h2>
+            <div class="tiles">
+                <button class="tile" type="button">
+                    <span class="tile__label">Tham số thuế mô hình</span>
+                    <span class="tile__value">20% (2026)</span>
+                    <span class="tile__detail">1−T = 0.80</span>
+                    <span class="tile__target">SYS-102</span>
+                </button>
+                <button class="tile" type="button">
+                    <span class="tile__label">Phân quyền màn hình</span>
+                    <span class="tile__value">4 vai trò</span>
+                    <span class="tile__detail">7 nhóm màn hình</span>
+                    <span class="tile__target">SYS-104</span>
+                </button>
+                <button class="tile" type="button">
+                    <span class="tile__label">Kỳ phân tích</span>
+                    <span class="tile__value">2026-Q2</span>
+                    <span class="tile__detail">Quý II/2026</span>
+                    <span class="tile__target">SYS-105</span>
+                </button>
+                <button class="tile" type="button">
+                    <span class="tile__label">Chính sách hiển thị</span>
+                    <span class="tile__value">vi-VN</span>
+                    <span class="tile__detail">dd/MM/yyyy · #.### ₫</span>
+                    <span class="tile__target">SYS-106</span>
+                </button>
+                <button class="tile" type="button">
+                    <span class="tile__label">TK thanh khoản mặc định</span>
+                    <span class="tile__value">VCB</span>
+                    <span class="tile__detail">VCB-0123456789</span>
+                    <span class="tile__target">SYS-103</span>
+                </button>
+                <!--
+                Biến thể "1 nguồn lỗi" (Promise.allSettled → ô đó mất dữ liệu, các ô khác vẫn hiện):
+                <button class="tile tile--unavailable" type="button">
+                    <span class="tile__label">Tham số thuế mô hình</span>
+                    <span class="tile__value">Không tải được</span>
+                    <span class="tile__detail"></span>
+                    <span class="tile__target">SYS-102</span>
+                </button>
+                -->
+            </div>
+        </section>
+
+        <!-- Section 1: legal identity -->
+        <section class="section">
+            <h2 class="section__title">Thông tin pháp lý</h2>
+            <div class="form-grid">
+                <div class="field field--span2">
+                    <label class="label" for="name">Tên pháp lý <span class="required">*</span></label>
+                    <input class="input" id="name" type="text" value="Công ty TNHH Demo ABC" maxlength="200">
+                </div>
+                <div class="field">
+                    <label class="label" for="tax-id">Mã số thuế <span class="required">*</span></label>
+                    <input class="input" id="tax-id" type="text" value="0123456789" maxlength="13">
+                </div>
+                <div class="field">
+                    <label class="label" for="entity-type">Loại hình doanh nghiệp</label>
+                    <select class="input" id="entity-type">
+                        <option value="SME" selected>Doanh nghiệp nhỏ và vừa</option>
+                        <option value="TNHH_2TV_PLUS">Công ty TNHH 2 thành viên trở lên</option>
+                        <option value="TNHH_1TV">Công ty TNHH 1 thành viên</option>
+                        <option value="CTCP">Công ty cổ phần</option>
+                        <option value="DNNN">Doanh nghiệp nhà nước</option>
+                        <option value="HOP_TAC">Hợp tác xã</option>
+                        <option value="TAM">Doanh nghiệp tư nhân</option>
+                        <option value="KHAC">Khác</option>
+                    </select>
+                    <p class="hint">Contract hiện chỉ hiểu giá trị "SME" (DOMAIN_GAP-04).</p>
+                </div>
+                <div class="field field--span2">
+                    <label class="label" for="address">Địa chỉ trụ sở</label>
+                    <input class="input" id="address" type="text" value="123 Nguyễn Huệ, Q.1, TP.HCM">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: reporting regime -->
+        <section class="section">
+            <h2 class="section__title">Chế độ báo cáo tài chính</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label class="label" for="circular">Thông tư BCTC áp dụng</label>
+                    <select class="input" id="circular">
+                        <option value="TT99" selected>TT 99/2025/TT-BTC</option>
+                        <option value="TT200">TT 200/2014/TT-BTC</option>
+                        <option value="TT133">TT 133/2016/TT-BTC</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="label" for="fiscal-month">Tháng bắt đầu năm tài chính</label>
+                    <select class="input" id="fiscal-month">
+                        <option value="1" selected>Tháng 1</option>
+                        <option value="2">Tháng 2</option>
+                        <option value="3">Tháng 3</option>
+                        <option value="4">Tháng 4</option>
+                        <option value="5">Tháng 5</option>
+                        <option value="6">Tháng 6</option>
+                        <option value="7">Tháng 7</option>
+                        <option value="8">Tháng 8</option>
+                        <option value="9">Tháng 9</option>
+                        <option value="10">Tháng 10</option>
+                        <option value="11">Tháng 11</option>
+                        <option value="12">Tháng 12</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: industry -->
+        <section class="section">
+            <h2 class="section__title">Ngành nghề</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label class="label" for="industry-code">Mã ngành VSICP</label>
+                    <input class="input" id="industry-code" type="text" value="6201" maxlength="5">
+                </div>
+                <div class="field">
+                    <label class="label" for="industry-label">Tên ngành</label>
+                    <input class="input" id="industry-label" type="text" value="Lập trình máy vi tính">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="action-hint">Cấu hình doanh nghiệp áp dụng cho toàn hệ thống.</p>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </footer>
+
+    <!-- ===== Z-AUX: toast SAVED (hiển thị khi state = SAVED) ===== -->
+    <!--
+    <div class="toast">
+        ✓ Đã lưu cấu hình doanh nghiệp
+        <span class="toast__sub">Các màn hình liên quan sẽ dùng cấu hình mới.</span>
     </div>
+    -->
 
-    <div class="alert" role="alert">
-        <span class="alert__icon">⚠️</span>
-        <span data-i18n="sys101.alert.ttChange">Đổi thông tư → nhắc remap SET-DATA-02. Số liệu cũ không bị xóa.</span>
-    </div>
-
-    <!-- Section 1: Thông tin pháp lý -->
-    <div class="section">
-        <h2 class="section__title" data-i18n="sys101.section.legal">Thông tin pháp lý</h2>
-        <div class="form-grid">
-            <div class="form-group form-group--span2">
-                <label class="form-label" for="tenDoanhNghiep">
-                    <span data-i18n="sys101.field.tenDoanhNghiep">Tên doanh nghiệp</span>
-                    <span class="required">*</span>
-                </label>
-                <input class="form-input" type="text" id="tenDoanhNghiep" name="tenDoanhNghiep"
-                       maxlength="200" required value="Công ty TNHH Sản xuất Thương mại ABC"
-                       data-i18n-placeholder="sys101.placeholder.tenDoanhNghiep">
-                <span class="form-hint" data-i18n="sys101.hint.tenDoanhNghiep">Theo ĐKKD — TT 99/2025 Điều 4</span>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="maSoThue">
-                    <span data-i18n="sys101.field.maSoThue">Mã số thuế</span>
-                    <span class="required">*</span>
-                </label>
-                <input class="form-input" type="text" id="maSoThue" name="maSoThue"
-                       pattern="[0-9]{10}" maxlength="13" required value="0123456789"
-                       data-i18n-placeholder="sys101.placeholder.maSoThue">
-                <span class="form-hint" data-i18n="sys101.hint.maSoThue">10 hoặc 13 chữ số</span>
-            </div>
-
-            <div class="form-group form-group--span2">
-                <label class="form-label" for="diaChiTruSo">
-                    <span data-i18n="sys101.field.diaChiTruSo">Địa chỉ trụ sở</span>
-                    <span class="required">*</span>
-                </label>
-                <input class="form-input" type="text" id="diaChiTruSo" name="diaChiTruSo"
-                       maxlength="500" required value="123 Nguyễn Huệ, Quận 1, TP.HCM"
-                       data-i18n-placeholder="sys101.placeholder.diaChiTruSo">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="quanThanhPho">
-                    <span data-i18n="sys101.field.quanThanhPho">Quận / Thành phố</span>
-                    <span class="required">*</span>
-                </label>
-                <select class="form-select" id="quanThanhPho" name="quanThanhPho" required>
-                    <option value="HCM-Q1" selected>TP. Hồ Chí Minh — Quận 1</option>
-                    <option value="HCM-Q3">TP. Hồ Chí Minh — Quận 3</option>
-                    <option value="HN-HB">TP. Hà Nội — Hoàn Kiếm</option>
-                    <option value="DN-BS">TP. Đà Nẵng — Hải Châu</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="loaiHinhDN">
-                    <span data-i18n="sys101.field.loaiHinhDN">Loại hình doanh nghiệp</span>
-                    <span class="required">*</span>
-                </label>
-                <select class="form-select" id="loaiHinhDN" name="loaiHinhDN" required>
-                    <option value="TNHH_2TV_PLUS" selected>Công ty TNHH 2 thành viên trở lên</option>
-                    <option value="TNHH_1TV">Công ty TNHH 1 thành viên</option>
-                    <option value="CTCP">Công ty cổ phần</option>
-                    <option value="DNNN">Doanh nghiệp nhà nước</option>
-                    <option value="HOP_TAC">Hợp tác xã</option>
-                    <option value="TAM">Doanh nghiệp tư nhân</option>
-                    <option value="KHAC">Khác</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="soDkkd">
-                    <span data-i18n="sys101.field.soDkkd">Số ĐKKD / Giấy phép</span>
-                </label>
-                <input class="form-input" type="text" id="soDkkd" name="soDkkd"
-                       data-i18n-placeholder="sys101.placeholder.soDkkd">
-                <span class="form-hint" data-i18n="sys101.hint.soDkkd">Số đăng ký kinh doanh</span>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="maNganhKtqd">
-                    <span data-i18n="sys101.field.maNganhKtqd">Mã ngành KTQD (VSICP 2018)</span>
-                    <span class="badge badge--info" data-i18n="sys101.badge.p1">P1</span>
-                </label>
-                <input class="form-input" type="text" id="maNganhKtqd" name="maNganhKtqd"
-                       maxlength="5" placeholder="46100"
-                       data-i18n-placeholder="sys101.placeholder.maNganhKtqd">
-                <span class="form-hint" data-i18n="sys101.hint.maNganhKtqd">5 chữ số — P1: peer lookup từ Damodaran</span>
+    <!-- ===== Z-AUX: modal xác nhận đổi chế độ BCTC (BR-SYS101-02) ===== -->
+    <!--
+    <div class="modal-backdrop">
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Xác nhận đổi chế độ BCTC">
+            <h2 class="modal__title">Xác nhận đổi chế độ BCTC</h2>
+            <p class="modal__body">Đổi thông tư BCTC sẽ ảnh hưởng mapping dòng BCTC trên DAT-002. Số liệu cũ không bị xoá.</p>
+            <div class="modal__actions">
+                <button class="btn btn--outline" type="button">Huỷ</button>
+                <button class="btn btn--primary" type="button">Áp dụng</button>
             </div>
         </div>
     </div>
-
-    <!-- Section 2: Thông tư BCTC -->
-    <div class="section">
-        <h2 class="section__title" data-i18n="sys101.section.accounting">Thông tư BCTC</h2>
-        <div class="form-grid--2col">
-            <div class="form-group">
-                <label class="form-label" for="cheDoKeToan">
-                    <span data-i18n="sys101.field.cheDoKeToan">Thông tư áp dụng</span>
-                    <span class="required">*</span>
-                </label>
-                <select class="form-select" id="cheDoKeToan" name="cheDoKeToan" required>
-                    <option value="TT_99_2025" selected>TT 99/2025/TT-BTC (DN đại chúng từ 2025)</option>
-                    <option value="TT_200_2014">TT 200/2014/TT-BTC (DN đại chúng trước 2025)</option>
-                    <option value="TT_133_2016">TT 133/2016/TT-BTC (DN nhỏ, siêu nhỏ)</option>
-                </select>
-                <span class="form-hint" data-i18n="sys101.hint.cheDoKeToan">Ảnh hưởng mapping dòng BCTC trên DAT-002</span>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="thangBatDau">
-                    <span data-i18n="sys101.field.thangBatDau">Tháng bắt đầu năm tài chính</span>
-                    <span class="required">*</span>
-                </label>
-                <select class="form-select" id="thangBatDau" name="thangBatDau" required>
-                    <option value="1" selected>Tháng 1</option>
-                    <option value="4">Tháng 4</option>
-                    <option value="7">Tháng 7</option>
-                    <option value="10">Tháng 10</option>
-                </select>
-                <span class="form-hint" data-i18n="sys101.hint.thangBatDau">→ Gắn period spine trên SYS-105</span>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="ngayNiemYet">
-                    <span data-i18n="sys101.field.ngayNiemYet">Ngày niêm yết</span>
-                    <span class="badge badge--info" data-i18n="sys101.badge.optional">tùy chọn</span>
-                </label>
-                <input class="form-input" type="date" id="ngayNiemYet" name="ngayNiemYet"
-                       data-i18n-placeholder="sys101.placeholder.ngayNiemYet">
-                <span class="form-hint" data-i18n="sys101.hint.ngayNiemYet">Công ty chứng khoán bắt buộc nhập</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Section 3: Thông tin liên hệ -->
-    <div class="section">
-        <h2 class="section__title" data-i18n="sys101.section.contact">Thông tin liên hệ</h2>
-        <div class="form-grid--2col">
-            <div class="form-group">
-                <label class="form-label" for="emailKtt">
-                    <span data-i18n="sys101.field.emailKtt">Email KTT</span>
-                </label>
-                <input class="form-input" type="email" id="emailKtt" name="emailKtt"
-                       placeholder="ktt@company.vn"
-                       data-i18n-placeholder="sys101.placeholder.emailKtt">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label" for="dienThoai">
-                    <span data-i18n="sys101.field.dienThoai">Điện thoại</span>
-                </label>
-                <input class="form-input" type="tel" id="dienThoai" name="dienThoai"
-                       data-i18n-placeholder="sys101.placeholder.dienThoai">
-            </div>
-
-            <div class="form-group form-group--span2">
-                <label class="form-label" for="daiDienPhapLuat">
-                    <span data-i18n="sys101.field.daiDienPhapLuat">Đại diện pháp luật</span>
-                </label>
-                <input class="form-input" type="text" id="daiDienPhapLuat" name="daiDienPhapLuat"
-                       data-i18n-placeholder="sys101.placeholder.daiDienPhapLuat">
-                <span class="form-hint" data-i18n="sys101.hint.daiDienPhapLuat">Theo ĐKKD — TT 99/2025 Điều 4</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Action bar -->
-    <div class="section">
-        <div class="action-bar">
-            <button class="btn btn--outline" type="button" id="btn-cancel" data-i18n="sys101.btn.cancel">Hủy bỏ</button>
-            <button class="btn btn--primary" type="button" id="btn-save" data-i18n="sys101.btn.save">Lưu thay đổi</button>
-        </div>
-    </div>
-
-</div>
-
-<script>
-    // State machine
-    const State = { INITIAL: 'initial', LOADING: 'loading', LOADED: 'loaded', ERROR: 'error' };
-    let currentState = State.LOADING;
-    let companyData = null;
-    let hasChanges = false;
-
-    // Load company settings on init
-    async function loadCompany() {
-        try {
-            // TODO: Replace with real API call
-            // const res = await fetch('/api/settings/sys/company');
-            // companyData = await res.json();
-
-            // Placeholder data
-            companyData = {
-                tenDoanhNghiep: 'Công ty TNHH Sản xuất Thương mại ABC',
-                maSoThue: '0123456789',
-                diaChiTruSo: '123 Nguyễn Huệ, Quận 1, TP.HCM',
-                quanThanhPho: 'HCM-Q1',
-                loaiHinhDN: 'TNHH_2TV_PLUS',
-                soDkkd: '',
-                maNganhKtqd: '',
-                cheDoKeToan: 'TT_99_2025',
-                thangBatDau: '1',
-                ngayNiemYet: '',
-                emailKtt: '',
-                dienThoai: '',
-                daiDienPhapLuat: ''
-            };
-
-            // Populate form
-            Object.keys(companyData).forEach(key => {
-                const el = document.getElementById(key) || document.querySelector(`[name="${key}"]`);
-                if (el) el.value = companyData[key] || '';
-            });
-
-            currentState = State.LOADED;
-            hasChanges = false;
-        } catch (err) {
-            currentState = State.ERROR;
-            console.error('Failed to load company settings:', err);
-        }
-    }
-
-    // Track changes
-    document.querySelectorAll('input, select').forEach(el => {
-        el.addEventListener('change', () => {
-            hasChanges = true;
-        });
-    });
-
-    // Save handler
-    document.getElementById('btn-save').addEventListener('click', async () => {
-        if (currentState !== State.LOADED) return;
-
-        const cheDoOld = companyData.cheDoKeToan;
-        const formData = {};
-        document.querySelectorAll('input, select').forEach(el => {
-            if (el.id) formData[el.id] = el.value;
-        });
-
-        // Validation
-        const mst = formData.maSoThue;
-        if (!/^\d{10}$/.test(mst) && !/^\d{13}$/.test(mst)) {
-            document.getElementById('maSoThue').classList.add('form-input--error');
-            alert('MST phải là 10 hoặc 13 chữ số.');
-            return;
-        }
-        document.getElementById('maSoThue').classList.remove('form-input--error');
-
-        // TT change → confirm modal
-        if (cheDoOld !== formData.cheDoKeToan) {
-            const confirmed = confirm('Đổi thông tư sẽ ảnh hưởng mapping dòng BCTC trên DAT-002. Tiếp tục?');
-            if (!confirmed) return;
-        }
-
-        // TODO: PUT /api/settings/sys/company
-        console.log('Saving company settings:', formData);
-        hasChanges = false;
-    });
-
-    // Cancel handler
-    document.getElementById('btn-cancel').addEventListener('click', () => {
-        if (hasChanges) {
-            const confirmed = confirm('Bạn có thay đổi chưa lưu. Hủy bỏ?');
-            if (!confirmed) return;
-        }
-        window.history.back();
-    });
-
-    // Init
-    loadCompany();
-</script>
-
+    -->
 </body>
 </html>

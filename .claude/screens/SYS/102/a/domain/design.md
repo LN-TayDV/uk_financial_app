@@ -1,99 +1,128 @@
 # SYS-102 — Domain Design
 
-> **Bounded Context**: Settings (Supporting — Generic)
-> **Sub-domain**: Tax Model Configuration
-> **Parent screen**: SYS-101 (Settings Hub)
-> **Screen mapping**: SYS-101 → SYS-102 (tax rate configuration)
+> **Bounded Context**: SYS — System Configuration (shared platform: DAT · FRM · GOV · SYS)
+> **Sub-domain**: Model Tax Parameters (C2)
+> **Parent screen**: SYS-101 (entry point của nhóm SYS) — màn con, mở bằng route riêng (R-NAV-02)
+> **Screen mapping**: SYS-101 → SYS-102 (cross-link từ status strip)
+
+> **Bằng chứng**: `.claude/screens/SYS/SYS_DOMAIN_RESET.md` §3 (C2), §4, §5, §7 ·
+> `.claude/screens/SYS/SCREEN_SYSTEM_DESIGN.md` §2, §4.2, §5, §6.
 
 ---
 
 ## 1. Bounded Context & Sub-domain
 
-| Field               | Value                                                                           |
-|---------------------|---------------------------------------------------------------------------------|
-| **Bounded Context** | Settings (Supporting — Generic)                                                   |
-| **Sub-domain**      | Tax Model Configuration                                                          |
-| **Subdomain Type**  | Supporting                                                                     |
-| **Business Logic Pattern** | Transaction Script (form save)                                       |
-| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                            |
-| **Screen mapping**  | SYS-101 (settings hub) → SYS-102 (tax model settings)                          |
-| **Downstream consumers** | CFN-001 (WACC tab — tax rate in cost of debt formula), TAX domain          |
-| **Damodaran BC**    | BC-12 (Tax / Cost of Capital)                                                   |
+| Field               | Value                                                                                             |
+|---------------------|---------------------------------------------------------------------------------------------------|
+| **Bounded Context** | SYS — System Configuration (shared platform)                                                        |
+| **Sub-domain**      | Model Tax Parameters (C2) — tham số đầu vào mô hình, **không phải** nghĩa vụ thuế                  |
+| **Subdomain Type**  | Supporting                                                                                        |
+| **Business Logic Pattern** | Transaction Script (form save) + Computed (hệ số 1−T)                                      |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                                                |
+| **Screen mapping**  | SYS-101 → SYS-102 (child)                                                                          |
+| **Downstream consumer** | CFN-101 (WACC — dùng CIT của năm hiện hành làm `(1−T)`)                                    |
+| **Damodaran BC**    | BC-1 (Data Sources) — tham số WACC                                                                 |
+
+> ⚠ **Tách bạch với TAX**: TAX-001/002 khai báo **nghĩa vụ thuế** (actor kế toán, vòng đời kỳ kê khai).
+> SYS-102 khai báo **tham số mô hình** (actor KTT/CFO, đầu vào cho CFN-101). Hai capability khác nhau.
 
 ---
 
 ## 2. Domain Events
 
-| Event                 | Description                                                     |
-|-----------------------|-----------------------------------------------------------------|
-| `TaxModelLoaded`       | Tax model settings loaded from backend                           |
-| `TaxModelSaved`        | Tax model settings persisted successfully                         |
-| `TaxRateChanged`       | Tax rate value changed → affects WACC calculations              |
+| Event                    | Description                                                       |
+|--------------------------|-------------------------------------------------------------------|
+| `ModelTaxParamsLoaded`   | Thang CIT theo năm được nạp từ contract `/sys/tax`                |
+| `ModelTaxParamsSaved`    | Thang CIT được ghi lại                                            |
+| `TaxLadderGapDetected`   | Phát hiện lỗ hổng năm trong thang → chặn lưu (BR-SYS102-05)      |
+| `WaccRecalculationRequested` | Yêu cầu CFN-101 tính lại WACC sau khi đổi CIT (BR-SYS102-03)  |
 
 ---
 
 ## 3. Core Domain Concepts
 
-| Concept              | Description                                                   | Damodaran BC |
-|---------------------|---------------------------------------------------------------|-------------|
-| **ThueSuatTNDN**     | Corporate income tax rate (%) for WACC `(1−T)` formula          | BC-12       |
-| **PhuongPhapVAT**    | VAT method reference: DIRECT (trực tiếp) / INDIRECT (khấu trừ)  | —           |
-| **KyKeKhaiVAT**       | VAT declaration period: MONTHLY / QUARTERLY                    | —           |
-| **CostOfDebtAfterTax**| (1 - T) factor in WACC formula                                | BC-12       |
+| Concept                | Description                                                     | Damodaran BC |
+|------------------------|-----------------------------------------------------------------|-------------|
+| **ModelTaxParams**     | Tập tham số thuế đầu vào cho bài toán WACC                       | BC-1        |
+| **CitLadder**          | Thang thuế suất TNDN theo năm (liên tục, không lỗ hổng)          | BC-1        |
+| **VatReference**       | Tham chiếu GTGT — **không** tham gia công thức WACC              | —           |
+| **PolicyBaseline**     | Mức CIT mặc định do desk khai báo (20%)                          | BC-1        |
+| **AfterTaxFactor**     | Hệ số `(1−T)` tính từ CIT của năm hiện hành                      | BC-1        |
 
 ---
 
 ## 4. Value Objects
 
-### TaxRateVO
+> ⚠ **DTO bắt buộc theo contract thật** — `uk.core/fixtures/api_registry/sys-tax-params.json`.
+> Domain cũ chỉ có `taxRate: number` → **sai**. Contract có **ladder theo năm**.
+
+### CitLadderEntryVO
+
 ```typescript
-interface TaxRateVO {
-  rate: number;              // 0–50 (%)
-  label: string;             // e.g. "20%"
+interface CitLadderEntryVO {
+  year: number;            // năm tài chính — BR-SYS102-05 (liên tục)
+  citPct: number;          // BR-SYS102-01 — 0..50
+  sourceClass: string;     // 'A' = luật, 'D' = desk — giữ nguyên khi lưu
+  current?: boolean;       // năm hiện hành → nguồn của (1−T)
 }
 ```
 
-### VatMethodVO
+### VatReferenceVO
+
 ```typescript
-type VatMethodVO = 'DIRECT' | 'INDIRECT';
-// DIRECT: phương pháp trực tiếp
-// INDIRECT: phương pháp khấu trừ
+interface VatReferenceVO {
+  method: string;          // 'deduction' | …
+  filingPeriod: string;    // 'Q' | 'M' | …
+  note: string;            // "Reference only — not in WACC formula"
+}
 ```
 
-### VatPeriodVO
+### ModelTaxParamsVO
+
 ```typescript
-type VatPeriodVO = 'MONTHLY' | 'QUARTERLY';
-// MONTHLY: hàng tháng
-// QUARTERLY: hàng quý
+interface ModelTaxParamsVO {
+  policyBaseline: {sourceClass: string; source: string; defaultCitPct: number};
+  citLadder: CitLadderEntryVO[];
+  vatReference: VatReferenceVO;
+}
+```
+
+### AfterTaxFactorVO (computed)
+
+```typescript
+/** 1 − citPct/100 của năm hiện hành — công thức WACC (Damodaran BC-12). */
+type AfterTaxFactor = number;   // ví dụ citPct = 20 → 0.80
 ```
 
 ---
 
 ## 5. Entity & Aggregate Root
 
-### TaxModelSettings (Aggregate Root)
+### ModelTaxParams (Aggregate Root)
 
-> Tax model configuration used by financial models (WACC, NPV). Not a tax declaration system.
+> Single-tenant; không có `companyId` trong context.
 
 ```typescript
-class TaxModelSettings {
-  configId: string;
+class ModelTaxParams {
+  paramsId: string;                       // 'default'
 
-  // Tax rate for WACC calculation
-  taxRate: number;           // 0–50 (%)
-  // Used in: WACC = (E/V)×Re + (D/V)×Rd×(1−T)
-  // Damodaran BC-12: (1 - T) factor
+  policyBaseline: {sourceClass: string; source: string; defaultCitPct: number};
 
-  // VAT reference metadata (informational only)
-  vatMethod: 'DIRECT' | 'INDIRECT';
-  vatPeriod: 'MONTHLY' | 'QUARTERLY';
+  /** Thang CIT theo năm — phải liên tục (BR-SYS102-05). */
+  citLadder: CitLadderEntryVO[];
 
-  // Audit
+  /** Tham chiếu GTGT — read-only trong UI, không ảnh hưởng WACC (BR-SYS102-04). */
+  vatReference: VatReferenceVO;
+
   updatedAt: string;
   updatedBy: string;
 
   // Methods
-  getAfterTaxCostFactor(): number;  // returns (1 - taxRate/100)
+  setRate(year: number, citPct: number): void;      // raise TaxLadderGapDetected nếu lỗ hổng
+  addYear(year: number): void;                       // dùng policyBaseline.defaultCitPct
+  removeYear(year: number): void;
+  currentRate(): number;                             // CIT của năm current
+  afterTaxFactor(): AfterTaxFactor;                  // 1 − currentRate()/100
 }
 ```
 
@@ -101,156 +130,156 @@ class TaxModelSettings {
 
 ## 6. Business Rules & Invariants
 
-| ID            | Rule                                                                  | Severity    |
-|---------------|-----------------------------------------------------------------------|-------------|
-| BR-SYS102-01  | taxRate must be in range 0–50 (%)                                      | CRITICAL    |
-| BR-SYS102-02  | Default taxRate = 20% if no value saved                               | WARNING     |
-| BR-SYS102-03  | TaxRate change → WACC recalculated on CFN-001 (WACC tab)             | WARNING     |
-| BR-SYS102-04  | VAT method and period are reference metadata only (no calculation impact) | WARNING     |
+| ID             | Rule                                                                              | Severity | Nguồn |
+|----------------|-------------------------------------------------------------------------------------|----------|-------|
+| BR-SYS102-01   | CIT ∈ [0, 50] %                                                                     | CRITICAL | design §6 |
+| BR-SYS102-02   | CIT mặc định 20 % khi chưa lưu (`policyBaseline.defaultCitPct`)                       | WARNING  | fixture `policyBaseline.defaultCitPct: 20` |
+| BR-SYS102-03   | Đổi CIT → CFN-101 tính lại WACC                                                     | WARNING  | `cfn-wacc-params.json` — **DERIVED** (chưa có endpoint/event thật) |
+| BR-SYS102-04   | Tham số VAT chỉ là **tham chiếu**, không ảnh hưởng công thức WACC                  | WARNING  | fixture `vatReference.note` |
+| BR-SYS102-05   | **Thang CIT phải liên tục theo năm** (không lỗ hổng)                                | CRITICAL | fixture `ERR_CIT_LADDER_GAP` |
 
 ---
 
 ## 7. Domain State
 
-**Screen State Machine:**
+**Screen State Machine (SYS-102):**
 
-| State       | Description                                      |
-|-------------|--------------------------------------------------|
-| `INITIAL`   | Page loaded, config not yet fetched             |
-| `LOADING`   | GET config in-flight                             |
-| `LOADED`    | Form displayed with current config                |
-| `DIRTY`     | User changed a field, save available             |
-| `SAVING`   | PUT config in-flight                             |
-| `SAVED`     | Save confirmed                                   |
-| `ERROR`     | Save or load error                              |
+| State       | Description                                             |
+|-------------|---------------------------------------------------------|
+| `INITIAL`   | Màn vừa mở, chưa nạp                                    |
+| `LOADING`   | `GET /sys/tax` đang chạy                               |
+| `LOADED`    | Ladder hiển thị, chưa có thay đổi                       |
+| `DIRTY`     | Người dùng sửa ô CIT / thêm năm / xoá năm              |
+| `SAVING`    | `PUT /sys/tax` đang chạy                                |
+| `SAVED`     | Lưu thành công → toast → `LOADED`                       |
+| `ERROR`     | Lỗi nạp/lưu hoặc validation (gap ladder)               |
 
 ---
 
 ## 8. Domain Service
 
 ```typescript
-class TaxModelSettingsService {
-  /**
-   * UC-SYS102-001: Load tax model settings
-   */
-  getTaxModelSettings(): TaxModelSettings;
+class ModelTaxParamsService {
+  /** UC-SYS102-001: Nạp tham số thuế mô hình */
+  getModelTaxParams(): ModelTaxParams;
 
-  /**
-   * UC-SYS102-002: Save tax model settings
-   * Validates taxRate in 0–50 range
-   * Triggers WACC recalculation downstream
-   */
-  saveTaxModelSettings(settings: TaxModelSettings): TaxModelSettings;
+  /** UC-SYS102-002: Lưu tham số (validate BR-SYS102-01/05 trước) */
+  saveModelTaxParams(params: ModelTaxParams): ModelTaxParams;
 
-  /**
-   * Get after-tax cost factor for WACC calculation
-   */
-  getAfterTaxCostFactor(): number;
+  /** UC-SYS102-003: Tính hệ số (1−T) của năm hiện hành */
+  getAfterTaxFactor(params: ModelTaxParams): AfterTaxFactor;
 }
 ```
+
+> `PUT /api/v1/sys/tax` là **fixture passthrough** → FE validate trước khi PUT (GAP-01).
 
 ---
 
 ## 9. Data Lineage
 
 ```
-SYS-102: TaxModelSettings (persisted)
-  ├─ taxRate → CFN-001: WACC tab
-  │   └─ Cost of debt after tax = Rd × (1 - T)
-  │       └─ WACC = (E/V)×Re + (D/V)×Rd×(1−T) [Damodaran BC-12]
-  │
-  └─ VAT metadata → TAX domain (reference only, no calculation impact)
+uk.core/fixtures/api_registry/sys-tax-params.json
+  └─ data.citLadder[] ──GET /api/v1/sys/tax──▶ CitLadderEntryVO[] → ladder grid
+      └─ entry.current = true → afterTaxFactor = 1 − citPct/100 → preview (1−T)
+          └─ CFN-101 (WACC) — dùng làm Tc
 
-WACC Calculation (CFN-001):
-  └─ Rd: pre-tax cost of debt
-  └─ T: taxRate from SYS-102
-  └─ Rd × (1 - T): after-tax cost of debt
+uk.core/fixtures/api_registry/sys-tax-params.json
+  └─ data.vatReference ──▶ VatReferenceVO → section tham chiếu (read-only)
+      └─ KHÔNG đi vào công thức WACC (BR-SYS102-04)
 ```
 
 ---
 
 ## §6.1 Screen Item Traceability
 
-> **Screen**: SYS-102 — Thuế suất mô hình (TNDN / VAT tham chiếu)
-> **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: taxForm
-> **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
+> **Screen**: SYS-102 — Tham số thuế mô hình
+> **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: taxLadder
+> **Screen Role**: settings | **Pattern**: R-fin-L-10 Param/Settings + ladder grid + preview `(1−T)`
+> **Zones**: Z-CMD · Z-WORK (ladder + VAT) · Z-ACTION · Z-AUX (preview, cảnh báo gap)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Page title - Thuế suất mô hình | — | — | Static | — | — |
-| 2 | thueSuatTNDNInput | INPUT | TaxRateVO — thuế TNDN (%) | TaxModelSettingsDTO.taxRate | UC-SYS102-002 | LOADED | Change → dirty | BC-12 |
-| 3 | thueSuatTNDNLabel | DISPLAY | TaxRateVO — label % hiện tại | TaxModelSettingsDTO.taxRate | UC-SYS102-002 | LOADED | — | BC-12 |
-| 4 | phuongPhapVATDropdown | SELECT | VatMethodVO — phương pháp VAT | TaxModelSettingsDTO.vatMethod | UC-SYS102-002 | LOADED | Change → dirty | — |
-| 5 | kyKeKhaiVATDropdown | SELECT | VatPeriodVO — kỳ kê khai VAT | TaxModelSettingsDTO.vatPeriod | UC-SYS102-002 | LOADED | Change → dirty | — |
-| 6 | vatMethodInfo | DISPLAY | VatMethodInfoVO — tooltip PP VAT | — | UC-SYS102-002 | LOADED | — | — |
-| 7 | vatPeriodInfo | DISPLAY | VatPeriodInfoVO — tooltip kỳ VAT | — | UC-SYS102-002 | LOADED | — | — |
-| 8 | rangeValidationError | STATUS | ValidationErrorVO — thuế 0-50% | — | UC-SYS102-002 | DIRTY | — (shown if out of range) | BC-12 |
-| 9 | saveBtn | COMMAND | SaveTaxModelSettings command — lưu | — | UC-SYS102-002 | DIRTY | Click → save | — |
-| 10 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-SYS102-002 | DIRTY | Click → discard | — |
-| 11 | loadingState | FEEDBACK | Loading skeleton | — | UC-SYS102-001 | LOADING | — | — |
-| 12 | savedIndicator | FEEDBACK | Saved confirmation | — | UC-SYS102-002 | SAVED | — | — |
-| 13 | errorState | FEEDBACK | ErrorMessageVO — lỗi | — | UC-SYS102-002 | ERROR | — + retry | — |
+| #  | Screen Item ID       | Type      | Domain Meaning                        | DTO Field / Source          | ALGO | Use Case | State  | Interaction                  | BC |
+|----|----------------------|-----------|---------------------------------------|------------------------------|------|----------|--------|------------------------------|----|
+| 1  | screenTitle          | DISPLAY   | Tiêu đề màn                           | —                            | —    | —        | —      | —                            | —  |
+| 2  | screenSubtitle       | DISPLAY   | Mô tả phạm vi (→ WACC)                | —                            | —    | —        | —      | —                            | —  |
+| 3  | saveBtn              | COMMAND   | Lưu thang CIT                         | `citLadder[]`               | ALGO-SYS102-002 | UC-SYS102-002 | DIRTY | Click → PUT `/sys/tax`   | BC-1 |
+| 4  | cancelBtn            | COMMAND   | Bỏ thay đổi chưa lưu                  | `original`                   | —    | —        | DIRTY  | Click → khôi phục             | —   |
+| 5  | ladderRowYear        | INPUT     | Năm của 1 bậc thang                   | `citLadder[i].year`          | ALGO-SYS102-002 | UC-SYS102-002 | LOADED | Nhập → DIRTY              | BC-1 |
+| 6  | ladderRowCitPct      | INPUT     | Thuế suất TNDN (%)                    | `citLadder[i].citPct`        | ALGO-SYS102-002 | UC-SYS102-002 | LOADED | Nhập → DIRTY              | BC-1 |
+| 7  | ladderRowCurrent     | DISPLAY   | Nhãn "năm hiện hành"                  | `citLadder[i].current`       | —    | —        | LOADED | —                            | —   |
+| 8  | addYearBtn           | COMMAND   | Thêm năm kế tiếp vào thang            | `policyBaseline.defaultCitPct`| ALGO-SYS102-002 | UC-SYS102-002 | LOADED | Click → DIRTY              | BC-1 |
+| 9  | removeYearBtn        | COMMAND   | Xoá 1 bậc khỏi thang                  | `citLadder[i]`               | ALGO-SYS102-002 | UC-SYS102-002 | LOADED | Click → DIRTY              | BC-1 |
+| 10 | vatReferenceSection  | DISPLAY   | Tham chiếu GTGT (read-only)            | `vatReference`               | —    | —        | LOADED | —                            | —   |
+| 11 | afterTaxFactorPreview| DISPLAY   | Hệ số (1−T) của năm hiện hành         | `citLadder[current].citPct`  | ALGO-SYS102-003 | UC-SYS102-003 | LOADED | live theo ô đang sửa   | BC-1 |
+| 12 | ladderGapError       | FEEDBACK  | Cảnh báo lỗ hổng năm (BR-SYS102-05)    | `citLadder[]`                | ALGO-SYS102-002 | UC-SYS102-002 | DIRTY  | Chặn lưu                 | —   |
+| 13 | loadingState         | FEEDBACK  | Skeleton khi nạp                      | —                            | ALGO-SYS102-001 | UC-SYS102-001 | LOADING | —                          | —   |
+| 14 | savedToast           | FEEDBACK  | Xác nhận lưu thành công                | —                            | ALGO-SYS102-002 | UC-SYS102-002 | SAVED  | —                            | —   |
+| 15 | errorBanner          | FEEDBACK  | Lỗi nạp/lưu + nút thử lại              | —                            | ALGO-SYS102-001 | UC-SYS102-001 | ERROR  | Click → retry              | —   |
 
-**Total: 13 screen items. Target: >= 10. Status: PASS.**
-
----
+**Total: 15 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
 ## §6.2 Domain Traceability Summary
 
-| Domain Concept          | Source Entity            | DTO                      | Screen Item(s)  |
-|----------------------|------------------------|--------------------------|----------------|
-| Tax rate for WACC     | TaxModelSettings.taxRate | TaxModelSettingsDTO       | #2, #3        |
-| VAT method (ref)     | TaxModelSettings.vatMethod | TaxModelSettingsDTO      | #4            |
-| VAT period (ref)     | TaxModelSettings.vatPeriod | TaxModelSettingsDTO      | #5            |
-| After-tax cost factor | TaxModelSettings       | —                        | → CFN-001 WACC |
+| Domain Concept   | Source Contract                  | DTO                   | Screen Item(s)     |
+|------------------|----------------------------------|-----------------------|--------------------|
+| ModelTaxParams   | `sys-tax-params.json`            | `ModelTaxParamsVO`   | #3–#9             |
+| CitLadder        | `sys-tax-params.json`            | `CitLadderEntryVO[]` | #5–#9, #11–#12    |
+| VatReference     | `sys-tax-params.json`            | `VatReferenceVO`     | #10               |
+| AfterTaxFactor   | `citLadder[current].citPct`      | `AfterTaxFactor`     | #11               |
 
 ---
 
 ## §6.3 I18N Key Coverage
 
-| Key                         | Screen Item             | Status |
-|-----------------------------|------------------------|--------|
-| `SYS.tax.title`              | headerTitle            | OK     |
-| `SYS.tax.tndnRate`           | thueSuatTNDNInput      | OK     |
-| `SYS.tax.vatMethod`          | phuongPhapVATDropdown  | OK     |
-| `SYS.tax.vatPeriod`          | kyKeKhaiVATDropdown    | OK     |
-| `SYS.tax.save`               | saveBtn                | OK     |
-| `SYS.tax.cancel`             | cancelBtn              | OK     |
+> Key đầy đủ: `.claude/screens/SYS/102/a/i18n/{vi,en}.json` — khớp 1–1 với
+> `src/views/sys/102/a/sys102.vm.ts`.
+
+| Key group                                   | Screen Item(s) | Status |
+|---------------------------------------------|----------------|--------|
+| `SYS102_TITLE` / `SYS102_SUBTITLE`          | #1, #2         | OK     |
+| `SYS102_SAVE` / `SYS102_CANCEL`             | #3, #4         | OK     |
+| `SYS102_SECTION_LADDER`, `SYS102_COL_*`     | #5–#7          | OK     |
+| `SYS102_ADD_YEAR` / `SYS102_REMOVE_YEAR`    | #8, #9         | OK     |
+| `SYS102_SECTION_VAT`, `SYS102_VAT_*`        | #10            | OK     |
+| `SYS102_PREVIEW_*`                          | #11            | OK     |
+| `SYS102_ERROR_RANGE` / `SYS102_ERROR_GAP`   | #12            | OK     |
+| `SYS102_LOADING` / `SYS102_SAVED` / `SYS102_RETRY` | #13–#15 | OK     |
 
 ---
 
 ## §10 Service Algorithm Index
 
-| ALGO-ID | Service Method | Input | Output | File |
-|---|---|---|---|---|
-| ALGO-SYS102-001 | getTaxModelSettings | — | TaxModelSettings | domain/service/ALGO-SYS102-001_get-tax-model-settings.md |
-| ALGO-SYS102-002 | saveTaxModelSettings | TaxModelSettings | TaxModelSettings | domain/service/ALGO-SYS102-002_save-tax-model-settings.md |
-| ALGO-SYS102-003 | getAfterTaxCostFactor | — | number | domain/service/ALGO-SYS102-003_after-tax-cost-factor.md |
+> ALGO/UC định nghĩa **nội tuyến** trong `domain/design.md`. Thư mục `domain/service/` và
+> `domain/usecase/` đã **xoá** (chứa artifact của domain thế hệ cũ: audit log, export audit log).
 
+| ALGO-ID           | Service Method         | Input                | Output              | Nguồn contract |
+|-------------------|------------------------|----------------------|---------------------|----------------|
+| ALGO-SYS102-001   | `getModelTaxParams`    | —                    | `ModelTaxParams`    | `GET /api/v1/sys/tax` |
+| ALGO-SYS102-002   | `saveModelTaxParams`   | `ModelTaxParams`     | `ModelTaxParams`    | `PUT /api/v1/sys/tax` |
+| ALGO-SYS102-003   | `getAfterTaxFactor`    | `ModelTaxParams`     | `AfterTaxFactor`    | derived (`citLadder[current].citPct`) |
+
+---
 
 ## §36B Canonical Checklist (§6.2)
 
-> Verify each canonical section is present, complete, and internally consistent.
-
 | # | Checklist Item | Status | Evidence |
-|---|---------------|--------|---------|
-| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | Section §1 populated |
-| 2 | §2 Domain Events in past tense (min 3 events) | PASS | Events documented in §2 |
-| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | Concepts table in §3 |
-| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | TypeScript interfaces in §4 |
-| 5 | §5 Entity & Aggregate Root with AR identity | PASS | AR defined in §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | BR rules with CRITICAL/WARNING in §6 |
-| 7 | §7 Domain State machine defined (min 5 states) | PASS | State machine in §7 |
-| 8 | §8 Domain Service TypeScript signatures | PASS | Service methods typed in §8 |
-| 9 | §9 Data Lineage covers all upstream/downstream | PASS | Lineage documented in §9 |
-| 10 | §10 Service Algorithm Index with file paths | PASS | Algorithm index in §10 |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | Items in §6.1 section |
+|---|----------------|--------|----------|
+| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | §1 populated |
+| 2 | §2 Domain Events in past tense (min 3 events) | PASS | 4 events in §2 |
+| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 5 concepts in §3 |
+| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 4 interfaces/types in §4 |
+| 5 | §5 Entity & Aggregate Root with AR identity | PASS | `ModelTaxParams` in §5 |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 5 rules with severity |
+| 7 | §7 Domain State machine defined (min 5 states) | PASS | 7 states in §7 |
+| 8 | §8 Domain Service TypeScript signatures | PASS | §8 |
+| 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
+| 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến) |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 15 items in §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
-| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC references present (8 found) |
-| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO fields in all rows |
-| 15 | TNCN formula: GrossProceeds × 0.1% (only relevant for TAX domain) | N/A | SYS-102 domain — TAX-001 handles TNCN |
-| 16 | Portfolio metrics from fn-formula.md §1: XIRR, CAGR, Sharpe, Alpha, Beta | N/A | Not applicable to SYS-102 |
+| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated |
+| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated |
+| 15 | TNCN formula: GrossProceeds × 0.1% | N/A | SYS — TAX-001 xử lý TNCN |
+| 16 | Portfolio metrics from fn-formula.md §1 | N/A | Không áp dụng cho SYS |
 
 **Checklist Result: 14 PASS / 2 N/A / 0 FAIL**

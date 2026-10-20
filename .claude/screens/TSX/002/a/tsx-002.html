@@ -3,352 +3,343 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="TSX002A_1">TSX-002 — Ma tran Chi tieu</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title data-i18n="TSX002A_TITLE">TSX-002a — Ma trận chỉ tiêu × kỳ</title>
+    <!-- @screen TSX-002a | @pattern R-fin-L-12 Dashboard/Matrix | @density D2 | @anchor matrix | @domain TSX — Time Series Analytics | @api GET /api/v1/sys/period + POST /api/v1/insight/{periods,dupont,roic,zscore} -->
     <style>
         /*
-         * TSX-002 — Ma tran Chi tieu
-         * Screen Type: S1 — Metric Matrix
-         * Pattern: R-tsx-M-01 (Metrics Matrix)
-         * Density: D2
-         * Anchor: matrixTable (primary)
+         * TSX-002a — Ma trận chỉ tiêu × kỳ
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-12 Dashboard / Matrix | Density: D2 | Anchor: matrix
+         *
+         * Domain trace (xem ../domain/design.md §6.1 — 23 screen items):
+         *   ALGO-TSX002A-001: loadMatrixSource → fromFilter · toFilter · matrixSection · matrixRowLabel
+         *   ALGO-TSX002A-002: buildMatrix      → matrixCell · matrixCellHeat · matrixPeriodBadge · legendSection
+         *
+         * ⚠ Mức tô được chuẩn hoá TRONG TỪNG DÒNG — không so sánh chéo giữa các chỉ tiêu khác đơn vị.
          */
         :root {
-            --uk-app-primary:        #2563eb;
-            --uk-app-primary-hover:  #1d4ed8;
-            --uk-app-success:        #16a34a;
-            --uk-app-success-bg:     #dcfce7;
-            --uk-app-danger:         #dc2626;
-            --uk-app-danger-bg:      #fee2e2;
-            --uk-app-warning:        #d97706;
-            --uk-app-warning-bg:     #fef3c7;
-            --uk-app-canvas:         #f8fafc;
-            --uk-app-surface:        #ffffff;
-            --uk-app-surface-sunken: #f8fafc;
-            --uk-app-border:         #e2e8f0;
-            --uk-app-text:          #1e293b;
-            --uk-app-text-muted:    #64748b;
-            --uk-app-radius-lg:      10px;
-            --uk-app-radius-sm:      6px;
-            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
-            --uk-app-gap-xs:         8px;
-            --uk-app-gap-sm:        12px;
-            --uk-app-gap:           15px;
-            --uk-app-gap-lg:        24px;
-            --uk-app-action-height:  36px;
-            --uk-app-card-pad:       16px;
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-success-bg: #dcfce7;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', system-ui, sans-serif;
             background: var(--uk-app-canvas);
             color: var(--uk-app-text);
             font-size: 14px;
-            line-height: 1.5;
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: var(--uk-app-gap-lg);
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--uk-app-gap);
-            flex-wrap: wrap;
-            gap: var(--uk-app-gap-sm);
-        }
-
-        .header__title { font-size: 24px; font-weight: 700; }
-
-        .header__controls {
-            display: flex;
-            gap: var(--uk-app-gap-sm);
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .card {
-            background: var(--uk-app-surface);
-            border-radius: var(--uk-app-radius-lg);
-            box-shadow: var(--uk-app-shadow-sm);
-            overflow: hidden;
-            margin-bottom: var(--uk-app-gap);
-        }
-
-        .card__header {
-            padding: var(--uk-app-card-pad);
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
             border-bottom: 1px solid var(--uk-app-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
+        .z-cmd__right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .z-cmd__filters { display: flex; gap: 14px; flex-wrap: wrap; }
+        .z-cmd__actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-        .card__title { font-size: 15px; font-weight: 600; }
-
-        .card__body { padding: 0; overflow-x: auto; }
-
-        .matrix {
-            border-collapse: collapse;
-            min-width: 100%;
+        .field { display: flex; flex-direction: column; gap: 2px; }
+        .field__label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .4px; color: var(--uk-app-text-muted);
         }
-
-        .matrix th, .matrix td {
-            padding: 10px 12px;
-            border: 1px solid var(--uk-app-border);
-            text-align: right;
-            font-size: 13px;
-            white-space: nowrap;
-        }
-
-        .matrix th {
-            background: var(--uk-app-surface-sunken);
-            color: var(--uk-app-text-muted);
-            font-weight: 500;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 1;
-        }
-
-        .matrix th:first-child {
-            text-align: left;
-            position: sticky;
-            left: 0;
-            z-index: 2;
-        }
-
-        .matrix td:first-child {
-            text-align: left;
-            font-weight: 500;
-            position: sticky;
-            left: 0;
-            background: var(--uk-app-surface);
-            z-index: 1;
-        }
-
-        .matrix .trend-up { color: var(--uk-app-success); }
-        .matrix .trend-down { color: var(--uk-app-danger); }
-
-        .matrix .heat-hot { background: #fee2e2; }
-        .matrix .heat-warm { background: #fef3c7; }
-        .matrix .heat-cool { background: #dcfce7; }
-
-        .input, .select {
-            padding: 8px 12px;
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 14px;
+        .select {
+            padding: 6px 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 12px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text); min-width: 110px;
         }
 
         .btn {
-            height: var(--uk-app-action-height);
-            padding: 0 16px;
-            border-radius: var(--uk-app-radius-sm);
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            font-size: 14px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
         }
-
-        .btn--primary { background: var(--uk-app-primary); color: white; }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
         .btn--primary:hover { background: var(--uk-app-primary-hover); }
         .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work { padding: 24px; max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
+        }
+        .section__title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+
+        /* ===== Matrix ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
+            vertical-align: bottom;
+        }
+        thead th:first-child, tbody th { text-align: left; }
+        tbody th { font-weight: 500; }
+
+        .cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .cell.is-level-0 { background: #f8fafc; }
+        .cell.is-level-1 { background: #dbeafe; }
+        .cell.is-level-2 { background: #93c5fd; }
+        .cell.is-level-3 { background: #3b82f6; color: #ffffff; }
+        .cell.is-missing { background: transparent; color: var(--uk-app-text-muted); }
+
+        .metric-code {
+            font-family: 'Noto Sans Mono', monospace; font-size: 11px;
+            color: var(--uk-app-text-muted); margin-right: 6px;
+        }
+        .metric-label { font-weight: 600; }
+        .period { display: block; margin-bottom: 3px; }
+
+        .badge {
+            display: inline-flex; align-items: center; height: 19px; padding: 0 8px;
+            border-radius: 999px; font-size: 10px; font-weight: 600;
+            background: #e2e8f0; color: var(--uk-app-text-muted);
+        }
+        .badge--ok { background: var(--uk-app-success-bg); color: #15803d; }
+        .badge--warn { background: var(--uk-app-warning-bg); color: #92400e; }
+
+        /* ===== Legend ===== */
+        .legend { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+        .legend li { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--uk-app-text-muted); }
+        .legend__swatch {
+            width: 18px; height: 12px; border-radius: 3px; display: inline-block;
+            border: 1px solid var(--uk-app-border);
+        }
+        .legend__swatch.is-level-0 { background: #f8fafc; }
+        .legend__swatch.is-level-1 { background: #dbeafe; }
+        .legend__swatch.is-level-2 { background: #93c5fd; }
+        .legend__swatch.is-level-3 { background: #3b82f6; }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+        .mock-notice { color: var(--uk-app-warning); font-style: italic; }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
+        }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .z-work { padding: 16px; }
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .z-cmd__right { align-items: flex-start; }
+        }
     </style>
 </head>
 <body>
-<div class="container" id="app" role="main" data-i18n-aria="TSX002A_ARIA_APP">
-    <div class="header" role="banner">
-        <h1 class="header__title" data-i18n="TSX002A_2">Ma tran Chi tieu × Ky</h1>
-        <div class="header__controls">
-            <select class="select" id="select-pack" data-i18n-aria="TSX002A_ARIA_PACK">
-                <option value="profit" data-i18n="TSX002A_3">Pack Sinh loi</option>
-                <option value="liquidity" data-i18n="TSX002A_4">Pack Thanh khoan</option>
-                <option value="leverage" data-i18n="TSX002A_5">Pack Don bay</option>
-            </select>
-            <input class="input" style="width: 180px;" type="text" value="2021-Q1 → 2026-Q2">
-            <label style="display: flex; align-items: center; gap: 6px; font-size: 14px;">
-                <input checked type="checkbox"> <span data-i18n="TSX002A_6">Heatmap D%</span>
-            </label>
-            <button class="btn btn--primary" id="btn-export" type="button" data-i18n="TSX002A_7">Xuat Excel</button>
-        </div>
-    </div>
+<div class="container" id="app" role="main">
 
-    <div class="card">
-        <div class="card__header">
-            <h2 class="card__title" data-i18n="TSX002A_8">Financial Metrics Matrix</h2>
-            <button class="btn btn--outline" style="padding: 6px 12px; font-size: 13px;" id="btn-save-preset" type="button" data-i18n="TSX002A_9">Luu preset</button>
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title" data-i18n="TSX002A_TITLE">Ma trận chỉ tiêu × kỳ</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX002A_SUBTITLE">Đọc nhanh xu hướng từng chỉ tiêu theo chuỗi kỳ</p>
         </div>
-        <div class="card__body">
-            <table class="matrix" id="matrix-table" role="grid">
-                <thead>
-                <tr role="row">
-                    <th scope="col" role="columnheader" data-i18n="TSX002A_10">Metric</th>
-                    <th scope="col" role="columnheader">21Q1</th>
-                    <th scope="col" role="columnheader">21Q2</th>
-                    <th scope="col" role="columnheader">22Q1</th>
-                    <th scope="col" role="columnheader">22Q2</th>
-                    <th scope="col" role="columnheader">23Q1</th>
-                    <th scope="col" role="columnheader">23Q2</th>
-                    <th scope="col" role="columnheader">24Q1</th>
-                    <th scope="col" role="columnheader">24Q2</th>
-                    <th scope="col" role="columnheader">25Q1</th>
-                    <th scope="col" role="columnheader">25Q2</th>
-                    <th scope="col" role="columnheader">26Q1</th>
-                    <th scope="col" role="columnheader">26Q2</th>
-                </tr>
-                </thead>
-                <tbody id="table-body">
-                    <!-- Populated by JS -->
-                </tbody>
-            </table>
+
+        <div class="z-cmd__right">
+            <div class="z-cmd__filters">
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX002A_FILTER_FROM">Từ kỳ</span>
+                    <select class="select">
+                        <option>2024-Q4</option>
+                        <option selected>2025-Q1</option>
+                        <option>2025-Q2</option>
+                        <option>2025-Q3</option>
+                        <option>2025-Q4</option>
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX002A_FILTER_TO">Đến kỳ</span>
+                    <select class="select">
+                        <option>2024-Q4</option>
+                        <option>2025-Q1</option>
+                        <option>2025-Q2</option>
+                        <option>2025-Q3</option>
+                        <option selected>2025-Q4</option>
+                        <option>2026-Q1</option>
+                        <option>2026-Q2</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="z-cmd__actions">
+                <button class="btn btn--outline" type="button" data-i18n="TSX002A_BACK">Quay lại Workspace đa kỳ</button>
+                <button class="btn btn--primary" type="button" data-i18n="TSX002A_ACTION_VARIANCE">Xem biến động theo kỳ</button>
+            </div>
         </div>
-    </div>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+
+        <!-- Matrix -->
+        <section class="card" aria-labelledby="tsx002-matrix-heading">
+            <h2 class="section__title" id="tsx002-matrix-heading" data-i18n="TSX002A_SECTION_MATRIX">Ma trận</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only">Ma trận chỉ tiêu theo kỳ</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-i18n="TSX002A_SECTION_MATRIX">Ma trận</th>
+                            <th scope="col">
+                                <span class="period">2025-Q1</span>
+                                <span class="badge badge--ok" data-i18n="TSX002A_CERT_FINAL">Đã chốt</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2025-Q2</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2025-Q3</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2025-Q4</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2026-Q1</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                            </th>
+                            <th scope="col">
+                                <span class="period">2026-Q2</span>
+                                <span class="badge badge--warn" data-i18n="TSX002A_CERT_DRAFT">Nháp</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.1</span><span class="metric-label">Biên lợi nhuận ròng</span></th>
+                            <td class="cell is-level-0">10.67%</td>
+                            <td class="cell is-level-1">10.89%</td>
+                            <td class="cell is-level-1">10.91%</td>
+                            <td class="cell is-level-2">11.14%</td>
+                            <td class="cell is-missing" title="Kỳ thiếu pack dữ liệu">—</td>
+                            <td class="cell is-level-3">22.61%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.2</span><span class="metric-label">Vòng quay tài sản</span></th>
+                            <td class="cell is-level-0">0.33×</td>
+                            <td class="cell is-level-1">0.34×</td>
+                            <td class="cell is-level-2">0.35×</td>
+                            <td class="cell is-level-3">0.36×</td>
+                            <td class="cell is-missing" title="Kỳ thiếu pack dữ liệu">—</td>
+                            <td class="cell is-level-3">0.36×</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30.3</span><span class="metric-label">Đòn bẩy tài chính</span></th>
+                            <td class="cell is-level-3">2.37×</td>
+                            <td class="cell is-level-2">2.36×</td>
+                            <td class="cell is-level-2">2.35×</td>
+                            <td class="cell is-level-1">2.31×</td>
+                            <td class="cell is-missing" title="Kỳ thiếu pack dữ liệu">—</td>
+                            <td class="cell is-level-0">2.27×</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#30</span><span class="metric-label">ROE</span></th>
+                            <td class="cell is-level-0">8.42%</td>
+                            <td class="cell is-level-1">8.82%</td>
+                            <td class="cell is-level-1">9.00%</td>
+                            <td class="cell is-level-2">9.29%</td>
+                            <td class="cell is-missing" title="Kỳ thiếu pack dữ liệu">—</td>
+                            <td class="cell is-level-3">18.50%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#234</span><span class="metric-label">ROIC</span></th>
+                            <td class="cell is-level-0">4.64%</td>
+                            <td class="cell is-level-1">4.73%</td>
+                            <td class="cell is-level-1">4.81%</td>
+                            <td class="cell is-level-2">4.84%</td>
+                            <td class="cell is-level-0">4.61%</td>
+                            <td class="cell is-level-3">14.27%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#233</span><span class="metric-label">Spread ROIC−WACC</span></th>
+                            <td class="cell is-level-3">−6.51%</td>
+                            <td class="cell is-level-2">−6.42%</td>
+                            <td class="cell is-level-2">−6.34%</td>
+                            <td class="cell is-level-1">−6.31%</td>
+                            <td class="cell is-level-0">−6.54%</td>
+                            <td class="cell is-level-3">3.12%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#141</span><span class="metric-label">EVA</span></th>
+                            <td class="cell is-level-3">−26,96 tr</td>
+                            <td class="cell is-level-2">−27,19 tr</td>
+                            <td class="cell is-level-1">−27,41 tr</td>
+                            <td class="cell is-level-0">−28,15 tr</td>
+                            <td class="cell is-level-3">−29,46 tr</td>
+                            <td class="cell is-level-3">4,28 tr</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><span class="metric-code">#257</span><span class="metric-label">Altman Z″</span></th>
+                            <td class="cell is-level-3">2.54</td>
+                            <td class="cell is-level-2">2.49</td>
+                            <td class="cell is-level-1">2.45</td>
+                            <td class="cell is-level-0">2.42</td>
+                            <td class="cell is-level-0">2.41</td>
+                            <td class="cell is-level-0">2.33</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Legend -->
+        <section class="card" aria-labelledby="tsx002-legend-heading">
+            <h2 class="section__title" id="tsx002-legend-heading" data-i18n="TSX002A_SECTION_LEGEND">Chú giải mức tô</h2>
+
+            <ul class="legend">
+                <li><span class="legend__swatch is-level-0"></span><span data-i18n="TSX002A_LEGEND_LOW">Thấp</span></li>
+                <li><span class="legend__swatch is-level-1"></span><span data-i18n="TSX002A_LEGEND_MEDIUM_LOW">Trung bình thấp</span></li>
+                <li><span class="legend__swatch is-level-2"></span><span data-i18n="TSX002A_LEGEND_MEDIUM_HIGH">Trung bình cao</span></li>
+                <li><span class="legend__swatch is-level-3"></span><span data-i18n="TSX002A_LEGEND_HIGH">Cao</span></li>
+            </ul>
+
+            <p class="hint" data-i18n="TSX002A_LEGEND_NOTE">Mức tô được chuẩn hoá trong từng dòng — không so sánh chéo giữa các chỉ tiêu khác đơn vị.</p>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+                    <span data-i18n="TSX002A_ACTION_HINT">Nguồn: /api/v1/insight/dupont · roic · zscore</span>
+                    <span class="mock-notice" data-i18n="TSX002A_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+                </p>
+        <button class="btn btn--outline" type="button" data-i18n="TSX002A_BACK">Quay lại Workspace đa kỳ</button>
+    </footer>
 </div>
-
-<script>
-// ====================================================================
-// TSX-002 — Screen Controller
-// 5-Layer Architecture
-// ====================================================================
-
-// LAYER 1: I18N
-var i18nData = {
-    vi: {
-        "TSX002A_1": "TSX-002 — Ma tran Chi tieu",
-        "TSX002A_2": "Ma tran Chi tieu × Ky",
-        "TSX002A_3": "Pack Sinh loi",
-        "TSX002A_4": "Pack Thanh khoan",
-        "TSX002A_5": "Pack Don bay",
-        "TSX002A_6": "Heatmap D%",
-        "TSX002A_7": "Xuat Excel",
-        "TSX002A_8": "Financial Metrics Matrix",
-        "TSX002A_9": "Luu preset",
-        "TSX002A_10": "Metric",
-        "TSX002A_ARIA_APP": "Man hinh TSX-002 — Ma tran Chi tieu",
-        "TSX002A_ARIA_PACK": "Chon pack"
-    },
-    en: {
-        "TSX002A_1": "TSX-002 — Metrics Matrix",
-        "TSX002A_2": "Metrics Matrix × Period",
-        "TSX002A_3": "Profit Pack",
-        "TSX002A_4": "Liquidity Pack",
-        "TSX002A_5": "Leverage Pack",
-        "TSX002A_6": "Heatmap D%",
-        "TSX002A_7": "Export Excel",
-        "TSX002A_8": "Financial Metrics Matrix",
-        "TSX002A_9": "Save preset",
-        "TSX002A_10": "Metric",
-        "TSX002A_ARIA_APP": "TSX-002 screen — Metrics Matrix",
-        "TSX002A_ARIA_PACK": "Select pack"
-    }
-};
-
-var currentLang = 'vi';
-
-function i18nGetText(key) {
-    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
-}
-
-function i18nApplyAll() {
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        el.textContent = i18nGetText(key);
-    });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n-aria');
-        el.setAttribute('aria-label', i18nGetText(key));
-    });
-}
-
-// LAYER 2: Domain Data Source
-var DomainDataSource = {
-    metrics: [
-        { name: 'ROE (%)', values: [12.0,12.5,13.0,14.5,15.0,15.5,16.0,16.5,17.0,17.5,18.0,18.5], unit: '%' },
-        { name: 'DSO (ngay)', values: [42,41,40,39,38,37,36,35,34,33,32,31], unit: 'ngay' },
-        { name: 'Current Ratio', values: [1.20,1.22,1.25,1.28,1.30,1.35,1.38,1.40,1.42,1.45,1.48,1.50], unit: '' },
-        { name: 'Gross Margin (%)', values: [25.0,25.5,26.0,27.5,28.0,28.5,29.0,29.5,30.0,30.5,31.0,31.5], unit: '%' }
-    ]
-};
-
-// LAYER 3: Dialog Service
-var DialogService = {
-    showToast: function(message) { alert(message); }
-};
-
-// LAYER 4: Mock Service
-var MockService = {
-    loadMatrix: function(packId, callback) {
-        setTimeout(function() { callback(DomainDataSource.metrics); }, 300);
-    }
-};
-
-// LAYER 5: Component Factory
-var ComponentFactory = {
-    renderMatrix: function(metrics) {
-        var tbody = document.getElementById('table-body');
-        if (!tbody) return;
-        tbody.innerHTML = '';
-
-        metrics.forEach(function(metric) {
-            var tr = document.createElement('tr');
-            var cells = metric.values.map(function(val, i) {
-                var cls = '';
-                var text = val;
-                if (i === metric.values.length - 1 || i === metric.values.length - 2) {
-                    var delta = val - metric.values[i - 1];
-                    if (delta > 0) { cls = 'trend-up'; text = '↑' + val; }
-                    else if (delta < 0) { cls = 'trend-down'; text = '↓' + val; }
-                }
-                if (i === 5 && metric.name.indexOf('DSO') >= 0) cls = 'heat-cool';
-                if (i === 3 && metric.name.indexOf('Gross') >= 0) cls = 'heat-warm';
-                if (i === 3 && metric.name.indexOf('ROE') >= 0) cls = 'heat-warm';
-                return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + text + '</td>';
-            });
-            tr.innerHTML = '<td>' + metric.name + '</td>' + cells.join('');
-            tbody.appendChild(tr);
-        });
-    }
-};
-
-// SCREEN CONTROLLER
-var ScreenController = {
-    state: 'INITIAL',
-    init: function() {
-        i18nApplyAll();
-        this._bindEvents();
-        this._loadData();
-    },
-    _loadData: function() {
-        var self = this;
-        var packId = document.getElementById('select-pack') ? document.getElementById('select-pack').value : 'profit';
-        MockService.loadMatrix(packId, function(data) {
-            ComponentFactory.renderMatrix(data);
-        });
-    },
-    _bindEvents: function() {
-        var self = this;
-        document.getElementById('btn-export').addEventListener('click', function() {
-            DialogService.showToast('Dang xuat Excel...');
-        });
-        document.getElementById('btn-save-preset').addEventListener('click', function() {
-            DialogService.showToast('Luu preset...');
-        });
-        document.getElementById('select-pack').addEventListener('change', function() {
-            self._loadData();
-        });
-    }
-};
-
-document.addEventListener('DOMContentLoaded', function() {
-    ScreenController.init();
-});
-</script>
 </body>
 </html>

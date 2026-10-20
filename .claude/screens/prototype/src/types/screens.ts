@@ -452,21 +452,21 @@ export const SCREENS: ScreenMeta[] = [
         id: 'SYS101',
         modulePath: 'view/sys/101/a',
         htmlSource: 'SYS/101/a/sys-101.html',
-        title: 'Doanh nghiệp & chuẩn BCTC',
+        title: 'Cấu hình doanh nghiệp',
         requiresAuth: true
     },
     {
         id: 'SYS102',
         modulePath: 'view/sys/102/a',
         htmlSource: 'SYS/102/a/sys-102.html',
-        title: 'Thuế suất mô hình',
+        title: 'Tham số thuế mô hình',
         requiresAuth: true
     },
     {
         id: 'SYS103',
         modulePath: 'view/sys/103/a',
         htmlSource: 'SYS/103/a/sys-103.html',
-        title: 'Tài khoản ngân hàng',
+        title: 'TK thanh khoản mặc định',
         requiresAuth: true
     },
     {
@@ -480,21 +480,14 @@ export const SCREENS: ScreenMeta[] = [
         id: 'SYS105',
         modulePath: 'view/sys/105/a',
         htmlSource: 'SYS/105/a/sys-105.html',
-        title: 'Kỳ phân tích & báo cáo',
+        title: 'Kỳ phân tích',
         requiresAuth: true
     },
     {
         id: 'SYS106',
         modulePath: 'view/sys/106/a',
         htmlSource: 'SYS/106/a/sys-106.html',
-        title: 'Cài đặt ngôn ngữ',
-        requiresAuth: true
-    },
-    {
-        id: 'SYS107',
-        modulePath: 'view/sys/107/a',
-        htmlSource: 'SYS/107/a/sys-107.html',
-        title: 'Khôi phục dữ liệu',
+        title: 'Chính sách hiển thị',
         requiresAuth: true
     },
 
@@ -514,61 +507,61 @@ export const SCREENS: ScreenMeta[] = [
         requiresAuth: true
     },
 
-    // TSX - Transaction
+    // TSX - Analysis (Time Series Analytics)
     {
-        id: 'TSX001',
+        id: 'TSX001A',
         modulePath: 'view/tsx/001/a',
         htmlSource: 'TSX/001/a/tsx-001.html',
-        title: 'Workspace Đa kỳ (bảng × chart)',
+        title: 'Workspace đa kỳ',
         requiresAuth: true
     },
     {
         id: 'TSX001B',
         modulePath: 'view/tsx/001/b',
         htmlSource: 'TSX/001/b/tsx-001b.html',
-        title: 'Workspace Multi-Currency Tab',
+        title: 'Quy đổi đa tiền tệ',
         requiresAuth: true
     },
     {
         id: 'TSX001C',
         modulePath: 'view/tsx/001/c',
         htmlSource: 'TSX/001/c/tsx-001c.html',
-        title: 'Workspace Export Tab',
+        title: 'Xuất dữ liệu',
         requiresAuth: true
     },
     {
-        id: 'TSX002',
+        id: 'TSX002A',
         modulePath: 'view/tsx/002/a',
         htmlSource: 'TSX/002/a/tsx-002.html',
-        title: 'Ma trận chỉ tiêu × kỳ (heatmap)',
+        title: 'Ma trận chỉ tiêu × kỳ',
         requiresAuth: true
     },
     {
         id: 'TSX002B',
         modulePath: 'view/tsx/002/b',
         htmlSource: 'TSX/002/b/tsx-002b.html',
-        title: 'Workspace Multi-Currency Tab',
+        title: 'Biến động theo kỳ',
         requiresAuth: true
     },
     {
-        id: 'TSX003',
+        id: 'TSX003A',
         modulePath: 'view/tsx/003/a',
         htmlSource: 'TSX/003/a/tsx-003.html',
-        title: 'So sánh kỳ & YoY / TTM / CAGR',
+        title: 'So sánh kỳ (YoY · TTM · CAGR)',
         requiresAuth: true
     },
     {
-        id: 'TSX101',
+        id: 'TSX101A',
         modulePath: 'view/tsx/101/a',
         htmlSource: 'TSX/101/a/tsx-101.html',
-        title: 'Cặp & bộ metric yêu thích',
+        title: 'Metric yêu thích & dải kỳ mặc định',
         requiresAuth: true
     },
     {
-        id: 'TSX102',
+        id: 'TSX102A',
         modulePath: 'view/tsx/102/a',
         htmlSource: 'TSX/102/a/tsx-102.html',
-        title: 'Đối soát Giao dịch & Chu kỳ',
+        title: 'Period spine & horizon',
         requiresAuth: true
     },
 
@@ -615,7 +608,7 @@ export const CONTEXTS = {
     SET: {label: 'Settings', screens: SCREENS.filter(s => s.id.startsWith('SET'))},
     SYS: {label: 'System', screens: SCREENS.filter(s => s.id.startsWith('SYS'))},
     TAX: {label: 'Tax', screens: SCREENS.filter(s => s.id.startsWith('TAX'))},
-    TSX: {label: 'Transaction', screens: SCREENS.filter(s => s.id.startsWith('TSX'))},
+    TSX: {label: 'Phân tích đa kỳ', screens: SCREENS.filter(s => s.id.startsWith('TSX'))},
     UID: {label: 'UI Design', screens: SCREENS.filter(s => s.id.startsWith('UID'))},
 } as const
 

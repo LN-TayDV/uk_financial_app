@@ -1,430 +1,440 @@
-# TSX-003/a — So sánh kỳ & YoY / TTM / CAGR
+﻿# TSX-003a — So sánh kỳ (YoY · TTM · CAGR)
 
 |                 |                                          |
 |-----------------|------------------------------------------|
-| **Loại**        | Main                                     |
-| **Phân hệ**     | TS (Time Series Analytics)               |
-| **Parent**      | [TSX-001/a](../TSX/001/a/SPEC.md) (Workspace Dashboard) |
-| **Menu**        | Phân tích đa kỳ → So sánh kỳ             |
-| **Persona chính** | CFO                                    |
+| **Loại**        | Child Screen (Comparison Table)          |
+| **Phân hệ**     | TSX — Time Series Analytics (Core)        |
+| **Parent**      | TSX-001a — Workspace đa kỳ               |
+| **Menu**        | Phân tích đa kỳ → Workspace đa kỳ → So sánh kỳ |
+| **Persona chính** | CFO, KTT, Chuyên viên phân tích       |
 | **Priority**    | P1                                       |
-| **Độ chín**     | C                                        |
-| **Screen Type** | S1 Analysis · Density D1 · Anchor: comparisonTable · Screen Role: main · Pattern: Domain Model (List Table + Action Bar) |
-| **Bounded Context** | TSX (Time Series) — Subdomain: Comparison Analysis, Type: Core |
-| **Damodaran BC** | BC-5 (Performance KPIs — Δ/Δ%) + BC-3 (Time Spine — CAGR/TTM) |
+| **Độ chín**     | B                                        |
+| **Screen Type** | S1 Analysis                              |
+| **Pattern**     | R-fin-L-12 Dashboard / Matrix             |
+| **Bounded Context** | TSX — Time Series Analytics (Core · Analysis Service) |
+| **Damodaran BC** | BC-3 (Time Spine) · BC-5 (Performance KPIs) |
+| **Route**       | `/view/tsx/003/a`                        |
+| **API**         | `GET /api/v1/sys/period` · `POST /api/v1/insight/{periods,dupont,roic,zscore}` |
+| **Nguồn SoT**   | `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T2, T3) · §5 (BR-TSX-006…009) |
 
 ---
 
 ## §1 Mục đích
 
-So sánh kỳ theo 4 chế độ — COMPARE_2 (2 kỳ tùy chọn), YoY (cùng kỳ năm trước), TTM (trailing 12 tháng), CAGR (tăng trưởng kép) — bảng metric × giá trị với Δ/Δ%.
+So sánh **8 chỉ tiêu** giữa các mốc thời gian khác nhau trong **1 bảng 7 cột**:
+
+| Cột | Ý nghĩa | Quy tắc |
+|-----|----------|---------|
+| **Kỳ cơ sở** | Giá trị của chỉ tiêu tại kỳ người dùng chọn | — |
+| **Kỳ so sánh** | Giá trị tại kỳ thứ 2 người dùng chọn | — |
+| **Δ% cơ sở/so sánh** | `(base − compare) / |compare|` | BR-TSX-006 |
+| **YoY** | Kỳ cơ sở so **cùng kỳ năm trước** | BR-TSX-007 |
+| **TTM (4 quý)** | Lũy kế 4 quý tính đến kỳ cơ sở | BR-TSX-009 |
+| **CAGR toàn chuỗi** | `(v_end/v_start)^(1/n) − 1` từ kỳ đầu chuỗi tới kỳ cơ sở | BR-TSX-008 |
+
+> ⚠ **Mọi cột so sánh đều là derived** — backend **không** có endpoint so sánh / TTM / CAGR.
+> Ô không tính được phải hiện `—` **kèm lý do** (tooltip), **không** được điền `0`.
 
 ## §2 User story
 
-> Là **CFO**, tôi muốn **so sánh quý này với cùng kỳ năm trước cho nhiều metric**, để **báo cáo biến động nhanh cho HĐQT**.
+> Là **KTT**, tôi muốn **đối chiếu chỉ tiêu giữa kỳ này, kỳ cùng kỳ năm trước và lũy kế 4 quý**,
+> để **thấy xu hướng dài hạn chứ không chỉ một quý**.
 
 ## §3 Điều kiện vào / Deep-link
 
 ### 3.1 Điều kiện vào
 
-- Truy cập từ TSX-001/a: menu "Phân tích đa kỳ → So sánh kỳ".
-- Deep-link: `?mode=YOY&from=&to=` — prefill mode và dải kỳ.
+- Người dùng đã xác thực.
+- Truy cập từ TSX-001a → nút [So sánh kỳ], hoặc deep-link `/view/tsx/003/a`.
+- **Không** yêu cầu tham số bắt buộc — màn deep-link tự đủ.
 
 ### 3.2 Deep-link / Navigation Model
 
 | Loại quan hệ | Khai báo |
 |--------------|----------|
-| **Ngữ cảnh** | Screen chính (role: main) |
+| **Deep-link** | `/view/tsx/003/a` → TSX-003a (không cần param) |
+| **Entry point** | Không — màn con, chỉ mở được từ TSX-001a |
+| **Phân cấp** | `parentScreen: 'TSX001A'` — TSX-001a là cha |
+| **Ngữ cảnh** | `inherits = []`, `requiredParams = []` |
+| **restoreOnBack** | `['tsxRange']` — khi quay lại TSX-001a, giữ dải kỳ đã chọn |
 
 **Navigation detail:**
 
 | Từ | Điều kiện | Đến tiếp | Cơ chế |
 |----|-----------|----------|--------|
-| TSX-001/a | Menu "Phân tích đa kỳ → So sánh kỳ" | TSX-003/a | Route change |
-| TSX-003/a | Click row | TSX-001 chart metric | Click row (domain §6.1: drill to TSX-001) |
-| TSX-003/a | Export | XLSX | exportBtn |
+| TSX-001a | [So sánh kỳ] | TSX-003a | `router.push({name:'TSX003A', query:{from,to}})` |
+| TSX-003a | [Quay lại Workspace đa kỳ] | TSX-001a | `router.push({name:'TSX001A'})` |
 
----
+> ⚠ **Quy ước deep-link riêng của màn này**: màn cha gửi `?from=&to=` theo nghĩa **dải kỳ**
+> (from = kỳ đầu, to = kỳ cuối). Màn so sánh **đảo chiều**: `to` → **kỳ cơ sở**,
+> `from` → **kỳ so sánh**. Xem `tsx003.vm.ts` (`loadData`).
 
 ## §4 Layout (wireframe)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: List Table + Action Bar (domain §6.1 header: PATTERN-007).
+> **Business Pattern:** R-fin-L-12 Dashboard / Matrix — 1 bảng so sánh 7 cột + ghi chú công thức.
+> **Không tab.**
 
 ### 4.1 Pattern Decision
 
-**Pattern:** List Table + Action Bar — anchor `comparisonTable`. Action bar: mode selector (4 chế độ) + metric multi-select + grain + period inputs theo mode + export + nav. Domain Model: PeriodComparison AR với CompareMode enum + Grain/PeriodId VOs; ComparisonResult view model. **Chart removed** (not in domain §6.1 Screen Item Traceability — no chart items; DOMAIN_GAP pending step-2 backfill if chart required). Chart drill: click row → TSX-001 chart cho metric đó.
+**Pattern:** R-fin-L-12 Dashboard / Matrix.
+**Phù hợp vì:** màn là **1 bảng so sánh** — các cột là các "góc nhìn" khác nhau trên cùng 1 chỉ tiêu.
+Tách tab sẽ làm mất khả năng so trực tiếp giữa Δ% · YoY · TTM · CAGR.
 
 ### 4.2 Zone Allocation
 
-| Zone | ASCII Region | Content | Primitive | SDL Rule |
-|------|--------------|---------|-----------|----------|
-| Z-CMD | Top | Mode selector + metric multi-select + grain + period inputs + export + nav | FP-03, FP-04 | R03-R18 |
-| Z-WORK | Center | Comparison table (Metric × values theo mode) + delta status | FP-01, FP-02 | R07 |
-| Z-FB | Feedback | Title + loading + error | FP-06 | R19-R24 |
+| Zone | ASCII Region | Content | Primitive | Note |
+|------|--------------|---------|-----------|------|
+| Z-CMD | Top | H1 + subtitle + [Kỳ cơ sở] [Kỳ so sánh] + [Quay lại Workspace đa kỳ] | FP-06, FP-07 | 1 `<h1>` duy nhất |
+| Z-WORK | Center | Section bảng so sánh (8 dòng × 6 cột số) + ghi chú định nghĩa cột | FP-01, FP-02 | Bảng cuộn ngang |
+| Z-ACTION | Bottom | Hint nguồn dữ liệu + [Quay lại Workspace đa kỳ] | FP-06 | — |
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (S1 Analysis · Density D1 · Anchor: comparisonTable)
-┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ [Xuất Excel]   [Trở về Workspace]                                             │
-│ Chế độ: [So sánh 2 kỳ ▼]  Metric: [ROE ▼][DSO ▼]   Ngành: [M ▼]             │
-│ Kỳ A: [2026-Q2 ▼]   Kỳ B: [2025-Q2 ▼]   (CAGR: từ [___] đến [___])           │
-├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
-│                                                                               │
-│ ┌─ BẢNG SO SÁNH (scroll ngang) ─────────────────────────────────────────┐    │
-│ │ Chỉ tiêu        │ 25-Q2    │ 26-Q2    │ QoQ    │ YoY    │ CAGR 3Y │    │
-│ │──────────────────┼───────────┼───────────┼────────┼─────────┼───────────│    │
-│ │ ROE             │   18.5%  │   17.2%  │  -1.3% │  -1.3%  │  +0.8%  │ 🔴 │
-│ │ DSO             │     45    │     42    │   -3   │   -3    │   +1.2  │ ✅ │
-│ │ NPM             │   12.3%  │   12.1%  │  -0.2% │  -0.2%  │  +0.3%  │ 🟡 │
-│ │                 │           │           │        │        │         │    │
-│ │ 🔴 = giảm · 🟡 = thay đổi nhẹ (0–2%) · ✅ = cải thiện (>2%)              │    │
-│ │ — = không áp dụng (kỳ đầu, không có kỳ so sánh)                            │    │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │
-│                                                                               │
-└─ Z-FB ────────────────────────────────────────────────────────────────────────┘
-│ [loadingState] / [errorState]                                               │
-└─────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
+┌─ Z-CMD ─────────────────────────────────────────────────────────────────────────────┐
+│ So sánh kỳ (YoY · TTM · CAGR)                        [← Quay lại Workspace đa kỳ]     │
+│ Đối chiếu chỉ tiêu giữa 2 kỳ, cùng kỳ năm trước, lũy kế 4 quý và tăng trưởng kép    │
+│                                              [Kỳ cơ sở ▾][Kỳ so sánh ▾]            │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────────┤
+│ Bảng so sánh                                                                              │
+│ ┌────────────────────┬─────────┬─────────┬──────────┬──────────┬──────────┬────────┐│
+│ │ Chỉ tiêu           │Kỳ cơ sở │Kỳ so   │Δ% cơ sở/ │  YoY     │TTM (4 quý)│ CAGR   ││
+│ │                    │2026-Q2  │sánh    │so sánh   │          │          │        ││
+│ │                    │         │2026-Q1  │          │          │          │        ││
+│ │ #30   ROE           │ 18.50%  │  —      │   —      │   —      │   —      │+2.10% ││
+│ │ #234  ROIC          │ 14.27%  │ 4.61%   │+209.50%  │+168.22%  │   —      │+7.42% ││
+│ │ #233  Spread        │  3.12%  │−6.54%   │+147.44%  │+120.19%  │   —      │+8.91% ││
+│ │ #141  EVA           │  4,28tr │−29,46tr │+114.69%  │+109.85%  │−77,13tr  │ —     ││
+│ │ #257  Altman Z″     │  2.33   │  2.41   │  −3.32%  │  −3.94%  │   —      │ −1.21%││
+│ └────────────────────┴─────────┴─────────┴──────────┴──────────┴──────────┴────────┘│
+│ YoY so kỳ cùng quý năm trước. TTM lũy kế 4 quý tính đến kỳ cơ sở. CAGR tính từ kỳ  │
+│ đầu chuỗi tới kỳ cơ sở.                                                             │
+├─ Z-ACTION ──────────────────────────────────────────────────────────────────────────┤
+│ Nguồn: /api/v1/insight/dupont · roic · zscore (các cột so sánh tính tại UI)          │
+│                                                       [← Quay lại Workspace đa kỳ]   │
+└───────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
-- Mode thay đổi → re-fetch `/analytics/compare` với mode mới → LOADING → LOADED.
-- Kỳ A/Kỳ B thay đổi → re-fetch → LOADING → LOADED.
-- Click row → drill to TSX-001 chart cho metric đó.
-- Grain M disable TTM; Q/Y grain disable TTM (BR-TSX-003).
-- CAGR cần dải ≥ 3 kỳ (BR-TSX-002).
-- A = 0 → Δ% = N/A (nên trong domain rule).
-- CERT badge per period: ✅ CERT OK · ⏳ draft.
+- 5 nguồn được gọi **song song** khi mount (`Promise.all`) — lỗi bất kỳ → ERROR.
+- Màn dùng **toàn bộ** kỳ có dữ liệu (không lọc dải) — YoY/TTM/CAGR cần kỳ ngoài dải đang xem.
+- Mỗi ô có `title` = **lý do** không tính được (VD: "Không có kỳ cùng kỳ năm trước").
+- **TTM** chỉ tính cho dòng `unit === 'money'` (chỉ tiêu dòng tiền) → các dòng khác hiện
+  `—` với lý do "TTM chỉ áp dụng cho chỉ tiêu dòng tiền".
+- **TTM** cần **4 quý liên tiếp** tính đến kỳ cơ sở → thiếu 1 quý là `—` ("Chưa đủ 4 quý liên tiếp").
+- **CAGR** cần ≥ 2 kỳ và giá trị đầu > 0 → thiếu là `—` ("Chưa đủ 2 kỳ để tính CAGR").
+- Mặc định: kỳ cơ sở = kỳ cuối chuỗi, kỳ so sánh = kỳ kế trước.
 
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
-| comparisonTitle | Z-FB | title | ✓ | L | always |
-| modeSelector | Z-CMD | select | ✓ | M | always |
-| metricSelector | Z-CMD | multi-select | ✓ | M | always |
-| grainSelector | Z-CMD | select | ✓ | S | always |
-| periodASelector | Z-CMD | select | ✓ | M | COMPARE_2/YOY |
-| periodBSelector | Z-CMD | select | ✓ | M | COMPARE_2/YOY |
-| fromPeriodInput | Z-CMD | input | — | M | CAGR |
-| toPeriodInput | Z-CMD | input | — | M | CAGR |
-| exportBtn | Z-CMD | button | ✓ | S | LOADED |
-| comparisonTable | Z-WORK | table | ✓ | L | LOADED |
-| metricNameCol | Z-WORK | table-col | ✓ | M | per row |
-| valueACol | Z-WORK | table-col | ✓ | S | per row |
-| valueBCol | Z-WORK | table-col | ✓ | S | per row |
-| deltaCol | Z-WORK | table-col | ✓ | S | per row |
-| deltaPctCol | Z-WORK | table-col | ✓ | S | per row |
-| cagrCol | Z-WORK | table-col | — | S | CAGR mode |
-| ttmCol | Z-WORK | table-col | — | S | TTM mode |
-| positiveDelta | Z-WORK | status | ✓ | S | per cell (Δ > 0) |
-| negativeDelta | Z-WORK | status | ✓ | S | per cell (Δ < 0) |
-| loadingState | Z-FB | skeleton | — | XL | LOADING |
-| errorState | Z-FB | feedback | — | S | ERROR |
+| pageTitle | Z-CMD | title | ✓ | S | always |
+| pageSubtitle | Z-CMD | subtitle | ✓ | M | always |
+| fieldBase | Z-CMD | select | ✓ | S | LOADED · `allPeriodIds` |
+| fieldCompare | Z-CMD | select | ✓ | S | LOADED · `allPeriodIds` |
+| backBtn | Z-CMD | [DES] | ✓ | S | always |
+| comparisonSection | Z-WORK | section | ✓ | L | LOADED + ≥ 2 kỳ |
+| comparisonHeaderCell | Z-WORK | th | ✓ | S | 7 cột |
+| comparisonRowLabel | Z-WORK | th | ✓ | M | 8 dòng |
+| baseCell | Z-WORK | td | ✓ | S | mỗi dòng |
+| compareCell | Z-WORK | td | ✓ | S | mỗi dòng |
+| deltaCell | Z-WORK | td | ✓ | S | BR-TSX-006 |
+| yoyCell | Z-WORK | td | ✓ | S | BR-TSX-007 |
+| ttmCell | Z-WORK | td | ✓ | S | BR-TSX-009 |
+| cagrCell | Z-WORK | td | ✓ | S | BR-TSX-008 |
+| cellReason | Z-WORK | tooltip | — | S | mỗi ô `null` |
+| noteHint | Z-WORK | hint | ✓ | M | LOADED — định nghĩa cột |
+| actionHint | Z-ACTION | hint | — | S | always |
+| loadingState | Z-WORK | skeleton | — | XL | LOADING |
+| errorState | Z-WORK | alert | — | L | ERROR |
+| emptyState | Z-WORK | empty | — | M | LOADED + < 2 kỳ |
 
 ### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| modeSelector | change | set mode | comparePeriods(query) | LOADING → LOADED | ComparisonChanged |
-| metricSelector | change | set metrics | comparePeriods(query) | LOADING → LOADED | ComparisonChanged |
-| grainSelector | change | set grain | comparePeriods(query) | LOADING → LOADED | ComparisonChanged |
-| periodASelector | change | set kyA | comparePeriods(query) | LOADING → LOADED | ComparisonChanged |
-| periodBSelector | change | set kyB | comparePeriods(query) | LOADING → LOADED | ComparisonChanged |
-| fromPeriodInput | change | set from | comparePeriods(query) | LOADING → LOADED | ComparisonChanged |
-| toPeriodInput | change | set to | comparePeriods(query) | LOADING → LOADED | ComparisonChanged |
-| exportBtn | click | export XLSX | exportComparison(results) | — | ComparisonExported |
-| loadData | screen open | load comparison | comparePeriods(query) | INITIAL → LOADING → LOADED | ComparisonLoaded |
+| mount | mount | `getPeriodSpine` + `getInsightPeriods` + `getDupontRange` + `getRoicRange` + `getZScoreRange` (song par) | ALGO-TSX003-001 | INITIAL → LOADING → LOADED | TSX003_LOADING |
+| fieldBase | change | set base period | ALGO-TSX003-002 | LOADED | — |
+| fieldCompare | change | set compare period | ALGO-TSX003-002 | LOADED | — |
+| deltaCell | render | `deltaPctBetween(base, compare)` | ALGO-TSX003-002 | LOADED | TSX003_NO_VALUE |
+| yoyCell | render | `yoyPeriodId(base)` + `deltaPctBetween` | ALGO-TSX003-003 | LOADED | TSX003_REASON_NO_YOY |
+| ttmCell | render | cộng 4 quý liên tiếp (chỉ dòng `money`) | ALGO-TSX003-004 | LOADED | TSX003_REASON_NO_TTM / _TTM_INCOMPLETE |
+| cagrCell | render | `cagrPct(first, base, nQuarters)` | ALGO-TSX003-005 | LOADED | TSX003_REASON_NO_CAGR / _ZERO_BASE |
+| backBtn | click | navigate | — | — | — |
+| retry | click | reload | ALGO-TSX003-001 | LOADING → LOADED | TSX003_RETRY |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Không có kỳ cùng kỳ năm trước | `yoyPeriodId(base)` không có trong chuỗi | YoY = `—` + lý do | BR-TSX-007 |
+| Chỉ tiêu không phải dòng tiền | `unit ≠ 'money'` | TTM = `—` + lý do | BR-TSX-009 |
+| Chưa đủ 4 quý liên tiếp | `baseIdx < 3` hoặc thiếu 1 quý | TTM = `—` + lý do | BR-TSX-009 |
+| Chưa đủ 2 kỳ để tính CAGR | `nQuarters ≤ 0` | CAGR = `—` + lý do | BR-TSX-008 |
+| Giá trị đầu kỳ = 0 | `firstValue = 0` → `(0)^(1/n)` | CAGR = `—` + lý do | BR-TSX-008 |
+| Kỳ thiếu pack | `values[i] === null` | Ô = `—` + lý do "Kỳ không có dữ liệu" | BR-TSX-004 |
+| < 2 kỳ có dữ liệu | `allPeriodIds.length < 2` | Màn hiện empty | — |
+
+### 4.7 ALGO Mapping
+
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| comparisonSection · fieldBase · fieldCompare | ALGO-TSX003-001 | Nạp 5 nguồn & dựng toàn bộ chuỗi kỳ |
+| baseCell · compareCell · deltaCell | ALGO-TSX003-002 | Lấy giá trị 2 kỳ & tính Δ% (BR-TSX-006) |
+| yoyCell | ALGO-TSX003-003 | So cùng kỳ năm trước (BR-TSX-007) |
+| ttmCell | ALGO-TSX003-004 | Lũy kế 4 quý (BR-TSX-009) |
+| cagrCell | ALGO-TSX003-005 | Tăng trưởng kép toàn chuỗi (BR-TSX-008) |
 
 ---
 
 ## §5 Trường & control
 
 | Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|----------|------|:--:|-----------------|
-| `comparisonTitle` | Tiêu đề so sánh | Title | | domain §6.1 #1 |
-| `modeSelector` | Chế độ so sánh | Select | So sánh 2 kỳ / YoY / TTM / CAGR | CompareQuery.mode |
-| `metricSelector` | Chỉ số | Multi-select | | CompareQuery.metricIds |
-| `grainSelector` | Ngành | Select | M / Q / Y | CompareQuery.grain |
-| `periodASelector` | Kỳ A | Select | | CompareQuery.kyA |
-| `periodBSelector` | Kỳ B | Select | | CompareQuery.kyB |
-| `fromPeriodInput` | Từ kỳ | Input | | CompareQuery.from |
-| `toPeriodInput` | Đến kỳ | Input | | CompareQuery.to |
-| `metricNameCol` | Chỉ số | Table-col | | CompareResult.metricId |
-| `valueACol` | Giá trị kỳ A | Table-col | | CompareResult.valueA |
-| `valueBCol` | Giá trị kỳ B | Table-col | | CompareResult.valueB |
-| `deltaCol` | Δ | Table-col | | CompareResult.delta |
-| `deltaPctCol` | Δ% | Table-col | | CompareResult.deltaPct |
-| `cagrCol` | CAGR | Table-col | | CompareResult.cagr |
-| `ttmCol` | TTM | Table-col | | CompareResult.ttm |
-| `positiveDelta` | Tăng | Status | | CompareResult.delta > 0 |
-| `negativeDelta` | Giảm | Status | | CompareResult.delta < 0 |
+|----|----------|------|----|-----------------|
+| F1 | Kỳ cơ sở | select | ✓ | `allPeriodIds` · mặc định = kỳ cuối chuỗi |
+| F2 | Kỳ so sánh | select | ✓ | `allPeriodIds` · mặc định = kỳ kế trước |
+| F3 | Kỳ cơ sở (giá trị) | table cell | — | `valueAt(row, basePeriod)` |
+| F4 | Kỳ so sánh (giá trị) | table cell | — | `valueAt(row, comparePeriod)` |
+| F5 | Δ% cơ sở/so sánh | table cell | — | `(base − compare) / |compare| × 100` (BR-TSX-006) |
+| F6 | YoY | table cell | — | `(base − base_năm_trước) / |base_năm_trước| × 100` (BR-TSX-007) |
+| F7 | TTM (4 quý) | table cell | — | Tổng 4 quý liên tiếp tính đến kỳ cơ sở (BR-TSX-009) |
+| F8 | CAGR toàn chuỗi | table cell | — | `(v_base/v_first)^(1/n) − 1` (BR-TSX-008) |
 
----
+> ⚠ **Cột TTM** chỉ có dữ liệu cho dòng `#141 EVA` (`unit = 'money'`) — đây là **quy tắc nghiệp vụ**
+> (BR-TSX-009), không phải thiếu dữ liệu. Các dòng khác hiện `—` kèm lý do tương ứng.
 
 ## §6 Hành động
 
-| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
-|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| comparePeriods | So sánh kỳ | COMMAND | Mode/kỳ thay đổi | UC-TSX-030..033 | CompareQuery | BR-TSX-002 (CAGR≥3), BR-TSX-003 (TTM grain M) | Fetch `/analytics/compare`, compute Δ/Δ%/CAGR/TTM | LOADED | ERROR | LOADING → LOADED | — |
-| exportComparison | Xuất Excel | COMMAND | Click [Xuất Excel] | UC-TSX-004 | results | LOADED only | Export results to XLSX | — | — | LOADED | — |
-| loadData | Tải dữ liệu | — | Screen open | UC-TSX-030..033 | — | — | comparePeriods(default query) | LOADED | ERROR | INITIAL → LOADING → LOADED | — |
-
----
+| Mã | Hành động | Loại | Command/Query | Điều kiện | Tác động |
+|----|-----------|------|---------------|-----------|----------|
+| A1 | Nạp chuỗi chỉ tiêu | query | `GET /api/v1/sys/period` + `POST /api/v1/insight/*` | mount / retry | LOADING → LOADED |
+| A2 | Đổi kỳ cơ sở | filter | — | LOADED | Tính lại 4 cột so sánh |
+| A3 | Đổi kỳ so sánh | filter | — | LOADED | Tính lại Δ% |
+| A4 | Quay lại Workspace đa kỳ | navigation | — | always | `router.push('TSX001A')` |
+| A5 | Thử lại | retry | 5 nguồn | ERROR | LOADING → LOADED |
 
 ## §7 API / dữ liệu (DTO definitions)
-
-> **Traceability:** DTOs trace to domain/design.md §3/§4/§5 VOs + CompareQuery/CompareResult + ALGO-TSX003-001/002.
 
 ### 7.1 Request DTO
 
 ```typescript
-interface CompareQuery {
-    mode: 'COMPARE_2' | 'YOY' | 'TTM' | 'CAGR';
-    metrics: string[];
-    kyA?: string;
-    kyB?: string;
-    from?: string;
-    to?: string;
-    grain: 'M' | 'Q' | 'Y';
+interface InsightRangeRequest {
+  orgTaxId: string | null;
+  from: string | null;
+  to: string | null;
 }
 ```
+
+> Gọi `POST /api/v1/insight/*` **không tham số dải** — màn cần **toàn bộ** chuỗi kỳ.
 
 ### 7.2 Result DTO
 
 ```typescript
-interface CompareResult {
-    metricId: string;
-    valueA?: number;
-    valueB?: number;
-    delta?: number;
-    deltaPct?: number;
-    cagr?: number;
-    ttm?: number;
+interface InsightPeriodStatus {
+  periodId: string; readiness: string; certStatus: string;
+  dupontReady: boolean; certifiedBy: string | null; certifiedAt: string | null;
 }
-
-interface ComparisonResponse {
-    results: CompareResult[];
-    mode: string;
-    grain: string;
-    generatedAt: string;
+interface DupontPoint {
+  periodId: string; missing: boolean;
+  profitMargin: number | null; assetTurnover: number | null;
+  equityMultiplier: number | null; roe: number | null; certStatus: string;
+}
+interface RoicPoint {
+  periodId: string; missing: boolean; nopat: number | null; investedCapital: number | null;
+  roicPct: number | null; spreadPct: number | null; eva: number | null; waccPct: number | null;
+  certStatus: string;
+}
+interface ZScorePoint {
+  periodId: string; missing: boolean; x1: number|null; x2: number|null; x3: number|null;
+  x4: number|null; x5: number|null; z: number|null; vung: string|null; certStatus: string;
+}
+interface PeriodSpine {
+  periodId: string; periodLabel: string; asOf: string; grain: string;
+  compareSpan: string; dataStatus: string; availablePeriods: string[];
 }
 ```
 
 ### 7.3 Enums
 
-| Enum | Values |
-|------|--------|
-| `CompareMode` | `COMPARE_2`, `YOY`, `TTM`, `CAGR` |
-| `Grain` | `M`, `Q`, `Y` |
+```typescript
+// readiness : 'Trống' | 'Đủ' | 'Thiếu'
+// certStatus: 'Đã chốt' | 'Nháp' | 'Mở lại'
+// ComparisonReason:
+ //   'Kỳ không có dữ liệu'
+ //   'Không có kỳ cùng kỳ năm trước'
+ //   'TTM chỉ áp dụng cho chỉ tiêu dòng tiền'
+ //   'Chưa đủ 4 quý liên tiếp'
+ //   'Chưa đủ 2 kỳ để tính CAGR'
+ //   'Giá trị đầu kỳ bằng 0'
+```
 
----
+## §8 Empty / Error states
 
-## §8 Empty / Error States
-
-| State | Copy VN |
-|-------|---------|
-| **INITIAL** | Màn hình mở, chưa có comparison loaded |
-| **LOADING** | "Đang tải..." — fetching comparison data |
-| **LOADED** | Bảng so sánh sẵn sàng; Δ/Δ% hiển thị |
-| **ERROR** | Data fetch failed hoặc validation error |
-
----
+| State | Điều kiện | Copy (vi) | Hành vi |
+|-------|-----------|-----------|---------|
+| `LOADING` | đang gọi 5 nguồn | "Đang tải dữ liệu so sánh…" | skeleton + `role="status"` |
+| `ERROR` | 1 nguồn lỗi | "Không tải được dữ liệu so sánh" + [Thử lại] | `role="alert"` |
+| `EMPTY` | `allPeriodIds.length < 2` | "Chưa có kỳ nào để so sánh" | ẩn bảng |
+| Ô không có dữ liệu | giá trị `null` | "—" + tooltip "Kỳ không có dữ liệu" | **không** phải `0` |
+| Ô YoY không tính được | không có kỳ cùng kỳ năm trước | "—" + tooltip "Không có kỳ cùng kỳ năm trước" | BR-TSX-007 |
+| Ô TTM không áp dụng | dòng không phải dòng tiền | "—" + tooltip "TTM chỉ áp dụng cho chỉ tiêu dòng tiền" | BR-TSX-009 |
+| Ô TTM thiếu quý | chưa đủ 4 quý liên tiếp | "—" + tooltip "Chưa đủ 4 quý liên tiếp" | BR-TSX-009 |
+| Ô CAGR không tính được | < 2 kỳ | "—" + tooltip "Chưa đủ 2 kỳ để tính CAGR" | BR-TSX-008 |
+| Ô CAGR mẫu số 0 | `firstValue = 0` | "—" + tooltip "Giá trị đầu kỳ bằng 0" | BR-TSX-008 |
 
 ## §9 State Machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> INITIAL
-    INITIAL --> LOADING: screen open / loadData()
-    LOADING --> LOADED: ComparisonLoaded
-    LOADING --> ERROR: fetch failed / validation failed
-    LOADED --> LOADING: mode/kỳ/threshold changed (re-fetch)
-    ERROR --> LOADING: click [Thử lại] / loadData lại
+```
+INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi kỳ cơ sở / kỳ so sánh)
+   │                  │                │
+   │                  └──error──▶ ERROR ◀──retry──┘
+   └──────────────────────────────────────────────┘
 ```
 
-**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
-- `INITIAL`: Screen opened, no comparison loaded.
-- `LOADING`: Fetching comparison data from `/analytics/compare`.
-- `LOADED`: Comparison results ready; Δ/Δ% displayed.
-- `ERROR`: Fetch failed or validation error.
+| State | Mô tả |
+|-------|-------|
+| INITIAL | Màn vừa mở, chưa gọi API |
+| LOADING | 5 nguồn đang chạy song song |
+| LOADED | Bảng so sánh hiển thị |
+| ERROR | Lỗi nạp — panel lỗi + [Thử lại] |
 
----
+> Màn **read-only** → không có `DIRTY / SAVING / SAVED`.
 
 ## §10 §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+| UI element | DTO field | Domain concept | ALGO | Use Case |
+|------------|-----------|----------------|------|----------|
+| comparisonSection | 3 pack `insight/*` | MetricSeries | ALGO-TSX003-001 | UC-TSX-004-001 |
+| comparisonRowLabel | `TSX_ROW_DEFS` | MetricRowDefinition | ALGO-TSX003-001 | UC-TSX-004-001 |
+| baseCell | `valueAt(row, basePeriod)` | ComparisonCell | ALGO-TSX003-002 | UC-TSX-004-002 |
+| compareCell | `valueAt(row, comparePeriod)` | ComparisonCell | ALGO-TSX003-002 | UC-TSX-004-002 |
+| deltaCell | derived | DeltaComparison | ALGO-TSX003-002 | UC-TSX-004-002 |
+| yoyCell | derived (`yoyPeriodId`) | YearOverYearComparison | ALGO-TSX003-003 | UC-TSX-004-003 |
+| ttmCell | derived (4 quý) | TrailingTwelveMonthValue | ALGO-TSX003-004 | UC-TSX-004-004 |
+| cagrCell | derived (`cagrPct`) | CompoundGrowthRate | ALGO-TSX003-005 | UC-TSX-004-005 |
+| cellReason | derived | ComparisonReason | ALGO-TSX003-002…005 | UC-TSX-004-002…005 |
+| fieldBase / fieldCompare | `allPeriodIds` | PeriodStatus | ALGO-TSX003-001 | UC-TSX-004-001 |
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 21 items, PASS ≥10).
-
-**§10 items traced (từ UI thực tế của TSX-003a):**
-
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|---|-------------|------|----------------|-----------|------|----------|----------|
-| 1 | comparisonTitle | DISPLAY | Tiêu đề so sánh kỳ | — | — | UC-TSX-030 | Static |
-| 2 | modeSelector | SELECT | Chế độ so sánh | CompareQuery.mode | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 3 | metricSelector | MULTI-SELECT | MetricIds[] | CompareQuery.metricIds | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 4 | grainSelector | SELECT | Grain (M/Q/Y) | CompareQuery.grain | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 5 | periodASelector | SELECT | Kỳ A (kyA) | CompareQuery.kyA | ALGO-TSX003-001 | UC-TSX-030/031 | LOADED |
-| 6 | periodBSelector | SELECT | Kỳ B (kyB) | CompareQuery.kyB | ALGO-TSX003-001 | UC-TSX-030/031 | LOADED |
-| 7 | fromPeriodInput | INPUT | Từ kỳ (CAGR) | CompareQuery.from | ALGO-TSX003-002 | UC-TSX-033 | LOADED |
-| 8 | toPeriodInput | INPUT | Đến kỳ (CAGR) | CompareQuery.to | ALGO-TSX003-002 | UC-TSX-033 | LOADED |
-| 9 | comparisonTable | TABLE | Bảng so sánh | CompareResult[] | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 10 | metricNameCol | TABLE-COL | MetricId | CompareResult.metricId | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 11 | valueACol | TABLE-COL | Giá trị kỳ A | CompareResult.valueA | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 12 | valueBCol | TABLE-COL | Giá trị kỳ B | CompareResult.valueB | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 13 | deltaCol | TABLE-COL | Δ | CompareResult.delta | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 14 | deltaPctCol | TABLE-COL | Δ% | CompareResult.deltaPct | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 15 | cagrCol | TABLE-COL | CAGR | CompareResult.cagr | ALGO-TSX003-002 | UC-TSX-033 | LOADED |
-| 16 | ttmCol | TABLE-COL | TTM | CompareResult.ttm | ALGO-TSX003-001 | UC-TSX-032 | LOADED |
-| 17 | positiveDelta | STATUS | Δ > 0 | CompareResult.delta > 0 | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 18 | negativeDelta | STATUS | Δ < 0 | CompareResult.delta < 0 | ALGO-TSX003-001 | UC-TSX-030..033 | LOADED |
-| 19 | exportBtn | COMMAND | Xuất Excel | — | UC-TSX-004 | LOADED | LOADED |
-| 20 | loadingState | FEEDBACK | Đang tải | — | ALGO-TSX003-001 | UC-TSX-030..033 | LOADING |
-| 21 | errorState | FEEDBACK | Lỗi | — | ALGO-TSX003-001 | UC-TSX-030..033 | ERROR |
-
-**Total: 21 items. Status: PASS (≥10).**
-
----
+> Chi tiết: `domain/design.md` §6.1 (26 screen items).
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|-----------|--------|----------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 21 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-TSX-030..033 |
-| 4 | §4 SDL Pattern Decision (List Table + Action Bar) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK / Z-FB) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
-| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 4 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix TSX003_ | PASS | §13: 30 keys vi/en parity |
-| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
-| 14 | §11 checklist itself present | PASS | This section |
+| # | Checklist Item | Status | Evidence |
+|---|----------------|--------|----------|
+| 1 | §1 Mục đích | PASS | §1 |
+| 2 | §2 User story | PASS | §2 |
+| 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 — hierarchy + context + deep-link |
+| 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
+| 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F8) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A5) |
+| 7 | §7 API/DTO đúng contract | PASS | §7 (5 contract thật) |
+| 8 | §8 Empty/Error states | PASS | §8 |
+| 9 | §9 State machine | PASS | §9 (4 states) |
+| 10 | §10 §36A Domain Traceability | PASS | §10 |
+| 11 | §11 Checklist | PASS | This section |
+| 12 | §12 Damodaran BC Mapping | PASS | §12 |
+| 13 | §13 I18N keys (JSON) | PASS | §13 — prefix `TSX003_` (singleton → không kèm variant) |
+| 14 | §14 Liên kết (parent/cross-link/context) | PASS | §14 |
+| 15 | Không có nút giả / tab giả | PASS | §6 — 1 nút navigation + 1 retry |
+| 16 | TNCN / portfolio metrics | N/A | TSX không xử lý TNCN / danh mục chứng khoán |
 
----
+**Checklist Result: 15 PASS / 1 N/A / 0 FAIL**
 
 ## §12 §36D — Damodaran BC Mapping
 
-TSX-003a thuộc Bounded Context **TSX (Time Series) — Subdomain Comparison Analysis**, mapping **BC-5 (Performance KPIs)** và **BC-3 (Time Spine)**.
-
-| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
-|----|----------------|------------------|------------------|-------------|---------|
-| BC-5 (Performance KPIs) | Absolute delta | B − A | domain/design.md §4 BR-TSX-003 | deltaCol (#13) | Performance KPI |
-| BC-5 (Performance KPIs) | Percentage delta | (B − A) / \|A\| × 100 | domain/design.md §4 | deltaPctCol (#14) | Performance KPI; A=0 → N/A |
-| BC-5 (Performance KPIs) | Positive / negative delta status | delta > 0 / < 0 | domain/design.md §4 | positiveDelta (#17), negativeDelta (#18) | KPI status |
-| BC-5 (Performance KPIs) | Comparison results grid | metrics × values | domain/design.md §4 | comparisonTable (#9), metricNameCol (#10), valueACol (#11), valueBCol (#12) | Comparison grid |
-| BC-3 (Time Spine) | CAGR | (Vf / Vi)^(1/n) − 1, n ≥ 3 kỳ | domain/design.md §4 BR-TSX-002 | cagrCol (#15), fromPeriodInput (#7), toPeriodInput (#8) | CAGR requires ≥3 periods |
-| BC-3 (Time Spine) | TTM | Σ(monthly_value[i]) i=−11..0, grain M only | domain/design.md §4 BR-TSX-003 | ttmCol (#16) | TTM requires grain M |
-| BC-3 (Time Spine) | Period spine | adjacent periods | domain/design.md §4 | periodASelector (#5), periodBSelector (#6), grainSelector (#4) | — |
-| Internal policy | Mode selector 4 modes | COMPARE_2 / YOY / TTM / CAGR | domain/design.md §3 | modeSelector (#2) | — |
-| Internal policy | Export to XLSX | — | domain/design.md §2 UC-TSX-004 | exportBtn (#19) | — |
-
-**Status: PASS** — BC-3/BC-5 mapping hợp lệ, không invent.
-
----
+| BC | Vai trò với màn | Bằng chứng |
+|----|------------------|------------|
+| BC-3 (Time Spine) | YoY/TTM/CAGR đều là phép tính trên **trục thời gian** — cần grain & kỳ so sánh | `sys-period.json` (`grain: 'Q'`, `compareSpan`) · `yoyPeriodId` · `quarterDistance` |
+| BC-5 (Performance KPIs) | 8 dòng là 8 chỉ tiêu của 3 pack `insight/*`; TTM chỉ áp dụng cho chỉ tiêu dòng tiền | `insight_app_service.py` · BR-TSX-009 |
 
 ## §13 I18N keys
 
-> **Namespace:** TSX-003/a là variant a duy nhất → prefix theo hard rule `{MODULE}{NNN}_` = `TSX003_` (singleton rule; no variant letter). Validator extract từ path `TSX/003/a/SPEC.md`.
->
-> **Parity:** vi/en = 30/30, không key trùng. Nguồn: domain §6.3 scheme (`tsx_003_*`) + SPEC §5 fields + §8 error messages + ALGO labels.
+> Nguồn chuẩn: `.claude/screens/TSX/003/a/i18n/vi.json` + `en.json` — **sinh từ**
+> `src/views/tsx/003/a/tsx003.vm.ts` (`export const i18n`), khớp 1–1 vi/en.
+> Namespace: `TSX003_*` — màn **singleton** trong nhóm nên **không** kèm hậu tố variant.
 
 ```json
 {
-  "TSX003_TITLE": "TSX-003 — So sánh kỳ & YoY / TTM / CAGR",
-  "TSX003_COMPARISON_TITLE": "So sánh kỳ",
-  "TSX003_MODE": "Chế độ so sánh",
-  "TSX003_MODE_COMPARE_2": "So sánh 2 kỳ",
-  "TSX003_MODE_YOY": "YoY",
-  "TSX003_MODE_TTM": "TTM",
-  "TSX003_MODE_CAGR": "CAGR",
-  "TSX003_METRIC": "Chỉ số",
-  "TSX003_GRAIN": "Ngành",
-  "TSX003_GRAIN_MONTHLY": "Tháng",
-  "TSX003_GRAIN_QUARTERLY": "Quý",
-  "TSX003_GRAIN_YEARLY": "Năm",
-  "TSX003_PERIOD_A": "Kỳ A",
-  "TSX003_PERIOD_B": "Kỳ B",
-  "TSX003_FROM_PERIOD": "Từ kỳ",
-  "TSX003_TO_PERIOD": "Đến kỳ",
-  "TSX003_METRIC_NAME": "Chỉ số",
-  "TSX003_VALUE_A": "Giá trị kỳ A",
-  "TSX003_VALUE_B": "Giá trị kỳ B",
-  "TSX003_DELTA": "Δ",
-  "TSX003_DELTA_PCT": "Δ%",
-  "TSX003_CAGR": "CAGR",
-  "TSX003_TTM": "TTM",
-  "TSX003_POSITIVE_DELTA": "Tăng",
-  "TSX003_NEGATIVE_DELTA": "Giảm",
-  "TSX003_EXPORT": "Xuất Excel",
-  "TSX003_LOADING": "Đang tải...",
-  "TSX003_ERROR": "Đã xảy ra lỗi",
-  "TSX003_BACK_TO_WORKSPACE": "Trở về Workspace"
+  "TSX003_TITLE": "So sánh kỳ (YoY · TTM · CAGR)",
+  "TSX003_SUBTITLE": "Đối chiếu chỉ tiêu giữa 2 kỳ, cùng kỳ năm trước, lũy kế 4 quý và tăng trưởng kép",
+  "TSX003_BACK": "Quay lại Workspace đa kỳ",
+  "TSX003_LOADING": "Đang tải dữ liệu so sánh…",
+  "TSX003_ERROR": "Không tải được dữ liệu so sánh",
+  "TSX003_RETRY": "Thử lại",
+  "TSX003_FIELD_BASE": "Kỳ cơ sở",
+  "TSX003_FIELD_COMPARE": "Kỳ so sánh",
+  "TSX003_SECTION_TABLE": "Bảng so sánh",
+  "TSX003_COL_METRIC": "Chỉ tiêu",
+  "TSX003_COL_BASE": "Kỳ cơ sở",
+  "TSX003_COL_COMPARE": "Kỳ so sánh",
+  "TSX003_COL_DELTA": "Δ% cơ sở/so sánh",
+  "TSX003_COL_YOY": "YoY",
+  "TSX003_COL_TTM": "TTM (4 quý)",
+  "TSX003_COL_CAGR": "CAGR toàn chuỗi",
+  "TSX003_REASON_NO_DATA": "Kỳ không có dữ liệu",
+  "TSX003_REASON_NO_YOY": "Không có kỳ cùng kỳ năm trước",
+  "TSX003_REASON_NO_TTM": "TTM chỉ áp dụng cho chỉ tiêu dòng tiền",
+  "TSX003_REASON_TTM_INCOMPLETE": "Chưa đủ 4 quý liên tiếp",
+  "TSX003_REASON_NO_CAGR": "Chưa đủ 2 kỳ để tính CAGR",
+  "TSX003_REASON_ZERO_BASE": "Giá trị đầu kỳ bằng 0",
+  "TSX003_NOTE": "YoY so kỳ cùng quý năm trước. TTM lũy kế 4 quý tính đến kỳ cơ sở. CAGR tính từ kỳ đầu chuỗi tới kỳ cơ sở.",
+  "TSX003_NO_VALUE": "—",
+  "TSX003_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
+  "TSX003_EMPTY": "Chưa có kỳ nào để so sánh",
+  "TSX003_ACTION_HINT": "Nguồn: /api/v1/insight/dupont · roic · zscore (các cột so sánh tính tại UI)"
 }
 ```
 
-**§13 total: 30 keys. Format: `TSX003_N`. vi/en parity: OK (30/30). Status: PASS.**
-
----
-
 ## §14 Liên kết
 
-- **Parent tab**: [TSX-001/a](../TSX/001/a/SPEC.md) — Workspace Dashboard (menu entry "Phân tích đa kỳ → So sánh kỳ", deep-link `?mode=YOY&from=&to=`)
-- **Upstream**: [TSX-101/a Metric Favorites](../TSX/101/a/SPEC.md) — metric selection source; [TSX-102/a Period Spine](../TSX/102/a/SPEC.md) — period/grain source
-- **Domain**: [./domain/design.md](./domain/design.md) — Time Series Analytics (Core — Analysis Service), §6.1 Screen Item Traceability (21 items), UC-TSX-030..033, BR-TSX-002/003, §10 ALGO-TSX003-001/002
-- **Entity**: [./entity/design.md](./entity/design.md) — PeriodComparison AR (invariants: kyA < kyB, TTM→grain M, CAGR≥3 kỳ), ComparisonResult VM, Grain/PeriodId VOs, CompareMode enum
-- **I18N**: [./i18n/vi.json](./i18n/vi.json) · [./i18n/en.json](./i18n/en.json)
-- **HTML mock**: [./tsx-003.html](./tsx-003.html)
-- **Downstream**: ANL-001 (Portfolio Analytics), HOM-001 (CFO Dashboard) — consume comparison data for KPI highlights
+### 14.1 Liên kết
 
-### 14.1 Context Contracts
+| Màn | Loại quan hệ | Nội dung | Cơ chế |
+|-----|--------------|-----------|--------|
+| TSX-001a | **parent (hierarchy)** | Workspace đa kỳ — nút [So sánh kỳ] | `parentScreen: 'TSX001A'` |
+| TSX-002a | **cross-link** | Ma trận chỉ tiêu — cùng nguồn 3 pack | `router.push('TSX002A', {from,to})` |
+| TSX-002b | **cross-link** | Biến động theo kỳ — Δ% cùng công thức BR-TSX-006 | `router.push('TSX002B', {from,to})` |
 
-| Target Screen | Link Type | Context Contract |
-|---------------|-----------|------------------|
-| TSX-001/a | Parent | Menu entry "Phân tích đa kỳ → So sánh kỳ" + deep-link ?mode=YOY&from=&to= |
-| TSX-101/a | Upstream | Metric selection source |
-| TSX-102/a | Upstream | Period/grain source |
-| ANL-001 / HOM-001 | Downstream consumer | Tiêu dùng comparison data cho KPI highlights |
+### 14.2 Context Contracts
 
-### 14.2 Acceptance Criteria
+| Screen | inherits | requiredParams | restoreOnBack | Bằng chứng |
+|--------|----------|----------------|---------------|-----------|
+| TSX001A | `[]` | `[]` | `[]` | Entry point — không có cha |
+| TSX001B | `[]` | `[]` | `['tsxRange']` | `TSX_DOMAIN_RESET.md` §6 |
+| TSX001C | `[]` | `[]` | `['tsxRange','tsxMetrics']` | `TSX_DOMAIN_RESET.md` §6 |
+| TSX002A | `[]` | `[]` | `[]` | `TSX_DOMAIN_RESET.md` §6 |
+| TSX003A | `[]` | `[]` | `['tsxRange']` | `TSX_DOMAIN_RESET.md` §6 |
 
-#### AC-1: Load comparison
+### 14.3 Acceptance Criteria
 
-```
-Given: User open TSX-003/a from TSX-001/a
-When:  comparePeriods(default query) succeed
-Then:  Bảng so sánh hiển thị Metric × values với Δ/Δ%; loadingState tắt
-And:   screenState = LOADED
-```
+#### AC-1: YoY đúng cùng kỳ năm trước
 
-#### AC-2: Change mode to CAGR
+- **Given** kỳ cơ sở `2026-Q2`, kỳ cùng kỳ năm trước `2025-Q2`
+- **Then** YoY = `(v_2026Q2 − v_2025Q2) / |v_2025Q2| × 100`.
 
-```
-Given: User chọn chế độ CAGR, nhập từ kỳ 2023-Q2 đến kỳ 2026-Q2
-When:  comparePeriods(query) with mode=CAGR
-Then:  Bảng hiển thị cột CAGR; BR-TSX-002 enforced (dải ≥ 3 kỳ)
-And:   screenState = LOADED
-```
+#### AC-2: TTM chỉ cho chỉ tiêu dòng tiền
 
-#### AC-3: TTM requires grain M
+- **Given** dòng `#30 ROE` (unit `%`)
+- **Then** ô TTM hiện `—` với lý do "TTM chỉ áp dụng cho chỉ tiêu dòng tiền".
 
-```
-Given: User chọn chế độ TTM với grain Q hoặc Y
-When:  comparePeriods(query)
-Then:  Validation error; BR-TSX-003 enforced (TTM chỉ grain M)
-And:   screenState = ERROR
-```
+#### AC-3: TTM cần 4 quý liên tiếp
 
-#### AC-4: Drill to TSX-001 chart
+- **Given** kỳ cơ sở là quý thứ 3 của chuỗi
+- **Then** ô TTM hiện `—` với lý do "Chưa đủ 4 quý liên tiếp".
 
-```
-Given: User click row metric ROE trong bảng so sánh
-When:  click row
-Then:  Mở chart metric ROE trên TSX-001/a
-```
+#### AC-4: CAGR cần ≥ 2 kỳ
+
+- **Given** chỉ có 1 kỳ có dữ liệu
+- **Then** ô CAGR hiện `—` với lý do "Chưa đủ 2 kỳ để tính CAGR"; nếu chuỗi < 2 kỳ thì màn hiện empty.
+
+#### AC-5: Không điền 0
+
+- **Given** bất kỳ ô nào không tính được
+- **Then** hiện `—` kèm tooltip lý do, **không** hiển thị `0` hay `0.00%`.
+
+#### AC-6: Deep-link đảo chiều
+
+- **Given** mở từ TSX-001a với `?from=2025-Q1&to=2025-Q4`
+- **Then** kỳ cơ sở = `2025-Q4`, kỳ so sánh = `2025-Q1`.

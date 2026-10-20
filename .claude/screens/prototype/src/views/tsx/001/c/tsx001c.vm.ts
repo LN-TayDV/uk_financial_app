@@ -1,404 +1,451 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
- * TSX-001.c — Workspace Export Tab
- * ViewModel — Logic & State
+ * TSX001C ViewModel — Xuất dữ liệu (Data export)
  *
- * SPEC:   .claude/screens/TSX/001/c/SPEC.md
- * DOMAIN: .claude/screens/TSX/001/c/domain/design.md
- *   - Bounded Context: TSX (Time Series) — Subdomain Export
- *   - BC-1: Export artifact generation
- *   - Use cases: configureExport · triggerExport · checkExportStatus · getDownloadUrl · cancelExport
- *   - ALGO: ALGO-TSX-001c-001 (config) · ALGO-TSX-001c-002 (exec) · ALGO-TSX-001c-003 (filename)
- * ENTITY: ExportJob entity (domain §5)
+ * Capability: T7 — job bất đồng bộ.
+ * Contract:   `POST /api/v1/jobs/enqueue` → `uk.core/application/web/api/jobs_router.py:89`
+ *             `GET  /api/v1/jobs/{job_id}`  → `uk.core/application/web/api/jobs_router.py:95`
+ *             DTO: `{id, jobType, status, payload, result, error, createdAt, updatedAt, taskId, state, progress}`
+ * Parent:     TSX-001a (màn con — có nút quay lại).
  *
- * Pattern: Export configuration dialog (form → job → completion)
- * Zone: Z-CMD + Z-WORK + Z-FB
- * State: IDLE → CONFIGURING → VALIDATING → EXPORTING → COMPLETED · FAILED · CANCELLED
+ * ⚠ DOMAIN_GAP-TSX-04 — handler mặc định của `/jobs/enqueue` chỉ trả `{"ok": true, "echo": body}`;
+ *   **không sinh file**. Vì vậy:
+ *   - Màn này theo dõi `status`/`progress` thật của job (đúng contract).
+ *   - Nút tải xuống tạo file **client-side** từ dữ liệu đang có trong bộ nhớ,
+ *     và được ghi rõ trong nhãn ("bản cục bộ").
+ *   → KHÔNG được bịa `downloadUrl` / `fileSize` / `rowCount` như bản cũ.
+ *
+ * Bằng chứng: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T7), §5 (BR-TSX-015, 016), §8 (GAP-04)
+ * Thiết kế:   `.claude/screens/TSX/TSX_SCREEN_SYSTEM_DESIGN.md` §7.3
  */
 
 import {computed, ref} from 'vue'
-import {currentLang} from '@/composables/useLanguage'
+import {
+    comparePeriodIds,
+    enqueueExportJob,
+    getDupontRange,
+    getInsightPeriods,
+    getJob,
+    getPeriodSpine,
+    getRoicRange,
+    getZScoreRange,
+    isTsxApiMock,
+} from '@/services/tsxApi'
+import type {JobDto} from '@/services/tsxFixtures'
+import {applyRangeFromQuery} from '@/views/tsx/tsxSeries'
 
-// ============================================================
-// LAYER 1: I18N — vi.json keys (14 keys, pattern TSX001C_{N})
-// ============================================================
+// ============ Types ============
+
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'DIRTY' | 'SAVING' | 'SAVED' | 'ERROR'
+
+export type ExportFormat = 'csv'
+
+export interface ExportColumn {
+    code: string
+    label: string
+}
+
+export interface ExportRow {
+    periodId: string
+    values: (number | null)[]
+}
+
+export interface ExportHistoryEntry {
+    jobId: string
+    jobType: string
+    status: string
+    progress: number
+    createdAt: string | null
+    format: ExportFormat
+    from: string
+    to: string
+}
+
+export interface FieldError {
+    field: string
+    message: string
+}
+
+// ============ i18n ============
+
 export const i18n = {
     vi: {
-        'TSX001C_1': 'Định dạng file',
-        'TSX001C_2': 'Từ ngày',
-        'TSX001C_3': 'Đến ngày',
-        'TSX001C_4': 'Cột dữ liệu',
-        'TSX001C_5': 'Tên file',
-        'TSX001C_6': 'Xuất',
-        'TSX001C_7': 'Hủy',
-        'TSX001C_8': 'Đang xuất...',
-        'TSX001C_9': 'File đã sẵn sàng',
-        'TSX001C_10': 'Tải xuống',
-        'TSX001C_11': 'Đóng',
-        'TSX001C_12': 'Không có dữ liệu để xuất',
-        'TSX001C_13': 'Vui lòng chọn ít nhất một cột',
-        'TSX001C_14': 'Đã xuất thành công'
+        TSX001C_TITLE: 'Xuất dữ liệu',
+        TSX001C_SUBTITLE: 'Tạo job xuất chuỗi chỉ tiêu theo kỳ và tải về bản cục bộ',
+        TSX001C_BACK: 'Quay lại Workspace đa kỳ',
+        TSX001C_LOADING: 'Đang tải dữ liệu nguồn…',
+        TSX001C_ERROR: 'Không tải được dữ liệu nguồn',
+        TSX001C_RETRY: 'Thử lại',
+        TSX001C_SECTION_FORM: 'Cấu hình xuất',
+        TSX001C_SECTION_JOB: 'Trạng thái job',
+        TSX001C_SECTION_HISTORY: 'Lịch sử xuất',
+        TSX001C_FIELD_FORMAT: 'Định dạng tệp',
+        TSX001C_FIELD_COLUMNS: 'Cột dữ liệu',
+        TSX001C_FIELD_FROM: 'Từ kỳ',
+        TSX001C_FIELD_TO: 'Đến kỳ',
+        TSX001C_FORMAT_CSV: 'CSV',
+        TSX001C_JOB_ID: 'Mã job',
+        TSX001C_JOB_STATUS: 'Trạng thái',
+        TSX001C_JOB_PROGRESS: 'Tiến độ',
+        TSX001C_JOB_CREATED: 'Tạo lúc',
+        TSX001C_JOB_ERROR: 'Lỗi job',
+        TSX001C_JOB_POLLING: 'Đang theo dõi job…',
+        TSX001C_JOB_DONE: 'Job đã hoàn tất',
+        TSX001C_JOB_FAILED: 'Job thất bại',
+        TSX001C_ACTION_CREATE: 'Tạo job xuất',
+        TSX001C_ACTION_DOWNLOAD: 'Tải xuống (bản cục bộ)',
+        TSX001C_ACTION_HINT: 'Backend chưa sinh tệp — tệp được tạo từ dữ liệu đang có trên máy này.',
+        TSX001C_HISTORY_JOB: 'Mã job',
+        TSX001C_HISTORY_STATUS: 'Trạng thái',
+        TSX001C_HISTORY_RANGE: 'Khoảng kỳ',
+        TSX001C_HISTORY_CREATED: 'Tạo lúc',
+        TSX001C_HISTORY_EMPTY: 'Chưa có job xuất nào trên máy này.',
+        TSX001C_ERROR_COLUMNS: 'Chọn ít nhất một cột dữ liệu.',
+        TSX001C_ERROR_RANGE: 'Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc.',
+        TSX001C_ERROR_FORMAT: 'Định dạng tệp không hợp lệ.',
+        TSX001C_SAVED: 'Đã tạo job xuất',
+        TSX001C_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
+        TSX001C_NO_VALUE: '—',
+        TSX001C_DOWNLOAD_READY: 'Đã tải tệp xuất (bản cục bộ).',
     },
     en: {
-        'TSX001C_1': 'File Format',
-        'TSX001C_2': 'From Date',
-        'TSX001C_3': 'To Date',
-        'TSX001C_4': 'Columns',
-        'TSX001C_5': 'File Name',
-        'TSX001C_6': 'Export',
-        'TSX001C_7': 'Cancel',
-        'TSX001C_8': 'Exporting...',
-        'TSX001C_9': 'File Ready',
-        'TSX001C_10': 'Download',
-        'TSX001C_11': 'Close',
-        'TSX001C_12': 'No data to export',
-        'TSX001C_13': 'Select at least one column',
-        'TSX001C_14': 'Export successful'
-    }
+        TSX001C_TITLE: 'Export data',
+        TSX001C_SUBTITLE: 'Create a job to export the metric time series and download a local copy',
+        TSX001C_BACK: 'Back to multi-period workspace',
+        TSX001C_LOADING: 'Loading source data…',
+        TSX001C_ERROR: 'Could not load the source data',
+        TSX001C_RETRY: 'Retry',
+        TSX001C_SECTION_FORM: 'Export settings',
+        TSX001C_SECTION_JOB: 'Job status',
+        TSX001C_SECTION_HISTORY: 'Export history',
+        TSX001C_FIELD_FORMAT: 'File format',
+        TSX001C_FIELD_COLUMNS: 'Data columns',
+        TSX001C_FIELD_FROM: 'From period',
+        TSX001C_FIELD_TO: 'To period',
+        TSX001C_FORMAT_CSV: 'CSV',
+        TSX001C_JOB_ID: 'Job id',
+        TSX001C_JOB_STATUS: 'Status',
+        TSX001C_JOB_PROGRESS: 'Progress',
+        TSX001C_JOB_CREATED: 'Created at',
+        TSX001C_JOB_ERROR: 'Job error',
+        TSX001C_JOB_POLLING: 'Tracking the job…',
+        TSX001C_JOB_DONE: 'Job completed',
+        TSX001C_JOB_FAILED: 'Job failed',
+        TSX001C_ACTION_CREATE: 'Create export job',
+        TSX001C_ACTION_DOWNLOAD: 'Download (local copy)',
+        TSX001C_ACTION_HINT: 'The backend does not produce a file — the file is generated from the data held on this machine.',
+        TSX001C_HISTORY_JOB: 'Job id',
+        TSX001C_HISTORY_STATUS: 'Status',
+        TSX001C_HISTORY_RANGE: 'Period range',
+        TSX001C_HISTORY_CREATED: 'Created at',
+        TSX001C_HISTORY_EMPTY: 'No export job on this machine yet.',
+        TSX001C_ERROR_COLUMNS: 'Pick at least one data column.',
+        TSX001C_ERROR_RANGE: 'Invalid period range — the start period must come before the end period.',
+        TSX001C_ERROR_FORMAT: 'Invalid file format.',
+        TSX001C_SAVED: 'Export job created',
+        TSX001C_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
+        TSX001C_NO_VALUE: '—',
+        TSX001C_DOWNLOAD_READY: 'Exported file downloaded (local copy).',
+    },
+} as const
+
+export type I18nKey = keyof typeof i18n.vi
+
+export function t(key: I18nKey): string {
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
-export function t(key: string): string {
-    const langData = i18n[currentLang.value]
-    return langData?.[key as keyof typeof langData] || key
-}
+// ============ State ============
 
-export function setLang(_lang: 'vi' | 'en') {
-}
+export const HISTORY_STORAGE_KEY = 'finora.tsx.exportHistory'
 
-// ============================================================
-// LAYER 2: DOMAIN TYPES
-// ============================================================
+export const screenState = ref<ScreenState>('INITIAL')
 
-export type ScreenState = 'IDLE' | 'CONFIGURING' | 'VALIDATING' | 'EXPORTING' | 'COMPLETED' | 'FAILED' | 'CANCELLED'
-export type ExportFormat = 'EXCEL' | 'CSV' | 'PDF' | 'JSON'
-export type PeriodType = 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly' | 'all'
+/** GAP-TSX-06 — nhãn "dữ liệu mô phỏng" chỉ hiện khi API đang chạy ở chế độ mock. */
+export const isMock = computed((): boolean => isTsxApiMock())
+export const loadError = ref<string | null>(null)
+export const saveError = ref<string | null>(null)
+export const fieldErrors = ref<FieldError[]>([])
 
-/** ColumnSelectionVO — per domain §4 */
-export interface ColumnSelectionVO {
-    columnId: string
-    label: string
-    visible: boolean
-    order: number
-}
+export const exportFormat = ref<ExportFormat>('csv')
+export const selectedColumns = ref<string[]>(['roe', 'roic', 'spread'])
+export const fromPeriod = ref('')
+export const toPeriod = ref('')
 
-/** ExportRangeVO — per domain §4 */
-export interface ExportRangeVO {
-    startDate?: string
-    endDate?: string
-    periodType: PeriodType
-}
+export const availablePeriods = ref<string[]>([])
+export const exportColumns = ref<ExportColumn[]>([])
+export const exportRows = ref<ExportRow[]>([])
 
-/** ExportJob — per domain §5 */
-export interface ExportJob {
-    id: string
-    format: ExportFormat
-    range: ExportRangeVO
-    columns: ColumnSelectionVO[]
-    filename: string
-    status: 'IDLE' | 'CONFIGURING' | 'EXPORTING' | 'COMPLETED' | 'FAILED' | 'CANCELLED'
-    progress: number
-    fileSize?: number
-    rowCount?: number
-    downloadUrl?: string
-    expiresAt?: string
-    createdAt: string
-}
+export const job = ref<JobDto | null>(null)
+export const isPolling = ref(false)
+export const history = ref<ExportHistoryEntry[]>([])
 
-// ============================================================
-// LAYER 3: DOMAIN SERVICE — UC-TSX-001c
-// ============================================================
+/** Khoá lưu lịch sử xuất trên máy này (không có endpoint server → DOMAIN_GAP-TSX-04). */
+const POLL_INTERVAL_MS = 1500
+let pollTimer: ReturnType<typeof setTimeout> | null = null
 
-const MAX_ROWS = {EXCEL: 65536, CSV: Number.POSITIVE_INFINITY, PDF: 1000, JSON: Number.POSITIVE_INFINITY} as const
+// ============ Computed ============
 
-const DEFAULT_COLUMNS: ColumnSelectionVO[] = [
-    {columnId: 'metric', label: 'Metric', visible: true, order: 1},
-    {columnId: 'value', label: 'Value', visible: true, order: 2},
-    {columnId: 'qoq', label: 'Δ QoQ', visible: true, order: 3},
-    {columnId: 'yoy', label: 'Δ YoY', visible: true, order: 4},
-    {columnId: 'cagr', label: 'CAGR 3Y', visible: true, order: 5}
-]
+export const isLoading = computed((): boolean => screenState.value === 'LOADING')
+export const isSaving = computed((): boolean => screenState.value === 'SAVING')
+export const isError = computed((): boolean => screenState.value === 'ERROR')
+export const isSaved = computed((): boolean => screenState.value === 'SAVED')
 
-export class ExportService {
+export const hasChanges = computed<boolean>(() => screenState.value === 'DIRTY')
 
-    /**
-     * configureExport — initialize job with defaults
-     */
-    static configure(_viewId: string, format: ExportFormat, range: ExportRangeVO): ExportJob {
-        return {
-            id: 'job-' + Date.now(),
-            format,
-            range,
-            columns: DEFAULT_COLUMNS,
-            filename: '',
-            status: 'IDLE',
-            progress: 0,
-            createdAt: new Date().toISOString()
-        }
-    }
-
-    /**
-     * generateFilename — BR-TSX-001c-04/05/06
-     */
-    static generateFilename(format: ExportFormat, metric: string, startDate?: string, endDate?: string): string {
-        const ext = {EXCEL: 'xlsx', CSV: 'csv', PDF: 'pdf', JSON: 'json'}[format]
-        const safeMetric = metric.replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 50)
-        const ds = (startDate || 'all').replace(/-/g, '')
-        const de = (endDate || 'now').replace(/-/g, '')
-        return `tsx_${safeMetric}_${ds}_${de}.${ext}`.substring(0, 128)
-    }
-
-    /**
-     * triggerExport — UC-TSX-001c
-     */
-    static async triggerExport(job: ExportJob): Promise<ExportJob> {
-        // Simulate progress
-        return new Promise(resolve => {
-            const updates = [25, 50, 75, 100]
-            let i = 0
-            const tick = () => {
-                if (i >= updates.length) {
-                    resolve({
-                        ...job,
-                        status: 'COMPLETED',
-                        progress: 100,
-                        rowCount: 320,
-                        fileSize: 48_000,
-                        downloadUrl: `blob:exports/${job.id}.${job.format.toLowerCase()}`,
-                        expiresAt: new Date(Date.now() + 24 * 3600_000).toISOString()
-                    })
-                    return
-                }
-                i++
-                setTimeout(tick, 250)
-            }
-            tick()
-        })
-    }
-
-    /**
-     * cancelExport — UC-TSX-001c
-     */
-    static cancelExport(_jobId: string): void {
-        // No-op in mock
-    }
-
-    /**
-     * getDownloadUrl — UC-TSX-001c (signed URL, 24h expiry)
-     */
-    static getDownloadUrl(job: ExportJob): string {
-        return job.downloadUrl || ''
-    }
-}
-
-// ============================================================
-// LAYER 4: STATE
-// ============================================================
-
-const screenState = ref<ScreenState>('IDLE')
-const job = ref<ExportJob | null>(null)
-const errorMessage = ref('')
-const validationError = ref('')
-const fileBlob = ref<Blob | null>(null)
-
-// ============================================================
-// LAYER 5: COMPUTED
-// ============================================================
-
-const formatOptions: { value: ExportFormat, label: string }[] = [
-    {value: 'EXCEL', label: 'Excel (.xlsx)'},
-    {value: 'CSV', label: 'CSV (.csv)'},
-    {value: 'PDF', label: 'PDF (.pdf)'},
-    {value: 'JSON', label: 'JSON (.json)'}
-]
-
-const periodOptions: { value: PeriodType, label: string }[] = [
-    {value: 'all', label: 'Tất cả'},
-    {value: 'daily', label: 'Ngày'},
-    {value: 'weekly', label: 'Tuần'},
-    {value: 'monthly', label: 'Tháng'},
-    {value: 'quarterly', label: 'Quý'},
-    {value: 'yearly', label: 'Năm'}
-]
-
-const canExport = computed(() =>
-    screenState.value !== 'EXPORTING' &&
-    !!job.value &&
-    job.value.columns.some(c => c.visible) &&
-    !validationError.value
-)
-
-const visibleColumnCount = computed(() =>
-    job.value?.columns.filter(c => c.visible).length || 0
-)
-
-const isOverLimit = computed(() => {
-    if (!job.value) return false
-    const max = MAX_ROWS[job.value.format]
-    if (max === Number.POSITIVE_INFINITY) return false
-    return (job.value.rowCount || 0) > max
+export const canCreate = computed<boolean>(() => {
+    if (screenState.value === 'SAVING') return false
+    if (selectedColumns.value.length === 0) return false
+    return validateForm().length === 0
 })
 
-// ============================================================
-// LAYER 6: ACTIONS
-// ============================================================
+export const isJobDone = computed<boolean>(() => job.value?.status === 'DONE')
+export const isJobFailed = computed<boolean>(() => job.value?.status === 'FAILED')
 
-function initJob() {
-    job.value = ExportService.configure('cv-001', 'EXCEL', {
-        startDate: '2023-10-01',
-        endDate: '2026-06-30',
-        periodType: 'quarterly'
-    })
-    job.value.filename = ExportService.generateFilename('EXCEL', 'roe', '2023-10-01', '2026-06-30')
-    screenState.value = 'IDLE'
+export const canDownload = computed<boolean>(() => isJobDone.value && exportRows.value.length > 0)
+
+export const getStateLabel = computed((): string => {
+    if (screenState.value === 'LOADING') return t('TSX001C_LOADING')
+    if (screenState.value === 'ERROR') return loadError.value || saveError.value || t('TSX001C_ERROR')
+    if (screenState.value === 'SAVED') return t('TSX001C_SAVED')
+    return ''
+})
+
+export function errorFor(field: string): string | undefined {
+    return fieldErrors.value.find(e => e.field === field)?.message
 }
 
-function setFormat(format: ExportFormat) {
-    if (!job.value) return
-    job.value = {...job.value, format}
-    job.value.filename = ExportService.generateFilename(format, 'roe', job.value.range.startDate, job.value.range.endDate)
+// ============ Validation ============
+
+export function validateForm(): FieldError[] {
+    const errors: FieldError[] = []
+
+    if (exportFormat.value !== 'csv') {
+        errors.push({field: 'format', message: t('TSX001C_ERROR_FORMAT')})
+    }
+    if (selectedColumns.value.length === 0) {
+        errors.push({field: 'columns', message: t('TSX001C_ERROR_COLUMNS')})
+    }
+    if (
+        fromPeriod.value &&
+        toPeriod.value &&
+        comparePeriodIds(fromPeriod.value, toPeriod.value) > 0
+    ) {
+        errors.push({field: 'range', message: t('TSX001C_ERROR_RANGE')})
+    }
+
+    return errors
 }
 
-function setRange(key: 'startDate' | 'endDate', value: string) {
-    if (!job.value) return
-    job.value = {...job.value, range: {...job.value.range, [key]: value}}
-    job.value.filename = ExportService.generateFilename(job.value.format, 'roe', job.value.range.startDate, job.value.range.endDate)
+// ============ Formatting ============
+
+export function fmtProgress(value: number | null): string {
+    if (value === null || !Number.isFinite(value)) return t('TSX001C_NO_VALUE')
+    return `${Math.round(value)}%`
 }
 
-function setPeriodType(periodType: PeriodType) {
-    if (!job.value) return
-    job.value = {...job.value, range: {...job.value.range, periodType}}
+export function fmtValue(value: number | null): string {
+    if (value === null || !Number.isFinite(value)) return t('TSX001C_NO_VALUE')
+    return Number.isInteger(value) ? String(value) : value.toFixed(2)
 }
 
-function setFilename(filename: string) {
-    if (!job.value) return
-    // BR-TSX-001c-06: max 128 chars
-    job.value = {...job.value, filename: filename.substring(0, 128)}
-}
+// ============ Actions ============
 
-function toggleColumn(columnId: string) {
-    if (!job.value) return
-    const updated = job.value.columns.map(c =>
-        c.columnId === columnId ? {...c, visible: !c.visible} : c
-    )
-    job.value = {...job.value, columns: updated}
-}
-
-function toggleAllColumns(visible: boolean) {
-    if (!job.value) return
-    job.value = {
-        ...job.value,
-        columns: job.value.columns.map(c => ({...c, visible}))
+function readHistory(): ExportHistoryEntry[] {
+    try {
+        const raw = localStorage.getItem(HISTORY_STORAGE_KEY)
+        if (!raw) return []
+        const parsed = JSON.parse(raw)
+        return Array.isArray(parsed) ? (parsed as ExportHistoryEntry[]) : []
+    } catch {
+        return []
     }
 }
 
-function validate(): boolean {
-    if (!job.value) return false
-    if (!job.value.columns.some(c => c.visible)) {
-        validationError.value = t('TSX001C_13')
+function writeHistory(entries: ExportHistoryEntry[]): void {
+    try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(entries.slice(0, 20)))
+    } catch {
+        /* localStorage bị chặn → bỏ qua, không làm hỏng luồng chính */
+    }
+}
+
+export function toggleColumn(code: string): void {
+    selectedColumns.value = selectedColumns.value.includes(code)
+        ? selectedColumns.value.filter(c => c !== code)
+        : [...selectedColumns.value, code]
+    onFieldChange()
+}
+
+export function onFieldChange(): void {
+    fieldErrors.value = validateForm()
+    if (screenState.value === 'LOADED' || screenState.value === 'SAVED') {
+        screenState.value = 'DIRTY'
+    }
+}
+
+export async function loadData(): Promise<void> {
+    screenState.value = 'LOADING'
+    loadError.value = null
+    saveError.value = null
+
+    try {
+        const [spine, periodRows, dupont, roic, zscore] = await Promise.all([
+            getPeriodSpine(),
+            getInsightPeriods(),
+            getDupontRange({}),
+            getRoicRange({}),
+            getZScoreRange({}),
+        ])
+
+        availablePeriods.value = [...spine.availablePeriods].sort(comparePeriodIds)
+        // Deep-link: màn cha TSX-001a truyền `?from=&to=` — ưu tiên giá trị trong URL.
+        const range = applyRangeFromQuery(availablePeriods.value)
+        fromPeriod.value = range.from
+        toPeriod.value = range.to
+
+        exportColumns.value = [
+            {code: 'roe', label: 'ROE (%)'},
+            {code: 'roic', label: 'ROIC (%)'},
+            {code: 'spread', label: 'Spread ROIC−WACC (%)'},
+            {code: 'eva', label: 'EVA (VND)'},
+            {code: 'zscore', label: 'Altman Z″'},
+        ]
+
+        const periodIds = periodRows
+            .filter(p => p.readiness !== 'Trống')
+            .map(p => p.periodId)
+            .sort(comparePeriodIds)
+
+        const sources: Record<string, Map<string, number | null>> = {
+            roe: new Map(dupont.map(d => [d.periodId, d.roe])),
+            roic: new Map(roic.map(r => [r.periodId, r.roicPct])),
+            spread: new Map(roic.map(r => [r.periodId, r.spreadPct])),
+            eva: new Map(roic.map(r => [r.periodId, r.eva])),
+            zscore: new Map(zscore.map(z => [z.periodId, z.z])),
+        }
+
+        exportRows.value = periodIds.map(periodId => ({
+            periodId,
+            values: exportColumns.value.map(col => sources[col.code]?.get(periodId) ?? null),
+        }))
+
+        history.value = readHistory()
+        screenState.value = 'LOADED'
+    } catch {
+        loadError.value = t('TSX001C_ERROR')
+        screenState.value = 'ERROR'
+    }
+}
+
+export async function onRetry(): Promise<void> {
+    await loadData()
+}
+
+export function stopPolling(): void {
+    if (pollTimer !== null) {
+        clearTimeout(pollTimer)
+        pollTimer = null
+    }
+    isPolling.value = false
+}
+
+/** Đọc lại trạng thái job — dùng cho cả lần đầu và các lần poll sau. */
+export async function refreshJob(): Promise<JobDto | null> {
+    const current = job.value
+    if (!current) return null
+    try {
+        const next = await getJob(current.id)
+        job.value = next
+        if (next.status === 'DONE' || next.status === 'FAILED') {
+            stopPolling()
+            recordHistory(next)
+        }
+        return next
+    } catch {
+        stopPolling()
+        return null
+    }
+}
+
+function recordHistory(done: JobDto): void {
+    const entry: ExportHistoryEntry = {
+        jobId: done.id,
+        jobType: done.jobType,
+        status: done.status,
+        progress: done.progress,
+        createdAt: done.createdAt,
+        format: exportFormat.value,
+        from: fromPeriod.value,
+        to: toPeriod.value,
+    }
+    const merged = [entry, ...history.value.filter(h => h.jobId !== entry.jobId)]
+    history.value = merged
+    writeHistory(merged)
+}
+
+export async function onCreateJob(): Promise<boolean> {
+    fieldErrors.value = validateForm()
+    if (fieldErrors.value.length > 0) {
+        screenState.value = 'ERROR'
         return false
     }
-    if (job.value.range.startDate && job.value.range.endDate) {
-        if (new Date(job.value.range.startDate) > new Date(job.value.range.endDate)) {
-            validationError.value = 'Ngày bắt đầu phải trước ngày kết thúc'
-            return false
-        }
-    }
-    validationError.value = ''
-    return true
-}
 
-async function startExport() {
-    if (!job.value) return
-    screenState.value = 'VALIDATING'
-    if (!validate()) {
-        screenState.value = 'IDLE'
-        return
-    }
-    screenState.value = 'EXPORTING'
-    job.value = {...job.value, status: 'EXPORTING', progress: 0}
+    screenState.value = 'SAVING'
+    saveError.value = null
+
     try {
-        const result = await ExportService.triggerExport(job.value)
-        job.value = result
-        // Build mock blob
-        const ext = result.format.toLowerCase()
-        const mime = {
-            excel: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            csv: 'text/csv',
-            pdf: 'application/pdf',
-            json: 'application/json'
-        }[ext] || 'application/octet-stream'
-        fileBlob.value = new Blob(['mock data'], {type: mime})
-        screenState.value = 'COMPLETED'
-    } catch (_e) {
-        job.value = {...job.value, status: 'FAILED'}
-        screenState.value = 'FAILED'
-        errorMessage.value = t('TSX001C_8')
+        const created = await enqueueExportJob({
+            format: exportFormat.value,
+            metricCodes: [...selectedColumns.value],
+            from: fromPeriod.value,
+            to: toPeriod.value,
+        })
+        job.value = created
+        recordHistory(created)
+        screenState.value = 'SAVED'
+        schedulePoll()
+        return true
+    } catch {
+        saveError.value = t('TSX001C_ERROR')
+        screenState.value = 'ERROR'
+        return false
     }
 }
 
-function cancelExport() {
+function schedulePoll(): void {
+    stopPolling()
     if (!job.value) return
-    ExportService.cancelExport(job.value.id)
-    job.value = {...job.value, status: 'CANCELLED'}
-    screenState.value = 'CANCELLED'
+    if (job.value.status === 'DONE' || job.value.status === 'FAILED') return
+    isPolling.value = true
+    pollTimer = setTimeout(async () => {
+        await refreshJob()
+        if (isPolling.value) schedulePoll()
+    }, POLL_INTERVAL_MS)
 }
 
-function downloadFile() {
-    if (!job.value?.downloadUrl || !fileBlob.value) return
-    const url = URL.createObjectURL(fileBlob.value)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = job.value.filename
-    a.click()
+/** Dựng nội dung tệp client-side — backend không sinh tệp (DOMAIN_GAP-TSX-04). */
+export function buildExportContent(): string {
+    const cols = exportColumns.value.filter(c => selectedColumns.value.includes(c.code))
+    const header = ['periodId', ...cols.map(c => c.label)].join(',')
+    const body = exportRows.value.map(row =>
+        [row.periodId, ...cols.map((_, i) => fmtValue(row.values[i]))].join(','),
+    )
+    return [header, ...body].join('\n')
+}
+
+export function downloadExport(): boolean {
+    if (!canDownload.value) return false
+    const content = buildExportContent()
+    const blob = new Blob([content], {type: 'text/plain;charset=utf-8'})
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `tsx-export-${fromPeriod.value}_${toPeriod.value}.csv`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
     URL.revokeObjectURL(url)
-}
-
-function closeCompletion() {
-    screenState.value = 'IDLE'
-    initJob()
-}
-
-function retry() {
-    startExport()
-}
-
-function formatExpiry(iso: string): string {
-    const d = new Date(iso)
-    return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`
-}
-
-function formatSize(bytes: number): string {
-    if (bytes < 1024) return bytes + ' B'
-    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB'
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
-}
-
-// ============================================================
-// EXPORTS
-// ============================================================
-
-export {
-    screenState,
-    job,
-    errorMessage,
-    validationError,
-    fileBlob,
-    formatOptions,
-    periodOptions,
-    canExport,
-    visibleColumnCount,
-    isOverLimit,
-    initJob,
-    setFormat,
-    setRange,
-    setPeriodType,
-    setFilename,
-    toggleColumn,
-    toggleAllColumns,
-    startExport,
-    cancelExport,
-    downloadFile,
-    closeCompletion,
-    retry,
-    formatExpiry,
-    formatSize
+    return true
 }

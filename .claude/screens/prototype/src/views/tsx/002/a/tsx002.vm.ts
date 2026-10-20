@@ -1,188 +1,270 @@
 import {currentLang} from '@/composables/useLanguage'
 
-import {ref} from 'vue'
+/**
+ * TSX002A ViewModel — Ma trận chỉ tiêu × kỳ (Metric × period matrix)
+ *
+ * Capability: T1 (catalog) · T2 (chuỗi chỉ tiêu) · T3 (period spine) · T8 (cert status)
+ * Contract:   `POST /api/v1/insight/dupont|roic|zscore` + `POST /api/v1/formulas/catalog`
+ * Parent:     TSX-001a (màn con) → link tới TSX-002b.
+ *
+ * Heatmap: tô đậm **theo từng dòng** (mỗi chỉ tiêu có thang đo riêng) —
+ *   không so sánh chéo giữa các dòng khác đơn vị.
+ *
+ * Bằng chứng: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T1/T2/T8), §5 (BR-TSX-001..005)
+ * Thiết kế:   `.claude/screens/TSX/TSX_SCREEN_SYSTEM_DESIGN.md` §7.4
+ */
+
+import {computed, ref} from 'vue'
+import {
+    comparePeriodIds,
+    getDupontRange,
+    getInsightPeriods,
+    getPeriodSpine,
+    getRoicRange,
+    getZScoreRange,
+    isTsxApiMock,
+} from '@/services/tsxApi'
+import type {DupontPoint, InsightPeriodStatus, PeriodSpine, RoicPoint, ZScorePoint} from '@/services/tsxFixtures'
+import {buildTsxMetricRows, applyRangeFromQuery, type TsxMetricRow} from '@/views/tsx/tsxSeries'
+
+// ============ Types ============
+
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'
+
+export type HeatLevel = 0 | 1 | 2 | 3
+
+export interface MatrixCell {
+    value: number | null
+    /** Mức tô đậm 0–3 (theo dòng). */
+    level: HeatLevel
+    missing: boolean
+}
+
+export interface MatrixRow {
+    code: string
+    label: string
+    unit: string
+    cells: MatrixCell[]
+}
+
+// ============ i18n ============
 
 export const i18n = {
     vi: {
-        'TSX002A_1': 'TSX-002 — Ma trận Chỉ tiêu',
-        'TSX002A_2': 'Ma trận Chỉ tiêu × Kỳ',
-        'TSX002A_3': 'Pack Sinh lợi',
-        'TSX002A_4': 'Pack Thanh khoản',
-        'TSX002A_5': 'Pack Đòn bẩy',
-        'TSX002A_6': 'Heatmap Δ%',
-        'TSX002A_7': 'Xuất Excel',
-        'TSX002A_8': 'Ma trận chỉ tiêu tài chính',
-        'TSX002A_9': 'Lưu preset',
-        'TSX002A_10': 'Chỉ tiêu',
-        'TSX002A_11': 'Gói chỉ tiêu',
-        'TSX002A_14': 'Đang tải...',
-        'TSX002A_17': 'Lưu',
-        'TSX002A_18': 'Hủy',
-        'TSX002A_LOADING': 'Đang tải...',
-        'TSX002A_ERROR': 'Đã xảy ra lỗi',
-        'TSX002A_NO_DATA': 'Không có dữ liệu',
-        'TSX002A_SAVE': 'Lưu',
-        'TSX002A_CANCEL': 'Hủy',
-        'TSX002A_DELETE': 'Xóa',
-        'TSX002A_EDIT': 'Sửa',
-        'TSX002A_ADD': 'Thêm',
-        'TSX002A_EXPORT': 'Xuất Excel',
-        'TSX002A_REFRESH': 'Làm mới',
-        'TSX002A_SEARCH': 'Tìm kiếm',
-        'TSX002A_FILTER': 'Lọc',
-        'TSX002A_CONFIRM': 'Xác nhận',
-        'TSX002A_SUCCESS': 'Thành công',
-        'TSX002A_REQUIRED': 'Bắt buộc',
-        'TSX002A_INVALID': 'Không hợp lệ'
+        TSX002A_TITLE: 'Ma trận chỉ tiêu × kỳ',
+        TSX002A_SUBTITLE: 'Đọc nhanh xu hướng từng chỉ tiêu theo chuỗi kỳ',
+        TSX002A_BACK: 'Quay lại Workspace đa kỳ',
+        TSX002A_LOADING: 'Đang tải ma trận…',
+        TSX002A_ERROR: 'Không tải được ma trận chỉ tiêu',
+        TSX002A_RETRY: 'Thử lại',
+        TSX002A_FILTER_FROM: 'Từ kỳ',
+        TSX002A_FILTER_TO: 'Đến kỳ',
+        TSX002A_SECTION_MATRIX: 'Ma trận',
+        TSX002A_SECTION_LEGEND: 'Chú giải mức tô',
+        TSX002A_LEGEND_LOW: 'Thấp',
+        TSX002A_LEGEND_MEDIUM_LOW: 'Trung bình thấp',
+        TSX002A_LEGEND_MEDIUM_HIGH: 'Trung bình cao',
+        TSX002A_LEGEND_HIGH: 'Cao',
+        TSX002A_LEGEND_NOTE: 'Mức tô được chuẩn hoá **trong từng dòng** — không so sánh chéo giữa các chỉ tiêu khác đơn vị.',
+        TSX002A_MISSING: 'Kỳ thiếu pack dữ liệu',
+        TSX002A_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
+        TSX002A_NO_VALUE: '—',
+        TSX002A_EMPTY: 'Chưa có kỳ nào trong dải đã chọn',
+        TSX002A_ACTION_VARIANCE: 'Xem biến động theo kỳ',
+        TSX002A_ACTION_HINT: 'Nguồn: /api/v1/insight/dupont · roic · zscore',
+        TSX002A_CERT_DRAFT: 'Nháp',
+        TSX002A_CERT_FINAL: 'Đã chốt',
     },
     en: {
-        'TSX002A_1': 'TSX-002 — KPI Matrix',
-        'TSX002A_2': 'KPI × Period Matrix',
-        'TSX002A_3': 'Profitability Pack',
-        'TSX002A_4': 'Liquidity Pack',
-        'TSX002A_5': 'Leverage Pack',
-        'TSX002A_6': 'Heatmap Δ%',
-        'TSX002A_7': 'Export Excel',
-        'TSX002A_8': 'Financial KPI Matrix',
-        'TSX002A_9': 'Save preset',
-        'TSX002A_10': 'KPI',
-        'TSX002A_11': 'KPI Pack',
-        'TSX002A_14': 'Loading...',
-        'TSX002A_17': 'Save',
-        'TSX002A_18': 'Cancel',
-        'TSX002A_LOADING': 'Loading...',
-        'TSX002A_ERROR': 'An error occurred',
-        'TSX002A_NO_DATA': 'No data',
-        'TSX002A_SAVE': 'Save',
-        'TSX002A_CANCEL': 'Cancel',
-        'TSX002A_DELETE': 'Delete',
-        'TSX002A_EDIT': 'Edit',
-        'TSX002A_ADD': 'Add',
-        'TSX002A_EXPORT': 'Export Excel',
-        'TSX002A_REFRESH': 'Refresh',
-        'TSX002A_SEARCH': 'Search',
-        'TSX002A_FILTER': 'Filter',
-        'TSX002A_CONFIRM': 'Confirm',
-        'TSX002A_SUCCESS': 'Success',
-        'TSX002A_REQUIRED': 'Required',
-        'TSX002A_INVALID': 'Invalid'
-    }
-}
+        TSX002A_TITLE: 'Metric × period matrix',
+        TSX002A_SUBTITLE: 'Read the trend of every metric across the period series at a glance',
+        TSX002A_BACK: 'Back to multi-period workspace',
+        TSX002A_LOADING: 'Loading the matrix…',
+        TSX002A_ERROR: 'Could not load the metric matrix',
+        TSX002A_RETRY: 'Retry',
+        TSX002A_FILTER_FROM: 'From period',
+        TSX002A_FILTER_TO: 'To period',
+        TSX002A_SECTION_MATRIX: 'Matrix',
+        TSX002A_SECTION_LEGEND: 'Heat legend',
+        TSX002A_LEGEND_LOW: 'Low',
+        TSX002A_LEGEND_MEDIUM_LOW: 'Medium low',
+        TSX002A_LEGEND_MEDIUM_HIGH: 'Medium high',
+        TSX002A_LEGEND_HIGH: 'High',
+        TSX002A_LEGEND_NOTE: 'Heat is normalised **within each row** — metrics with different units are never compared across rows.',
+        TSX002A_MISSING: 'Period has no data pack',
+        TSX002A_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
+        TSX002A_NO_VALUE: '—',
+        TSX002A_EMPTY: 'No period in the selected range',
+        TSX002A_ACTION_VARIANCE: 'Show period variance',
+        TSX002A_ACTION_HINT: 'Source: /api/v1/insight/dupont · roic · zscore',
+        TSX002A_CERT_DRAFT: 'Draft',
+        TSX002A_CERT_FINAL: 'Certified',
+    },
+} as const
+
 export type I18nKey = keyof typeof i18n.vi
 
 export function t(key: I18nKey): string {
     return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
-export const screenState = ref<'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'>('INITIAL')
-export const toastMessage = ref('')
-export const toastType = ref<'success' | 'error'>('success')
-export const showToast = ref(false)
+// ============ State ============
 
-export function showToastMsg(msg: string, type: 'success' | 'error' = 'success') {
-    toastMessage.value = msg;
-    toastType.value = type;
-    showToast.value = true
-    setTimeout(() => {
-        showToast.value = false
-    }, 3000)
+export const screenState = ref<ScreenState>('INITIAL')
+
+/** GAP-TSX-06 — nhãn "dữ liệu mô phỏng" chỉ hiện khi API đang chạy ở chế độ mock. */
+export const isMock = computed((): boolean => isTsxApiMock())
+export const loadError = ref<string | null>(null)
+
+export const periods = ref<InsightPeriodStatus[]>([])
+export const dupontPoints = ref<DupontPoint[]>([])
+export const roicPoints = ref<RoicPoint[]>([])
+export const zscorePoints = ref<ZScorePoint[]>([])
+export const spine = ref<PeriodSpine | null>(null)
+
+export const fromPeriod = ref('')
+export const toPeriod = ref('')
+
+// ============ Computed ============
+
+export const isLoading = computed((): boolean => screenState.value === 'LOADING')
+export const isError = computed((): boolean => screenState.value === 'ERROR')
+
+export const getStateLabel = computed((): string => {
+    if (screenState.value === 'LOADING') return t('TSX002A_LOADING')
+    if (screenState.value === 'ERROR') return loadError.value || t('TSX002A_ERROR')
+    return ''
+})
+
+export const availablePeriods = computed<string[]>(() => {
+    const ids = new Set<string>(spine.value?.availablePeriods ?? [])
+    for (const p of periods.value) ids.add(p.periodId)
+    return [...ids].sort(comparePeriodIds)
+})
+
+export const visiblePeriods = computed<InsightPeriodStatus[]>(() =>
+    periods.value
+        .filter(p => (fromPeriod.value ? comparePeriodIds(p.periodId, fromPeriod.value) >= 0 : true))
+        .filter(p => (toPeriod.value ? comparePeriodIds(p.periodId, toPeriod.value) <= 0 : true))
+        .filter(p => p.readiness !== 'Trống')
+        .sort((a, b) => comparePeriodIds(a.periodId, b.periodId)),
+)
+
+export const orderedPeriodIds = computed<string[]>(() => visiblePeriods.value.map(p => p.periodId))
+
+export const isEmpty = computed(
+    (): boolean => screenState.value === 'LOADED' && visiblePeriods.value.length === 0,
+)
+
+const ROW_LABELS: Record<string, string> = {
+    '#30.1': 'Biên lợi nhuận ròng',
+    '#30.2': 'Vòng quay tài sản',
+    '#30.3': 'Đòn bẩy tài chính',
+    '#30': 'ROE',
+    '#234': 'ROIC',
+    '#233': 'Spread ROIC−WACC',
+    '#141': 'EVA',
+    '#257': 'Altman Z″',
 }
 
-export function fmtMoney(n: number) {
-    if (Math.abs(n) >= 1e9) return `${(n / 1e9).toFixed(1)} Tỷ`
-    if (Math.abs(n) >= 1e6) return `${(n / 1e6).toFixed(0)} M`
+export const metricRows = computed<TsxMetricRow[]>(() =>
+    buildTsxMetricRows({
+        periodIds: orderedPeriodIds.value,
+        dupont: dupontPoints.value,
+        roic: roicPoints.value,
+        zscore: zscorePoints.value,
+        labels: ROW_LABELS,
+    }),
+)
+
+/** Chuẩn hoá mức tô 0–3 **trong từng dòng**. */
+export const matrixRows = computed<MatrixRow[]>(() =>
+    metricRows.value.map(row => {
+        const valid = row.values.filter((v): v is number => v !== null)
+        const min = valid.length ? Math.min(...valid) : 0
+        const max = valid.length ? Math.max(...valid) : 0
+        const span = max - min
+
+        const cells: MatrixCell[] = row.values.map(value => {
+            if (value === null) return {value: null, level: 0 as HeatLevel, missing: true}
+            if (span === 0) return {value, level: 2 as HeatLevel, missing: false}
+            const ratio = (value - min) / span
+            const level: HeatLevel = ratio < 0.25 ? 0 : ratio < 0.5 ? 1 : ratio < 0.75 ? 2 : 3
+            return {value, level, missing: false}
+        })
+
+        return {code: row.code, label: row.label, unit: row.unit, cells}
+    }),
+)
+
+export const certStatusByPeriod = computed<Map<string, string>>(
+    () => new Map(visiblePeriods.value.map(p => [p.periodId, p.certStatus])),
+)
+
+// ============ Formatting ============
+
+export function fmtValue(value: number | null, unit: string, scale: number): string {
+    if (value === null || !Number.isFinite(value)) return t('TSX002A_NO_VALUE')
+    const scaled = value * scale
+    switch (unit) {
+        case '%':
+            return `${scaled.toFixed(2)}%`
+        case 'x':
+            return `${scaled.toFixed(2)}×`
+        case 'money':
+            return fmtMoney(scaled)
+        case 'score':
+            return scaled.toFixed(2)
+        default:
+            return String(scaled)
+    }
+}
+
+export function fmtMoney(n: number): string {
+    const abs = Math.abs(n)
+    if (abs >= 1e9) return `${(n / 1e9).toFixed(2)} tỷ`
+    if (abs >= 1e6) return `${(n / 1e6).toFixed(1)} tr`
     return new Intl.NumberFormat('vi-VN').format(n)
 }
 
-export interface MatrixCell {
-    value: number
-    change: number
+export function certLabel(certStatus: string): string {
+    return certStatus === 'Đã chốt' ? t('TSX002A_CERT_FINAL') : t('TSX002A_CERT_DRAFT')
 }
 
-export interface KpiMatrixRow {
-    kpiCode: string
-    kpiName: string
-    pack: string
-    periods: { [key: string]: MatrixCell }
-}
+// ============ Actions ============
 
-export const kpiMatrix = ref<KpiMatrixRow[]>([
-    {
-        kpiCode: 'ROE',
-        kpiName: 'Return on Equity',
-        pack: 'Profitability',
-        periods: {
-            'Q1/2024': {value: 14.5, change: 0},
-            'Q2/2024': {value: 15.2, change: 4.8},
-            'Q3/2024': {value: 15.5, change: 2.0}
-        }
-    },
-    {
-        kpiCode: 'ROA',
-        kpiName: 'Return on Assets',
-        pack: 'Profitability',
-        periods: {
-            'Q1/2024': {value: 7.8, change: 0},
-            'Q2/2024': {value: 8.0, change: 2.6},
-            'Q3/2024': {value: 8.2, change: 2.5}
-        }
-    },
-    {
-        kpiCode: 'EBITDA',
-        kpiName: 'EBITDA Margin',
-        pack: 'Profitability',
-        periods: {
-            'Q1/2024': {value: 21.5, change: 0},
-            'Q2/2024': {value: 21.8, change: 1.4},
-            'Q3/2024': {value: 22.1, change: 1.4}
-        }
-    },
-    {
-        kpiCode: 'CR',
-        kpiName: 'Current Ratio',
-        pack: 'Liquidity',
-        periods: {
-            'Q1/2024': {value: 1.8, change: 0},
-            'Q2/2024': {value: 1.9, change: 5.6},
-            'Q3/2024': {value: 2.0, change: 5.3}
-        }
-    },
-    {
-        kpiCode: 'QR',
-        kpiName: 'Quick Ratio',
-        pack: 'Liquidity',
-        periods: {
-            'Q1/2024': {value: 1.2, change: 0},
-            'Q2/2024': {value: 1.3, change: 8.3},
-            'Q3/2024': {value: 1.4, change: 7.7}
-        }
-    },
-    {
-        kpiCode: 'D/E',
-        kpiName: 'Debt to Equity',
-        pack: 'Leverage',
-        periods: {
-            'Q1/2024': {value: 0.8, change: 0},
-            'Q2/2024': {value: 0.75, change: -6.3},
-            'Q3/2024': {value: 0.7, change: -6.7}
-        }
-    },
-])
-
-export const periodColumns = ['Q1/2024', 'Q2/2024', 'Q3/2024']
-
-export async function loadData() {
+export async function loadData(): Promise<void> {
     screenState.value = 'LOADING'
-    await new Promise(r => setTimeout(r, 300))
-    screenState.value = 'LOADED'
+    loadError.value = null
+
+    try {
+        const [spineRes, periodRes, dupontRes, roicRes, zscoreRes] = await Promise.all([
+            getPeriodSpine(),
+            getInsightPeriods(),
+            getDupontRange({}),
+            getRoicRange({}),
+            getZScoreRange({}),
+        ])
+
+        spine.value = spineRes
+        periods.value = periodRes
+        dupontPoints.value = dupontRes
+        roicPoints.value = roicRes
+        zscorePoints.value = zscoreRes
+
+        const available = availablePeriods.value
+        // Deep-link: màn cha TSX-001a truyền `?from=&to=` — ưu tiên giá trị trong URL.
+        const range = applyRangeFromQuery(available)
+        fromPeriod.value = range.from
+        toPeriod.value = range.to
+
+        screenState.value = 'LOADED'
+    } catch {
+        loadError.value = t('TSX002A_ERROR')
+        screenState.value = 'ERROR'
+    }
 }
 
-export function onExport() {
-    showToastMsg('Export Excel đang được chuẩn bị...', 'success')
+export async function onRetry(): Promise<void> {
+    await loadData()
 }
-
-export function onSavePreset() {
-    showToastMsg('Đã lưu preset thành công', 'success')
-}
-
-

@@ -164,19 +164,25 @@ export const selectedPeriod = ref(periods.value[0])
 export const certificationStatus = ref<CertStatus>('DRAFT')
 export const overallReadyPct = ref(75)
 
+// Fixture data (deterministic) — VERIFIED as fixture, not live backend (DOMAIN_GAP: backend readiness API not yet wired).
+const FIXTURE_MATRIX: Record<string, CellStatus[]> = {
+    DUPONT:   ['OK', 'OK', 'STALE', 'MISSING', 'ERROR'],
+    TS_RANGE: ['OK', 'MISSING', 'OK', 'OK', 'OK'],
+    CF_02:    ['OK', 'OK', 'OK', 'OK', 'OK'],
+}
 export const matrixRows = computed<PackRow[]>(() => {
     return packs.map(pack => {
-        const cells: SourceCell[] = sources.map(source => {
-            const statuses: CellStatus[] = ['OK', 'OK', 'STALE', 'MISSING', 'ERROR']
-            const status = statuses[Math.floor(Math.random() * statuses.length)]
+        const statuses = FIXTURE_MATRIX[pack.id] || sources.map(() => 'OK' as CellStatus)
+        const cells: SourceCell[] = sources.map((source, i) => {
+            const status = statuses[i] ?? 'OK'
             return {
                 sourceId: source.id,
                 sourceName: source.name,
                 status,
-                coveragePct: Math.floor(Math.random() * 30) + 70,
+                coveragePct: status === 'OK' ? 100 : status === 'STALE' ? 60 : 0,
                 asOf: status === 'OK' ? '2026-09-18' : undefined,
                 errorCount: status === 'ERROR' ? 3 : undefined,
-                deepLink: status !== 'OK' ? `/view/dat/00${2 + Math.floor(Math.random() * 4)}/a` : undefined,
+                deepLink: status !== 'OK' ? `/view/dat/002/a` : undefined,
             }
         })
         const hasError = cells.some(c => c.status === 'ERROR')

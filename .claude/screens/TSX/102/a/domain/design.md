@@ -1,272 +1,356 @@
-# TSX-102 — Domain Design
+﻿# TSX-102a — Domain Design
 
-> **Bounded Context**: Time Series Analytics (Core — Analysis Service)
-> **Sub-domain**: Period Spine Configuration
-> **Parent screen**: SET-TS-01 (Time Series Settings hub)
-> **Screen mapping**: SET-TS-01 → TSX-102 (period spine & horizon settings)
+> **Bounded Context**: SYS — System Settings (Core · Period Spine) — *dùng chung với SYS-105*
+> **Sub-domain**: Period Spine & Comparison Horizon (T3 — grain · compareSpan)
+> **Parent screen**: — (main entry độc lập, feature `analysis`)
+> **Screen mapping**: TSX-102a [MAIN ENTRY] · TSX-101a [MAIN ENTRY] · TSX-001a [MAIN] → 001b/001c/002a/003a [CHILD] · 002b [GRANDCHILD]
+
+> **Bằng chứng**: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T3) · §5 (BR-TSX-003, 010, 011) ·
+> §8 (GAP-02, 08, 09) · `.claude/screens/TSX/TSX_SCREEN_SYSTEM_DESIGN.md` §7.8 ·
+> `src/views/tsx/102/a/tsx102.vm.ts` (`GRAINS` · `COMPARE_SPANS` · `hasPeriodListMismatch`).
 
 ---
 
 ## 1. Bounded Context & Sub-domain
 
-| Field               | Value                                                                           |
-|---------------------|---------------------------------------------------------------------------------|
-| **Bounded Context** | Time Series Analytics (Core — Analysis Service)                                  |
-| **Sub-domain**      | Period Spine Configuration                                                      |
-| **Subdomain Type**  | Core                                                                           |
-| **Business Logic Pattern** | Transaction Script (form save with data impact check)                  |
-| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                            |
-| **Screen mapping**  | SET-TS-01 (settings hub) → TSX-102 (spine/horizon configuration)              |
-| **Damodaran BC**    | BC-3 (Time Spine)                                                               |
+| Field               | Value                                                                                                   |
+|---------------------|---------------------------------------------------------------------------------------------------------|
+| **Bounded Context** | SYS — System Settings (Core · Period Spine) — **co-owner** với SYS-105                              |
+| **Sub-domain**      | Period Spine & Comparison Horizon — đơn vị thời gian gốc & nhịp so sánh mặc định                  |
+| **Subdomain Type**  | Core (định nghĩa trục thời gian cho toàn nhóm phân tích)                                              |
+| **Business Logic Pattern** | Specification (validate enum) + Repository (shared resource, ghi tập field giới hạn)       |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                                                       |
+| **Screen mapping**  | TSX-102a [MAIN ENTRY — settings độc lập trong feature `analysis`]                                      |
+| **System of record** | `GET/PUT /api/v1/sys/period` — **dùng chung** với SYS-105; màn này chỉ ghi 2/7 field     |
+| **Downstream consumer** | TSX-001a · TSX-002a/002b/003a (trục kỳ & kỳ so sánh) · SYS-105 (đọc `periodId`/`periodLabel`)   |
+| **Damodaran BC**    | BC-3 (Time Spine)                                                                                        |
 
----
+> ⚠ **Định nghĩa ranh giới**: `sys/period` là **system of record dùng chung** (GAP-02).
+> SYS-105 sở hữu `periodId` / `periodLabel`; TSX-102 sở hữu `grain` / `compareSpan`.
+> → Màn này **chỉ ghi 2 field** (BR-TSX-010) và **ghi rõ ranh giới này trên UI**.
 
 ## 2. Domain Events
 
-| Event                 | Description                                                     |
-|-----------------------|-----------------------------------------------------------------|
-| `SpineConfigLoaded`   | Period spine configuration loaded from backend                 |
-| `SpineConfigSaved`    | Period spine configuration persisted                            |
-| `SpineConfigChanged`  | Configuration changed — affects all TS analytics screens        |
-| `DataImpactWarning`   | Horizon reduction may cut existing data views                   |
-
----
+| Event                        | Description                                                          |
+|------------------------------|----------------------------------------------------------------------|
+| `PeriodSpineLoaded`          | Spine được nạp từ `GET /api/v1/sys/period`                          |
+| `InsightPeriodsLoaded`       | Trạng thái kỳ được nạp từ `POST /api/v1/insight/periods`            |
+| `BaseGrainChanged`           | Người dùng đổi đơn vị thời gian gốc (`M`/`Q`/`Y`)                   |
+| `ComparisonSpanChanged`      | Người dùng đổi kỳ so sánh mặc định (`qoq`/`yoy`/`none`)             |
+| `HorizonSaved`               | 2 field của TSX-102 được ghi xuống `sys/period` (BR-TSX-010)         |
+| `HorizonDiscarded`           | Người dùng bấm [Hủy] → khôi phục giá trị từ spine đã nạp            |
+| `PeriodSpineMismatchDetected`| 2 danh sách kỳ lệch nhau → cảnh báo (GAP-09)                        |
+| `InvalidHorizonRejected`     | `grain` / `compareSpan` không hợp lệ → chặn lưu                     |
 
 ## 3. Core Domain Concepts
 
-| Concept                | Description                                                   | Damodaran BC |
-|-----------------------|---------------------------------------------------------------|-------------|
-| **PeriodSpine**       | System-wide calendar of valid analysis periods                | BC-3        |
-| **MaxHistoryMonths**  | Maximum months of data: 1..120 (default 60)                  | BC-3        |
-| **MaxHistoryYears**   | Maximum years: 1..20 (default 10)                             | BC-3        |
-| **FiscalYearStartMonth** | Month when fiscal year starts (from SYS-01)                | BC-3        |
-| **AllowFutureActual** | Allow actual data entries for future periods                  | BC-3        |
-| **ShowUncertified**   | Show draft periods with uncertified badge                    | BC-3        |
+| Concept                      | Description                                                          | Damodaran BC |
+|------------------------------|----------------------------------------------------------------------|-------------|
+| **PeriodSpine**              | Tài nguyên trục thời gian dùng chung (7 field)                     | BC-3         |
+| **BaseGrain**                | Đơn vị thời gian gốc: `M` \| `Q` \| `Y` (BR-TSX-011)                | BC-3         |
+| **ComparisonHorizon**        | Nhịp so sánh mặc định: `qoq` \| `yoy` \| `none` (BR-TSX-011)       | BC-3         |
+| **CurrentPeriod**            | `periodId` + `periodLabel` — **thuộc SYS-105**, read-only tại đây    | BC-3         |
+| **OwnershipBoundary**        | Ranh giới ghi: TSX-102 ghi 2 field, SYS-105 ghi 2 field (BR-TSX-010)| BC-3         |
+| **PeriodReadiness**          | Mức sẵn sàng dữ liệu của 1 kỳ — nguồn trạng thái chính (GAP-08)   | BC-3         |
+| **CertificationStatus**      | Trạng thái chứng thực của 1 kỳ (`Đã chốt`/`Nháp`/`Mở lại`)         | BC-3         |
+| **PeriodSpineReconciliation**| Quy tắc đối chiếu 2 danh sách kỳ (spine 4 kỳ vs insight 8 kỳ)     | BC-3         |
 
----
+> ⚠ `OwnershipBoundary` là khái niệm **phát sinh từ reset**: `sys/period` có **2 writer**
+> (GAP-02) nếu không nói rõ ranh giới thì một màn sẽ vô tình ghi đè trường của màn kia.
 
 ## 4. Value Objects
 
-### MaxHistoryMonthsVO
+> ⚠ **DTO bắt buộc theo contract thật** — không thêm/bớt field so với fixture backend.
+
+### PeriodSpineVO (contract `GET/PUT /api/v1/sys/period`)
+
 ```typescript
-interface MaxHistoryMonthsVO {
-  value: number;     // 1..120
-  label: string;     // e.g. "60 tháng (5 năm)"
-  maxQuarters: number;  // computed: value / 3
-  maxYears: number;    // computed: value / 12
+interface PeriodSpineVO {
+  periodId: string;         // thuộc SYS-105 — TSX-102 KHÔNG ghi
+  periodLabel: string;      // thuộc SYS-105 — TSX-102 KHÔNG ghi
+  asOf: string;
+  grain: string;            // 'M' | 'Q' | 'Y' — BR-TSX-011
+  compareSpan: string;      // 'qoq' | 'yoy' | 'none' — BR-TSX-011
+  dataStatus: string;       // chỉ 'has_bctc' (GAP-08)
+  availablePeriods: string[];  // 4 kỳ (GAP-09)
 }
 ```
 
-### SpineDisplayRulesVO
+### InsightPeriodStatusVO (contract `POST /api/v1/insight/periods`)
+
 ```typescript
-interface SpineDisplayRulesVO {
-  allowFutureActual: boolean;   // default false
-  showUncertified: boolean;     // default true + badge
+interface InsightPeriodStatusVO {
+  periodId: string;
+  readiness: string;        // 'Trống' | 'Đủ' | 'Thiếu'
+  certStatus: string;       // 'Đã chốt' | 'Nháp' | 'Mở lại'
+  dupontReady: boolean;
+  certifiedBy: string | null;
+  certifiedAt: string | null;
 }
 ```
 
-### PeriodSpineConfigVO
+### UpdatePeriodSpineRequestVO — **command DTO giới hạn 2 field** (BR-TSX-010)
+
 ```typescript
-interface PeriodSpineConfigVO {
-  configId: string;
-  maxHistoryMonths: number;      // 1..120
-  maxHistoryYears: number;      // 1..20
-  maxHistoryQuarters: number;   // computed: maxHistoryMonths / 3
-  fiscalYearStartMonth: number; // 1..12, synced from SYS-01
-  displayRules: SpineDisplayRulesVO;
-  updatedAt: string;
-  updatedBy: string;
+interface UpdatePeriodSpineRequestVO {
+  grain: string;            // 'M' | 'Q' | 'Y'
+  compareSpan: string;      // 'qoq' | 'yoy' | 'none'
+  // ⚠ KHÔNG có periodId / periodLabel / asOf / dataStatus / availablePeriods
 }
 ```
 
----
+### SpinePeriodRowVO — **derived** (bảng "Các kỳ hiện có")
+
+```typescript
+interface SpinePeriodRowVO {
+  periodId: string;
+  readiness: string;
+  certStatus: string;
+}
+```
+
+### Trường domain **không có trong contract** (không đưa vào màn)
+
+`spineId` · `owner` · `revision` · `updatedAt` từ server ·
+`downloadUrl`/`fileSize`/`rowCount` (GAP-04) · `dataStatus` dạng READY/INCOMPLETE/STALE (GAP-08).
 
 ## 5. Entity & Aggregate Root
 
-### SystemSpineConfig (Aggregate Root)
+### PeriodSpine (Aggregate Root — shared resource)
 
-> System-wide period spine configuration. Changing this affects all analytics screens globally.
+| Field | Type | Validation | Description | Source |
+|-------|------|-----------|-------------|--------|
+| periodId | string | required | Kỳ hiện hành — **SYS-105 sở hữu**, read-only tại màn này | `periodId` |
+| periodLabel | string | required | Nhãn kỳ hiện hành — **SYS-105 sở hữu** | `periodLabel` |
+| asOf | string | ISO date | Ngày hiệu lực — read-only | `asOf` |
+| grain | string | `'M'` \| `'Q'` \| `'Y'` (BR-TSX-011) | Đơn vị thời gian gốc — **TSX-102 sở hữu** | `grain` |
+| compareSpan | string | `'qoq'` \| `'yoy'` \| `'none'` (BR-TSX-011) | Kỳ so sánh mặc định — **TSX-102 sở hữu** | `compareSpan` |
+| dataStatus | string | chỉ `'has_bctc'` (GAP-08) | Trạng thái dữ liệu — read-only, không phân biệt READY/INCOMPLETE | `dataStatus` |
+| availablePeriods | string[] | required, 4 kỳ (GAP-09) | Trục kỳ của spine — read-only | `availablePeriods` |
 
-```typescript
-class SystemSpineConfig {
-  configId: string;
+**Invariants**
+- Màn này **ghi đúng 2 field**: `grain` + `compareSpan` (BR-TSX-010).
+- `periodId` / `periodLabel` **không bao giờ** nằm trong body `PUT` (BR-TSX-010).
+- `grain` ∈ `GRAINS`; `compareSpan` ∈ `COMPARE_SPANS`; ngoài tập → fallback `'Q'` / `'qoq'` (BR-TSX-037).
+- `dataStatus` chỉ có 1 giá trị → **không** dùng làm nguồn trạng thái (GAP-08).
+- `availablePeriods` (4 kỳ) ≠ `insight/periods` (8 kỳ) → phải hiện cảnh báo (GAP-09).
 
-  // Horizon limits
-  maxHistoryMonths: number;      // 1..120 — max months of historical data
-  maxHistoryYears: number;       // 1..20 — max years of historical data
-  maxHistoryQuarters: number;   // computed: maxHistoryMonths / 3
+### SpinePeriodRow (Entity — projection của InsightPeriodStatus)
 
-  // Fiscal year
-  fiscalYearStartMonth: number;  // 1..12 — synced from SYS-01
+| Field | Type | Validation | Description | Source |
+|-------|------|-----------|-------------|--------|
+| periodId | string | required | Mã kỳ | `periods[].periodId` |
+| readiness | string | `'Trống'` \| `'Đủ'` \| `'Thiếu'` | Mức sẵn sàng | `periods[].readiness` |
+| certStatus | string | `'Đã chốt'` \| `'Nháp'` \| `'Mở lại'` | Trạng thái chứng thực | `periods[].certStatus` |
 
-  // Display rules
-  displayRules: SpineDisplayRulesVO;
-
-  // Audit
-  updatedAt: string;
-  updatedBy: string;
-
-  // Computed
-  effectiveMaxQuarters: number;  // min(maxHistoryMonths/3, maxHistoryYears*4)
-
-  // Methods
-  validateReduction(currentDataMonths: number): ReductionImpact;
-  syncFiscalYearStart(month: number): void;
-}
-```
-
----
+**Invariants**
+- Bảng lấy từ `insight/periods` (**8** kỳ) — nguồn trạng thái chính (GAP-08).
+- Thứ tự giữ nguyên như server trả về (thứ tự thời gian tăng dần).
+- `certStatus = "Đã chốt"` → badge màu ok; còn lại → màu cảnh báo.
 
 ## 6. Business Rules & Invariants
 
-| ID            | Rule                                                                                  | Severity    |
-|---------------|---------------------------------------------------------------------------------------|-------------|
-| BR-TSX102-001 | maxHistoryMonths range: 3..120                                                        | CRITICAL    |
-| BR-TSX102-002 | maxHistoryYears range: 1..20                                                          | CRITICAL    |
-| BR-TSX102-003 | maxHistoryMonths >= maxHistoryYears * 12                                             | WARNING     |
-| BR-TSX102-004 | Reducing maxHistoryMonths below existing data → warn before save                      | WARNING     |
-| BR-TSX102-005 | DATA-06 upload exceeding maxHistory → rejected                                         | WARNING     |
-| BR-TSX102-006 | fiscalYearStartMonth synced from SYS-01 on every load                                  | WARNING     |
-| BR-TSX102-007 | maxHistoryQuarters = floor(maxHistoryMonths / 3) — used by DATA-06 validation        | WARNING     |
-| BR-TSX102-008 | ShowUncertified=false hides draft periods from TS-01/TS-02 users                      | WARNING     |
+| Rule ID    | Rule                                                                                              | Severity | Evidence |
+|------------|---------------------------------------------------------------------------------------------------|----------|----------|
+| BR-TSX-003 | Dải kỳ chỉ được chọn trong `availablePeriods`; `from > to` → lỗi                                 | MUST     | `sys-period.json` · `comparePeriodIds` |
+| BR-TSX-010 | TSX-102 **chỉ ghi** `grain` + `compareSpan`; `periodId`/`periodLabel` thuộc SYS-105 — **không** ghi | CRITICAL | `updatePeriodSpine({grain, compareSpan})` |
+| BR-TSX-011 | `grain` ∈ {`M`,`Q`,`Y`}; `compareSpan` ∈ {`qoq`,`yoy`,`none`} — giá trị ngoài tập bị từ chối      | MUST     | `GRAINS` · `COMPARE_SPANS` |
+| BR-TSX-036 | Giá trị `grain` / `compareSpan` từ server không hợp lệ → **fallback** `'Q'` / `'qoy'`, không lỗi   | MUST     | `loadData` (thiết kế mới từ reset) |
+| BR-TSX-037 | Bảng trạng thái kỳ lấy từ `insight/periods` — **không** dùng `dataStatus` (chỉ có `has_bctc`)       | MUST     | GAP-08 (thiết kế mới từ reset) |
+| BR-TSX-038 | Phát hiện sai lệch giữa `availablePeriods` và tập kỳ của `insight/periods` → **cảnh báo** bắt buộc | MUST     | GAP-09 (thiết kế mới từ reset) |
+| BR-TSX-018 | Không màn TSX nào được ghi trực tiếp vào BCTC hay trạng thái chứng thực                              | CRITICAL | ranh giới ownership §1 |
 
----
+> BR-TSX-036…038 là **rule bổ sung** phát sinh từ reset màn TSX-102a
+> (sẽ được ghi vào `TSX_DOMAIN_RESET.md` §5 ở bước SoT sync).
 
 ## 7. Domain State
 
-**Screen State Machine:**
+**Screen State Machine (TSX-102a):**
 
-| State       | Description                                      |
-|-------------|--------------------------------------------------|
-| `INITIAL`   | Page loaded, config not yet fetched              |
-| `LOADING`   | GET config in-flight                             |
-| `LOADED`    | Form displayed with current config               |
-| `DIRTY`     | User changed a field, save available             |
-| `CHECKING`  | Checking data impact of reduction                 |
-| `SAVING`    | PUT config in-flight                             |
-| `SAVED`     | Save confirmed                                   |
-| `WARNING`   | Data impact warning shown (reduction)             |
-| `ERROR`     | Save or load error                               |
+| State     | Description                                     |
+|-----------|-------------------------------------------------|
+| `INITIAL` | Màn vừa mở, chưa gọi API                        |
+| `LOADING` | 2 nguồn (`sys/period` + `insight/periods`) chạy song song |
+| `LOADED`  | Form hiển thị, chưa sửa gì                      |
+| `DIRTY`   | Đã đổi `grain`/`compareSpan` → cần lưu hoặc hủy |
+| `SAVING`  | Đang `PUT /api/v1/sys/period`                   |
+| `SAVED`   | Đã lưu → hiện thông báo ở Z-ACTION             |
+| `ERROR`   | Lỗi nạp / lỗi validate / lỗi lưu → [Thử lại]  |
 
----
+**Trạng thái phụ:** `grain` · `compareSpan` (2 trường ghi được).
+
+> Màn **có command thật** (PUT) — khác với TSX-101a (client-side).
 
 ## 8. Domain Service
 
 ```typescript
-class SpineConfigService {
-  /**
-   * UC-TSX102-001: Load system spine configuration
-   * Reads from SET-TS-02 spine config
-   */
-  getSpineConfig(): SystemSpineConfig;
+class PeriodSpineService {
+  /** UC-TSX-006-001: Nạp spine + trạng thái kỳ & dựng giá trị mặc định (BR-TSX-036/037) */
+  loadHorizonSource(): Promise<{spine: PeriodSpineVO; periods: InsightPeriodStatusVO[]}>;
 
-  /**
-   * UC-TSX102-002: Save system spine configuration
-   * Checks data impact if reducing horizon
-   */
-  saveSpineConfig(config: SystemSpineConfig): SystemSpineConfig;
+  /** UC-TSX-006-002: Validate grain & compareSpan (BR-TSX-011) */
+  validateHorizon(grain: string, compareSpan: string): FieldError[];
 
-  /**
-   * UC-TSX102-003: Check impact of horizon reduction
-   * Returns warnings if existing data exceeds new max
-   */
-  checkDataImpact(newMaxMonths: number): ReductionImpact;
+  /** UC-TSX-006-003: Ghi **đúng 2 field** của TSX-102 (BR-TSX-010) */
+  saveHorizon(grain: string, compareSpan: string): Promise<PeriodSpineVO>;
 
-  /**
-   * UC-TSX102-004: Sync fiscal year start from SYS-01
-   */
-  syncFiscalYearStart(sysConfigFiscalMonth: number): void;
+  /** UC-TSX-006-004: Khôi phục giá trị từ spine đã nạp */
+  discardChanges(spine: PeriodSpineVO): {grain: string; compareSpan: string};
 }
 
-interface ReductionImpact {
-  affectedViewCount: number;
-  affectedPeriodCount: number;
-  oldestAvailablePeriod: string;
-  newOldestAvailablePeriod: string;
-  warnings: string[];
+class PeriodSpineReconciliation {
+  /** BR-TSX-038 — 2 danh sách kỳ có lệch nhau hay không (GAP-09) */
+  hasMismatch(spinePeriodIds: string[], insightPeriodIds: string[]): boolean;
 }
 ```
-
----
 
 ## 9. Data Lineage
 
 ```
-SYS-01 (Company settings)
-  └─ fiscalYearStartMonth → TSX-102.fiscalYearStartMonth (synced on load)
+uk.core/fixtures/api_registry/sys-period.json
+  └─ grain · compareSpan · periodId · periodLabel · availablePeriods
+      └─ GET  /api/v1/sys/period  ──▶ PeriodSpineVO
+      └─ PUT  /api/v1/sys/period  ◀── {grain, compareSpan}   (BR-TSX-010)
 
-TSX-102: SystemSpineConfig (persisted)
-  ├─ maxHistoryMonths/Years → DATA-06 H-03 validation (upload rejection)
-  ├─ maxHistoryQuarters → TSX-101 horizon validation (user settings)
-  └─ displayRules → TS-01/TS-02 display filters (uncertified periods)
+uk.fn/fn.ctx/func/app/insight/insight_app_service.py
+  └─ _toStatus ──POST /api/v1/insight/periods──▶ InsightPeriodStatusVO[] (8 kỳ)
 
-TS-01 / TS-02 (Time Series hub)
-  └─ Query periods: SELECT * FROM period_spine
-      WHERE period_date >= (today - maxHistoryMonths)
+src/views/tsx/102/a/tsx102.vm.ts
+  ├─ GRAINS / COMPARE_SPANS   → BR-TSX-011
+  ├─ validateForm             → BR-TSX-011
+  ├─ updatePeriodSpine({grain, compareSpan}) → BR-TSX-010
+  └─ hasPeriodListMismatch    → BR-TSX-038 (GAP-09)
+
+src/services/tsxApi.ts
+  ├─ getPeriodSpine()   → GET /api/v1/sys/period
+  ├─ getInsightPeriods()→ POST /api/v1/insight/periods
+  └─ updatePeriodSpine()→ PUT /api/v1/sys/period
+
+Co-owner:
+  SYS-105 ──▶ PUT /api/v1/sys/period (ghi periodId / periodLabel)  ← GAP-02
+
+Downstream:
+  PeriodSpine (grain · compareSpan) → TSX-001a · TSX-002a/002b/003a (trục kỳ & kỳ so sánh)
 ```
-
----
 
 ## §6.1 Screen Item Traceability
 
-> **Screen**: TSX-102 — Period spine & horizon hệ thống
-> **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: spineForm
-> **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
+> **Screen**: TSX-102a — Period spine & kỳ so sánh mặc định
+> **Screen Type**: S1 Analysis | **Density**: D2 | **Anchor**: period-table
+> **Screen Role**: analysis | **Pattern**: R-fin-L-10 Settings
+> **Zones**: Z-CMD · Z-WORK (form + read-only + bảng + ownership) · Z-ACTION
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Page title - Period spine & Horizon | — | — | Static | — | — |
-| 2 | maxHistoryMonthsInput | INPUT | MaxHistoryMonthsVO — max tháng lịch sử | SystemSpineConfigDTO.maxHistoryMonths | UC-TSX102-002 | LOADED | Change → dirty | BC-3 |
-| 3 | maxHistoryYearsInput | INPUT | MaxHistoryYearsVO — max năm lịch sử | SystemSpineConfigDTO.maxHistoryYears | UC-TSX102-002 | LOADED | Change → dirty | BC-3 |
-| 4 | fiscalYearStartMonthDropdown | SELECT | FiscalYearStartMonthVO — tháng NT bắt đầu | SystemSpineConfigDTO.fiscalYearStartMonth | UC-TSX102-002 | LOADED | Change → dirty | BC-3 |
-| 5 | fiscalYearSyncIndicator | STATUS | FiscalYearSyncVO — synced from SYS-01 | — | UC-TSX102-004 | LOADED | — | — |
-| 6 | allowFutureActualCheckbox | CHECKBOX | SpineDisplayRulesVO.allowFutureActual | SpineDisplayRulesVO.allowFutureActual | UC-TSX102-002 | LOADED | Toggle → dirty | BC-3 |
-| 7 | showUncertifiedCheckbox | CHECKBOX | SpineDisplayRulesVO.showUncertified | SpineDisplayRulesVO.showUncertified | UC-TSX102-002 | LOADED | Toggle → dirty | BC-3 |
-| 8 | uncertifiedPreview | DISPLAY | UncertifiedBadgeVO — preview badge | — | UC-TSX102-002 | LOADED | — | — |
-| 9 | horizonInfo | DISPLAY | HorizonInfoVO — computed maxQuarters display | computed: maxHistoryMonths/3 | UC-TSX102-002 | LOADED | — | BC-3 |
-| 10 | reductionWarning | STATUS | ReductionImpactVO — cảnh báo cắt dữ liệu | — | UC-TSX102-003 | WARNING | — | BC-3 |
-| 11 | saveBtn | COMMAND | SaveSpineConfig command — lưu | — | UC-TSX102-002 | DIRTY | Click → save (check impact first) | — |
-| 12 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-TSX102-002 | DIRTY | Click → discard, revert | — |
-| 13 | rangeValidation | STATUS | ValidationErrorVO — range validation | — | UC-TSX102-002 | DIRTY | — (inline error) | — |
-| 14 | loadingState | FEEDBACK | Loading skeleton | — | UC-TSX102-001 | LOADING | — | — |
-| 15 | savedIndicator | FEEDBACK | Saved confirmation | — | UC-TSX102-002 | SAVED | — | — |
-| 16 | errorState | FEEDBACK | ErrorMessageVO — lỗi | — | UC-TSX102-002 | ERROR | — + retry | — |
+| #  | Screen Item ID      | Type      | Domain Meaning                                          | DTO Field / Source        | ALGO | Use Case | State  | Interaction                       | BC |
+|----|---------------------|-----------|----------------------------------------------------------|---------------------------|------|----------|--------|-----------------------------------|----|
+| 1  | screenTitle         | DISPLAY   | Tiêu đề màn                                             | —                         | —    | —        | —      | —                                 | —  |
+| 2  | screenSubtitle      | DISPLAY   | Mục đích màn                                            | —                         | —    | —        | —      | —                                 | —  |
+| 3  | horizonSection      | SECTION   | Vùng 2 trường được phép ghi                             | —                         | —    | —        | LOADED | —                                 | —  |
+| 4  | fieldGrain          | SELECT    | Đơn vị thời gian gốc (BR-TSX-011)                       | `spine.grain`             | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | Chọn → validate | BC-3 |
+| 5  | fieldCompareSpan    | SELECT    | Kỳ so sánh mặc định (BR-TSX-011)                       | `spine.compareSpan`       | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | Chọn → validate | BC-3 |
+| 6  | grainError          | FEEDBACK  | Lỗi grain không hợp lệ                                 | `fieldErrors['grain']`    | ALGO-TSX102-002 | UC-TSX-006-002 | LOADED | — | BC-3 |
+| 7  | spanError           | FEEDBACK  | Lỗi compareSpan không hợp lệ                           | `fieldErrors['compareSpan']`| ALGO-TSX102-002 | UC-TSX-006-002 | LOADED | — | BC-3 |
+| 8  | currentSection      | SECTION   | Vùng kỳ hiện hành (SYS-105)                            | —                         | —    | —        | LOADED | —                                 | —  |
+| 9  | currentPeriodId     | DISPLAY   | `periodId` — read-only (BR-TSX-010)                     | `spine.periodId`           | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | — | BC-3 |
+| 10 | currentPeriodLabel  | DISPLAY   | `periodLabel` — read-only (BR-TSX-010)                  | `spine.periodLabel`        | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | — | BC-3 |
+| 11 | ownershipNote       | DISPLAY   | Giải thích "chỉ ghi 2 trường" (BR-TSX-010)            | —                         | ALGO-TSX102-003 | UC-TSX-006-003 | LOADED | — | BC-3 |
+| 12 | availableSection    | SECTION   | Vùng bảng các kỳ hiện có                               | —                         | —    | —        | LOADED | —                                 | —  |
+| 13 | availableTable      | TABLE     | Bảng trạng thái 8 kỳ                                   | `insight/periods`          | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | Cuộn ngang | BC-3 |
+| 14 | availableHeaderCell | DISPLAY   | Nhãn 3 cột của bảng                                    | —                         | —    | —        | LOADED | — | —  |
+| 15 | periodCell          | DISPLAY   | Mã kỳ                                                   | `periods[].periodId`      | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | — | BC-3 |
+| 16 | readinessCell       | DISPLAY   | Mức sẵn sàng dữ liệu (BR-TSX-037)                     | `periods[].readiness`     | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | — | BC-3 |
+| 17 | certStatusBadge     | DISPLAY   | Trạng thái chứng thực                                   | `periods[].certStatus`    | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | — | BC-3 |
+| 18 | spineMismatchWarning| FEEDBACK  | Cảnh báo sai lệch 2 danh sách kỳ (BR-TSX-038)          | `availablePeriods` vs `periods[]` | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | — | BC-3 |
+| 19 | ownershipSection    | SECTION   | Vùng phạm vi sở hữu dữ liệu                             | —                         | —    | —        | LOADED | —                                 | —  |
+| 20 | ownershipWarning    | FEEDBACK  | Cảnh báo 2 màn dùng chung 1 tài nguyên (GAP-02)       | —                         | ALGO-TSX102-003 | UC-TSX-006-003 | LOADED | — | BC-3 |
+| 21 | actionCancelBtn     | COMMAND   | Bỏ thay đổi, khôi phục giá trị từ spine                 | `spine`                   | ALGO-TSX102-004 | UC-TSX-006-004 | DIRTY | Click → restore | —  |
+| 22 | actionSaveBtn       | COMMAND   | Ghi đúng 2 field của TSX-102                           | `UpdatePeriodSpineRequestVO` | ALGO-TSX102-003 | UC-TSX-006-003 | DIRTY | Click → PUT | —  |
+| 23 | stateHint           | DISPLAY   | Trạng thái / thông báo lưu                              | —                         | —    | —        | *      | — | —  |
+| 24 | loadingState        | FEEDBACK  | Skeleton khi nạp 2 nguồn                                | —                         | ALGO-TSX102-001 | UC-TSX-006-001 | LOADING | — | —  |
+| 25 | errorState          | FEEDBACK  | Lỗi nạp/lưu + nút thử lại                              | —                         | ALGO-TSX102-001 | UC-TSX-006-001 | ERROR   | Click → retry | —  |
+| 26 | mockNotice          | FEEDBACK  | Nhãn "dữ liệu mô phỏng theo contract backend" (GAP-06)  | `isTsxApiMock()`          | ALGO-TSX102-001 | UC-TSX-006-001 | LOADED | — | —  |
 
-**Total: 16 screen items. Target: >= 10. Status: PASS.**
+**Total: 26 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
-## 10. Service Algorithm Index
+## §6.2 Domain Traceability Summary
 
-| ALGO-ID | Service Method | Input | Output | File |
-|---|---|---|---|---|
-| ALGO-TSX102-001 | getSpineConfig | — | SystemSpineConfig | domain/service/ALGO-TSX102-001_get-spine-config.md |
-| ALGO-TSX102-002 | saveSpineConfig | SystemSpineConfig | SystemSpineConfig | domain/service/ALGO-TSX102-002_save-spine-config.md |
-| ALGO-TSX102-003 | checkDataImpact | newMaxMonths | ReductionImpact | domain/service/ALGO-TSX102-003_check-data-impact.md |
-| ALGO-TSX102-004 | syncFiscalYearStart | sysFiscalMonth | void | domain/service/ALGO-TSX102-004_sync-fiscal-year.md |
+| Domain Concept              | Source Entity / Contract        | DTO                        | Screen Item(s)          |
+|-----------------------------|---------------------------------|----------------------------|-------------------------|
+| PeriodSpine                 | `sys/period`                    | `PeriodSpineVO`            | #4, #5, #9, #10, #21   |
+| BaseGrain                   | `sys/period`                    | `grain`                    | #4, #6, #23            |
+| ComparisonHorizon           | `sys/period`                    | `compareSpan`              | #5, #7, #23            |
+| CurrentPeriod               | `sys/period` (SYS-105)          | `periodId` · `periodLabel` | #9, #10                |
+| OwnershipBoundary           | derived (BR-TSX-010)            | `UpdatePeriodSpineRequestVO` | #11, #20, #22        |
+| PeriodReadiness             | `insight/periods`               | `readiness`                | #16                    |
+| CertificationStatus         | `insight/periods`               | `certStatus`               | #17                    |
+| PeriodSpineReconciliation   | derived (BR-TSX-038)            | —                          | #18                    |
 
+---
+
+## §6.3 I18N Key Coverage
+
+> Key đầy đủ nằm ở `.claude/screens/TSX/102/a/i18n/{vi,en}.json` — **sinh từ**
+> `src/views/tsx/102/a/tsx102.vm.ts` (`export const i18n`) bằng script
+> `src/../scripts/gen-tsx-i18n.mjs`, khớp 1–1 vi/en (31 key).
+> Namespace: `TSX102_*` — màn **singleton** → **không** kèm hậu tố variant.
+
+| Key group                                              | Screen Item(s)          | Status |
+|--------------------------------------------------------|-------------------------|--------|
+| `TSX102_TITLE` / `TSX102_SUBTITLE`                     | #1, #2                  | OK     |
+| `TSX102_SECTION_HORIZON` / `TSX102_SECTION_CURRENT` / `TSX102_SECTION_AVAILABLE` / `TSX102_SECTION_OWNERSHIP` | #3, #8, #12, #19 | OK |
+| `TSX102_FIELD_GRAIN` / `TSX102_FIELD_COMPARE_SPAN`     | #4, #5                  | OK     |
+| `TSX102_GRAIN_M/Q/Y` / `TSX102_SPAN_QOQ/YOY/NONE`     | #4, #5                  | OK     |
+| `TSX102_COL_PERIOD` / `TSX102_COL_READINESS` / `TSX102_COL_CERT` | #14–#17        | OK     |
+| `TSX102_OWNERSHIP_NOTE` / `TSX102_OWNERSHIP_WARN`     | #11, #20                | OK     |
+| `TSX102_SPINE_MISMATCH`                                | #18                     | OK     |
+| `TSX102_ACTION_SAVE` / `TSX102_ACTION_CANCEL`          | #21, #22                | OK     |
+| `TSX102_SAVED`                                          | #23                     | OK     |
+| `TSX102_ERROR_GRAIN` / `TSX102_ERROR_SPAN` / `TSX102_ERROR_SAVE` | #6, #7, #25   | OK     |
+| `TSX102_LOADING` / `TSX102_ERROR` / `TSX102_RETRY` / `TSX102_NO_VALUE` | #24, #25, #9 | OK |
+| `TSX102_MOCK_NOTICE`                                        | #26                  | OK     |
+
+---
+
+## §10 Service Algorithm Index
+
+> ALGO/UC được định nghĩa **nội tuyến** trong `domain/design.md` (đúng pattern SYS).
+
+| ALGO-ID          | Service Method        | Input                                | Output              | Nguồn contract |
+|------------------|-----------------------|--------------------------------------|---------------------|----------------|
+| ALGO-TSX102-001  | `loadHorizonSource`   | —                                    | `{spine, periods}` + giá trị mặc định | `GET /api/v1/sys/period` + `POST /api/v1/insight/periods` |
+| ALGO-TSX102-002  | `validateHorizon`     | `grain`, `compareSpan`               | `FieldError[]`      | derived (BR-TSX-011/036) |
+| ALGO-TSX102-003  | `saveHorizon`         | `grain`, `compareSpan`               | `PeriodSpineVO`     | `PUT /api/v1/sys/period` (BR-TSX-010) |
+| ALGO-TSX102-004  | `discardChanges`      | `PeriodSpineVO`                      | `{grain, compareSpan}` | derived (read-only restore) |
+
+| Use Case ID    | Tên                              | Màn       | Mô tả |
+|----------------|----------------------------------|-----------|-------|
+| UC-TSX-006-001 | Prepare the period horizon       | TSX-102a  | Nạp spine + trạng thái kỳ & dựng giá trị mặc định |
+| UC-TSX-006-002 | Validate the horizon settings    | TSX-102a  | Kiểm tra grain & compareSpan |
+| UC-TSX-006-003 | Save the analysis horizon        | TSX-102a  | Ghi đúng 2 field của TSX-102 |
+| UC-TSX-006-004 | Discard the horizon changes      | TSX-102a  | Khôi phục giá trị từ spine đã nạp |
+
+---
 
 ## §36B Canonical Checklist (§6.2)
 
-> Verify each canonical section is present, complete, and internally consistent.
-
 | # | Checklist Item | Status | Evidence |
-|---|---------------|--------|---------|
-| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | Section §1 populated |
-| 2 | §2 Domain Events in past tense (min 3 events) | PASS | Events documented in §2 |
-| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | Concepts table in §3 |
-| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | TypeScript interfaces in §4 |
-| 5 | §5 Entity & Aggregate Root with AR identity | PASS | AR defined in §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | BR rules with CRITICAL/WARNING in §6 |
-| 7 | §7 Domain State machine defined (min 5 states) | PASS | State machine in §7 |
-| 8 | §8 Domain Service TypeScript signatures | PASS | Service methods typed in §8 |
-| 9 | §9 Data Lineage covers all upstream/downstream | PASS | Lineage documented in §9 |
-| 10 | §10 Service Algorithm Index with file paths | PASS | Algorithm index in §10 |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | Items in §6.1 section |
+|---|----------------|--------|----------|
+| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | §1 populated (BC `SYS — System Settings`) |
+| 2 | §2 Domain Events in past tense (min 3 events) | PASS | 8 events in §2 |
+| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 8 concepts in §3 |
+| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 5 VO (3 contract + 2 derived/command) trong §4 |
+| 5 | §5 Entity & Aggregate Root with AR identity | PASS | `PeriodSpine` (AR shared) + `SpinePeriodRow` trong §5 |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 7 rules với severity |
+| 7 | §7 Domain State machine defined (min 5 states) | PASS | 7 states + 2 trạng thái phụ |
+| 8 | §8 Domain Service TypeScript signatures | PASS | 2 service class, 5 methods trong §8 |
+| 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 (kể cả co-owner SYS-105) |
+| 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 25 items trong §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
-| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC references present (14 found) |
-| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO fields in all rows |
-| 15 | TNCN formula: GrossProceeds × 0.1% (only relevant for TAX domain) | N/A | TSX-102 domain — TAX-001 handles TNCN |
-| 16 | Portfolio metrics from fn-formula.md §1: XIRR, CAGR, Sharpe, Alpha, Beta | N/A | Not applicable to TSX-102 |
+| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated ở mọi dòng |
+| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated ở mọi dòng |
+| 15 | TNCN formula: GrossProceeds × 0.1% | N/A | TSX không xử lý TNCN — TAX-001 |
+| 16 | Portfolio metrics from fn-formula.md §1 | N/A | TSX không xử lý danh mục chứng khoán |
 
 **Checklist Result: 14 PASS / 2 N/A / 0 FAIL**

@@ -1,466 +1,475 @@
-# TSX-102/a — Period spine & horizon hệ thống
+﻿# TSX-102a — Period spine & kỳ so sánh mặc định
 
 |                 |                                          |
 |-----------------|------------------------------------------|
-| **Loại**        | Setting                                  |
-| **Phân hệ**     | TS (Time Series Analytics)               |
-| **Parent**      | Settings hub — menu "Phân tích đa kỳ → Cài đặt → Period spine" |
-| **Menu**        | Phân tích đa kỳ → Cài đặt → Period spine |
-| **Persona chính** | QTV, KTT                               |
-| **Priority**    | P1                                       |
+| **Loại**        | Main Entry (Settings / Command)           |
+| **Phân hệ**     | TSX — Time Series Analytics (Core)        |
+| **Parent**      | — (main entry độc lập trong feature `analysis`) |
+| **Menu**        | Phân tích đa kỳ → Period spine           |
+| **Persona chính** | CFO, KTT                              |
+| **Priority**    | P2                                       |
 | **Độ chín**     | C                                        |
-| **Screen Type** | S3 Settings · Density D2 · Anchor: spineForm · Screen Role: settings · Pattern: Domain Model (Form with Sections, PATTERN-006) |
-| **Bounded Context** | TSX (Time Series) — Sub-domain: Period Spine Configuration, Type: Core |
-| **Damodaran BC** | BC-3 (Time Spine)                       |
+| **Screen Type** | S1 Analysis                              |
+| **Pattern**     | R-fin-L-10 Settings             |
+| **Bounded Context** | SYS — System Settings (Period Spine)   |
+| **Damodaran BC** | BC-3 (Time Spine)                        |
+| **Route**       | `/view/tsx/102/a`                        |
+| **API**         | `GET/PUT /api/v1/sys/period` · `POST /api/v1/insight/periods` |
+| **Nguồn SoT**   | `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T3) · §5 (BR-TSX-003, 010, 011) · §8 (GAP-02, 08, 09) |
 
 ---
 
 ## §1 Mục đích
 
-Cấu hình hệ thống spine kỳ: giới hạn lịch sử (60M/20Q/10Y), tháng bắt đầu năm tài chính (sync từ SYS-01) và quy tắc hiển thị nháp — thay đổi ảnh hưởng toàn cục mọi màn hình TS analytics.
+Định nghĩa **đơn vị thời gian gốc** (`grain`) và **kỳ so sánh mặc định** (`compareSpan`)
+của toàn nhóm phân tích đa kỳ.
+
+Màn gồm 4 phần:
+
+1. **Đơn vị thời gian & kỳ so sánh** — [Grain] (`Tháng`/`Quý`/`Năm`) · [Compare span]
+   (`QoQ`/`YoY`/`Không so sánh`) — **2 trường màn này được phép ghi**.
+2. **Kỳ hiện hành (thuộc SYS-105)** — hiển thị **read-only** `periodId` · `periodLabel`.
+3. **Các kỳ hiện có** — bảng mức sẵn sàng + chứng thực từ `insight/periods`.
+4. **Phạm vi sở hữu dữ liệu** — cảnh báo: màn này và SYS-105 **dùng chung 1 tài nguyên**.
+
+> ⚠ **DOMAIN_GAP-TSX-02 — `sys/period` là system of record DÙNG CHUNG.**
+> SYS-105 quản lý `periodId` / `periodLabel`; TSX-102 quản lý `grain` / `compareSpan`.
+> → Màn này **chỉ ghi 2 trường của mình** (BR-TSX-010), các trường của SYS-105 được giữ nguyên.
+
+> ⚠ **DOMAIN_GAP-TSX-08 — `dataStatus` chỉ có giá trị `has_bctc`.**
+> Backend chưa phân biệt READY / INCOMPLETE / STALE → màn dùng `insight/periods.readiness`
+> làm **nguồn trạng thái chính**, không dựa vào `dataStatus`.
+
+> ⚠ **DOMAIN_GAP-TSX-09 — 2 danh sách kỳ lệch nhau.**
+> `sys/period.availablePeriods` có **4** kỳ, `insight/periods` có **8** kỳ.
+> → Màn hiển thị cảnh báo sai lệch; màn phân tích dùng **hợp nhất** 2 nguồn.
 
 ## §2 User story
 
-> Là **QTV**, tôi muốn **đặt horizon tối đa và tháng bắt đầu năm TC**, để **bulk DATA-06 và TS query nhất quán**.
+> Là **CFO**, tôi muốn **đặt đơn vị thời gian gốc và kiểu kỳ so sánh mặc định**,
+> để **mọi màn phân tích đa kỳ dùng cùng một trục và cùng một cách so sánh**.
 
 ## §3 Điều kiện vào / Deep-link
 
 ### 3.1 Điều kiện vào
 
-- Truy cập từ Settings hub: menu "Phân tích đa kỳ → Cài đặt → Period spine".
-- Sau SYS-101/a (company settings — fiscalYearStartMonth source).
+- Người dùng đã xác thực.
+- Truy cập từ **sidebar** feature `analysis` → "Period spine",
+  hoặc deep-link `/view/tsx/102/a`.
+- **Không** yêu cầu tham số bắt buộc.
 
 ### 3.2 Deep-link / Navigation Model
 
 | Loại quan hệ | Khai báo |
 |--------------|----------|
-| **Ngữ cảnh** | Settings screen (role: settings) |
+| **Deep-link** | `/view/tsx/102/a` → TSX-102a (không cần param) |
+| **Entry point** | **Có** — `isMainEntry: true`, mở trực tiếp từ sidebar feature `analysis` |
+| **Phân cấp** | **Không có cha** — `parentScreen` không được khai báo (main entry độc lập) |
+| **Ngữ cảnh** | `inherits = []`, `requiredParams = []` |
+| **restoreOnBack** | `[]` — màn không có cha để quay lại |
 
 **Navigation detail:**
 
 | Từ | Điều kiện | Đến tiếp | Cơ chế |
 |----|-----------|----------|--------|
-| Settings hub | Menu "Phân tích đa kỳ → Cài đặt → Period spine" | TSX-102/a | Route change |
-| SYS-101/a | fiscalYearStartMonth source | TSX-102/a | Sync on load (BR-TSX102-006) |
-| TSX-102/a | maxHistoryMonths → TSX-101 horizon | TSX-101/a | Upstream constraint |
+| Sidebar `analysis` | click "Period spine" | TSX-102a | `router.push({name:'TSX102A'})` |
+| TSX-102a | [Hủy] / [Lưu] | TSX-001a (tuỳ chọn, theo ngữ cảnh quay lại) | `router.push({name:'TSX001A'})` |
 
----
+> Màn này **không** có nút quay lại riêng trong Z-CMD — điều hướng quay lại nằm ở
+> Z-ACTION sau khi lưu/hủy (theo pattern SYS settings).
 
 ## §4 Layout (wireframe)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: Form with Sections (PATTERN-006, domain §6.1 header).
+> **Business Pattern:** R-fin-L-10 Settings — form 2 trường + bảng trạng thái kỳ + notice ownership.
+> **Không tab.**
 
 ### 4.1 Pattern Decision
 
-**Pattern:** Form with Sections (PATTERN-006) — anchor `spineForm`. Transaction Script (form save with data impact check) per domain §1.
-- Section 1 "Giới hạn lịch sử": maxHistoryMonths + maxHistoryYears inputs + horizonInfo computed display.
-- Section 2 "Năm tài chính": fiscalYearStartMonth dropdown (synced from SYS-01) + sync indicator.
-- Section 3 "Quy tắc hiển thị": allowFutureActual + showUncertified checkboxes + uncertified badge preview.
-- Action bar: Lưu / Hủy.
+**Pattern:** R-fin-L-10 Settings.
+**Phù hợp vì:** màn là **form 2 trường ràng buộc ownership** + bảng trạng thái read-only.
+1 pattern là đủ; tab sẽ che mất ranh giới ghi/không ghi.
 
 ### 4.2 Zone Allocation
 
-| Zone | ASCII Region | Content | Primitive | SDL Rule |
-|------|--------------|---------|-----------|----------|
-| Z-CMD | Top | Action bar: Lưu / Hủy / Kiểm tra trung lập | FP-06 | R03-R18 |
-| Z-WORK | Center | Form sections: Giới hạn lịch sử + Năm tài chính + Quy tắc hiển thị | Z-FORM-S1 + Z-FORM-S2 + Z-FORM-S3 | FP-01-FP-06 |
-| Z-FORM-S1 | Top-left (within Z-WORK) | Giới hạn lịch sử | maxHistoryMonthsInput, maxHistoryYearsInput, horizonInfo | FP-03, FP-04 |
-| Z-FORM-S2 | Mid-left (within Z-WORK) | Năm tài chính | fiscalYearStartMonthDropdown, fiscalYearSyncIndicator | FP-03, FP-04 |
-| Z-FORM-S3 | Bottom-left (within Z-WORK) | Quy tắc hiển thị | allowFutureActualCheckbox, showUncertifiedCheckbox, uncertifiedPreview | FP-02 |
-| Z-FB | Feedback | Title + validation + warnings + feedback | headerTitle, reductionWarning, rangeValidation, loadingState, savedIndicator, errorState | FP-06 | R19-R24 |
+| Zone | ASCII Region | Content | Primitive | Note |
+|------|--------------|---------|-----------|------|
+| Z-CMD | Top | H1 + subtitle | FP-06, FP-07 | 1 `<h1>` duy nhất |
+| Z-WORK | Center | Section horizon (2 select) · Section kỳ hiện hành (read-only) · Section các kỳ hiện có (bảng) · Section phạm vi sở hữu | FP-01, FP-02 | Bảng cuộn ngang |
+| Z-ACTION | Bottom | Trạng thái + [Hủy] [Lưu] | FP-06 | Nút [Lưu] disabled khi không đổi |
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (S3 Settings · Density D2 · Anchor: spineForm)
-┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ "Chính sách kỳ phân tích & horizon"   [Lưu] [Hủy] [Kiểm tra dữ liệu]        │
-├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
-│                                                                               │
-│ ┌─ SECTION 1: GIỚI HẠN LỊCH SỬ ─────────────────────────────────────────────┐ │
-│ │                                                                           │ │
-│ │ Max tháng lịch sử: [120]   Max năm lịch sử: [10]                         │ │
-│ │ Horizons info: ~60 quý (tương đương)                                      │ │
-│ │                                                                           │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │ │
-│                                                                               │ │
-│ ┌─ SECTION 2: NĂM TÀI CHÍNH ────────────────────────────────────────────────┐ │ │
-│ │                                                                           │ │ │
-│ │ Tháng bắt đầu năm TC: [1 ▼]   [Đã đồng bộ từ SYS-01]                     │ │ │
-│ │                                                                           │ │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │ │ │
-│                                                                               │ │ │
-│ ┌─ SECTION 3: QUY TẮC HIỂN THỊ ─────────────────────────────────────────────┐ │ │ │
-│ │                                                                           │ │ │ │
-│ │ [☐] Cho phép actual tương lai    [☑] Hiện kỳ nháp                        │ │ │ │
-│ │ Badge preview: [NHÁP]                                                            │ │ │ │
-│ │                                                                           │ │ │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │ │ │ │
-│                                                                               │ │ │ │
-│ Impact note: Thay đổi maxHistoryMonths ảnh hưởng toàn cục TSX-001/002/003 + DATA-06 │ │ │ │
-└─ Z-FB ────────────────────────────────────────────────────────────────────────┘ │ │ │ │
-│ [reductionWarning] / [rangeValidation] / [loadingState] / [savedIndicator] / [errorState] │ │ │ │
-└────────────────────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (R-fin-L-10 Settings)
+┌─ Z-CMD ─────────────────────────────────────────────────────────────────────────────┐
+│ Period spine & horizon                                                              │
+│ Định nghĩa đơn vị thời gian gốc và kỳ so sánh mặc định cho nhóm phân tích        │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────────┤
+│ Đơn vị thời gian & kỳ so sánh                            ← 2 TRƯỜNG ĐƯỢC GHI       │
+│ Đơn vị thời gian gốc [Quý ▾]                                                            │
+│ Kỳ so sánh mặc định    [Quý so quý trước (QoQ) ▾]                                      │
+│                                                                                         │
+│ Kỳ hiện hành (thuộc SYS-105)                              ← READ-ONLY, KHÔNG GHI       │
+│ Kỳ            2026-Q2                                                             │
+│ Kỳ hiện hành  Quý II/2026                                                           │
+│ Màn này chỉ ghi 2 trường: đơn vị thời gian gốc và kỳ so sánh mặc định. …            │
+│                                                                                         │
+│ Các kỳ hiện có                                                                     │
+│ ┌────────────┬──────────────────┬──────────────┐                                       │
+│ │ Kỳ         │ Mức sẵn sàng     │ Chứng thực   │                                       │
+│ ├────────────┼──────────────────┼──────────────┤                                       │
+│ │ 2024-Q3    │ Trống            │[Nháp]        │                                       │
+│ │ 2024-Q4    │ Đủ               │[Đã chốt]    │                                       │
+│ │ 2025-Q1    │ Đủ               │[Nháp]        │                                       │
+│ │ 2025-Q2    │ Đủ               │[Nháp]        │                                       │
+│ │ 2025-Q3    │ Đủ               │[Nháp]        │                                       │
+│ │ 2025-Q4    │ Đủ               │[Nháp]        │                                       │
+│ │ 2026-Q1    │ Thiếu            │[Nháp]        │                                       │
+│ │ 2026-Q2    │ Đủ               │[Nháp]        │                                       │
+│ └────────────┴──────────────────┴──────────────┘                                       │
+│ ⚠ Danh sách kỳ của period spine khác danh sách kỳ có dữ liệu chỉ tiêu — …           │
+│                                                                                         │
+│ Phạm vi sở hữu dữ liệu                                                               │
+│ ⚠ Hai màn dùng chung một tài nguyên — khi lưu, chỉ 2 trường của TSX-102 được ghi,   │
+│   các trường của SYS-105 được giữ nguyên.                                              │
+├─ Z-ACTION ──────────────────────────────────────────────────────────────────────────┤
+│                                              [Hủy]  [Lưu]                          │
+└───────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
-- maxHistoryMonths: 3..120 (BR-TSX102-001).
-- maxHistoryYears: 1..20 (BR-TSX102-002).
-- maxHistoryMonths >= maxHistoryYears * 12 (BR-TSX102-003).
-- Reducing horizon below existing data → warning before save (BR-TSX102-004).
-- fiscalYearStartMonth synced from SYS-01 on every load (BR-TSX102-006).
-- Change any field → DIRTY → [Lưu] enabled.
-- [Lưu] → CHECKING (data impact) → SAVING → SAVED.
-- [Hủy] → LOADED (discard).
+- 2 nguồn gọi **song song** khi mount: `GET /api/v1/sys/period` + `POST /api/v1/insight/periods`.
+- Select [Grain] có 3 lựa chọn: `Tháng (M)` · `Quý (Q)` · `Năm (Y)` — BR-TSX-011.
+- Select [Compare span] có 3 lựa chọn: `QoQ` · `YoY` · `Không so sánh` — BR-TSX-011.
+- `periodId` / `periodLabel` **không** có control nhập — hiển thị dạng definition list.
+- Bảng "Các kỳ hiện có" lấy từ `insight/periods` (**8** kỳ) — nguồn trạng thái chính (GAP-08).
+- `hasPeriodListMismatch` = true khi tập `spine.availablePeriods` (4 kỳ) ≠ tập kỳ của `insight/periods` (8 kỳ) → hiện cảnh báo (GAP-09).
+- Badge chứng thực: `Đã chốt` → màu ok; còn lại → màu cảnh báo.
+- [Hủy] bật khi `hasChanges` → khôi phục `grain` / `compareSpan` từ spine đã nạp.
+- [Lưu] bật khi `canSave` (có thay đổi + validate không lỗi + không đang SAVING).
+- Khi lưu: `PUT /api/v1/sys/period` với body **chỉ có** `grain` + `compareSpan` (BR-TSX-010).
+- Màn **không** hiển thị nút quay lại riêng trong Z-CMD.
 
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
-| headerTitle | Z-FB | title | ✓ | L | always |
-| maxHistoryMonthsInput | Z-FORM-S1 | input | ✓ | M | always |
-| maxHistoryYearsInput | Z-FORM-S1 | input | ✓ | M | always |
-| horizonInfo | Z-FORM-S1 | display | ✓ | S | LOADED |
-| fiscalYearStartMonthDropdown | Z-FORM-S2 | select | ✓ | M | always |
-| fiscalYearSyncIndicator | Z-FORM-S2 | status | — | S | LOADED |
-| allowFutureActualCheckbox | Z-FORM-S3 | checkbox | ✓ | S | always |
-| showUncertifiedCheckbox | Z-FORM-S3 | checkbox | ✓ | S | always |
-| uncertifiedPreview | Z-FORM-S3 | badge | — | S | LOADED |
-| saveBtn | Z-CMD | button | ✓ | S | DIRTY |
-| cancelBtn | Z-CMD | button | ✓ | S | DIRTY |
-| reductionWarning | Z-FB | status | — | S | CHECKING |
-| rangeValidation | Z-FB | status | — | S | DIRTY (BR-TSX102-001/002/003) |
-| loadingState | Z-FB | skeleton | — | XL | LOADING |
-| savedIndicator | Z-FB | feedback | — | S | SAVED |
-| errorState | Z-FB | feedback | — | S | ERROR |
+| pageTitle | Z-CMD | title | ✓ | S | always |
+| pageSubtitle | Z-CMD | subtitle | ✓ | M | always |
+| horizonSection | Z-WORK | section | ✓ | M | LOADED |
+| fieldGrain | Z-WORK | select | ✓ | S | LOADED, ≠ SAVING |
+| fieldCompareSpan | Z-WORK | select | ✓ | S | LOADED, ≠ SAVING |
+| grainError | Z-WORK | text | — | M | validate lỗi |
+| spanError | Z-WORK | text | — | M | validate lỗi |
+| currentSection | Z-WORK | section | ✓ | M | LOADED |
+| currentPeriodId | Z-WORK | deflist | ✓ | S | LOADED — read-only |
+| currentPeriodLabel | Z-WORK | deflist | ✓ | S | LOADED — read-only |
+| ownershipNote | Z-WORK | text | ✓ | M | LOADED — giải thích không ghi `periodId` |
+| availableSection | Z-WORK | section | ✓ | L | LOADED |
+| availableTable | Z-WORK | table | ✓ | M | LOADED |
+| availableHeaderCell | Z-WORK | table head | ✓ | M | LOADED |
+| periodCell | Z-WORK | table cell | ✓ | S | mỗi dòng |
+| readinessCell | Z-WORK | table cell | ✓ | S | mỗi dòng |
+| certStatusBadge | Z-WORK | badge | ✓ | S | mỗi dòng |
+| spineMismatchWarning | Z-WORK | alert | — | L | `hasPeriodListMismatch` |
+| ownershipSection | Z-WORK | section | ✓ | M | LOADED |
+| ownershipWarning | Z-WORK | alert | ✓ | L | LOADED |
+| actionCancelBtn | Z-ACTION | [DES] | ✓ | S | `hasChanges` |
+| actionSaveBtn | Z-ACTION | [PRI] | ✓ | S | `canSave` |
+| stateHint | Z-ACTION | text | — | M | LOADING / SAVED / ERROR |
+| mockNotice | Z-ACTION | text | — | M | hiển thị khi API đang ở chế độ mock (GAP-06) |
+| loadingState | Z-WORK | skeleton | — | XL | LOADING |
+| errorState | Z-WORK | alert | — | L | ERROR **và** chưa có spine |
 
 ### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| maxHistoryMonthsInput | change | set maxHistoryMonths | saveSpineConfig (dirty) | LOADED → DIRTY | SpineConfigChanged |
-| maxHistoryYearsInput | change | set maxHistoryYears | saveSpineConfig (dirty) | LOADED → DIRTY | SpineConfigChanged |
-| fiscalYearStartMonthDropdown | change | set fiscalYearStartMonth | saveSpineConfig (dirty) | LOADED → DIRTY | SpineConfigChanged |
-| allowFutureActualCheckbox | change | set allowFutureActual | saveSpineConfig (dirty) | LOADED → DIRTY | SpineConfigChanged |
-| showUncertifiedCheckbox | change | set showUncertified | saveSpineConfig (dirty) | LOADED → DIRTY | SpineConfigChanged |
-| saveBtn | click | save | saveSpineConfig(config) | DIRTY → CHECKING → SAVING → SAVED | SpineConfigSaved |
-| cancelBtn | click | discard | — (revert) | DIRTY → LOADED | SpineConfigDiscarded |
-| checkDataImpact | check impact | check impact | checkDataImpact(newMaxMonths) | DIRTY → CHECKING → LOADED | DataImpactChecked |
-| loadData | screen open | load config | getSpineConfig() | INITIAL → LOADING → LOADED | SpineConfigLoaded |
-| syncFiscalYear | sync | sync fiscal month | syncFiscalYearStart(sysFiscalMonth) | LOADED | FiscalYearSynced |
+| mount | mount | `getPeriodSpine()` + `getInsightPeriods()` (song song) | ALGO-TSX102-001 | INITIAL → LOADING → LOADED | TSX102_LOADING |
+| fieldGrain | change | set grain + validate | ALGO-TSX102-002 | LOADED → DIRTY | TSX102_ERROR_GRAIN |
+| fieldCompareSpan | change | set compareSpan + validate | ALGO-TSX102-002 | LOADED → DIRTY | TSX102_ERROR_SPAN |
+| actionSaveBtn | click | `updatePeriodSpine({grain, compareSpan})` | ALGO-TSX102-003 | DIRTY → SAVING → SAVED | TSX102_SAVED |
+| actionCancelBtn | click | khôi phục từ spine đã nạp | ALGO-TSX102-004 | DIRTY → LOADED | — |
+| retry | click | reload | ALGO-TSX102-001 | LOADING → LOADED | TSX102_RETRY |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| `PUT` trả về lỗi | Server từ chối (quyền, validate) | Màn ở trạng thái ERROR, hiện "Không lưu được period spine." | Giữ nguyên giá trị form để người dùng sửa |
+| `grain` từ server không hợp lệ | Backend trả giá trị ngoài `M\|Q\|Y` | Fallback `'Q'` | Dùng giá trị mặc định, không crash |
+| `compareSpan` từ server không hợp lệ | Backend trả giá trị ngoài `qoq\|yoy\|none` | Fallback `'qoq'` | Dùng giá trị mặc định, không crash |
+| 2 danh sách kỳ lệch | GAP-09 (spine 4 kỳ vs insight 8 kỳ) | Cảnh báo trong section "Các kỳ hiện có" | Màn phân tích dùng hợp nhất 2 nguồn |
+| `dataStatus` không phân biệt trạng thái | GAP-08 (chỉ `has_bctc`) | Dùng `insight/periods.readiness` làm nguồn trạng thái | Không hiển thị badge READY/INCOMPLETE từ `dataStatus` |
+| Ghi đè trường của SYS-105 | GAP-02 (2 writer) | Bằng chứng cho thấy chỉ 2 field được ghi | Body `PUT` không chứa `periodId`/`periodLabel` |
+
+### 4.7 ALGO Mapping
+
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| horizonSection · fieldGrain · fieldCompareSpan | ALGO-TSX102-001 | Nạp spine + insight periods & dựng giá trị mặc định |
+| grainError · spanError | ALGO-TSX102-002 | Validate grain & compareSpan |
+| actionSaveBtn | ALGO-TSX102-003 | Ghi 2 trường của TSX-102 (BR-TSX-010) |
+| actionCancelBtn | ALGO-TSX102-004 | Khôi phục giá trị từ spine đã nạp |
+| availableTable · spineMismatchWarning | ALGO-TSX102-001 | Dựng bảng kỳ & phát hiện sai lệch (GAP-09) |
 
 ---
 
 ## §5 Trường & control
 
 | Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|----------|------|:--:|-----------------|
-| `headerTitle` | Tiêu đề | Title | | domain §6.1 #1 |
-| `maxHistoryMonthsInput` | Max tháng lịch sử | Input | 3..120 | SystemSpineConfigDTO.maxHistoryMonths |
-| `maxHistoryYearsInput` | Max năm lịch sử | Input | 1..20 | SystemSpineConfigDTO.maxHistoryYears |
-| `horizonInfo` | Thông tin horizon | Display | computed | computed: maxHistoryMonths/3 |
-| `fiscalYearStartMonthDropdown` | Tháng bắt đầu năm TC | Select | 1..12 | SystemSpineConfigDTO.fiscalYearStartMonth |
-| `fiscalYearSyncIndicator` | Đồng bộ | Status | synced from SYS-01 | — |
-| `allowFutureActualCheckbox` | Cho phép actual tương lai | Checkbox | | SpineDisplayRulesVO.allowFutureActual |
-| `showUncertifiedCheckbox` | Hiện kỳ nháp | Checkbox | | SpineDisplayRulesVO.showUncertified |
-| `uncertifiedPreview` | Badge nháp | Badge | | — |
+|----|----------|------|----|-----------------|
+| F1 | Đơn vị thời gian gốc | select | ✓ | `sys/period.grain` ∈ `M`\|`Q`\|`Y` — BR-TSX-011 |
+| F2 | Kỳ so sánh mặc định | select | ✓ | `sys/period.compareSpan` ∈ `qoq`\|`yoy`\|`none` — BR-TSX-011 |
+| F3 | Kỳ | deflist | — | `sys/period.periodId` — **read-only**, thuộc SYS-105 |
+| F4 | Kỳ hiện hành | deflist | — | `sys/period.periodLabel` — **read-only**, thuộc SYS-105 |
+| F5 | Kỳ | table cell | — | `insight/periods[].periodId` |
+| F6 | Mức sẵn sàng | table cell | — | `insight/periods[].readiness` — nguồn trạng thái chính (GAP-08) |
+| F7 | Chứng thực | badge | — | `insight/periods[].certStatus` |
 
----
+> ⚠ **Không** hiển thị `asOf` / `dataStatus` / `grain` cũ / `compareSpan` cũ của SYS-105 —
+> `grain`/`compareSpan` là 2 trường màn này quản lý (đã ở F1/F2), `dataStatus` chỉ có 1 giá trị (GAP-08).
 
 ## §6 Hành động
 
-| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
-|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| saveSpineConfig | Lưu | COMMAND | Click [Lưu] | UC-TSX102-002 | config | BR-TSX102-001/002/003 | PUT config; check data impact if reducing | CHECKING → SAVING → SAVED | ERROR | DIRTY → SAVED | — |
-| cancelBtn | Hủy | COMMAND | Click [Hủy] | UC-TSX102-002 | — | — | Discard changes, revert | LOADED | — | DIRTY → LOADED | — |
-| checkDataImpact | Kiểm tra dữ liệu | COMMAND | Click [Kiểm tra dữ liệu] | UC-TSX102-003 | newMaxMonths | BR-TSX102-004 | Returns warnings if existing data exceeds new max | CHECKING → LOADED | — | DIRTY → CHECKING → LOADED | — |
-| loadData | Tải dữ liệu | — | Screen open | UC-TSX102-001 | — | — | getSpineConfig() | LOADED | ERROR | INITIAL → LOADING → LOADED | — |
-| syncFiscalYear | Đồng bộ năm TC | — | On load | UC-TSX102-004 | fiscalYearStartMonth | BR-TSX102-006 | Sync from SYS-01 | LOADED | — | LOADED | — |
+| Mã | Hành động | Loại | Command/Query | Điều kiện | Tác động |
+|----|-----------|------|---------------|-----------|----------|
+| A1 | Nạp spine + trạng thái kỳ | query | `GET /api/v1/sys/period` + `POST /api/v1/insight/periods` | mount / retry | LOADING → LOADED |
+| A2 | Đổi đơn vị thời gian gốc | ui | — | LOADED | state → DIRTY |
+| A3 | Đổi kỳ so sánh mặc định | ui | — | LOADED | state → DIRTY |
+| A4 | Lưu | command | `PUT /api/v1/sys/period` body `{grain, compareSpan}` | `canSave` | SAVING → SAVED |
+| A5 | Hủy | command | đọc lại giá trị từ spine đã nạp | `hasChanges` | → LOADED |
+| A6 | Thử lại | retry | A1 | ERROR | LOADING → LOADED |
 
----
+> A4 là **command thật** — nhưng chỉ ghi **2 trường** (BR-TSX-010). `periodId`/`periodLabel`
+> của SYS-105 **không** nằm trong body `PUT`.
 
 ## §7 API / dữ liệu (DTO definitions)
-
-> **Traceability:** DTOs trace to domain/design.md §4/§5 VOs + SystemSpineConfigDTO + ALGO-TSX102-001..004.
 
 ### 7.1 Request DTO
 
 ```typescript
-interface SaveSpineConfigRequest {
-    maxHistoryMonths: number;      // 3..120
-    maxHistoryYears: number;       // 1..20
-    fiscalYearStartMonth: number;  // 1..12
-    displayRules: {
-        allowFutureActual: boolean;
-        showUncertified: boolean;
-    };
+// POST /api/v1/insight/periods — body
+interface InsightPeriodsRequest {
+  orgTaxId: string | null;
 }
 
-interface CheckDataImpactRequest {
-    newMaxMonths: number;
-}
-
-interface SyncFiscalYearRequest {
-    sysFiscalMonth: number;
+// PUT /api/v1/sys/period — body (CHỈ 2 field — BR-TSX-010)
+interface UpdatePeriodSpineRequest {
+  grain: string;        // 'M' | 'Q' | 'Y'
+  compareSpan: string;  // 'qoq' | 'yoy' | 'none'
 }
 ```
 
 ### 7.2 Result DTO
 
 ```typescript
-interface SystemSpineConfigDTO {
-    configId: string;
-    maxHistoryMonths: number;
-    maxHistoryYears: number;
-    maxHistoryQuarters: number;   // computed: maxHistoryMonths / 3
-    fiscalYearStartMonth: number; // 1..12, synced from SYS-01
-    displayRules: {
-        allowFutureActual: boolean;
-        showUncertified: boolean;
-    };
-    updatedAt: string;
-    updatedBy: string;
-    effectiveMaxQuarters: number; // min(maxHistoryMonths/3, maxHistoryYears*4)
+interface PeriodSpine {
+  periodId: string;
+  periodLabel: string;
+  asOf: string;
+  grain: string;            // 'M' | 'Q' | 'Y'
+  compareSpan: string;      // 'qoq' | 'yoy' | 'none'
+  dataStatus: string;       // chỉ 'has_bctc' (GAP-08)
+  availablePeriods: string[];  // 4 kỳ (GAP-09)
 }
 
-interface ReductionImpact {
-    affectedViewCount: number;
-    affectedPeriodCount: number;
-    oldestAvailablePeriod: string;
-    newOldestAvailablePeriod: string;
-    warnings: string[];
+interface InsightPeriodStatus {
+  periodId: string;
+  readiness: string;        // 'Trống' | 'Đủ' | 'Thiếu'
+  certStatus: string;       // 'Đã chốt' | 'Nháp' | 'Mở lại'
+  dupontReady: boolean;
+  certifiedBy: string | null;
+  certifiedAt: string | null;
 }
 ```
 
 ### 7.3 Enums
 
-| Enum | Values |
-|------|--------|
-| `Grain` | `M`, `Q`, `Y` |
+```typescript
+type Grain = 'M' | 'Q' | 'Y';             // BR-TSX-011
+type CompareSpan = 'qoq' | 'yoy' | 'none'; // BR-TSX-011
+```
 
----
+## §8 Empty / Error states
 
-## §8 Empty / Error States
-
-| State | Copy VN |
-|-------|---------|
-| **INITIAL** | Màn hình mở, chưa load config |
-| **LOADING** | "Đang tải cấu hình..." |
-| **LOADED** | Form hiển thị config hiện tại |
-| **DIRTY** | User đã thay đổi trường, [Lưu] enabled |
-| **CHECKING** | Đang kiểm tra tác động dữ liệu |
-| **SAVING** | Đang lưu |
-| **SAVED** | Lưu thành công |
-| **WARNING** | Cảnh báo tác động dữ liệu (giảm horizon) |
-| **ERROR** | Lỗi lưu/load |
-
----
+| State | Điều kiện | Copy (vi) | Hành vi |
+|-------|-----------|-----------|---------|
+| `LOADING` | đang gọi 2 nguồn | "Đang tải period spine…" | skeleton + `role="status"` |
+| `ERROR` (load) | 1 nguồn lỗi **và** chưa có spine | "Không tải được period spine" + [Thử lại] | `role="alert"` |
+| `ERROR` (save) | `PUT` lỗi | "Không lưu được period spine." | `role="alert"`, giữ giá trị form |
+| `grain` không hợp lệ | không thuộc `M\|Q\|Y` | "Đơn vị thời gian gốc không hợp lệ." | `role="alert"`, nút [Lưu] disabled |
+| `compareSpan` không hợp lệ | không thuộc `qoq\|yoy\|none` | "Kỳ so sánh mặc định không hợp lệ." | `role="alert"`, nút [Lưu] disabled |
+| Sai lệch danh sách kỳ | GAP-09 | "Danh sách kỳ của period spine khác danh sách kỳ có dữ liệu chỉ tiêu — màn phân tích dùng hợp nhất hai nguồn." | `role="status"`, badge ⚠ |
+| Ownership | luôn hiển thị | "Màn này chỉ ghi 2 trường: đơn vị thời gian gốc và kỳ so sánh mặc định. Kỳ hiện hành do SYS-105 quản lý nên không sửa được ở đây." | note dưới section kỳ hiện hành |
+| Ownership (cảnh báo) | luôn hiển thị | "Hai màn dùng chung một tài nguyên — khi lưu, chỉ 2 trường của TSX-102 được ghi, các trường của SYS-105 được giữ nguyên." | `role="status"` trong section ownership |
+| Không có giá trị | `periodId`/`periodLabel` rỗng | "—" | `TSX102_NO_VALUE` |
+| Lưu xong | `PUT` thành công | "Đã lưu đơn vị thời gian gốc và kỳ so sánh" | `stateHint` trong Z-ACTION |
 
 ## §9 State Machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> INITIAL
-    INITIAL --> LOADING: screen open / loadData()
-    LOADING --> LOADED: SpineConfigLoaded
-    LOADING --> ERROR: load failed
-    LOADED --> DIRTY: field changed
-    DIRTY --> CHECKING: click [Kiểm tra dữ liệu]
-    CHECKING --> LOADED: impact checked
-    DIRTY --> SAVING: click [Lưu] / saveSpineConfig
-    SAVING --> SAVED: save confirmed
-    SAVED --> LOADED: indicator timeout
-    DIRTY --> LOADED: click [Hủy] / discard
-    CHECKING --> WARNING: data impact warning (reduction)
-    WARNING --> LOADED: user acknowledges
-    DIRTY --> ERROR: save failed
-    SAVING --> ERROR: save failed
-    ERROR --> LOADING: click [Thử lại] / loadData lại
+```
+INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶ DIRTY
+                        │              ▲                │
+                        │              └────cancel──────┤
+                        │                               │ save
+                        │                               ▼
+                        └──error──▶ ERROR ◀───────── SAVING ──ok──▶ SAVED
+                                                              │ edit
+                                                              └──▶ DIRTY
 ```
 
-**States (≥3 required: INITIAL/LOADING/LOADED/ERROR):**
-- `INITIAL`: Page loaded, config not yet fetched.
-- `LOADING`: GET config in-flight.
-- `LOADED`: Form displayed with current config.
-- `DIRTY`: User changed a field, save available.
-- `CHECKING`: Checking data impact of reduction.
-- `SAVING`: PUT config in-flight.
-- `SAVED`: Save confirmed.
-- `WARNING`: Data impact warning shown (reduction).
-- `ERROR`: Save or load error.
-
----
+| State   | Mô tả |
+|---------|-------|
+| INITIAL | Màn vừa mở, chưa gọi API |
+| LOADING | 2 nguồn đang chạy song song |
+| LOADED  | Form hiển thị, chưa sửa gì |
+| DIRTY   | Đã đổi `grain`/`compareSpan` → cần lưu hoặc hủy |
+| SAVING  | Đang `PUT /api/v1/sys/period` |
+| SAVED   | Đã lưu → hiện thông báo ở Z-ACTION |
+| ERROR   | Lỗi nạp / lỗi validate / lỗi lưu → [Thử lại] |
 
 ## §10 §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+| UI element | DTO field | Domain concept | ALGO | Use Case |
+|------------|-----------|----------------|------|----------|
+| fieldGrain | `spine.grain` | PeriodSpine | ALGO-TSX102-001 | UC-TSX-006-001 |
+| fieldCompareSpan | `spine.compareSpan` | ComparisonHorizon | ALGO-TSX102-001 | UC-TSX-006-001 |
+| grainError / spanError | — | HorizonValidation | ALGO-TSX102-002 | UC-TSX-006-002 |
+| currentPeriodId | `spine.periodId` | CurrentPeriod (SYS-105) | ALGO-TSX102-001 | UC-TSX-006-001 |
+| currentPeriodLabel | `spine.periodLabel` | CurrentPeriod (SYS-105) | ALGO-TSX102-001 | UC-TSX-006-001 |
+| ownershipNote / ownershipWarning | `PUT` body | OwnershipBoundary | ALGO-TSX102-003 | UC-TSX-006-003 |
+| availableTable | `periods[]` | PeriodStatus | ALGO-TSX102-001 | UC-TSX-006-001 |
+| readinessCell | `periods[].readiness` | PeriodReadiness | ALGO-TSX102-001 | UC-TSX-006-001 |
+| certStatusBadge | `periods[].certStatus` | CertificationStatus | ALGO-TSX102-001 | UC-TSX-006-001 |
+| spineMismatchWarning | `availablePeriods` vs `periods[]` | PeriodSpineReconciliation | ALGO-TSX102-001 | UC-TSX-006-001 |
+| actionSaveBtn | `UpdatePeriodSpineRequest` | PeriodSpine | ALGO-TSX102-003 | UC-TSX-006-003 |
+| actionCancelBtn | `spine` | PeriodSpine | ALGO-TSX102-004 | UC-TSX-006-004 |
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 16 items, PASS ≥10).
-
-**§10 items traced (từ UI thực tế của TSX-102a):**
-
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|---|-------------|------|----------------|-----------|------|----------|----------|
-| 1 | headerTitle | DISPLAY | Tiêu đề trang | — | — | UC-TSX102-001 | Static |
-| 2 | maxHistoryMonthsInput | INPUT | MaxHistoryMonthsVO | SystemSpineConfigDTO.maxHistoryMonths | ALGO-TSX102-002 | UC-TSX102-002 | LOADED |
-| 3 | maxHistoryYearsInput | INPUT | MaxHistoryYearsVO | SystemSpineConfigDTO.maxHistoryYears | ALGO-TSX102-002 | UC-TSX102-002 | LOADED |
-| 4 | fiscalYearStartMonthDropdown | SELECT | FiscalYearStartMonthVO | SystemSpineConfigDTO.fiscalYearStartMonth | ALGO-TSX102-002 | UC-TSX102-002 | LOADED |
-| 5 | fiscalYearSyncIndicator | STATUS | FiscalYearSyncVO | — | ALGO-TSX102-004 | UC-TSX102-004 | LOADED |
-| 6 | allowFutureActualCheckbox | CHECKBOX | allowFutureActual | SpineDisplayRulesVO.allowFutureActual | ALGO-TSX102-002 | UC-TSX102-002 | LOADED |
-| 7 | showUncertifiedCheckbox | CHECKBOX | showUncertified | SpineDisplayRulesVO.showUncertified | ALGO-TSX102-002 | UC-TSX102-002 | LOADED |
-| 8 | uncertifiedPreview | DISPLAY | UncertifiedBadgeVO | — | ALGO-TSX102-002 | UC-TSX102-002 | LOADED |
-| 9 | horizonInfo | DISPLAY | HorizonInfoVO | computed: maxHistoryMonths/3 | ALGO-TSX102-002 | UC-TSX102-002 | LOADED |
-| 10 | reductionWarning | STATUS | ReductionImpactVO | — | ALGO-TSX102-003 | UC-TSX102-003 | WARNING |
-| 11 | saveBtn | COMMAND | Lưu | — | ALGO-TSX102-002 | UC-TSX102-002 | DIRTY |
-| 12 | cancelBtn | COMMAND | Hủy | — | ALGO-TSX102-002 | UC-TSX102-002 | DIRTY |
-| 13 | rangeValidation | STATUS | ValidationErrorVO | — | ALGO-TSX102-002 | UC-TSX102-002 | DIRTY |
-| 14 | loadingState | FEEDBACK | Đang tải | — | ALGO-TSX102-001 | UC-TSX102-001 | LOADING |
-| 15 | savedIndicator | FEEDBACK | Đã lưu | — | ALGO-TSX102-002 | UC-TSX102-002 | SAVED |
-| 16 | errorState | FEEDBACK | Lỗi | — | ALGO-TSX102-002 | UC-TSX102-002 | ERROR |
-
-**Total: 16 items. Status: PASS (≥10).**
-
----
+> Chi tiết: `domain/design.md` §6.1 (26 screen items).
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|-----------|--------|----------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 16 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-TSX102-001..004 |
-| 4 | §4 SDL Pattern Decision (Form with Sections, PATTERN-006) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK / Z-FORM-S1/S2/S3 / Z-FB) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
-| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 9 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix TSX102_ | PASS | §13: 30 keys vi/en parity |
-| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
-| 14 | §11 checklist itself present | PASS | This section |
+| # | Checklist Item | Status | Evidence |
+|---|----------------|--------|----------|
+| 1 | §1 Mục đích | PASS | §1 |
+| 2 | §2 User story | PASS | §2 |
+| 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 — hierarchy + context + deep-link |
+| 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
+| 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F7) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A6; A4 = `PUT /api/v1/sys/period`) |
+| 7 | §7 API/DTO đúng contract | PASS | §7 (`sys/period` + `insight/periods`) |
+| 8 | §8 Empty/Error states | PASS | §8 |
+| 9 | §9 State machine | PASS | §9 (7 states) |
+| 10 | §10 §36A Domain Traceability | PASS | §10 |
+| 11 | §11 Checklist | PASS | This section |
+| 12 | §12 Damodaran BC Mapping | PASS | §12 |
+| 13 | §13 I18N keys (JSON) | PASS | §13 — prefix `TSX102_` |
+| 14 | §14 Liên kết (parent/cross-link/context) | PASS | §14 |
+| 15 | Không có nút giả / tab giả | PASS | §6 — 2 nút thật (lưu/hủy) |
+| 16 | TNCN / portfolio metrics | N/A | TSX không xử lý TNCN / danh mục chứng khoán |
 
----
+**Checklist Result: 15 PASS / 1 N/A / 0 FAIL**
 
 ## §12 §36D — Damodaran BC Mapping
 
-TSX-102a thuộc Bounded Context **TSX (Time Series) — Sub-domain Period Spine Configuration**, mapping **BC-3 (Time Spine)**.
-
-| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
-|----|----------------|------------------|------------------|-------------|---------|
-| BC-3 (Time Spine) | Max history months | MaxHistoryMonthsVO: 3..120 | domain/design.md §4 BR-TSX102-001 | maxHistoryMonthsInput (#2) | Time spine horizon |
-| BC-3 (Time Spine) | Max history years | MaxHistoryYearsVO: 1..20 | domain/design.md §4 BR-TSX102-002 | maxHistoryYearsInput (#3) | Time spine horizon |
-| BC-3 (Time Spine) | maxHistoryMonths >= maxHistoryYears*12 | BR-TSX102-003 | domain/design.md §6 | rangeValidation (#13) | Invariant |
-| BC-3 (Time Spine) | Max quarters computed | floor(maxHistoryMonths/3) | domain/design.md §4 | horizonInfo (#9) | Used by DATA-06 validation |
-| BC-3 (Time Spine) | Fiscal year start month | synced from SYS-01 | domain/design.md §4 BR-TSX102-006 | fiscalYearStartMonthDropdown (#4), fiscalYearSyncIndicator (#5) | Global sync |
-| BC-3 (Time Spine) | Allow future actual | SpineDisplayRulesVO | domain/design.md §4 BR-TSX102-005 | allowFutureActualCheckbox (#6) | Data upload rule |
-| BC-3 (Time Spine) | Show uncertified | SpineDisplayRulesVO | domain/design.md §4 BR-TSX102-008 | showUncertifiedCheckbox (#7), uncertifiedPreview (#8) | Draft-period display |
-| BC-3 (Time Spine) | Data impact on reduction | BR-TSX102-004 | domain/design.md §6 | reductionWarning (#10) | Warn before save |
-
-**Status: PASS** — BC-3 mapping hợp lệ, không invent.
-
----
+| BC | Vai trò với màn | Bằng chứng |
+|----|------------------|------------|
+| BC-3 (Time Spine) | Màn **định nghĩa** trục thời gian gốc & nhịp so sánh cho toàn nhóm phân tích | `sys-period.json` (`grain` · `compareSpan` · `availablePeriods`) |
+| BC-3 | Bảng trạng thái kỳ lấy từ `insight/periods` — cùng nguồn với màn phân tích | `insight_app_service.py` (`_toStatus`) |
 
 ## §13 I18N keys
 
-> **Namespace:** TSX-102/a là variant a duy nhất → prefix theo hard rule `{MODULE}{NNN}_` = `TSX102_` (singleton rule; no variant letter). Validator extract từ path `TSX/102/a/SPEC.md`.
->
-> **Parity:** vi/en = 30/30, không key trùng. Nguồn: domain §6.3 scheme (`tsx_102_*`) + SPEC §5 fields + §8 error messages + ALGO labels.
+> Nguồn chuẩn: `.claude/screens/TSX/102/a/i18n/vi.json` + `en.json` — **sinh từ**
+> `src/views/tsx/102/a/tsx102.vm.ts` (`export const i18n`), khớp 1–1 vi/en.
+> Namespace: `TSX102_*` — màn **singleton** → **không** kèm hậu tố variant.
 
 ```json
 {
-  "TSX102_TITLE": "TSX-102 — Chính sách kỳ phân tích & horizon",
-  "TSX102_HEADER_TITLE": "Chính sách kỳ phân tích & horizon",
-  "TSX102_MAX_HISTORY_MONTHS": "Max tháng lịch sử",
-  "TSX102_MAX_HISTORY_YEARS": "Max năm lịch sử",
-  "TSX102_HORIZON_INFO": "~{n} quý (tương đương)",
-  "TSX102_FISCAL_YEAR_START_MONTH": "Tháng bắt đầu năm tài chính",
-  "TSX102_FISCAL_YEAR_SYNCED": "Đã đồng bộ từ SYS-01",
-  "TSX102_ALLOW_FUTURE_ACTUAL": "Cho phép actual tương lai",
-  "TSX102_SHOW_UNCERTIFIED": "Hiện kỳ nháp",
-  "TSX102_UNCERTIFIED_PREVIEW": "NHÁP",
-  "TSX102_REDUCTION_WARNING": "Một số view có thể bị cắt dải khi giảm horizon",
-  "TSX102_RANGE_VALIDATION": "Giá trị phải trong khoảng hợp lệ",
-  "TSX102_MONTHS_RANGE_HINT": "3–120 tháng",
-  "TSX102_YEARS_RANGE_HINT": "1–20 năm",
-  "TSX102_LOADING_CONFIG": "Đang tải cấu hình...",
-  "TSX102_SAVED": "Cấu hình đã được lưu",
-  "TSX102_SAVE_ERROR": "Đã xảy ra lỗi khi lưu",
-  "TSX102_FISCAL_YEAR_LOCKED": "Năm tài chính đã khóa từ SYS-01",
-  "TSX102_CONFIG_UPDATED_AT": "Cập nhật lúc",
-  "TSX102_CONFIG_UPDATED_BY": "Người cập nhật",
-  "TSX102_SPINE_CHANGED_NOTE": "Thay đổi ảnh hưởng toàn cục TSX-001/002/003 + DATA-06",
-  "TSX102_SAVE": "Lưu",
-  "TSX102_CANCEL": "Hủy",
-  "TSX102_CHECK_IMPACT": "Kiểm tra dữ liệu",
-  "TSX102_LOADING": "Đang tải cấu hình...",
-  "TSX102_ERROR": "Đã xảy ra lỗi"
+  "TSX102_TITLE": "Period spine & horizon",
+  "TSX102_SUBTITLE": "Định nghĩa đơn vị thời gian gốc và kỳ so sánh mặc định cho nhóm phân tích",
+  "TSX102_LOADING": "Đang tải period spine…",
+  "TSX102_ERROR": "Không tải được period spine",
+  "TSX102_RETRY": "Thử lại",
+  "TSX102_SECTION_HORIZON": "Đơn vị thời gian & kỳ so sánh",
+  "TSX102_SECTION_CURRENT": "Kỳ hiện hành (thuộc SYS-105)",
+  "TSX102_SECTION_AVAILABLE": "Các kỳ hiện có",
+  "TSX102_SECTION_OWNERSHIP": "Phạm vi sở hữu dữ liệu",
+  "TSX102_FIELD_GRAIN": "Đơn vị thời gian gốc",
+  "TSX102_FIELD_COMPARE_SPAN": "Kỳ so sánh mặc định",
+  "TSX102_GRAIN_M": "Tháng",
+  "TSX102_GRAIN_Q": "Quý",
+  "TSX102_GRAIN_Y": "Năm",
+  "TSX102_SPAN_QOQ": "Quý so quý trước (QoQ)",
+  "TSX102_SPAN_YOY": "Cùng kỳ năm trước (YoY)",
+  "TSX102_SPAN_NONE": "Không so sánh",
+  "TSX102_COL_PERIOD": "Kỳ",
+  "TSX102_COL_READINESS": "Mức sẵn sàng",
+  "TSX102_COL_CERT": "Chứng thực",
+  "TSX102_OWNERSHIP_NOTE": "Màn này chỉ ghi 2 trường: đơn vị thời gian gốc và kỳ so sánh mặc định. Kỳ hiện hành do SYS-105 quản lý nên không sửa được ở đây.",
+  "TSX102_OWNERSHIP_WARN": "Hai màn dùng chung một tài nguyên — khi lưu, chỉ 2 trường của TSX-102 được ghi, các trường của SYS-105 được giữ nguyên.",
+  "TSX102_SPINE_MISMATCH": "Danh sách kỳ của period spine khác danh sách kỳ có dữ liệu chỉ tiêu — màn phân tích dùng hợp nhất hai nguồn.",
+  "TSX102_ACTION_SAVE": "Lưu",
+  "TSX102_ACTION_CANCEL": "Hủy",
+  "TSX102_SAVED": "Đã lưu đơn vị thời gian gốc và kỳ so sánh",
+  "TSX102_ERROR_GRAIN": "Đơn vị thời gian gốc không hợp lệ.",
+  "TSX102_ERROR_SPAN": "Kỳ so sánh mặc định không hợp lệ.",
+  "TSX102_ERROR_SAVE": "Không lưu được period spine.",
+  "TSX102_NO_VALUE": "—",
+  "TSX102_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
 }
 ```
 
-**§13 total: 30 keys. Format: `TSX102_N`. vi/en parity: OK (30/30). Status: PASS.**
-
----
-
 ## §14 Liên kết
 
-- **Parent**: Settings hub — menu "Phân tích đa kỳ → Cài đặt → Period spine" (legacy SET-TS-01 → TSX-102 per domain §1 screen mapping)
-- **Upstream**: [SYS-101/a Doanh nghiệp & chế độ BCTC](../SYS/101/a/SPEC.md) — fiscalYearStartMonth synced on every load (domain §9 lineage "SYS-01 Company settings"; BR-TSX102-006)
-- **Downstream consumers** (domain §9 lineage):
-  - DATA-06 (data upload) — maxHistoryMonths/Years → H-03 upload validation (BR-TSX102-005)
-  - [TSX-101/a Bộ metric yêu thích & dải kỳ mặc định](../TSX/101/a/SPEC.md) — maxHistoryQuarters → user horizon validation (BR-TSX101-001)
-  - [TSX-001/a Workspace Dashboard](../TSX/001/a/SPEC.md) + [TSX-002/a Ma trận chỉ tiêu × kỳ](../TSX/002/a/SPEC.md) — displayRules.showUncertified → draft-period display filters (BR-TSX102-008); period spine query `WHERE period_date >= (today - maxHistoryMonths)`
-  - [SYS-105/a Kỳ phân tích & báo cáo](../SYS/105/a/SPEC.md) — period spine consumer
-- **Domain**: [./domain/design.md](./domain/design.md) — Time Series Analytics, Sub-domain Period Spine Configuration, §6.1 16 items, UC-TSX102-001..004, BR-TSX102-001..008, §10 ALGO-TSX102-001..004
-- **Entity**: [./entity/design.md](./entity/design.md) — SystemSpineConfig AR + MaxHistoryVO/FiscalYearConfigVO/SpineDisplayRulesVO
-- **I18N**: [./i18n/vi.json](./i18n/vi.json) · [./i18n/en.json](./i18n/en.json)
-- **HTML mock**: [./tsx-102.html](./tsx-102.html)
+### 14.1 Liên kết
 
-### 14.1 Context Contracts
+| Màn | Loại quan hệ | Nội dung | Cơ chế |
+|-----|--------------|-----------|--------|
+| SYS-105 | **co-owner (shared resource)** | Cùng ghi `GET/PUT /api/v1/sys/period` — SYS-105 ghi `periodId`/`periodLabel`, TSX-102 ghi `grain`/`compareSpan` | `PUT` body chỉ có 2 field (BR-TSX-010) |
+| TSX-001a | **consumer** | Áp dụng `grain` / `compareSpan` khi dựng trục kỳ & kỳ so sánh | đọc `GET /api/v1/sys/period` |
+| INS | **producer** | Trạng thái sẵn sàng & chứng thực của từng kỳ | `POST /api/v1/insight/periods` |
 
-| Target Screen | Link Type | Context Contract |
-|---------------|-----------|------------------|
-| Settings hub | Parent | Menu entry "Phân tích đa kỳ → Cài đặt → Period spine" |
-| SYS-101/a | Upstream | fiscalYearStartMonth synced on load |
-| TSX-101/a | Downstream consumer | maxHistoryQuarters → user horizon validation |
-| TSX-001/a / TSX-002/a | Downstream consumer | displayRules + period spine query |
-| SYS-105/a | Downstream consumer | Period spine consumer |
-| DATA-06 | Downstream consumer | maxHistoryMonths/Years → H-03 upload validation |
+### 14.2 Context Contracts
 
-### 14.2 Acceptance Criteria
+| Screen | inherits | requiredParams | restoreOnBack | Bằng chứng |
+|--------|----------|----------------|---------------|-----------|
+| TSX001A | `[]` | `[]` | `[]` | Entry point — không có cha |
+| TSX101A | `[]` | `[]` | `[]` | `screen-tree.ts` (main entry độc lập) |
+| TSX102A | `[]` | `[]` | `[]` | `screen-tree.ts` (main entry độc lập) |
 
-#### AC-1: Load spine config
+### 14.3 Acceptance Criteria
 
-```
-Given: User open TSX-102/a from Settings hub
-When:  getSpineConfig() succeed
-Then:  Form hiển thị maxHistoryMonths/maxHistoryYears/fiscalYearStartMonth/displayRules hiện tại
-And:   screenState = LOADED
-```
+#### AC-1: Chỉ ghi 2 trường
 
-#### AC-2: Reduce horizon → data impact warning
+- **Given** bấm [Lưu]
+- **Then** `PUT /api/v1/sys/period` với body **chỉ có** `grain` và `compareSpan`;
+  `periodId` / `periodLabel` không nằm trong body.
 
-```
-Given: User reduces maxHistoryMonths below existing data
-When:  click [Kiểm tra dữ liệu] → checkDataImpact(newMaxMonths)
-Then:  screenState = CHECKING → WARNING; hiển thị affectedViewCount/affectedPeriodCount warnings
-And:   BR-TSX102-004 enforced
-```
+#### AC-2: Kỳ hiện hành read-only
 
-#### AC-3: Save spine config
+- **Given** màn đang ở trạng thái LOADED
+- **Then** `periodId` và `periodLabel` hiển thị dạng definition list, **không** có control nhập.
 
-```
-Given: screenState = DIRTY
-When:  click [Lưu] → saveSpineConfig(config)
-Then:  screenState = SAVING → SAVED; "Cấu hình đã được lưu"
-And:   config persisted; fiscalYearStartMonth synced from SYS-01 (BR-TSX102-006)
-```
+#### AC-3: Grain / compareSpan hợp lệ
 
-#### AC-4: Range validation
+- **Given** `grain` ∉ {`M`,`Q`,`Y`}
+- **When** validate
+- **Then** hiện "Đơn vị thời gian gốc không hợp lệ." và nút [Lưu] disabled.
 
-```
-Given: User enters maxHistoryMonths < 3 or > 120
-When:  field change
-Then:  rangeValidation error shown; BR-TSX102-001/002 enforced
-```
+#### AC-4: Cảnh báo sai lệch danh sách kỳ
+
+- **Given** `spine.availablePeriods` ≠ tập `periodId` của `insight/periods`
+- **Then** hiện cảnh báo `TSX102_SPINE_MISMATCH` trong section "Các kỳ hiện có".
+
+#### AC-5: Hủy khôi phục
+
+- **Given** đã đổi `grain` (state `DIRTY`)
+- **When** bấm [Hủy]
+- **Then** `grain` / `compareSpan` trở về giá trị của spine đã nạp, state → `LOADED`.
+
+#### AC-6: Fallback giá trị server lạ
+
+- **Given** server trả `grain = "W"` (không hợp lệ)
+- **When** nạp dữ liệu
+- **Then** `grain` hiển thị `Q` (mặc định) và màn không lỗi.

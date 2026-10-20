@@ -1,544 +1,463 @@
-# SYS-101 — Doanh nghiệp & chế độ BCTC (Company & Accounting Standards)
+# SYS-101 — Cấu hình doanh nghiệp (Company Configuration)
 
-|              |                                                      |
-|--------------|------------------------------------------------------|
-| **Loại**     | Setting                                              |
-| **Phân hệ**  | SYS                                                  |
-| **Menu**     | Cài đặt → Doanh nghiệp & BCTC                    |
-| **Priority**  | P0                                                   |
-| **Độ chín**  | A                                                     |
-| **Screen Type** | S1 Main — Company & BCTC Configuration (density D2, anchor: companyForm) |
-| **Pattern**   | FB-15 Configuration Workspace (SDL-G — Form with Sections / PATTERN-006) |
-| **Bounded Context** | Data Governance (Supporting — Transaction Script) |
+|                 |                                          |
+|-----------------|------------------------------------------|
+| **Loại**        | Setting Form + Configuration Status Board |
+| **Phân hệ**     | SYS (System Configuration)                |
+| **Parent**      | — (**entry point** của nhóm SYS)          |
+| **Menu**        | Hệ thống → Cấu hình doanh nghiệp        |
+| **Persona chính** | Kế toán trưởng (KTT) — Quản trị viên (QTV) |
+| **Priority**    | P0 (MVP)                                 |
+| **Độ chín**     | A                                        |
+| **Screen Type** | S3 Setting Form                          |
+| **Pattern**     | R-fin-L-10 Param/Settings + Z-AUX status strip (5 capability: C2–C6) |
+| **Bounded Context** | SYS — System Configuration (shared platform) |
+| **Damodaran BC** | BC-1 (Data Sources)                      |
+| **Route**       | `/view/sys/101/a`                        |
+| **API**         | `GET/PUT /api/v1/sys/enterprise` + 5 GET tóm tắt |
+| **Nguồn SoT**   | `.claude/screens/SYS/SYS_DOMAIN_RESET.md` §3 (C1) · `.claude/screens/SYS/SCREEN_SYSTEM_DESIGN.md` §4.1 |
 
 ---
 
-## §1 Mục đích (1–2 câu)
+## §1 Mục đích
 
-Thông tin pháp lý doanh nghiệp (theo TT 99/2025/TT-BTC Điều 4) + chọn thông tư BCTC để interpret import BCTC — singleton config, không wizard kế toán.
+Khai báo **danh tính pháp lý** + **chế độ BCTC** của doanh nghiệp, đồng thời là **bảng trạng thái cấu
+hình** của toàn nhóm SYS: 5 ô tóm tắt hiển thị giá trị hiện hành của C2–C6, mỗi ô là một cross-link
+tới màn con tương ứng. (C1 là chính màn này → không có ô.)
+
+> ⚠ **Không phải** màn "hub chỉ chứa link": status strip đọc **6 nguồn contract** và hiển thị giá trị
+> nghiệp vụ thật (`CIT 20% (2026)`, `Q2/2026`, `VCB`, `vi-VN · dd/MM/yyyy · #.### ₫`).
+> ⚠ Các trường domain cũ (SĐKKD, email KTT, điện thoại, đại diện pháp luật, ngày niêm yết) **không có
+> trong contract** → bỏ khỏi form MVP (GAP-03).
 
 ## §2 User story
 
-> Là **KTT**, tôi muốn **nhập thông tin DN và chọn TT 99/2025**, để **import BCTC map đúng dòng và header PDF đúng pháp lý**.
+> Là **KTT**, tôi muốn **khai báo tên pháp lý, MST và thông tư BCTC áp dụng**, để **hệ thống sinh báo cáo
+> tài chính đúng chế độ kế toán của doanh nghiệp**.
 
 ## §3 Điều kiện vào / Deep-link
 
-| Từ | Điều kiện | Đến tiếp |
-|-----|-----------|-----------|
-| Menu | Cài đặt → Doanh nghiệp & BCTC | SYS-101 |
-| Triển khai | Bước 2 sau setup | SYS-101 |
-| Deep-link | `goToScreen('sys-101')` / `?section=accounting` | SYS-101 (prefill tab) |
+### 3.1 Điều kiện vào
 
-## §4 Bố cục (wireframe — SDL-G: Form with Sections)
+- Người dùng đã xác thực.
+- Truy cập từ sidebar "Hệ thống" → "Cấu hình doanh nghiệp" hoặc deep-link `/view/sys/101/a`.
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: **SDL-G — Form with Sections** (domain §6.1: PATTERN-006; anchor: companyForm; density D2). Phù hợp vì task = singleton config form 3 sections, không có table list, không có master-detail.
+### 3.2 Deep-link / Navigation Model
 
-### 4.1 SDL Pattern Decision
+| Loại quan hệ | Khai báo |
+|--------------|----------|
+| **Deep-link** | `/view/sys/101/a` → SYS-101 (không cần param) |
+| **Entry point** | Sidebar section `system` → entry `SYS101A` (`isMainEntry: true`) |
+| **Phân cấp** | **Không có parent** — SYS-101 là gốc của nhóm SYS |
+| **Ngữ cảnh** | Singleton toàn cục → `inherits = []`, `requiredParams = []` (R-NAV-05) |
+| **restoreOnBack** | — (cha của SYS-102/103/105/106; con giữ `enterpriseFormDirty`) |
 
-- **Pattern**: FB-15 Configuration Workspace (SDL-G — Form with Sections)
-- **Type**: Main config screen (singleton — chỉ 1 Company trong hệ thống, domain §5)
-- **Primary Task**: Xem/cập nhật thông tin pháp lý DN + chọn thông tư BCTC + thông tin liên hệ
-- **Why this pattern**: Form-centric (companyForm anchor). D2 density. Singleton read + update (không có CRUD list).
+**Navigation detail:**
+
+| Từ | Điều kiện | Đến tiếp | Cơ chế |
+|----|-----------|----------|--------|
+| Sidebar | Hệ thống → Cấu hình doanh nghiệp | SYS-101 | `router.push('/view/sys/101/a')` |
+| SYS-101 | Click tile C2 | SYS-102 | `router.push('/view/sys/102/a')` |
+| SYS-101 | Click tile C3 | SYS-104 | `router.push('/view/sys/104/a')` — **cross-link**, không breadcrumb cha–con (R-NAV-03) |
+| SYS-101 | Click tile C4 | SYS-105 | `router.push('/view/sys/105/a')` |
+| SYS-101 | Click tile C5 | SYS-106 | `router.push('/view/sys/106/a')` |
+| SYS-101 | Click tile C6 | SYS-103 | `router.push('/view/sys/103/a')` |
+| SYS-101 | Click [Lưu] | — | `PUT /api/v1/sys/enterprise` (UC-SYS101-002) |
+
+---
+
+## §4 Layout (wireframe)
+
+> **SDL:** `.claude/skills/uk-design/SCREEN_DESIGN_LANGUAGE.md`.
+> **Business Pattern:** R-fin-L-10 Param/Settings + Z-AUX status strip —
+> Z-CMD (title + [Lưu]/[Hủy]), Z-WORK (status strip 6 ô + 3 form section), Z-ACTION (hint + [Lưu]/[Hủy]),
+> Z-AUX (modal xác nhận đổi chế độ BCTC, toast). **Không tab.**
+
+### 4.1 Pattern Decision
+
+**Pattern:** R-fin-L-10 Param/Settings + Z-AUX status strip.
+**Phù hợp vì:** Màn vừa là form pháp lý (3 section, ~8 trường) vừa là **bảng trạng thái** của nhóm
+SYS. Status strip đặt **trên** form để người dùng thấy ngay "hệ thống đã cấu hình xong chưa".
 
 ### 4.2 Zone Allocation
 
-| Zone | ASCII Region | Content | SDL Rule |
-|------|--------------|---------|----------|
-| Z-CMD | Top | Page title + subtitle + [Lưu thay đổi] [Hủy bỏ] | R06 |
-| Z-WORK | Center | Alert Đổi thông tư + Section 1: Thông tin pháp lý \| Section 2: Thông tư BCTC \| Section 3: Thông tin liên hệ | R07 |
-| Z-AUX | — | Không dùng | — |
+| Zone | ASCII Region | Content | Primitive | SDL Rule |
+|------|--------------|---------|-----------|----------|
+| Z-CMD | Top | Title + subtitle + [Lưu] [Hủy] | FP-06, FP-07 | R06, R19-R24 |
+| Z-WORK | Center | Z-AUX status strip (6 ô) · Section 1 thông tin pháp lý · Section 2 chế độ BCTC · Section 3 ngành nghề | FP-01, FP-02 | R07 |
+| Z-ACTION | Bottom | Hint + [Lưu] [Hủy] | FP-06 | R19-R24 |
+| Z-AUX | Overlay | Modal xác nhận đổi thông tư BCTC (BR-SYS101-02) · toast | FP-09 | R07 |
 
-### 4.3 ASCII Wireframe (SDL glyphs)
+### 4.3 Wireframe
 
-```text
-┌─ Z-CMD ────────────────────────────────────────────────────────────┐
-│ Doanh nghiệp & chế độ BCTC                                                  │
-│ Thông tin pháp lý và thông tư BCTC — theo TT 99/2025        [Lưu thay đổi] [Hủy bỏ] │
-├─ Z-WORK ────────────────────────────────────────────────────────────┤
-│ ⚠ Đổi thông tư → nhắc remap SET-DATA-02. Số liệu cũ không bị xóa.        │
-│                                                                                 │
-│ ▸ Section 1: Thông tin pháp lý                                                  │
-│   Tên DN * [Theo ĐKKD — ví dụ: Công ty TNHH ABC          ]                    │
-│   MST *    [10 hoặc 13 chữ số                              ]                    │
-│   Địa chỉ trụ sở * [Địa chỉ đầy đủ theo ĐKKD              ]                    │
-│   Quận/Thành phố * [▼]   Mã ngành KTQD [5 chữ số VSICP 2018]                │
-│   Loại hình DN * [▼ TNHH/CTCP/DNNN...]  Số ĐKKD/GP [Số đăng ký kinh doanh]   │
-│                                                                                 │
-│ ▸ Section 2: Thông tư BCTC                                                      │
-│   Thông tư * [TT 99/2025/TT-BTC ▼]   Tháng bắt đầu năm TC * [Tháng 1 ▼]       │
-│   Ngày niêm yết [__/__/_____] (công ty CK — tùy chọn)                          │
-│                                                                                 │
-│ ▸ Section 3: Thông tin liên hệ                                                  │
-│   Email KTT [ktt@company.vn]   Điện thoại [Số điện thoại liên hệ]                │
-│   Đại diện pháp luật [Họ và tên theo ĐKKD]                                       │
-└──────────────────────────────────────────────────────────────────────────────────────┘
-
-MIGRATING (modal — BR-SYS101-02):
-   "Đổi thông tư sẽ ảnh hưởng mapping dòng BCTC trên DAT-002. Tiếp tục?" [Hủy] [Đổi & Remap]
-DIRTY: [Lưu thay đổi] enabled + "Bạn có thay đổi chưa lưu. Hủy bỏ?" (cancel confirm)
-ERROR: "Không tải được thông tin doanh nghiệp. [Thử lại]"
-SAVED: "Đã lưu thông tin doanh nghiệp."
+```
+FULL SCREEN (R-fin-L-10 Param/Settings)
+┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
+│ "Cấu hình doanh nghiệp"                                                     │
+│ "Danh tính pháp lý, chế độ BCTC và trạng thái cấu hình hệ thống"   [Lưu][Hủy]│
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│  ┌─ Z-AUX status strip (5 ô · C2–C6) ─────────────────────────────────────┐ │
+│  │ Tham số thuế mô hình │ Phân quyền màn hình │ Kỳ phân tích              │ │
+│  │ 20% (2026)           │ 4 vai trò          │ 2026-Q2                   │ │
+│  │ 1−T = 0.80           │ 7 nhóm màn hình     │ Quý II/2026               │ │
+│  │ Chính sách hiển thị  │ TK thanh khoản mặc định                            │ │
+│  │ vi-VN                │ VCB                │                            │ │
+│  │ dd/MM/yyyy · #.### ₫ │ VCB-0123456789     │                            │ │
+│  └─────────────────────────────────────────────────────────────────────────────┘ │
+│                                                                               │
+│  Thông tin pháp lý                                                           │
+│  Tên pháp lý *  [Công ty TNHH Demo ABC                              ]          │
+│  Mã số thuế  *  [0123456789                                    ]              │
+│  Loại hình DN     [Doanh nghiệp nhỏ và vừa ▼]                                │
+│  Địa chỉ trụ sở   [123 Nguyễn Huệ, Q.1, TP.HCM                 ]            │
+│                                                                               │
+│  Chế độ báo cáo tài chính                                                    │
+│  Thông tư BCTC áp dụng       [TT 99/2025/TT-BTC ▼]                          │
+│  Tháng bắt đầu năm tài chính [Tháng 1 ▼]                                    │
+│                                                                               │
+│  Ngành nghề                                                                    │
+│  Mã ngành VSICP  [6201]        Tên ngành  [Lập trình máy vi tính     ]        │
+│                                                                               │
+│  ┌─ Z-AUX modal (BR-SYS101-02) ────────────────────────────────────────────┐ │
+│  │ Xác nhận đổi chế độ BCTC                                                 │ │
+│  │ Đổi thông tư BCTC sẽ ảnh hưởng mapping dòng BCTC trên DAT-002.          │ │
+│  │ Số liệu cũ không bị xoá.                                    [Huỷ][Áp dụng]│ │
+│  └─────────────────────────────────────────────────────────────────────────────┘ │
+└─ Z-ACTION ─────────────────────────────────────────────────────────────────────┘
+│ Cấu hình doanh nghiệp áp dụng cho toàn hệ thống.                  [Hủy][Lưu]│
+│                          ✓ Đã lưu cấu hình doanh nghiệp (SAVED)               │
+│                          ⚠ Đã xảy ra lỗi — [Thử lại] (ERROR)                   │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Nguồn field (regulatory mapping):**
-- TT 99/2025/TT-BTC (Điều 4–5): Tên, MST, Địa chỉ, Loại hình, Đại diện PL
-- TT 200/2014/TT-BTC (Điều 3, 6): Ngành nghề, Đại diện PL
-- TT 133/2016/TT-BTC: tương tự TT 200
-- Mã ngành KTQD: Thông tư 65/2020/TT-BTC (VSICP 2018) + QD 27/2018/QD-TTg
-
-
-### Domain Alignment Notes (§4.3 --> domain/design.md):
-| Wireframe Element | Domain VO/Entity | Domain Meaning |
-|---|---|---|
-| Company name | Company.companyName | Legal entity name |
-| Ma so thue | Company.taxId | Tax identification number |
-| Dia chi | Company.address | Registered address (Street, Ward, District, City) |
-| Nganh nghe | Company.industry | Industry classification |
-| Loai hinh DN | LoaiHinhDN enum | 8 types: TNHH, CTCPH, Co phieu, Trai phieu, Nha nuoc, FDI, Cong ty, Ca nhan |
-| Che do ke toan | CheDoKeToan enum | TT 99/2025 (default), TT 200/2014, TT 133/2016 |
-| Migration confirmation modal | BR-SYS101-02 | Shown when CheDoKeToan changes; requires user confirmation |
-| DIRTY/SAVED/ERROR states | UI state | DIRTY when form modified, SAVED after save, ERROR on failure |
-
-### §4.3 --> §5 field mapping:
-| §4.3 Zone | §5 Field | Domain Source |
-|---|---|---|
-| Company name | companyName | Company.companyName |
-| Ma so thue | taxId | Company.taxId |
-| Dia chi | address | Company.address |
-| Loai hinh DN | loaiHinhDN | LoaiHinhDN enum |
-| Che do ke toan | cheDoKeToan | CheDoKeToan enum |
+**Behavior annotations:**
+- Status strip đọc **5 nguồn** song song sau khi nạp hồ sơ DN; lỗi cục bộ chỉ ảnh hưởng 1 ô
+  (hiện "Không tải được"), **không** chặn form.
+- Mỗi ô = cross-link tới màn con (R-NAV-01/R-NAV-06).
+- Đổi thông tư BCTC → **modal xác nhận** (BR-SYS101-02); hủy modal → trả về giá trị cũ.
+- [Lưu] → `PUT /api/v1/sys/enterprise` → SAVING → SAVED/ERROR; sau khi lưu nạp lại status strip.
 
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
-| pageTitle | Z-CMD | display | — | L | LOADED |
-| pageSubtitle | Z-CMD | display | — | L | LOADED |
-| saveBtn | Z-CMD | [Primary] | — | S | DIRTY |
-| cancelBtn | Z-CMD | [Secondary] | — | S | DIRTY |
-| regimeChangeAlert | Z-WORK | alert | — | L | LOADED (always visible) |
-| companyForm | Z-WORK | form | — | XL | LOADED |
-| legalSection | Z-WORK | section | — | L | LOADED |
-| legalNameInput | Z-WORK | text | required | L | LOADED |
-| taxIdInput | Z-WORK | text | required | M | LOADED |
-| taxIdError | Z-WORK | error text | — | M | LOADED (invalid MST) |
-| addressInput | Z-WORK | text | required | L | LOADED |
-| districtCityInput | Z-WORK | dropdown | required | M | LOADED |
-| industryCodeInput | Z-WORK | text | — | M | LOADED (P1) |
-| entityTypeSelect | Z-WORK | dropdown | required | M | LOADED |
-| businessRegNumberInput | Z-WORK | text | — | M | LOADED |
-| accountingSection | Z-WORK | section | — | L | LOADED |
-| accountingRegimeSelect | Z-WORK | dropdown | required | M | LOADED |
-| regimeMigrationWarning | Z-WORK | warning | — | L | DIRTY (regime changed) |
-| fiscalYearStartSelect | Z-WORK | dropdown | required | S | LOADED |
-| listingDateInput | Z-WORK | date | — | S | LOADED |
-| ctcpNoListingWarning | Z-WORK | warning badge | — | S | LOADED (CTCP && !listingDate) |
-| contactSection | Z-WORK | section | — | L | LOADED |
-| kttEmailInput | Z-WORK | email | — | M | LOADED |
-| phoneInput | Z-WORK | text | — | M | LOADED |
-| legalRepInput | Z-WORK | text | — | M | LOADED |
-| migrateConfirmDialog | dialog | dialog | — | M | MIGRATING |
-| loadingSkeleton | Z-WORK | skeleton | — | — | LOADING |
-| savedIndicator | Z-WORK | indicator | — | — | SAVED |
-| errorState | Z-WORK | banner | — | — | ERROR |
-| retryBtn | Z-WORK | [Retry] | — | S | ERROR |
+| pageTitle | Z-CMD | title | ✓ | S | always |
+| pageSubtitle | Z-CMD | subtitle | ✓ | M | always |
+| saveBtn | Z-CMD / Z-ACTION | [PRI] | ✓ | S | LOADED + DIRTY |
+| cancelBtn | Z-CMD / Z-ACTION | [DES] | — | S | LOADED + DIRTY |
+| statusStrip | Z-WORK | strip | ✓ | L | LOADED |
+| statusTileC2 | Z-WORK | tile/link | ✓ | M | luôn có (C2) |
+| statusTileC3 | Z-WORK | tile/link | ✓ | M | luôn có (C3) |
+| statusTileC4 | Z-WORK | tile/link | ✓ | M | luôn có (C4) |
+| statusTileC5 | Z-WORK | tile/link | ✓ | M | luôn có (C5) |
+| statusTileC6 | Z-WORK | tile/link | ✓ | M | luôn có (C6) |
+| identitySection | Z-WORK | section | ✓ | L | LOADED |
+| nameInput | Z-WORK | input[text] | ✓ | M | BR-SYS101-04 |
+| taxIdInput | Z-WORK | input[text] | ✓ | M | BR-SYS101-01 |
+| entityTypeSelect | Z-WORK | select | — | M | GAP-04 — cảnh báo dưới ô |
+| addressInput | Z-WORK | input[text] | — | L | — |
+| regimeSection | Z-WORK | section | ✓ | M | LOADED |
+| bctcCircularSelect | Z-WORK | select | ✓ | M | BR-SYS101-02 (mở modal) |
+| fiscalMonthSelect | Z-WORK | select | ✓ | S | BR-SYS101-07 |
+| industrySection | Z-WORK | section | — | M | LOADED |
+| industryCodeInput | Z-WORK | input[text] | — | S | BR-SYS101-06 |
+| industryLabelInput | Z-WORK | input[text] | — | M | — |
+| circularConfirmModal | Z-AUX | modal | — | M | khi đổi thông tư |
+| actionHint | Z-ACTION | hint | — | S | always |
+| loadingState | Z-WORK | skeleton | — | XL | LOADING |
+| savedToast | Z-AUX | feedback | — | S | SAVED |
+| errorBanner | Z-AUX | feedback | — | S | ERROR |
 
 ### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| legalNameInput | change | bind + validate | CompanyUpdateDTO.legalName (BR-SYS101-04) | DIRTY | — |
-| taxIdInput | change | bind + validate 10/13 digits | BR-SYS101-01 | DIRTY | `taxIdError` if invalid |
-| addressInput | change | bind | CompanyUpdateDTO.address | DIRTY | — |
-| districtCityInput | change | bind | CompanyUpdateDTO.districtCity | DIRTY | — |
-| industryCodeInput | change | bind + validate 5 digits | BR-SYS101-06 | DIRTY | — |
-| entityTypeSelect | change | bind | CompanyUpdateDTO.entityType | DIRTY | — |
-| businessRegNumberInput | change | bind | CompanyUpdateDTO.businessRegNumber | DIRTY | — |
-| accountingRegimeSelect | change | bind + show warning | CompanyUpdateDTO.accountingRegime (BR-SYS101-02) | DIRTY | `regimeMigrationWarning` |
-| fiscalYearStartSelect | change | bind | CompanyUpdateDTO.fiscalYearStartMonth (BR-SYS101-07, BC-3) | DIRTY | — |
-| listingDateInput | change | bind | CompanyUpdateDTO.listingDate | DIRTY | `ctcpNoListingWarning` if CTCP && null |
-| kttEmailInput | change | bind + validate email | CompanyUpdateDTO.kttEmail | DIRTY | — |
-| phoneInput | change | bind | CompanyUpdateDTO.phone | DIRTY | — |
-| legalRepInput | change | bind | CompanyUpdateDTO.legalRepresentative | DIRTY | — |
-| saveBtn | click | PUT settings | UC-SYS101-002 updateCompanySettings | SAVING → SAVED | `CompanySettingsUpdated` |
-| saveBtn (regime changed) | click | confirm → migrate | UC-SYS101-003 migrateAccountingRegime | MIGRATING → SAVED | `AccountingRegimeMigrated` |
-| cancelBtn | click | confirm unsaved → discard | — | LOADED | `confirm.unsavedChanges` |
-| retryBtn | click | refetch | UC-SYS101-001 getCompanySettings | LOADING | `CompanySettingsLoaded` |
+| saveBtn | click | `updateEnterpriseProfile` | ALGO-SYS101-002 (UC-SYS101-002) | SAVING → SAVED/ERROR | SYS101_SAVED / SYS101_ERROR_RETRY |
+| cancelBtn | click | discard changes | — | LOADED | SYS101_CHANGES_DISCARDED |
+| nameInput / taxIdInput / addressInput / entityTypeSelect / fiscalMonthSelect / industryCodeInput / industryLabelInput | input/change | mark dirty + validate | ALGO-SYS101-002 | DIRTY | SYS101_ERROR_* |
+| bctcCircularSelect | change | open confirm modal | ALGO-SYS101-003 (UC-SYS101-003) | DIRTY (sau khi xác nhận) | SYS101_CONFIRM_* |
+| statusTileC2…C6 | click | navigate | — | — | — |
+| loadData | mount | `getEnterpriseProfile` + 5 GET | ALGO-SYS101-001 / ALGO-SYS101-004 | INITIAL → LOADING → LOADED | SYS101_LOADING |
+| retry | click | reload | ALGO-SYS101-001 | LOADING → LOADED | SYS101_RETRY |
 
 ### 4.6 Exceptions
 
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Đổi thông tư BCTC | BR-SYS101-02 | Bắt buộc qua modal xác nhận | Hủy → trả về giá trị cũ |
+| 1 nguồn status strip lỗi | 5 GET chạy song song | Ô đó hiện "Không tải được", form vẫn dùng được | Thử lại (A4) |
+| `entityType` khác `SME` | GAP-04 | Hiện cảnh báo dưới ô; giá trị ghi nguyên văn | — |
+| `listingDate` không có trong contract | BR-SYS101-03 không kiểm tra được | Ghi `DOMAIN_GAP` | — |
 
 ### 4.7 ALGO Mapping
 
-| Wireframe Element | ALGO Source | DTO Output Field |
-|---|---|---|
-| companyForm (load) | ALGO-SYS101-001 getCompanySettings | `CompanySettingsDTO` |
-| saveBtn (save) | ALGO-SYS101-002 updateCompanySettings | `CompanyUpdateDTO` → `CompanySettingsDTO` |
-| accountingRegimeSelect change → modal | ALGO-SYS101-003 migrateAccountingRegime | `MigrateRegimeDTO { companyId, from, to }` → `CompanySettingsDTO` |
-| regimeChangeAlert | BR-SYS101-02 | — |
-| fiscalYearStartSelect | BC-3 (period spine → SYS-105) | `CompanySettingsDTO.fiscalYearStartMonth` |
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| form fields (identity, regime, industry) | ALGO-SYS101-001 / 002 | Nạp & lưu hồ sơ doanh nghiệp |
+| bctcCircularSelect + modal | ALGO-SYS101-003 | Đổi chế độ BCTC sau khi xác nhận remap |
+| statusTileC2…C6 | ALGO-SYS101-004 | Nạp trạng thái tóm tắt của C2–C6 |
 
-
-
-
+---
 
 ## §5 Trường & control
 
-| Mã | Nhãn VN | Kiểu | Rule | Validation | DTO Field |
-|---------------------------|------------------|----------|:--:|--------------------------------------|----------------------------------------------|
-| `legalName` | Tên doanh nghiệp | Text | ✓ | BR-SYS101-04: required, 1–200 chars | `CompanySettingsDTO.legalName` |
-| `taxId` | Mã số thuế | Text | ✓ | BR-SYS101-01: 10 hoặc 13 chữ số | `CompanySettingsDTO.taxId` |
-| `address` | Địa chỉ trụ sở | Text | ✓ | Địa chỉ đầy đủ theo ĐKKD | `CompanySettingsDTO.address.street` (AddressVO) |
-| `districtCity` | Quận/Thành phố | Dropdown | ✓ | VN administrative units | `CompanySettingsDTO.districtCity` |
-| `industryCode` | Mã ngành KTQD | Text | | BR-SYS101-06: 5 chữ số (VSICP 2018) | `CompanySettingsDTO.industryCode` |
-| `entityType` | Loại hình DN | Dropdown | ✓ | Enum LoaiHinhDN (§5.1) | `CompanySettingsDTO.entityType` |
-| `businessRegNumber` | Số ĐKKD/GP | Text | | Số đăng ký kinh doanh | `CompanySettingsDTO.businessRegNumber` |
-| `accountingRegime` | Thông tư áp dụng | Dropdown | ✓ | BR-SYS101-02: đổi → modal remap; Enum CheDoKeToan (§5.2) | `CompanySettingsDTO.accountingRegime` |
-| `fiscalYearStartMonth` | Tháng bắt đầu năm TC | Dropdown | ✓ | BR-SYS101-07: 1–12; options 1/4/7/10 (i18n enum) | `CompanySettingsDTO.fiscalYearStartMonth` |
-| `listingDate` | Ngày niêm yết | Date | | BR-SYS101-03: CTCP bắt buộc nhập | `CompanySettingsDTO.listingDate` |
-| `kttEmail` | Email KTT | Email | | Valid email | `CompanySettingsDTO.kttEmail` |
-| `phone` | Điện thoại | Text | | | `CompanySettingsDTO.phone` |
-| `legalRepresentative` | Đại diện pháp luật | Text | | TT 99/2025 Điều 4 | `CompanySettingsDTO.legalRepresentative` |
-| `taxIdError` | MST không hợp lệ | Error text | | BR-SYS101-01 | — |
-| `regimeMigrationWarning` | Đổi thông tư → remap DAT-002 | Warning banner | | BR-SYS101-02 | — |
-| `ctcpNoListingWarning` | CTCP không có ngày niêm yết | Warning badge | | BR-SYS101-03 | — |
+| Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
+|----|----------|------|----|-----------------|
+| F1 | Tên pháp lý | input[text] | ✓ | `enterprise.name` (BR-SYS101-04) |
+| F2 | Mã số thuế | input[text] | ✓ | `enterprise.taxId` (BR-SYS101-01) |
+| F3 | Loại hình doanh nghiệp | select | — | `enterprise.entityType` (GAP-04) |
+| F4 | Địa chỉ trụ sở | input[text] | — | `enterprise.address` |
+| F5 | Thông tư BCTC áp dụng | select | ✓ | `enterprise.bctcCircular` (BR-SYS101-02) |
+| F6 | Tháng bắt đầu năm tài chính | select | ✓ | `enterprise.fiscalYearStartMonth` (BR-SYS101-07) |
+| F7 | Mã ngành VSICP | input[text] | — | `enterprise.industryCode` (BR-SYS101-06) |
+| F8 | Tên ngành | input[text] | — | `enterprise.industryLabel` |
+| F9 | Ô trạng thái C2–C6 | tile (link) | — | derived từ 5 contract |
 
-### 5.1 Enum — Loại hình DN (`LoaiHinhDN`)
-
-| Value | Label VN | Ghi chú |
-|-------|---------|---------|
-| `TNHH_1TV` | Công ty TNHH 1 thành viên | |
-| `TNHH_2TV_PLUS` | Công ty TNHH 2 thành viên trở lên | |
-| `CTCP` | Công ty cổ phần | BR-SYS101-03: cần NgayNiemYet |
-| `DNNN` | Doanh nghiệp nhà nước | |
-| `DNNN_1TV` | DN nhà nước 1 thành viên | |
-| `HOP_TAC` | Doanh nghiệp hợp tác xã | |
-| `TAM` | Doanh nghiệp tư nhân | |
-| `KHAC` | Khác | |
-
-### 5.2 Enum — Thông tư (`CheDoKeToan`)
-
-| Value | Label VN | Áp dụng |
-|-------|---------|---------|
-| `TT_99_2025` | TT 99/2025/TT-BTC | DN đại chúng, OTC (từ 2025) |
-| `TT_200_2014` | TT 200/2014/TT-BTC | DN đại chúng trước 2025 |
-| `TT_133_2016` | TT 133/2016/TT-BTC | DN nhỏ, siêu nhỏ |
+> **Không có** SĐKKD · email KTT · điện thoại · đại diện pháp luật · ngày niêm yết · quận/thành phố
+> → không có trong contract (GAP-03).
 
 ## §6 Hành động
 
-| Nút | Kết quả | Quyền | Use Case | Domain Event |
-|------------------|----------------------------------|-------|--------------|-------------------|
-| **Lưu thay đổi** | PUT /settings/sys/company | QTV, KTT | UC-SYS101-002 | `CompanySettingsUpdated` |
-| **Đổi thông tư (trong Lưu)** | Modal xác nhận → remap BCTC dong | QTV, KTT | UC-SYS101-003 | `AccountingRegimeMigrated` |
-| **Hủy bỏ** | Discard changes (confirm unsaved) | QTV | — | — |
+| Mã | Hành động | Loại | Command/Query | Điều kiện | Tác động |
+|----|-----------|------|---------------|-----------|----------|
+| A1 | Lưu | submit | `PUT /api/v1/sys/enterprise` | DIRTY + hợp lệ | Ghi hồ sơ; SAVED + nạp lại status strip |
+| A2 | Hủy | cancel | — | DIRTY (xác nhận) | Khôi phục `original` |
+| A3 | Áp dụng thông tư | confirm-dialog → submit | `PUT /api/v1/sys/enterprise` | sau khi xác nhận modal | Ghi `bctcCircular` |
+| A4 | Thử lại | retry | `GET /api/v1/sys/enterprise` | ERROR | LOADING → LOADED |
+| A5 | Mở màn con | navigation | — | always | `router.push('/view/sys/{102..106}/a')` |
 
-## §7 API / dữ liệu
+## §7 API / dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §8 Domain Service API Endpoints (Request/Response) + §4 Value Objects + §5 Entity/Aggregate Root.
+**Endpoint chính:** `GET/PUT /api/v1/sys/enterprise`.
+**Nguồn:** `uk.core/fixtures/api_registry/sys-enterprise-profile.json`.
+
 ### 7.1 Request DTO
-### 7.2 Result DTO
-
-| Method | Resource | DTO |
-|--------|-------------------------------|------------------------------------------------|
-| GET | `/settings/sys/company` | `CompanySettingsDTO` (UC-SYS101-001 — singleton) |
-| PUT | `/settings/sys/company` | `CompanyUpdateDTO` → `CompanySettingsDTO` (UC-SYS101-002) |
-| POST | `/settings/sys/company/migrate-regime` | `MigrateRegimeDTO` → `CompanySettingsDTO` (UC-SYS101-003) |
-
-### 7.1 DTOs (per domain §4 CompanyVO)
 
 ```typescript
-// CompanySettingsDTO (CompanyVO)
-interface CompanySettingsDTO {
-    companyId: string;
-    legalName: string;              // BR-SYS101-04: 1–200 chars
-    taxId: string;                  // BR-SYS101-01: 10 or 13 digits
-    address: AddressVO;             // { street, district, city, country: 'VN' }
-    districtCity: string;
-    industryCode?: string;          // BR-SYS101-06: 5 digits (VSICP 2018)
-    entityType: LoaiHinhDN;         // Enum §5.1
-    businessRegNumber?: string;
-    accountingRegime: CheDoKeToan;  // Enum §5.2 — BR-SYS101-02 on change
-    fiscalYearStartMonth: number;   // BR-SYS101-07: 1–12 (BC-3 period spine → SYS-105)
-    listingDate?: string;           // ISO date, công ty CK
-    kttEmail?: string;
-    phone?: string;
-    legalRepresentative?: string;
-    updatedAt: string;
-    updatedBy: string;
-}
-
-// CompanyUpdateDTO (request — CompanyUpdateVO)
-interface CompanyUpdateDTO {
-    legalName: string;
+interface EnterpriseProfileUpdateRequest {
+  enterprise: {
+    name: string;
     taxId: string;
-    address: AddressVO;
-    districtCity: string;
-    industryCode?: string;
-    entityType: LoaiHinhDN;
-    businessRegNumber?: string;
-    accountingRegime: CheDoKeToan;
+    address: string;
+    industryCode: string;
+    industryLabel: string;
+    entityType: string;           // contract chỉ hiểu 'SME' (GAP-04)
+    bctcCircular: string;
     fiscalYearStartMonth: number;
-    listingDate?: string;
-    kttEmail?: string;
-    phone?: string;
-    legalRepresentative?: string;
+  };
 }
-
-// Regime migration request (UC-SYS101-003)
-interface MigrateRegimeDTO {
-    companyId: string;
-    from: CheDoKeToan;
-    to: CheDoKeToan;
-}
-
-type LoaiHinhDN = 'TNHH_1TV' | 'TNHH_2TV_PLUS' | 'CTCP' | 'DNNN' | 'DNNN_1TV' | 'HOP_TAC' | 'TAM' | 'KHAC';
-type CheDoKeToan = 'TT_99_2025' | 'TT_200_2014' | 'TT_133_2016';
-interface AddressVO { street: string; district: string; city: string; country: string; }
 ```
 
-## §8 Empty / Error / Stale
+### 7.2 Result DTO
 
-| State | Copy | Domain Meaning |
-|---------------|--------------------------------------|----------------------|
-| Chưa cấu hình | "Thiết lập thông tin doanh nghiệp trước khi import BCTC." | Empty (first run) |
-| Lỗi MST | "MST phải là 10 hoặc 13 chữ số." | BR-SYS101-01 |
-| Tên DN required | "Tên doanh nghiệp bắt buộc." | BR-SYS101-04 |
-| Địa chỉ required | "Địa chỉ bắt buộc." | Required |
-| Loại hình required | "Loại hình doanh nghiệp bắt buộc." | Required |
-| Thông tư required | "Thông tư bắt buộc." | Required |
-| Tháng bắt đầu required | "Tháng bắt đầu năm tài chính bắt buộc." | BR-SYS101-07 |
-| Email invalid | "Email không đúng định dạng." | Validation |
-| Load failed | "Không tải được thông tin doanh nghiệp." | ERROR |
-| Save failed | "Không lưu được. Vui lòng thử lại." | ERROR |
-| Stale | Badge "Stale" kèm thời điểm cập nhật | updatedAt display |
-| Loading | "Đang tải thông tin doanh nghiệp..." | LOADING |
-| Saved | "Đã lưu thông tin doanh nghiệp." | SAVED |
+```typescript
+interface EnterpriseProfileResponse {
+  sourceClass: string;
+  source: string;
+  how: string;
+  enterprise: EnterpriseProfile;
+  quality: string;
+  links: {feedsDecision: string[]; setting: string[]};
+}
+```
+
+**5 GET cho status strip (Z-AUX):**
+
+| Capability | Endpoint | Field dùng cho ô |
+|------------|----------|-------------------|
+| C2 | `GET /api/v1/sys/tax` | `citLadder[current].citPct`, `citLadder[current].year` |
+| C3 | `GET /api/v1/sys/rbac` | `roles.length`, `matrix.length` |
+| C4 | `GET /api/v1/sys/period` | `periodId`, `periodLabel` |
+| C5 | `GET /api/v1/sys/locale` | `locale`, `dateFormat`, `numberFormat`, `currencySymbol` |
+| C6 | `GET /api/v1/sys/coa-defaults` | `defaultCf01AccountId`, `cashAccounts[].bank` |
+
+> ⚠ **DOMAIN_GAP-01**: `PUT` là fixture passthrough — overlay in-memory, không persist, không validate.
+
+### 7.3 Enums
+
+```typescript
+// entityType: 'SME' | 'TNHH_2TV_PLUS' | 'TNHH_1TV' | 'CTCP' | 'DNNN' | 'HOP_TAC' | 'TAM' | 'KHAC'
+// ⚠ GAP-04 — contract chỉ hiểu 'SME'.
+// bctcCircular: 'TT99' | 'TT200' | 'TT133'
+// fiscalYearStartMonth: 1..12
+```
+
+## §8 Empty / Error States
+
+| State | Điều kiện | Copy (vi) | Hành vi |
+|-------|-----------|-----------|---------|
+| `LOADING` | đang gọi GET | "Đang tải…" | skeleton |
+| `ERROR` (load) | GET lỗi | "Đã xảy ra lỗi" + [Thử lại] | giữ màn |
+| `ERROR` (save) | PUT lỗi | "Không lưu được cấu hình doanh nghiệp." | giữ form |
+| validation tên | rỗng hoặc > 200 ký tự | "Tên pháp lý là bắt buộc, tối đa 200 ký tự." | chặn lưu |
+| validation MST | không phải 10/13 số | "Mã số thuế phải có 10 hoặc 13 chữ số." | chặn lưu |
+| validation ngành | có giá trị nhưng ≠ 4 hoặc 5 số | "Mã ngành VSICP phải có 4 hoặc 5 chữ số." | chặn lưu |
+| validation tháng | ngoài 1–12 | "Tháng bắt đầu năm tài chính phải từ 1 đến 12." | chặn lưu |
+| tile lỗi | 1 nguồn status strip lỗi | "Không tải được" | chỉ ảnh hưởng 1 ô |
+| modal hủy | hủy xác nhận đổi thông tư | — | trả về giá trị cũ |
 
 ## §9 State Machine
 
-> Canonical: `./domain/design.md` §7 Domain State (8 states).
-
-```text
-INITIAL ──(page load)──► LOADING ──(GET ok)──► LOADED
-LOADING ──(API fail)──► ERROR ──(retry)──► LOADING
-LOADED ──(edit field)──► DIRTY ──(click Lưu)──► SAVING ──(PUT ok)──► SAVED
-DIRTY ──(click Hủy)──► LOADED (discard — confirm unsavedChanges)
-DIRTY ──(đổi CheDoKeToan + Lưu)──► MIGRATING ──(confirm + remap ok)──► SAVED
-SAVING / MIGRATING ──(API fail)──► ERROR
+```
+INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶ DIRTY ──save──▶ SAVING
+   │                  │                                │                 │
+   │                  └──error──▶ ERROR ◀──error───────┘                 │
+   │                                    │                              │
+   │                                    └──retry──▶ LOADING            ├─ok──▶ SAVED ──3s──▶ LOADED
+   └──────────────────────────────────────────────────────────────────────┘
 ```
 
-| State | Trigger | UI |
-|---------------|------------------------------|-----------------------------------------|
-| `INITIAL` | Page loaded, settings not yet fetched | — |
-| `LOADING` | GET company settings in-flight | Form skeleton |
-| `LOADED` | CompanySettingsDTO received | Form displayed with current values |
-| `DIRTY` | User changed fields, save available | Save button enabled |
-| `SAVING` | PUT company settings in-flight | Save button → spinner |
-| `SAVED` | Save confirmed | savedIndicator + toast |
-| `MIGRATING` | Accounting regime migration modal open (BR-SYS101-02) | Confirm modal [Hủy] [Đổi & Remap] |
-| `ERROR` | API error | Error banner + Retry |
+| State | Mô tả |
+|-------|-------|
+| INITIAL | Màn vừa mở |
+| LOADING | `GET /sys/enterprise` đang chạy |
+| LOADED | Form + status strip hiển thị |
+| DIRTY | Đã sửa form |
+| SAVING | `PUT` đang chạy |
+| SAVED | Lưu thành công (+ nạp lại status strip) |
+| ERROR | Lỗi nạp/lưu/validation |
 
----
+> Trạng thái phụ: `statusLoading` (đọc 5 nguồn status strip) — lỗi cục bộ không đổi state chính.
 
-## §10 §36A — Domain Traceability
+## §10 §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.**
-> Canonical traceability table = `./domain/design.md` §6.1 Screen Item Traceability (22 items).
-> §36A chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+| UI element | DTO field | Domain concept | ALGO | Use Case |
+|------------|-----------|----------------|------|----------|
+| nameInput | `enterprise.name` | CompanyProfile | ALGO-SYS101-002 | UC-SYS101-002 |
+| taxIdInput | `enterprise.taxId` | CompanyProfile | ALGO-SYS101-002 | UC-SYS101-002 |
+| entityTypeSelect | `enterprise.entityType` | CompanyProfile | ALGO-SYS101-002 | UC-SYS101-002 |
+| addressInput | `enterprise.address` | CompanyProfile | ALGO-SYS101-002 | UC-SYS101-002 |
+| bctcCircularSelect | `enterprise.bctcCircular` | CompanyProfile | ALGO-SYS101-003 | UC-SYS101-003 |
+| fiscalMonthSelect | `enterprise.fiscalYearStartMonth` | CompanyProfile | ALGO-SYS101-002 | UC-SYS101-002 |
+| industryCodeInput | `enterprise.industryCode` | CompanyProfile | ALGO-SYS101-002 | UC-SYS101-002 |
+| industryLabelInput | `enterprise.industryLabel` | CompanyProfile | ALGO-SYS101-002 | UC-SYS101-002 |
+| statusTileC2…C6 | 5 contract | ConfigurationStatus | ALGO-SYS101-004 | UC-SYS101-004 |
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical).
+> Chi tiết: `domain/design.md` §6.1 (21 screen items).
 
-**§36A items traced (22 items — mirror of domain §6.1):**
+## §11 §36B Canonical Checklist
 
-| # | Screen Item | Type | Domain Meaning | DTO Field | Use Case | State | BC |
-|----|------------------------|------------|-------------------------|----------------------------------------------|--------------|----------|-----|
-| 1 | companyForm | FORM | CompanyVO — form cấu hình | `CompanySettingsDTO` | UC-SYS101-001 | LOADED | — |
-| 2 | legalNameInput | INPUT | Company.legalName — tên pháp nhân | `CompanySettingsDTO.legalName` | UC-SYS101-002 | LOADED | — |
-| 3 | taxIdInput | INPUT | Company.taxId — mã số thuế | `CompanySettingsDTO.taxId` | UC-SYS101-002 | LOADED | — |
-| 4 | taxIdError | STATUS | MST không hợp lệ (10/13 số) | — | UC-SYS101-002 | LOADED | — |
-| 5 | addressInput | INPUT | Company.address — địa chỉ | `CompanySettingsDTO.address` | UC-SYS101-002 | LOADED | — |
-| 6 | districtCityInput | INPUT | Company.districtCity — quận/huyện | `CompanySettingsDTO.districtCity` | UC-SYS101-002 | LOADED | — |
-| 7 | industryCodeInput | INPUT | Company.industryCode — mã ngành 5 số | `CompanySettingsDTO.industryCode` | UC-SYS101-002 | LOADED | — |
-| 8 | entityTypeSelect | SELECT | Company.entityType — loại hình DN | `CompanySettingsDTO.entityType` | UC-SYS101-002 | LOADED | — |
-| 9 | businessRegNumberInput | INPUT | Company.businessRegNumber — ĐKKD | `CompanySettingsDTO.businessRegNumber` | UC-SYS101-002 | LOADED | — |
-| 10 | accountingRegimeSelect | SELECT | Company.accountingRegime — chế độ KT | `CompanySettingsDTO.accountingRegime` | UC-SYS101-002 | LOADED | — |
-| 11 | regimeMigrationWarning | FEEDBACK | BR-SYS101-02 — chế độ thay đổi | — | UC-SYS101-003 | DIRTY | — |
-| 12 | fiscalYearStartSelect | SELECT | Company.fiscalYearStartMonth — tháng bắt đầu | `CompanySettingsDTO.fiscalYearStartMonth` | UC-SYS101-002 | LOADED | BC-3 |
-| 13 | listingDateInput | INPUT | Company.listingDate — ngày niêm yết | `CompanySettingsDTO.listingDate` | UC-SYS101-002 | LOADED | — |
-| 14 | ctcpNoListingWarning | STATUS | CTCP không có ngày niêm yết | — | UC-SYS101-002 | LOADED | — |
-| 15 | kttEmailInput | INPUT | Company.kttEmail — email KTT | `CompanySettingsDTO.kttEmail` | UC-SYS101-002 | LOADED | — |
-| 16 | phoneInput | INPUT | Company.phone — số điện thoại | `CompanySettingsDTO.phone` | UC-SYS101-002 | LOADED | — |
-| 17 | legalRepInput | INPUT | Company.legalRepresentative — đại diện PL | `CompanySettingsDTO.legalRepresentative` | UC-SYS101-002 | LOADED | — |
-| 18 | saveBtn | COMMAND | UpdateCompanySettings command | — | UC-SYS101-002 | DIRTY | — |
-| 19 | cancelBtn | COMMAND | DiscardChanges command | — | UC-SYS101-002 | DIRTY | — |
-| 20 | loadingSkeleton | FEEDBACK | Form skeleton | — | UC-SYS101-001 | LOADING | — |
-| 21 | savedIndicator | FEEDBACK | Save confirmed | — | UC-SYS101-002 | SAVED | — |
-| 22 | errorState | FEEDBACK | Error message | — | UC-SYS101-002 | ERROR | — + retry |
+| # | Checklist Item | Status | Evidence |
+|---|----------------|--------|----------|
+| 1 | §1 Mục đích | PASS | §1 |
+| 2 | §2 User story | PASS | §2 |
+| 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 — entry point + hierarchy + context |
+| 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
+| 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F9) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A5) |
+| 7 | §7 API/DTO đúng contract | PASS | §7 (`sys-enterprise-profile.json` + 5 GET) |
+| 8 | §8 Empty/Error states | PASS | §8 |
+| 9 | §9 State machine | PASS | §9 (7 states + trạng thái phụ) |
+| 10 | §10 §36A Domain Traceability | PASS | §10 |
+| 11 | §11 Checklist | PASS | This section |
+| 12 | §12 Damodaran BC Mapping | PASS | §12 |
+| 13 | §13 I18N keys (JSON) | PASS | §13 |
+| 14 | §14 Liên kết (parent/cross-link/context) | PASS | §14 |
+| 15 | Không có nút giả / tab giả | PASS | §6 |
+| 16 | TNCN / portfolio metrics | N/A | SYS — TAX-001 / CFN xử lý |
 
-**Total: 22 items. Target: >= 10. Status: PASS.**
-
-## §11 §36B — Canonical Checklist
-
-| # | Item | Status | Evidence |
-|---|------|--------|---------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 22 rows (mirror domain §6.1) |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO field or — |
-| 3 | §36A Use Case column filled | PASS | UC-SYS101-001..003 |
-| 4 | §4 SDL Pattern Decision (SDL-G Form with Sections) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 (3 sections + MIGRATING modal + 5 states) |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | §4 ALGO Mapping in Wireframe | PASS | §4.6 (ALGO-SYS101-001..003) |
-| 10 | TypeScript DTO interfaces present | PASS | §7.1 (CompanySettingsDTO, CompanyUpdateDTO, MigrateRegimeDTO, LoaiHinhDN, CheDoKeToan, AddressVO) |
-| 11 | State Machine present (≥3 states) | PASS | §9: 8 states (canonical domain §7) |
-| 12 | §36D Damodaran / Regulatory BC Mapping | PASS | §12: 7 rows (BC-3 + 6 regulatory/internal-policy rows) |
-| 13 | I18N keys ≥15 with screen prefix | PASS | §13: 91 keys vi/en paired (matches actual ./i18n/vi.json + en.json) |
-| 14 | §14 Liên kết (back links) | PASS | §14: domain, entity, UC-SYS-001/002, siblings SYS-102..107, downstream DAT-002/SYS-105 |
-
-**Checklist Result: 14/14 PASS**
-
----
+**Checklist Result: 15 PASS / 1 N/A / 0 FAIL**
 
 ## §12 §36D — Damodaran BC Mapping
 
-> Domain §1: **Damodaran BC: None (pure data governance)** — ngoại trừ ThangBatDau → BC-3 (period spine). Mappings là regulatory (TT-BTC) + internal policy, mỗi row trace về real §36A item.
+| BC | Vai trò với màn | Bằng chứng |
+|----|------------------|------------|
+| BC-1 (Data Sources) | Hồ sơ doanh nghiệp + 5 giá trị tham số là đầu vào cho các bài toán downstream | `sys-enterprise-profile.json` (`sourceClass: "C"`, `how: "GET profile + circular mapping (TT99/TT200/TT133)") |
 
-| BC | Domain Concept | Formula / Source | Source Reference | Screen Item |
-|----|----------------|------------------|------------------|-------------|
-| BC-3 | Time Spine | fiscalYearStartMonth → period spine (gắn trên SYS-105) | Damodaran BC-3 (Time Spine) + domain §3 ThangBatDau | fiscalYearStartSelect #12 |
-| — | Company legal identity | legalName + taxId + entityType per TT 99/2025/TT-BTC Điều 4 — legal entity identity on BCTC header | Regulatory: TT 99/2025/TT-BTC Điều 4 | legalNameInput #2, taxIdInput #3, entityTypeSelect #8 |
-| — | Accounting regime | CheDoKeToan TT 99/200/133 → BCTC line mapping matrix (DAT-002); đổi → remap, không xóa số cũ | Regulatory: TT 99/2025, TT 200/2014, TT 133/2016 + BR-SYS101-02 | accountingRegimeSelect #10, regimeMigrationWarning #11 |
-| — | Industry classification | industryCode 5-digit VSICP 2018 (mã ngành KTQD) | Regulatory: Thông tư 65/2020/TT-BTC + QD 27/2018/QD-TTg | industryCodeInput #7 |
-| — | Business registration | businessRegNumber + address + districtCity per ĐKKD | Regulatory: Đăng ký kinh doanh | businessRegNumberInput #9, addressInput #5, districtCityInput #6 |
-| — | Listing date | listingDate cho công ty CK (CTCP bắt buộc nhập) | Regulatory: công ty chứng khoán + BR-SYS101-03 | listingDateInput #13, ctcpNoListingWarning #14 |
-| — | Migration side effect | CheDoKeToan change → remap BCTC line mappings (DAT-002), old data preserved | Internal policy (BR-SYS101-02, domain §2 AccountingRegimeMigrated) | regimeMigrationWarning #11, accountingRegimeSelect #10 |
+## §13 I18N keys
 
-**Total: 7 BC mappings (1 × BC-3 + 6 regulatory/internal-policy). Target: >= 5. Status: PASS.**
-
----
-
-## §13 I18N Keys
+> Nguồn chuẩn: `.claude/screens/SYS/101/a/i18n/vi.json` + `en.json` (khớp 1–1 với
+> `src/views/sys/101/a/sys101.vm.ts`).
 
 ```json
-"SYS101_1": "title"
+{
+  "SYS101_TITLE": "Cấu hình doanh nghiệp",
+  "SYS101_SUBTITLE": "Danh tính pháp lý, chế độ BCTC và trạng thái cấu hình hệ thống",
+  "SYS101_LOADING": "Đang tải…",
+  "SYS101_ERROR": "Đã xảy ra lỗi",
+  "SYS101_SAVE": "Lưu",
+  "SYS101_CANCEL": "Hủy",
+  "SYS101_SECTION_STATUS": "Trạng thái cấu hình",
+  "SYS101_SECTION_IDENTITY": "Thông tin pháp lý",
+  "SYS101_SECTION_REGIME": "Chế độ báo cáo tài chính",
+  "SYS101_SECTION_INDUSTRY": "Ngành nghề",
+  "SYS101_NAME": "Tên pháp lý",
+  "SYS101_TAX_ID": "Mã số thuế",
+  "SYS101_ADDRESS": "Địa chỉ trụ sở",
+  "SYS101_ENTITY_TYPE": "Loại hình doanh nghiệp",
+  "SYS101_CIRCULAR": "Thông tư BCTC áp dụng",
+  "SYS101_FISCAL_MONTH": "Tháng bắt đầu năm tài chính",
+  "SYS101_INDUSTRY_CODE": "Mã ngành VSICP",
+  "SYS101_INDUSTRY_LABEL": "Tên ngành",
+  "SYS101_TILE_C2": "Tham số thuế mô hình",
+  "SYS101_TILE_C3": "Phân quyền màn hình",
+  "SYS101_TILE_C4": "Kỳ phân tích",
+  "SYS101_TILE_C5": "Chính sách hiển thị",
+  "SYS101_TILE_C6": "TK thanh khoản mặc định",
+  "SYS101_TILE_UNAVAILABLE": "Không tải được",
+  "SYS101_SAVED": "Đã lưu cấu hình doanh nghiệp",
+  "SYS101_BROADCAST": "Các màn hình liên quan sẽ dùng cấu hình mới.",
+  "SYS101_ERROR_RETRY": "Không lưu được cấu hình doanh nghiệp.",
+  "SYS101_CHANGES_DISCARDED": "Bạn có thay đổi chưa lưu. Hủy bỏ?",
+  "SYS101_RETRY": "Thử lại",
+  "SYS101_HINT": "Cấu hình doanh nghiệp áp dụng cho toàn hệ thống.",
+  "SYS101_ERROR_NAME": "Tên pháp lý là bắt buộc, tối đa 200 ký tự.",
+  "SYS101_ERROR_TAX_ID": "Mã số thuế phải có 10 hoặc 13 chữ số.",
+  "SYS101_ERROR_INDUSTRY_CODE": "Mã ngành VSICP phải có 4 hoặc 5 chữ số.",
+  "SYS101_ERROR_FISCAL_MONTH": "Tháng bắt đầu năm tài chính phải từ 1 đến 12.",
+  "SYS101_ERROR_CIRCULAR_LOCKED": "Thông tư BCTC không được đổi nếu chưa xác nhận remap dòng BCTC.",
+  "SYS101_CONFIRM_CIRCULAR": "Đổi thông tư BCTC sẽ ảnh hưởng mapping dòng BCTC trên DAT-002. Tiếp tục?",
+  "SYS101_CONFIRM_TITLE": "Xác nhận đổi chế độ BCTC",
+  "SYS101_CONFIRM_BODY": "Đổi thông tư BCTC sẽ ảnh hưởng mapping dòng BCTC trên DAT-002. Số liệu cũ không bị xoá.",
+  "SYS101_CONFIRM_ACCEPT": "Áp dụng",
+  "SYS101_CONFIRM_CANCEL": "Huỷ",
+  "SYS101_GAP_ENTITY_TYPE": "Contract hiện chỉ hiểu giá trị \"SME\" (DOMAIN_GAP-04).",
+  "SYS101_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
+}
 ```
-
-
-> **SoT:** `./i18n/vi.json` + `./i18n/en.json` (actual — 91 keys each, parity confirmed). Domain §6.3 canonical namespace: `SYS.company.*`.
-
-### vi.json / en.json (actual — side by side)
-
-| Key | Vietnamese | English |
-|-----|------------|---------|
-| `screenName` | SYS-101 — Doanh nghiệp & chế độ BCTC | SYS-101 — Company & Accounting Standards |
-| `page.title` | Doanh nghiệp & chế độ BCTC | Company & Accounting Standards |
-| `page.subtitle` | Thông tin pháp lý và thông tư BCTC — theo TT 99/2025 | Legal information and BCTC accounting standards — per TT 99/2025 |
-| `alert.ttChange` | Đổi thông tư → nhắc remap SET-DATA-02. Số liệu cũ không bị xóa. | Changing accounting standard → prompts DAT-002 remap. Old data is not deleted. |
-| `section.legal` | Thông tin pháp lý | Legal Information |
-| `section.accounting` | Thông tư BCTC | Accounting Standards |
-| `section.contact` | Thông tin liên hệ | Contact Information |
-| `field.tenDoanhNghiep` | Tên doanh nghiệp | Company Name |
-| `field.maSoThue` | Mã số thuế | Tax ID |
-| `field.diaChiTruSo` | Địa chỉ trụ sở | Registered Address |
-| `field.quanThanhPho` | Quận / Thành phố | District / City |
-| `field.maNganhKtqd` | Mã ngành KTQD (VSICP 2018) | Industry Code (VSICP 2018) |
-| `field.loaiHinhDN` | Loại hình doanh nghiệp | Business Entity Type |
-| `field.soDkkd` | Số ĐKKD / Giấy phép | Business Registration No. |
-| `field.cheDoKeToan` | Thông tư áp dụng | Accounting Standard |
-| `field.thangBatDau` | Tháng bắt đầu năm tài chính | Fiscal Year Start Month |
-| `field.ngayNiemYet` | Ngày niêm yết | Listing Date |
-| `field.emailKtt` | Email KTT | CFO Email |
-| `field.dienThoai` | Điện thoại | Phone |
-| `field.daiDienPhapLuat` | Đại diện pháp luật | Legal Representative |
-| `placeholder.tenDoanhNghiep` | Theo ĐKKD — ví dụ: Công ty TNHH ABC | As per business registration — e.g., ABC Co., Ltd |
-| `placeholder.maSoThue` | 10 hoặc 13 chữ số | 10 or 13 digits |
-| `placeholder.diaChiTruSo` | Địa chỉ đầy đủ theo ĐKKD | Full address as per business registration |
-| `placeholder.soDkkd` | Số đăng ký kinh doanh | Business registration number |
-| `placeholder.maNganhKtqd` | 5 chữ số VSICP 2018 — ví dụ: 46100 | 5-digit VSICP 2018 code — e.g., 46100 |
-| `placeholder.ngayNiemYet` | __/__/_____ | __/__/_____ |
-| `placeholder.emailKtt` | ktt@company.vn | cfo@company.vn |
-| `placeholder.dienThoai` | Số điện thoại liên hệ | Contact phone number |
-| `placeholder.daiDienPhapLuat` | Họ và tên theo ĐKKD | Name as per business registration |
-| `hint.tenDoanhNghiep` | Theo ĐKKD — TT 99/2025 Điều 4 | Per business registration — TT 99/2025 Article 4 |
-| `hint.maSoThue` | 10 hoặc 13 chữ số | 10 or 13 digits |
-| `hint.diaChiTruSo` | Địa chỉ trụ sở chính theo ĐKKD | Head office address per business registration |
-| `hint.quanThanhPho` | Quận / Thành phố nơi đặt trụ sở | District / City of registered head office |
-| `hint.maNganhKtqd` | 5 chữ số — P1: peer lookup từ Damodaran | 5 digits — P1: peer lookup from Damodaran |
-| `hint.soDkkd` | Số đăng ký kinh doanh | Business registration number |
-| `hint.loaiHinhDN` | Phân loại pháp lý theo Nghị định 01/2021/NĐ-CP | Legal classification per Decree 01/2021/NĐ-CP |
-| `hint.cheDoKeToan` | Ảnh hưởng mapping dòng BCTC trên DAT-002 | Affects BCTC line mapping on DAT-002 |
-| `hint.thangBatDau` | → Gắn period spine trên SYS-105 | → Attaches period spine on SYS-105 |
-| `hint.ngayNiemYet` | Công ty chứng khoán bắt buộc nhập | Mandatory for listed companies |
-| `hint.emailKtt` | Email Kế toán trưởng | Chief Financial Officer's email |
-| `hint.dienThoai` | Điện thoại liên hệ | Contact phone |
-| `hint.daiDienPhapLuat` | Theo ĐKKD — TT 99/2025 Điều 4 | Per business registration — TT 99/2025 Article 4 |
-| `badge.p1` | P1 | P1 |
-| `badge.optional` | tùy chọn | optional |
-| `badge.required` | BB | Req |
-| `enum.loaiHinhDN.TNHH_1TV` | Công ty TNHH 1 thành viên | Single-member LLC |
-| `enum.loaiHinhDN.TNHH_2TV_PLUS` | Công ty TNHH 2 thành viên trở lên | Multi-member LLC |
-| `enum.loaiHinhDN.CTCP` | Công ty cổ phần | Joint-stock company |
-| `enum.loaiHinhDN.DNNN` | Doanh nghiệp nhà nước | State-owned enterprise |
-| `enum.loaiHinhDN.DNNN_1TV` | DN nhà nước 1 thành viên | Single-member SOE |
-| `enum.loaiHinhDN.HOP_TAC` | Doanh nghiệp hợp tác xã | Cooperative |
-| `enum.loaiHinhDN.TAM` | Doanh nghiệp tư nhân | Sole proprietorship |
-| `enum.loaiHinhDN.KHAC` | Khác | Other |
-| `enum.cheDoKeToan.TT_99_2025` | TT 99/2025/TT-BTC (DN đại chúng từ 2025) | TT 99/2025/TT-BTC (Public companies from 2025) |
-| `enum.cheDoKeToan.TT_200_2014` | TT 200/2014/TT-BTC (DN đại chúng trước 2025) | TT 200/2014/TT-BTC (Public companies before 2025) |
-| `enum.cheDoKeToan.TT_133_2016` | TT 133/2016/TT-BTC (DN nhỏ, siêu nhỏ) | TT 133/2016/TT-BTC (Small/micro enterprises) |
-| `enum.thangBatDau.1` | Tháng 1 | January |
-| `enum.thangBatDau.4` | Tháng 4 | April |
-| `enum.thangBatDau.7` | Tháng 7 | July |
-| `enum.thangBatDau.10` | Tháng 10 | October |
-| `btn.save` | Lưu thay đổi | Save Changes |
-| `btn.cancel` | Hủy bỏ | Cancel |
-| `validation.mstRequired` | Mã số thuế bắt buộc. | Tax ID is required. |
-| `validation.mstFormat` | MST phải là 10 hoặc 13 chữ số. | Tax ID must be 10 or 13 digits. |
-| `validation.tenDnbRequired` | Tên doanh nghiệp bắt buộc. | Company name is required. |
-| `validation.diaChiRequired` | Địa chỉ bắt buộc. | Address is required. |
-| `validation.loaiHinhRequired` | Loại hình doanh nghiệp bắt buộc. | Business entity type is required. |
-| `validation.cheDoRequired` | Thông tư bắt buộc. | Accounting standard is required. |
-| `validation.thangRequired` | Tháng bắt đầu năm tài chính bắt buộc. | Fiscal year start month is required. |
-| `validation.emailInvalid` | Email không đúng định dạng. | Invalid email format. |
-| `confirm.ttChange` | Đổi thông tư sẽ ảnh hưởng mapping dòng BCTC trên DAT-002. Tiếp tục? | Changing accounting standard will affect BCTC line mapping on DAT-002. Continue? |
-| `confirm.unsavedChanges` | Bạn có thay đổi chưa lưu. Hủy bỏ? | You have unsaved changes. Cancel? |
-| `error.loadFailed` | Không tải được thông tin doanh nghiệp. | Failed to load company information. |
-| `error.saveFailed` | Không lưu được. Vui lòng thử lại. | Failed to save. Please try again. |
-| `state.loading` | Đang tải thông tin doanh nghiệp... | Loading company information... |
-| `state.saved` | Đã lưu thông tin doanh nghiệp. | Company information saved. |
-| `messages.loading` | Đang tải... | Loading... |
-| `messages.error` | Đã xảy ra lỗi | An error occurred |
-| `messages.noData` | Không có dữ liệu | No data |
-| `messages.save` | Lưu | Save |
-| `messages.cancel` | Hủy | Cancel |
-| `messages.delete` | Xóa | Delete |
-| `messages.edit` | Sửa | Edit |
-| `messages.add` | Thêm | Add |
-| `messages.export` | Xuất Excel | Export Excel |
-| `messages.refresh` | Làm mới | Refresh |
-| `messages.search` | Tìm kiếm | Search |
-| `messages.filter` | Lọc | Filter |
-| `messages.confirm` | Xác nhận | Confirm |
-| `messages.success` | Thành công | Success |
-| `messages.required` | Bắt buộc | Required |
-| `messages.invalid` | Không hợp lệ | Invalid |
-
-**Total: 91 I18N keys (vi/en paired, identical key sets — parity confirmed). Target: >= 15. Status: PASS.**
-
----
-
-> **I18N_MIGRATION_PENDING (CAS002_19):** `./i18n/vi.json` + `./i18n/en.json` của SYS-101A vẫn ở dạng legacy dot-namespace registry (`screenId`/`screenName`/`fields.*`/`messages.*`). SPEC §13 dùng keys numeric `SYS101_{N}` (singleton prefix rule). Migration sang registry numeric sẽ thực hiện cùng bước step-5 (code) — không đổi registry trong bước design.
 
 ## §14 Liên kết
 
-- Menu: Cài đặt → Doanh nghiệp & BCTC (không có hub SPEC trong repo)
-- Domain: [./domain/design.md](./domain/design.md) (canonical §6.1: 22 items, §7: 8 states, §8: CompanySettingsService UC-SYS101-001..003, §10: ALGO index ALGO-SYS101-001..003)
-- Entity: [./entity/design.md](./entity/design.md)
-- Use cases: [UC-SYS-001](./domain/usecase/UC-SYS-001.md), [UC-SYS-002](./domain/usecase/UC-SYS-002.md) (UC-SYS101-003 migrateAccountingRegime tài liệu hóa trong domain §8)
-- I18n: [./i18n/vi.json](./i18n/vi.json) + [./i18n/en.json](./i18n/en.json) (actual — 91 keys each)
-- Siblings: [SYS-102](../102/a/SPEC.md) — Thuế suất mô hình · [SYS-103](../103/a/SPEC.md) — Ngân hàng · [SYS-104](../104/a/SPEC.md) — Phân quyền · [SYS-105](../105/a/SPEC.md) — Kỳ phân tích · [SYS-106](../106/a/SPEC.md) — Locale · [SYS-107](../107/a/SPEC.md) — Ngôn ngữ & định dạng
-- Downstream: [DAT-002](../../DAT/002/a/SPEC.md) — BCTC import, phụ thuộc `accountingRegime` (BR-SYS101-02 remap)
-- Downstream: [SYS-105](../105/a/SPEC.md) — dùng `fiscalYearStartMonth` cho period spine (BC-3)
-- P1: industryCode → peer lookup từ Damodaran (hint.maNganhKtqd)
-- ALGO: domain/design.md §10 Service Algorithm Index (ALGO-SYS101-001 getCompanySettings, ALGO-SYS101-002 updateCompanySettings, ALGO-SYS101-003 migrateAccountingRegime — service files sinh tại step-5)
+### 14.1 Liên kết
+
+| Màn | Loại quan hệ | Nội dung | Cơ chế |
+|-----|--------------|-----------|--------|
+| SYS-102 | **child (hierarchy)** | Tham số thuế mô hình — mở từ status strip | `parentScreen: 'SYS101A'` |
+| SYS-103 | **child (hierarchy)** | TK thanh khoản mặc định | `parentScreen: 'SYS101A'` |
+| SYS-105 | **child (hierarchy)** | Kỳ phân tích | `parentScreen: 'SYS101A'` |
+| SYS-106 | **child (hierarchy)** | Chính sách hiển thị | `parentScreen: 'SYS101A'` |
+| SYS-104 | **cross-link** | Phân quyền màn hình — actor QTV, **không** phải child (R-NAV-03) | `router.push('/view/sys/104/a')` |
+| DAT-002 | **consumer** | Mapping dòng BCTC bị ảnh hưởng khi đổi thông tư (BR-SYS101-02) | `links.feedsDecision` |
+
+### 14.2 Context Contracts
+
+| Screen | inherits | requiredParams | restoreOnBack | Bằng chứng |
+|--------|----------|----------------|---------------|-----------|
+| SYS101A | `[]` | `[]` | `[]` | Entry point — không có cha |
+| SYS102A / SYS103A / SYS105A / SYS106A | `[]` | `[]` | `['enterpriseFormDirty']` | R-NAV-04/05 |
+
+### 14.3 Acceptance Criteria
+
+#### AC-1: Nạp hồ sơ + status strip
+
+- **Given** người dùng mở `/view/sys/101/a`
+- **When** `GET /api/v1/sys/enterprise` trả về
+- **Then** form điền đúng `enterprise{}`; status strip hiển thị 5 giá trị tóm tắt từ 5 contract còn lại.
+
+#### AC-2: Đổi thông tư BCTC
+
+- **Given** `bctcCircular = TT99`
+- **When** người dùng chọn `TT200`
+- **Then** mở modal xác nhận; nếu bấm [Huỷ] → `bctcCircular` quay lại `TT99`; nếu bấm [Áp dụng] →
+  giá trị mới được giữ và form DIRTY.
+
+#### AC-3: MST sai
+
+- **Given** `taxId` = "123"
+- **When** bấm [Lưu]
+- **Then** hiện "Mã số thuế phải có 10 hoặc 13 chữ số." và **không** gọi PUT.
+
+#### AC-4: Lỗi cục bộ của status strip
+
+- **Given** `GET /api/v1/sys/tax` lỗi
+- **Then** ô C2 hiện "Không tải được"; form vẫn nhập và lưu được bình thường.

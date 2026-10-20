@@ -56,6 +56,7 @@ const DAT003A = () => import('@/views/dat/003/a/index.vue')
 const DAT004A = () => import('@/views/dat/004/a/index.vue')
 const DAT005A = () => import('@/views/dat/005/a/index.vue')
 const DAT006A = () => import('@/views/dat/006/a/index.vue')
+const DAT007A = () => import('@/views/dat/007/a/index.vue')
 const DAT101A = () => import('@/views/dat/101/a/index.vue')
 const DAT102A = () => import('@/views/dat/102/a/index.vue')
 const DAT103A = () => import('@/views/dat/103/a/index.vue')
@@ -113,7 +114,6 @@ const SYS103A = () => import('@/views/sys/103/a/index.vue')
 const SYS104A = () => import('@/views/sys/104/a/index.vue')
 const SYS105A = () => import('@/views/sys/105/a/index.vue')
 const SYS106A = () => import('@/views/sys/106/a/index.vue')
-const SYS107A = () => import('@/views/sys/107/a/index.vue')
 
 // TAX - Tax
 const TAX001A = () => import('@/views/tax/001/a/index.vue')
@@ -454,6 +454,12 @@ const routes = [
         meta: makeMeta('DAT006A', 'data', {parentScreen: 'DAT001A'})
     },
     {
+        path: '/view/dat/007/a',
+        name: 'DAT007A',
+        component: DAT007A,
+        meta: makeMeta('DAT007A', 'data', {parentScreen: 'DAT001A', titleKey: 'Country ERP'})
+    },
+    {
         path: '/view/dat/101/a',
         name: 'DAT101A',
         component: DAT101A,
@@ -581,6 +587,10 @@ const routes = [
     },
 
     // SYSTEM - System Configuration
+    // SYS-101 = entry point của nhóm SYS (main entry).
+    // SYS-102/103/105/106 = child của SYS-101 → không hiện trên sidebar chính (R-NAV-01).
+    // SYS-104 = main entry độc lập (actor QTV).
+    // SYS-107 bị loại: hợp nhất vào SYS-106 (cùng ghi resource /sys/locale).
     {
         path: '/view/sys/101/a',
         name: 'SYS101A',
@@ -591,13 +601,13 @@ const routes = [
         path: '/view/sys/102/a',
         name: 'SYS102A',
         component: SYS102A,
-        meta: makeMeta('SYS102A', 'system', {isMainEntry: true})
+        meta: makeMeta('SYS102A', 'system', {parentScreen: 'SYS101A'})
     },
     {
         path: '/view/sys/103/a',
         name: 'SYS103A',
         component: SYS103A,
-        meta: makeMeta('SYS103A', 'system', {isMainEntry: true})
+        meta: makeMeta('SYS103A', 'system', {parentScreen: 'SYS101A'})
     },
     {
         path: '/view/sys/104/a',
@@ -609,19 +619,13 @@ const routes = [
         path: '/view/sys/105/a',
         name: 'SYS105A',
         component: SYS105A,
-        meta: makeMeta('SYS105A', 'system', {isMainEntry: true})
+        meta: makeMeta('SYS105A', 'system', {parentScreen: 'SYS101A'})
     },
     {
         path: '/view/sys/106/a',
         name: 'SYS106A',
         component: SYS106A,
-        meta: makeMeta('SYS106A', 'system', {isMainEntry: true})
-    },
-    {
-        path: '/view/sys/107/a',
-        name: 'SYS107A',
-        component: SYS107A,
-        meta: makeMeta('SYS107A', 'system', {isMainEntry: true})
+        meta: makeMeta('SYS106A', 'system', {parentScreen: 'SYS101A'})
     },
 
     // TAX - Tax
@@ -638,54 +642,59 @@ const routes = [
         meta: makeMeta('TAX002A', 'tax', {parentScreen: 'TAX001A'})
     },
 
-    // TRANSACTIONS - Transaction Analysis
+    // ANALYSIS (Time Series Analytics) - nhóm "Phân tích đa kỳ"
+    // TSX-001a = entry point của nhóm TSX (main entry).
+    // 001b/001c/002a/003a = child của TSX-001a; 002b = child của TSX-002a.
+    // 101a/102a = main entry độc lập (settings).
+    // ⚠ Feature id đổi từ `transactions` → `analysis` (xem TSX_DOMAIN_RESET.md §7):
+    //   "giao dịch" thật là nhóm ORD (feature `orders`), TSX là time-series analytics.
     {
         path: '/view/tsx/001/a',
         name: 'TSX001A',
         component: TSX001A,
-        meta: makeMeta('TSX001A', 'transactions', {isMainEntry: true})
+        meta: makeMeta('TSX001A', 'analysis', {isMainEntry: true})
     },
     {
         path: '/view/tsx/001/b',
         name: 'TSX001B',
         component: TSX001B,
-        meta: makeMeta('TSX001B', 'transactions', {parentScreen: 'TSX001A'})
+        meta: makeMeta('TSX001B', 'analysis', {parentScreen: 'TSX001A'})
     },
     {
         path: '/view/tsx/001/c',
         name: 'TSX001C',
         component: TSX001C,
-        meta: makeMeta('TSX001C', 'transactions', {parentScreen: 'TSX001A'})
+        meta: makeMeta('TSX001C', 'analysis', {parentScreen: 'TSX001A'})
     },
     {
         path: '/view/tsx/002/a',
         name: 'TSX002A',
         component: TSX002A,
-        meta: makeMeta('TSX002A', 'transactions', {parentScreen: 'TSX001A'})
+        meta: makeMeta('TSX002A', 'analysis', {parentScreen: 'TSX001A'})
     },
     {
         path: '/view/tsx/002/b',
         name: 'TSX002B',
         component: TSX002B,
-        meta: makeMeta('TSX002B', 'transactions', {parentScreen: 'TSX002A'})
+        meta: makeMeta('TSX002B', 'analysis', {parentScreen: 'TSX002A'})
     },
     {
         path: '/view/tsx/003/a',
         name: 'TSX003A',
         component: TSX003A,
-        meta: makeMeta('TSX003A', 'transactions', {parentScreen: 'TSX001A'})
+        meta: makeMeta('TSX003A', 'analysis', {parentScreen: 'TSX001A'})
     },
     {
         path: '/view/tsx/101/a',
         name: 'TSX101A',
         component: TSX101A,
-        meta: makeMeta('TSX101A', 'transactions', {isMainEntry: true})
+        meta: makeMeta('TSX101A', 'analysis', {isMainEntry: true})
     },
     {
         path: '/view/tsx/102/a',
         name: 'TSX102A',
         component: TSX102A,
-        meta: makeMeta('TSX102A', 'transactions', {isMainEntry: true})
+        meta: makeMeta('TSX102A', 'analysis', {isMainEntry: true})
     },
 
     // UIDEV - UI Development Tools

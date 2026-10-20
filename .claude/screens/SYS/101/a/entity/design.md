@@ -1,88 +1,109 @@
-# Entity — SYS-101
+# SYS-101 — Entity Design
 
-**Screen:** SYS-101 — Doanh nghiệp & chế độ BCTC
-**Bounded Context:** Data Governance (Supporting — Transaction Script)
+**Screen:** SYS-101 — Cấu hình doanh nghiệp (entry point của nhóm SYS)
+**Bounded Context:** SYS — System Configuration (shared platform)
+**Spec:** `../SPEC.md` §5, §7
+**Contract:** `uk.core/fixtures/api_registry/sys-enterprise-profile.json`
 
 ---
 
-## Entity List
+## Value Objects
 
-| Entity | Type | Fields | Notes |
-|--------|------|--------|-------|
-| `Company` | Entity (Aggregate Root) | 13 fields | Singleton — single-tenant |
-| `AddressVO` | Value Object | 4 fields | Immutable, embedded in Company |
-| `LoaiHinhDN` | Enum | 8 values | TNHH/CTCP/DNNN/HOP TAC/TAM/KHAC |
-| `CheDoKeToan` | Enum | 3 values | TT 99/TT 200/TT 133 |
-| `Month` | Value Object | 1–12 | Fiscal year start constraint |
+### EnterpriseProfileVO
 
-## Entity Detail
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| name | string | required, 1–200 ký tự (BR-SYS101-04) | Tên pháp lý | `enterprise.name` |
+| taxId | string | required, `/^\d{10}$/` hoặc `/^\d{13}$/` (BR-SYS101-01) | Mã số thuế | `enterprise.taxId` |
+| address | string | — | Địa chỉ trụ sở | `enterprise.address` |
+| industryCode | string | optional, 4 hoặc 5 chữ số nếu có (BR-SYS101-06) | Mã ngành VSICP | `enterprise.industryCode` |
+| industryLabel | string | — | Tên ngành | `enterprise.industryLabel` |
+| entityType | string | contract chỉ hiểu `'SME'` (GAP-04) | Loại hình DN | `enterprise.entityType` |
+| bctcCircular | string | `'TT99' \| 'TT200' \| 'TT133'`, đổi phải xác nhận (BR-SYS101-02) | Thông tư BCTC | `enterprise.bctcCircular` |
+| fiscalYearStartMonth | number | integer 1–12 (BR-SYS101-07) | Tháng bắt đầu năm tài chính | `enterprise.fiscalYearStartMonth` |
 
-### Company (Aggregate Root)
+### StatusTileVO
 
-```typescript
-interface Company {
-    // Identity — singleton, no explicit ID needed
-    // All fields below are the identity attributes
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| key | string | `'C2'…'C6'` | Capability | system |
+| capability | string | required | Mã capability | system |
+| label | string | required | Nhãn hiển thị | i18n |
+| value | string | required | Giá trị hiện hành | derived từ contract |
+| detail | string | — | Diễn giải (ví dụ `1−T = 0.80`) | derived |
+| targetScreen | string \| null | `SYS-102`…`SYS-106` | Cross-link | system |
+| unavailable | boolean | — | Nguồn dữ liệu không tải được | derived |
 
-    // Section 1: Thông tin pháp lý
-    tenDoanhNghiep: string;       // Legal name, 1–200 chars
-    maSoThue: string;             // 10 or 13 digits
-    diaChiTruSo: string;          // Full address text
-    quanThanhPho: string;          // District/City string
-    maNganhKtqd: string | null;  // VSICP 2018, 5 digits (P1)
-    loaiHinhDN: LoaiHinhDN;     // Enum §5.1
-    soDkkd: string | null;       // Business registration number
+### Trường **không có trong contract** (DOMAIN_GAP-03)
 
-    // Section 2: Thông tư BCTC
-    cheDoKeToan: CheDoKeToan;    // Enum §5.2
-    thangBatDau: number;         // 1–12
-    ngayNiemYet: string | null;  // ISO date, for listed companies
+`businessLicenseNo`, `legalRepresentative`, `email`, `phone`, `listingDate`, `districtCity`,
+`updatedAt`, `updatedBy` → **không có trong `sys-enterprise-profile.json`** → không đưa vào form MVP.
 
-    // Section 3: Liên hệ
-    emailKtt: string | null;
-    dienThoai: string | null;
-    daiDienPhapLuat: string | null;
+---
 
-    // Audit
-    updatedAt: string;           // ISO datetime
-    updatedBy: string;           // User ID
-}
-```
+## Entity (Aggregate Root)
 
-## Relationships
+### CompanyProfile
 
-```
-Company (Aggregate Root)
-  └─ References: LoaiHinhDN (enum), CheDoKeToan (enum)
-  └─ Embeds: AddressVO (value object)
-  └─ Consumed by: DAT-002 (BCTC import mapping)
-  └─ Consumed by: SYS-105 (period spine)
-  └─ Consumed by: CFN-001 (Dupont, Z-Score — for entity name in header)
-  └─ Consumed by: CAS-003 (B03 cash flow statement header)
-  └─ Consumed by: HOM-001 (company VM in decision hub)
-  └─ Consumed by: All PDF export templates (report headers)
-```
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| profileId | string | PK, cố định `'default'` | Định danh singleton | system |
+| name | string | required, 1–200 | Tên pháp lý | contract |
+| taxId | string | 10/13 chữ số | Mã số thuế | contract |
+| address | string | — | Địa chỉ trụ sở | contract |
+| industryCode | string | 4 hoặc 5 chữ số nếu có | Mã ngành | contract |
+| industryLabel | string | — | Tên ngành | contract |
+| entityType | string | `'SME'` (contract) | Loại hình DN | contract |
+| bctcCircular | string | TT99/TT200/TT133 | Chế độ BCTC | contract |
+| fiscalYearStartMonth | number | 1–12 | Tháng bắt đầu FY | contract |
+| updatedAt | string | read-only | Thời điểm sửa | system (chưa có trong contract) |
+| updatedBy | string | read-only | Người sửa | system (chưa có trong contract) |
 
-## Validation
+**Invariants**
+- `taxId` ∈ {10 chữ số, 13 chữ số} — BR-SYS101-01.
+- `name` khác rỗng và ≤ 200 ký tự — BR-SYS101-04.
+- `bctcCircular` chỉ đổi được qua `applyCircularRegime()` sau khi người dùng xác nhận — BR-SYS101-02.
+- `industryCode` rỗng hoặc đúng 4 hoặc 5 chữ số — BR-SYS101-06.
+- `fiscalYearStartMonth` ∈ [1, 12] — BR-SYS101-07.
 
-| Field | Rule | Error Message |
-|-------|------|---------------|
-| `tenDoanhNghiep` | required, 1–200 chars | "Tên doanh nghiệp bắt buộc." |
-| `maSoThue` | required, regex `^\d{10}$` or `^\d{13}$` | "MST phải là 10 hoặc 13 chữ số." |
-| `diaChiTruSo` | required, 1–500 chars | "Địa chỉ bắt buộc." |
-| `loaiHinhDN` | required, enum value | "Loại hình doanh nghiệp bắt buộc." |
-| `cheDoKeToan` | required, enum value | "Thông tư bắt buộc." |
-| `thangBatDau` | required, 1–12 | "Tháng bắt đầu năm tài chính bắt buộc." |
-| `emailKtt` | optional, email format | "Email không đúng định dạng." |
+---
 
-## Lifecycle
+## DTOs (SPEC §7 — contract thật)
 
-- **Create:** One-time setup during deployment (SYS-07 wizard step 2)
-- **Update:** QTV/KTT only — changes audit-logged
-- **No Delete:** Company is never deleted (referenced by all reports)
+### Response DTO
 
-## Invariants
+| DTO | Fields | Source |
+|---|---|---|
+| `EnterpriseProfileResponse` | sourceClass, source, how, enterprise{...}, quality, links | `GET /api/v1/sys/enterprise` |
 
-1. Only one Company entity exists in the system (singleton)
-2. `maSoThue` must be unique (enforced by CQ thuế)
-3. `cheDoKeToan` change triggers `AccountingRegimeMigrated` event
+### Request DTO
+
+| DTO | Fields | Usage |
+|---|---|---|
+| `EnterpriseProfileUpdateRequest` | enterprise{name, taxId, address, industryCode, industryLabel, entityType, bctcCircular, fiscalYearStartMonth} | `PUT /api/v1/sys/enterprise` |
+
+> ⚠ `PUT` là fixture passthrough (overlay in-memory, không persist, không validate) — GAP-01.
+
+---
+
+## Empty / Error States
+
+| State | Copy (vi) | Domain Meaning |
+|---|---|---|
+| `ERROR` (load) | "Đã xảy ra lỗi. [Thử lại]" | `GET` thất bại |
+| `ERROR` (save) | "Không lưu được cấu hình doanh nghiệp." | `PUT` thất bại |
+| validation tên | "Tên pháp lý là bắt buộc, tối đa 200 ký tự." | BR-SYS101-04 |
+| validation MST | "Mã số thuế phải có 10 hoặc 13 chữ số." | BR-SYS101-01 |
+| validation ngành | "Mã ngành VSICP phải có 4 hoặc 5 chữ số." | BR-SYS101-06 |
+| validation tháng | "Tháng bắt đầu năm tài chính phải từ 1 đến 12." | BR-SYS101-07 |
+| tile unavailable | "Không tải được" | Nguồn C2–C6 lỗi → tile cục bộ, không chặn form |
+
+---
+
+## Data Source
+
+- **Hồ sơ DN:** `GET /api/v1/sys/enterprise` → `enterprise{}`.
+- **Status strip:** 5 nguồn — `sys-tax-params`, `sys-rbac`, `sys-period`, `sys-locale`, `sys-coa-defaults`.
+- **BC Reference:** BC-1 (Data Sources).
+- **Consumed by:** CFN-101 (CIT → WACC), CAS-101/001 (TK thanh khoản), TSX-102 (period spine),
+  mọi màn insight (locale/date/number format).

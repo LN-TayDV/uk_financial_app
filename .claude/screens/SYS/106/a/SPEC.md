@@ -1,455 +1,432 @@
-# SYS-106 — Cài đặt Ngôn ngữ & Địa phương (Locale Settings)
+# SYS-106 — Chính sách hiển thị (Display Policy)
 
 |                 |                                          |
 |-----------------|------------------------------------------|
 | **Loại**        | Setting Form                             |
-| **Phân hệ**     | SYS (Settings)                           |
-| **Parent**      | SYS-101                                  |
-| **Menu**        | Cài đặt → Ngôn ngữ & địa phương          |
-| **Persona chính** | Quản trị viên (QTV)                   |
+| **Phân hệ**     | SYS (System Configuration)                |
+| **Parent**      | SYS-101 (entry point của nhóm SYS)       |
+| **Menu**        | Hệ thống → Cấu hình doanh nghiệp → Chính sách hiển thị (cross-link từ status strip) |
+| **Persona chính** | Kế toán trưởng (KTT)                  |
 | **Priority**    | P0 (MVP)                                 |
 | **Độ chín**     | A                                        |
 | **Screen Type** | S3 Setting Form                          |
-| **Pattern**     | FB-15 Configuration Workspace (SDL-A/T2, 4 sections + live preview) |
-| **Bounded Context** | SYS (System Configuration — Locale Data) |
-| **Damodaran BC** | BC-1 (System Setup)                    |
+| **Pattern**     | R-fin-L-10 Param/Settings + live preview  |
+| **Bounded Context** | SYS — System Configuration (shared platform) |
+| **Damodaran BC** | — (hạ tầng hiển thị)                      |
+| **Route**       | `/view/sys/106/a`                        |
+| **API**         | `GET/PUT /api/v1/sys/locale`             |
+| **Nguồn SoT**   | `.claude/screens/SYS/SYS_DOMAIN_RESET.md` §3 (C5) · `.claude/screens/SYS/SCREEN_SYSTEM_DESIGN.md` §4.6 |
+| **Gộp từ**     | **SYS-107** (đã loại) — cùng ghi 1 resource `/sys/locale` |
 
 ---
 
 ## §1 Mục đích
 
-Quản lý dữ liệu locale (định dạng ngày, số, tiền tệ) từ file JSON. MVP lock ngôn ngữ về vi-VN, chỉ cho phép chỉnh định dạng hiển thị và ký hiệu tiền tệ. Thay đổi locale broadcast cache invalidation đến tất cả session.
+Khai báo **chính sách hiển thị** dùng chung cho toàn hệ thống: mã địa phương, ngôn ngữ, định dạng ngày,
+định dạng số và tiền tệ — kèm **live preview** để thấy ngay hệ quả.
+
+> ⚠ **Hợp nhất SYS-107**: SYS-107 cùng ghi `sys-locale.json` → 2 màn, 1 record = split-brain.
+> Màn SYS-107, route `/view/sys/107/a`, entry sidebar và toàn bộ artifact **đã bị loại bỏ**.
+> Nội dung riêng của SYS-107 (`defaultCurrency`) → `currencyCode` đóng vai trò tiền tệ mặc định;
+> cờ MVP-lock của SYS-107 (ngôn ngữ + định dạng ngày khoá) → chuyển sang màn này.
 
 ## §2 User story
 
-> Là **QTV**, tôi muốn **tải và chỉnh sửa dữ liệu locale từ file JSON**, để **thay đổi định dạng ngày/tháng/số trên toàn ứng dụng**.
+> Là **KTT**, tôi muốn **đặt định dạng ngày `dd/MM/yyyy` và ký hiệu tiền tệ `₫`**, để **mọi báo cáo và
+> file xuất hiển thị số liệu theo chuẩn Việt Nam**.
 
 ## §3 Điều kiện vào / Deep-link
 
 ### 3.1 Điều kiện vào
 
-- Người dùng đã xác thực (đã đăng nhập) với quyền QTV.
-- Truy cập từ SYS-101 (Menu → Locale Data) hoặc deep-link.
+- Người dùng đã xác thực.
+- Truy cập từ status strip ở SYS-101 (tile "Chính sách hiển thị") hoặc deep-link `/view/sys/106/a`.
 
 ### 3.2 Deep-link / Navigation Model
 
 | Loại quan hệ | Khai báo |
 |--------------|----------|
-| **Deep-link** | `/settings/locale-data` → SYS-106 |
-| **Ngữ cảnh** | Parent = SYS-101 (Settings Hub) |
+| **Deep-link** | `/view/sys/106/a` → SYS-106 (không cần param) |
+| **Phân cấp** | Parent = **SYS-101** (`parentScreen: 'SYS101A'`) — không hiện trên sidebar chính (R-NAV-01) |
+| **Ngữ cảnh** | Singleton toàn cục → `inherits = []`, `requiredParams = []` (R-NAV-05) |
+| **restoreOnBack** | `enterpriseFormDirty` (R-NAV-04) |
 
 **Navigation detail:**
 
 | Từ | Điều kiện | Đến tiếp | Cơ chế |
 |----|-----------|----------|--------|
-| SYS-101 | Menu → Locale Data | SYS-106 | `router.push('/settings/locale-data')` |
-| Deep-link | `/settings/locale-data` | SYS-106 | `router.push('/settings/locale-data')` |
-| SYS-106 | Click [Lưu] | — | `PUT /settings/sys/locale-data` + cache invalidation (UC-SYS-106-002) |
-| SYS-106 | Click [Hủy] | — | Khôi dữ liệu về lần tải cuối |
-| SYS-106 | Toggle [Kích hoạt/Vô hiệu hóa] | — | `setActiveLocale(localeId)` (UC-SYS-106-005) |
+| SYS-101 | Click tile "Chính sách hiển thị" | SYS-106 | `router.push('/view/sys/106/a')` |
+| SYS-106 | Click [Lưu] | — | `PUT /api/v1/sys/locale` (UC-SYS106-002) |
+| SYS-106 | Click [Hủy] | — | khôi phục `original` |
 
 ---
 
 ## §4 Layout (wireframe)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
-> **Business Pattern:** FB-15 Configuration Workspace — Z-CMD ([Lưu]/[Hủy]), Z-WORK (4 sections: Locale identity / Date format / Number format / Currency format + live preview panel), Z-ACTION (hint + [Lưu]/[Hủy]).
+> **SDL:** `.claude/skills/uk-design/SCREEN_DESIGN_LANGUAGE.md`.
+> **Business Pattern:** R-fin-L-10 Param/Settings + live preview —
+> Z-CMD (title + [Lưu]/[Hủy]), Z-WORK (3 section: định danh địa phương · định dạng số · tiền tệ),
+> Z-ACTION (hint + [Lưu]/[Hủy]), Z-AUX (panel preview). **Không tab.**
 
 ### 4.1 Pattern Decision
 
-**Pattern:** FB-15 Configuration Workspace (SDL-A/T2). Z-CMD chứa [Lưu]/[Hủy]; Z-WORK chứa 4 section (locale identity, date format, number format, currency format) + preview panel live-computed; Z-ACTION chứa hint + [Lưu]/[Hủy].
-
-**Phù hợp vì:** Task = chỉnh sửa locale định dạng qua 4 section có preview trực tiếp → sections stacked trong Z-WORK, preview panel live-computed, Z-CMD cố định [Lưu]/[Hủy].
+**Pattern:** R-fin-L-10 Param/Settings + live preview.
+**Phù hợp vì:** 3 nhóm trường độc lập nhưng cùng phục vụ 1 mục đích (hiển thị) → 1 form, 3 section.
+Preview bắt buộc vì định dạng là thứ **không thể tự kiểm chứng bằng mắt** nếu không nhìn kết quả.
 
 ### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | Primitive | SDL Rule |
 |------|--------------|---------|-----------|----------|
-| Z-CMD | Top | Title + [Lưu] [Hủy] | FP-06, FP-07 | R06, R19-R24 |
-| Z-WORK | Center | Section 1: locale identity (code dropdown + language/country readonly + active toggle); Section 2: date format (pattern + example); Section 3: number format (decimal/thousand separators + example); Section 4: currency format (symbol, position, decimal places + example); Preview panel (live) | FP-01, FP-02 | R07 |
+| Z-CMD | Top | Title + subtitle + [Lưu] [Hủy] | FP-06, FP-07 | R06, R19-R24 |
+| Z-WORK | Center | Section 1 định danh địa phương (read-only) · Section 2 định dạng số · Section 3 tiền tệ | FP-01, FP-02 | R07 |
 | Z-ACTION | Bottom | Hint + [Lưu] [Hủy] | FP-06 | R19-R24 |
+| Z-AUX | Inline | Panel preview (số · ngày · tiền tệ) | FP-08 | R07 |
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (SDL-A / T2 — FB-15 Configuration Workspace)
+FULL SCREEN (R-fin-L-10 Param/Settings)
 ┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ "Cài đặt Ngôn ngữ & Địa phương"                                    [Lưu]  [Hủy] │
+│ "Chính sách hiển thị"                                                       │
+│ "Định dạng ngày, số và tiền tệ dùng trên toàn hệ thống"          [Lưu] [Hủy]│
 ├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│  Định danh địa phương                                                       │
+│  Mã địa phương   [Khoá ở MVP]   vi-VN                                        │
+│  Ngôn ngữ       [Khoá ở MVP]   Tiếng Việt                                   │
+│  Định dạng ngày  [Khoá ở MVP]   dd/MM/yyyy                                  │
 │                                                                               │
-│ ┌─ LOCALE IDENTITY ─────────────────────────────────────────────────────────┐ │
-│ │ Mã địa phương: [vi-VN ▼]   [⟷ Kích hoạt] toggle                         │ │
-│ │ vi-VN = active locale (dùng bởi ứng dụng). Ngôn ngữ: vi · Quốc gia: VN   │ │
-│ │ [Tải từ file] → Load locale JSON từ /locales/{localeId}.json            │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │
+│  Định dạng số                                                                │
+│  Mẫu định dạng số    [#.###]                                               │
+│  Dấu phân nghìn       [ . ▼ ]     Dấu thập phân    [ , ▼ ]                  │
+│  ☐ Hiển thị phần thập phân                                                  │
+│  ⚠ Dấu thập phân và dấu phân nghìn phải khác nhau.        (khi trùng)         │
 │                                                                               │
-│ ┌─ ĐỊNH DẠNG NGÀY ──────────────────────────────────────────────────────────┐ │
-│ │ Pattern: [dd/MM/yyyy ▼]         Ví dụ: 06/10/2026                      │ │
-│ │   Các pattern hợp lệ: dd/MM/yyyy, MM/dd/yyyy, yyyy-MM-dd                │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │
+│  Định dạng tiền tệ                                                          │
+│  Ký hiệu tiền tệ  [₫]        Mã tiền tệ (ISO 4217)  [VND]                │
 │                                                                               │
-│ ┌─ ĐỊNH DẠNG SỐ ────────────────────────────────────────────────────────────┐ │
-│ │ Dấu thập phân: [,] ▼      Dấu phân nghìn: [.] ▼                        │ │
-│ │ Ví dụ: 1.234.567                                                       │ │
-│ │ ⚠ Dấu thập phân và dấu phân nghìn phải khác nhau                      │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │
-│                                                                               │
-│ ┌─ ĐỊNH DẠNG TIỀN TỆ ───────────────────────────────────────────────────────┐ │
-│ │ Ký hiệu: [₫____] (ISO 4217: VND/USD/EUR)   Vị trí: [Trước ▼]            │ │
-│ │ Số thập phân: [0 ▼]                                                    │ │
-│ │ Ví dụ tiền tệ: ₫1.234.567                                              │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │
-│                                                                               │
-│ ┌─ XEM TRƯỚC (live) ────────────────────────────────────────────────────────┐ │
-│ │ Số:      1.234.567                                                       │ │
-│ │ Ngày:    06/10/2026                                                      │ │
-│ │ Tiền:    ₫1.234.567                                                      │ │
-│ │ Preview cập nhật trực tiếp khi trường nào thay đổi                       │ │
-│ └───────────────────────────────────────────────────────────────────────────┘ │
-│                                                                               │
+│  ┌─ Z-AUX preview ──────────────────────────────────────────────────────────┐ │
+│  │ Ví dụ số       1.234.568                                               │ │
+│  │ Ví dụ ngày     20/10/2026                                               │ │
+│  │ Ví dụ tiền tệ  ₫ 1.234.568                                             │ │
+│  └─────────────────────────────────────────────────────────────────────────────┘ │
 └─ Z-ACTION ─────────────────────────────────────────────────────────────────────┘
-│ Dữ liệu locale áp dụng toàn ứng dụng; lưu sẽ invalidate cache toàn session   │
-│                                                     [Lưu]  [Hủy]               │
+│ Định dạng áp dụng cho mọi báo cáo, bảng và file xuất.             [Hủy][Lưu]│
+│                          ✓ Đã lưu chính sách hiển thị (SAVED)                  │
+│                          ⚠ Đã xảy ra lỗi — [Thử lại] (ERROR)                   │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
-- Mã địa phương dropdown thay đổi → tải locale JSON mới từ `/locales/{localeId}.json` (ALGO-SYS-106-001).
-- Toggle kích hoạt/vô hiệu hóa locale (BR-SYS-106-05/11; vi-VN default không thể vô hiệu hóa).
-- Thay đổi định dạng đánh dấu form dirty → enable [Lưu].
-- [Lưu] → validate (ALGO-SYS-106-002) → `PUT /settings/sys/locale-data` → refreshLocaleCache (cache invalidation tất cả session); screenState EDITING → SAVED → LOADED.
-- [Hủy] → discard → LOADED.
+- Section 1 **read-only ở MVP** (BR-SYS106-11, BR-SYS107-01, BR-SYS107-02).
+- Mẫu số là **1 chuỗi duy nhất** theo contract (GAP-12): dấu phân nghìn = ký tự phân cách đầu tiên;
+  dấu thập phân = ký tự phân cách còn lại, mặc định `,` khi không có phần thập phân.
+- Đổi dấu phân cách → dựng lại mẫu (`#<thousands>###` [+ `<decimal>##`]) → `DIRTY`.
+- Preview cập nhật **live** theo mẫu số hiện tại.
+- [Lưu] → `PUT /api/v1/sys/locale` → SAVING → SAVED/ERROR.
 
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
 | pageTitle | Z-CMD | title | ✓ | S | always |
-| saveBtn | Z-CMD / Z-ACTION | [PRI] | ✓ | S | LOADED + form có thay đổi |
-| cancelBtn | Z-CMD / Z-ACTION | [DES] | — | S | LOADED + form có thay đổi |
-| localeIdentitySection | Z-WORK | section | ✓ | L | always |
-| localeCodeDropdown | Z-WORK | select | ✓ | M | section: Locale identity |
-| languageDisplay | Z-WORK | display | ✓ | S | readonly |
-| countryDisplay | Z-WORK | display | ✓ | S | readonly |
-| activeToggle | Z-WORK | toggle | ✓ | S | kích hoạt/vô hiệu hóa |
-| dateFormatSection | Z-WORK | section | ✓ | L | always |
-| dateFormatDropdown | Z-WORK | select | ✓ | M | section: Date format |
-| dateExampleDisplay | Z-WORK | display | ✓ | S | computed |
-| numberFormatSection | Z-WORK | section | ✓ | L | always |
-| decimalSepDropdown | Z-WORK | select | ✓ | M | section: Number format |
-| thousandSepDropdown | Z-WORK | select | ✓ | M | section: Number format |
-| numberExampleDisplay | Z-WORK | display | ✓ | S | computed |
-| currencyFormatSection | Z-WORK | section | ✓ | L | always |
-| currencySymbolInput | Z-WORK | input | ✓ | M | section: Currency format |
-| symbolPositionDropdown | Z-WORK | select | ✓ | M | section: Currency format |
-| decimalPlacesDropdown | Z-WORK | select | ✓ | M | section: Currency format |
-| currencyExampleDisplay | Z-WORK | display | ✓ | S | computed |
-| previewPanel | Z-WORK | panel | ✓ | L | live computed |
+| pageSubtitle | Z-CMD | subtitle | ✓ | M | always |
+| saveBtn | Z-CMD / Z-ACTION | [PRI] | ✓ | S | LOADED + DIRTY + hợp lệ |
+| cancelBtn | Z-CMD / Z-ACTION | [DES] | — | S | LOADED + DIRTY |
+| identitySection | Z-WORK | section | ✓ | M | LOADED (read-only) |
+| localeValue | Z-WORK | display | ✓ | S | read-only |
+| languageValue | Z-WORK | display | ✓ | S | read-only |
+| dateFormatValue | Z-WORK | display | ✓ | S | read-only |
+| numberSection | Z-WORK | section | ✓ | M | LOADED |
+| numberFormatInput | Z-WORK | input[text] | ✓ | M | LOADED |
+| thousandsSeparatorSel | Z-WORK | select | ✓ | S | LOADED |
+| decimalSeparatorSel | Z-WORK | select | ✓ | S | LOADED |
+| showDecimalCheck | Z-WORK | checkbox | ✓ | S | LOADED |
+| currencySection | Z-WORK | section | ✓ | M | LOADED |
+| currencySymbolInput | Z-WORK | input[text] | ✓ | S | LOADED |
+| currencyCodeInput | Z-WORK | input[text] | ✓ | S | LOADED |
+| previewSection | Z-AUX | section | ✓ | M | LOADED |
+| previewNumber | Z-AUX | display | ✓ | S | LOADED |
+| previewDate | Z-AUX | display | ✓ | S | LOADED |
+| previewCurrency | Z-AUX | display | ✓ | S | LOADED |
+| separatorError | Z-WORK | error | — | M | khi dấu trùng nhau |
 | actionHint | Z-ACTION | hint | — | S | always |
+| loadingState | Z-WORK | skeleton | — | XL | LOADING |
+| savedToast | Z-AUX | feedback | — | S | SAVED |
 | errorState | Z-AUX | feedback | — | S | ERROR |
 
 ### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| saveBtn | click | save locale config | UC-SYS-106-002 (saveLocaleData) | EDITING → SAVED → LOADED | SYS106_SAVED / SYS106_ERROR |
-| cancelBtn | click | discard changes | — | EDITING → LOADED | SYS106_CHANGES_DISCARDED |
-| localeCodeDropdown | change | reload locale JSON | ALGO-SYS-106-001 | LOADED | — |
-| activeToggle | click | set active locale | UC-SYS-106-005 (setActiveLocale) | LOADED | — |
-| dateFormatDropdown / decimalSepDropdown / ... | change | mark dirty + recompute preview | ALGO-SYS-106-002 | LOADED (dirty) | — |
-| loadData | mount | load locale data | UC-SYS-106-001 (loadLocaleData) | INITIAL → LOADING → LOADED | SYS106_LOADING |
-| preview recompute | field change | previewLocaleOutput() | domain §8 (pure function) | LOADED | — |
-| toast → dismiss | timeout | hide toast | — | LOADED | — |
+| saveBtn | click | `updateDisplayPolicy` | ALGO-SYS106-002 (UC-SYS106-002) | SAVING → SAVED/ERROR | SYS106_SAVED / SYS106_ERROR_RETRY |
+| cancelBtn | click | discard changes | — | LOADED | SYS106_CHANGES_DISCARDED |
+| numberFormatInput | input | mark dirty + validate | ALGO-SYS106-002 | DIRTY | SYS106_ERROR_NUMBER_FORMAT |
+| thousandsSeparatorSel | change | recompose pattern | ALGO-SYS106-002 | DIRTY | SYS106_ERROR_SEPARATORS |
+| decimalSeparatorSel | change | recompose pattern | ALGO-SYS106-002 | DIRTY | SYS106_ERROR_SEPARATORS |
+| showDecimalCheck | change | recompose pattern | ALGO-SYS106-002 | DIRTY | — |
+| currencySymbolInput | input | mark dirty + validate | ALGO-SYS106-002 | DIRTY | SYS106_ERROR_SYMBOL |
+| currencyCodeInput | input | mark dirty + validate | ALGO-SYS106-002 | DIRTY | SYS106_ERROR_CURRENCY_CODE |
+| previewNumber / previewDate / previewCurrency | derived | format sample | ALGO-SYS106-003 (UC-SYS106-003) | — | — |
+| loadData | mount | `getDisplayPolicy` | ALGO-SYS106-001 (UC-SYS106-001) | INITIAL → LOADING → LOADED | SYS106_LOADING |
+| retry | click | reload | ALGO-SYS106-001 | LOADING → LOADED | SYS106_RETRY |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Dấu thập phân = dấu phân nghìn | Người dùng chọn trùng | Chặn lưu (BR-SYS106-04) | Chọn lại dấu khác |
+| `locale` sai định dạng | Dữ liệu sai | Chặn lưu (BR-SYS106-01) | — |
+| `currencyCode` không phải ISO 4217 | Nhập sai | Chặn lưu | Nhập 3 chữ cái |
+| Contract không có `decimalPlaces` | GAP-12 | BR-SYS106-08 không kiểm tra được | Đã ghi `DOMAIN_GAP` |
+
+### 4.7 ALGO Mapping
+
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| identitySection / numberSection / currencySection | ALGO-SYS106-001 | Nạp chính sách hiển thị |
+| saveBtn / các control định dạng | ALGO-SYS106-002 | Lưu chính sách (validate BR-SYS106-01/04) |
+| previewNumber / previewDate / previewCurrency | ALGO-SYS106-003 | Dựng preview số/ngày/tiền tệ |
 
 ---
 
 ## §5 Trường & control
 
 | Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|----------|------|:--:|-----------------|
-| `localeCodeDropdown` | Mã địa phương | Select | | LocaleDataDTO.localeId (ISO 639-1 + ISO 3166-1) |
-| `languageDisplay` | Ngôn ngữ | Display (readonly) | | LocaleDataDTO.language |
-| `countryDisplay` | Quốc gia | Display (readonly) | | LocaleDataDTO.country |
-| `activeToggle` | Kích hoạt | Toggle | | LocaleSetting.isActive |
-| `dateFormatDropdown` | Định dạng ngày | Select | | LocaleDataDTO.dateFormat.pattern |
-| `dateExampleDisplay` | Ví dụ ngày | Display | | computed via previewLocaleOutput |
-| `decimalSepDropdown` | Dấu thập phân | Select | | LocaleDataDTO.decimalSeparator |
-| `thousandSepDropdown` | Dấu phân nghìn | Select | | LocaleDataDTO.thousandSeparator |
-| `numberExampleDisplay` | Ví dụ số | Display | | computed via previewLocaleOutput |
-| `currencySymbolInput` | Ký hiệu tiền tệ | Input | | LocaleDataDTO.currencyFormat.symbol |
-| `symbolPositionDropdown` | Vị trí ký hiệu | Select | | LocaleDataDTO.currencyFormat.symbolPosition |
-| `decimalPlacesDropdown` | Số thập phân | Select | | LocaleDataDTO.currencyFormat.decimalPlaces |
-| `currencyExampleDisplay` | Ví dụ tiền tệ | Display | | computed via previewLocaleOutput |
-| `previewPanel` | Xem trước | Panel | | previewLocaleOutput(locale, sampleNumber, sampleDate) |
+|----|----------|------|----|-----------------|
+| F1 | Mã địa phương | display (read-only MVP) | — | `locale` — BR-SYS106-01/11/12 |
+| F2 | Ngôn ngữ | display (read-only MVP) | — | `language` — BR-SYS107-01 |
+| F3 | Định dạng ngày | display (read-only MVP) | — | `dateFormat` — BR-SYS107-02 |
+| F4 | Mẫu định dạng số | input[text] | ✓ | `numberFormat` (GAP-12) |
+| F5 | Dấu phân nghìn | select | ✓ | suy ra từ `numberFormat` |
+| F6 | Dấu thập phân | select | ✓ | suy ra từ `numberFormat` (BR-SYS106-04) |
+| F7 | Hiển thị phần thập phân | checkbox | — | suy ra từ `numberFormat` |
+| F8 | Ký hiệu tiền tệ | input[text] | ✓ | `currencySymbol` |
+| F9 | Mã tiền tệ (ISO 4217) | input[text] | ✓ | `currencyCode` — đóng vai trò tiền tệ mặc định |
 
----
+> **Không có** `decimalSeparator` / `thousandSeparator` / `symbolPosition` / `decimalPlaces` —
+> không có trong contract (GAP-03, GAP-12).
 
 ## §6 Hành động
 
-| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
-|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| saveBtn | Lưu | PRI | Click [Lưu] | UC-SYS-106-002 | locale config | ALGO-SYS-106-002 (validate) + BR-SYS-106-01/02/03/04/07/08/09/14 | `PUT /settings/sys/locale-data` + refreshLocaleCache | Toast "Đã lưu" | Error toast | EDITING → SAVED → LOADED | SYS106_SAVE |
-| cancelBtn | Hủy | DES | Click [Hủy] | — | — | — | DiscardChanges → LOADED | LOADED | — | LOADED | SYS106_CANCEL |
-| activeToggle | Kích hoạt/Vô hiệu hóa | TOGGLE | Click toggle | UC-SYS-106-005 | localeId | BR-SYS-106-05/11 (ít nhất 1 active; vi-VN default không tắt) | setActiveLocale(localeId) | LOADED | — | LOADED | SYS106_ACTIVE |
-| localeCodeDropdown | Chọn locale | INPUT | Change dropdown | UC-SYS-106-001 | localeId | BR-SYS-106-01 (ISO code format) | loadLocaleData(localeId) → reload JSON | LOADED | ERROR | LOADING → LOADED/ERROR | SYS106_LOCALE_CODE |
-| loadData | Tải dữ liệu | — | Screen mount | UC-SYS-106-001 | — | — | `GET /settings/sys/locale-data` (mock) | LOADED | ERROR | INITIAL → LOADING → LOADED | SYS106_LOADING |
-
----
+| Mã | Hành động | Loại | Command/Query | Điều kiện | Tác động |
+|----|-----------|------|---------------|-----------|----------|
+| A1 | Lưu | submit | `PUT /api/v1/sys/locale` | DIRTY + hợp lệ | Ghi chính sách; SAVED |
+| A2 | Hủy | cancel | — | DIRTY (xác nhận) | Khôi phục `original` |
+| A3 | Đổi dấu phân cách | change | — | LOADED | Dựng lại `numberFormat`; DIRTY |
+| A4 | Bật/tắt phần thập phân | change | — | LOADED | Dựng lại `numberFormat`; DIRTY |
+| A5 | Sửa ký hiệu/mã tiền tệ | change | — | LOADED | DIRTY + validate |
+| A6 | Thử lại | retry | `GET /api/v1/sys/locale` | ERROR | LOADING → LOADED |
 
 ## §7 API / dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §3/§4/§5 VOs + LocaleSetting AR + §8 TypeScript signatures + ALGO-SYS-106-001/002.
+**Endpoint:** `GET/PUT /api/v1/sys/locale`.
+**Nguồn:** `uk.core/fixtures/api_registry/sys-locale.json`.
 
 ### 7.1 Request DTO
 
 ```typescript
-interface UpdateLocaleDataRequest {
-    localeId: string;
-    dateFormat: { pattern: string };
-    decimalSeparator: string;
-    thousandSeparator: string;
-    currencyFormat: {
-        symbol: string;
-        symbolPosition: 'before' | 'after';
-        decimalPlaces: number;
-    };
-    isActive?: boolean;
+interface LocaleUpdateRequest {
+  locale: string;          // "vi-VN" — BR-SYS106-01
+  language: string;        // "Tiếng Việt" — khoá MVP
+  dateFormat: string;      // "dd/MM/yyyy" — khoá MVP
+  numberFormat: string;    // "#.###" — 1 chuỗi duy nhất (GAP-12)
+  currencySymbol: string;  // "₫"
+  currencyCode: string;    // "VND"
 }
-
-interface LocaleDataQuery {}
 ```
 
 ### 7.2 Result DTO
 
 ```typescript
-interface LocaleDataDTO {
-    localeId: string;
-    localeName: string;
-    language: string;      // ISO 639-1
-    country: string;       // ISO 3166-1 alpha-2
-    dateFormat: { pattern: string; locale: string };
-    decimalSeparator: string;
-    thousandSeparator: string;
-    currencyFormat: {
-        symbol: string;
-        symbolPosition: 'before' | 'after';
-        decimalPlaces: number;
-    };
-    isActive: boolean;
-    updatedAt: string;
-}
-
-interface LocaleSetting {
-    localeId: string;
-    localeName: string;
-    language: string;
-    country: string;
-    dateFormat: any;
-    currencyFormat: any;
-    decimalSeparator: string;
-    thousandSeparator: string;
-    isActive: boolean;
-    loadedAt: string;
-    updatedAt: string;
+interface LocaleResponse {
+  sourceClass: string;
+  source: string;
+  how: string;
+  locale: string;
+  language: string;
+  dateFormat: string;
+  numberFormat: string;
+  currencySymbol: string;
+  currencyCode: string;
+  links: {feedsDecision: string[]; setting: string[]};
 }
 ```
+
+> ⚠ **DOMAIN_GAP-01**: `PUT` là fixture passthrough — overlay in-memory, không persist, không validate.
+> ⚠ **DOMAIN_GAP-12**: contract chỉ lưu **1** chuỗi `numberFormat` → 2 dấu phân cách phải mã hoá
+> trong cùng chuỗi (quy tắc đọc/ghi đã tài liệu hoá ở `entity/design.md` §4).
 
 ### 7.3 Enums
 
-| Enum | Values |
-|------|--------|
-| `SymbolPosition` | `before`, `after` |
-
----
+```typescript
+// Không có enum riêng trong resource.
+// Dấu phân cách: '.' | ',' | ' ' | "'"  (dấu phân nghìn)
+//                ',' | '.'              (dấu thập phân)
+```
 
 ## §8 Empty / Error States
 
-| State | Copy VN |
-|-------|---------|
-| **INITIAL** | Trang tải, locale data chưa được fetch |
-| **LOADING** | "Đang tải..." — đang load locale JSON |
-| **LOADED** | Form hiển thị locale identity + 4 section định dạng + preview |
-| **EDITING** | User thay đổi ít nhất 1 trường, [Lưu] enable |
-| **SAVED** | "Đã lưu cài đặt ngôn ngữ" (SYS106_SAVED), cache invalidated, quay LOADED |
-| **ERROR** | "Không tải được file locale / lỗi validate" (SYS106_ERROR) + retry |
-
----
+| State | Điều kiện | Copy (vi) | Hành vi |
+|-------|-----------|-----------|---------|
+| `LOADING` | đang gọi GET | "Đang tải…" | skeleton |
+| `ERROR` (load) | GET lỗi | "Đã xảy ra lỗi" + [Thử lại] | giữ màn |
+| `ERROR` (save) | PUT lỗi | "Không lưu được chính sách hiển thị." | giữ form |
+| validation locale | `locale` sai định dạng | "Mã địa phương phải có dạng <mã ngôn ngữ>-<MÃ QUỐC GIA>, ví dụ vi-VN." | chặn lưu |
+| validation dấu | 2 dấu bằng nhau | "Dấu thập phân và dấu phân nghìn phải khác nhau." | chặn lưu |
+| validation tiền tệ | mã không ISO 4217 | "Mã tiền tệ phải là 3 chữ cái theo ISO 4217, ví dụ VND." | chặn lưu |
+| validation mẫu số | mẫu không có `#` | "Mẫu định dạng số phải chứa ít nhất một ký tự #." | chặn lưu |
 
 ## §9 State Machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> INITIAL
-    INITIAL --> LOADING: mount / loadData()
-    LOADING --> LOADED: locale data nhận OK
-    LOADING --> ERROR: API / file load failure
-    LOADED --> LOADED: field thay đổi (đánh dấu dirty)
-    LOADED --> EDITING: field thay đổi
-    EDITING --> SAVING: click [Lưu]
-    SAVING --> SAVED: validate OK + lưu thành công
-    SAVING --> ERROR: validate fail / API lỗi
-    SAVED --> LOADED: toast tắt (3s) + cache invalidated
-    ERROR --> LOADING: click [Thử lại] / loadData lại
-    EDITING --> LOADED: click [Hủy] (khôi dữ liệu)
+```
+INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶ DIRTY ──save──▶ SAVING
+   │                  │                                │                 │
+   │                  └──error──▶ ERROR ◀──error───────┘                 │
+   │                                    │                              │
+   │                                    └──retry──▶ LOADING            ├─ok──▶ SAVED ──3s──▶ LOADED
+   └──────────────────────────────────────────────────────────────────────┘
 ```
 
-**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
-- `INITIAL`: Page loaded, locale data not yet fetched.
-- `LOADING`: Load locale JSON in-flight.
-- `LOADED`: Locale data displayed.
-- `EDITING`: User modified at least one field, save available.
-- `SAVING`: Validate + save in-flight.
-- `SAVED`: Save confirmed + cache invalidated.
-- `ERROR`: Validation failed or file load error.
-
----
+| State | Mô tả |
+|-------|-------|
+| INITIAL | Màn vừa mở |
+| LOADING | `GET /sys/locale` đang chạy |
+| LOADED | Form hiển thị |
+| DIRTY | Đã sửa định dạng |
+| SAVING | `PUT` đang chạy |
+| SAVED | Lưu thành công |
+| ERROR | Lỗi nạp/lưu/validation |
 
 ## §10 §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+| UI element | DTO field | Domain concept | ALGO | Use Case |
+|------------|-----------|----------------|------|----------|
+| localeValue | `locale` | LocaleId | ALGO-SYS106-001 | UC-SYS106-001 |
+| languageValue | `language` | DisplayPolicy | ALGO-SYS106-001 | UC-SYS106-001 |
+| dateFormatValue | `dateFormat` | DatePattern | ALGO-SYS106-001 | UC-SYS106-001 |
+| numberFormatInput | `numberFormat` | NumberPattern | ALGO-SYS106-002 | UC-SYS106-002 |
+| thousandsSeparatorSel / decimalSeparatorSel | `numberFormat` (parse) | NumberPattern | ALGO-SYS106-002 | UC-SYS106-002 |
+| currencySymbolInput | `currencySymbol` | CurrencyFormat | ALGO-SYS106-002 | UC-SYS106-002 |
+| currencyCodeInput | `currencyCode` | CurrencyFormat | ALGO-SYS106-002 | UC-SYS106-002 |
+| previewNumber / previewDate / previewCurrency | derived | LivePreview | ALGO-SYS106-003 | UC-SYS106-003 |
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 17 items, PASS ≥10).
-
-**§10 items traced (từ UI thực tế của SYS-106a):**
-
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|---|-------------|------|----------------|-----------|------|----------|----------|
-| 1 | headerTitle | DISPLAY | Page title - Cài đặt Ngôn ngữ & Địa phương | — | — | Static | LOADED |
-| 2 | localeCodeDropdown | SELECT | Mã địa phương | LocaleDataDTO.localeId | ALGO-SYS-106-001 | UC-SYS-106-002 | LOADED/EDITING |
-| 3 | languageDisplay | DISPLAY | Ngôn ngữ (readonly) | LocaleDataDTO.language | — | UC-SYS-106-001 | LOADED |
-| 4 | countryDisplay | DISPLAY | Quốc gia (readonly) | LocaleDataDTO.country | — | UC-SYS-106-001 | LOADED |
-| 5 | dateFormatDropdown | SELECT | Định dạng ngày | LocaleDataDTO.dateFormat.pattern | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 6 | dateExampleDisplay | DISPLAY | Ví dụ ngày (computed) | — | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 7 | decimalSepDropdown | SELECT | Dấu thập phân | LocaleDataDTO.decimalSeparator | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 8 | thousandSepDropdown | SELECT | Dấu phân nghìn | LocaleDataDTO.thousandSeparator | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 9 | numberExampleDisplay | DISPLAY | Ví dụ số (computed) | — | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 10 | currencySymbolInput | INPUT | Ký hiệu tiền tệ | LocaleDataDTO.currencyFormat.symbol | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 11 | symbolPositionDropdown | SELECT | Vị trí ký hiệu | LocaleDataDTO.currencyFormat.symbolPosition | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 12 | decimalPlacesDropdown | SELECT | Số thập phân | LocaleDataDTO.currencyFormat.decimalPlaces | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 13 | currencyExampleDisplay | DISPLAY | Ví dụ tiền tệ (computed) | — | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 14 | previewPanel | DISPLAY | Xem trước (live computed) | — | ALGO-SYS-106-002 | UC-SYS-106-002 | LOADED/EDITING |
-| 15 | saveBtn | COMMAND | Lưu cài đặt locale | UpdateLocaleDataDTO | ALGO-SYS-106-001/002 | UC-SYS-106-002 | EDITING |
-| 16 | cancelBtn | COMMAND | Hủy / khôi dữ liệu | — | — | — | EDITING |
-| 17 | errorState | FEEDBACK | Lỗi validate / load file | — | ALGO-SYS-106-001 | UC-SYS-106-001/002 | ERROR |
-
-**Total: 17 items. Status: PASS (≥10).**
-
----
+> Chi tiết: `domain/design.md` §6.1 (20 screen items).
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|-----------|--------|----------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 17 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-SYS-106-001/002/005 |
-| 4 | §4 SDL Pattern Decision (FB-15 + SDL-A/T2) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK / Z-ACTION) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
-| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 7 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix SYS106_ | PASS | §13: 22 keys vi/en parity |
-| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
-| 14 | §11 checklist itself present | PASS | This section |
+| # | Checklist Item | Status | Evidence |
+|---|----------------|--------|----------|
+| 1 | §1 Mục đích | PASS | §1 (có ghi nhận hợp nhất SYS-107) |
+| 2 | §2 User story | PASS | §2 |
+| 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 |
+| 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
+| 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F9) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A6) |
+| 7 | §7 API/DTO đúng contract | PASS | §7 (`sys-locale.json`) |
+| 8 | §8 Empty/Error states | PASS | §8 |
+| 9 | §9 State machine | PASS | §9 (7 states) |
+| 10 | §10 §36A Domain Traceability | PASS | §10 |
+| 11 | §11 Checklist | PASS | This section |
+| 12 | §12 Damodaran BC Mapping | PASS | §12 (N/A có giải trình) |
+| 13 | §13 I18N keys (JSON) | PASS | §13 |
+| 14 | §14 Liên kết (parent/cross-link/context) | PASS | §14 |
+| 15 | Không có nút giả / tab giả | PASS | §6 |
+| 16 | TNCN / portfolio metrics | N/A | SYS — TAX-001 / CFN xử lý |
 
----
+**Checklist Result: 15 PASS / 1 N/A / 0 FAIL**
 
 ## §12 §36D — Damodaran BC Mapping
 
-SYS-106 thuộc Bounded Context **SYS (System Configuration — Locale Data)**, mapping **BC-1 (System Setup)** — locale identity + định dạng hiển thị áp dụng toàn bộ report rendering.
-
-| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
-|----|----------------|------------------|------------------|-------------|---------|
-| BC-1 (System Setup) | Locale identity (language/country) | ISO 639-1 + ISO 3166-1 | domain/design.md §3, §6.1 | localeCodeDropdown (#2), languageDisplay (#3), countryDisplay (#4) | Locale identity cho toàn bộ report rendering |
-| BC-1 (System Setup) | Date format pattern | ISO 8601 | domain/design.md §3, §6.1 | dateFormatDropdown (#5), dateExampleDisplay (#6) | Date pattern registry + computed example |
-| BC-1 (System Setup) | Currency symbol | ISO 4217 (VND/USD/EUR) | domain/design.md §3, §6.1 | currencySymbolInput (#10), symbolPositionDropdown (#11), decimalPlacesDropdown (#12) | Currency display trên tất cả financial KPIs |
-| Internal policy | Decimal ≠ thousand separator | BR-SYS-106-04/07 | domain/design.md §6 | decimalSepDropdown (#7), thousandSepDropdown (#8) | Phải khác nhau (MUST) |
-| Internal policy | Cache invalidation on locale change | BR-SYS-106-10 | domain/design.md §6 | saveBtn (#15) | Locale update → invalidate cache tất cả session |
-
-**Status: PASS** — BC-1 (System Setup) mapping hợp lệ, không invent.
-
----
+| BC | Vai trò với màn | Bằng chứng |
+|----|------------------|------------|
+| — (không thuộc BC) | Chính sách hiển thị là **hạ tầng trình bày**, không phải tham số đầu vào của bài toán Damodaran | `sys-locale.json` (`sourceClass: "D"`, `source: "Display policy desk · VN formatting"`) |
 
 ## §13 I18N keys
 
-> **Namespace:** Singleton group `SYS/106` (chỉ có variant a) → prefix theo hard rule `{MODULE}{NNN}_` = `SYS106_`. Validator extract variant từ path `SYS/106/a/SPEC.md`.
->
-> **Parity:** vi/en = 22/22, không key trùng. Nguồn: domain §6.3 (`sys_106_*` scheme) + SPEC §5 fields + §8 error messages.
+> Nguồn chuẩn: `.claude/screens/SYS/106/a/i18n/vi.json` + `en.json` (khớp 1–1 với
+> `src/views/sys/106/a/sys106.vm.ts`).
 
 ```json
 {
-  "SYS106_TITLE": "SYS-106 — Cài đặt Ngôn ngữ & Địa phương",
-  "SYS106_LOADING": "Đang tải...",
+  "SYS106_TITLE": "Chính sách hiển thị",
+  "SYS106_SUBTITLE": "Định dạng ngày, số và tiền tệ dùng trên toàn hệ thống",
+  "SYS106_LOADING": "Đang tải…",
   "SYS106_ERROR": "Đã xảy ra lỗi",
-  "SYS106_NO_DATA": "Không có dữ liệu",
   "SYS106_SAVE": "Lưu",
   "SYS106_CANCEL": "Hủy",
-  "SYS106_LOCALE_CODE": "Mã địa phương",
+  "SYS106_SECTION_IDENTITY": "Định danh địa phương",
+  "SYS106_LOCALE": "Mã địa phương",
   "SYS106_LANGUAGE": "Ngôn ngữ",
-  "SYS106_COUNTRY": "Quốc gia",
-  "SYS106_ACTIVE": "Kích hoạt",
   "SYS106_DATE_FORMAT": "Định dạng ngày",
-  "SYS106_DATE_EXAMPLE": "Ví dụ ngày",
-  "SYS106_DECIMAL_SEPARATOR": "Dấu thập phân",
-  "SYS106_THOUSAND_SEPARATOR": "Dấu phân nghìn",
-  "SYS106_NUMBER_EXAMPLE": "Ví dụ số",
+  "SYS106_SECTION_NUMBER": "Định dạng số",
+  "SYS106_NUMBER_FORMAT": "Mẫu định dạng số",
+  "SYS106_THOUSANDS": "Dấu phân nghìn",
+  "SYS106_DECIMAL": "Dấu thập phân",
+  "SYS106_SHOW_DECIMAL": "Hiển thị phần thập phân",
+  "SYS106_SECTION_CURRENCY": "Định dạng tiền tệ",
   "SYS106_CURRENCY_SYMBOL": "Ký hiệu tiền tệ",
-  "SYS106_SYMBOL_POSITION": "Vị trí ký hiệu",
-  "SYS106_DECIMAL_PLACES": "Số thập phân",
-  "SYS106_CURRENCY_EXAMPLE": "Ví dụ tiền tệ",
-  "SYS106_PREVIEW": "Xem trước",
-  "SYS106_SAVED": "Đã lưu cài đặt ngôn ngữ",
-  "SYS106_ERROR_RETRY": "Không tải được file locale. [Tải lại]"
+  "SYS106_CURRENCY_CODE": "Mã tiền tệ (ISO 4217)",
+  "SYS106_SECTION_PREVIEW": "Xem trước",
+  "SYS106_PREVIEW_NUMBER": "Ví dụ số",
+  "SYS106_PREVIEW_DATE": "Ví dụ ngày",
+  "SYS106_PREVIEW_CURRENCY": "Ví dụ tiền tệ",
+  "SYS106_LOCKED": "Khoá ở MVP",
+  "SYS106_SAVED": "Đã lưu chính sách hiển thị",
+  "SYS106_BROADCAST": "Các màn hình khác sẽ áp dụng định dạng mới.",
+  "SYS106_ERROR_RETRY": "Không lưu được chính sách hiển thị.",
+  "SYS106_CHANGES_DISCARDED": "Bạn có thay đổi chưa lưu. Hủy bỏ?",
+  "SYS106_RETRY": "Thử lại",
+  "SYS106_HINT": "Định dạng áp dụng cho mọi báo cáo, bảng và file xuất.",
+  "SYS106_ERROR_LOCALE": "Mã địa phương phải có dạng <mã ngôn ngữ>-<MÃ QUỐC GIA>, ví dụ vi-VN.",
+  "SYS106_ERROR_SEPARATORS": "Dấu thập phân và dấu phân nghìn phải khác nhau.",
+  "SYS106_ERROR_CURRENCY_CODE": "Mã tiền tệ phải là 3 chữ cái theo ISO 4217, ví dụ VND.",
+  "SYS106_ERROR_SYMBOL": "Ký hiệu tiền tệ không được để trống.",
+  "SYS106_ERROR_NUMBER_FORMAT": "Mẫu định dạng số phải chứa ít nhất một ký tự #.",
+  "SYS106_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
 }
 ```
 
-**§13 total: 22 keys. Format: `SYS106_N`. vi/en parity: OK (22/22). Status: PASS.**
-
----
-
 ## §14 Liên kết
 
-- **Parent**: [SYS-101](../101/a/SPEC.md) — Settings Hub
-- **Siblings**: [SYS-102](../102/a/SPEC.md) — Thuế suất mô hình · [SYS-103](../103/a/SPEC.md) — Ngân hàng · [SYS-104](../104/a/SPEC.md) — Phân quyền màn hình · [SYS-105](../105/a/SPEC.md) — Kỳ phân tích · [SYS-107](../107/a/SPEC.md) — Ngôn ngữ & định dạng (UI display, consumes SYS-106 locale data)
-- **Domain**: [./domain/design.md](./domain/design.md) — SYS BC, §6.1 Screen Item Traceability (17 items), UC-SYS-106-001/002/005, ALGO-SYS-106-001/002
-- **Entity**: — (no entity/ folder for this screen — pending step-2 backfill)
-- **API**: GET /settings/sys/locale-data, PUT /settings/sys/locale-data
-- **Locale data source**: `/locales/{localeId}.json` — JSON resource files (ALGO-SYS-106-001)
-- **Data flow (domain §6.2)**: Produces locale data cho tất cả BCs (upstream supplier) — không consume từ BC nào.
+### 14.1 Liên kết
 
-### 14.1 Context Contracts
+| Màn | Loại quan hệ | Nội dung | Cơ chế |
+|-----|--------------|-----------|--------|
+| SYS-101 | **parent (hierarchy)** | Entry point của nhóm SYS; status strip có tile dẫn tới màn này | `parentScreen: 'SYS101A'` |
+| SYS-107 | **đã loại** | Cùng ghi resource `/sys/locale` → hợp nhất vào SYS-106, màn + route + artifact đã xoá | — |
+| Tất cả màn hình + file xuất | **consumer** | Đọc `locale`, `dateFormat`, `numberFormat`, `currencySymbol` | `links.feedsDecision` |
 
-| Target Screen | Link Type | Context Contract |
-|---------------|-----------|------------------|
-| All screens | Downstream consumer | Locale data consumed by all BCs; affects PDF export formatting + date/number/currency display |
+### 14.2 Context Contracts
 
-### 14.2 Acceptance Criteria
+| Screen | inherits | requiredParams | restoreOnBack | Bằng chứng |
+|--------|----------|----------------|---------------|-----------|
+| SYS106A | `[]` | `[]` | `['enterpriseFormDirty']` | R-NAV-04/05 |
 
-#### AC-1: Load locale data
+### 14.3 Acceptance Criteria
 
-```
-Given: QTV open SYS-106
-When:  GET /settings/sys/locale-data succeed
-Then:  Form hiển thị locale identity + 4 section định dạng + preview panel
-And:   screenState = LOADED
-```
+#### AC-1: Nạp chính sách
 
-#### AC-2: Save locale config + cache invalidation
+- **Given** người dùng mở `/view/sys/106/a`
+- **When** `GET /api/v1/sys/locale` trả về
+- **Then** section định danh hiển thị `vi-VN` / `Tiếng Việt` / `dd/MM/yyyy` (read-only, badge "Khoá ở MVP");
+  mẫu số = `#.###`; preview = `1.234.568` / `20/10/2026` / `₫ 1.234.568`.
 
-```
-Given: User thay đổi định dạng, click [Lưu]
-When:  ALGO-SYS-106-002 validate OK + PUT /settings/sys/locale-data success
-Then:  Toast "Đã lưu cài đặt ngôn ngữ"; refreshLocaleCache invalidate toàn session dùng locale đó
-And:   screenState EDITING → SAVED → LOADED; isDirty = false
-```
+#### AC-2: Đổi dấu phân nghìn
 
-#### AC-3: Validation error
+- **Given** đang chọn dấu phân nghìn `.` và dấu thập phân `,` (mẫu `#.###`)
+- **When** đổi dấu phân nghìn sang `,`, dấu thập phân sang `.` và bật phần thập phân
+- **Then** mẫu số được dựng lại thành `#,###.##` và preview cập nhật tương ứng
+  (`1,234,567.89` → `1,234,567.89`, tiền tệ `₫ 1,234,567.89`).
 
-```
-Given: Dấu thập phân = dấu phân nghìn (vi phạm BR-SYS-106-04/07)
-When:  Click [Lưu]
-Then:  ALGO-SYS-106-002 trả ValidationResult[]; hiển thị errorState; không cho lưu
-```
+#### AC-3: Dấu trùng nhau
+
+- **Given** dấu thập phân = dấu phân nghìn
+- **When** bấm [Lưu]
+- **Then** hiện "Dấu thập phân và dấu phân nghìn phải khác nhau." và **không** gọi PUT.
+
+#### AC-4: Mã tiền tệ sai
+
+- **Given** `currencyCode` = "VN"
+- **When** bấm [Lưu]
+- **Then** hiện "Mã tiền tệ phải là 3 chữ cái theo ISO 4217, ví dụ VND." và **không** gọi PUT.

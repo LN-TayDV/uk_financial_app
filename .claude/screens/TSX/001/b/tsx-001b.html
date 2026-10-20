@@ -3,871 +3,252 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="TSX001B_1">TSX-001b — Đa Tiền Tệ</title>
+    <title data-i18n="TSX001B_TITLE">TSX-001b — Quy đổi đa tiền tệ</title>
+    <!-- @screen TSX-001b | @pattern R-fin-L-12 Dashboard/Matrix | @density D2 | @anchor converter | @domain CF — Cash & Treasury | @api GET /api/v1/cf/fx-policy -->
     <style>
         /*
-         * TSX-001b — Multi-Currency Tab
-         * Screen Type: S2 Tab Fragment
-         * Pattern: SDL-A / T2 — tab sub-variant
-         * Density: D1 (Financial Decision Dense)
-         * Anchor: convertedMatrix (primary)
+         * TSX-001b — Quy đổi đa tiền tệ
+         * Screen Type: S1 Analysis | Pattern: R-fin-L-12 Dashboard/Matrix | Density: D2 | Anchor: converter
          *
-         * Domain trace:
-         *   ALGO-TSX-001b-001: loadCurrencyView -> convertedMatrix
-         *   ALGO-TSX-001b-002: crossRateCalculation -> crossRateBadge
-         *   ALGO-TSX-001b-003: displayModeConversion -> percentageCell
-         *   ALGO-TSX-001b-004: FXRateFreshnessCheck -> staleWarningBanner
+         * Domain trace (xem ../domain/design.md §6.1 — 24 screen items):
+         *   ALGO-TSX001B-001: loadFxPolicy → referenceTable · resultRate · resultAsOf
+         *   ALGO-TSX001B-002: convert      → fieldAmount · fieldPair · fieldApplyDate · resultSection
+         *
+         * ⚠ DOMAIN_GAP-TSX-03 — backend chỉ có 1 cặp USD/VND và 1 tỷ giá mid tại 1 ngày.
+         *   KHÔNG có bid/ask/spread, KHÔNG có bảng tỷ giá theo ngày, KHÔNG có endpoint ghi tỷ giá.
          */
         :root {
-            --uk-app-primary:        #2563eb;
-            --uk-app-primary-hover:  #1d4ed8;
-            --uk-app-success:        #16a34a;
-            --uk-app-success-bg:     #dcfce7;
-            --uk-app-danger:         #dc2626;
-            --uk-app-danger-bg:      #fee2e2;
-            --uk-app-warning:        #d97706;
-            --uk-app-warning-bg:     #fef3c7;
-            --uk-app-info:           #3b82f6;
-            --uk-app-info-bg:        #dbeafe;
-            --uk-app-canvas:         #f8fafc;
-            --uk-app-surface:        #ffffff;
-            --uk-app-surface-sunken: #f8fafc;
-            --uk-app-border:         #e2e8f0;
-            --uk-app-border-hover:   #cbd5e1;
-            --uk-app-text:          #1e293b;
-            --uk-app-text-muted:    #64748b;
-            --uk-app-text-lv3:      #94a3b8;
-            --uk-app-radius-lg:      10px;
-            --uk-app-radius-sm:      6px;
-            --uk-app-shadow-sm:      0 1px 3px rgba(0,0,0,0.1);
-            --uk-app-gap-xs:         8px;
-            --uk-app-gap-sm:        12px;
-            --uk-app-gap:           15px;
-            --uk-app-gap-lg:        24px;
-            --uk-app-action-height:  36px;
-            --uk-app-card-pad:       16px;
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-warning: #d97706;
+            --uk-app-warning-bg: #fef3c7;
+            --uk-app-danger: #dc2626;
+            --uk-app-danger-bg: #fee2e2;
+            --uk-app-canvas: #f8fafc;
+            --uk-app-surface: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-muted: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow: 0 1px 3px rgba(0, 0, 0, .1);
         }
 
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+            font-family: 'Inter', system-ui, sans-serif;
             background: var(--uk-app-canvas);
             color: var(--uk-app-text);
-            font-size: 13px;
-            line-height: 1.5;
+            font-size: 14px;
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: var(--uk-app-gap-lg);
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 16px; flex-wrap: wrap;
+            padding: 16px 24px; background: var(--uk-app-surface);
+            border-bottom: 1px solid var(--uk-app-border);
         }
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-muted); margin-top: 2px; }
 
-        /* Section header */
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--uk-app-gap-sm);
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--uk-app-text);
-        }
-
-        /* Z-CMD: Currency controls */
-        .currency-controls {
-            background: var(--uk-app-surface);
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-lg);
-            padding: var(--uk-app-card-pad);
-            margin-bottom: var(--uk-app-gap);
-        }
-
-        .control-row {
-            display: flex;
-            align-items: center;
-            gap: var(--uk-app-gap);
-            flex-wrap: wrap;
-            margin-bottom: var(--uk-app-gap-sm);
-        }
-        .control-row:last-child { margin-bottom: 0; }
-
-        .control-group {
-            display: flex;
-            align-items: center;
-            gap: var(--uk-app-gap-xs);
-        }
-
-        .control-label {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--uk-app-text-muted);
-            white-space: nowrap;
-        }
-
-        .filter-select {
-            height: 32px;
-            padding: 0 10px;
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 13px;
-            background: var(--uk-app-surface);
-            color: var(--uk-app-text);
-            cursor: pointer;
-            min-width: 100px;
-        }
-        .filter-select:focus {
-            outline: 2px solid var(--uk-app-primary);
-            outline-offset: 1px;
-            border-color: var(--uk-app-primary);
-        }
-
-        .chip-group {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 10px;
-            border-radius: 16px;
-            border: 1px solid var(--uk-app-border);
-            background: var(--uk-app-surface);
-            color: var(--uk-app-text);
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .chip:hover { border-color: var(--uk-app-border-hover); }
-        .chip--active {
-            background: var(--uk-app-info-bg);
-            border-color: var(--uk-app-info);
-            color: var(--uk-app-info);
-        }
-
-        .divider {
-            width: 1px;
-            height: 24px;
-            background: var(--uk-app-border);
-        }
-
+        /* ===== Buttons ===== */
         .btn {
-            height: var(--uk-app-action-height);
-            padding: 0 16px;
-            border-radius: var(--uk-app-radius-sm);
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            border: 1px solid transparent;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-            white-space: nowrap;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 34px; padding: 0 14px; border: none; border-radius: var(--uk-app-radius);
+            font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
         }
-        .btn--outline {
-            background: var(--uk-app-surface);
-            color: var(--uk-app-text);
-            border-color: var(--uk-app-border);
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover:not(:disabled) { background: var(--uk-app-primary-hover); }
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+        .btn:focus-visible { outline: 2px solid var(--uk-app-primary); outline-offset: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work { padding: 24px; max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card {
+            background: var(--uk-app-surface); border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg); padding: 18px; box-shadow: var(--uk-app-shadow);
         }
-        .btn--outline:hover { background: var(--uk-app-surface-sunken); border-color: var(--uk-app-border-hover); }
-        .btn--primary {
-            background: var(--uk-app-primary);
-            color: white;
+        .section__title { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+
+        /* ===== Form ===== */
+        .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+        .field__label { font-size: 12px; font-weight: 600; color: var(--uk-app-text-muted); }
+        .input, .select {
+            height: 36px; padding: 0 10px; border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius); font-size: 13px; font-family: inherit;
+            background: var(--uk-app-surface); color: var(--uk-app-text);
         }
-        .btn--primary:hover { background: var(--uk-app-primary-hover); }
-        .btn--sm {
-            height: 30px;
-            padding: 0 12px;
-            font-size: 12px;
+        .input:focus, .select:focus { outline: 2px solid var(--uk-app-primary); outline-offset: 1px; border-color: var(--uk-app-primary); }
+        .form-error { font-size: 12px; color: var(--uk-app-danger); }
+        .form-error::before { content: "⚠ "; }
+
+        /* ===== Deflist ===== */
+        .deflist { display: flex; flex-direction: column; }
+        .deflist__row {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+            padding: 9px 0; border-bottom: 1px dashed var(--uk-app-border);
+        }
+        .deflist__row:last-child { border-bottom: none; }
+        .deflist__row dt { font-size: 13px; color: var(--uk-app-text-muted); }
+        .deflist__row dd { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+        /* ===== Warning ===== */
+        .warn {
+            margin-top: 12px; padding: 9px 12px; border-radius: var(--uk-app-radius);
+            background: var(--uk-app-warning-bg); color: #92400e; font-size: 12px;
         }
 
-        /* Radio group */
-        .radio-group {
-            display: flex;
-            gap: var(--uk-app-gap-sm);
+        /* ===== Table ===== */
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--uk-app-border);
+            text-align: left; font-variant-numeric: tabular-nums; white-space: nowrap;
         }
-
-        .radio-label {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            cursor: pointer;
+        thead th {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+            color: var(--uk-app-text-muted); background: var(--uk-app-canvas);
         }
-        .radio-label input { cursor: pointer; }
+        tbody th { font-weight: 500; }
+        .source-cell { white-space: normal; color: var(--uk-app-text-muted); }
 
-        /* Stale warning banner */
-        .warning-banner {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            background: var(--uk-app-warning-bg);
-            border: 1px solid var(--uk-app-warning);
-            border-radius: var(--uk-app-radius-sm);
-            color: var(--uk-app-warning);
-            font-size: 12px;
-            margin-bottom: var(--uk-app-gap);
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            padding: 14px 24px; background: var(--uk-app-surface); border-top: 1px solid var(--uk-app-border);
         }
-        .warning-banner--hidden { display: none; }
+        .hint { font-size: 12px; color: var(--uk-app-text-muted); }
+        .mock-notice { color: var(--uk-app-warning); font-style: italic; }
 
-        /* Matrix table section */
-        .matrix-section {
-            background: var(--uk-app-surface);
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-lg);
-            overflow: hidden;
-            margin-bottom: var(--uk-app-gap);
-        }
-
-        .section-subheader {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: var(--uk-app-card-pad);
-            border-bottom: 1px solid var(--uk-app-border);
-        }
-
-        .section-subtitle {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--uk-app-text);
-        }
-
-        .data-table-wrap { overflow-x: auto; }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
-
-        .data-table th {
-            padding: 10px 14px;
-            text-align: left;
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            color: var(--uk-app-text-muted);
-            background: var(--uk-app-surface-sunken);
-            border-bottom: 1px solid var(--uk-app-border);
-            white-space: nowrap;
-        }
-
-        .data-table td {
-            padding: 10px 14px;
-            border-bottom: 1px solid var(--uk-app-border);
-            color: var(--uk-app-text);
-        }
-
-        .data-table tr:hover { background: var(--uk-app-surface-sunken); }
-        .data-table td:last-child { border-right: none; }
-
-        .metric-row td {
-            font-weight: 600;
-            background: var(--uk-app-surface-sunken);
-        }
-
-        .value-cell {
-            text-align: right;
-            font-family: 'JetBrains Mono', 'Consolas', monospace;
-            font-size: 12px;
-        }
-
-        .positive { color: var(--uk-app-success); }
-        .negative { color: var(--uk-app-danger); }
-        .neutral { color: var(--uk-app-text-muted); }
-
-        .cross-badge {
-            display: inline-block;
-            margin-left: 4px;
-            font-size: 10px;
-            padding: 1px 4px;
-            background: var(--uk-app-info-bg);
-            color: var(--uk-app-info);
-            border-radius: 4px;
-        }
-
-        /* FX Rate table */
-        .fx-section {
-            background: var(--uk-app-surface);
-            border: 1px solid var(--uk-app-border);
-            border-radius: var(--uk-app-radius-lg);
-            overflow: hidden;
-        }
-
-        .last-refresh {
-            font-size: 11px;
-            color: var(--uk-app-text-muted);
-        }
-
-        /* Loading */
-        .skeleton {
-            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-            background-size: 200% 100%;
-            animation: skeleton-shimmer 1.5s infinite;
-            border-radius: 4px;
-            height: 20px;
-        }
-        @keyframes skeleton-shimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
-        .loading-indicator {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 40px;
-            color: var(--uk-app-text-muted);
-        }
-        .spinner {
-            width: 20px;
-            height: 20px;
-            border: 2px solid var(--uk-app-border);
-            border-top-color: var(--uk-app-primary);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
+        /* ===== A11y ===== */
         .sr-only {
-            position: absolute; width: 1px; height: 1px;
-            padding: 0; margin: -1px; overflow: hidden;
-            clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .z-work { padding: 16px; }
+            .z-cmd { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
 <body>
-<div class="container" id="app" role="main" data-i18n-aria="TSX001B_ARIA_APP">
+<div class="container" id="app" role="main">
 
-    <!-- Section header -->
-    <div class="section-header" role="banner">
-        <h1 class="section-title" data-i18n="TSX001B_1">Đa tiền tệ</h1>
-    </div>
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title" data-i18n="TSX001B_TITLE">Quy đổi đa tiền tệ</h1>
+            <p class="z-cmd__subtitle" data-i18n="TSX001B_SUBTITLE">Quy đổi VND sang USD theo tỷ giá trung tâm do NHNN công bố</p>
+        </div>
 
-    <!-- Z-CMD: Currency controls -->
-    <div class="currency-controls" role="toolbar" data-i18n-aria="TSX001B_ARIA_TOOLBAR">
-        <div class="control-row">
-            <div class="control-group">
-                <label class="control-label" for="base-currency" data-i18n="TSX001B_2">Tiền tệ gốc</label>
-                <select id="base-currency" class="filter-select" data-i18n-aria="TSX001B_ARIA_BASE">
-                    <option value="VND" selected>VND</option>
-                    <option value="USD">USD</option>
-                    <option value="EUR">EUR</option>
-                </select>
+        <button class="btn btn--outline" type="button" data-i18n="TSX001B_BACK">Quay lại Workspace đa kỳ</button>
+    </header>
+
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <div class="grid-2">
+
+            <!-- Form -->
+            <section class="card" aria-labelledby="tsx001b-form-heading">
+                <h2 class="section__title" id="tsx001b-form-heading" data-i18n="TSX001B_SECTION_FORM">Thông tin quy đổi</h2>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001B_FIELD_AMOUNT">Số tiền VND</span>
+                    <input class="input" id="tsx001b-amount" type="number" min="0" step="1000" value="1000000000">
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001B_FIELD_PAIR">Cặp tiền tệ</span>
+                    <select class="select" id="tsx001b-pair">
+                        <!-- ⚠ Chỉ 1 cặp — backend chỉ công bố USD/VND (DOMAIN_GAP-TSX-03) -->
+                        <option selected>VND/USD</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span class="field__label" data-i18n="TSX001B_FIELD_APPLY_DATE">Ngày áp dụng</span>
+                    <input class="input" id="tsx001b-apply-date" type="date" value="2026-07-15">
+                </label>
+            </section>
+
+            <!-- Result -->
+            <section class="card" aria-labelledby="tsx001b-result-heading">
+                <h2 class="section__title" id="tsx001b-result-heading" data-i18n="TSX001B_SECTION_RESULT">Kết quả quy đổi</h2>
+
+                <dl class="deflist">
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001B_RESULT_AMOUNT_VND">Số tiền VND</dt>
+                        <dd>1.000.000.000</dd>
+                    </div>
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001B_RESULT_AMOUNT_USD">Quy đổi được (USD)</dt>
+                        <dd>39,338.44</dd>
+                    </div>
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001B_RESULT_RATE">Tỷ giá áp dụng</dt>
+                        <dd>25.420</dd>
+                    </div>
+                    <div class="deflist__row">
+                        <dt data-i18n="TSX001B_RESULT_ASOF">Ngày của tỷ giá</dt>
+                        <dd>2026-07-15</dd>
+                    </div>
+                </dl>
+
+                <!-- Hiện khi applyDate > fxMidRate.asOf (BR-TSX-014) -->
+                <p class="warn" role="status" data-i18n="TSX001B_WARN_STALE">Tỷ giá có thể chưa cập nhật cho ngày đã chọn.</p>
+            </section>
+        </div>
+
+        <!-- Reference rate -->
+        <section class="card" aria-labelledby="tsx001b-ref-heading">
+            <h2 class="section__title" id="tsx001b-ref-heading" data-i18n="TSX001B_SECTION_REFERENCE">Tỷ giá tham chiếu</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <caption class="sr-only">Tỷ giá tham chiếu</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-i18n="TSX001B_TABLE_PAIR">Cặp tiền tệ</th>
+                            <th scope="col" data-i18n="TSX001B_TABLE_MID">Tỷ giá trung tâm</th>
+                            <th scope="col" data-i18n="TSX001B_TABLE_ASOF">Hiệu lực từ</th>
+                            <th scope="col" data-i18n="TSX001B_TABLE_QUALITY">Chất lượng nguồn</th>
+                            <th scope="col" data-i18n="TSX001B_TABLE_SOURCE">Nguồn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ⚠ ĐÚNG 1 dòng — không có bid/ask/spread, không có cặp khác -->
+                        <tr>
+                            <th scope="row">USD/VND</th>
+                            <td>25.420</td>
+                            <td>2026-07-15</td>
+                            <td>official-ref</td>
+                            <td class="source-cell">NHNN công bố tỷ giá trung tâm hàng ngày</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
-            <div class="divider" aria-hidden="true"></div>
+            <p class="warn" role="status" data-i18n="TSX001B_WARN_NO_SERIES">Chưa có bảng tỷ giá theo ngày trên backend, nên màn này chỉ dùng 1 tỷ giá tại thời điểm gần nhất.</p>
+        </section>
+    </main>
 
-            <div class="control-group">
-                <span class="control-label" data-i18n="TSX001B_3">Đơn vị quy đổi</span>
-                <div class="chip-group" role="group" data-i18n-aria="TSX001B_ARIA_TARGET">
-                    <button class="chip chip--active" type="button" data-currency="USD">USD</button>
-                    <button class="chip chip--active" type="button" data-currency="EUR">EUR</button>
-                    <button class="chip" type="button" data-currency="JPY">JPY</button>
-                </div>
-            </div>
-
-            <div class="divider" aria-hidden="true"></div>
-
-            <button class="btn btn--outline" type="button" id="refresh-rates" data-i18n="TSX001B_8">
-                <span aria-hidden="true">&#x21BB;</span>
-                <span data-i18n="TSX001B_8">Làm mới tỷ giá</span>
-            </button>
-        </div>
-
-        <div class="control-row">
-            <div class="control-group">
-                <span class="control-label" data-i18n="TSX001B_4">Chế độ hiển thị</span>
-                <div class="radio-group" role="radiogroup" data-i18n-aria="TSX001B_ARIA_MODE">
-                    <label class="radio-label">
-                        <input type="radio" name="display-mode" value="raw" id="mode-raw">
-                        <span data-i18n="TSX001B_5">Giá trị gốc</span>
-                    </label>
-                    <label class="radio-label">
-                        <input type="radio" name="display-mode" value="converted" id="mode-converted" checked>
-                        <span data-i18n="TSX001B_6">Quy đổi</span>
-                    </label>
-                    <label class="radio-label">
-                        <input type="radio" name="display-mode" value="percentage" id="mode-percentage">
-                        <span data-i18n="TSX001B_7">Phần trăm thay đổi</span>
-                    </label>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Z-FB: Stale warning -->
-    <div id="stale-warning" class="warning-banner warning-banner--hidden" role="alert" data-i18n-aria="TSX001B_ARIA_STALE">
-        <span aria-hidden="true">&#x26A0;</span>
-        <span data-i18n="TSX001B_14">Cảnh báo: tỷ giá có thể chưa cập nhật</span>
-    </div>
-
-    <!-- Z-WORK: Converted matrix -->
-    <div class="matrix-section" role="region" data-i18n-aria="TSX001B_ARIA_MATRIX">
-        <div class="section-subheader">
-            <span class="section-subtitle" data-i18n="TSX001B_1">Bảng quy đổi</span>
-        </div>
-        <div class="data-table-wrap">
-            <table class="data-table" id="matrix-table" aria-labelledby="matrix-caption">
-                <caption id="matrix-caption" class="sr-only" data-i18n="TSX001B_MATRIX_CAPTION">Bảng quy đổi KPI theo kỳ</caption>
-                <thead>
-                    <tr role="row">
-                        <th scope="col">KPI</th>
-                        <th scope="col">Q1/25</th>
-                        <th scope="col">Q2/25</th>
-                        <th scope="col">Q3/25</th>
-                        <th scope="col">Q4/25</th>
-                    </tr>
-                </thead>
-                <tbody id="matrix-body">
-                    <!-- Populated by JS -->
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- Z-WORK: FX Rate table -->
-    <div class="fx-section" role="region" data-i18n-aria="TSX001B_ARIA_FX">
-        <div class="section-subheader">
-            <span class="section-subtitle" data-i18n="TSX001B_9">Bảng tỷ giá</span>
-            <span class="last-refresh" id="last-refresh" data-i18n="TSX001B_REFRESH">Cập nhật lần cuối: --</span>
-        </div>
-        <div class="data-table-wrap">
-            <table class="data-table" id="fx-table" aria-labelledby="fx-caption">
-                <caption id="fx-caption" class="sr-only" data-i18n="TSX001B_FX_CAPTION">Bảng tỷ giá FX</caption>
-                <thead>
-                    <tr role="row">
-                        <th scope="col" data-i18n="TSX001B_10">Cặp</th>
-                        <th scope="col" data-i18n="TSX001B_11">Tỷ giá</th>
-                        <th scope="col" data-i18n="TSX001B_BID">Bid</th>
-                        <th scope="col" data-i18n="TSX001B_ASK">Ask</th>
-                        <th scope="col" data-i18n="TSX001B_SPREAD">Spread</th>
-                        <th scope="col" data-i18n="TSX001B_12">Nguồn</th>
-                        <th scope="col" data-i18n="TSX001B_13">Độ tuổi</th>
-                    </tr>
-                </thead>
-                <tbody id="fx-body">
-                    <!-- Populated by JS -->
-                </tbody>
-            </table>
-        </div>
-    </div>
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="hint">
+            <span data-i18n="TSX001B_ACTION_DISABLED">Chưa hỗ trợ đặt tỷ giá — backend chưa có endpoint ghi tỷ giá theo ngày.</span>
+            <span class="mock-notice" data-i18n="TSX001B_MOCK_NOTICE">Dữ liệu mô phỏng theo contract backend (fixture).</span>
+        </p>
+        <!-- ⚠ Luôn disabled — không có endpoint ghi tỷ giá theo ngày (BR-TSX-022) -->
+        <button class="btn btn--primary" type="button" disabled data-i18n="TSX001B_ACTION_APPLY">Đặt tỷ giá vào workspace</button>
+    </footer>
 </div>
-
-<script>
-/* ====================================================================
- *  TSX-001b — Screen Controller
- *  5-Layer Architecture:
- *    1. I18N
- *    2. DomainDataSource (MockService)
- *    3. DialogService
- *    4. MockService
- *    5. ComponentFactory
- *    → ScreenController
- * ==================================================================== */
-
-// ============================================================
-// LAYER 1: I18N
-// ============================================================
-var i18nData = {
-    vi: {
-        "TSX001B_1": "Đa tiền tệ",
-        "TSX001B_2": "Tiền tệ gốc",
-        "TSX001B_3": "Đơn vị quy đổi",
-        "TSX001B_4": "Chế độ hiển thị",
-        "TSX001B_5": "Giá trị gốc",
-        "TSX001B_6": "Quy đổi",
-        "TSX001B_7": "Phần trăm thay đổi",
-        "TSX001B_8": "Làm mới tỷ giá",
-        "TSX001B_9": "Bảng tỷ giá",
-        "TSX001B_10": "Cặp",
-        "TSX001B_11": "Tỷ giá",
-        "TSX001B_12": "Nguồn",
-        "TSX001B_13": "Độ tuổi",
-        "TSX001B_14": "Cảnh báo: tỷ giá có thể chưa cập nhật",
-        "TSX001B_15": "Không có dữ liệu tỷ giá",
-        "TSX001B_16": "Đang tải tỷ giá...",
-        "TSX001B_BID": "Bid",
-        "TSX001B_ASK": "Ask",
-        "TSX001B_SPREAD": "Spread",
-        "TSX001B_REFRESH": "Cập nhật lần cuối",
-        "TSX001B_MATRIX_CAPTION": "Bảng quy đổi KPI theo kỳ",
-        "TSX001B_FX_CAPTION": "Bảng tỷ giá FX",
-        "TSX001B_ARIA_APP": "TSX-001b — Đa tiền tệ",
-        "TSX001B_ARIA_TOOLBAR": "Điều khiển tiền tệ",
-        "TSX001B_ARIA_BASE": "Chọn tiền tệ gốc",
-        "TSX001B_ARIA_TARGET": "Chọn đơn vị quy đổi",
-        "TSX001B_ARIA_MODE": "Chọn chế độ hiển thị",
-        "TSX001B_ARIA_STALE": "Cảnh báo tỷ giá cũ",
-        "TSX001B_ARIA_MATRIX": "Bảng quy đổi",
-        "TSX001B_ARIA_FX": "Bảng tỷ giá"
-    },
-    en: {
-        "TSX001B_1": "Multi-Currency",
-        "TSX001B_2": "Base Currency",
-        "TSX001B_3": "Target Currencies",
-        "TSX001B_4": "Display Mode",
-        "TSX001B_5": "Original Value",
-        "TSX001B_6": "Converted",
-        "TSX001B_7": "% Change",
-        "TSX001B_8": "Refresh FX Rates",
-        "TSX001B_9": "FX Rate Table",
-        "TSX001B_10": "Pair",
-        "TSX001B_11": "Rate",
-        "TSX001B_12": "Source",
-        "TSX001B_13": "Age",
-        "TSX001B_14": "FX rates may be stale",
-        "TSX001B_15": "No FX rate data",
-        "TSX001B_16": "Loading FX rates...",
-        "TSX001B_BID": "Bid",
-        "TSX001B_ASK": "Ask",
-        "TSX001B_SPREAD": "Spread",
-        "TSX001B_REFRESH": "Last refresh",
-        "TSX001B_MATRIX_CAPTION": "KPI conversion matrix by period",
-        "TSX001B_FX_CAPTION": "FX rate table",
-        "TSX001B_ARIA_APP": "TSX-001b — Multi-Currency",
-        "TSX001B_ARIA_TOOLBAR": "Currency controls",
-        "TSX001B_ARIA_BASE": "Select base currency",
-        "TSX001B_ARIA_TARGET": "Select target currencies",
-        "TSX001B_ARIA_MODE": "Select display mode",
-        "TSX001B_ARIA_STALE": "Stale rate warning",
-        "TSX001B_ARIA_MATRIX": "Conversion matrix",
-        "TSX001B_ARIA_FX": "FX rate table"
-    }
-};
-
-var currentLang = 'vi';
-
-function i18nGetText(key) {
-    return (i18nData[currentLang] && i18nData[currentLang][key]) ? i18nData[currentLang][key] : key;
-}
-
-function i18nApplyAll() {
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        el.textContent = i18nGetText(key);
-    });
-    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n-title');
-        el.setAttribute('title', i18nGetText(key));
-    });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n-aria');
-        el.setAttribute('aria-label', i18nGetText(key));
-    });
-}
-
-// ============================================================
-// LAYER 2: Domain Data Source
-// ============================================================
-var DomainDataSource = {
-    // Mock KPI data
-    _kpis: [
-        { id: 'revenue', label: 'Doanh thu', unit: 'VND', values: [125000, 132000, 145000, 158000] },
-        { id: 'ebitda', label: 'EBITDA', unit: 'VND', values: [25000, 28500, 32000, 35000] },
-        { id: 'roe', label: 'ROE', unit: '%', values: [12.3, 13.8, 15.2, 14.9] }
-    ],
-
-    // Mock FX rates
-    _fxRates: {
-        'VND/USD': { rate: 24585, bid: 24580, ask: 24590, source: 'vietcombank', ageHours: 2 },
-        'VND/EUR': { rate: 26850, bid: 26840, ask: 26860, source: 'vietcombank', ageHours: 2 },
-        'VND/JPY': { rate: 165.5, bid: 165.3, ask: 165.7, source: 'cross', ageHours: 26 }
-    },
-
-    getKPIMatrix: function() {
-        return this._kpis;
-    },
-
-    getFXRates: function() {
-        return this._fxRates;
-    },
-
-    convertValue: function(value, fromCurrency, toCurrency) {
-        if (fromCurrency === toCurrency) return value;
-        var pair = fromCurrency + '/' + toCurrency;
-        var rate = this._fxRates[pair];
-        if (!rate) return null;
-        return value * rate.rate;
-    },
-
-    isStale: function() {
-        var self = this;
-        var rates = this._fxRates;
-        return Object.keys(rates).some(function(pair) {
-            return rates[pair].ageHours > 24;
-        });
-    }
-};
-
-// ============================================================
-// LAYER 3: Dialog Service
-// ============================================================
-var DialogService = {
-    showRatesRefreshed: function() {
-        console.log('FX rates refreshed');
-    }
-};
-
-// ============================================================
-// LAYER 4: Mock Service
-// ============================================================
-var MockService = {
-    loadCurrencyView: function(callback) {
-        var kpis = DomainDataSource.getKPIMatrix();
-        var rates = DomainDataSource.getFXRates();
-        var isStale = DomainDataSource.isStale();
-        callback({ kpis: kpis, rates: rates, isStale: isStale });
-    },
-    refreshRates: function(callback) {
-        // Simulate API call
-        setTimeout(function() {
-            DialogService.showRatesRefreshed();
-            callback({ success: true });
-        }, 500);
-    }
-};
-
-// ============================================================
-// LAYER 5: Component Factory
-// ============================================================
-var ComponentFactory = {
-    renderMatrix: function(data, displayMode, targetCurrencies) {
-        var tbody = document.getElementById('matrix-body');
-        if (!tbody) return;
-        tbody.innerHTML = '';
-
-        var periods = ['Q1/25', 'Q2/25', 'Q3/25', 'Q4/25'];
-        var baseCurrency = document.getElementById('base-currency') ? document.getElementById('base-currency').value : 'VND';
-
-        data.forEach(function(kpi) {
-            var tr = document.createElement('tr');
-            if (kpi.id === 'revenue' || kpi.id === 'ebitda') {
-                tr.classList.add('metric-row');
-            }
-
-            // Metric name cell
-            var td = document.createElement('td');
-            td.textContent = kpi.label;
-            tr.appendChild(td);
-
-            // Value cells for each period
-            kpi.values.forEach(function(value, idx) {
-                var cell = document.createElement('td');
-                cell.className = 'value-cell';
-
-                if (displayMode === 'raw') {
-                    cell.textContent = value.toLocaleString() + ' ' + kpi.unit;
-                } else if (displayMode === 'converted') {
-                    // Show converted value for first target currency
-                    var target = targetCurrencies[0] || 'USD';
-                    var converted = DomainDataSource.convertValue(value, baseCurrency, target);
-                    if (converted !== null) {
-                        if (kpi.unit === '%') {
-                            cell.textContent = converted.toFixed(4);
-                        } else {
-                            cell.textContent = converted.toLocaleString() + ' ' + target;
-                        }
-                        cell.innerHTML += '<span class="cross-badge" title="Cross rate">*</span>';
-                    } else {
-                        cell.textContent = 'N/A';
-                        cell.classList.add('neutral');
-                    }
-                } else {
-                    // Percentage change
-                    if (idx === 0) {
-                        cell.textContent = '—';
-                        cell.classList.add('neutral');
-                    } else {
-                        var pctChange = ((value - kpi.values[idx-1]) / kpi.values[idx-1] * 100).toFixed(1);
-                        cell.textContent = pctChange > 0 ? '+' + pctChange + '%' : pctChange + '%';
-                        cell.classList.add(pctChange >= 0 ? 'positive' : 'negative');
-                    }
-                }
-
-                tr.appendChild(cell);
-            });
-
-            tbody.appendChild(tr);
-        });
-    },
-
-    renderFXTable: function(rates) {
-        var tbody = document.getElementById('fx-body');
-        if (!tbody) return;
-        tbody.innerHTML = '';
-
-        Object.keys(rates).forEach(function(pair) {
-            var rate = rates[pair];
-            var tr = document.createElement('tr');
-
-            var td = document.createElement('td');
-            td.textContent = pair;
-            tr.appendChild(td);
-
-            td = document.createElement('td');
-            td.textContent = rate.rate.toLocaleString();
-            td.className = 'value-cell';
-            tr.appendChild(td);
-
-            td = document.createElement('td');
-            td.textContent = rate.bid.toLocaleString();
-            td.className = 'value-cell';
-            tr.appendChild(td);
-
-            td = document.createElement('td');
-            td.textContent = rate.ask.toLocaleString();
-            td.className = 'value-cell';
-            tr.appendChild(td);
-
-            td = document.createElement('td');
-            td.textContent = (rate.ask - rate.bid).toFixed(2);
-            td.className = 'value-cell';
-            tr.appendChild(td);
-
-            td = document.createElement('td');
-            td.textContent = rate.source;
-            tr.appendChild(td);
-
-            td = document.createElement('td');
-            var ageClass = rate.ageHours > 24 ? 'negative' : '';
-            td.innerHTML = '<span class="' + ageClass + '">' + rate.ageHours + 'h</span>';
-            tr.appendChild(td);
-
-            tbody.appendChild(tr);
-        });
-    },
-
-    updateLastRefresh: function() {
-        var el = document.getElementById('last-refresh');
-        if (el) {
-            var now = new Date();
-            el.textContent = i18nGetText('TSX001B_REFRESH') + ': ' + now.toLocaleString();
-        }
-    },
-
-    showStaleWarning: function(show) {
-        var el = document.getElementById('stale-warning');
-        if (el) {
-            el.classList.toggle('warning-banner--hidden', !show);
-        }
-    },
-
-    showLoading: function() {
-        var tbody = document.getElementById('matrix-body');
-        if (tbody) {
-            tbody.innerHTML = '<tr><td colspan="5"><div class="loading-indicator"><div class="spinner"></div><span>' + i18nGetText('TSX001B_16') + '</span></div></td></tr>';
-        }
-    }
-};
-
-// ============================================================
-// SCREEN CONTROLLER
-// ============================================================
-var ScreenController = {
-    state: 'LOADING', // LOADING -> LOADED -> ERROR
-    currentConfig: {
-        baseCurrency: 'VND',
-        targetCurrencies: ['USD', 'EUR'],
-        displayMode: 'converted'
-    },
-
-    init: function() {
-        i18nApplyAll();
-        this._bindEvents();
-        this._loadData();
-    },
-
-    _loadData: function() {
-        var self = this;
-        this.state = 'LOADING';
-        ComponentFactory.showLoading();
-
-        MockService.loadCurrencyView(function(data) {
-            self.state = 'LOADED';
-            ComponentFactory.renderMatrix(data.kpis, self.currentConfig.displayMode, self.currentConfig.targetCurrencies);
-            ComponentFactory.renderFXTable(data.rates);
-            ComponentFactory.updateLastRefresh();
-            ComponentFactory.showStaleWarning(data.isStale);
-        });
-    },
-
-    _bindEvents: function() {
-        var self = this;
-
-        // Base currency change
-        var baseSelect = document.getElementById('base-currency');
-        if (baseSelect) {
-            baseSelect.addEventListener('change', function() {
-                self.currentConfig.baseCurrency = this.value;
-                self._loadData();
-            });
-        }
-
-        // Target currency chips
-        document.querySelectorAll('[data-currency]').forEach(function(chip) {
-            chip.addEventListener('click', function() {
-                var currency = this.getAttribute('data-currency');
-                this.classList.toggle('chip--active');
-
-                var isActive = this.classList.contains('chip--active');
-                if (isActive) {
-                    if (self.currentConfig.targetCurrencies.indexOf(currency) === -1) {
-                        self.currentConfig.targetCurrencies.push(currency);
-                    }
-                } else {
-                    self.currentConfig.targetCurrencies = self.currentConfig.targetCurrencies.filter(function(c) {
-                        return c !== currency;
-                    });
-                }
-
-                self._loadData();
-            });
-        });
-
-        // Display mode
-        document.querySelectorAll('[name="display-mode"]').forEach(function(radio) {
-            radio.addEventListener('change', function() {
-                self.currentConfig.displayMode = this.value;
-                self._loadData();
-            });
-        });
-
-        // Refresh rates
-        var refreshBtn = document.getElementById('refresh-rates');
-        if (refreshBtn) {
-            refreshBtn.addEventListener('click', function() {
-                MockService.refreshRates(function(result) {
-                    if (result.success) {
-                        self._loadData();
-                    }
-                });
-            });
-        }
-    }
-};
-
-// ============================================================
-// BOOT
-// ============================================================
-document.addEventListener('DOMContentLoaded', function() {
-    ScreenController.init();
-});
-</script>
 </body>
 </html>

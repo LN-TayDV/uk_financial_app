@@ -200,11 +200,11 @@
                     />
                 </li>
 
-                <!-- TRANSACTIONS (Shared) -->
-                <li v-if="showSection('transactions')" class="nav-section">
-                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_TRANSACTIONS') }}</div>
+                <!-- ANALYSIS — Phân tích đa kỳ (Shared) -->
+                <li v-if="showSection('analysis')" class="nav-section">
+                    <div v-if="!isCollapsed" class="nav-section-header">{{ t('NAV_ANALYSIS_MULTIPERIOD') }}</div>
                     <NavItem
-                        v-for="screen in getMainScreens('transactions')"
+                        v-for="screen in getMainScreens('analysis')"
                         :key="screen.id"
                         :icon="screen.icon"
                         :label="t(screen.titleKey)"
@@ -331,18 +331,13 @@ const featureTree: Record<string, NavEntry[]> = {
     ],
     system: [
         {id: 'SYS101A', path: '/view/sys/101/a', icon: '🏢', titleKey: 'NAV_SYS_COMPANY', isMainEntry: true},
-        {id: 'SYS102A', path: '/view/sys/102/a', icon: '👥', titleKey: 'NAV_SYS_USERS', isMainEntry: true},
-        {id: 'SYS103A', path: '/view/sys/103/a', icon: '🏦', titleKey: 'NAV_SYS_BANKS', isMainEntry: true},
         {id: 'SYS104A', path: '/view/sys/104/a', icon: '🔐', titleKey: 'NAV_SYS_PERMS', isMainEntry: true},
-        {id: 'SYS105A', path: '/view/sys/105/a', icon: '📅', titleKey: 'NAV_SYS_PERIODS', isMainEntry: true},
-        {id: 'SYS106A', path: '/view/sys/106/a', icon: '🌐', titleKey: 'NAV_SYS_LOCALE', isMainEntry: true},
-        {id: 'SYS107A', path: '/view/sys/107/a', icon: '📋', titleKey: 'NAV_SYS_AUDIT', isMainEntry: true},
     ],
     tax: [
         {id: 'TAX001A', path: '/view/tax/001/a', icon: '🧾', titleKey: 'NAV_TAX_MGMT', isMainEntry: true},
     ],
-    transactions: [
-        {id: 'TSX001A', path: '/view/tsx/001/a', icon: '💱', titleKey: 'NAV_TSX_WORKSPACE', isMainEntry: true},
+    analysis: [
+        {id: 'TSX001A', path: '/view/tsx/001/a', icon: '📈', titleKey: 'NAV_TSX_WORKSPACE', isMainEntry: true},
         {id: 'TSX101A', path: '/view/tsx/101/a', icon: '⭐', titleKey: 'NAV_TSX_FAVORITES', isMainEntry: true},
         {id: 'TSX102A', path: '/view/tsx/102/a', icon: '📅', titleKey: 'NAV_TSX_PERIODS', isMainEntry: true},
     ],
@@ -374,7 +369,7 @@ function getMainScreens(feature: string) {
  *
  * - INVESTMENT: portfolio, securities, orders, analytics
  * - CORPORATE: accounts, approval, cash, corpfin, tax
- * - SHARED (visible in both modes): home, data, formulas, governance, settings, system, transactions, uidev
+ * - SHARED (visible in both modes): home, data, formulas, governance, settings, system, analysis, uidev
  */
 const FEATURE_OWNER: Record<string, 'INVESTMENT' | 'CORPORATE' | 'SHARED'> = {
     home: 'SHARED',
@@ -392,7 +387,7 @@ const FEATURE_OWNER: Record<string, 'INVESTMENT' | 'CORPORATE' | 'SHARED'> = {
     governance: 'SHARED',
     settings: 'SHARED',
     system: 'SHARED',
-    transactions: 'SHARED',
+    analysis: 'SHARED',
     uidev: 'SHARED',
 }
 

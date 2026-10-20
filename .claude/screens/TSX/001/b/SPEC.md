@@ -1,448 +1,454 @@
-# TSX-001b — Workspace Multi-Currency Tab (Đa tiền tệ)
+# TSX-001b — Quy đổi đa tiền tệ (Multi-currency conversion)
 
 |                 |                                          |
 |-----------------|------------------------------------------|
-| **Loại**        | Tab (sub-variant)                        |
-| **Phân hệ**     | TS (Time Series Analytics)               |
-| **Parent**      | TSX-001/a                                |
-| **Menu**        | Tab "Đa Tiền Tệ" trên TSX-001/a workspace|
-| **Persona chính** | CFO, GD                               |
-| **Priority**    | P2                                       |
+| **Loại**        | Child Screen (Utility / Calculator)     |
+| **Phân hệ**     | TSX — Time Series Analytics (Core)        |
+| **Parent**      | TSX-001a — Workspace đa kỳ               |
+| **Menu**        | Phân tích đa kỳ → Workspace đa kỳ → Quy đổi đa tiền tệ |
+| **Persona chính** | CFO, KTT                              |
+| **Priority**    | P1                                       |
 | **Độ chín**     | B                                        |
-| **Screen Type** | S1 Analysis (Tab)                        |
-| **Pattern**     | FB-12 Multi-Period Matrix (tab sub-variant of PATTERN-004) |
-| **Bounded Context** | TSX (Time Series) — Subdomain Multi-Currency, Type: Core, Pattern: Domain Model |
-| **Damodaran BC** | BC-1 (Data Sources — FX rate provider data) |
+| **Screen Type** | S1 Analysis                              |
+| **Pattern**     | R-fin-L-12 Dashboard / Matrix             |
+| **Bounded Context** | CF — Cash & Treasury (Core · FX Policy Service) |
+| **Damodaran BC** | BC-7 (Cost of Capital) · BC-12 (Risk Management) |
+| **Route**       | `/view/tsx/001/b`                        |
+| **API**         | `GET /api/v1/cf/fx-policy`               |
+| **Nguồn SoT**   | `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T6) · §5 (BR-TSX-013, BR-TSX-014) · §8 (GAP-03) |
 
 ---
 
 ## §1 Mục đích
 
-Workspace tab đa tiền tệ — hiển thị dữ liệu KPI × kỳ quy đổi theo nhiều đơn vị tiền tệ, với tỷ giá FX live/cache. Hỗ trợ chế độ hiển thị giá trị gốc / quy đổi / phần trăm thay đổi.
+Cung cấp **máy quy đổi VND → USD** theo **tỷ giá trung tâm do NHNN công bố**, đọc từ
+`GET /api/v1/cf/fx-policy`. Màn gồm 3 phần:
+
+1. **Form quy đổi** — số tiền VND · cặp tiền tệ · ngày áp dụng (có validate).
+2. **Kết quả** — số tiền VND · số tiền USD quy đổi được · tỷ giá áp dụng · ngày của tỷ giá.
+3. **Bảng tỷ giá tham chiếu** — 1 dòng duy nhất (`fxMidRate`).
+
+> ⚠ **DOMAIN_GAP-TSX-03 — giới hạn thật của backend.**
+> `cf/fx-policy` chỉ công bố **1 cặp `USD/VND`** và **1 tỷ giá mid** tại **1 ngày**.
+> Không có bảng tỷ giá theo ngày, không có cặp khác, không có bid/ask/spread.
+> → Màn **chỉ** quy đổi VND → USD (BR-TSX-013) và **không** có nút "đặt tỷ giá vào workspace"
+> (backend không có endpoint ghi tỷ giá theo ngày).
+> Trước reset, màn này **bịa** 5 cặp + bid/ask/spread bằng `Math.random()` — đã xoá hoàn toàn.
 
 ## §2 User story
 
-> Là **CFO**, tôi muốn **xem doanh thu và lợi nhuận bằng VND, USD, EUR** trên cùng bảng, để **so sánh hiệu suất không phụ thuộc biến động tỷ giá**.
+> Là **CFO**, tôi muốn **quy đổi số tiền VND sang USD theo tỷ giá trung tâm có công bố**,
+> để **hiểu quy mô ngoại hối mà không phải tra cức thủ công**.
 
 ## §3 Điều kiện vào / Deep-link
 
 ### 3.1 Điều kiện vào
 
-- Truy cập từ TSX-001/a (click tab "Đa Tiền Tệ" trên workspace đa kỳ).
+- Người dùng đã xác thực.
+- Truy cập từ TSX-001a → nút [Quy đổi đa tiền tệ] (Z-ACTION), hoặc deep-link `/view/tsx/001/b`.
+- **Không** yêu cầu tham số bắt buộc — màn deep-link tự đủ.
 
 ### 3.2 Deep-link / Navigation Model
 
 | Loại quan hệ | Khai báo |
 |--------------|----------|
-| **Ngữ cảnh** | Tab con của TSX-001/a; không deep-link độc lập |
+| **Deep-link** | `/view/tsx/001/b` → TSX-001b (không cần param) |
+| **Entry point** | Không — màn con, chỉ mở được từ TSX-001a |
+| **Phân cấp** | `parentScreen: 'TSX001A'` — TSX-001a là cha |
+| **Ngữ cảnh** | `inherits = []`, `requiredParams = []` |
+| **restoreOnBack** | `['tsxRange']` — khi quay lại TSX-001a, giữ dải kỳ đã chọn |
 
 **Navigation detail:**
 
 | Từ | Điều kiện | Đến tiếp | Cơ chế |
 |----|-----------|----------|--------|
-| TSX-001/a | Click tab "Đa Tiền Tệ" | TSX-001/b | Tab switch trong workspace |
-
----
+| TSX-001a | [Quy đổi đa tiền tệ] | TSX-001b | `router.push({name:'TSX001B', query:{from,to}})` |
+| TSX-001b | [Quay lại Workspace đa kỳ] | TSX-001a | `router.push({name:'TSX001A'})` |
 
 ## §4 Layout (wireframe)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design). Pattern: tab-level workspace view (inherits PATTERN-004 table/chart layout from parent TSX-001/a).
+> **Business Pattern:** R-fin-L-12 Dashboard / Matrix — form + kết quả 2 cột, bảng tham chiếu bên dưới.
+> **Không tab.**
 
 ### 4.1 Pattern Decision
 
-**Pattern:** Tab sub-variant of PATTERN-004 — converted-value matrix + FX rate table. Tab-level view: 3 controls (baseCurrencyDropdown, targetCurrencySelector, displayModeRadio) + 1 command (refreshRatesBtn) + converted matrix (Hàng=KPI, Cột=kỳ — same layout as TSX-001/a) + FX rate table. Transaction Script: loadCurrencyView / applyCurrencyFilter / refreshFXRates / toggleConversion (domain §8). CurrencyView AR holds rateCache (domain §5).
+**Pattern:** R-fin-L-12 Dashboard / Matrix.
+**Phù hợp vì:** màn là **máy tính 1 bước** — nhập số tiền, xem kết quả ngay cạnh bên, kèm bảng
+tỷ giá tham chiếu để đối chiếu nguồn. Không cần tab vì chỉ có 1 biến độc lập (`số tiền`).
 
 ### 4.2 Zone Allocation
 
-| Zone | ASCII Region | Content | Primitive | SDL Rule |
-|------|--------------|---------|-----------|----------|
-| Z-CMD | Top | Tiền tệ gốc dropdown + đơn vị quy đổi multi-select + chế độ hiển thị radio + [Làm mới tỷ giá] [+ Thêm] | FP-03, FP-04, FP-06 | R03-R18 |
-| Z-WORK | Center | Bảng quy đổi (Hàng=KPI, Cột=kỳ — inherits parent layout) + Bảng tỷ giá FX | FP-01, FP-02 | R07 |
-| Z-FB | Feedback | Cảnh báo stale + loading + error | FP-06 | R19-R24 |
+| Zone | ASCII Region | Content | Primitive | Note |
+|------|--------------|---------|-----------|------|
+| Z-CMD | Top | H1 + subtitle + [Quay lại Workspace đa kỳ] | FP-06, FP-07 | 1 `<h1>` duy nhất |
+| Z-WORK | Center | grid 2 cột (form + kết quả) · bảng tỷ giá tham chiếu | FP-01, FP-02 | Bảng luôn hiện (dữ liệu tham chiếu) |
+| Z-ACTION | Bottom | Hint "chưa hỗ trợ đặt tỷ giá" + [Đặt tỷ giá vào workspace] (**disabled**) | FP-06 | Nút luôn disabled — GAP-03 |
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (Tab sub-variant of PATTERN-004 — Multi-Currency)
-┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ Tiền tệ gốc: [VND ▼]   Đơn vị quy đổi: [USD] [EUR] [JPY] [+ Thêm]   [Làm mới tỷ giá] │
-│ Chế độ: (•) Giá trị gốc  ( ) Quy đổi  ( ) Phần trăm thay đổi                   │
-├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
-│                                                                               │
-│ ┌─ BẢNG QUY ĐỔI: Hàng = KPI, Cột = kỳ (như TSX-001/a) ─────────────────────┐ │
-│ │ KPI        │ Q1/23      │ …   │ Q2/26      │ (từ cache hoặc cross-rate)   │ │
-│ │ ROE (VND)  │ 12.3%      │ …   │ 15.1%      │                              │ │
-│ │ ROE (USD)  │ 0.00049    │ …   │ 0.00060    │ [!] cross-rate badge         │ │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │
-│                                                                               │
-│ ┌─ TỶ GIÁ FX ───────────────────────────────────────────────────────────────┐ │
-│ │ Cặp        │ Tỷ giá   │ Mua   │ Bán   │ Chênh   │ Nguồn   │ Độ tuổi       │ │
-│ │ VND/USD    │ 24,500   │ …     │ …     │ …       │ vietcombank │ 5h          │ │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │
-│                                                                               │
-└─ Z-FB ────────────────────────────────────────────────────────────────────────┘
-│ [!] Cảnh báo: "Tỷ giá có thể chưa cập nhật" (nếu > 24h — BR-TSX-001b-01)      │
-│ Cập nhật lần cuối: 2026-10-09 14:30                                           │
-└─────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
+┌─ Z-CMD ─────────────────────────────────────────────────────────────────────────────┐
+│ Quy đổi đa tiền tệ                                       [← Quay lại Workspace đa kỳ] │
+│ Quy đổi VND sang USD theo tỷ giá trung tâm do NHNN công bố                        │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────────┤
+│ ┌── Thông tin quy đổi ───────────────────┐ ┌── Kết quả quy đổi ─────────────────┐ │
+│ │ Số tiền VND    [ 1,000,000,000       ] │ │ Số tiền VND         1,000,000,000  │ │
+│ │ Cặp tiền tệ   [ VND/USD          ▾  ] │ │ Quy đổi được (USD)     39,338.44  │ │
+│ │ Ngày áp dụng   [ 2026-07-15       ]   │ │ Tỷ giá áp dụng            25.420  │ │
+│ │                                        │ │ Ngày của tỷ giá      2026-07-15  │ │
+│ │                                        │ │ ⚠ Tỷ giá có thể chưa cập nhật…     │ │
+│ └────────────────────────────────────────┘ └───────────────────────────────────────┘ │
+│ ┌── Tỷ giá tham chiếu ────────────────────────────────────────────────────────────┐ │
+│ │ Cặp tiền tệ │ Tỷ giá trung tâm │ Hiệu lực từ │ Chất lượng nguồn │ Nguồn         │ │
+│ │ USD/VND     │ 25.420          │ 2026-07-15  │ official-ref    │ NHNN …        │ │
+│ │ ⚠ Chưa có bảng tỷ giá theo ngày trên backend, nên màn này chỉ dùng 1 tỷ giá …  │ │
+│ └──────────────────────────────────────────────────────────────────────────────────┘ │
+├─ Z-ACTION ──────────────────────────────────────────────────────────────────────────┤
+│ Chưa hỗ trợ đặt tỷ giá — backend chưa có endpoint ghi tỷ giá theo ngày.  [Đặt tỷ giá] │
+└───────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
-- Thay đổi tiền tệ gốc → reload FX rates (loadCurrencyView).
-- Thêm/bỏ đơn vị quy đổi → applyCurrencyFilter (≥ 2 currencies, ≠ base).
-- Thay đổi chế độ hiển thị (giá trị gốc / quy đổi / phần trăm) → recompute conversions.
-- [Làm mới tỷ giá] → refreshFXRates (debounced 30s) → FXRateRefreshed event.
-- Tỷ giá cũ > 24h → hiển thị stale warning banner (không block view).
+- `applyDate` **mặc định = `fxMidRate.asOf`** khi nạp thành công → không cảnh báo stale mặc định.
+- `applyDate > fxMidRate.asOf` → hiện cảnh báo "Tỷ giá có thể chưa cập nhật cho ngày đã chọn" (BR-TSX-014).
+- Cặp tiền tệ **chỉ có 1 option** (`VND/USD`) — option khác không tồn tại trong UI.
+- Nút [Đặt tỷ giá vào workspace] **luôn disabled** (`canApplyRate = false`) — không có endpoint ghi.
 
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
-| baseCurrencyDropdown | Z-CMD | select | ✓ | M | always |
-| targetCurrencySelector | Z-CMD | multi-select | ✓ | L | always (≥2, ≠ base) |
-| displayModeRadio | Z-CMD | radio | ✓ | S | always |
-| refreshRatesBtn | Z-CMD | button | ✓ | S | LOADED |
-| addCurrencyBtn | Z-CMD | button | ✓ | S | LOADED |
-| convertedMatrix | Z-WORK | table | ✓ | L | LOADED |
-| convertedCell | Z-WORK | table-col | ✓ | S | per cell |
-| rawCell | Z-WORK | table-col | ✓ | S | per cell |
-| percentageCell | Z-WORK | table-col | ✓ | S | per cell |
-| naCell | Z-WORK | table-col | — | S | per cell (null rate) |
-| crossRateBadge | Z-WORK | status | — | S | khi cross-rate |
-| fxRateTable | Z-WORK | table | ✓ | L | LOADED |
-| fxPairCol | Z-WORK | table-col | ✓ | S | per row |
-| fxRateCol | Z-WORK | table-col | ✓ | S | per row |
-| fxBidCol | Z-WORK | table-col | ✓ | S | per row |
-| fxAskCol | Z-WORK | table-col | ✓ | S | per row |
-| fxSpreadCol | Z-WORK | table-col | ✓ | S | per row |
-| fxSourceCol | Z-WORK | table-col | ✓ | S | per row |
-| fxAgeCol | Z-WORK | table-col | ✓ | S | per row |
-| staleWarningBanner | Z-FB | status | — | M | khi có rate stale |
-| lastRefreshLabel | Z-FB | display | — | S | LOADED |
-| loadingState | Z-FB | skeleton | — | XL | LOADING |
-| errorState | Z-FB | feedback | — | S | ERROR |
+| pageTitle | Z-CMD | title | ✓ | S | always |
+| pageSubtitle | Z-CMD | subtitle | ✓ | M | always |
+| backBtn | Z-CMD | [DES] | ✓ | S | always |
+| formSection | Z-WORK | section | ✓ | M | LOADED |
+| fieldAmount | Z-WORK | input | ✓ | M | LOADED |
+| fieldAmountError | Z-WORK | text | — | M | validate lỗi |
+| fieldPair | Z-WORK | select | ✓ | S | LOADED · 1 option |
+| fieldApplyDate | Z-WORK | input(date) | ✓ | M | LOADED |
+| fieldApplyDateError | Z-WORK | text | — | M | validate lỗi |
+| resultSection | Z-WORK | section | ✓ | M | LOADED |
+| resultAmountVnd | Z-WORK | deflist | ✓ | S | LOADED |
+| resultAmountUsd | Z-WORK | deflist | ✓ | S | LOADED |
+| resultRate | Z-WORK | deflist | ✓ | S | LOADED |
+| resultAsOf | Z-WORK | deflist | ✓ | S | LOADED |
+| warnStale | Z-WORK | text | — | M | `applyDate > asOf` |
+| warnOnlyPair | Z-WORK | text | — | M | `!isPairSupported` |
+| referenceSection | Z-WORK | section | ✓ | L | LOADED |
+| referenceTable | Z-WORK | table | ✓ | L | LOADED · 1 dòng |
+| warnNoSeries | Z-WORK | text | — | M | always (GAP-03) |
+| actionHint | Z-ACTION | hint | — | S | LOADED |
+| actionApplyBtn | Z-ACTION | [PRI] | ✓ | S | **luôn disabled** |
+| loadingState | Z-WORK | skeleton | — | XL | LOADING |
+| errorState | Z-WORK | alert | — | L | ERROR |
 
 ### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| baseCurrencyDropdown | change | reload FX rates | loadCurrencyView(viewId, baseCurrency, targetCurrencies, dateRange, metricId) | LOADED | — |
-| targetCurrencySelector | add/remove | apply currency filter | applyCurrencyFilter(viewId, added, removed) | LOADED | CurrencyFilterChanged |
-| displayModeRadio | change | toggle conversion mode | toggleConversion(viewId, newMode) | LOADED | — |
-| refreshRatesBtn | click | refresh FX rates | refreshFXRates(viewId, pairs) | LOADING → LOADED | FXRateRefreshed |
-| addCurrencyBtn | click | add currency | applyCurrencyFilter(viewId, added, []) | LOADED | CurrencyFilterChanged |
-| loadData | tab open | load currency view | loadCurrencyView | INITIAL → LOADING → LOADED | CurrencyViewLoaded |
-| toast → dismiss | timeout | hide toast | — | LOADED | — |
+| mount | mount | `getFxPolicy()` | ALGO-TSX001B-001 | INITIAL → LOADING → LOADED | TSX001B_LOADING |
+| fieldAmount | input | set amount + validate | ALGO-TSX001B-002 | LOADED | TSX001B_ERROR_AMOUNT_* |
+| fieldPair | change | set pair + validate | ALGO-TSX001B-002 | LOADED | TSX001B_WARN_ONLY_PAIR |
+| fieldApplyDate | input | set date + validate | ALGO-TSX001B-002 | LOADED | TSX001B_ERROR_DATE_* · TSX001B_WARN_STALE |
+| backBtn | click | navigate | — | — | — |
+| actionApplyBtn | click | — (disabled) | — | — | — |
+| retry | click | `getFxPolicy()` | ALGO-TSX001B-001 | LOADING → LOADED | TSX001B_RETRY |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Không có endpoint ghi tỷ giá | backend chỉ có `GET /cf/fx-policy` | Nút "Đặt tỷ giá vào workspace" disabled | Hiện hint giải thích lý do |
+| Chỉ 1 cặp `USD/VND` | contract `fxMidRate.pair` cố định | Select chỉ 1 option | Warn "chỉ 1 cặp" |
+| Chỉ 1 tỷ giá tại 1 ngày | không có bảng tỷ giá | `applyDate` chỉ là tham chiếu | Warn "chưa có bảng tỷ giá theo ngày" |
+| `applyDate > asOf` | người dùng chọn ngày sau ngày tỷ giá | Cảnh báo tỷ giá có thể chưa cập nhật | BR-TSX-014 |
+| `fxMidRate.value ≤ 0` | dữ liệu lỗi | `convertedUsd = null` → hiện `—` | Không chia cho 0 |
+
+### 4.7 ALGO Mapping
+
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| formSection · referenceTable | ALGO-TSX001B-001 | Nạp `cf/fx-policy` & dựng bảng tham chiếu |
+| fieldAmount · fieldPair · fieldApplyDate · resultSection | ALGO-TSX001B-002 | Validate form & tính quy đổi VND → USD |
 
 ---
 
 ## §5 Trường & control
 
 | Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|----------|------|:--:|-----------------|
-| `baseCurrencyDropdown` | Tiền tệ gốc | Select | | CurrencyView.baseCurrency (ISO 4217, default VND) |
-| `targetCurrencySelector` | Đơn vị quy đổi | Multi-select | ≥2, ≠ base, max 8 | CurrencyView.targetCurrencies[] |
-| `displayModeRadio` | Chế độ hiển thị | Radio | raw/converted/percentage | CurrencyView.displayMode |
-| `convertedCell` | Giá trị quy đổi | Table cell | | ConvertedValueVO.convertedValue |
-| `rawCell` | Giá trị gốc | Table cell | | ConvertedValueVO.originalValue |
-| `percentageCell` | Phần trăm thay đổi | Table cell | | (converted − original) / original × 100 |
-| `naCell` | N/A | Table cell | | null FX rate → "N/A" |
-| `fxRateTable` | Bảng tỷ giá | Table | | FXRateVO[] |
+|----|----------|------|----|-----------------|
+| F1 | Số tiền VND | number input | ✓ | User nhập · validate > 0 |
+| F2 | Cặp tiền tệ | select | ✓ | `SUPPORTED_PAIRS = ['VND/USD']` · BR-TSX-013 |
+| F3 | Ngày áp dụng | date input | ✓ | Mặc định `fxMidRate.asOf` · validate `YYYY-MM-DD` |
+| F4 | Số tiền VND (kết quả) | deflist | — | Echo `F1` |
+| F5 | Quy đổi được (USD) | deflist | — | `F1 / fxMidRate.value` |
+| F6 | Tỷ giá áp dụng | deflist | — | `fxMidRate.value` |
+| F7 | Ngày của tỷ giá | deflist | — | `fxMidRate.asOf` |
+| F8 | Cặp tiền tệ (bảng) | table cell | — | `fxMidRate.pair` |
+| F9 | Tỷ giá trung tâm | table cell | — | `fxMidRate.value` |
+| F10 | Hiệu lực từ | table cell | — | `fxMidRate.asOf` |
+| F11 | Chất lượng nguồn | table cell | — | `fxMidRate.quality` |
+| F12 | Nguồn | table cell | — | `fxMidRate.source` |
 
----
+> ⚠ **Không** có trường `bid` / `ask` / `spread` / `history` / `rateSeries` — contract không có
+> (GAP-03). Mọi màn hình trước reset hiển thị 5 cặp + bid/ask **bịa** — đã xoá.
 
 ## §6 Hành động
 
-| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
-|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| changeBaseCurrency | Thay đổi tiền tệ gốc | INPUT | Change dropdown | UC-TSX-001b | baseCurrency | BR-TSX-001b-04 (≠ target) | loadCurrencyView → reload FX | LOADED | ERROR | LOADING → LOADED | — |
-| addRemoveTargetCurrency | Thêm/bỏ đơn vị quy đổi | INPUT | Add/remove | UC-TSX-001b | targetCurrencies[] | BR-TSX-001b-03 (≥2), BR-TSX-001b-17 (max 8) | applyCurrencyFilter → CurrencyFilterChanged | LOADED | ERROR | LOADED | — |
-| toggleDisplayMode | Thay đổi chế độ hiển thị | INPUT | Change radio | UC-TSX-001b | displayMode | BR-TSX-001b-05/11/19 | toggleConversion → recompute | LOADED | — | LOADED | — |
-| refreshFXRates | Làm mới tỷ giá | COMMAND | Click button | UC-TSX-001b | pairs[] | BR-TSX-001b-13 (debounce 30s) | refreshFXRates → FXRateRefreshed | LOADING → LOADED | ERROR | — | — |
-| loadData | Tải dữ liệu | — | Tab open | UC-TSX-001b | — | — | loadCurrencyView (mock) | LOADED | ERROR | INITIAL → LOADING → LOADED | — |
+| Mã | Hành động | Loại | Command/Query | Điều kiện | Tác động |
+|----|-----------|------|---------------|-----------|----------|
+| A1 | Nạp chính sách tỷ giá | query | `GET /api/v1/cf/fx-policy` | mount / retry | LOADING → LOADED |
+| A2 | Nhập số tiền | ui + compute | — | LOADED | Tính lại `convertedUsd` |
+| A3 | Đổi cặp tiền tệ | ui + compute | — | LOADED | Validate cặp |
+| A4 | Chọn ngày áp dụng | ui | — | LOADED | Validate ngày + cảnh báo stale |
+| A5 | Quay lại Workspace đa kỳ | navigation | — | always | `router.push('TSX001A')` |
+| A6 | Thử lại | retry | `GET /api/v1/cf/fx-policy` | ERROR | LOADING → LOADED |
+| A7 | Đặt tỷ giá vào workspace | — | **không có endpoint** | **disabled** | Không thực hiện |
 
----
+> A7 **không phải** command giả — nút bị disable **vĩnh viễn** và có hint giải thích lý do
+> (không có endpoint ghi tỷ giá theo ngày). Đây là ngoại lệ đã được ghi nhận trong
+> `TSX_DOMAIN_RESET.md` §8 (GAP-03), không phải "nút không hoạt động".
 
 ## §7 API / dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §4/§5 VOs + CurrencyView AR + §8 TypeScript signatures + ALGO-TSX-001b-001/002/003/004.
-
 ### 7.1 Request DTO
 
-```typescript
-interface CurrencyViewRequest {
-    baseCurrency: string;
-    targetCurrencies: string[];
-    dateRange: { from: string; to: string };
-    metricId: string;
-}
-
-interface ApplyCurrencyFilterRequest {
-    viewId: string;
-    added: string[];
-    removed: string[];
-}
-
-interface RefreshFXRatesRequest {
-    viewId: string;
-    pairs: Array<{ base: string; quote: string }>;
-}
-
-interface ToggleConversionRequest {
-    viewId: string;
-    newMode: 'raw' | 'converted' | 'percentage';
-}
-```
+> Endpoint **không có body** — `GET`.
 
 ### 7.2 Result DTO
 
 ```typescript
-interface CurrencyView {
-    viewId: string;
-    baseCurrency: string;
-    targetCurrencies: string[];
-    fxRateSource: string;
-    displayMode: 'raw' | 'converted' | 'percentage';
-    rateCache: Map<string, FXRateVO>;
-    loadedAt: string;
-    refreshedAt: string;
-    status: 'INITIAL' | 'LOADING' | 'LOADED' | 'CURRENCY_FILTERED' | 'ERROR';
+interface FxMidRate {
+  value: number;          // tỷ giá trung tâm (VND cho 1 USD)
+  pair: string;           // 'USD/VND'
+  sourceClass: string;    // 'A' | 'B' | 'C' | 'D'
+  source: string;         // mô tả nguồn
+  how: string;            // cách lấy
+  asOf: string;           // ngày hiệu lực 'YYYY-MM-DD'
+  quality: string;        // 'official-ref'
 }
 
-interface FXRateVO {
-    pair: { base: string; quote: string; pairCode: string };
-    rate: number;       // 1 base = rate quote
-    bid: number;
-    ask: number;
-    mid: number;
-    effectiveDate: string;
+interface FxPolicy {
+  fxMidRate: FxMidRate;
+  policyBaseline: {
+    sourceClass: string;
     source: string;
-    freshness: 'live' | 'stale' | 'manual';
-    spread: number;
-}
-
-interface ConvertedValueVO {
-    originalValue: number;
-    originalCurrency: string;
-    convertedValue: number;
-    convertedCurrency: string;
-    rate: number;
-    conversionMode: 'mid' | 'bid' | 'ask';
-}
-
-interface CrossRateVO {
-    pair: { base: string; quote: string; pairCode: string };
-    rate: number;
-    source: 'cross';
-    intermediate: string;
-}
-
-interface FreshnessReport {
-    stalePairs: Array<{ base: string; quote: string }>;
-    refreshNeeded: boolean;
+    tradeBandPct: number;
+    unhedgedLimitUsd: number;
+    minHedgeRatioPct: number;
+  };
+  effective: {
+    tradeBandPct: number;
+    unhedgedLimitUsd: number;
+    minHedgeRatioPct: number;
+    override: unknown;
+  };
+  live: {
+    openExposureUsd: number;
+    sourceClass: string;
+    source: string;
+    asOf: string;
+  };
 }
 ```
+
+> `policyBaseline` · `effective` · `live` **không hiển thị** ở màn này — thuộc phạm vi Treasury
+> (chính sách hedge), không phải công cụ quy đổi. Giữ trong DTO để không mất contract.
 
 ### 7.3 Enums
 
-| Enum | Values |
-|------|--------|
-| `DisplayMode` | `raw`, `converted`, `percentage` |
-| `Freshness` | `live`, `stale`, `manual` |
-| `ConversionMode` | `mid`, `bid`, `ask` |
+```typescript
+// fxMidRate.sourceClass : 'A' | 'B' | 'C' | 'D'
+// fxMidRate.quality     : string (ví dụ 'official-ref')
+// SUPPORTED_PAIRS       : ['VND/USD']  — chỉ 1, hard-code theo contract
+```
 
----
+## §8 Empty / Error states
 
-## §8 Empty / Error States
-
-| State | Copy VN |
-|-------|---------|
-| **INITIAL** | Tab mở, chưa có dữ liệu |
-| **LOADING** | "Đang tải tỷ giá..." — fetch FX rates + currency list |
-| **LOADED** | Dữ liệu sẵn sàng, user có thể tương tác |
-| **CURRENCY_FILTERED** | User đã sửa lựa chọn tiền tệ |
-| **ERROR** | Lỗi fetch tỷ giá hoặc trạng thái không hợp lệ |
-| **STALE** | Tỷ giá > 24h → hiển thị cảnh báo (không block) |
-
----
+| State | Điều kiện | Copy (vi) | Hành vi |
+|-------|-----------|-----------|---------|
+| `LOADING` | đang gọi `cf/fx-policy` | "Đang tải tỷ giá…" | skeleton + `role="status"` |
+| `ERROR` | `GET /cf/fx-policy` lỗi | "Không tải được chính sách tỷ giá" + [Thử lại] | `role="alert"`, giữ màn |
+| Số tiền rỗng | `amountVnd === null` | "Nhập số tiền cần quy đổi." | `role="alert"` dưới field, `aria-invalid` |
+| Số tiền ≤ 0 | `amountVnd <= 0` | "Số tiền phải lớn hơn 0." | `role="alert"` dưới field |
+| Ngày rỗng | `applyDate === ''` | "Chọn ngày áp dụng." | `role="alert"` dưới field |
+| Ngày sai định dạng | không khớp `^\d{4}-\d{2}-\d{2}$` | "Ngày áp dụng phải có dạng YYYY-MM-DD." | `role="alert"` dưới field |
+| Tỷ giá stale | `applyDate > fxMidRate.asOf` | "Tỷ giá có thể chưa cập nhật cho ngày đã chọn." | `role="status"` |
+| Cặp không hỗ trợ | `!isPairSupported` | "Hiện backend chỉ công bố 1 cặp USD/VND — các cặp khác chưa được hỗ trợ." | `role="status"` |
+| Không có bảng tỷ giá | luôn (GAP-03) | "Chưa có bảng tỷ giá theo ngày trên backend, nên màn này chỉ dùng 1 tỷ giá tại thời điểm gần nhất." | hint dưới bảng |
+| Không tính được | `fxMidRate.value ≤ 0` hoặc amount lỗi | "—" (`TSX001B_NO_VALUE`) | `dd` hiện `—`, **không** phải `0` |
 
 ## §9 State Machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> INITIAL
-    INITIAL --> LOADING: tab open / loadData()
-    LOADING --> LOADED: FX rates + currency list nhận OK
-    LOADING --> ERROR: FX rate fetch failed
-    LOADED --> CURRENCY_FILTERED: user modify currency selection
-    CURRENCY_FILTERED --> LOADED: re-apply filter
-    LOADED --> ERROR: invalid state
-    ERROR --> LOADING: click [Thử lại] / loadData lại
+```
+INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (nhập/đổi cặp/đổi ngày)
+   │                  │                │
+   │                  └──error──▶ ERROR ◀──retry──┘
+   └──────────────────────────────────────────────┘
 ```
 
-**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
-- `INITIAL`: Tab opened, no data loaded.
-- `LOADING`: Fetching FX rates and currency list.
-- `LOADED`: Data ready, user can interact.
-- `CURRENCY_FILTERED`: User modified currency selection.
-- `ERROR`: FX rate fetch failed or invalid state.
+**Transition table:**
 
----
+| From | Event / trigger | To | Ghi chú |
+|------|-----------------|----|---------|
+| `INITIAL` | `onMounted` → gọi `GET /api/v1/cf/fx-policy` | `LOADING` | transition `INITIAL → LOADING` |
+| `LOADING` | API trả thành công | `LOADED` | transition `LOADING → LOADED` |
+| `LOADING` | API lỗi | `ERROR` | transition `LOADING → ERROR` |
+| `LOADED` | người dùng nhập / đổi cặp / đổi ngày | `LOADED` | transition `LOADED → LOADED` (tính lại tại chỗ) |
+| `ERROR` | bấm [Thử lại] | `LOADING` | transition `ERROR → LOADING` |
+
+| State | Mô tả |
+|-------|-------|
+| INITIAL | Màn vừa mở, chưa gọi API |
+| LOADING | Đang gọi `cf/fx-policy` |
+| LOADED | Form + kết quả + bảng tham chiếu hiển thị |
+| ERROR | Lỗi nạp — hiện panel lỗi + [Thử lại] |
+
+> Màn **read-only về domain** — không ghi tỷ giá (không có endpoint). Chỉ có state UI form.
+> Không có `DIRTY / SAVING / SAVED`.
 
 ## §10 §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+| UI element | DTO field | Domain concept | ALGO | Use Case |
+|------------|-----------|----------------|------|----------|
+| fieldAmount | — (user input) | ConversionRequest | ALGO-TSX001B-002 | UC-TSX-002-002 |
+| fieldPair | `fxMidRate.pair` | CurrencyPair | ALGO-TSX001B-002 | UC-TSX-002-002 |
+| fieldApplyDate | `fxMidRate.asOf` | RateDate | ALGO-TSX001B-002 | UC-TSX-002-002 |
+| resultAmountVnd | `amountVnd` | ConversionRequest | ALGO-TSX001B-002 | UC-TSX-002-002 |
+| resultAmountUsd | `fxMidRate.value` | ConversionResult | ALGO-TSX001B-002 | UC-TSX-002-002 |
+| resultRate | `fxMidRate.value` | FxMidRateVO | ALGO-TSX001B-001 | UC-TSX-002-001 |
+| resultAsOf | `fxMidRate.asOf` | FxMidRateVO | ALGO-TSX001B-001 | UC-TSX-002-001 |
+| referenceTable | `fxMidRate.*` | FxReferenceRow | ALGO-TSX001B-001 | UC-TSX-002-001 |
+| warnStale | `fxMidRate.asOf` | RateStaleness | ALGO-TSX001B-002 | UC-TSX-002-002 |
+| actionApplyBtn | — | — (không có endpoint) | — | — |
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 23 items, PASS ≥10).
-
-**§10 items traced (từ UI thực tế của TSX-001b):**
-
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|---|-------------|------|----------------|-----------|------|----------|----------|
-| 1 | baseCurrencyDropdown | SELECT | Tiền tệ gốc | CurrencyView.baseCurrency | loadCurrencyView | UC-TSX-001b | LOADED |
-| 2 | targetCurrencySelector | MULTI | Đơn vị quy đổi | CurrencyView.targetCurrencies | applyCurrencyFilter | UC-TSX-001b | LOADED |
-| 3 | displayModeRadio | RADIO | Chế độ hiển thị | CurrencyView.displayMode | toggleConversion | UC-TSX-001b | LOADED |
-| 4 | refreshRatesBtn | COMMAND | Làm mới tỷ giá | — | refreshFXRates | UC-TSX-001b | LOADED |
-| 5 | addCurrencyBtn | COMMAND | Thêm tiền tệ | — | applyCurrencyFilter | UC-TSX-001b | LOADED |
-| 6 | convertedMatrix | TABLE | Bảng quy đổi KPI × kỳ | ConvertedValueVO[] | loadCurrencyView | UC-TSX-001b | LOADED |
-| 7 | convertedCell | TABLE-COL | Giá trị quy đổi | ConvertedValueVO.convertedValue | loadCurrencyView | UC-TSX-001b | LOADED |
-| 8 | rawCell | TABLE-COL | Giá trị gốc | ConvertedValueVO.originalValue | loadCurrencyView | UC-TSX-001b | LOADED |
-| 9 | percentageCell | TABLE-COL | Phần trăm thay đổi | — | loadCurrencyView | UC-TSX-001b | LOADED |
-| 10 | naCell | TABLE-COL | N/A (null rate) | — | loadCurrencyView | UC-TSX-001b | LOADED |
-| 11 | crossRateBadge | STATUS | Tỷ giá chéo | CrossRate | calculateCrossRate | UC-TSX-001b | LOADED |
-| 12 | fxRateTable | TABLE | Bảng tỷ giá | FXRateVO[] | loadCurrencyView | UC-TSX-001b | LOADED |
-| 13 | fxPairCol | TABLE-COL | Mã cặp | CurrencyPairVO.pairCode | loadCurrencyView | UC-TSX-001b | LOADED |
-| 14 | fxRateCol | TABLE-COL | Tỷ giá | FXRateVO.rate | loadCurrencyView | UC-TSX-001b | LOADED |
-| 15 | fxBidCol | TABLE-COL | Giá mua | FXRateVO.bid | loadCurrencyView | UC-TSX-001b | LOADED |
-| 16 | fxAskCol | TABLE-COL | Giá bán | FXRateVO.ask | loadCurrencyView | UC-TSX-001b | LOADED |
-| 17 | fxSpreadCol | TABLE-COL | Chênh lệch | FXRateVO.spread | loadCurrencyView | UC-TSX-001b | LOADED |
-| 18 | fxSourceCol | TABLE-COL | Nguồn | FXRateVO.source | loadCurrencyView | UC-TSX-001b | LOADED |
-| 19 | fxAgeCol | TABLE-COL | Độ tuổi | FXRateVO.effectiveDate | loadCurrencyView | UC-TSX-001b | LOADED |
-| 20 | staleWarningBanner | STATUS | Cảnh báo stale | FreshnessReport.stalePairs | refreshFXRates | UC-TSX-001b | LOADED |
-| 21 | lastRefreshLabel | DISPLAY | Cập nhật lần cuối | CurrencyView.refreshedAt | loadCurrencyView | UC-TSX-001b | LOADED |
-| 22 | loadingState | FEEDBACK | Loading | — | loadCurrencyView | UC-TSX-001b | LOADING |
-| 23 | errorState | FEEDBACK | Lỗi | — | loadCurrencyView | UC-TSX-001b | ERROR |
-
-**Total: 23 items. Status: PASS (≥10).**
-
----
+> Chi tiết: `domain/design.md` §6.1 (24 screen items).
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|-----------|--------|----------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 23 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-TSX-001b |
-| 4 | §4 SDL Pattern Decision (PATTERN-004 tab sub-variant + FB-12) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK / Z-FB) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
-| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 5 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix TSX001B_ | PASS | §13: 26 keys vi/en parity |
-| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
-| 14 | §11 checklist itself present | PASS | This section |
+| # | Checklist Item | Status | Evidence |
+|---|----------------|--------|----------|
+| 1 | §1 Mục đích | PASS | §1 |
+| 2 | §2 User story | PASS | §2 |
+| 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 — hierarchy + context + deep-link |
+| 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
+| 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F12) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A7; A7 disabled có lý do) |
+| 7 | §7 API/DTO đúng contract | PASS | §7 (`GET /api/v1/cf/fx-policy`) |
+| 8 | §8 Empty/Error states | PASS | §8 |
+| 9 | §9 State machine | PASS | §9 (4 states) |
+| 10 | §10 §36A Domain Traceability | PASS | §10 |
+| 11 | §11 Checklist | PASS | This section |
+| 12 | §12 Damodaran BC Mapping | PASS | §12 |
+| 13 | §13 I18N keys (JSON) | PASS | §13 — prefix `TSX001B_` |
+| 14 | §14 Liên kết (parent/cross-link/context) | PASS | §14 |
+| 15 | Không có nút giả / tab giả | PASS | §6 — nút "đặt tỷ giá" disabled vì không có endpoint (đã ghi nhận GAP-03) |
+| 16 | TNCN / portfolio metrics | N/A | TSX không xử lý TNCN / danh mục chứng khoán |
 
----
+**Checklist Result: 15 PASS / 1 N/A / 0 FAIL**
 
 ## §12 §36D — Damodaran BC Mapping
 
-TSX-001b thuộc Bounded Context **TSX (Time Series) — Subdomain Multi-Currency**, mapping **BC-1 (Data Sources)** — FX rate provider data feed.
-
-| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
-|----|----------------|------------------|------------------|-------------|---------|
-| BC-1 (Data Sources) | FX rate provider data | — | domain/design.md §3, §6.1 | fxRateTable (#12), fxRateCol (#14) | Market data source cho conversion (live/cache) |
-| BC-1 (Data Sources) | Rate provenance | — | domain/design.md §3 | fxSourceCol (#18), fxPairCol (#13) | Nguồn "vietcombank" / "manual" / "cross" |
-| BC-1 (Data Sources) | Cross-rate triangulation | — | domain/design.md §6, ALGO-TSX-001b-002 | crossRateBadge (#11) | VND/JPY via VND/USD × USD/JPY |
-| Internal policy | Stale rate > 24h | BR-TSX-001b-01 | domain/design.md §6 | staleWarningBanner (#20), fxAgeCol (#19) | Banner không block view |
-| Internal policy | ≥ 2 currencies, base ≠ target | BR-TSX-001b-03/04 | domain/design.md §6 | baseCurrencyDropdown (#1), targetCurrencySelector (#2) | Validation bắt buộc |
-| Internal policy | Debounce FX refresh | BR-TSX-001b-13 | domain/design.md §6 | refreshRatesBtn (#4) | Max 1 request/30s |
-
-**Status: PASS** — BC-1 (Data Sources) mapping hợp lệ, không invent.
-
----
+| BC | Vai trò với màn | Bằng chứng |
+|----|------------------|------------|
+| BC-12 (Risk Management) | Tỷ giá là biến số rủi ro đầu tiên — màn cho biết tỷ giá đang dùng và ngày hiệu lực | `cf-fx-policy.json` (`fxMidRate.asOf`, `quality: 'official-ref'`) |
+| BC-7 (Cost of Capital) | Tỷ giá là đầu vào để so sánh ROIC (VND) với WACC (VND) — cùng thang đo | `TSX_DOMAIN_RESET.md` §5 (BR-TSX-013) |
 
 ## §13 I18N keys
 
-> **Namespace:** Sibling group `TSX/001` (variants a, b, c) → prefix theo hard rule `{MODULE}{NNN}{VARIANT}_` = `TSX001B_` cho variant b. Validator extract variant từ path `TSX/001/b/SPEC.md`.
->
-> **Parity:** vi/en = 26/26, không key trùng. Nguồn: domain §6.3 (`tsx_001b_*` scheme) + SPEC §5 fields + §8 error messages.
+> Nguồn chuẩn: `.claude/screens/TSX/001/b/i18n/vi.json` + `en.json` — **sinh từ**
+> `src/views/tsx/001/b/tsx001b.vm.ts` (`export const i18n`), khớp 1–1 vi/en.
+> Namespace: `TSX001B_*`.
 
 ```json
 {
-  "TSX001B_TITLE": "TSX-001/b — Đa tiền tệ",
-  "TSX001B_LOADING": "Đang tải tỷ giá...",
-  "TSX001B_ERROR": "Đã xảy ra lỗi",
-  "TSX001B_BASE_CURRENCY": "Tiền tệ gốc",
-  "TSX001B_TARGET_CURRENCIES": "Đơn vị quy đổi",
-  "TSX001B_DISPLAY_MODE": "Chế độ hiển thị",
-  "TSX001B_MODE_RAW": "Giá trị gốc",
-  "TSX001B_MODE_CONVERTED": "Giá trị quy đổi",
-  "TSX001B_MODE_PERCENTAGE": "Phần trăm thay đổi",
-  "TSX001B_FX_RATE": "Tỷ giá",
-  "TSX001B_LAST_REFRESH": "Cập nhật lần cuối",
-  "TSX001B_REFRESH_RATES": "Làm mới tỷ giá",
-  "TSX001B_STALE_WARNING": "Tỷ giá có thể chưa cập nhật",
-  "TSX001B_NA": "N/A",
-  "TSX001B_ADD_CURRENCY": "Thêm tiền tệ",
-  "TSX001B_REMOVE_CURRENCY": "Xóa tiền tệ",
-  "TSX001B_RATE_SOURCE": "Nguồn tỷ giá",
-  "TSX001B_BID": "Giá mua",
-  "TSX001B_ASK": "Giá bán",
-  "TSX001B_SPREAD": "Chênh lệch",
-  "TSX001B_CROSS_RATE": "Tỷ giá chéo",
-  "TSX001B_MIN_CURRENCIES": "Cần chọn tối thiểu 2 loại tiền tệ",
-  "TSX001B_NO_DATA": "Không có dữ liệu tỷ giá",
-  "TSX001B_RETRY": "Thử lại"
+  "TSX001B_TITLE": "Quy đổi đa tiền tệ",
+  "TSX001B_SUBTITLE": "Quy đổi VND sang USD theo tỷ giá trung tâm do NHNN công bố",
+  "TSX001B_BACK": "Quay lại Workspace đa kỳ",
+  "TSX001B_LOADING": "Đang tải tỷ giá…",
+  "TSX001B_ERROR": "Không tải được chính sách tỷ giá",
+  "TSX001B_RETRY": "Thử lại",
+  "TSX001B_SECTION_FORM": "Thông tin quy đổi",
+  "TSX001B_SECTION_RESULT": "Kết quả quy đổi",
+  "TSX001B_SECTION_REFERENCE": "Tỷ giá tham chiếu",
+  "TSX001B_FIELD_AMOUNT": "Số tiền VND",
+  "TSX001B_FIELD_PAIR": "Cặp tiền tệ",
+  "TSX001B_FIELD_APPLY_DATE": "Ngày áp dụng",
+  "TSX001B_RESULT_AMOUNT_VND": "Số tiền VND",
+  "TSX001B_RESULT_AMOUNT_USD": "Quy đổi được (USD)",
+  "TSX001B_RESULT_RATE": "Tỷ giá áp dụng",
+  "TSX001B_RESULT_ASOF": "Ngày của tỷ giá",
+  "TSX001B_TABLE_PAIR": "Cặp tiền tệ",
+  "TSX001B_TABLE_MID": "Tỷ giá trung tâm",
+  "TSX001B_TABLE_ASOF": "Hiệu lực từ",
+  "TSX001B_TABLE_QUALITY": "Chất lượng nguồn",
+  "TSX001B_TABLE_SOURCE": "Nguồn",
+  "TSX001B_WARN_STALE": "Tỷ giá có thể chưa cập nhật cho ngày đã chọn.",
+  "TSX001B_WARN_ONLY_PAIR": "Hiện backend chỉ công bố 1 cặp USD/VND — các cặp khác chưa được hỗ trợ.",
+  "TSX001B_WARN_NO_SERIES": "Chưa có bảng tỷ giá theo ngày trên backend, nên màn này chỉ dùng 1 tỷ giá tại thời điểm gần nhất.",
+  "TSX001B_ACTION_APPLY": "Đặt tỷ giá vào workspace",
+  "TSX001B_ACTION_DISABLED": "Chưa hỗ trợ đặt tỷ giá — backend chưa có endpoint ghi tỷ giá theo ngày.",
+  "TSX001B_ERROR_AMOUNT_REQUIRED": "Nhập số tiền cần quy đổi.",
+  "TSX001B_ERROR_AMOUNT_POSITIVE": "Số tiền phải lớn hơn 0.",
+  "TSX001B_ERROR_DATE_REQUIRED": "Chọn ngày áp dụng.",
+  "TSX001B_ERROR_DATE_FORMAT": "Ngày áp dụng phải có dạng YYYY-MM-DD.",
+  "TSX001B_NO_VALUE": "—",
+  "TSX001B_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
 }
 ```
 
-**§13 total: 26 keys. Format: `TSX001B_N`. vi/en parity: OK (26/26). Status: PASS.**
-
----
-
 ## §14 Liên kết
 
-- **Parent tab**: [TSX-001/a](../a/SPEC.md) — Workspace Đa kỳ (cung cấp time series metric data, date range, selected metric context; BR-TSX-001b-20 historical FX per parent date range)
-- **Siblings**: [TSX-001/a](../a/SPEC.md) — Workspace Đa kỳ · [TSX-001/c](../c/SPEC.md) — Workspace Export Tab
-- **Domain**: [./domain/design.md](./domain/design.md) — TSX BC, Multi-Currency subdomain, §6.1 Screen Item Traceability (23 items), UC-TSX-001b, ALGO-TSX-001b-001..004
-- **Entity**: — (no entity/ folder; CurrencyView AR + FXRateVO defined in domain §4/§5, pending step-5 entity extraction)
-- **API**: loadCurrencyView / applyCurrencyFilter / refreshFXRates / toggleConversion / calculateCrossRate (domain §8 signatures; pending domain/service/ backfill)
-- **Downstream**: ANL-001 (Portfolio Analytics), HOM-001 (CFO Dashboard) — both consume converted currency values (domain §6.2)
+### 14.1 Liên kết
 
-### 14.1 Context Contracts
+| Màn | Loại quan hệ | Nội dung | Cơ chế |
+|-----|--------------|-----------|--------|
+| TSX-001a | **parent (hierarchy)** | Workspace đa kỳ — nút [Quy đổi đa tiền tệ] | `parentScreen: 'TSX001A'` |
+| TSX-002a | **cross-link** | Ma trận chỉ tiêu dùng cùng dải kỳ | `router.push('TSX002A', {from,to})` |
+| CF / Treasury | **producer** | `fx-policy` (tỷ giá + chính sách hedge) | `GET /api/v1/cf/fx-policy` |
 
-| Target Screen | Link Type | Context Contract |
-|---------------|-----------|------------------|
-| TSX-001/a | Parent tab | Cung cấp time series metric data, date range, selected metric context |
-| ANL-001 / HOM-001 | Downstream consumer | Tiêu dùng các giá trị đã quy đổi |
+### 14.2 Context Contracts
 
-### 14.2 Acceptance Criteria
+| Screen | inherits | requiredParams | restoreOnBack | Bằng chứng |
+|--------|----------|----------------|---------------|-----------|
+| TSX001A | `[]` | `[]` | `[]` | Entry point — không có cha |
+| TSX001B | `[]` | `[]` | `['tsxRange']` | `TSX_DOMAIN_RESET.md` §6 |
+| TSX001C | `[]` | `[]` | `['tsxRange','tsxMetrics']` | `TSX_DOMAIN_RESET.md` §6 |
+| TSX002A | `[]` | `[]` | `[]` | `TSX_DOMAIN_RESET.md` §6 |
+| TSX003A | `[]` | `[]` | `['tsxRange']` | `TSX_DOMAIN_RESET.md` §6 |
 
-#### AC-1: Load multi-currency view
+### 14.3 Acceptance Criteria
 
-```
-Given: User open TSX-001/b tab from TSX-001/a
-When:  loadCurrencyView succeed
-Then:  Bảng quy đổi hiển thị KPI × kỳ; bảng tỷ giá FX hiển thị cặp/rate/bid/ask/spread/nguồn/độ tuổi
-And:   screenState = LOADED
-```
+#### AC-1: Quy đổi đúng 1 tỷ giá
 
-#### AC-2: Change base currency
+- **Given** `fxMidRate.value = 25420`, người dùng nhập `1,000,000,000` VND
+- **Then** kết quả hiện `39,338.44` USD, tỷ giá `25.420`, ngày `2026-07-15`.
 
-```
-Given: User đổi tiền tệ gốc VND → USD
-When:  Change baseCurrencyDropdown
-Then:  Reload FX rates cho cặp mới; bảng quy đổi recompute theo base mới
-And:   screenState LOADING → LOADED
-```
+#### AC-2: Không có dữ liệu bịa
 
-#### AC-3: Stale rate warning
+- **Given** mở màn
+- **Then** bảng tham chiếu có **đúng 1 dòng** (`USD/VND`), **không** có cột bid/ask/spread,
+  **không** có cặp tiền tệ khác.
 
-```
-Given: FX rate > 24h old (BR-TSX-001b-01)
-When:  Load TSX-001/b
-Then:  Hiển thị staleWarningBanner "Tỷ giá có thể chưa cập nhật" (không block view)
-```
+#### AC-3: Nút "Đặt tỷ giá" luôn disabled
+
+- **Given** LOADED
+- **Then** nút [Đặt tỷ giá vào workspace] disabled, kèm hint "Chưa hỗ trợ đặt tỷ giá — backend chưa có
+  endpoint ghi tỷ giá theo ngày."
+
+#### AC-4: Cảnh báo tỷ giá stale
+
+- **Given** chọn ngày `2026-08-01` (sau `asOf = 2026-07-15`)
+- **Then** hiện cảnh báo "Tỷ giá có thể chưa cập nhật cho ngày đã chọn."
+
+#### AC-5: Validate số tiền
+
+- **Given** nhập `0` hoặc bỏ trống
+- **Then** hiện lỗi tương ứng dưới field, `aria-invalid="true"`, `role="alert"`.
+
+#### AC-6: Quay lại giữ dải kỳ
+
+- **Given** mở từ TSX-001a với `?from=2025-Q1&to=2025-Q4`
+- **When** bấm [Quay lại Workspace đa kỳ]
+- **Then** TSX-001a khôi phục dải `2025-Q1 → 2025-Q4`.

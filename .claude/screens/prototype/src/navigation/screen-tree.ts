@@ -61,6 +61,84 @@ export const CONTEXT_CONTRACT_REGISTRY: Record<string, ContextContract> = {
         requiredParams: [],
         restoreOnBack: [],
     },
+
+    /**
+     * Nhóm SYS — child của SYS-101.
+     * Bằng chứng: `.claude/screens/SYS/SCREEN_SYSTEM_DESIGN.md` §3.2 (R-NAV-04/05) +
+     * `.claude/screens/SYS/SYS_DOMAIN_RESET.md` §7 (CC-SYS-*).
+     * Mọi child là **singleton toàn cục** → `requiredParams = []`, `inherits = []`.
+     * `restoreOnBack` giữ trạng thái form DN chưa lưu khi quay lại SYS-101.
+     */
+    SYS102A: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: ['enterpriseFormDirty'],
+    },
+    SYS103A: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: ['enterpriseFormDirty'],
+    },
+    SYS105A: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: ['enterpriseFormDirty'],
+    },
+    SYS106A: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: ['enterpriseFormDirty'],
+    },
+
+    /**
+     * Nhóm TSX — "Phân tích đa kỳ" (Time Series Analytics).
+     * Bằng chứng: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §6 (context contract) +
+     * `.claude/screens/TSX/TSX_SCREEN_SYSTEM_DESIGN.md` §2.2 (chia sẻ bộ lọc).
+     *
+     * Mọi màn TSX là **deep-link tự đủ** → `requiredParams = []`, `inherits = []`.
+     * Bộ lọc `tsxRange` / `tsxMetrics` truyền qua **query param** (`?from=&to=&metrics=`),
+     * nên `restoreOnBack` chỉ ghi nhớ bộ lọc khi quay lại màn cha — không tự động ghi.
+     */
+    TSX001A: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: [],
+    },
+    TSX001B: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: ['tsxRange'],
+    },
+    TSX001C: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: ['tsxRange', 'tsxMetrics'],
+    },
+    TSX002A: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: [],
+    },
+    TSX002B: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: ['tsxRange'],
+    },
+    TSX003A: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: ['tsxRange'],
+    },
+    TSX101A: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: [],
+    },
+    TSX102A: {
+        inherits: [],
+        requiredParams: [],
+        restoreOnBack: [],
+    },
 }
 
 /**

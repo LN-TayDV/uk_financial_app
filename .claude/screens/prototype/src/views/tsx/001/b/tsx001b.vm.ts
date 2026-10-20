@@ -1,387 +1,254 @@
+import {currentLang} from '@/composables/useLanguage'
+
 /**
- * TSX-001.b — Workspace Multi-Currency Tab
- * ViewModel — Logic & State
+ * TSX001B ViewModel — Quy đổi đa tiền tệ (Multi-currency conversion)
  *
- * SPEC:   .claude/screens/TSX/001/b/SPEC.md
- * DOMAIN: .claude/screens/TSX/001/b/domain/design.md
- *   - Bounded Context: TSX (Time Series) — Subdomain Multi-Currency
- *   - BC-1: FX rate provider data (Damodaran)
- *   - Use cases: loadCurrencyView · applyCurrencyFilter · refreshFXRates · toggleConversion · calculateCrossRate
- *   - ALGO: ALGO-TSX-001b-001 (load) · ALGO-TSX-001b-002 (cross-rate) · ALGO-TSX-001b-003 (display mode) · ALGO-TSX-001b-004 (freshness)
- * ENTITY: CurrencyView AR (FXRateVO/CurrencyPairVO/ConvertedValueVO) — domain §4/§5
+ * Capability: T6 — tỷ giá & quy đổi.
+ * Contract:   `GET /api/v1/cf/fx-policy` → `uk.core/fixtures/api_registry/cf-fx-policy.json`
+ *             (`fxMidRate` — 1 cặp USD/VND, `asOf`, `quality`; `policyBaseline`; `live`)
+ * Parent:     TSX-001a (màn con — có nút quay lại).
  *
- * Pattern: Tab sub-variant of PATTERN-004 (table/chart layout) — converted matrix + FX rate table
- * Zone: Z-CMD + Z-WORK + Z-FB
- * State: INITIAL → LOADING → LOADED → REFRESHING → STALE → ERROR
+ * ⚠ DOMAIN_GAP-TSX-03 — backend **chỉ có 1 cặp** `USD/VND` và **1 tỷ giá mid** tại 1 ngày.
+ *   Không có bảng tỷ giá, không có cặp khác, không có lịch sử.
+ *   → Màn này CHỈ hỗ trợ quy đổi VND → USD theo `fxMidRate` (BR-TSX-013).
+ *   → Trước reset màn này **bịa** 5 cặp + bid/ask/spread bằng `Math.random()` — đã xoá hoàn toàn.
+ *
+ * Bằng chứng: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T6), §5 (BR-TSX-013, 014), §8 (GAP-03)
+ * Thiết kế:   `.claude/screens/TSX/TSX_SCREEN_SYSTEM_DESIGN.md` §7.2
  */
 
 import {computed, ref} from 'vue'
-import {currentLang} from '@/composables/useLanguage'
+import {getFxPolicy, isTsxApiMock} from '@/services/tsxApi'
+import type {FxPolicy} from '@/services/tsxFixtures'
 
-// ============================================================
-// LAYER 1: I18N — vi.json keys (16 keys, pattern TSX001B_{N})
-// ============================================================
+// ============ Types ============
+
+export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'ERROR'
+
+export interface FieldError {
+    field: string
+    message: string
+}
+
+export interface FxReferenceRow {
+    pair: string
+    mid: number
+    asOf: string
+    quality: string
+    source: string
+}
+
+// ============ i18n ============
+
 export const i18n = {
     vi: {
-        'TSX001B_1': 'Đa tiền tệ',
-        'TSX001B_2': 'Tiền tệ gốc',
-        'TSX001B_3': 'Đơn vị quy đổi',
-        'TSX001B_4': 'Chế độ hiển thị',
-        'TSX001B_5': 'Giá trị gốc',
-        'TSX001B_6': 'Quy đổi',
-        'TSX001B_7': 'Phần trăm thay đổi',
-        'TSX001B_8': 'Làm mới tỷ giá',
-        'TSX001B_9': 'Bảng tỷ giá',
-        'TSX001B_10': 'Cặp',
-        'TSX001B_11': 'Tỷ giá',
-        'TSX001B_12': 'Nguồn',
-        'TSX001B_13': 'Độ tuổi',
-        'TSX001B_14': 'Cảnh báo: tỷ giá có thể chưa cập nhật',
-        'TSX001B_15': 'Không có dữ liệu tỷ giá',
-        'TSX001B_16': 'Đang tải tỷ giá...'
+        TSX001B_TITLE: 'Quy đổi đa tiền tệ',
+        TSX001B_SUBTITLE: 'Quy đổi VND sang USD theo tỷ giá trung tâm do NHNN công bố',
+        TSX001B_BACK: 'Quay lại Workspace đa kỳ',
+        TSX001B_LOADING: 'Đang tải tỷ giá…',
+        TSX001B_ERROR: 'Không tải được chính sách tỷ giá',
+        TSX001B_RETRY: 'Thử lại',
+        TSX001B_SECTION_FORM: 'Thông tin quy đổi',
+        TSX001B_SECTION_RESULT: 'Kết quả quy đổi',
+        TSX001B_SECTION_REFERENCE: 'Tỷ giá tham chiếu',
+        TSX001B_FIELD_AMOUNT: 'Số tiền VND',
+        TSX001B_FIELD_PAIR: 'Cặp tiền tệ',
+        TSX001B_FIELD_APPLY_DATE: 'Ngày áp dụng',
+        TSX001B_RESULT_AMOUNT_VND: 'Số tiền VND',
+        TSX001B_RESULT_AMOUNT_USD: 'Quy đổi được (USD)',
+        TSX001B_RESULT_RATE: 'Tỷ giá áp dụng',
+        TSX001B_RESULT_ASOF: 'Ngày của tỷ giá',
+        TSX001B_TABLE_PAIR: 'Cặp tiền tệ',
+        TSX001B_TABLE_MID: 'Tỷ giá trung tâm',
+        TSX001B_TABLE_ASOF: 'Hiệu lực từ',
+        TSX001B_TABLE_QUALITY: 'Chất lượng nguồn',
+        TSX001B_TABLE_SOURCE: 'Nguồn',
+        TSX001B_WARN_STALE: 'Tỷ giá có thể chưa cập nhật cho ngày đã chọn.',
+        TSX001B_WARN_ONLY_PAIR: 'Hiện backend chỉ công bố 1 cặp USD/VND — các cặp khác chưa được hỗ trợ.',
+        TSX001B_WARN_NO_SERIES: 'Chưa có bảng tỷ giá theo ngày trên backend, nên màn này chỉ dùng 1 tỷ giá tại thời điểm gần nhất.',
+        TSX001B_ACTION_APPLY: 'Đặt tỷ giá vào workspace',
+        TSX001B_ACTION_DISABLED: 'Chưa hỗ trợ đặt tỷ giá — backend chưa có endpoint ghi tỷ giá theo ngày.',
+        TSX001B_ERROR_AMOUNT_REQUIRED: 'Nhập số tiền cần quy đổi.',
+        TSX001B_ERROR_AMOUNT_POSITIVE: 'Số tiền phải lớn hơn 0.',
+        TSX001B_ERROR_DATE_REQUIRED: 'Chọn ngày áp dụng.',
+        TSX001B_ERROR_DATE_FORMAT: 'Ngày áp dụng phải có dạng YYYY-MM-DD.',
+        TSX001B_NO_VALUE: '—',
+        TSX001B_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
     },
     en: {
-        'TSX001B_1': 'Multi-Currency',
-        'TSX001B_2': 'Base Currency',
-        'TSX001B_3': 'Target Currencies',
-        'TSX001B_4': 'Display Mode',
-        'TSX001B_5': 'Original Value',
-        'TSX001B_6': 'Converted',
-        'TSX001B_7': '% Change',
-        'TSX001B_8': 'Refresh FX Rates',
-        'TSX001B_9': 'FX Rate Table',
-        'TSX001B_10': 'Pair',
-        'TSX001B_11': 'Rate',
-        'TSX001B_12': 'Source',
-        'TSX001B_13': 'Age',
-        'TSX001B_14': 'FX rates may be stale',
-        'TSX001B_15': 'No FX rate data',
-        'TSX001B_16': 'Loading FX rates...'
-    }
+        TSX001B_TITLE: 'Multi-currency conversion',
+        TSX001B_SUBTITLE: 'Convert VND to USD using the central rate published by the SBV',
+        TSX001B_BACK: 'Back to multi-period workspace',
+        TSX001B_LOADING: 'Loading FX policy…',
+        TSX001B_ERROR: 'Could not load the FX policy',
+        TSX001B_RETRY: 'Retry',
+        TSX001B_SECTION_FORM: 'Conversion details',
+        TSX001B_SECTION_RESULT: 'Conversion result',
+        TSX001B_SECTION_REFERENCE: 'Reference rate',
+        TSX001B_FIELD_AMOUNT: 'Amount in VND',
+        TSX001B_FIELD_PAIR: 'Currency pair',
+        TSX001B_FIELD_APPLY_DATE: 'Effective date',
+        TSX001B_RESULT_AMOUNT_VND: 'Amount in VND',
+        TSX001B_RESULT_AMOUNT_USD: 'Converted amount (USD)',
+        TSX001B_RESULT_RATE: 'Applied rate',
+        TSX001B_RESULT_ASOF: 'Rate date',
+        TSX001B_TABLE_PAIR: 'Currency pair',
+        TSX001B_TABLE_MID: 'Mid rate',
+        TSX001B_TABLE_ASOF: 'Effective from',
+        TSX001B_TABLE_QUALITY: 'Source quality',
+        TSX001B_TABLE_SOURCE: 'Source',
+        TSX001B_WARN_STALE: 'The rate may not be up to date for the selected date.',
+        TSX001B_WARN_ONLY_PAIR: 'The backend publishes only the USD/VND pair — other pairs are not supported yet.',
+        TSX001B_WARN_NO_SERIES: 'The backend has no dated FX series, so this screen uses a single most recent rate.',
+        TSX001B_ACTION_APPLY: 'Apply rate to workspace',
+        TSX001B_ACTION_DISABLED: 'Applying a rate is not supported — the backend has no endpoint to write dated rates.',
+        TSX001B_ERROR_AMOUNT_REQUIRED: 'Enter the amount to convert.',
+        TSX001B_ERROR_AMOUNT_POSITIVE: 'The amount must be greater than 0.',
+        TSX001B_ERROR_DATE_REQUIRED: 'Pick an effective date.',
+        TSX001B_ERROR_DATE_FORMAT: 'The effective date must use the YYYY-MM-DD format.',
+        TSX001B_NO_VALUE: '—',
+        TSX001B_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
+    },
+} as const
+
+export type I18nKey = keyof typeof i18n.vi
+
+export function t(key: I18nKey): string {
+    return (i18n[currentLang.value as keyof typeof i18n] as Record<string, string>)[key] || key
 }
 
-export function t(key: string): string {
-    const langData = i18n[currentLang.value]
-    return langData?.[key as keyof typeof langData] || key
-}
+// ============ State ============
 
-export function setLang(_lang: 'vi' | 'en') {
-}
+export const screenState = ref<ScreenState>('INITIAL')
+export const loadError = ref<string | null>(null)
+export const policy = ref<FxPolicy | null>(null)
 
-// ============================================================
-// LAYER 2: DOMAIN TYPES — per domain §4/§5
-// ============================================================
+export const amountVnd = ref<number | null>(null)
+export const targetPair = ref('VND/USD')
+export const applyDate = ref('')
+export const fieldErrors = ref<FieldError[]>([])
 
-export type ScreenState = 'INITIAL' | 'LOADING' | 'LOADED' | 'REFRESHING' | 'STALE' | 'ERROR'
-export type DisplayMode = 'raw' | 'converted' | 'percentage'
-export type CurrencyCode = 'VND' | 'USD' | 'EUR' | 'JPY' | 'GBP' | 'CNY' | 'SGD' | 'AUD' | 'CHF'
+/** Cặp tiền tệ backend thực sự công bố. */
+export const SUPPORTED_PAIRS = ['VND/USD'] as const
 
-/** FXRateVO — per domain §4 */
-export interface FXRateVO {
-    pair: string
-    rate: number
-    bid: number
-    ask: number
-    spread: number
-    source: 'vietcombank' | 'manual' | 'cross'
-    effectiveDate: string
-    ageHours: number
-}
+// ============ Computed ============
 
-/** ConvertedValueVO — per domain §4 */
-export interface ConvertedValueVO {
-    kpiId: string
-    kpiLabel: string
-    periodLabel: string
-    originalValue: number
-    baseCurrency: CurrencyCode
-    targetCurrency: CurrencyCode
-    convertedValue: number
-    percentageChange: number
-}
+export const isLoading = computed((): boolean => screenState.value === 'LOADING')
+export const isError = computed((): boolean => screenState.value === 'ERROR')
 
-/** CurrencyView AR — per domain §5 */
-export interface CurrencyView {
-    id: string
-    baseCurrency: CurrencyCode
-    targetCurrencies: CurrencyCode[]
-    displayMode: DisplayMode
-    rateCache: FXRateVO[]
-    refreshedAt: string
-}
+/** Chạy bằng fixture (mock) hay API thật — dùng để hiện notice nguồn dữ liệu. */
+export const isMock = computed((): boolean => isTsxApiMock())
 
-// ============================================================
-// LAYER 3: DOMAIN SERVICE — UC signatures
-// ============================================================
-
-const SUPPORTED_CURRENCIES: CurrencyCode[] = ['VND', 'USD', 'EUR', 'JPY', 'GBP', 'CNY', 'SGD', 'AUD', 'CHF']
-
-export class CurrencyViewService {
-
-    /**
-     * loadCurrencyView (UC-TSX-001b-001) — ALGO-TSX-001b-001
-     */
-    static loadCurrencyView(_viewId: string): CurrencyView {
-        return {
-            id: _viewId || 'cv-001',
-            baseCurrency: 'VND',
-            targetCurrencies: ['USD', 'EUR'],
-            displayMode: 'converted',
-            rateCache: this.freshFxRateCache(),
-            refreshedAt: new Date().toISOString()
-        }
-    }
-
-    static freshFxRateCache(): FXRateVO[] {
-        return [
-            {
-                pair: 'VND/USD',
-                rate: 0.0000403,
-                bid: 0.0000402,
-                ask: 0.0000404,
-                spread: 0.0000002,
-                source: 'vietcombank',
-                effectiveDate: new Date().toISOString(),
-                ageHours: 1
-            },
-            {
-                pair: 'VND/EUR',
-                rate: 0.0000370,
-                bid: 0.0000369,
-                ask: 0.0000371,
-                spread: 0.0000002,
-                source: 'vietcombank',
-                effectiveDate: new Date().toISOString(),
-                ageHours: 1
-            },
-            {
-                pair: 'USD/EUR',
-                rate: 0.918,
-                bid: 0.917,
-                ask: 0.919,
-                spread: 0.002,
-                source: 'cross',
-                effectiveDate: new Date().toISOString(),
-                ageHours: 2
-            },
-            {
-                pair: 'VND/JPY',
-                rate: 0.0060,
-                bid: 0.0059,
-                ask: 0.0061,
-                spread: 0.0002,
-                source: 'cross',
-                effectiveDate: new Date().toISOString(),
-                ageHours: 2
-            },
-            {
-                pair: 'VND/GBP',
-                rate: 0.0000315,
-                bid: 0.0000314,
-                ask: 0.0000316,
-                spread: 0.0000002,
-                source: 'vietcombank',
-                effectiveDate: new Date(Date.now() - 30 * 3600_000).toISOString(),
-                ageHours: 30
-            }
-        ]
-    }
-
-    /**
-     * refreshFXRates (UC-TSX-001b-002) — debounced
-     */
-    static refreshRates(_viewId: string): FXRateVO[] {
-        return this.freshFxRateCache()
-    }
-
-    /**
-     * calculateCrossRate (UC-TSX-001b-003) — BR-TSX-001b-02 triangulation
-     */
-    static calculateCrossRate(base: CurrencyCode, target: CurrencyCode, rates: FXRateVO[]): number | null {
-        const direct = rates.find(r => r.pair === `${base}/${target}`)
-        if (direct) return direct.rate
-        // Try triangulation via USD
-        const baseUsd = rates.find(r => r.pair === `${base}/USD`)?.rate
-        const usdTarget = rates.find(r => r.pair === `USD/${target}`)?.rate
-        if (baseUsd && usdTarget) return baseUsd * usdTarget
-        return null
-    }
-
-    static convertValue(originalValue: number, rate: number, target: CurrencyCode): number {
-        // BR-TSX-001b-16: VND 0 decimals, others 2 decimals
-        const converted = originalValue * rate
-        return target === 'VND' ? Math.round(converted) : Math.round(converted * 100) / 100
-    }
-}
-
-// ============================================================
-// LAYER 4: STATE
-// ============================================================
-
-const screenState = ref<ScreenState>('INITIAL')
-const view = ref<CurrencyView | null>(null)
-const errorMessage = ref('')
-let lastRefreshTs = 0
-
-// ============================================================
-// LAYER 5: COMPUTED
-// ============================================================
-
-const supportedCurrencies = SUPPORTED_CURRENCIES
-
-const displayModes: { value: DisplayMode, label: string }[] = [
-    {value: 'raw', label: 'TSX001B_5'},
-    {value: 'converted', label: 'TSX001B_6'},
-    {value: 'percentage', label: 'TSX001B_7'}
-]
-
-const convertedMatrix = computed(() => {
-    if (!view.value) return []
-    const out: ConvertedValueVO[] = []
-    const periods = ['Q1/23', 'Q2/23', 'Q3/23', 'Q4/23', 'Q1/24', 'Q2/24', 'Q3/24', 'Q4/24', 'Q1/25', 'Q2/25', 'Q3/25', 'Q4/25', 'Q1/26', 'Q2/26']
-    const kpis = [
-        {id: 'rev', label: 'Revenue'},
-        {id: 'roe', label: 'ROE'},
-        {id: 'dso', label: 'DSO'}
-    ]
-    for (const kpi of kpis) {
-        for (const period of periods) {
-            const original = 1_000_000 + Math.random() * 5_000_000
-            for (const target of view.value.targetCurrencies) {
-                const rate = CurrencyViewService.calculateCrossRate(view.value.baseCurrency, target, view.value.rateCache)
-                if (!rate) continue
-                out.push({
-                    kpiId: kpi.id, kpiLabel: kpi.label, periodLabel: period,
-                    originalValue: original, baseCurrency: view.value.baseCurrency, targetCurrency: target,
-                    convertedValue: CurrencyViewService.convertValue(original, rate, target),
-                    percentageChange: ((original - 1_000_000) / 1_000_000) * 100
-                })
-            }
-        }
-    }
-    return out
+export const getStateLabel = computed((): string => {
+    if (screenState.value === 'LOADING') return t('TSX001B_LOADING')
+    if (screenState.value === 'ERROR') return loadError.value || t('TSX001B_ERROR')
+    return ''
 })
 
-const staleRates = computed(() =>
-    view.value?.rateCache.filter(r => r.ageHours > 24) || []
+export const midRate = computed<number | null>(() => policy.value?.fxMidRate.value ?? null)
+
+export const referenceRows = computed<FxReferenceRow[]>(() => {
+    const rate = policy.value?.fxMidRate
+    if (!rate) return []
+    return [
+        {
+            pair: rate.pair,
+            mid: rate.value,
+            asOf: rate.asOf,
+            quality: rate.quality,
+            source: rate.source,
+        },
+    ]
+})
+
+/** BR-TSX-013 — chỉ VND → USD được hỗ trợ. */
+export const isPairSupported = computed<boolean>(() =>
+    (SUPPORTED_PAIRS as readonly string[]).includes(targetPair.value),
 )
 
-const isStale = computed(() => staleRates.value.length > 0)
+/** BR-TSX-014 — ngày áp dụng sau `fxMidRate.asOf` → tỷ giá có thể chưa cập nhật. */
+export const isRateStale = computed<boolean>(() => {
+    const asOf = policy.value?.fxMidRate.asOf
+    if (!asOf || !applyDate.value) return false
+    return applyDate.value > asOf
+})
 
-// ============================================================
-// LAYER 6: ACTIONS
-// ============================================================
+/** Số USD quy đổi — chỉ tính khi cặp hợp lệ và có tỷ giá. */
+export const convertedUsd = computed<number | null>(() => {
+    if (!isPairSupported.value) return null
+    const rate = midRate.value
+    if (!rate || rate <= 0) return null
+    if (amountVnd.value === null || !Number.isFinite(amountVnd.value) || amountVnd.value <= 0) return null
+    return amountVnd.value / rate
+})
 
-async function loadData() {
+/**
+ * Nút "Đặt tỷ giá vào workspace" luôn **disabled**.
+ * ⚠ DOMAIN_GAP-TSX-03 — backend không có endpoint ghi tỷ giá theo ngày.
+ */
+export const canApplyRate = computed<boolean>(() => false)
+
+export function errorFor(field: string): string | undefined {
+    return fieldErrors.value.find(e => e.field === field)?.message
+}
+
+// ============ Formatting ============
+
+export function fmtMoney(n: number | null, currency: 'VND' | 'USD'): string {
+    if (n === null || !Number.isFinite(n)) return t('TSX001B_NO_VALUE')
+    if (currency === 'USD') {
+        return new Intl.NumberFormat('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(n)
+    }
+    return new Intl.NumberFormat('vi-VN').format(Math.round(n))
+}
+
+export function fmtRate(value: number | null): string {
+    if (value === null || !Number.isFinite(value)) return t('TSX001B_NO_VALUE')
+    return new Intl.NumberFormat('vi-VN', {minimumFractionDigits: 0, maximumFractionDigits: 2}).format(value)
+}
+
+// ============ Validation ============
+
+export function validateForm(): FieldError[] {
+    const errors: FieldError[] = []
+
+    if (amountVnd.value === null || !Number.isFinite(amountVnd.value)) {
+        errors.push({field: 'amount', message: t('TSX001B_ERROR_AMOUNT_REQUIRED')})
+    } else if (amountVnd.value <= 0) {
+        errors.push({field: 'amount', message: t('TSX001B_ERROR_AMOUNT_POSITIVE')})
+    }
+
+    if (!applyDate.value) {
+        errors.push({field: 'applyDate', message: t('TSX001B_ERROR_DATE_REQUIRED')})
+    } else if (!/^\d{4}-\d{2}-\d{2}$/.test(applyDate.value)) {
+        errors.push({field: 'applyDate', message: t('TSX001B_ERROR_DATE_FORMAT')})
+    }
+
+    return errors
+}
+
+// ============ Actions ============
+
+export async function loadData(): Promise<void> {
     screenState.value = 'LOADING'
-    errorMessage.value = ''
+    loadError.value = null
+
     try {
-        const data = CurrencyViewService.loadCurrencyView('cv-001')
-        view.value = data
-        lastRefreshTs = Date.now()
-        screenState.value = isStale.value ? 'STALE' : 'LOADED'
-    } catch (_e) {
+        const res = await getFxPolicy()
+        policy.value = res
+        applyDate.value = res.fxMidRate.asOf
+        targetPair.value = 'VND/USD'
+        screenState.value = 'LOADED'
+    } catch {
+        loadError.value = t('TSX001B_ERROR')
         screenState.value = 'ERROR'
-        errorMessage.value = t('TSX001B_15')
     }
 }
 
-async function refreshRates() {
-    // BR-TSX-001b-13: debounce 30s
-    const now = Date.now()
-    if (now - lastRefreshTs < 30_000) return
-    screenState.value = 'REFRESHING'
-    try {
-        const rates = CurrencyViewService.refreshRates('cv-001')
-        if (view.value) {
-            view.value = {...view.value, rateCache: rates, refreshedAt: new Date().toISOString()}
-        }
-        lastRefreshTs = now
-        screenState.value = isStale.value ? 'STALE' : 'LOADED'
-    } catch (_e) {
-        screenState.value = 'ERROR'
-        errorMessage.value = t('TSX001B_15')
-    }
+export function onFieldChange(): void {
+    fieldErrors.value = validateForm()
 }
 
-function setBaseCurrency(code: CurrencyCode) {
-    if (!view.value) return
-    if (code === view.value.baseCurrency) return
-    view.value = {...view.value, baseCurrency: code}
-}
-
-function toggleTargetCurrency(code: CurrencyCode) {
-    if (!view.value) return
-    if (view.value.targetCurrencies.includes(code)) {
-        // BR-TSX-001b-04: base ≠ target
-        if (code === view.value.baseCurrency) return
-        view.value = {
-            ...view.value,
-            targetCurrencies: view.value.targetCurrencies.filter(c => c !== code)
-        }
-    } else {
-        if (code === view.value.baseCurrency) return
-        // BR-TSX-001b-17: max 8 targets
-        if (view.value.targetCurrencies.length >= 8) return
-        view.value = {
-            ...view.value,
-            targetCurrencies: [...view.value.targetCurrencies, code]
-        }
-    }
-}
-
-function setDisplayMode(mode: DisplayMode) {
-    if (!view.value) return
-    view.value = {...view.value, displayMode: mode}
-}
-
-function retry() {
-    loadData()
-}
-
-function formatRate(rate: number): string {
-    if (rate < 0.001) return rate.toFixed(7)
-    if (rate < 1) return rate.toFixed(4)
-    return rate.toFixed(3)
-}
-
-function formatValue(value: number, currency: CurrencyCode): string {
-    if (currency === 'VND') return new Intl.NumberFormat('vi-VN').format(value)
-    return value.toFixed(2)
-}
-
-function formatPct(value: number): string {
-    const sign = value > 0 ? '+' : ''
-    return sign + value.toFixed(2) + '%'
-}
-
-function ageLabel(hours: number): string {
-    if (hours < 1) return Math.round(hours * 60) + 'm'
-    if (hours < 24) return Math.round(hours) + 'h'
-    return Math.round(hours / 24) + 'd'
-}
-
-// ============================================================
-// EXPORTS
-// ============================================================
-
-export {
-    screenState,
-    view,
-    errorMessage,
-    supportedCurrencies,
-    displayModes,
-    convertedMatrix,
-    staleRates,
-    isStale,
-    loadData,
-    refreshRates,
-    setBaseCurrency,
-    toggleTargetCurrency,
-    setDisplayMode,
-    retry,
-    formatRate,
-    formatValue,
-    formatPct,
-    ageLabel
+export async function onRetry(): Promise<void> {
+    await loadData()
 }

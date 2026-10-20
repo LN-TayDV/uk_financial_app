@@ -1,108 +1,158 @@
-# TSX-101 — Entity Design
+# TSX-101a — Entity Design
 
-**Screen:** Bộ metric yêu thích & dải kỳ mặc định
-**Bounded Context:** Time Series Settings (Supporting — Generic)
-**Spec:** `../SPEC.md` §5, §9
+**Screen:** TSX-101a — Metric yêu thích & dải kỳ mặc định
+**Bounded Context:** TSX — Time Series Analytics (Core · Analysis Service)
+**Spec:** `../SPEC.md` §5, §7
+**Contract:** `uk.fn/fn.ctx/func/ws/formula/formula_web_service.py` (`POST /api/v1/formulas/catalog`) ·
+`uk.core/fixtures/api_registry/sys-period.json` (`GET /api/v1/sys/period`)
+
+> ⚠ **Không có endpoint saved view** (GAP-01) — phần ghi của màn là **client-side**
+> (`localStorage['finora.tsx.views']`), không phải system of record của backend.
 
 ---
 
 ## Value Objects
 
-### DefaultGrainVO
+### MetricDefinitionVO (contract `POST /api/v1/formulas/catalog`)
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| value | 'M' \| 'Q' \| 'Y' | required | Grain mặc định | UI dropdown |
-| label | string | computed | Display label | i18n |
+| id | number | required | Id registry | `catalog.metrics[].id` |
+| code | string | required, dạng `#n` | Mã chỉ tiêu | `catalog.metrics[].code` |
+| name | string | required | Tên chỉ tiêu | `catalog.metrics[].name` |
+| group | string | required | Nhóm chỉ tiêu | `catalog.metrics[].group` |
+| phase | string | required | Phase triển khai | `catalog.metrics[].phase` |
+| status | string | `'active'` \| `'frozen'` \| `'draft'` (BR-TSX-001/002) | Trạng thái chỉ tiêu | `catalog.metrics[].status` |
+| version | string | required | Phiên bản công thức | `catalog.metrics[].version` |
+| feeds | string[] \| undefined | — | Decision pack dùng chỉ tiêu này | `catalog.metrics[].feeds` |
 
-### DefaultHorizonBackVO
-
-| Field | Type | Validation | Description | Source |
-|---|---|---|---|---|
-| value | number | required, <= SET-TS-02 max | Số kỳ lùi | UI dropdown |
-| unit | 'Q' \| 'M' \| 'Y' | required | Đơn vị | UI selection |
-
-### OpenModeVO
-
-| Field | Type | Validation | Description | Source |
-|---|---|---|---|---|
-| value | 'RANGE' \| 'YTD' \| 'QTD' \| 'MTD' \| 'CAGR' | required, default RANGE | Mode mở TS Hub | UI enum |
-
-### FavoriteMetricVO
+### MetricCatalogVO (contract `POST /api/v1/formulas/catalog`)
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| metricId | string | required | Mã KPI (e.g., "ROE", "DSO") | UI multi-select |
-| metricName | string | required | Tên KPI | from metric catalog |
-| order | number | computed | Thứ tự hiển thị | position in array |
+| totalSlots | number | — | Tổng số slot công thức | `totalSlots` |
+| activeCount | number | — | Số chỉ tiêu đang dùng | `activeCount` |
+| metrics | MetricDefinitionVO[] | required | Danh sách chỉ tiêu | `metrics` |
+| links | — | — | Liên kết phân trang/liên quan | `links` |
 
-### PresetPackVO
-
-| Field | Type | Validation | Description | Source |
-|---|---|---|---|---|
-| packId | string | required, unique | ID gói preset | system |
-| packName | string | required, unique | Tên gói (e.g., "Sinh lời") | UI |
-| metricIds | string[] | required, 1..8 | Danh sách KPI trong gói | UI |
-| isDefault | boolean | default false | Gói mặc định? | UI |
-
-### UserWorkspaceSettings (Aggregate Root)
+### PeriodSpineVO (contract `GET /api/v1/sys/period`)
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| userId | string | PK | User identity | system |
-| defaultGrain | DefaultGrainVO | required | Grain mặc định | UI |
-| defaultHorizonBack | DefaultHorizonBackVO | required | Horizon lùi | UI |
-| openMode | OpenModeVO | required, default RANGE | Mode mở | UI |
-| favoriteMetricIds | string[] | optional | Metrics yêu thích | UI multi-select |
-| presetPacks | PresetPackVO[] | optional | Các gói preset | UI grid/JSON |
+| periodId | string | required | Kỳ hiện hành — thuộc SYS-105, màn này **không** ghi | `periodId` |
+| periodLabel | string | required | Nhãn kỳ hiện hành | `periodLabel` |
+| asOf | string | ISO date | Ngày hiệu lực | `asOf` |
+| grain | string | `'M'` \| `'Q'` \| `'Y'` | Đơn vị thời gian gốc | `grain` |
+| compareSpan | string | `'qoq'` \| `'yoy'` \| `'none'` | Kỳ so sánh mặc định | `compareSpan` |
+| dataStatus | string | chỉ `'has_bctc'` (GAP-08) | Trạng thái dữ liệu | `dataStatus` |
+| availablePeriods | string[] | required | Trục kỳ cho dải mặc định | `availablePeriods` |
 
-**Invariant:** `presetPacks[].packName` must be unique
-**Invariant:** `defaultHorizonBack.value` must not exceed SET-TS-02 max
+### SavedViewVO — **client-side, không có endpoint**
+
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| metricCodes | string[] | required, `1 ≤ len ≤ 8` (BR-TSX-012/032) | Tập mã chỉ tiêu được chọn | user input |
+| from | string | required, ∈ `availablePeriods` | Kỳ bắt đầu | user input |
+| to | string | required, ∈ `availablePeriods`, `from ≤ to` | Kỳ kết thúc | user input |
+| savedAt | string | ISO 8601 | Thời điểm lưu trên máy | client clock |
+
+**Nơi lưu:** `localStorage['finora.tsx.views']` — giá trị là **JSON** của `SavedViewVO`.
+Không đồng bộ giữa các thiết bị; UI nói rõ ("Lưu trên máy này").
+
+### MetricSelectabilityVO — **derived**, không có trong contract
+
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| code | string | required | Mã chỉ tiêu | `metric.code` |
+| selectable | boolean | `status === 'active'` | Có được chọn hay không | derived (BR-TSX-001/002) |
+| statusLabel | string | required | Nhãn trạng thái đã dịch | i18n |
+| reason | string | `''` khi selectable | Lý do không chọn được | i18n |
+
+### Trường **không có trong contract** (không đưa vào màn)
+
+`savedViewId` · `viewName` · `owner` · `updatedAt` (server) ·
+`downloadUrl`/`fileSize`/`rowCount` (GAP-04) · `bid`/`ask`/`spread` (GAP-03).
 
 ---
 
-## Enums
+## Entity (Aggregate Root — client-side)
 
-### GrainEnum
+### SavedView
 
-| Value | i18n | Description |
-|---|---|---|
-| M | Thang | Monthly |
-| Q | Quy | Quarterly |
-| Y | Nam | Yearly |
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| metricCodes | string[] | required, `1 ≤ len ≤ 8`; mọi mã ∈ catalog & `active` | Tập chỉ tiêu | user input |
+| from | string | required, ∈ `availablePeriods` | Kỳ bắt đầu | user input |
+| to | string | required, ∈ `availablePeriods` | Kỳ kết thúc | user input |
+| savedAt | string | ISO 8601 | Thời điểm lưu | client clock |
 
-### HorizonBackEnum
+**Invariants**
+- `metricCodes` **không** chứa mã không còn `active` (BR-TSX-001/002 · BR-TSX-034).
+- `metricCodes.length ≤ 8` (BR-TSX-012 · BR-TSX-032).
+- `from ≤ to` theo trục thời gian (so sánh bằng `comparePeriodIds`) — BR-TSX-003.
+- `from` và `to` ∈ `availablePeriods` — không sinh kỳ ngoài trục.
+- `from` và `to` đều rỗng **không** được coi là hợp lệ → form báo lỗi dải kỳ.
+- View là **client-side**: không có `id` server, không đồng bộ nhiều thiết bị (BR-TSX-033).
 
-| Value | i18n | Description |
-|---|---|---|
-| 12Q | 12Q | 12 Quý (3 năm) |
-| 24M | 24M | 24 Tháng (2 năm) |
-| 5Y | 5Y | 5 Năm |
+### MetricCatalogSelection
 
-### OpenModeEnum
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| metrics | MetricDefinitionVO[] | required, giữ thứ tự server | Danh sách chỉ tiêu | `catalog.metrics` |
+| selectedCodes | string[] | subset của `metrics`, chỉ `active` | Tập đang chọn | user input |
+| maxSelected | number | `= 8` (BR-TSX-012) | Trần số chỉ tiêu | hằng số màn |
+| availablePeriods | string[] | required, sort theo trục thời gian | Trục kỳ | `spine.availablePeriods` |
 
-| Value | i18n | Description |
-|---|---|---|
-| RANGE | Dải | Phân tích theo dải |
-| YTD | YTD | Year-to-date |
-| QTD | QTD | Quarter-to-date |
-| MTD | MTD | Month-to-date |
-| CAGR | CAGR | Compound Annual Growth Rate |
+**Invariants**
+- Mọi `code` trong `selectedCodes` phải tồn tại trong `metrics`.
+- Metric `frozen` / `draft` **không bao giờ** vào `selectedCodes` — checkbox disabled + `title` lý do.
+- Thêm khi đã đủ 8 → **từ chối** (không thêm, không cắt bớt) và ghi lỗi (BR-TSX-032).
+- Thứ tự `availablePeriods` là thứ tự thời gian tăng dần — dùng `comparePeriodIds` để sort.
 
 ---
 
-## DTOs (from SPEC.md §9)
+## DTOs (SPEC §7 — contract thật)
+
+### Request DTO
+
+| DTO | Fields | Usage |
+|---|---|---|
+| `MetricCatalogRequest` | `{}` | `POST /api/v1/formulas/catalog` |
+
+> ⚠ Màn này **không** có request DTO ghi — lệnh lưu là **client-side** (`localStorage`).
+
+### Response DTO
 
 | DTO | Fields | Source |
 |---|---|---|
-| `UserWorkspaceSettingsDTO` | defaultGrain, defaultHorizonBack, openMode, favoriteMetricIds[], presetPacks[] | GET /settings/ts/views |
-| `UpdateWorkspaceSettingsDTO` | defaultGrain?, defaultHorizonBack?, openMode?, favoriteMetricIds[]?, presetPacks[]? | PUT /settings/ts/views |
+| `MetricCatalogVO` | `totalSlots, activeCount, metrics[], links` | `POST /api/v1/formulas/catalog` |
+| `PeriodSpineVO` | `periodId, periodLabel, asOf, grain, compareSpan, dataStatus, availablePeriods[]` | `GET /api/v1/sys/period` |
+| `SavedViewVO` | `metricCodes[], from, to, savedAt` | client-side — `localStorage['finora.tsx.views']` |
+
+---
+
+## Empty / Error States
+
+| State | Copy (vi) | Domain Meaning |
+|---|---|---|
+| `LOADING` | "Đang tải catalog chỉ tiêu…" | 2 nguồn đang chạy song song |
+| `ERROR` (load) | "Không tải được catalog chỉ tiêu" + [Thử lại] | 1 nguồn lỗi → màn dừng ở ERROR |
+| Chưa chọn metric | "Chọn ít nhất một chỉ tiêu." | `selectedCodes.length === 0` → nút [Lưu] disabled |
+| Chọn quá 8 | "Chỉ chọn tối đa 8 chỉ tiêu." | `selectedCodes.length === 8` → toggle tiếp bị từ chối (BR-TSX-032) |
+| Dải kỳ đảo | "Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc." | `comparePeriodIds(from, to) > 0` (BR-TSX-003) |
+| View hỏng | "Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định." | JSON sai / thiếu `metricCodes` (BR-TSX-035) |
+| Lưu xong | "Đã lưu lựa chọn trên máy này" | `writeSavedView` thành công (BR-TSX-033) |
+| Đặt lại xong | "Đã đặt lại về mặc định" | `clearSavedView` + dựng mặc định |
+| Nơi lưu | "Lưu trên máy này (không có máy chủ lưu view)." + "Khoá lưu trên máy: finora.tsx.views" | Luôn hiển thị (BR-TSX-033) |
+| Metric không chọn được | "Chỉ tiêu đã khoá — không dùng được cho phân tích." / "Chỉ tiêu còn bản nháp — chưa dùng được cho phân tích." | `status = frozen` / `draft` (BR-TSX-002) |
 
 ---
 
 ## Data Source
 
-- **Persistence:** User-level settings per org
-- **Default values:** 8Q (12Q), RANGE mode
-- **BC Reference:** BC-3 (Time Spine) for grain/horizon defaults
-- **Consumed by:** TS-01, TS-02 (TSX-001, TSX-002)
+- **Catalog chỉ tiêu:** `POST /api/v1/formulas/catalog` — quyết định chỉ tiêu nào chọn được (`status`).
+- **Trục kỳ:** `GET /api/v1/sys/period` (`availablePeriods`) — dải mặc định.
+- **Nơi lưu view:** `localStorage['finora.tsx.views']` — client-side, không có server (GAP-01).
+- **BC Reference:** BC-5 (Performance KPIs) · BC-3 (Time Spine).
+- **Consumed by:** TSX-001a (áp dụng mặc định khi mở workspace) ·
+  TSX-002a · TSX-002b · TSX-003a (cùng tập chỉ tiêu & dải kỳ).

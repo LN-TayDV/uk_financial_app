@@ -1,184 +1,228 @@
 <template>
-    <screen-template :title="t('TSX001B_1')" screen-id="TSX001B">
-        <div class="tsx001b">
-
-            <!-- Z-CMD: Controls -->
-            <div class="cmd-bar">
-                <div class="control-group">
-                    <span class="control-label">{{ t('TSX001B_2') }}:</span>
-                    <select
-                        v-if="view"
-                        :value="view.baseCurrency"
-                        class="control-input"
-                        @change="setBaseCurrency(($event.target as HTMLSelectElement).value as any)"
-                    >
-                        <option v-for="c in supportedCurrencies" :key="c" :value="c">{{ c }}</option>
-                    </select>
+    <screen-template>
+        <div class="tsx-shared-page tsx001b">
+            <!-- Z-CMD -->
+            <header class="tsx-shared-cmd">
+                <div class="tsx-shared-header-left">
+                    <h1 class="tsx-shared-title">{{ t('TSX001B_TITLE') }}</h1>
+                    <p class="tsx-shared-subtitle">{{ t('TSX001B_SUBTITLE') }}</p>
                 </div>
-                <div class="control-group">
-                    <span class="control-label">{{ t('TSX001B_3') }}:</span>
-                    <button
-                        v-for="c in supportedCurrencies.filter(c => view && c !== view.baseCurrency)"
-                        :key="c"
-                        :class="{
-                            'control-chip--active': view && view.targetCurrencies.includes(c),
-                            'control-chip--max': view && view.targetCurrencies.length >= 8 && !view.targetCurrencies.includes(c)
-                        }"
-                        class="control-chip"
-                        @click="toggleTargetCurrency(c)"
-                    >{{ c }}
+                <div class="tsx-shared-actions">
+                    <button class="tsx-shared-btn tsx-shared-btn--outline" type="button" @click="goBack">
+                        {{ t('TSX001B_BACK') }}
                     </button>
                 </div>
-                <div class="control-group">
-                    <span class="control-label">{{ t('TSX001B_4') }}:</span>
-                    <button
-                        v-for="m in displayModes"
-                        :key="m.value"
-                        :class="{ 'control-chip--active': view && view.displayMode === m.value }"
-                        class="control-chip"
-                        @click="setDisplayMode(m.value)"
-                    >{{ t(m.label) }}
+            </header>
+
+            <!-- Z-WORK -->
+            <main class="tsx-shared-work tsx-shared-work--narrow">
+                <div v-if="isLoading" class="tsx-shared-loading" role="status" :aria-label="t('TSX001B_LOADING')">
+                    <div class="tsx-shared-skeleton"></div>
+                </div>
+
+                <div v-else-if="isError" class="tsx-shared-error-state" role="alert">
+                    <span class="tsx-shared-error-icon" aria-hidden="true">⚠</span>
+                    <p class="tsx-shared-error-message">{{ getStateLabel }}</p>
+                    <button class="tsx-shared-btn tsx-shared-btn--primary" type="button" @click="onRetry">
+                        {{ t('TSX001B_RETRY') }}
                     </button>
                 </div>
-                <button
-                    :disabled="screenState === 'REFRESHING'"
-                    class="btn btn--outline"
-                    @click="refreshRates"
-                >{{ t('TSX001B_8') }}
-                </button>
-            </div>
 
-            <!-- Loading -->
-            <div v-if="screenState === 'LOADING' || screenState === 'REFRESHING'" class="state-loading">
-                {{ t('TSX001B_16') }}
-            </div>
+                <div v-else class="tsx-shared-content">
+                    <div class="tsx-shared-grid-2">
+                        <!-- Form -->
+                        <section class="tsx-shared-section tsx-shared-card" aria-labelledby="tsx001b-form-heading">
+                            <h2 id="tsx001b-form-heading" class="tsx-shared-section-title">
+                                {{ t('TSX001B_SECTION_FORM') }}
+                            </h2>
 
-            <!-- Error -->
-            <div v-else-if="screenState === 'ERROR'" class="state-error">
-                <p>{{ errorMessage }}</p>
-            </div>
+                            <label class="tsx-shared-field">
+                                <span class="tsx-shared-field__label">{{ t('TSX001B_FIELD_AMOUNT') }}</span>
+                                <input
+                                    id="tsx001b-amount"
+                                    class="tsx-shared-input"
+                                    type="number"
+                                    min="0"
+                                    step="1000"
+                                    :value="amountVnd ?? ''"
+                                    :aria-invalid="Boolean(errorFor('amount'))"
+                                    aria-describedby="tsx001b-amount-error"
+                                    @input="onAmountInput"
+                                />
+                            </label>
+                            <p v-if="errorFor('amount')" id="tsx001b-amount-error" class="tsx-shared-form-error" role="alert">
+                                {{ errorFor('amount') }}
+                            </p>
 
-            <!-- Main content -->
-            <div v-else-if="view" class="tsx001b__content">
+                            <label class="tsx-shared-field">
+                                <span class="tsx-shared-field__label">{{ t('TSX001B_FIELD_PAIR') }}</span>
+                                <select
+                                    id="tsx001b-pair"
+                                    class="tsx-shared-select"
+                                    :value="targetPair"
+                                    @change="onPairChange"
+                                >
+                                    <option v-for="pair in SUPPORTED_PAIRS" :key="pair" :value="pair">
+                                        {{ pair }}
+                                    </option>
+                                </select>
+                            </label>
 
-                <!-- Z-FB: Stale warning (BR-TSX-001b-01) -->
-                <div v-if="isStale" class="banner banner--warn">
-                    ⚠ {{ t('TSX001B_14') }} ({{ staleRates.length }} rates &gt; 24h)
-                </div>
+                            <label class="tsx-shared-field">
+                                <span class="tsx-shared-field__label">{{ t('TSX001B_FIELD_APPLY_DATE') }}</span>
+                                <input
+                                    id="tsx001b-apply-date"
+                                    class="tsx-shared-input"
+                                    type="date"
+                                    :value="applyDate"
+                                    :aria-invalid="Boolean(errorFor('applyDate'))"
+                                    aria-describedby="tsx001b-date-error"
+                                    @input="onDateInput"
+                                />
+                            </label>
+                            <p v-if="errorFor('applyDate')" id="tsx001b-date-error" class="tsx-shared-form-error" role="alert">
+                                {{ errorFor('applyDate') }}
+                            </p>
+                        </section>
 
-                <!-- Z-WORK: Converted matrix -->
-                <div class="card work-card">
-                    <h3 class="section-header">{{ t('TSX001B_1') }} ({{ view.baseCurrency }} →
-                        {{ view.targetCurrencies.join(', ') }})</h3>
-                    <div class="matrix-info">
-                        {{ t('TSX001B_4') }}: <strong>{{
-                            t('TSX001B_' + (view.displayMode === 'raw' ? '5' : view.displayMode === 'converted' ? '6' : '7'))
-                        }}</strong>
+                        <!-- Result -->
+                        <section class="tsx-shared-section tsx-shared-card" aria-labelledby="tsx001b-result-heading">
+                            <h2 id="tsx001b-result-heading" class="tsx-shared-section-title">
+                                {{ t('TSX001B_SECTION_RESULT') }}
+                            </h2>
+
+                            <dl class="tsx-shared-deflist">
+                                <div class="tsx-shared-deflist__row">
+                                    <dt>{{ t('TSX001B_RESULT_AMOUNT_VND') }}</dt>
+                                    <dd>{{ fmtMoney(amountVnd, 'VND') }}</dd>
+                                </div>
+                                <div class="tsx-shared-deflist__row">
+                                    <dt>{{ t('TSX001B_RESULT_AMOUNT_USD') }}</dt>
+                                    <dd>{{ fmtMoney(convertedUsd, 'USD') }}</dd>
+                                </div>
+                                <div class="tsx-shared-deflist__row">
+                                    <dt>{{ t('TSX001B_RESULT_RATE') }}</dt>
+                                    <dd>{{ fmtRate(midRate) }}</dd>
+                                </div>
+                                <div class="tsx-shared-deflist__row">
+                                    <dt>{{ t('TSX001B_RESULT_ASOF') }}</dt>
+                                    <dd>{{ policy?.fxMidRate.asOf ?? '—' }}</dd>
+                                </div>
+                            </dl>
+
+                            <p v-if="isRateStale" class="tsx001b-warning" role="status">
+                                ⚠ {{ t('TSX001B_WARN_STALE') }}
+                            </p>
+                            <p v-if="!isPairSupported" class="tsx001b-warning" role="status">
+                                ⚠ {{ t('TSX001B_WARN_ONLY_PAIR') }}
+                            </p>
+                        </section>
                     </div>
-                    <table class="data-table">
-                        <thead>
-                        <tr>
-                            <th>KPI</th>
-                            <th v-for="target in view.targetCurrencies" :key="target" class="text-right">
-                                ({{ target }})
-                            </th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr v-for="kpiId in ['rev', 'roe', 'dso']" :key="kpiId">
-                            <td>
-                                {{ kpiId === 'rev' ? 'Revenue' : kpiId === 'roe' ? 'ROE' : 'DSO' }}
-                            </td>
-                            <td v-for="target in view.targetCurrencies" :key="target" class="text-right">
-                                <template
-                                    v-for="cv in convertedMatrix.filter(c => c.kpiId === kpiId && c.targetCurrency === target).slice(0, 1)"
-                                    :key="cv.periodLabel + cv.targetCurrency">
-                                    <span v-if="view.displayMode === 'raw'">{{
-                                            formatValue(cv.originalValue, view.baseCurrency)
-                                        }}</span>
-                                    <span v-else-if="view.displayMode === 'converted'">{{
-                                            formatValue(cv.convertedValue, target)
-                                        }}</span>
-                                    <span v-else :class="cv.percentageChange >= 0 ? 'pct--up' : 'pct--down'">{{
-                                            formatPct(cv.percentageChange)
-                                        }}</span>
-                                </template>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
 
-                <!-- Z-WORK: FX rate table -->
-                <div class="card work-card">
-                    <h3 class="section-header">{{ t('TSX001B_9') }}</h3>
-                    <table class="data-table">
-                        <thead>
-                        <tr>
-                            <th>{{ t('TSX001B_10') }}</th>
-                            <th class="text-right">{{ t('TSX001B_11') }}</th>
-                            <th class="text-right">Bid</th>
-                            <th class="text-right">Ask</th>
-                            <th class="text-right">Spread</th>
-                            <th>{{ t('TSX001B_12') }}</th>
-                            <th>{{ t('TSX001B_13') }}</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr v-for="rate in view.rateCache" :key="rate.pair"
-                            :class="{ 'row--stale': rate.ageHours > 24 }">
-                            <td class="link-cell">{{ rate.pair }}</td>
-                            <td class="text-right">{{ formatRate(rate.rate) }}</td>
-                            <td class="text-right text-muted">{{ formatRate(rate.bid) }}</td>
-                            <td class="text-right text-muted">{{ formatRate(rate.ask) }}</td>
-                            <td class="text-right text-muted">{{ formatRate(rate.spread) }}</td>
-                            <td>
-                                <span :class="'source-badge source-' + rate.source">{{ rate.source }}</span>
-                                <span v-if="rate.source === 'cross'" class="cross-rate-badge"
-                                      title="Cross-rate calculated">⤳</span>
-                            </td>
-                            <td :class="{ 'text-warn': rate.ageHours > 24 }">{{ ageLabel(rate.ageHours) }}</td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
+                    <!-- Reference rate table -->
+                    <section class="tsx-shared-section tsx-shared-card" aria-labelledby="tsx001b-ref-heading">
+                        <h2 id="tsx001b-ref-heading" class="tsx-shared-section-title">
+                            {{ t('TSX001B_SECTION_REFERENCE') }}
+                        </h2>
 
-                <!-- Z-FB: Last refresh label -->
-                <div class="last-refresh">
-                    Last refresh: {{ new Date(view.refreshedAt).toLocaleString() }}
+                        <div class="tsx-shared-table-scroll">
+                            <table class="tsx-shared-table">
+                                <caption class="tsx-shared-sr-only">{{ t('TSX001B_SECTION_REFERENCE') }}</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">{{ t('TSX001B_TABLE_PAIR') }}</th>
+                                        <th scope="col">{{ t('TSX001B_TABLE_MID') }}</th>
+                                        <th scope="col">{{ t('TSX001B_TABLE_ASOF') }}</th>
+                                        <th scope="col">{{ t('TSX001B_TABLE_QUALITY') }}</th>
+                                        <th scope="col">{{ t('TSX001B_TABLE_SOURCE') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="row in referenceRows" :key="row.pair">
+                                        <th scope="row">{{ row.pair }}</th>
+                                        <td>{{ fmtRate(row.mid) }}</td>
+                                        <td>{{ row.asOf }}</td>
+                                        <td>{{ row.quality }}</td>
+                                        <td class="tsx001b-source">{{ row.source }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="tsx-shared-hint">⚠ {{ t('TSX001B_WARN_NO_SERIES') }}</p>
+                    </section>
                 </div>
-            </div>
+            </main>
+
+            <!-- Z-ACTION -->
+            <footer v-if="!isLoading && !isError" class="tsx-shared-action-bar">
+                <p class="tsx-shared-hint">
+                    {{ t('TSX001B_ACTION_DISABLED') }}
+                    <span v-if="isMock" class="tsx-shared-mock-notice"> · {{ t('TSX001B_MOCK_NOTICE') }}</span>
+                </p>
+                <button class="tsx-shared-btn tsx-shared-btn--primary" type="button" :disabled="!canApplyRate">
+                    {{ t('TSX001B_ACTION_APPLY') }}
+                </button>
+            </footer>
         </div>
     </screen-template>
 </template>
 
 <script lang="ts" setup>
 import {onMounted} from 'vue'
+import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
 import {
-    ageLabel,
-    convertedMatrix,
-    displayModes,
-    errorMessage,
-    formatPct,
-    formatRate,
-    formatValue,
-    isStale,
+    SUPPORTED_PAIRS,
+    amountVnd,
+    applyDate,
+    canApplyRate,
+    convertedUsd,
+    errorFor,
+    fmtMoney,
+    fmtRate,
+    getStateLabel,
+    isError,
+    isLoading,
+    isMock,
+    isPairSupported,
+    isRateStale,
     loadData,
-    refreshRates,
-    screenState,
-    setBaseCurrency,
-    setDisplayMode,
-    staleRates,
-    supportedCurrencies,
+    midRate,
+    onFieldChange,
+    onRetry,
+    policy,
+    referenceRows,
     t,
-    toggleTargetCurrency,
-    view
+    targetPair,
 } from './tsx001b.vm'
+
+const router = useRouter()
+
+function onAmountInput(event: Event) {
+    const raw = (event.target as HTMLInputElement).value
+    amountVnd.value = raw === '' ? null : Number(raw)
+    onFieldChange()
+}
+
+function onPairChange(event: Event) {
+    targetPair.value = (event.target as HTMLSelectElement).value
+    onFieldChange()
+}
+
+function onDateInput(event: Event) {
+    applyDate.value = (event.target as HTMLInputElement).value
+    onFieldChange()
+}
+
+function goBack() {
+    router.push({name: 'TSX001A'})
+}
 
 onMounted(() => {
     loadData()
 })
 </script>
 
+<style src="../../tsx.shared.css"></style>
 <style scoped src="./tsx001b.style.css"></style>

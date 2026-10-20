@@ -1,381 +1,378 @@
-# SYS-103 — Tài khoản ngân hàng (nguồn thanh khoản)
+# SYS-103 — TK thanh khoản mặc định (Default Liquidity Account)
 
 |                 |                                          |
 |-----------------|------------------------------------------|
 | **Loại**        | Setting Form                             |
-| **Phân hệ**     | SYS (Settings)                           |
-| **Parent**      | SYS-101                                  |
-| **Menu**        | Cài đặt → Ngân hàng                      |
+| **Phân hệ**     | SYS (System Configuration)                |
+| **Parent**      | SYS-101 (entry point của nhóm SYS)       |
+| **Menu**        | Hệ thống → Cấu hình doanh nghiệp → TK thanh khoản mặc định (cross-link từ status strip) |
 | **Persona chính** | Kế toán trưởng (KTT)                  |
 | **Priority**    | P0 (MVP)                                 |
 | **Độ chín**     | A                                        |
 | **Screen Type** | S3 Setting Form                          |
-| **Pattern**     | FB-15 Configuration Workspace (SDL-A/T2, dropdown + navigation link) |
-| **Bounded Context** | Settings (Supporting — Generic)      |
-| **Damodaran BC** | BC-1 (Data Sources)                    |
+| **Pattern**     | R-fin-L-10 Param/Settings + radio list   |
+| **Bounded Context** | SYS — System Configuration (shared platform) |
+| **Damodaran BC** | BC-1 (Data Sources)                      |
+| **Route**       | `/view/sys/103/a`                        |
+| **API**         | `GET/PUT /api/v1/sys/coa-defaults`       |
+| **Nguồn SoT**   | `.claude/screens/SYS/SYS_DOMAIN_RESET.md` §3 (C6) · `.claude/screens/SYS/SCREEN_SYSTEM_DESIGN.md` §4.3 |
 
 ---
 
 ## §1 Mục đích
 
-Điểm vào cấu hình thanh khoản — chọn TK ngân hàng mặc định hiển thị trên dashboard dòng tiền CF-01. Cấu hình chi tiết tài khoản ngân hàng (bankName, accountNumber, GL mapping, account type) thuộc SET-CF-01; màn SYS-103 chỉ giữ lựa chọn TK mặc định cho CF-01.
+Chọn **tài khoản thanh khoản mặc định** của hệ thống — một **con trỏ** tới 1 trong N tài khoản.
+Master data tài khoản ngân hàng thuộc **CAS-101**; màn này chỉ chọn, không khai báo.
+
+> ⚠ Contract thật là `/api/v1/sys/coa-defaults` — **không có** `/sys/bank-default` (GAP-02).
+> DTO là `CashAccount{accountId, bank, glCode, currency, isDefault}` (GAP-03).
 
 ## §2 User story
 
-> Là **KTT**, tôi muốn **chọn TK mặc định trên dashboard dòng tiền**, để **mở CF-01 đúng tài khoản chính**.
+> Là **KTT**, tôi muốn **chọn tài khoản VCB làm tài khoản thanh khoản mặc định**, để **báo cáo lưu chuyển
+> và dashboard hiển thị đúng tài khoản tiền mặt**.
 
 ## §3 Điều kiện vào / Deep-link
 
 ### 3.1 Điều kiện vào
 
-- Người dùng đã xác thực (đã đăng nhập) với quyền KTT/quản trị.
-- Truy cập từ SYS-101 (Menu → Ngân hàng) hoặc deep-link.
+- Người dùng đã xác thực.
+- Truy cập từ status strip ở SYS-101 (tile "TK thanh khoản mặc định") hoặc deep-link `/view/sys/103/a`.
 
 ### 3.2 Deep-link / Navigation Model
 
 | Loại quan hệ | Khai báo |
 |--------------|----------|
-| **Deep-link** | `/settings/bank-default` → SYS-103 |
-| **Ngữ cảnh** | Parent = SYS-101 (Settings Hub); nhận navigation từ SYS-101 |
+| **Deep-link** | `/view/sys/103/a` → SYS-103 (không cần param) |
+| **Phân cấp** | Parent = **SYS-101** (`parentScreen: 'SYS101A'`) — không hiện trên sidebar chính (R-NAV-01) |
+| **Ngữ cảnh** | Singleton toàn cục → `inherits = []`, `requiredParams = []` (R-NAV-05) |
+| **restoreOnBack** | `enterpriseFormDirty` (R-NAV-04) |
 
 **Navigation detail:**
 
 | Từ | Điều kiện | Đến tiếp | Cơ chế |
 |----|-----------|----------|--------|
-| SYS-101 | Menu → Ngân hàng | SYS-103 | `router.push('/settings/bank-default')` |
-| Deep-link | `/settings/bank-default` | SYS-103 | `router.push('/settings/bank-default')` |
-| SYS-103 | Click [Cấu hình chi tiết] | SET-CF-01 | Mở màn cấu hình chi tiết tài khoản |
-| SYS-103 | Click [Lưu] | — | `PUT /settings/sys/bank-default` (UC-SYS103-002) |
-| SYS-103 | Click [Hủy] | — | Khôi dữ liệu về lần tải cuối |
+| SYS-101 | Click tile "TK thanh khoản mặc định" | SYS-103 | `router.push('/view/sys/103/a')` |
+| SYS-103 | Click [Cấu hình tài khoản ở CAS-101] | CAS-101 | `router.push('/view/cas/101/a')` — **cross-link, không phải parent** (R-NAV-06) |
+| SYS-103 | Click [Lưu] | — | `PUT /api/v1/sys/coa-defaults` (UC-SYS103-002) |
+| SYS-103 | Click [Hủy] | — | khôi phục `originalDefaultAccountId` |
 
 ---
 
 ## §4 Layout (wireframe)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
-> **Business Pattern:** FB-15 Configuration Workspace — Z-CMD (navigation link + [Lưu]/[Hủy]), Z-WORK (form section: dropdown TK mặc định CF-01), Z-ACTION (hint + [Lưu]/[Hủy]). Không tab.
+> **SDL:** `.claude/skills/uk-design/SCREEN_DESIGN_LANGUAGE.md`.
+> **Business Pattern:** R-fin-L-10 Param/Settings — Z-CMD (title + link CAS-101 + [Lưu]/[Hủy]),
+> Z-WORK (radio list tài khoản), Z-ACTION (hint + [Lưu]/[Hủy]). **Không tab.**
 
 ### 4.1 Pattern Decision
 
-**Pattern:** FB-15 Configuration Workspace (SDL-A/T2). Z-CMD chứa navigation link "Cấu hình chi tiết → SET-CF-01" + [Lưu]/[Hủy]; Z-WORK chứa form section duy nhất (dropdown TK mặc định CF-01, options từ SET-CF-01 read-only); Z-ACTION chứa hint + [Lưu]/[Hủy].
-
-**Phù hợp vì:** Task = chọn 1 TK mặc định từ danh sách (dropdown) + navigation link đến cấu hình chi tiết → form tối giản 1 dropdown trong Z-WORK, Z-CMD cố định [Lưu]/[Hủy] + link cấu hình.
+**Pattern:** R-fin-L-10 Param/Settings + radio list.
+**Phù hợp vì:** Task = chọn đúng 1 trong N tài khoản. **Radio list** (không dropdown) để người dùng
+thấy đồng thời ngân hàng · mã TK phụ thu · loại tiền tệ — tránh việc phải mở dropdown từng tài khoản.
 
 ### 4.2 Zone Allocation
 
 | Zone | ASCII Region | Content | Primitive | SDL Rule |
 |------|--------------|---------|-----------|----------|
-| Z-CMD | Top | Title + navigation link [Cấu hình chi tiết → SET-CF-01] + [Lưu] [Hủy] | FP-06, FP-07 | R06, R19-R24 |
-| Z-WORK | Center | Form section: dropdown "TK mặc định CF-01" (options từ SET-CF-01, read-only), empty-state warning + link | FP-01, FP-02 | R07 |
+| Z-CMD | Top | Title + subtitle + link CAS-101 + [Lưu] [Hủy] | FP-06, FP-07 | R06, R19-R24 |
+| Z-WORK | Center | Radio list tài khoản (4 cột) hoặc empty state | FP-01, FP-02 | R07 |
 | Z-ACTION | Bottom | Hint + [Lưu] [Hủy] | FP-06 | R19-R24 |
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (SDL-A / T2 — FB-15 Configuration Workspace)
+FULL SCREEN (R-fin-L-10 Param/Settings)
 ┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ "Ngân hàng — nguồn thanh khoản"                    [Cấu hình chi tiết → SET-CF-01]  │
-│                                                                 [Lưu]  [Hủy]       │
+│ "TK thanh khoản mặc định"                                                    │
+│ "Tài khoản dùng cho báo cáo lưu chuyển và dashboard"  [Cấu hình ở CAS-101]  │
+│                                                              [Lưu]  [Hủy]     │
 ├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
+│  Ngân hàng │ Số tài khoản │ Mã TK phụ thu │ Tiền tệ                        │
+│  (•) VCB   │ VCB-0123456789│ 1121          │ VND                            │
+│  ( ) TCB   │ TCB-9876543210│ 1121          │ VND                            │
 │                                                                               │
-│  Tài khoản hiển thị mặc định trên CF-01:                                      │
-│  [VCB 1234567890 — Nguyễn Văn A        ▼]   ← options từ SET-CF-01         │
-│                                                                               │
-│  (trạng thái rỗng — BR-SYS103-02):                                            │
-│  ⚠ Chưa có tài khoản — [Cấu hình CF → SET-CF-01]                             │
+│  (empty) ∅ Chưa có tài khoản thanh khoản                                     │
+│          Hãy khai báo tài khoản ở [CAS-101]                                   │
 │                                                                               │
 └─ Z-ACTION ─────────────────────────────────────────────────────────────────────┘
-│ Chọn tài khoản ngân hàng làm nguồn thanh khoản mặc định          [Lưu]  [Hủy] │
-│                          ✓ Đã lưu tài khoản mặc định (SAVED)                   │
-│                          ⚠ Đã xảy ra lỗi — [Thử lại] (ERROR)                  │
+│ Tài khoản mặc định dùng cho báo cáo lưu chuyển và dashboard.       [Hủy][Lưu]│
+│                          ✓ Đã lưu tài khoản thanh khoản mặc định (SAVED)      │
+│                          ⚠ Đã xảy ra lỗi — [Thử lại] (ERROR)                   │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
-- Dropdown options đọc read-only từ SET-CF-01 (`CashFlowAccount[]`).
-- Thay đổi dropdown đánh dấu form dirty → enable [Lưu].
-- [Lưu] → `PUT /settings/sys/bank-default { defaultAccountId }`; screenState LOADED → SAVING → SAVED/ERROR; toast theo kết quả.
-- [Hủy] → khôi dữ liệu về lần tải cuối.
-- Nếu SET-CF-01 rỗng → empty state + link đến SET-CF-01 (BR-SYS103-02).
+- Danh sách đọc từ `cashAccounts[]` của contract.
+- Chọn tài khoản → `DIRTY`, enable [Lưu].
+- [Lưu] → `PUT /api/v1/sys/coa-defaults {defaultCf01AccountId}` → SAVING → SAVED/ERROR.
+- [Hủy] → khôi phục `originalDefaultAccountId`.
 
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
 | pageTitle | Z-CMD | title | ✓ | S | always |
-| linkSetCf01 | Z-CMD | link | ✓ | S | always |
-| saveBtn | Z-CMD / Z-ACTION | [PRI] | ✓ | S | LOADED + form có thay đổi |
-| cancelBtn | Z-CMD / Z-ACTION | [DES] | — | S | LOADED + form có thay đổi |
-| defaultAccountSection | Z-WORK | section | ✓ | L | always |
-| defaultAccountDropdown | Z-WORK | select | ✓ | M | section: dropdown TK mặc định |
-| emptyAccountsWarning | Z-WORK | status | — | M | khi SET-CF-01 rỗng |
-| emptyAccountsLink | Z-WORK | link | — | S | khi SET-CF-01 rỗng |
+| pageSubtitle | Z-CMD | subtitle | ✓ | M | always |
+| linkCas101 | Z-CMD | link | ✓ | S | always (cross-link) |
+| saveBtn | Z-CMD / Z-ACTION | [PRI] | ✓ | S | LOADED + DIRTY |
+| cancelBtn | Z-CMD / Z-ACTION | [DES] | — | S | LOADED + DIRTY |
+| accountSection | Z-WORK | section | ✓ | L | LOADED |
+| accountRadio | Z-WORK | radio | ✓ | M | per `cashAccounts[]` |
+| accountColBank | Z-WORK | display | ✓ | S | per row |
+| accountColAccount | Z-WORK | display | ✓ | S | per row |
+| accountColGl | Z-WORK | display | ✓ | S | per row |
+| accountColCurrency | Z-WORK | display | ✓ | S | per row |
+| emptyAccountsState | Z-WORK | empty | — | L | EMPTY_ACCOUNTS |
+| emptyAccountsLink | Z-WORK | link | — | S | EMPTY_ACCOUNTS |
 | actionHint | Z-ACTION | hint | — | S | always |
 | loadingState | Z-WORK | skeleton | — | XL | LOADING |
-| savedIndicator | Z-AUX | feedback | — | S | SAVED |
+| savedToast | Z-AUX | feedback | — | S | SAVED |
 | errorState | Z-AUX | feedback | — | S | ERROR |
 
 ### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| saveBtn | click | save bank default | UC-SYS103-002 (saveBankDefaultSettings) | SAVING → SAVED/ERROR | SYS103_SAVED / SYS103_ERROR_RETRY |
-| cancelBtn | click | discard changes | — | LOADED (khôi dữ liệu) | SYS103_CHANGES_DISCARDED |
-| linkSetCf01 | click | navigate to SET-CF-01 | — | — | — |
-| dropdownChange | change | mark dirty | — | LOADED (dirty) | — |
-| loadData | mount | load bank default + accounts | UC-SYS103-001 / UC-SYS103-003 | INITIAL → LOADING → LOADED | SYS103_LOADING |
-| toast → dismiss | timeout | hide toast | — | LOADED | — |
+| saveBtn | click | `updateCoaDefaults` | ALGO-SYS103-002 (UC-SYS103-002) | SAVING → SAVED/ERROR | SYS103_SAVED / SYS103_ERROR_RETRY |
+| cancelBtn | click | discard changes | — | LOADED | SYS103_CHANGES_DISCARDED |
+| accountRadio | change | mark dirty + validate | ALGO-SYS103-002 | DIRTY | — |
+| linkCas101 | click | navigate | — | — | — |
+| loadData | mount | `getCoaDefaults` | ALGO-SYS103-001 / ALGO-SYS103-003 | INITIAL → LOADING → LOADED/EMPTY_ACCOUNTS | SYS103_LOADING |
+| retry | click | reload | ALGO-SYS103-001 | LOADING → LOADED | SYS103_RETRY |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| `cashAccounts[]` rỗng | Chưa khai báo tài khoản ở CAS-101 | Empty state + link CAS-101 | Khai báo ở CAS-101 rồi quay lại |
+| `defaultCf01AccountId` không có trong catalog | Dữ liệu không nhất quán | Hiện cảnh báo; chặn lưu nếu không chọn lại | Chọn lại tài khoản |
+
+### 4.7 ALGO Mapping
+
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| accountRadio / emptyAccountsState | ALGO-SYS103-003 | Nạp catalog tài khoản (read-only) |
+| saveBtn | ALGO-SYS103-002 | Lưu tài khoản mặc định (validate BR-SYS103-01) |
+| loadData | ALGO-SYS103-001 | Nạp trạng thái mặc định hiện tại |
 
 ---
 
 ## §5 Trường & control
 
 | Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|----------|------|:--:|-----------------|
-| `defaultAccountDropdown` | TK mặc định CF-01 | Select | | BankDefaultSettingsDTO.defaultAccountId (options từ CashFlowAccountVO[]) |
-| `linkSetCf01` | Cấu hình chi tiết → SET-CF-01 | Link | | Navigation đến cấu hình chi tiết tài khoản |
+|----|----------|------|----|-----------------|
+| F1 | Ngân hàng | display | — | `cashAccounts[].bank` |
+| F2 | Số tài khoản | display | — | `cashAccounts[].accountId` |
+| F3 | Mã tài khoản phụ thu | display | — | `cashAccounts[].glCode` |
+| F4 | Tiền tệ | display | — | `cashAccounts[].currency` |
+| F5 | Chọn tài khoản mặc định | radio | ✓ | `defaultCf01AccountId` (BR-SYS103-01) |
 
----
+> **Không có** `bankName`, `accountNumber`, `accountName` — không có trong contract (GAP-03).
 
 ## §6 Hành động
 
-| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
-|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| saveBtn | Lưu | PRI | Click [Lưu] | UC-SYS103-002 | defaultAccountId | BR-SYS103-01 (phải tồn tại trong SET-CF-01) | `PUT /settings/sys/bank-default` | Toast "Đã lưu" | Error toast | SAVING → SAVED/ERROR | SYS103_SAVE |
-| cancelBtn | Hủy | DES | Click [Hủy] | — | — | — | Khôi dữ liệu về lần tải cuối | LOADED | — | LOADED | SYS103_CANCEL |
-| linkSetCf01 | Cấu hình chi tiết → SET-CF-01 | NAV | Click link | — | — | — | Mở SET-CF-01 | — | — | — | SYS103_LINK_CF01 |
-| dropdownChange | Chọn TK | INPUT | Change dropdown | UC-SYS103-002 | accountId | BR-SYS103-01 | Đánh dấu form dirty (enable [Lưu]) | — | — | LOADED (dirty) | SYS103_DEFAULT_ACCOUNT |
-| loadData | Tải dữ liệu | — | Screen mount | UC-SYS103-001 / UC-SYS103-003 | — | — | `GET` bank default + accounts (mock) | LOADED | ERROR | INITIAL → LOADING → LOADED | SYS103_LOADING |
-
----
+| Mã | Hành động | Loại | Command/Query | Điều kiện | Tác động |
+|----|-----------|------|---------------|-----------|----------|
+| A1 | Lưu | submit | `PUT /api/v1/sys/coa-defaults` | DIRTY + hợp lệ | Ghi `defaultCf01AccountId`; SAVED |
+| A2 | Hủy | cancel | — | DIRTY (xác nhận) | Khôi phục `originalDefaultAccountId` |
+| A3 | Chọn tài khoản | change | — | LOADED | Đánh dấu DIRTY |
+| A4 | Mở CAS-101 | navigation | — | always | `router.push('/view/cas/101/a')` |
+| A5 | Thử lại | retry | `GET /api/v1/sys/coa-defaults` | ERROR | LOADING → LOADED |
 
 ## §7 API / dữ liệu (DTO definitions)
 
-> **Traceability:** DTOs trace to `domain/design.md` §4 VOs/Entity + §8 Domain Service + ALGO-SYS103-001/002/003.
+**Endpoint:** `GET/PUT /api/v1/sys/coa-defaults`.
+**Nguồn:** `uk.core/fixtures/api_registry/sys-coa-defaults.json`.
 
 ### 7.1 Request DTO
 
 ```typescript
-interface UpdateBankDefaultSettingsRequest {
-    defaultAccountId: string;
+interface CoaDefaultsUpdateRequest {
+  defaultCf01AccountId: string;   // BR-SYS103-01
 }
-
-interface BankDefaultSettingsQuery {}
 ```
 
 ### 7.2 Result DTO
 
 ```typescript
-interface BankDefaultSettingsDTO {
-    configId: string;
-    defaultAccountId: string;
-    defaultAccountName: string;
-    updatedAt: string;
-    updatedBy: string;
+interface CashAccount {
+  accountId: string;
+  bank: string;
+  glCode: string;
+  currency: string;
+  isDefault: boolean;
 }
 
-interface CashFlowAccountVO {
-    id: string;
-    bankName: string;
-    accountNumber: string;
-    accountName: string;
-    currency: 'VND' | 'USD';
-}
-
-interface BankDefaultSettingsVO {
-    defaultAccountId: string;
-    defaultAccountName: string;
-    updatedAt: string;
+interface CoaDefaultsResponse {
+  sourceClass: string;
+  source: string;
+  how: string;
+  defaultCf01AccountId: string;
+  cashAccounts: CashAccount[];
+  coaTemplate: string;
+  links: {feedsDecision: string[]; setting: string[]};
 }
 ```
+
+> ⚠ **DOMAIN_GAP-01**: `PUT` là fixture passthrough — overlay in-memory, không persist, không validate.
 
 ### 7.3 Enums
 
-| Enum | Values |
-|------|--------|
-| `Currency` | `VND`, `USD` |
-
----
+```typescript
+// Mức quyền / trạng thái không có trong resource này.
+// dataStatus-like enum: không áp dụng.
+```
 
 ## §8 Empty / Error States
 
-| State | Copy VN |
-|-------|---------|
-| **INITIAL** | Trang tải, cài đặt chưa được fetch |
-| **LOADING** | "Đang tải..." — đang lấy accounts + settings |
-| **LOADED** | Form hiển thị dropdown TK mặc định |
-| **DIRTY** | User thay đổi chọn TK, [Lưu] enable |
-| **SAVING** | [Lưu] disable + loading indicator |
-| **SAVED** | "Đã lưu tài khoản mặc định" (SYS103_SAVED), quay LOADED |
-| **ERROR** | "Đã xảy ra lỗi khi lưu — [Thử lại]" (SYS103_ERROR_RETRY) |
-| **EMPTY_ACCOUNTS** | "Chưa có tài khoản — [Cấu hình CF]" (BR-SYS103-02) |
-
----
+| State | Điều kiện | Copy (vi) | Hành vi |
+|-------|-----------|-----------|---------|
+| `LOADING` | đang gọi GET | "Đang tải…" | skeleton |
+| `EMPTY_ACCOUNTS` | `cashAccounts[]` rỗng | "Chưa có tài khoản thanh khoản — [Khai báo ở CAS-101]" | ẩn [Lưu]/[Hủy] |
+| `ERROR` (load) | GET lỗi | "Đã xảy ra lỗi" + [Thử lại] | giữ màn |
+| `ERROR` (save) | PUT lỗi | "Không lưu được tài khoản mặc định." | giữ form |
+| validation rỗng | chưa chọn | "Vui lòng chọn một tài khoản." | chặn lưu |
+| validation lạ | id không trong catalog | "Tài khoản không hợp lệ." | chặn lưu |
 
 ## §9 State Machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> INITIAL
-    INITIAL --> LOADING: mount / loadData()
-    LOADING --> LOADED: bank default + accounts nhận OK
-    LOADING --> ERROR: API failure
-    LOADED --> LOADED: dropdown thay đổi (đánh dấu dirty)
-    LOADED --> DIRTY: dropdown thay đổi
-    DIRTY --> SAVING: click [Lưu]
-    SAVING --> SAVED: API trả OK
-    SAVING --> ERROR: API lỗi
-    SAVED --> LOADED: toast tắt (3s)
-    ERROR --> LOADING: click [Thử lại] / loadData lại
-    DIRTY --> LOADED: click [Hủy] (khôi dữ liệu)
+```
+INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──select──▶ DIRTY ──save──▶ SAVING
+   │                  │                                │                 │
+   │                  ├──no accounts──▶ EMPTY_ACCOUNTS │                 │
+   │                  └──error──▶ ERROR ◀──error───────┘                 │
+   │                                    │                              │
+   │                                    └──retry──▶ LOADING            ├─ok──▶ SAVED ──3s──▶ LOADED
+   └──────────────────────────────────────────────────────────────────────┘
 ```
 
-**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
-- `INITIAL`: Page loaded, settings not yet fetched.
-- `LOADING`: GET accounts + settings in-flight.
-- `LOADED`: Form displayed.
-- `DIRTY`: User changed selection, save available.
-- `SAVING`: PUT settings in-flight.
-- `SAVED`: Save confirmed.
-- `ERROR`: Save or load error.
-
----
+| State | Mô tả |
+|-------|-------|
+| INITIAL | Màn vừa mở |
+| LOADING | `GET /sys/coa-defaults` đang chạy |
+| LOADED | Radio list hiển thị |
+| EMPTY_ACCOUNTS | Catalog rỗng → empty state + link CAS-101 |
+| DIRTY | Đã chọn tài khoản khác |
+| SAVING | `PUT` đang chạy |
+| SAVED | Lưu thành công |
+| ERROR | Lỗi nạp/lưu |
 
 ## §10 §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+| UI element | DTO field | Domain concept | ALGO | Use Case |
+|------------|-----------|----------------|------|----------|
+| accountRadio | `cashAccounts[].accountId` | CashAccount / LiquidityDefault | ALGO-SYS103-002 | UC-SYS103-002 |
+| accountColBank | `cashAccounts[].bank` | CashAccount | ALGO-SYS103-003 | UC-SYS103-003 |
+| accountColGl | `cashAccounts[].glCode` | GlCode | ALGO-SYS103-003 | UC-SYS103-003 |
+| accountColCurrency | `cashAccounts[].currency` | CashAccount | ALGO-SYS103-003 | UC-SYS103-003 |
+| emptyAccountsState | `cashAccounts[]` (rỗng) | CashAccountCatalog | ALGO-SYS103-003 | UC-SYS103-003 |
+| saveBtn | `defaultCf01AccountId` | LiquidityDefault | ALGO-SYS103-002 | UC-SYS103-002 |
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 12 items, PASS ≥10).
-
-**§10 items traced (từ UI thực tế của SYS-103a):**
-
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|---|-------------|------|----------------|-----------|------|----------|----------|
-| 1 | headerTitle | DISPLAY | Page title - Ngân hàng — nguồn thanh khoản | — | — | Static | LOADED |
-| 2 | linkSetCf01 | NAVIGATION | Link cấu hình chi tiết SET-CF-01 | — | — | LOADED | — |
-| 3 | defaultAccountDropdown | SELECT | TK mặc định CF-01 | BankDefaultSettingsDTO.defaultAccountId | UC-SYS103-002 | LOADED | Change → dirty |
-| 4 | accountOption | DISPLAY | CashFlowAccountVO — tài khoản option | CashFlowAccountVO[] | UC-SYS103-003 | LOADED | — |
-| 5 | accountOptionLabel | DISPLAY | CashFlowAccountVO — label | CashFlowAccountVO.accountNumber | UC-SYS103-003 | LOADED | — |
-| 6 | emptyAccountsWarning | STATUS | Chưa có tài khoản | — | UC-SYS103-003 | LOADED | — (shown when no accounts) |
-| 7 | emptyAccountsLink | NAVIGATION | [Cấu hình CF] → SET-CF-01 | — | — | LOADED | Click → navigate SET-CF-01 |
-| 8 | saveBtn | COMMAND | Lưu cài đặt TK mặc định | — | UC-SYS103-002 | DIRTY | Click → save |
-| 9 | cancelBtn | COMMAND | Hủy / khôi dữ liệu | — | UC-SYS103-002 | DIRTY | Click → discard |
-| 10 | loadingState | FEEDBACK | Loading skeleton | — | UC-SYS103-001 | LOADING | — |
-| 11 | savedIndicator | FEEDBACK | Đã lưu xác nhận | — | UC-SYS103-002 | SAVED | — |
-| 12 | errorState | FEEDBACK | Lỗi lưu/tải | — | UC-SYS103-002 | ERROR | — + retry |
-
-**Total: 12 items. Status: PASS (≥10).**
-
----
+> Chi tiết: `domain/design.md` §6.1 (15 screen items).
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|-----------|--------|----------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 12 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-SYS103-001/002/003 |
-| 4 | §4 SDL Pattern Decision (FB-15 + SDL-A/T2) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK / Z-ACTION) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
-| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 7 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix SYS103_ | PASS | §13: 17 keys vi/en parity |
-| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
-| 14 | §11 checklist itself present | PASS | This section |
+| # | Checklist Item | Status | Evidence |
+|---|----------------|--------|----------|
+| 1 | §1 Mục đích | PASS | §1 |
+| 2 | §2 User story | PASS | §2 |
+| 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 |
+| 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
+| 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F5) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A5) |
+| 7 | §7 API/DTO đúng contract | PASS | §7 (`sys-coa-defaults.json`) |
+| 8 | §8 Empty/Error states | PASS | §8 |
+| 9 | §9 State machine | PASS | §9 (8 states) |
+| 10 | §10 §36A Domain Traceability | PASS | §10 |
+| 11 | §11 Checklist | PASS | This section |
+| 12 | §12 Damodaran BC Mapping | PASS | §12 |
+| 13 | §13 I18N keys (JSON) | PASS | §13 |
+| 14 | §14 Liên kết (parent/cross-link/context) | PASS | §14 |
+| 15 | Không có nút giả / tab giả | PASS | §6 |
+| 16 | TNCN / portfolio metrics | N/A | SYS — TAX-001 / CFN xử lý |
 
----
+**Checklist Result: 15 PASS / 1 N/A / 0 FAIL**
 
 ## §12 §36D — Damodaran BC Mapping
 
-SYS-103 thuộc Bounded Context **Settings (Supporting — Generic)**, sub-domain **Bank Account Default Configuration**, mapping **BC-1 (Data Sources)** — bank account data feeding CF dashboard.
-
-| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
-|----|----------------|------------------|------------------|-------------|---------|
-| BC-1 (Data Sources) | Default bank account | — | domain/design.md §3, §9 | defaultAccountDropdown (#3) | defaultAccountId chọn nguồn dữ liệu thanh khoản cho CF-01 |
-| BC-1 (Data Sources) | Cash flow accounts | — | domain/design.md §3, §9 | accountOption, accountOptionLabel (#4, #5) | CashFlowAccountVO[] đọc read-only từ SET-CF-01 |
-| BC-1 (Data Sources) | Navigation to data source config | — | domain/design.md §3 | linkSetCf01 (#2), emptyAccountsLink (#7) | Navigation tới nguồn cấu hình dữ liệu (SET-CF-01) |
-
-**Status: PASS** — BC-1 (Data Sources) mapping hợp lệ, không invent.
-
----
+| BC | Vai trò với màn | Bằng chứng |
+|----|------------------|------------|
+| BC-1 (Data Sources) | Tài khoản thanh khoản mặc định là dữ liệu đầu vào cho báo cáo lưu chuyển | `sys-coa-defaults.json` (`sourceClass: "C"`) |
+| BC-14 (Liquidity) | Dùng để hiển thị tài khoản tiền mặt chính trên dashboard | `links.feedsDecision` gồm MAIN-CF-01 |
 
 ## §13 I18N keys
 
-> **Namespace:** Singleton group `SYS/103` (chỉ có variant a) → prefix theo hard rule `{MODULE}{NNN}_` = `SYS103_`. Validator extract variant từ path `SYS/103/a/SPEC.md`.
->
-> **Parity:** vi/en = 17/17, không key trùng. Giá trị chuẩn theo domain/design.md §6.3 + §13.3 planned keys.
+> Nguồn chuẩn: `.claude/screens/SYS/103/a/i18n/vi.json` + `en.json` (khớp 1–1 với
+> `src/views/sys/103/a/sys103.vm.ts`).
 
 ```json
 {
-  "SYS103_TITLE": "SYS-103 — Tài khoản ngân hàng (nguồn thanh khoản)",
-  "SYS103_LOADING": "Đang tải...",
+  "SYS103_TITLE": "TK thanh khoản mặc định",
+  "SYS103_SUBTITLE": "Tài khoản dùng cho báo cáo lưu chuyển và dashboard",
+  "SYS103_LOADING": "Đang tải…",
   "SYS103_ERROR": "Đã xảy ra lỗi",
-  "SYS103_NO_DATA": "Không có dữ liệu",
   "SYS103_SAVE": "Lưu",
   "SYS103_CANCEL": "Hủy",
-  "SYS103_LINK_CF01": "Cấu hình chi tiết → SET-CF-01",
-  "SYS103_DEFAULT_ACCOUNT": "TK mặc định CF-01",
-  "SYS103_EMPTY_ACCOUNTS": "Chưa có tài khoản",
-  "SYS103_EMPTY_ACCOUNTS_LINK": "Cấu hình CF",
-  "SYS103_SAVED": "Đã lưu tài khoản mặc định",
-  "SYS103_ERROR_RETRY": "Đã xảy ra lỗi khi lưu. [Thử lại]",
-  "SYS103_SELECT_ACCOUNT": "Chọn tài khoản ngân hàng",
-  "SYS103_CHANGES_SAVED": "Các thay đổi đã được lưu",
-  "SYS103_CHANGES_DISCARDED": "Đã hủy các thay đổi",
-  "SYS103_RETRY": "Thử lại"
+  "SYS103_LINK_CAS101": "Cấu hình tài khoản ở CAS-101",
+  "SYS103_SECTION_ACCOUNTS": "Danh sách tài khoản thanh khoản",
+  "SYS103_DEFAULT_ACCOUNT": "Tài khoản mặc định",
+  "SYS103_SELECT_ACCOUNT": "Chọn tài khoản",
+  "SYS103_COL_BANK": "Ngân hàng",
+  "SYS103_COL_ACCOUNT": "Số tài khoản",
+  "SYS103_COL_GL": "Mã TK phụ thu",
+  "SYS103_COL_CURRENCY": "Tiền tệ",
+  "SYS103_EMPTY_ACCOUNTS": "Chưa có tài khoản thanh khoản",
+  "SYS103_EMPTY_ACCOUNTS_HINT": "Hãy khai báo tài khoản ngân hàng ở CAS-101 trước khi chọn mặc định.",
+  "SYS103_EMPTY_ACCOUNTS_LINK": "Khai báo ở CAS-101",
+  "SYS103_SAVED": "Đã lưu tài khoản thanh khoản mặc định",
+  "SYS103_ERROR_RETRY": "Không lưu được tài khoản mặc định.",
+  "SYS103_CHANGES_DISCARDED": "Bạn có thay đổi chưa lưu. Hủy bỏ?",
+  "SYS103_RETRY": "Thử lại",
+  "SYS103_HINT": "Tài khoản mặc định dùng cho báo cáo lưu chuyển và dashboard.",
+  "SYS103_VALIDATION_REQUIRED": "Vui lòng chọn một tài khoản.",
+  "SYS103_VALIDATION_UNKNOWN": "Tài khoản không hợp lệ.",
+  "SYS103_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
 }
 ```
 
-**§13 total: 17 keys. Format: `SYS103_N`. vi/en parity: OK (17/17). Status: PASS.**
-
----
-
 ## §14 Liên kết
 
-- **Parent**: [SYS-101](../101/a/SPEC.md) — Settings Hub
-- **Siblings**: [SYS-102](../102/a/SPEC.md) — Thuế suất mô hình · [SYS-104](../104/a/SPEC.md) — Phân quyền màn hình · [SYS-105](../105/a/SPEC.md) — Kỳ phân tích · [SYS-106](../106/a/SPEC.md) — Locale Settings · [SYS-107](../107/a/SPEC.md) — Ngôn ngữ & định dạng
-- **Domain**: [./domain/design.md](./domain/design.md) — Settings BC, §6.1 Screen Item Traceability (12 items), UC-SYS103-001/002/003, ALGO-SYS103-001/002/003
-- **Entity**: [./entity/design.md](./entity/design.md)
-- **API**: PUT /settings/sys/bank-default, GET bank default + accounts
-- **Upstream source**: SET-CF-01 (Cấu hình chi tiết tài khoản ngân hàng) — cung cấp `CashFlowAccount[]` cho dropdown. **Link pending:** SET-CF-01 chưa có SPEC file trong repo.
-- **Consumer**: CF-01 (Dashboard dòng tiền) — dùng `defaultAccountId` làm TK hiển thị mặc định. **Link pending:** CF-01 chưa có SPEC file trong repo.
+### 14.1 Liên kết
 
-### 14.1 Context Contracts
+| Màn | Loại quan hệ | Nội dung | Cơ chế |
+|-----|--------------|-----------|--------|
+| SYS-101 | **parent (hierarchy)** | Entry point của nhóm SYS; status strip có tile dẫn tới màn này | `parentScreen: 'SYS101A'` |
+| CAS-101 | **cross-link** | Master data tài khoản ngân hàng — KHÔNG phải parent (R-NAV-06) | `router.push('/view/cas/101/a')` |
+| CAS-001 | **consumer** | Đọc `defaultCf01AccountId` (chưa đọc trong prototype → GAP) | `links.feedsDecision` |
 
-| Target Screen | Link Type | Context Contract |
-|---------------|-----------|------------------|
-| SET-CF-01 | Upstream source | Cung cấp `CashFlowAccount[]` (id, bankName + accountNumber) read-only cho dropdown |
-| CF-01 | Downstream consumer | Dùng `defaultAccountId` làm TK hiển thị mặc định trên dashboard |
+### 14.2 Context Contracts
 
-### 14.2 Acceptance Criteria
+| Screen | inherits | requiredParams | restoreOnBack | Bằng chứng |
+|--------|----------|----------------|---------------|-----------|
+| SYS103A | `[]` | `[]` | `['enterpriseFormDirty']` | R-NAV-04/05 |
 
-#### AC-1: Load bank default settings
+### 14.3 Acceptance Criteria
 
-```
-Given: KTT open SYS-103
-When:  GET bank default + accounts succeed
-Then:  Dropdown điền sẵn TK mặc định; options từ SET-CF-01
-And:   screenState = LOADED
-```
+#### AC-1: Nạp danh sách
 
-#### AC-2: Save bank default
+- **Given** người dùng mở `/view/sys/103/a`
+- **When** `GET /api/v1/sys/coa-defaults` trả về
+- **Then** radio list hiển thị đúng `cashAccounts[]`, tài khoản mặc định được chọn.
 
-```
-Given: User chọn TK khác, click [Lưu]
-When:  PUT /settings/sys/bank-default success
-Then:  Toast "Đã lưu tài khoản mặc định"; screenState LOADED → SAVING → SAVED → LOADED
-And:   isDirty = false
-```
+#### AC-2: Lưu
 
-#### AC-3: Empty accounts
+- **Given** người dùng chọn tài khoản khác
+- **When** bấm [Lưu]
+- **Then** `PUT /api/v1/sys/coa-defaults {defaultCf01AccountId}` được gọi; state → SAVED.
 
-```
-Given: SET-CF-01 không có tài khoản
-When:  Load SYS-103
-Then:  Hiển thị empty state "Chưa có tài khoản — [Cấu hình CF]"
-And:   Link [Cấu hình CF] điều hướng đến SET-CF-01
-```
+#### AC-3: Tài khoản không hợp lệ
+
+- **Given** `defaultCf01AccountId` không nằm trong `cashAccounts[]`
+- **When** bấm [Lưu]
+- **Then** hiện lỗi "Tài khoản không hợp lệ." và **không** gọi PUT.
+
+#### AC-4: Empty state
+
+- **Given** `cashAccounts[]` rỗng
+- **Then** hiện empty state kèm link "Khai báo ở CAS-101" và ẩn [Lưu]/[Hủy].

@@ -1,73 +1,143 @@
-# TSX-102 — Entity Design
+# TSX-102a — Entity Design
 
-**Screen:** Period spine & horizon hệ thống
-**Bounded Context:** Time Series Settings (Supporting — Generic)
-**Spec:** `../SPEC.md` §5, §9
+**Screen:** TSX-102a — Period spine & kỳ so sánh mặc định
+**Bounded Context:** SYS — System Settings (Core · Period Spine) — *co-owner với SYS-105*
+**Spec:** `../SPEC.md` §5, §7
+**Contract:** `uk.core/fixtures/api_registry/sys-period.json` (`GET/PUT /api/v1/sys/period`) ·
+`uk.fn/fn.ctx/func/app/insight/insight_app_service.py` (`POST /api/v1/insight/periods`)
+
+> ⚠ `sys/period` là **system of record dùng chung** (GAP-02).
+> TSX-102 ghi `grain` + `compareSpan`; SYS-105 ghi `periodId` + `periodLabel`.
 
 ---
 
 ## Value Objects
 
-### MaxHistoryVO
+### PeriodSpineVO (contract `GET/PUT /api/v1/sys/period`)
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| months | number | required, 1..120 | Max tháng giữ lại | UI number input |
-| quarters | number | computed | ≈ months/3 | computed |
-| years | number | required, 1..20 | Max năm giữ lại | UI number input |
+| periodId | string | required | Kỳ hiện hành — **thuộc SYS-105**, TSX-102 **không ghi** | `periodId` |
+| periodLabel | string | required | Nhãn kỳ hiện hành — **thuộc SYS-105** | `periodLabel` |
+| asOf | string | ISO date | Ngày hiệu lực — read-only | `asOf` |
+| grain | string | `'M'` \| `'Q'` \| `'Y'` (BR-TSX-011) | Đơn vị thời gian gốc — **TSX-102 sở hữu** | `grain` |
+| compareSpan | string | `'qoq'` \| `'yoy'` \| `'none'` (BR-TSX-011) | Kỳ so sánh mặc định — **TSX-102 sở hữu** | `compareSpan` |
+| dataStatus | string | chỉ `'has_bctc'` (GAP-08) | Trạng thái dữ liệu — **không** dùng làm nguồn trạng thái | `dataStatus` |
+| availablePeriods | string[] | required, 4 kỳ (GAP-09) | Trục kỳ của spine — read-only | `availablePeriods` |
 
-### FiscalYearConfigVO
-
-| Field | Type | Validation | Description | Source |
-|---|---|---|---|---|
-| startMonth | number | 1..12, from SYS-01 | Tháng bắt đầu năm TC | SYS-01 sync |
-| label | string | computed | e.g., "T1 (Jan)" | computed |
-
-### SpineDisplayRulesVO
+### InsightPeriodStatusVO (contract `POST /api/v1/insight/periods`)
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| allowFutureActual | boolean | default false | Cho phép actual future? | UI checkbox |
-| showUncertified | boolean | default true | Hiện bản nháp? | UI checkbox + badge |
+| periodId | string | required | Mã kỳ | `periods[].periodId` |
+| readiness | string | `'Trống'` \| `'Đủ'` \| `'Thiếu'` | Mức sẵn sàng dữ liệu — **nguồn trạng thái chính** (BR-TSX-037) | `periods[].readiness` |
+| certStatus | string | `'Đã chốt'` \| `'Nháp'` \| `'Mở lại'` | Trạng thái chứng thực | `periods[].certStatus` |
+| dupontReady | boolean | — | Có pack DuPont hay không | `periods[].dupontReady` |
+| certifiedBy | string \| null | — | Người chứng thực | `periods[].certifiedBy` |
+| certifiedAt | string \| null | ISO 8601 | Thời điểm chứng thực | `periods[].certifiedAt` |
 
-### SystemSpineConfig (Aggregate Root)
+### UpdatePeriodSpineRequestVO — **command DTO chỉ 2 field** (BR-TSX-010)
 
 | Field | Type | Validation | Description | Source |
 |---|---|---|---|---|
-| configId | string | PK | Spine config identity | system |
-| maxHistoryMonths | number | required, 1..120 | Max tháng | UI |
-| maxHistoryYears | number | required, 1..20 | Max năm | UI |
-| fiscalYearStartMonth | number | from SYS-01 | Tháng NT | SYS-01 sync |
-| displayRules | SpineDisplayRulesVO | required | Quy tắc hiển thị | UI |
-| updatedAt | date | required | Last modified | system |
-| updatedBy | string | required | Last modifier | system |
+| grain | string | `'M'` \| `'Q'` \| `'Y'` | Đơn vị thời gian gốc | user input |
+| compareSpan | string | `'qoq'` \| `'yoy'` \| `'none'` | Kỳ so sánh mặc định | user input |
 
-**Invariant:** `maxHistoryMonths >= maxHistoryYears * 12`
-**Invariant:** `maxHistoryMonths >= 3` (minimum 1 quarter)
-**Warning:** Reducing max below existing data → warn user
+> ⚠ **KHÔNG** có `periodId` · `periodLabel` · `asOf` · `dataStatus` · `availablePeriods` trong body `PUT`.
+
+### SpinePeriodRowVO — **derived**
+
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| periodId | string | required | Mã kỳ | `periods[].periodId` |
+| readiness | string | required | Mức sẵn sàng | `periods[].readiness` |
+| certStatus | string | required | Trạng thái chứng thực | `periods[].certStatus` |
+
+### Trường **không có trong contract** (không đưa vào màn)
+
+`spineId` · `owner` · `revision` · `updatedAt` (server) ·
+`dataStatus` dạng READY/INCOMPLETE/STALE (GAP-08) ·
+`downloadUrl`/`fileSize`/`rowCount` (GAP-04).
 
 ---
 
-## DTOs (from SPEC.md §9)
+## Entity (Aggregate Root — shared resource)
+
+### PeriodSpine
+
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| periodId | string | required | Kỳ hiện hành — SYS-105 sở hữu | `periodId` |
+| periodLabel | string | required | Nhãn kỳ hiện hành — SYS-105 sở hữu | `periodLabel` |
+| asOf | string | ISO date | Ngày hiệu lực | `asOf` |
+| grain | string | `'M'` \| `'Q'` \| `'Y'` | Đơn vị thời gian gốc — TSX-102 sở hữu | `grain` |
+| compareSpan | string | `'qoq'` \| `'yoy'` \| `'none'` | Kỳ so sánh mặc định — TSX-102 sở hữu | `compareSpan` |
+| dataStatus | string | chỉ `'has_bctc'` | Trạng thái dữ liệu | `dataStatus` |
+| availablePeriods | string[] | required | Trục kỳ của spine (4 kỳ) | `availablePeriods` |
+
+**Invariants**
+- Màn này **ghi đúng 2 field**: `grain` + `compareSpan` (BR-TSX-010).
+- `periodId` / `periodLabel` **không bao giờ** nằm trong body `PUT` (BR-TSX-010).
+- `grain` ∈ `GRAINS`; `compareSpan` ∈ `COMPARE_SPANS`; ngoài tập → fallback `'Q'` / `'qoq'` (BR-TSX-036).
+- `dataStatus` chỉ có 1 giá trị → **không** dùng làm nguồn trạng thái (GAP-08 · BR-TSX-037).
+- `availablePeriods` (4 kỳ) ≠ `insight/periods` (8 kỳ) → phải hiện cảnh báo (GAP-09 · BR-TSX-038).
+- `asOf` không hiển thị tại màn này — không thuộc 2 field được ghi và không phục vụ quyết định.
+
+### SpinePeriodRow
+
+| Field | Type | Validation | Description | Source |
+|---|---|---|---|---|
+| periodId | string | required | Mã kỳ | `periods[].periodId` |
+| readiness | string | `'Trống'` \| `'Đủ'` \| `'Thiếu'` | Mức sẵn sàng dữ liệu | `periods[].readiness` |
+| certStatus | string | `'Đã chốt'` \| `'Nháp'` \| `'Mở lại'` | Trạng thái chứng thực | `periods[].certStatus` |
+
+**Invariants**
+- Bảng lấy từ `insight/periods` (**8** kỳ) — nguồn trạng thái chính.
+- Thứ tự giữ nguyên như server trả về (thời gian tăng dần).
+- `certStatus = "Đã chốt"` → badge màu ok; còn lại → màu cảnh báo.
+
+---
+
+## DTOs (SPEC §7 — contract thật)
+
+### Request DTO
+
+| DTO | Fields | Usage |
+|---|---|---|
+| `InsightPeriodsRequest` | `orgTaxId: string \| null` | `POST /api/v1/insight/periods` |
+| `UpdatePeriodSpineRequest` | `grain: string`, `compareSpan: string` | `PUT /api/v1/sys/period` — **chỉ 2 field** (BR-TSX-010) |
+
+### Response DTO
 
 | DTO | Fields | Source |
 |---|---|---|
-| `SystemSpineConfigDTO` | maxHistoryMonths, maxHistoryYears, fiscalYearStartMonth, displayRules, updatedAt, updatedBy | GET /settings/ts/spine |
-| `UpdateSpineConfigDTO` | maxHistoryMonths?, maxHistoryYears?, fiscalYearStartMonth?, displayRules? | PUT /settings/ts/spine |
+| `PeriodSpineVO` | `periodId, periodLabel, asOf, grain, compareSpan, dataStatus, availablePeriods[]` | `GET /api/v1/sys/period` |
+| `InsightPeriodStatusVO[]` | `periodId, readiness, certStatus, dupontReady, certifiedBy, certifiedAt` | `POST /api/v1/insight/periods` |
+| `SpinePeriodRowVO[]` | `periodId, readiness, certStatus` | derived (projection) |
 
 ---
 
-## Validation Rules (from SPEC.md §8)
+## Empty / Error States
 
-1. **BR-TSX-102-01:** `maxHistoryMonths / 3 >= maxHistoryQuarters` (derived)
-2. **BR-TSX-102-02:** Reducing max below existing data → show warning *"Một số view có thể cắt dải"*
-3. **BR-TSX-102-03:** `fiscalYearStartMonth` synced from SYS-01 (read-only if SYS-01 locked)
+| State | Copy (vi) | Domain Meaning |
+|---|---|---|
+| `LOADING` | "Đang tải period spine…" | 2 nguồn đang chạy song song |
+| `ERROR` (load) | "Không tải được period spine" + [Thử lại] | 1 nguồn lỗi → màn dừng ở ERROR |
+| `ERROR` (save) | "Không lưu được period spine." | `PUT` lỗi → giữ nguyên giá trị form |
+| Grain không hợp lệ | "Đơn vị thời gian gốc không hợp lệ." | `grain ∉ {M,Q,Y}` → nút [Lưu] disabled |
+| Span không hợp lệ | "Kỳ so sánh mặc định không hợp lệ." | `compareSpan ∉ {qoq,yoy,none}` → nút [Lưu] disabled |
+| Sai lệch danh sách kỳ | "Danh sách kỳ của period spine khác danh sách kỳ có dữ liệu chỉ tiêu — màn phân tích dùng hợp nhất hai nguồn." | GAP-09 · BR-TSX-038 |
+| Ownership note | "Màn này chỉ ghi 2 trường: … Kỳ hiện hành do SYS-105 quản lý nên không sửa được ở đây." | BR-TSX-010 |
+| Ownership warning | "Hai màn dùng chung một tài nguyên — khi lưu, chỉ 2 trường của TSX-102 được ghi, các trường của SYS-105 được giữ nguyên." | GAP-02 |
+| Không có giá trị | "—" | `periodId` / `periodLabel` rỗng |
+| Lưu xong | "Đã lưu đơn vị thời gian gốc và kỳ so sánh" | `PUT` thành công |
 
 ---
 
 ## Data Source
 
-- **Calendar spine:** derived from maxHistory + fiscalYearStartMonth
-- **BC Reference:** BC-3 (Time Spine)
-- **Consumed by:** DATA-06 (H-03), TS-01, TS-02, UID-002
-- **Sync:** fiscalYearStartMonth from SET-SYS-01
+- **Spine (đọc & ghi 2 field):** `GET/PUT /api/v1/sys/period` — **co-owner** với SYS-105 (GAP-02).
+- **Trạng thái kỳ:** `POST /api/v1/insight/periods` — nguồn trạng thái chính (GAP-08).
+- **BC Reference:** BC-3 (Time Spine).
+- **Consumed by:** TSX-001a (trục kỳ & kỳ so sánh) · TSX-002a · TSX-002b · TSX-003a.
+- **Co-owner:** SYS-105 (ghi `periodId` / `periodLabel` trên cùng 1 resource).

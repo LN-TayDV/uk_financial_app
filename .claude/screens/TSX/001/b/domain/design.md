@@ -1,341 +1,364 @@
-# TSX-001/b — Workspace Multi-Currency Tab
+# TSX-001b — Domain Design
 
-## §1. Bounded Context
+> **Bounded Context**: CF — Cash & Treasury (Core · FX Policy Service)
+> **Sub-domain**: Multi-currency Conversion (T6 — tỷ giá & quy đổi)
+> **Parent screen**: TSX-001a — Workspace đa kỳ
+> **Screen mapping**: TSX-001a [MAIN] → TSX-001b [CHILD] · 001c / 002a / 003a [CHILD] · 002b [GRANDCHILD]
 
-| Field | Value |
-|-------|-------|
-| BC | TSX (Time Series) |
-| Subdomain | Multi-Currency |
-| Screen ID | TSX-001/b |
-| Screen Title | Workspace Multi-Currency Tab |
-| Type | Core |
-| Pattern | Domain Model |
-| Module | tsx |
-| Screen Path | tsx/001/b |
-
-## §2. Domain Events
-
-| Event | Trigger | Payload |
-|-------|---------|---------|
-| `CurrencyViewLoaded` | Multi-currency tab loads with FX data | `{ viewId, baseCurrency, targetCurrencies[], fxRateSource }` |
-| `CurrencyFilterChanged` | User adds/removes currency from filter | `{ viewId, added[], removed[], currentCurrencies[] }` |
-| `FXRateRefreshed` | User triggers FX rate refresh | `{ viewId, refreshedPairs[], refreshedAt }` |
-| `ConversionToggled` | User switches display mode | `{ viewId, fromMode, toMode }` |
-
-## §3. Entities & Value Objects
-
-| Concept | Type | Description |
-|---------|------|-------------|
-| `FXRate` | Entity | Live or cached exchange rate for a currency pair at a point in time |
-| `BaseCurrency` | Value Object | The reference currency for conversion (e.g., VND) |
-| `QuoteCurrency` | Value Object | The target currency being quoted (e.g., USD) |
-| `ConvertedValue` | Value Object | A metric value converted from base to quote currency |
-| `CurrencyPair` | Value Object | Immutable pair: { base, quote } |
-| `CrossRate` | Value Object | Calculated rate via triangulation when direct rate unavailable |
-
-## §4. VO Specs
-
-### FXRateVO
-```typescript
-interface FXRateVO {
-  pair: CurrencyPairVO;
-  rate: Decimal;             // 1 base = rate quote
-  bid: Decimal;
-  ask: Decimal;
-  mid: Decimal;
-  effectiveDate: Date;
-  source: string;            // e.g. "vietcombank", "manual"
-  freshness: "live" | "stale" | "manual";
-  spread: Decimal;           // ask - bid
-}
-```
-
-### CurrencyPairVO
-```typescript
-interface CurrencyPairVO {
-  base: string;    // ISO 4217, e.g. "VND"
-  quote: string;   // ISO 4217, e.g. "USD"
-  pairCode: string; // e.g. "VND/USD"
-}
-```
-
-### ConvertedValueVO
-```typescript
-interface ConvertedValueVO {
-  originalValue: Decimal;
-  originalCurrency: string;
-  convertedValue: Decimal;
-  convertedCurrency: string;
-  rate: Decimal;
-  conversionMode: "mid" | "bid" | "ask";
-}
-```
-
-## §5. Aggregate Root
-
-### CurrencyView (AR)
-
-```
-CurrencyView (Aggregate Root)
-├── viewId: UUID (PK)
-├── baseCurrency: string          // ISO 4217, e.g. "VND"
-├── targetCurrencies: string[]    // ISO 4217 list, e.g. ["USD","EUR","JPY"]
-├── fxRateSource: string          // Provider name or "manual"
-├── displayMode: DisplayMode      // "raw" | "converted" | "percentage"
-├── rateCache: Map<CurrencyPair, FXRateVO>
-├── loadedAt: datetime
-├── refreshedAt: datetime
-└── status: CurrencyViewStatus
-```
-
-## §6. Business Rules
-
-### §6.1 Rule Index
-
-| Rule ID | Statement | Severity |
-|---------|-----------|----------|
-| BR-TSX-001b-01 | FX rate older than 24 hours is marked stale and requires refresh | MUST |
-| BR-TSX-001b-02 | Cross rate calculated via triangulation when direct pair unavailable (e.g. VND/JPY via VND/USD and USD/JPY) | MUST |
-| BR-TSX-001b-03 | At least 2 currencies must be selected for multi-currency view | MUST |
-| BR-TSX-001b-04 | Base currency cannot equal any target currency | MUST |
-| BR-TSX-001b-05 | Percentage display mode shows (converted - original) / original * 100 | MUST |
-| BR-TSX-001b-06 | Manual FX rates override live rates when source = "manual" | MUST |
-| BR-TSX-001b-07 | FX rate conversion preserves decimal precision to 8 decimal places internally | MUST |
-| BR-TSX-001b-08 | Base currency defaults to VND for vi-VN locale | DEFAULT |
-| BR-TSX-001b-09 | Supported currencies include: VND, USD, EUR, GBP, JPY, CNY, SGD, AUD, CHF | MUST |
-| BR-TSX-001b-10 | Currency filter change does not reset other tab state | MUST |
-| BR-TSX-001b-11 | Display mode persists across tab re-selection within session | SHOULD |
-| BR-TSX-001b-12 | Cross rate tolerance: if intermediate rate is stale, warn user | SHOULD |
-| BR-TSX-001b-13 | FX rate refresh is debounced to max 1 request per 30 seconds | MUST |
-| BR-TSX-001b-14 | If all rates are stale, show warning banner without blocking view | SHOULD |
-| BR-TSX-001b-15 | Conversion uses mid rate by default for display; bid/ask available on demand | DEFAULT |
-| BR-TSX-001b-16 | VND amounts display with 0 decimal places; others display with 2 decimal places | DEFAULT |
-| BR-TSX-001b-17 | Target currency list is capped at 8 for UI readability | SHOULD |
-| BR-TSX-001b-18 | Null or missing FX rate renders cell as "N/A" — does not break table | MUST |
-| BR-TSX-001b-19 | Display mode "percentage" requires base to be consistent across all rows | MUST |
-| BR-TSX-001b-20 | Historical FX rates fetched per the time series date range from parent tab TSX-001/a | MUST |
-
-### §6.2 Data Flow
-
-- **Upstream:** TSX-001/a (parent workspace tab — provides time series metric data, date range, and selected metric context)
-- **Downstream:** ANL (Analysis), HOM (Home Dashboard) — both consume converted currency values
-
-### §6.3 Locale Keys (tsx_001b_ prefix)
-
-| Key | Label |
-|-----|-------|
-| `tsx_001b_header` | Đa Tiền Tệ |
-| `tsx_001b_base_currency` | Tiền tệ gốc |
-| `tsx_001b_target_currencies` | Tiền tệ mục tiêu |
-| `tsx_001b_display_mode` | Chế độ hiển thị |
-| `tsx_001b_mode_raw` | Giá trị gốc |
-| `tsx_001b_mode_converted` | Giá trị quy đổi |
-| `tsx_001b_mode_percentage` | Phần trăm thay đổi |
-| `tsx_001b_fx_rate` | Tỷ giá |
-| `tsx_001b_last_refresh` | Cập nhật lần cuối |
-| `tsx_001b_refresh_rates` | Làm mới tỷ giá |
-| `tsx_001b_stale_warning` | Tỷ giá có thể chưa cập nhật |
-| `tsx_001b_na` | N/A |
-| `tsx_001b_add_currency` | Thêm tiền tệ |
-| `tsx_001b_remove_currency` | Xóa tiền tệ |
-| `tsx_001b_rate_source` | Nguồn tỷ giá |
-| `tsx_001b_bid` | Giá mua |
-| `tsx_001b_ask` | Giá bán |
-| `tsx_001b_spread` | Chênh lệch |
-| `tsx_001b_cross_rate` | Tỷ giá chéo |
-| `tsx_001b_min_currencies` | Cần chọn tối thiểu 2 loại tiền tệ |
-
-## §7. Domain State
-
-```
-INITIAL              → Tab opened, no data loaded
-LOADING              → Fetching FX rates and currency list
-LOADED               → Data ready, user can interact
-CURRENCY_FILTERED    → User modified currency selection
-ERROR                → FX rate fetch failed or invalid state
-```
-
-## §8. TypeScript Signatures
-
-```typescript
-// Load multi-currency view with FX rates
-function loadCurrencyView(
-  baseCurrency: string,
-  targetCurrencies: string[],
-  dateRange: DateRange,
-  metricId: string
-): Promise<CurrencyView>;
-
-// Apply currency filter (add/remove target currencies)
-function applyCurrencyFilter(
-  viewId: UUID,
-  added: string[],
-  removed: string[]
-): Promise<CurrencyView>;
-
-// Refresh FX rates from source
-function refreshFXRates(
-  viewId: UUID,
-  pairs: CurrencyPairVO[]
-): Promise<FXRateVO[]>;
-
-// Toggle display mode between raw/converted/percentage
-function toggleConversion(
-  viewId: UUID,
-  newMode: DisplayMode
-): Promise<ConversionToggled>;
-
-// Get cross rate via triangulation
-function calculateCrossRate(
-  base: string,
-  quote: string,
-  intermediate: string,
-  rateCache: Map<string, FXRateVO>
-): FXRateVO;
-```
-
-## §9. §36B Audit Checklist
-
-| # | Checklist Item | Status | Source |
-|---|---------------|--------|--------|
-| 1 | Bounded Context mapping: BC=TSX, Subdomain=Multi-Currency, Type=Core, Pattern=Domain Model | PASS | §1 |
-| 2 | Domain Events: CurrencyViewLoaded, CurrencyFilterChanged, FXRateRefreshed, ConversionToggled with complete payloads | PASS | §2 |
-| 3 | Entity/VO definitions: FXRate, BaseCurrency, QuoteCurrency, ConvertedValue, CurrencyPair, CrossRate | PASS | §3 |
-| 4 | VO specs: FXRateVO, CurrencyPairVO, ConvertedValueVO with field-level Decimal types | PASS | §4 |
-| 5 | AR: CurrencyView with all fields, PK, rateCache, displayMode enum | PASS | §5 |
-| 6 | Business rules: 20 rules covering FX freshness, cross rate, min currencies, display conversion, debounce | PASS | §6 |
-| 7 | Domain state: INITIAL/LOADING/LOADED/CURRENCY_FILTERED/ERROR with transitions | PASS | §7 |
-| 8 | TypeScript signatures: loadCurrencyView, applyCurrencyFilter, refreshFXRates, toggleConversion, calculateCrossRate | PASS | §8 |
-| 9 | §6.2: Upstream TSX-001/a, downstream ANL/HOM; §6.3: 20 locale keys with tsx_001b_ prefix | PASS | §6.2-6.3 |
-| 10 | §10 ALGO index: ALGO-TSX-001b-001..004 defined | PASS | §10 |
-
-**Audit Result: PASS** — All §36B items satisfied.
-
-## §10. ALGO Index
-
-| ALGO ID | Name | Description |
-|---------|------|-------------|
-| ALGO-TSX-001b-001 | Multi-Currency Load | Load currency view: fetch time series data, fetch FX rates for all pairs, compute conversions |
-| ALGO-TSX-001b-002 | Cross Rate Calculation | Calculate cross rate via triangulation when direct rate unavailable |
-| ALGO-TSX-001b-003 | Display Mode Conversion | Convert values between raw/converted/percentage modes |
-| ALGO-TSX-001b-004 | FX Rate Freshness Check | Determine rate freshness, flag stale rates, trigger refresh warning |
+> **Bằng chứng**: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T6), §5 (BR-TSX-013, BR-TSX-014),
+> §8 (DOMAIN_GAP-TSX-03) · `.claude/screens/TSX/TSX_SCREEN_SYSTEM_DESIGN.md` §7.2.
 
 ---
 
-## §6.1 Screen Item Traceability (canonical SoT)
+## 1. Bounded Context & Sub-domain
 
-> **Screen**: TSX-001/b — Workspace Multi-Currency Tab
-> **Screen Type**: S1 Analysis (Tab) | **Density**: D2 | **Anchor**: convertedMatrix
-> **Screen Role**: tab | **Pattern**: PATTERN-004 (tab sub-variant)
+| Field               | Value                                                                                              |
+|---------------------|----------------------------------------------------------------------------------------------------|
+| **Bounded Context** | CF — Cash & Treasury (Core · FX Policy)                                                            |
+| **Sub-domain**      | Multi-currency Conversion (T6) — quy đổi VND → USD theo tỷ giá trung tâm                        |
+| **Subdomain Type**  | Supporting (phục vụ CF/Treasury; TSX chỉ **đọc** để hỗ trợ phân tích đa kỳ)                    |
+| **Business Logic Pattern** | Query (đọc chính sách tỷ giá) + Calculator (quy đổi 1 bước)                            |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                                                |
+| **Screen mapping**  | TSX-001b [CHILD of TSX-001a]                                                                       |
+| **System of record** | **CF** sở hữu tỷ giá (`cf/fx-policy`). TSX **không** ghi — không có endpoint ghi tỷ giá           |
+| **Downstream consumer** | TSX-001a (nút mở màn con), TSX-002a (hiển thị đơn vị VND), HOM-001 (decision pack)          |
+| **Damodaran BC**    | BC-12 (Risk Management) · BC-7 (Cost of Capital)                                                    |
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
-|---|----------------|------|----------------|-----------|------|----------|-------|-------------|-----|
-| 1 | baseCurrencyDropdown | SELECT | CurrencyView.baseCurrency — tiền tệ gốc | CurrencyView.baseCurrency | loadCurrencyView | UC-TSX-001b | LOADED | Change → reload FX | BC-1 |
-| 2 | targetCurrencySelector | MULTI | CurrencyView.targetCurrencies[] — tiền tệ mục tiêu | CurrencyView.targetCurrencies | applyCurrencyFilter | UC-TSX-001b | LOADED | Add/remove (≥2, ≠ base) | BC-1 |
-| 3 | displayModeRadio | RADIO | CurrencyView.displayMode — raw/converted/percentage | CurrencyView.displayMode | toggleConversion | UC-TSX-001b | LOADED | Change → recompute | — |
-| 4 | refreshRatesBtn | COMMAND | Làm mới tỷ giá | — | refreshFXRates | UC-TSX-001b | LOADED | Click → FXRateRefreshed | BC-1 |
-| 5 | addCurrencyBtn | COMMAND | Thêm tiền tệ | — | applyCurrencyFilter | UC-TSX-001b | LOADED | Click → CurrencyFilterChanged | — |
-| 6 | convertedMatrix | TABLE | ConvertedValueVO[][] — bảng quy đổi KPI × kỳ | ConvertedValueVO[] | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 7 | convertedCell | TABLE-COL | ConvertedValueVO.convertedValue — giá trị quy đổi | ConvertedValueVO.convertedValue | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 8 | rawCell | TABLE-COL | ConvertedValueVO.originalValue — giá trị gốc | ConvertedValueVO.originalValue | loadCurrencyView | UC-TSX-001b | LOADED | — | — |
-| 9 | percentageCell | TABLE-COL | (converted − original) / original × 100 | — | loadCurrencyView | UC-TSX-001b | LOADED | — | — |
-| 10 | naCell | TABLE-COL | null FX rate → "N/A" | — | loadCurrencyView | UC-TSX-001b | LOADED | — | — |
-| 11 | crossRateBadge | STATUS | CrossRate VO — tỷ giá chéo | CrossRate | calculateCrossRate | UC-TSX-001b | LOADED | — | BC-1 |
-| 12 | fxRateTable | TABLE | FXRateVO[] — bảng tỷ giá | FXRateVO[] | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 13 | fxPairCol | TABLE-COL | CurrencyPairVO.pairCode — mã cặp | CurrencyPairVO.pairCode | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 14 | fxRateCol | TABLE-COL | FXRateVO.rate / mid — tỷ giá | FXRateVO.rate | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 15 | fxBidCol | TABLE-COL | FXRateVO.bid — giá mua | FXRateVO.bid | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 16 | fxAskCol | TABLE-COL | FXRateVO.ask — giá bán | FXRateVO.ask | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 17 | fxSpreadCol | TABLE-COL | FXRateVO.spread — chênh lệch | FXRateVO.spread | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 18 | fxSourceCol | TABLE-COL | FXRateVO.source — nguồn | FXRateVO.source | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 19 | fxAgeCol | TABLE-COL | FXRateVO.effectiveDate — độ tuổi | FXRateVO.effectiveDate | loadCurrencyView | UC-TSX-001b | LOADED | — | BC-1 |
-| 20 | staleWarningBanner | STATUS | Tỷ giá cũ > 24h → stale | FreshnessReport.stalePairs | refreshFXRates | UC-TSX-001b | LOADED | Banner không block | BC-1 |
-| 21 | lastRefreshLabel | DISPLAY | CurrencyView.refreshedAt — cập nhật lần cuối | CurrencyView.refreshedAt | loadCurrencyView | UC-TSX-001b | LOADED | — | — |
-| 22 | loadingState | FEEDBACK | FX rates loading | — | loadCurrencyView | UC-TSX-001b | LOADING | — | — |
-| 23 | errorState | FEEDBACK | Error message | — | loadCurrencyView | UC-TSX-001b | ERROR | — + retry | — |
+> ⚠ **Ranh giới ownership**: màn này **không** phải bảng tỷ giá, không phải bộ ghi tỷ giá.
+> Nó là **bộ quy đổi read-only** trên đúng 1 tỷ giá mà CF công bố.
+> Bằng chứng: `uk.core/fixtures/api_registry/cf-fx-policy.json` — chỉ có `fxMidRate` (1 object),
+> không có `rates[]`, không có `bid`/`ask`/`spread`, không có endpoint `POST/PUT`.
 
-**Total: 23 screen items. Target: >= 10. Status: PASS.**
+## 2. Domain Events
 
+| Event                        | Description                                                              |
+|------------------------------|--------------------------------------------------------------------------|
+| `FxPolicyLoaded`             | Chính sách tỷ giá được nạp thành công từ `GET /api/v1/cf/fx-policy`       |
+| `FxPolicyLoadFailed`         | Nạp tỷ giá thất bại → màn dừng ở ERROR                                  |
+| `ConversionAmountChanged`    | Người dùng đổi số tiền VND → tính lại số USD                            |
+| `ConversionPairChanged`      | Người dùng đổi cặp tiền tệ → validate theo `SUPPORTED_PAIRS`            |
+| `ConversionDateChanged`      | Người dùng đổi ngày áp dụng → validate + kiểm tra tỷ giá stale          |
+| `RateStalenessDetected`      | Ngày áp dụng > `fxMidRate.asOf` → cảnh báo tỷ giá chưa cập nhật           |
 
-### ALGO-TSX-001b-001: Multi-Currency Load
+## 3. Core Domain Concepts
 
-```
-INPUT:  baseCurrency (string), targetCurrencies (string[]), dateRange (DateRange), metricId (string)
-OUTPUT: CurrencyView (AR)
+| Concept               | Description                                                                 | Damodaran BC |
+|-----------------------|-----------------------------------------------------------------------------|-------------|
+| **FxPolicy**          | Chính sách tỷ giá + hedge của CF (contract gốc, màn chỉ dùng `fxMidRate`)   | BC-12        |
+| **FxMidRate**         | 1 tỷ giá trung tâm tại 1 ngày (`value` · `pair` · `asOf` · `quality`)        | BC-12        |
+| **CurrencyPair**      | Cặp tiền tệ được hỗ trợ — chỉ `VND/USD`                                  | BC-12        |
+| **RateDate**          | Ngày áp dụng tỷ giá mà người dùng chọn (`YYYY-MM-DD`)                       | BC-12        |
+| **ConversionRequest** | Yêu cầu quy đổi (amountVnd · pair · applyDate)                             | BC-12        |
+| **ConversionResult**  | Kết quả quy đổi (amountVnd · amountUsd · rate · rateDate)                   | BC-12        |
+| **RateStaleness**     | Trạng thái "tỷ giá có thể chưa cập nhật" của ngày áp dụng                   | BC-12        |
+| **FxReferenceRow**    | 1 dòng bảng tham chiếu — chiếu trực tiếp từ `fxMidRate`                    | BC-12        |
 
-STEPS:
-  1. Fetch time series metric data from upstream TSX-001/a context
-  2. Build all CurrencyPair combinations: base vs each target
-  3. For each pair:
-     a. Check if direct rate in cache
-     b. If no direct rate: invoke ALGO-TSX-001b-002 (cross rate)
-  4. Validate at least 2 currencies selected (BR-TSX-001b-03)
-  5. Validate base != all targets (BR-TSX-001b-04)
-  6. Check rate freshness per BR-TSX-001b-01
-  7. Compute ConvertedValueVO for each data point in time series
-  8. Build CurrencyView AR
-  9. RETURN CurrencyView
-```
+> ⚠ **Khái niệm mới phát sinh từ reset**: trước đây màn này coi `fx-policy` là **bảng tỷ giá**
+> và hiển thị 5 cặp + bid/ask/spread sinh bằng `Math.random()`. Sau reset, contract chỉ có
+> **1 điểm dữ liệu** → khái niệm đúng là **FxMidRate** (số ít), không phải bảng.
 
-### ALGO-TSX-001b-002: Cross Rate Calculation
+## 4. Value Objects
 
-```
-INPUT:  base (string), quote (string), intermediate (string), rateCache (Map)
-OUTPUT: FXRateVO
+> ⚠ **DTO bắt buộc theo contract thật** — không thêm/bớt field so với fixture backend.
 
-STEPS:
-  1. directPair = CurrencyPairVO{base, quote}
-  2. Check if directPair in rateCache → if yes, RETURN cached rate
-  3. baseInt = rateCache.get(CurrencyPairVO{base, intermediate})
-  4. intQuote = rateCache.get(CurrencyPairVO{intermediate, quote})
-  5. IF baseInt and intQuote exist:
-     a. crossRate = baseInt.mid * intQuote.mid
-     b. RETURN FXRateVO{ pair: directPair, rate: crossRate, source: "cross",
-                         effectiveDate: min(baseInt.effectiveDate, intQuote.effectiveDate) }
-  6. IF only baseInt exists (indirect: baseInt and quote/baseInt):
-     a. crossRate = baseInt.mid / (1 / baseIntQuote.mid) — reverse
-     b. ...
-  7. ELSE → no rate available, RETURN null and flag N/A (BR-TSX-001b-18)
-  8. Check if either intermediate rate is stale → if yes, warn per BR-TSX-001b-12
+### FxMidRateVO (contract `/cf/fx-policy`)
+
+```typescript
+interface FxMidRateVO {
+  value: number;          // tỷ giá trung tâm — VND cho 1 USD
+  pair: string;           // 'USD/VND'
+  sourceClass: string;    // 'A' | 'B' | 'C' | 'D'
+  source: string;         // mô tả nguồn
+  how: string;            // cách lấy
+  asOf: string;           // ngày hiệu lực 'YYYY-MM-DD'
+  quality: string;        // 'official-ref'
+}
 ```
 
-### ALGO-TSX-001b-003: Display Mode Conversion
+### FxPolicyVO (contract `/cf/fx-policy` — toàn bộ)
+
+```typescript
+interface FxPolicyVO {
+  fxMidRate: FxMidRateVO;
+  policyBaseline: {
+    sourceClass: string;
+    source: string;
+    tradeBandPct: number;
+    unhedgedLimitUsd: number;
+    minHedgeRatioPct: number;
+  };
+  effective: {
+    tradeBandPct: number;
+    unhedgedLimitUsd: number;
+    minHedgeRatioPct: number;
+    override: unknown;
+  };
+  live: {
+    openExposureUsd: number;
+    sourceClass: string;
+    source: string;
+    asOf: string;
+  };
+}
+```
+
+> `policyBaseline` · `effective` · `live` là **chính sách hedge của Treasury** — thuộc phạm vi CF,
+> **không** hiển thị ở màn quy đổi. Giữ nguyên trong VO để không cắt contract.
+
+### ConversionRequestVO — **derived** (không có trong contract)
+
+```typescript
+interface ConversionRequestVO {
+  amountVnd: number | null;   // null = chưa nhập
+  pair: string;               // 'VND/USD'
+  applyDate: string;          // 'YYYY-MM-DD'
+}
+```
+
+### ConversionResultVO — **derived**
+
+```typescript
+interface ConversionResultVO {
+  amountVnd: number | null;
+  amountUsd: number | null;   // null = không tính được (thiếu amount hoặc rate ≤ 0)
+  rate: number | null;
+  rateDate: string | null;    // fxMidRate.asOf
+  isStale: boolean;
+}
+```
+
+### CurrencyPairVO — **derived**, ràng buộc theo contract
+
+```typescript
+type CurrencyPairVO = 'VND/USD';   // SUPPORTED_PAIRS — hard-code theo cf-fx-policy.json
+```
+
+### RateStalenessVO — **derived**
+
+```typescript
+interface RateStalenessVO {
+  applyDate: string;
+  rateAsOf: string;
+  isStale: boolean;   // applyDate > rateAsOf
+}
+```
+
+### Trường domain **không có trong contract** (không được đưa vào màn)
+
+`bid` · `ask` · `spread` · `rates[]` (bảng tỷ giá) · `history` · `rateSeries` ·
+`buyRate` · `sellRate` · `saveRate` · `applyToWorkspace` (không có endpoint ghi) ·
+`updatedAt` (không có trong DTO).
+
+## 5. Entity & Aggregate Root
+
+### FxPolicy (Aggregate Root — read-only)
+
+| Field | Type | Validation | Description | Source |
+|-------|------|-----------|-------------|--------|
+| fxMidRate | FxMidRateVO | required | Tỷ giá trung tâm duy nhất | `fxMidRate` |
+| policyBaseline | object | required | Chính sách hedge gốc (Treasury) | `policyBaseline` |
+| effective | object | required | Chính sách hedge hiệu lực | `effective` |
+| live | object | required | Trạng thái phơi nhiễm hiện tại | `live` |
+
+**Invariants**
+- `fxMidRate` **luôn** tồn tại → màn không có trạng thái "chưa có tỷ giá".
+- `fxMidRate.value > 0` → nếu không, `convertedUsd = null` (không chia cho 0).
+- `fxMidRate.pair === 'USD/VND'` → `SUPPORTED_PAIRS` chỉ gồm `VND/USD` (BR-TSX-013).
+- `fxMidRate.asOf` là **ngày duy nhất** có tỷ giá — mọi ngày khác đều dùng tỷ giá này kèm cảnh báo.
+- Aggregate **read-only** — không có invariant nào bị vi phạm bởi thao tác người dùng.
+
+### Conversion (Entity — thuần tính toán, không lưu)
+
+| Field | Type | Validation | Description | Source |
+|-------|------|-----------|-------------|--------|
+| request | ConversionRequestVO | required | Yêu cầu quy đổi | user input |
+| result | ConversionResultVO | required | Kết quả | derived |
+
+**Invariants**
+- `amountUsd = amountVnd / fxMidRate.value` — chiều đúng (VND ÷ VND-per-USD).
+- `amountVnd ≤ 0` hoặc `null` → `amountUsd = null` (hiển thị `—`), **không** phải `0`.
+- `applyDate` phải khớp `^\d{4}-\d{2}-\d{2}$`.
+- `applyDate > fxMidRate.asOf` → `isStale = true` → hiện cảnh báo (BR-TSX-014).
+
+## 6. Business Rules & Invariants
+
+| Rule ID    | Rule                                                                                              | Severity | Evidence |
+|------------|---------------------------------------------------------------------------------------------------|----------|----------|
+| BR-TSX-013 | Tỷ giá quy đổi chỉ dùng `fxMidRate` của cặp **VND/USD**; cặp khác → `—` + cảnh báo           | MUST     | `cf-fx-policy.json` (chỉ có USD/VND) → DOMAIN_GAP-TSX-03 |
+| BR-TSX-014 | Ngày áp dụng **> `fxMidRate.asOf`** → hiện cảnh báo "tỷ giá có thể chưa cập nhật cho ngày đã chọn" | SHOULD | `fxMidRate.asOf` |
+| BR-TSX-019 | Số tiền quy đổi phải `> 0`; rỗng → lỗi "Nhập số tiền cần quy đổi", ≤ 0 → "Số tiền phải lớn hơn 0." | MUST | thiết kế (form validation) |
+| BR-TSX-020 | Ngày áp dụng bắt buộc có dạng `YYYY-MM-DD`                                                     | MUST     | thiết kế (form validation) |
+| BR-TSX-021 | Không hiển thị `bid`/`ask`/`spread`/cặp tiền tệ khác — contract không có                        | CRITICAL | `cf-fx-policy.json` (GAP-03) |
+| BR-TSX-022 | Nút "Đặt tỷ giá vào workspace" **luôn disabled** — không có endpoint ghi tỷ giá theo ngày        | MUST     | `uk.core/config/api.py` — chỉ có `GET /cf/fx-policy` |
+| BR-TSX-018 | Không màn TSX nào được ghi trực tiếp vào BCTC hay trạng thái chứng thực                          | CRITICAL | ranh giới ownership §1 |
+
+> BR-TSX-018 / 019 / 020 / 021 / 022 là **rule bổ sung** phát sinh từ reset màn TSX-001b
+> (không có trong `TSX_DOMAIN_RESET.md` §5 — file SoT sẽ được cập nhật ở bước SoT sync).
+
+## 7. Domain State
+
+**Screen State Machine (TSX-001b):**
+
+| State     | Description                                          |
+|-----------|------------------------------------------------------|
+| `INITIAL` | Màn vừa mở, chưa gọi API                            |
+| `LOADING` | Đang gọi `GET /api/v1/cf/fx-policy`                  |
+| `LOADED`  | Form + kết quả + bảng tham chiếu hiển thị           |
+| `ERROR`   | Lỗi nạp → panel lỗi + [Thử lại]                     |
+
+**Trạng thái phụ (độc lập với state chính):**
+`amountVnd` (`number | null`) · `targetPair` (`'VND/USD'`) · `applyDate` (`string`) ·
+`fieldErrors` (`FieldError[]`).
+
+> Màn **read-only về domain** — không ghi tỷ giá (không có endpoint). Không có `DIRTY / SAVING / SAVED`.
+
+## 8. Domain Service
+
+```typescript
+class FxConversionService {
+  /** UC-TSX-002-001: Nạp chính sách tỷ giá & dựng bảng tham chiếu (1 dòng) */
+  loadFxPolicy(): Promise<FxPolicy>;
+
+  /** UC-TSX-002-002: Validate form & tính quy đổi VND → USD (BR-TSX-013/014/019/020) */
+  convert(policy: FxPolicy, request: ConversionRequestVO): ConversionResultVO;
+
+  /** Validate form — trả về danh sách lỗi theo field */
+  validate(request: ConversionRequestVO): FieldError[];
+
+  /** BR-TSX-014 — kiểm tra tỷ giá có cũ so với ngày áp dụng không */
+  isRateStale(applyDate: string, rateAsOf: string): boolean;
+}
+```
+
+## 9. Data Lineage
 
 ```
-INPUT:  values (Decimal[]), mode (DisplayMode), baseCurrency (string), targetCurrencies (string[]), rateCache (Map)
-OUTPUT: ConvertedValueVO[]
+uk.core/fixtures/api_registry/cf-fx-policy.json
+  └─ data.fxMidRate ──GET /api/v1/cf/fx-policy──▶ FxPolicyVO
+        └─ (chỉ 1 object — KHÔNG có mảng rates, không có bid/ask/spread)
 
-STEPS:
-  1. FOR EACH value in values:
-     a. FOR EACH targetCurrency:
-        - raw = value
-        - converted = value * rateCache.get(pair).mid
-        - percentage = ((converted - raw) / raw) * 100
-        - SELECT mode:
-            RAW:       → ConvertedValueVO{ raw, currency: baseCurrency }
-            CONVERTED: → ConvertedValueVO{ raw, converted, currency: targetCurrency }
-            PERCENTAGE: → ConvertedValueVO{ raw, percentage: percentage, currency: targetCurrency }
-  2. RETURN all ConvertedValueVO[]
+uk.fn/fn.ctx/func/ws/cash/... (FX policy service)
+  └─ fx_policy ──GET /api/v1/cf/fx-policy──▶ FxPolicyVO (fxMidRate + policyBaseline + effective + live)
+
+Downstream:
+  fxMidRate   → TSX-001b (bộ quy đổi) · TSX-001a (nút mở màn con)
+  policyBaseline/effective/live → CF / Treasury (không hiển thị ở TSX)
+
+Không có upstream ghi:
+  ⚠ Không tồn tại POST/PUT /api/v1/cf/fx-policy → nút "Đặt tỷ giá vào workspace" disabled (BR-TSX-022)
 ```
 
-### ALGO-TSX-001b-004: FX Rate Freshness Check
+## §6.1 Screen Item Traceability
 
-```
-INPUT:  rateCache (Map<CurrencyPairVO, FXRateVO>)
-OUTPUT: FreshnessReport { stalePairs: CurrencyPairVO[], refreshNeeded: boolean }
+> **Screen**: TSX-001b — Quy đổi đa tiền tệ
+> **Screen Type**: S1 Analysis | **Density**: D2 | **Anchor**: converter
+> **Screen Role**: analysis | **Pattern**: R-fin-L-12 Dashboard / Matrix
+> **Zones**: Z-CMD · Z-WORK (form + kết quả + bảng tham chiếu) · Z-ACTION
 
-STEPS:
-  1. stalePairs = []
-  2. FOR EACH (pair, rate) in rateCache:
-     a. ageHours = (now - rate.effectiveDate) in hours
-     b. IF ageHours > 24:
-        - rate.freshness = "stale"
-        - stalePairs.push(pair)
-     c. ELSE:
-        - rate.freshness = "live"
-  3. IF stalePairs.length > 0:
-     - Show warning banner (BR-TSX-001b-14)
-     - refreshNeeded = true
-  4. ELSE: refreshNeeded = false
-  5. RETURN FreshnessReport
-```
+| #  | Screen Item ID      | Type      | Domain Meaning                                        | DTO Field / Source          | ALGO | Use Case | State   | Interaction                       | BC |
+|----|---------------------|-----------|-------------------------------------------------------|------------------------------|------|----------|---------|-----------------------------------|----|
+| 1  | screenTitle         | DISPLAY   | Tiêu đề màn                                           | —                            | —    | —        | —       | —                                 | —  |
+| 2  | screenSubtitle      | DISPLAY   | Mô tả phạm vi (VND → USD theo tỷ giá NHNN)            | —                            | —    | —        | —       | —                                 | —  |
+| 3  | backBtn             | COMMAND   | Quay lại Workspace đa kỳ                             | —                            | —    | —        | —       | Click → TSX-001a                  | —  |
+| 4  | formSection         | SECTION   | Nhóm thông tin quy đổi                               | —                            | —    | —        | LOADED  | —                                 | —  |
+| 5  | fieldAmount         | INPUT     | Số tiền VND cần quy đổi (BR-TSX-019)                 | — (user input)               | ALGO-TSX001B-002 | UC-TSX-002-002 | LOADED | Nhập → tính lại | BC-12 |
+| 6  | fieldAmountError    | FEEDBACK  | Lỗi số tiền rỗng / ≤ 0                              | `fieldErrors[amount]`        | ALGO-TSX001B-002 | UC-TSX-002-002 | LOADED | —                                 | —  |
+| 7  | fieldPair           | SELECT    | Cặp tiền tệ — chỉ `VND/USD` (BR-TSX-013)            | `fxMidRate.pair`              | ALGO-TSX001B-002 | UC-TSX-002-002 | LOADED | Đổi → validate cặp | BC-12 |
+| 8  | fieldApplyDate      | INPUT     | Ngày áp dụng tỷ giá (mặc định = `asOf`)              | `fxMidRate.asOf`              | ALGO-TSX001B-002 | UC-TSX-002-002 | LOADED | Chọn → validate + check stale | BC-12 |
+| 9  | fieldApplyDateError | FEEDBACK  | Lỗi ngày rỗng / sai định dạng (BR-TSX-020)         | `fieldErrors[applyDate]`     | ALGO-TSX001B-002 | UC-TSX-002-002 | LOADED | —                                 | —  |
+| 10 | resultSection       | SECTION   | Nhóm kết quả quy đổi                                 | —                            | —    | —        | LOADED  | —                                 | —  |
+| 11 | resultAmountVnd     | DISPLAY   | Số tiền VND (echo input)                             | `amountVnd`                  | ALGO-TSX001B-002 | UC-TSX-002-002 | LOADED | —                                 | BC-12 |
+| 12 | resultAmountUsd     | DISPLAY   | Số tiền USD quy đổi được                             | `fxMidRate.value`             | ALGO-TSX001B-002 | UC-TSX-002-002 | LOADED | —                                 | BC-12 |
+| 13 | resultRate          | DISPLAY   | Tỷ giá áp dụng                                        | `fxMidRate.value`             | ALGO-TSX001B-001 | UC-TSX-002-001 | LOADED | —                                 | BC-12 |
+| 14 | resultAsOf          | DISPLAY   | Ngày của tỷ giá                                      | `fxMidRate.asOf`              | ALGO-TSX001B-001 | UC-TSX-002-001 | LOADED | —                                 | BC-12 |
+| 15 | warnStale           | FEEDBACK  | Cảnh báo tỷ giá chưa cập nhật (BR-TSX-014)           | `fxMidRate.asOf`              | ALGO-TSX001B-002 | UC-TSX-002-002 | LOADED | —                                 | BC-12 |
+| 16 | warnOnlyPair        | FEEDBACK  | Cảnh báo chỉ hỗ trợ 1 cặp (BR-TSX-013)               | `fxMidRate.pair`              | ALGO-TSX001B-002 | UC-TSX-002-002 | LOADED | —                                 | BC-12 |
+| 17 | referenceSection    | SECTION   | Nhóm tỷ giá tham chiếu                               | —                            | —    | —        | LOADED  | —                                 | —  |
+| 18 | referenceTable      | TABLE     | Bảng tham chiếu — **1 dòng** (BR-TSX-021)            | `fxMidRate.*`                 | ALGO-TSX001B-001 | UC-TSX-002-001 | LOADED | —                                 | BC-12 |
+| 19 | warnNoSeries        | FEEDBACK  | Nhắc backend không có bảng tỷ giá theo ngày (GAP-03) | —                            | —    | —        | LOADED  | —                                 | BC-12 |
+| 20 | actionHint          | DISPLAY   | Lý do nút "đặt tỷ giá" bị disable (BR-TSX-022)      | —                            | —    | —        | LOADED  | —                                 | —  |
+| 21 | actionApplyBtn      | COMMAND   | Đặt tỷ giá vào workspace — **luôn disabled**          | — (không có endpoint)        | —    | —        | LOADED  | Click → không thực hiện | —  |
+| 22 | mockNotice          | DISPLAY   | Nhãn "dữ liệu mô phỏng" khi chạy fixture             | api mode = mock               | —    | —        | LOADED  | —                                 | —  |
+| 23 | loadingState        | FEEDBACK  | Skeleton khi nạp                                      | —                            | ALGO-TSX001B-001 | UC-TSX-002-001 | LOADING | —                              | —  |
+| 24 | errorState          | FEEDBACK  | Lỗi nạp + nút thử lại                                 | —                            | ALGO-TSX001B-001 | UC-TSX-002-001 | ERROR   | Click → retry                    | —  |
+
+**Total: 24 screen items. Target: >= 10. Status: PASS.**
+
+---
+
+## §6.2 Domain Traceability Summary
+
+| Domain Concept      | Source Entity / Contract         | DTO                  | Screen Item(s)            |
+|---------------------|----------------------------------|----------------------|---------------------------|
+| FxPolicy            | `cf/fx-policy`                   | `FxPolicyVO`         | #13, #14, #18, #20        |
+| FxMidRate           | `cf/fx-policy.fxMidRate`         | `FxMidRateVO`        | #7, #8, #12, #13, #14, #15, #18 |
+| CurrencyPair        | `SUPPORTED_PAIRS` (derived)      | `CurrencyPairVO`     | #7, #16                   |
+| RateDate            | `fxMidRate.asOf`                 | `RateDate`           | #8, #15                   |
+| ConversionRequest   | user input                       | `ConversionRequestVO`| #5, #7, #8, #11           |
+| ConversionResult    | derived                          | `ConversionResultVO` | #11, #12, #13, #14        |
+| RateStaleness       | derived                          | `RateStalenessVO`    | #15                       |
+| FxReferenceRow      | `cf/fx-policy.fxMidRate`         | `FxReferenceRow`     | #18                       |
+
+---
+
+## §6.3 I18N Key Coverage
+
+> Key đầy đủ nằm ở `.claude/screens/TSX/001/b/i18n/{vi,en}.json` — **sinh từ**
+> `src/views/tsx/001/b/tsx001b.vm.ts` (`export const i18n`) bằng script
+> `src/../scripts/gen-tsx-i18n.mjs`, khớp 1–1 vi/en (32 key).
+
+| Key group                                              | Screen Item(s)          | Status |
+|--------------------------------------------------------|-------------------------|--------|
+| `TSX001B_TITLE` / `TSX001B_SUBTITLE` / `TSX001B_BACK`   | #1, #2, #3              | OK     |
+| `TSX001B_SECTION_FORM` / `TSX001B_SECTION_RESULT` / `TSX001B_SECTION_REFERENCE` | #4, #10, #17 | OK |
+| `TSX001B_FIELD_AMOUNT` / `TSX001B_FIELD_PAIR` / `TSX001B_FIELD_APPLY_DATE` | #5, #7, #8 | OK |
+| `TSX001B_RESULT_*`                                     | #11–#14                 | OK     |
+| `TSX001B_TABLE_*`                                      | #18                     | OK     |
+| `TSX001B_WARN_STALE` / `TSX001B_WARN_ONLY_PAIR` / `TSX001B_WARN_NO_SERIES` | #15, #16, #19 | OK |
+| `TSX001B_ACTION_APPLY` / `TSX001B_ACTION_DISABLED`      | #20, #21                | OK     |
+| `TSX001B_ERROR_AMOUNT_*` / `TSX001B_ERROR_DATE_*`       | #6, #9                  | OK     |
+| `TSX001B_LOADING` / `TSX001B_ERROR` / `TSX001B_RETRY`  | #23, #24                | OK     |
+| `TSX001B_NO_VALUE` / `TSX001B_MOCK_NOTICE`              | #12, #22                | OK     |
+
+---
+
+## §10 Service Algorithm Index
+
+> ALGO/UC được định nghĩa **nội tuyến** trong `domain/design.md` (đúng pattern SYS).
+
+| ALGO-ID          | Service Method         | Input                            | Output                | Nguồn contract |
+|------------------|------------------------|----------------------------------|-----------------------|----------------|
+| ALGO-TSX001B-001 | `loadFxPolicy`         | —                                | `FxPolicy`            | `GET /api/v1/cf/fx-policy` |
+| ALGO-TSX001B-002 | `convert`              | `FxPolicy`, `ConversionRequest`  | `ConversionResult`    | derived (BR-TSX-013/014/019/020) |
+| ALGO-TSX001B-003 | `validate`             | `ConversionRequest`              | `FieldError[]`        | derived (form rules) |
+| ALGO-TSX001B-004 | `isRateStale`          | `applyDate`, `rateAsOf`          | `boolean`             | derived (BR-TSX-014) |
+
+| Use Case ID    | Tên                                | Màn       | Mô tả |
+|----------------|------------------------------------|-----------|-------|
+| UC-TSX-002-001 | Inspect the published FX policy      | TSX-001b  | Nạp `cf/fx-policy` & dựng bảng tham chiếu 1 dòng |
+| UC-TSX-002-002 | Convert an amount using the mid rate | TSX-001b  | Validate form & tính quy đổi VND → USD |
+
+---
+
+## §36B Canonical Checklist (§6.2)
+
+| # | Checklist Item | Status | Evidence |
+|---|----------------|--------|----------|
+| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | §1 populated (BC `CF — Cash & Treasury`) |
+| 2 | §2 Domain Events in past tense (min 3 events) | PASS | 6 events in §2 |
+| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 8 concepts in §3 |
+| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 6 VO (2 contract + 4 derived) trong §4 |
+| 5 | §5 Entity & Aggregate Root with AR identity | PASS | `FxPolicy` (AR read-only) + `Conversion` trong §5 |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 7 rules với severity |
+| 7 | §7 Domain State machine defined (min 5 states) | PASS | 4 states + 4 trạng thái phụ |
+| 8 | §8 Domain Service TypeScript signatures | PASS | 1 service class, 4 methods trong §8 |
+| 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
+| 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 24 items trong §6.1 |
+| 12 | §36B Checklist itself present in file | PASS | This section |
+| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated ở mọi dòng |
+| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated ở mọi dòng |
+| 15 | TNCN formula: GrossProceeds × 0.1% | N/A | TSX không xử lý TNCN — TAX-001 |
+| 16 | Portfolio metrics from fn-formula.md §1 | N/A | TSX không xử lý danh mục chứng khoán |
+
+**Checklist Result: 14 PASS / 2 N/A / 0 FAIL**

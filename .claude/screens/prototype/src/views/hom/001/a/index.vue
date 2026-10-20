@@ -36,7 +36,7 @@
                         class="hom001__btn hom001__btn--ghost"
                         type="button"
                         @click="openUserMenu"
-                        aria-label="{{ t('HOM001_7') }}"
+                        :aria-label="t('HOM001_7')"
                     >
                         <span class="hom001__user-avatar">{{ userInitials }}</span>
                         <span class="hom001__user-name">{{ t('HOM001_6') }}</span>
@@ -70,7 +70,7 @@
                 </div>
 
                 <!-- KPI Strip (6 cards) -->
-                <div class="hom001__kpi-strip" role="region" aria-label="{{ t('HOM001_18') }}">
+                <div class="hom001__kpi-strip" role="region" :aria-label="t('HOM001_18')">
                     <article
                         v-for="kpi in kpiCards"
                         :key="kpi.id"
@@ -144,7 +144,7 @@
                         <div v-else class="hom001__chart-container">
                             <!-- SVG Chart placeholder - in production use ECharts/Chart.js -->
                             <div class="hom001__chart-placeholder">
-                                <svg class="hom001__chart-svg" viewBox="0 0 400 200" aria-label="{{ t('HOM001_59') }}">
+                                <svg class="hom001__chart-svg" viewBox="0 0 400 200" :aria-label="t('HOM001_59')">
                                     <!-- Grid lines -->
                                     <g stroke="var(--border)" stroke-width="0.5">
                                         <line v-for="i in 5" :key="i" :x1="0" :y1="i * 40" :x2="400" :y2="i * 40"/>
@@ -236,7 +236,7 @@
             </main>
 
             <!-- Z-AUX: Auxiliary Zone -->
-            <footer class="hom001__aux" role="navigation" aria-label="{{ t('HOM001_71') }}">
+            <footer class="hom001__aux" role="navigation" :aria-label="t('HOM001_71')">
                 <div class="hom001__shortcuts">
                     <button
                         v-for="shortcut in shortcuts"

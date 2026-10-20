@@ -1,428 +1,441 @@
-# TSX-002a — Ma trận chỉ tiêu × kỳ (Heatmap Matrix)
+﻿# TSX-002a — Ma trận chỉ tiêu × kỳ (Metric × period matrix)
 
 |                 |                                          |
 |-----------------|------------------------------------------|
-| **Loại**        | Main Analysis                            |
-| **Phân hệ**     | TS (Time Series Analytics)               |
-| **Parent hub**  | HOM-001                                  |
-| **Menu**        | Phân tích đa kỳ → Ma trận chỉ tiêu       |
-| **Persona chính** | CFO, GD                               |
+| **Loại**        | Child Screen (Dashboard / Matrix)        |
+| **Phân hệ**     | TSX — Time Series Analytics (Core)        |
+| **Parent**      | TSX-001a — Workspace đa kỳ               |
+| **Menu**        | Phân tích đa kỳ → Workspace đa kỳ → Ma trận chỉ tiêu |
+| **Persona chính** | CFO, KTT, Chuyên viên phân tích       |
 | **Priority**    | P1                                       |
 | **Độ chín**     | B                                        |
 | **Screen Type** | S1 Analysis                              |
-| **Pattern**     | PATTERN-007 (List Table + Action Bar)    |
-| **Bounded Context** | Time Series Analytics (Core — Analysis Service) |
-| **Damodaran BC** | BC-5 (Performance KPIs) + BC-4 (Liquidity Cycles) + BC-3 (Time Spine) |
+| **Pattern**     | R-fin-L-12 Dashboard / Matrix             |
+| **Bounded Context** | TSX — Time Series Analytics (Core · Analysis Service) |
+| **Damodaran BC** | BC-3 (Time Spine) · BC-5 (Performance KPIs) |
+| **Route**       | `/view/tsx/002/a`                        |
+| **API**         | `GET /api/v1/sys/period` · `POST /api/v1/insight/{periods,dupont,roic,zscore}` |
+| **Nguồn SoT**   | `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §3 (T1, T2, T3, T8) · §5 (BR-TSX-001…005) |
 
 ---
 
 ## §1 Mục đích
 
-Bảng financial model: hàng = metric pack, cột = kỳ (12–60) — optional heatmap Δ% overlay. Soát nhanh toàn bộ mô hình như spreadsheet.
+Trình bày **8 chỉ tiêu × N kỳ** dưới dạng **ma trận heatmap** để đọc **xu hướng từng chỉ tiêu**
+trong 1 màn. Ba điểm khác biệt so với TSX-001a (bảng phẳng):
+
+1. **Tô đậm 4 mức (0–3)** — mức tô được chuẩn hoá **trong từng dòng**, vì mỗi chỉ tiêu có thang đo
+   riêng (%, hệ số, VND, điểm). Không bao giờ so sánh chéo giữa các dòng khác đơn vị.
+2. **Badge chứng thực trên từng cột kỳ** — thấy ngay kỳ nào còn là "Nháp".
+3. **Đường dẫn tới biến động** — nút [Xem biến động theo kỳ] mở TSX-002b.
 
 ## §2 User story
 
-> Là **CFO**, tôi muốn **xem một lưới ROE, DSO, Z, OCF trên nhiều quý**, để **soát nhanh toàn bộ mô hình như spreadsheet**.
+> Là **chuyên viên phân tích**, tôi muốn **quét nhanh toàn bộ chỉ tiêu theo chuỗi kỳ**,
+> để **phát hiện ngay chỉ số nào đang suy giảm mà không phải mở từng bảng**.
 
 ## §3 Điều kiện vào / Deep-link
 
 ### 3.1 Điều kiện vào
 
-- Người dùng đã xác thực (đã đăng nhập) với quyền CFO/GD.
-- Truy cập từ TSX-001 (chuyển ma trận), TSX-101 preset (pack Sinh lời), hoặc deep-link.
+- Người dùng đã xác thực.
+- Truy cập từ TSX-001a → nút [Ma trận chỉ tiêu], hoặc deep-link `/view/tsx/002/a`.
+- **Không** yêu cầu tham số bắt buộc — màn deep-link tự đủ.
 
 ### 3.2 Deep-link / Navigation Model
 
 | Loại quan hệ | Khai báo |
 |--------------|----------|
-| **Deep-link** | `?pack=sinh-loi&from=&to=` → TSX-002a (prefill) |
-| **Ngữ cảnh** | Parent hub = HOM-001; liên kết TSX-001 (drill-down), TSX-101 (preset packs), TSX-102 (period spine) |
+| **Deep-link** | `/view/tsx/002/a` → TSX-002a (không cần param) |
+| **Entry point** | Không — màn con, chỉ mở được từ TSX-001a |
+| **Phân cấp** | `parentScreen: 'TSX001A'` — TSX-001a là cha; **TSX-002b là con** của màn này |
+| **Ngữ cảnh** | `inherits = []`, `requiredParams = []` |
+| **restoreOnBack** | `[]` — màn này không giữ bộ lọc của màn cha |
 
 **Navigation detail:**
 
 | Từ | Điều kiện | Đến tiếp | Cơ chế |
 |----|-----------|----------|--------|
-| TSX-001 | Chuyển ma trận | TSX-002a cùng dải | Mở ma trận heatmap |
-| TSX-101 | Pack Sinh lời | TSX-002a load hàng | Nạp pack metric mặc định |
-| Deep-link | `?pack=sinh-loi&from=&to=` | TSX-002a | Prefill pack + dải kỳ |
-| TSX-002a | Row click → drill | TSX-001 | Mở chart TS-01 cho metric đó (UC-TSX-023) |
-| TSX-002a | Click [Xuất Excel] | — | Export matrix XLSX (UC-TSX-02x) |
+| TSX-001a | [Ma trận chỉ tiêu] | TSX-002a | `router.push({name:'TSX002A', query:{from,to}})` |
+| TSX-002a | [Xem biến động theo kỳ] | TSX-002b | `router.push({name:'TSX002B', query:{from,to}})` |
+| TSX-002a | [Quay lại Workspace đa kỳ] | TSX-001a | `router.push({name:'TSX001A', query:{from,to}})` |
 
----
+> `?from=&to=` được TSX-001a truyền xuống; TSX-002a đọc lại qua `applyRangeFromQuery()`
+> (`src/views/tsx/tsxSeries.ts`) → ưu tiên giá trị URL, fallback về toàn bộ dải khả dụng.
 
 ## §4 Layout (wireframe)
 
-> **SDL:** Xem `SCREEN_DESIGN_LANGUAGE.md` (SoT duy nhất cho UI design).
-> **Business Pattern:** PATTERN-007 List Table + Action Bar — Z-CMD (pack selector + grain + dải kỳ + heatmap toggle + export), Z-WORK (bảng metric × kỳ scroll ngang + heatmap overlay + gradient legend), Z-FB (loading/error feedback).
+> **Business Pattern:** R-fin-L-12 Dashboard / Matrix — ma trận heatmap là thành phần chính,
+> chú giải mức tô đặt ngay bên dưới. **Không tab.**
 
 ### 4.1 Pattern Decision
 
-**Pattern:** PATTERN-007 List Table + Action Bar (metric × period matrix with action bar). Z-CMD chứa bộ lọc (pack, grain, dải kỳ, heatmap toggle) + hành động; Z-WORK chứa bảng heatmap (hàng=metric, cột=kỳ) scroll ngang với gradient legend; Z-FB chứa loading/error feedback.
-
-**Phù hợp vì:** Task = xem ma trận metric × kỳ với heatmap overlay, nhiều cột (tối đa 60) → bảng scroll ngang trong Z-WORK, bộ lọc cấp cao trong Z-CMD, heatmap là client-side overlay không thay đổi dữ liệu gốc.
+**Pattern:** R-fin-L-12 Dashboard / Matrix.
+**Phù hợp vì:** bản chất màn là **ma trận 2 chiều** (`chỉ tiêu × kỳ`) — pattern bảng-ma trận là
+đúng bản chất, khác với pattern dashboard cột–biểu đồ.
 
 ### 4.2 Zone Allocation
 
-| Zone | ASCII Region | Content | Primitive | SDL Rule |
-|------|--------------|---------|-----------|----------|
-| Z-CMD | Top | Pack selector + grain + dải kỳ + heatmap toggle + [Xuất Excel] [Lưu preset → TSX-101] | FP-03, FP-04, FP-05, FP-06 | R03-R18 |
-| Z-WORK | Center | BẢNG heatmap (hàng=metric, cột=kỳ, scroll ngang, max 60 cột) + heatmap overlay + gradient legend | FP-01, FP-02 | R07 |
-| Z-FB | Feedback | Loading skeleton, error + retry | FP-06 | R19-R24 |
+| Zone | ASCII Region | Content | Primitive | Note |
+|------|--------------|---------|-----------|------|
+| Z-CMD | Top | H1 + subtitle + [Từ kỳ] [Đến kỳ] + [Quay lại] + [Xem biến động theo kỳ] | FP-06, FP-07 | 1 `<h1>` duy nhất |
+| Z-WORK | Center | Section ma trận (8 dòng × N cột) · Section chú giải mức tô | FP-01, FP-02 | Ma trận cuộn ngang |
+| Z-ACTION | Bottom | Hint nguồn dữ liệu + [Quay lại Workspace đa kỳ] | FP-06 | — |
 
 ### 4.3 Wireframe
 
 ```
-FULL SCREEN (PATTERN-007 — List Table + Action Bar, FB-12 Multi-Period Matrix)
-┌─ Z-CMD ───────────────────────────────────────────────────────────────────────┐
-│ Pack: [Sinh lời ▼]  ·  Grain: [Quý ▼]  ·  Dải: [2021-Q1 → 2026-Q2 ▼]        │
-│ ☑ Heatmap Δ%  [Xuất Excel]  [Lưu preset → TSX-101]                          │
-├─ Z-WORK ───────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│ ┌─ HEATMAP TABLE (scroll ngang, max 60 cột = TSX-102 horizon) ────────────┐ │
-│ │              │ 21Q1  │ 21Q2  │ 21Q3  │ ... │ 26Q1  │ 26Q2  │ CERT       │ │
-│ │──────────────┼────────┼────────┼────────┼───────┼────────┼─────────┼─────────┤ │
-│ │ ROE         │  15.2% │  16.8% │  17.5% │       │  18.3% │  18.5%  │ ✅✅    │ │
-│ │ ΔQoQ (row)  │   —    │  +1.6% │  +0.7% │       │  +0.2% │  +2.3%  │         │ │
-│ │ Biên LN ròng│  11.5% │  12.0% │  12.2% │       │  12.3% │  12.3%  │ ✅✅    │ │
-│ │ Vòng quay TS│  1.32x │  1.40x │  1.43x │       │  1.49x │  1.50x  │ ✅      │ │
-│ │ DSO         │     42  │     40  │     38  │       │     39  │     38  │ ✅      │ │
-│ │ CCC         │     —   │     35  │     33  │       │     32  │     30  │ ⏳      │ │
-│ │             │        │        │        │       │        │        │          │ │
-│ │             │  red   │ yellow │ green  │ gray  │ green  │  green  │          │ │
-│ │             │  < 0%  │ 0–5%   │ > 5%   │ gap   │ > 5%   │  > 5%   │          │ │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │
-│                                                                              │
-│ 🔴 cell = ΔQoQ < 0%  ·  🟡 cell = 0–5%  ·  ✅ cell = > 5%  ·  ⬜ cell = gap   │ │
-│ CERT col: ✅ = all certified · ⏳ = some draft · 🔴 = majority draft         │ │
-│ Heatmap Δ% = (current − prev) / |prev| × 100 per BC-5                        │ │
-│                                                                              │
-│ ┌─ LEGEND ─────────────────────────────────────────────────────────────────┐ │ │
-│ │ Δ% color:  [███ red] < 0%   [███ yellow] 0–5%   [███ green] > 5%        │ │ │
-│ │ Intensity: màu đậm hơn = |Δ%| lớn hơn (BR-TSX-002)                     │ │ │
-│ │ Row click → drill to TSX-001 chart (ANL-001 time series)                  │ │ │
-│ └─────────────────────────────────────────────────────────────────────────────┘ │ │
-│                                                                              │ │
-│ ⏳ = draft period chưa CERT (GOV-001)                                        │ │ │
-│ Scroll ngang: tất cả periods trong TSX-102 horizon · sticky: first 2 cols   │ │ │
-└─ Z-FB ───────────────────────────────────────────────────────────────────────┘ │
-│ loadingState (skeleton) / errorState (error + retry)                         │ │
-└─────────────────────────────────────────────────────────────────────────────────┘
+FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
+┌─ Z-CMD ─────────────────────────────────────────────────────────────────────────────┐
+│ Ma trận chỉ tiêu × kỳ                              [← Quay lại][Xem biến động theo kỳ]│
+│ Đọc nhanh xu hướng từng chỉ tiêu theo chuỗi kỳ                    [Từ ▾][Đến ▾]    │
+├─ Z-WORK ───────────────────────────────────────────────────────────────────────────┤
+│ Ma trận                                                                              │
+│ ┌────────────────────┬─────────┬─────────┬─────────┬─────────┬─────────┐              │
+│ │                    │2025-Q1  │2025-Q2  │2025-Q3  │2025-Q4  │2026-Q2  │              │
+│ │                    │[Đã chốt]│[Nháp]   │[Nháp]   │[Nháp]   │[Nháp]   │              │
+│ │ #30.1 Biên LN ròng │ 10.67%  │ 10.89%  │ 10.91%  │ 11.14%  │ 22.61%  │              │
+│ │ #30.2 Vòng quay TS │  0.33×  │  0.34×  │  0.35×  │  0.36×  │  0.36×  │              │
+│ │ #30.3 Đòn bẩy TC   │  2.37×  │  2.36×  │  2.35×  │  2.31×  │  2.27×  │              │
+│ │ #30   ROE           │  8.42%  │  8.82%  │  9.00%  │  9.29%  │ 18.50%  │              │
+│ │ #234  ROIC          │  4.64%  │  4.73%  │  4.81%  │  4.84%  │ 14.27%  │              │
+│ │ #233  Spread        │ −6.51%  │ −6.42%  │ −6.34%  │ −6.31%  │  3.12%  │              │
+│ │ #141  EVA           │−26,96tr │−27,19tr │−27,41tr │−28,15tr │  4,28tr │              │
+│ │ #257  Altman Z″     │  2.54   │  2.49   │  2.45   │  2.42   │  2.33   │              │
+│ └────────────────────┴─────────┴─────────┴─────────┴─────────┴─────────┘              │
+│ Chú giải mức tô                                                                      │
+│ ░ Thấp  ▒ Trung bình thấp  ▓ Trung bình cao  █ Cao                                     │
+│ Mức tô được chuẩn hoá trong từng dòng — không so sánh chéo giữa các chỉ tiêu khác  │
+│ đơn vị.                                                                               │
+├─ Z-ACTION ──────────────────────────────────────────────────────────────────────────┤
+│ Nguồn: /api/v1/insight/dupont · roic · zscore                       [← Quay lại]    │
+└───────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Behavior annotations:**
-- 🔴 ΔQoQ < 0% → cell red; 🟡 ΔQoQ 0–5% → cell yellow; ✅ ΔQoQ > 5% → cell green; ⬜ = gap (period not on spine) → gray/hatched.
-- CERT col: ✅ all certified · ⏳ some draft · 🔴 majority draft.
-- Row click → drill to TSX-001 chart for that metric (UC-TSX-023).
-- Heatmap is client-side overlay only — does not modify source data.
-- [Xuất Excel] → export matrix XLSX.
+- 5 nguồn được gọi **song song** khi mount (`Promise.all`) — lỗi bất kỳ → ERROR.
+- Kỳ `readiness = "Trống"` bị loại khỏi ma trận; kỳ `missing = true` giữ cột nhưng ô hiện `—`.
+- Mức tô chuẩn hoá **theo từng dòng**: `ratio = (v − min) / (max − min)`;
+  `< 0.25` → 0 · `< 0.5` → 1 · `< 0.75` → 2 · `≥ 0.75` → 3.
+- Dòng có `max === min` → **tất cả** ô mức 2 (không phân biệt được).
+- Cột kỳ hiện badge "Đã chốt" / "Nháp" theo `insight/periods.certStatus`.
+- Bảng ma trận cuộn ngang (`overflow-x: auto`) khi nhiều kỳ.
 
 ### 4.4 Slot Sheet
 
 | Slot | Zone | Glyph | Required | Width (semantic) | Enable Rule |
 |------|------|-------|----------|------------------|-------------|
-| heatmapTitle | Z-CMD | title | ✓ | S | always |
-| presetPackSelector | Z-CMD | select | ✓ | M | always |
-| grainSelector | Z-CMD | select | ✓ | S | always |
-| periodRangeSelector | Z-CMD | range | ✓ | L | always |
-| heatmapToggle | Z-CMD | toggle | ✓ | S | always |
-| exportBtn | Z-CMD | button | ✓ | S | LOADED |
-| savePresetBtn | Z-CMD | button | ✓ | S | LOADED |
-| heatmapTable | Z-WORK | table | ✓ | XL | LOADED |
-| heatmapMetricRow | Z-WORK | table-row | ✓ | M | per metric |
-| heatmapMetricLabel | Z-WORK | display | ✓ | S | per row |
-| heatmapPeriodCol | Z-WORK | table-col | ✓ | S | per column |
-| heatmapCell | Z-WORK | table-cell | ✓ | S | per cell |
-| heatmapColorPositive | Z-WORK | status | ✓ | S | per cell (Δ% > 0) |
-| heatmapColorNegative | Z-WORK | status | ✓ | S | per cell (Δ% < 0) |
-| heatmapColorNeutral | Z-WORK | status | ✓ | S | per cell (Δ% = 0) |
-| heatmapGradientScale | Z-WORK | legend | ✓ | S | LOADED |
-| drillDownRow | Z-WORK | interaction | ✓ | — | per row (click → TSX-001) |
-| certifiedBadge | Z-WORK | badge | ✓ | S | per column |
-| loadingState | Z-FB | skeleton | — | XL | LOADING |
-| errorState | Z-FB | feedback | — | S | ERROR |
+| pageTitle | Z-CMD | title | ✓ | S | always |
+| pageSubtitle | Z-CMD | subtitle | ✓ | M | always |
+| fromFilter | Z-CMD | select | ✓ | S | LOADED · `availablePeriods` |
+| toFilter | Z-CMD | select | ✓ | S | LOADED · `availablePeriods` |
+| backBtn | Z-CMD | [DES] | ✓ | S | always |
+| actionVarianceBtn | Z-CMD | [PRI] | ✓ | S | LOADED |
+| matrixSection | Z-WORK | section | ✓ | L | LOADED + ≥ 1 kỳ |
+| matrixHeaderCell | Z-WORK | th | ✓ | S | mỗi cột kỳ |
+| matrixPeriodBadge | Z-WORK | badge | ✓ | S | mỗi cột kỳ |
+| matrixRowLabel | Z-WORK | th | ✓ | M | mỗi dòng chỉ tiêu |
+| matrixCell | Z-WORK | td | ✓ | S | mỗi ô |
+| matrixMissingCell | Z-WORK | td | — | S | `missing = true` |
+| legendSection | Z-WORK | section | ✓ | M | LOADED |
+| legendSwatch | Z-WORK | swatch | ✓ | S | 4 mức |
+| legendNote | Z-WORK | hint | ✓ | M | LOADED |
+| actionHint | Z-ACTION | hint | — | S | always |
+| loadingState | Z-WORK | skeleton | — | XL | LOADING |
+| errorState | Z-WORK | alert | — | L | ERROR |
+| emptyState | Z-WORK | empty | — | M | LOADED + 0 kỳ |
 
 ### 4.5 Binding Sheet
 
 | Slot | Event | App Operation | Domain Operation | Next UI State | Message |
 |------|-------|---------------|------------------|---------------|---------|
-| presetPackSelector | change | load pack metrics | UC-TSX-021 (switchPresetPack) | LOADING → LOADED | — |
-| grainSelector | change | re-fetch matrix | UC-TSX-020 | LOADING → LOADED | — |
-| periodRangeSelector | change | re-fetch matrix | UC-TSX-020 | LOADING → LOADED | — |
-| heatmapToggle | toggle | show/hide heatmap overlay | UC-TSX-022 (toggleHeatmap) | LOADED | — |
-| drillDownRow | click | open TSX-001 chart | UC-TSX-023 | — | — |
-| exportBtn | click | export matrix XLSX | UC-TSX-02x | — | — |
-| loadData | mount | fetch packs + matrix | UC-TSX-020 | INITIAL → LOADING → LOADED | — |
+| mount | mount | `getPeriodSpine` + `getInsightPeriods` + `getDupontRange` + `getRoicRange` + `getZScoreRange` (song song) | ALGO-TSX002A-001 | INITIAL → LOADING → LOADED | TSX002A_LOADING |
+| fromFilter / toFilter | change | set range | ALGO-TSX002A-002 | LOADED | — |
+| matrixCell | render | `fmtValue(value, unit, scale)` | ALGO-TSX002A-002 | LOADED | TSX002A_NO_VALUE |
+| matrixPeriodBadge | render | `certLabel(certStatus)` | ALGO-TSX002A-002 | LOADED | TSX002A_CERT_* |
+| actionVarianceBtn | click | navigate | — | — | — |
+| backBtn | click | navigate | — | — | — |
+| retry | click | reload | ALGO-TSX002A-001 | LOADING → LOADED | TSX002A_RETRY |
+
+### 4.6 Exceptions
+
+| Exception | Reason | Impact | Alternative |
+|-----------|--------|--------|-------------|
+| Kỳ thiếu pack | `missing = true` | Ô hiện `—` + tooltip, **không** phải `0` | BR-TSX-004 |
+| Dòng không có biến thiên | `max === min` | Mọi ô cùng mức 2 | Chú giải ghi rõ chuẩn hoá theo dòng |
+| Cột kỳ chưa chứng thực | `certStatus ≠ "Đã chốt"` | Badge "Nháp" trên header | BR-TSX-005 |
+| Chỉ 3 pack có số liệu | backend chỉ có 3 pack (GAP-07) | 8 dòng cố định lấy từ 3 pack; metric khác không có dòng | DOMAIN_GAP-TSX-07 |
+| `sys/period` (4 kỳ) ≠ `insight/periods` (8 kỳ) | 2 nguồn lệch nhau (GAP-09) | Dải kỳ = **hợp nhất** 2 nguồn | DOMAIN_GAP-TSX-09 |
+
+### 4.7 ALGO Mapping
+
+| Screen Element | ALGO ID | Description |
+|----------------|---------|-------------|
+| matrixSection · fromFilter · toFilter | ALGO-TSX002A-001 | Nạp 5 nguồn & dựng tập kỳ khả dụng |
+| matrixCell · matrixPeriodBadge · legendSection | ALGO-TSX002A-002 | Chuẩn hoá mức tô theo dòng & định dạng theo thang đo |
 
 ---
 
 ## §5 Trường & control
 
 | Mã | Label VN | Kiểu | BB | Nguồn / Ghi chú |
-|----|----------|------|:--:|-----------------|
-| `presetPackSelector` | Gói chỉ tiêu | Select | | MatrixQuery.pack (PresetPackDTO[]) |
-| `grainSelector` | Độ mịn kỳ | Select | M/Q/Y | MatrixQuery.grain |
-| `periodRangeSelector` | Dải kỳ | Range | fromPeriodId, toPeriodId | MatrixQuery.from, MatrixQuery.to |
-| `heatmapToggle` | Heatmap Δ% | Toggle | | MatrixQuery.showHeatmap |
+|----|----------|------|----|-----------------|
+| F1 | Từ kỳ | select | ✓ | `availablePeriods` (hợp nhất spine + insight) |
+| F2 | Đến kỳ | select | ✓ | `availablePeriods` · BR-TSX-003 (`from ≤ to`) |
+| F3 | #30.1 Biên lợi nhuận ròng | table row | — | `dupont.profitMargin` (phân số → ×100) |
+| F4 | #30.2 Vòng quay tài sản | table row | — | `dupont.assetTurnover` (hệ số) |
+| F5 | #30.3 Đòn bẩy tài chính | table row | — | `dupont.equityMultiplier` (hệ số) |
+| F6 | #30 ROE | table row | — | `dupont.roe` (phân số → ×100) |
+| F7 | #234 ROIC | table row | — | `roic.roicPct` (đã là %) |
+| F8 | #233 Spread ROIC−WACC | table row | — | `roic.spreadPct` (đã là %) |
+| F9 | #141 EVA | table row | — | `roic.eva` (VND) |
+| F10 | #257 Altman Z″ | table row | — | `zscore.z` (số thập phân) |
+| F11 | Trạng thái chứng thực | badge | — | `insight/periods.certStatus` |
+| F12 | Mức tô | swatch | — | derived — chuẩn hoá trong từng dòng |
 
----
+> ⚠ **Thang đo không thống nhất giữa các pack** — `dupont.roe`/`profitMargin` là **phân số**;
+> `roic.roicPct`/`spreadPct` đã là **phần trăm**; `assetTurnover`/`equityMultiplier` là **hệ số**;
+> `zscore.z` là **số thập phân**. Mỗi dòng mang `scale` riêng trong `TSX_ROW_DEFS`
+> (`src/views/tsx/tsxSeries.ts`).
 
 ## §6 Hành động
 
-| Action ID | Label | Semantic Type | Trigger | Use Case | Input | Validation | Domain/Application Effect | Success | Failure | Next State | I18N Key |
-|------------|-------|---------------|---------|----------|-------|------------|---------------------------|---------|---------|------------|----------|
-| switchPresetPack | Chuyển gói chỉ tiêu | INPUT | Change dropdown | UC-TSX-021 | pack | — | Load metrics cho pack mới → re-render rows | LOADED | ERROR | LOADING → LOADED | — |
-| toggleHeatmap | Bật/tắt heatmap | INPUT | Toggle | UC-TSX-022 | showHeatmap | — | Add/remove heatmap layer trên ô Δ% | LOADED | — | LOADED | — |
-| drillToChart | Mở chart metric | INTERACTION | Click row | UC-TSX-023 | metricId | — | Navigate to TSX-001 với metric đó prefill | — | — | — | — |
-| exportMatrix | Xuất Excel | COMMAND | Click [Xuất Excel] | UC-TSX-02x | matrix data | — | Export full matrix ra Excel | — | — | — | — |
-| loadData | Tải dữ liệu | — | Screen mount | UC-TSX-020 | — | — | GET /analytics/matrix + GET /settings/ts/packs | LOADED | ERROR | INITIAL → LOADING → LOADED | — |
-
----
+| Mã | Hành động | Loại | Command/Query | Điều kiện | Tác động |
+|----|-----------|------|---------------|-----------|----------|
+| A1 | Nạp ma trận | query | `GET /api/v1/sys/period` + `POST /api/v1/insight/*` | mount / retry | LOADING → LOADED |
+| A2 | Lọc dải kỳ | filter | — (lọc client-side trên tập đã nạp) | LOADED | Đổi tập cột kỳ |
+| A3 | Xem biến động theo kỳ | navigation | — | LOADED | `router.push('TSX002B', {from,to})` |
+| A4 | Quay lại Workspace đa kỳ | navigation | — | always | `router.push('TSX001A', {from,to})` |
+| A5 | Thử lại | retry | 5 nguồn | ERROR | LOADING → LOADED |
 
 ## §7 API / dữ liệu (DTO definitions)
-
-> **Traceability:** DTOs trace to `domain/design.md` §6 API Contract + TypeScript interfaces + ALGO-TSX002-001/002.
 
 ### 7.1 Request DTO
 
 ```typescript
-interface MatrixQuery {
-    pack: string;           // preset pack id, e.g. "sinh-loi"
-    grain: 'M' | 'Q' | 'Y';
-    from: string;           // from period id
-    to: string;             // to period id
-    showHeatmap?: boolean;
+interface InsightRangeRequest {
+  orgTaxId: string | null;
+  from: string | null;
+  to: string | null;
 }
-
-interface PresetPackQuery {}
 ```
+
+> Màn này gọi `POST /api/v1/insight/*` **không tham số dải** (`{}`) rồi lọc client-side,
+> vì bộ lọc có thể đổi nhanh. Lọc dải dùng `comparePeriodIds` — **không** so sánh
+> lexicographic thuần (kỳ `YYYY-Qn`).
 
 ### 7.2 Result DTO
 
 ```typescript
-interface MatrixResponse {
-    periods: string[];
-    rows: MetricRow[];
-    certified: Record<string, string[]>;
+interface InsightPeriodStatus {
+  periodId: string;
+  readiness: string;        // 'Trống' | 'Đủ' | 'Thiếu'
+  certStatus: string;       // 'Đã chốt' | 'Nháp' | 'Mở lại'
+  dupontReady: boolean;
+  certifiedBy: string | null;
+  certifiedAt: string | null;
 }
 
-interface MetricRow {
-    metricId: string;
-    metricName: string;
-    values: (number | null)[];
-    deltaCells?: (number | null)[];
+interface DupontPoint {
+  periodId: string; missing: boolean;
+  profitMargin: number | null;   // phân số
+  assetTurnover: number | null;  // hệ số
+  equityMultiplier: number | null;// hệ số
+  roe: number | null;            // phân số
+  certStatus: string;
 }
 
-interface PresetPackDTO {
-    packId: string;
-    packName: string;
-    metrics: string[];
+interface RoicPoint {
+  periodId: string; missing: boolean;
+  nopat: number | null; investedCapital: number | null;
+  roicPct: number | null; spreadPct: number | null; waccPct: number | null;
+  eva: number | null;            // VND
+  certStatus: string;
 }
 
-interface PresetPackVO {
-    packId: string;
-    packName: string;
+interface ZScorePoint {
+  periodId: string; missing: boolean;
+  x1: number|null; x2: number|null; x3: number|null; x4: number|null; x5: number|null;
+  z: number | null;              // số thập phân
+  vung: string | null;
+  certStatus: string;
+}
+
+interface PeriodSpine {
+  periodId: string; periodLabel: string; asOf: string;
+  grain: string; compareSpan: string; dataStatus: string;
+  availablePeriods: string[];
 }
 ```
 
 ### 7.3 Enums
 
-| Enum | Values |
-|------|--------|
-| `Grain` | `M`, `Q`, `Y` |
-| `HeatmapColor` | `red`, `yellow`, `green` |
+```typescript
+// readiness    : 'Trống' | 'Đủ' | 'Thiếu'
+// certStatus   : 'Đã chốt' | 'Nháp' | 'Mở lại'
+// HeatLevel    : 0 | 1 | 2 | 3
+// TsxUnit      : '%' | 'x' | 'money' | 'score'
+```
 
----
+## §8 Empty / Error states
 
-## §8 Empty / Error States
-
-| State | Copy VN |
-|-------|---------|
-| **INITIAL** | Trang tải, chưa gọi API |
-| **LOADING** | "Đang tải..." — skeleton matrix |
-| **LOADED** | Bảng heatmap metric × kỳ hiển thị |
-| **ERROR** | "Đã xảy ra lỗi" + [Thử lại] |
-| **EMPTY** | Không có metric/kỳ phù hợp → bảng trống |
-
----
+| State | Điều kiện | Copy (vi) | Hành vi |
+|-------|-----------|-----------|---------|
+| `LOADING` | đang gọi 5 nguồn | "Đang tải ma trận…" | skeleton + `role="status"` |
+| `ERROR` | 1 nguồn lỗi | "Không tải được ma trận chỉ tiêu" + [Thử lại] | `role="alert"` |
+| `EMPTY` | `visiblePeriods.length === 0` | "Chưa có kỳ nào trong dải đã chọn" | ẩn ma trận, hiện empty |
+| Ô thiếu pack | `missing = true` | `—` + tooltip "Kỳ thiếu pack dữ liệu" | **không** hiển thị `0` |
+| Ô không có giá trị | `null` | `—` | **không** phải `0` |
+| Kỳ chưa chứng thực | `certStatus ≠ "Đã chốt"` | badge "Nháp" | BR-TSX-005 |
 
 ## §9 State Machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> INITIAL
-    INITIAL --> LOADING: mount / loadData()
-    LOADING --> LOADED: packs + matrix nhận OK
-    LOADING --> ERROR: API failure
-    LOADED --> LOADING: pack/grain/range thay đổi → re-fetch
-    LOADED --> LOADED: heatmap toggle bật/tắt
-    LOADED --> ERROR: API lỗi
-    ERROR --> LOADING: click [Thử lại] / loadData lại
+```
+INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ lọc)
+   │                  │                │
+   │                  └──error──▶ ERROR ◀──retry──┘
+   └──────────────────────────────────────────────┘
 ```
 
-**States (≥3 required: INITIAL, LOADING, LOADED, ERROR):**
-- `INITIAL`: Trang tải, chưa gọi API.
-- `LOADING`: Fetch packs + matrix in-flight.
-- `LOADED`: Bảng heatmap hiển thị.
-- `ERROR`: Fetch lỗi, cho phép retry.
+| State | Mô tả |
+|-------|-------|
+| INITIAL | Màn vừa mở, chưa gọi API |
+| LOADING | 5 nguồn đang chạy song song |
+| LOADED | Ma trận + chú giải hiển thị |
+| ERROR | Lỗi nạp — panel lỗi + [Thử lại] |
 
----
+> Màn **read-only** → không có `DIRTY / SAVING / SAVED`.
 
 ## §10 §36A Domain Traceability
 
-> **STEP-3 KHÔNG TẠO LẠI BẢNG TRACEABILITY.** Canonical traceability table = `domain/design.md` §6.1 Screen Item Traceability. §10 chỉ trích dẫn — không tự tạo row mới, không thêm column, không invent screen item.
+| UI element | DTO field | Domain concept | ALGO | Use Case |
+|------------|-----------|----------------|------|----------|
+| matrixSection | 3 pack `insight/*` | MetricSeries | ALGO-TSX002A-001 | UC-TSX-002-001 |
+| matrixCell | `dupont.roe` · `roic.roicPct` · … | MetricRow | ALGO-TSX002A-002 | UC-TSX-002-002 |
+| matrixCell (mức tô) | derived | HeatLevel | ALGO-TSX002A-002 | UC-TSX-002-002 |
+| matrixMissingCell | `missing = true` | MissingPackMark | ALGO-TSX002A-002 | UC-TSX-002-002 |
+| matrixPeriodBadge | `periods[].certStatus` | CertBadge | ALGO-TSX002A-002 | UC-TSX-002-002 |
+| matrixRowLabel | `TSX_ROW_DEFS` | MetricRowDefinition | ALGO-TSX002A-001 | UC-TSX-002-001 |
+| fromFilter / toFilter | `availablePeriods` | PeriodSpine · PeriodStatus | ALGO-TSX002A-001 | UC-TSX-002-001 |
+| legendSection | derived | HeatLegend | ALGO-TSX002A-002 | UC-TSX-002-002 |
 
-Xem: `./domain/design.md` §6.1 Screen Item Traceability (canonical, 19 items, PASS ≥10).
-
-**§10 items traced (từ UI thực tế của TSX-002a):**
-
-| # | Screen Item | Type | Domain Meaning | DTO Field | ALGO | Use Case | State(s) |
-|---|-------------|------|----------------|-----------|------|----------|----------|
-| 1 | heatmapTitle | DISPLAY | Page title - Ma trận chỉ tiêu × kỳ | — | — | Static | LOADED |
-| 2 | presetPackSelector | COMMAND | Gói chỉ tiêu | MatrixQuery.pack | UC-TSX-021 | LOADED | Click → re-fetch |
-| 3 | grainSelector | COMMAND | Grain enum (M/Q/Y) | MatrixQuery.grain | UC-TSX-020 | LOADED | Click → re-fetch |
-| 4 | periodRangeSelector | COMMAND | From/To period | MatrixQuery.from, MatrixQuery.to | UC-TSX-020 | LOADED | Change → re-fetch |
-| 5 | heatmapTable | TABLE | MetricRow[] — ma trận heatmap | MatrixResponse.rows | UC-TSX-020 | LOADED | — |
-| 6 | heatmapMetricRow | TABLE-ROW | MetricRow — dòng chỉ tiêu | MetricRow.metricId | UC-TSX-020 | LOADED | — |
-| 7 | heatmapMetricLabel | DISPLAY | MetricRow.metricName — tên chỉ tiêu | MetricRow.metricName | UC-TSX-020 | LOADED | — |
-| 8 | heatmapPeriodCol | TABLE-COL | PeriodId — cột kỳ | MatrixResponse.periods | UC-TSX-020 | LOADED | — |
-| 9 | heatmapCell | DISPLAY | MetricRow.values[] — giá trị heatmap | MetricRow.values | UC-TSX-020 | LOADED | Color scale |
-| 10 | heatmapColorPositive | STATUS | Giá trị dương — gradient xanh | MetricRow.values > 0 | UC-TSX-020 | LOADED | — |
-| 11 | heatmapColorNegative | STATUS | Giá trị âm — gradient đỏ | MetricRow.values < 0 | UC-TSX-020 | LOADED | — |
-| 12 | heatmapColorNeutral | STATUS | Giá trị không/null | MetricRow.values = 0 | UC-TSX-020 | LOADED | — |
-| 13 | heatmapGradientScale | DISPLAY | Color legend — thang màu | — | UC-TSX-020 | LOADED | — |
-| 14 | heatmapToggle | COMMAND | Bật/tắt chế độ heatmap | — | UC-TSX-022 | LOADED | Toggle → toggle |
-| 15 | drillDownRow | COMMAND | Drill vào dòng chỉ tiêu | MetricRow.metricId | UC-TSX-023 | LOADED | Click → TSX-001 |
-| 16 | certifiedBadge | BADGE | Chỉ số chứng thực kỳ | MatrixResponse.certified | UC-TSX-020 | LOADED | — |
-| 17 | exportBtn | COMMAND | Xuất matrix ra XLSX | — | UC-TSX-02x | LOADED | Click → export |
-| 18 | loadingState | FEEDBACK | Matrix loading | — | UC-TSX-020 | LOADING | — |
-| 19 | errorState | FEEDBACK | Lỗi thông báo | — | UC-TSX-020 | ERROR | — + retry |
-
-**Total: 19 items. Status: PASS (≥10).**
-
----
+> Chi tiết: `domain/design.md` §6.1 (23 screen items).
 
 ## §11 §36B Canonical Checklist
 
-| # | Criterion | Status | Evidence |
-|---|-----------|--------|----------|
-| 1 | §36A Domain Traceability present (≥10 rows) | PASS | §10: 19 rows |
-| 2 | §36A DTO Field column filled | PASS | All rows map to DTO or — |
-| 3 | §36A Use Case column filled | PASS | UC-TSX-020..023 |
-| 4 | §4 SDL Pattern Decision (PATTERN-007 + FB-12) | PASS | §4.1 |
-| 5 | §4 Zone Allocation (Z-CMD / Z-WORK / Z-FB) | PASS | §4.2 |
-| 6 | §4 ASCII Wireframe (SDL glyphs) | PASS | §4.3 |
-| 7 | §4 Slot Sheet | PASS | §4.4 |
-| 8 | §4 Binding Sheet | PASS | §4.5 |
-| 9 | TypeScript DTO interfaces present | PASS | §7.1 / §7.2 / §7.3 |
-| 10 | State Machine present (≥3 states: INITIAL/LOADING/LOADED/ERROR) | PASS | §9: 4 states |
-| 11 | §36D Damodaran / Regulatory BC Mapping | PASS | §12 |
-| 12 | I18N keys ≥15 with screen prefix TSX002A_ | PASS | §13: 32 keys vi/en parity |
-| 13 | §14 Links (hierarchy + cross-link + context contract) | PASS | §14 |
-| 14 | §11 checklist itself present | PASS | This section |
+| # | Checklist Item | Status | Evidence |
+|---|----------------|--------|----------|
+| 1 | §1 Mục đích | PASS | §1 |
+| 2 | §2 User story | PASS | §2 |
+| 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 — hierarchy + context + deep-link |
+| 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
+| 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F12) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A5) |
+| 7 | §7 API/DTO đúng contract | PASS | §7 (5 contract thật) |
+| 8 | §8 Empty/Error states | PASS | §8 |
+| 9 | §9 State machine | PASS | §9 (4 states) |
+| 10 | §10 §36A Domain Traceability | PASS | §10 |
+| 11 | §11 Checklist | PASS | This section |
+| 12 | §12 Damodaran BC Mapping | PASS | §12 |
+| 13 | §13 I18N keys (JSON) | PASS | §13 — prefix `TSX002A_` |
+| 14 | §14 Liên kết (parent/cross-link/context) | PASS | §14 |
+| 15 | Không có nút giả / tab giả | PASS | §6 — 2 nút navigation + 1 retry |
+| 16 | TNCN / portfolio metrics | N/A | TSX không xử lý TNCN / danh mục chứng khoán |
 
----
+**Checklist Result: 15 PASS / 1 N/A / 0 FAIL**
 
 ## §12 §36D — Damodaran BC Mapping
 
-TSX-002a thuộc Bounded Context **Time Series Analytics (Core — Analysis Service)**, mapping **BC-5 (Performance KPIs)**, **BC-4 (Liquidity Cycles)**, **BC-3 (Time Spine)**.
-
-| BC | Domain Concept | Formula / Source | Source Reference | Screen Item | Ghi chú |
-|----|----------------|------------------|------------------|-------------|---------|
-| BC-5 (Performance KPIs) | Δ% per cell | `(current − prev) / \|prev\| × 100` | domain/design.md §6.2 | heatmapCell (#9), heatmapColorPositive/Negative/Neutral (#10-#12) | Performance KPI heatmap overlay |
-| BC-4 (Liquidity Cycles) | CCC/DIO N/A | Nếu inventory = 0 → DIO = `—` | domain/design.md §6.2 | heatmapCell (#9) | DIO N/A khi không có dữ liệu hàng tồn kho |
-| BC-3 (Time Spine) | Period spine (from/to, grain) | — | domain/design.md §3 | periodRangeSelector (#4), grainSelector (#3) | DAT.Period, grain M/Q/Y |
-| BC-5 (Performance KPIs) | Preset metric packs | Sinh lời / Thanh khoản / WC / Đòn bẩy / Distress / Dòng tiền | domain/design.md §3 | presetPackSelector (#2) | Gói chỉ tiêu định sẵn từ SET-TS-01 |
-| Internal policy | Max columns | 60 cột (TSX-102 horizon max) | domain/design.md §6.2 | heatmapTable (#5) | TSX-102 horizon max |
-
-**Status: PASS** — BC-3/BC-4/BC-5 mapping hợp lệ, không invent.
-
----
+| BC | Vai trò với màn | Bằng chứng |
+|----|------------------|------------|
+| BC-3 (Time Spine) | Trục cột của ma trận là chuỗi kỳ; badge chứng thực cho biết kỳ nào đã khóa số liệu | `sys-period.json` · `insight/periods.certStatus` |
+| BC-5 (Performance KPIs) | 8 dòng là 8 chỉ tiêu của 3 pack `insight/*` | `insight_app_service.py` (`_toDupont` · `_toRoic` · `_toZscore`) |
 
 ## §13 I18N keys
 
-> **Namespace:** Sibling group `TSX/002` (variants a, b) → prefix theo hard rule `{MODULE}{NNN}{VARIANT}_` = `TSX002A_` cho variant a. Validator extract variant từ path `TSX/002/a/SPEC.md`.
->
-> **Parity:** vi/en = 32/32, không key trùng. Nguồn: domain §6.3 I18N Key Coverage + SPEC §5/§6 fields + planned keys.
+> Nguồn chuẩn: `.claude/screens/TSX/002/a/i18n/vi.json` + `en.json` — **sinh từ**
+> `src/views/tsx/002/a/tsx002.vm.ts` (`export const i18n`), khớp 1–1 vi/en.
+> Namespace: `TSX002A_*`.
 
 ```json
 {
-  "TSX002A_TITLE": "TSX-002a — Ma trận chỉ tiêu × kỳ",
-  "TSX002A_LOADING": "Đang tải ma trận...",
-  "TSX002A_ERROR": "Đã xảy ra lỗi",
-  "TSX002A_NO_DATA": "Không có dữ liệu",
-  "TSX002A_PRESET_PACK": "Gói chỉ tiêu",
-  "TSX002A_GRAIN": "Độ mịn kỳ",
-  "TSX002A_GRAIN_M": "Tháng",
-  "TSX002A_GRAIN_Q": "Quý",
-  "TSX002A_GRAIN_Y": "Năm",
-  "TSX002A_FROM_PERIOD": "Từ kỳ",
-  "TSX002A_TO_PERIOD": "Đến kỳ",
-  "TSX002A_HEATMAP": "Heatmap Δ%",
-  "TSX002A_EXPORT": "Xuất Excel",
-  "TSX002A_SAVE_PRESET": "Lưu preset → TSX-101",
-  "TSX002A_HEATMAP_LEGEND": "Thang màu",
-  "TSX002A_HEATMAP_NEGATIVE": "Δ% < 0 — giảm",
-  "TSX002A_HEATMAP_NEUTRAL": "Δ% 0–5% — ổn định",
-  "TSX002A_HEATMAP_POSITIVE": "Δ% > 5% — tăng mạnh",
-  "TSX002A_CERTIFIED": "Đã chứng thực",
-  "TSX002A_DRILL_DOWN_HINT": "Click row để mở chart TS-01",
-  "TSX002A_PACK_SINH_LOI": "Sinh lời",
-  "TSX002A_PACK_THANH_KHOAN": "Thanh khoản",
-  "TSX002A_PACK_WC": "Vốn lưu động",
-  "TSX002A_PACK_DON_BAY": "Đòn bẩy",
-  "TSX002A_PACK_DISTRESS": "Distress",
-  "TSX002A_PACK_DONG_TIEN": "Dòng tiền",
-  "TSX002A_NO_PACK_SELECTED": "Chọn gói chỉ tiêu hoặc tùy chỉnh hàng.",
-  "TSX002A_RETRY": "Thử lại"
+  "TSX002A_TITLE": "Ma trận chỉ tiêu × kỳ",
+  "TSX002A_SUBTITLE": "Đọc nhanh xu hướng từng chỉ tiêu theo chuỗi kỳ",
+  "TSX002A_BACK": "Quay lại Workspace đa kỳ",
+  "TSX002A_LOADING": "Đang tải ma trận…",
+  "TSX002A_ERROR": "Không tải được ma trận chỉ tiêu",
+  "TSX002A_RETRY": "Thử lại",
+  "TSX002A_FILTER_FROM": "Từ kỳ",
+  "TSX002A_FILTER_TO": "Đến kỳ",
+  "TSX002A_SECTION_MATRIX": "Ma trận",
+  "TSX002A_SECTION_LEGEND": "Chú giải mức tô",
+  "TSX002A_LEGEND_LOW": "Thấp",
+  "TSX002A_LEGEND_MEDIUM_LOW": "Trung bình thấp",
+  "TSX002A_LEGEND_MEDIUM_HIGH": "Trung bình cao",
+  "TSX002A_LEGEND_HIGH": "Cao",
+  "TSX002A_LEGEND_NOTE": "Mức tô được chuẩn hoá trong từng dòng — không so sánh chéo giữa các chỉ tiêu khác đơn vị.",
+  "TSX002A_MISSING": "Kỳ thiếu pack dữ liệu",
+  "TSX002A_NO_VALUE": "—",
+  "TSX002A_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
+  "TSX002A_EMPTY": "Chưa có kỳ nào trong dải đã chọn",
+  "TSX002A_ACTION_VARIANCE": "Xem biến động theo kỳ",
+  "TSX002A_ACTION_HINT": "Nguồn: /api/v1/insight/dupont · roic · zscore",
+  "TSX002A_CERT_DRAFT": "Nháp",
+  "TSX002A_CERT_FINAL": "Đã chốt"
 }
 ```
 
-**§13 total: 32 keys. Format: `TSX002A_N`. vi/en parity: OK (32/32). Status: PASS.**
-
----
-
 ## §14 Liên kết
 
-- **Parent hub**: [HOM-001](../..) — Trung tâm Ra quyết định Tài chính
-- **Siblings**: [TSX-002/b](../002/b/SPEC.md) — Heatmap Variance Tab
-- **Upstream**: [TSX-001](../001/a/SPEC.md) — Workspace Đa kỳ (drillDownRow click row → TSX-001 chart prefill, UC-TSX-023; cùng dải kỳ) · [TSX-101](../101/a/SPEC.md) — Bộ metric yêu thích & dải kỳ mặc định (preset packs) · [TSX-102](../102/a/SPEC.md) — Period spine & horizon hệ thống (max 60 cột)
-- **Domain**: [./domain/design.md](./domain/design.md) — Time Series Analytics BC, §6.1 Screen Item Traceability (19 items), UC-TSX-020..023, ALGO-TSX002-001/002
-- **Entity**: [./entity/design.md](./entity/design.md) — MetricMatrix AR, MatrixRow, HeatmapCell VM, PresetPack VO, HeatmapColor enum
-- **API**: GET /analytics/matrix, GET /settings/ts/packs
-- **Downstream**: NONE (heatmap matrix là terminal view; export là terminal action)
+### 14.1 Liên kết
 
-### 14.1 Context Contracts
+| Màn | Loại quan hệ | Nội dung | Cơ chế |
+|-----|--------------|-----------|--------|
+| TSX-001a | **parent (hierarchy)** | Workspace đa kỳ — nút [Ma trận chỉ tiêu] | `parentScreen: 'TSX001A'` |
+| TSX-002b | **child (hierarchy)** | Biến động theo kỳ | `parentScreen: 'TSX002A'` |
+| TSX-003a | **cross-link** | So sánh kỳ (YoY · TTM · CAGR) — cùng nguồn 3 pack | `router.push('TSX003A', {from,to})` |
+| GOV-001 | **producer** | `certStatus` của từng kỳ | `insight/periods.certStatus` |
 
-| Target Screen | Link Type | Context Contract |
-|---------------|-----------|------------------|
-| TSX-001 | Downstream consumer | Row click → drill to TSX-001 chart for that metric (openKpiExplain-style) |
-| TSX-101 | Sibling (preset packs) | Cung cấp preset packs cho dropdown |
-| TSX-102 | Upstream source | Cung cấp Period spine & horizon (max 60 cột) |
+### 14.2 Context Contracts
 
-### 14.2 Acceptance Criteria
+| Screen | inherits | requiredParams | restoreOnBack | Bằng chứng |
+|--------|----------|----------------|---------------|-----------|
+| TSX001A | `[]` | `[]` | `[]` | Entry point — không có cha |
+| TSX001B | `[]` | `[]` | `['tsxRange']` | `TSX_DOMAIN_RESET.md` §6 |
+| TSX001C | `[]` | `[]` | `['tsxRange','tsxMetrics']` | `TSX_DOMAIN_RESET.md` §6 |
+| TSX002A | `[]` | `[]` | `[]` | `TSX_DOMAIN_RESET.md` §6 |
+| TSX003A | `[]` | `[]` | `['tsxRange']` | `TSX_DOMAIN_RESET.md` §6 |
 
-#### AC-1: Load heatmap matrix
+### 14.3 Acceptance Criteria
 
-```
-Given: CFO open TSX-002a
-When:  GET /analytics/matrix + GET /settings/ts/packs succeed
-Then:  Bảng metric × kỳ hiển thị với pack mặc định; heatmap overlay tùy chọn
-And:   screenState = LOADED
-```
+#### AC-1: Ma trận đủ 8 dòng
 
-#### AC-2: Switch preset pack
+- **Given** mở `/view/tsx/002/a`
+- **Then** ma trận có **8 dòng** (`#30.1` `#30.2` `#30.3` `#30` `#234` `#233` `#141` `#257`)
+  và N cột kỳ.
 
-```
-Given: User đổi pack Sinh lời → Thanh khoản
-When:  Change presetPackSelector
-Then:  Load metrics cho pack mới → re-render rows; bảng hiển thị metrics của pack mới
-And:   screenState LOADING → LOADED
-```
+#### AC-2: Mức tô chuẩn hoá theo dòng
 
-#### AC-3: Heatmap toggle
+- **Given** dòng `#234 ROIC` có giá trị 4.64 → 14.27
+- **Then** ô 14.27 là mức 3, ô 4.64 là mức 0 — **không** so sánh với dòng `#30 ROE`.
 
-```
-Given: Bảng hiển thị các ô giá trị
-When:  Toggle Heatmap Δ%
-Then:  Overlay màu nhiệt xuất hiện trên ô Δ% (xanh=↑, đỏ=↓) không thay đổi giá trị số
-```
+#### AC-3: Thang đo đúng
+
+- **Given** `dupont.roe = 0.0929` và `roic.roicPct = 4.84`
+- **Then** hiển thị `9.29%` và `4.84%`.
+
+#### AC-4: Kỳ thiếu pack
+
+- **Given** kỳ `2026-Q1` có `missing = true`
+- **Then** ô hiện `—` + tooltip "Kỳ thiếu pack dữ liệu", **không** hiện `0`.
+
+#### AC-5: Badge chứng thực
+
+- **Given** kỳ `2025-Q1` có `certStatus = "Đã chốt"`, các kỳ khác là "Nháp"
+- **Then** header hiện badge "Đã chốt" / "Nháp" tương ứng.
+
+#### AC-6: Điều hướng 2 chiều
+
+- **Given** đang ở TSX-002a với dải `2025-Q1 → 2025-Q4`
+- **When** bấm [Xem biến động theo kỳ] → TSX-002b nhận `?from=2025-Q1&to=2025-Q4`
+- **When** bấm [Quay lại Workspace đa kỳ] → TSX-001a nhận `?from=2025-Q1&to=2025-Q4`.

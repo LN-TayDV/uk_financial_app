@@ -2,143 +2,348 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>SYS-102 — Thuế suất Mô hình</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS-102 — Tham số thuế mô hình</title>
+    <!-- @screen SYS-102 | @pattern R-fin-L-10 Param/Settings + ladder grid + preview | @density D2 | @anchor form | @domain SYS — System Configuration | @api GET/PUT /api/v1/sys/tax -->
     <style>
         :root {
-            --primary: #2563eb;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-light: #64748b;
+            --uk-app-primary: #2563eb;
+            --uk-app-primary-hover: #1d4ed8;
+            --uk-app-success: #16a34a;
+            --uk-app-error: #dc2626;
+            --uk-app-bg: #f8fafc;
+            --uk-app-card-bg: #ffffff;
+            --uk-app-border: #e2e8f0;
+            --uk-app-text: #1e293b;
+            --uk-app-text-light: #64748b;
+            --uk-app-radius: 8px;
+            --uk-app-radius-lg: 12px;
+            --uk-app-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --uk-app-transition: 150ms ease;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--uk-app-bg);
+            color: var(--uk-app-text);
+            font-size: 14px;
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 1400px;
+        /* ===== Z-CMD ===== */
+        .z-cmd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--uk-app-card-bg);
+            border-bottom: 1px solid var(--uk-app-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .z-cmd__title { font-size: 22px; font-weight: 700; }
+        .z-cmd__subtitle { font-size: 13px; color: var(--uk-app-text-light); margin-top: 2px; }
+
+        /* ===== Z-WORK ===== */
+        .z-work {
+            padding: 24px;
+            max-width: 960px;
             margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section {
+            background: var(--uk-app-card-bg);
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius-lg);
             padding: 24px;
         }
 
-        .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            padding: 24px;
-            margin-bottom: 20px;
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
         }
 
-        .card__title {
+        .section__title {
             font-size: 16px;
             font-weight: 600;
-            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--uk-app-border);
+            flex: 1;
         }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+        .section-head .section__title { border-bottom: none; padding-bottom: 0; }
 
-        .form-label {
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 6px;
-        }
-
-        .form-label .required {
-            color: #dc2626;
-        }
-
-        .form-input, .form-select {
+        /* ===== Ladder table ===== */
+        .ladder {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border-collapse: collapse;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
+            overflow: hidden;
+        }
+
+        .ladder th,
+        .ladder td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--uk-app-border);
             font-size: 14px;
         }
 
-        .form-hint {
+        .ladder thead th {
+            background: var(--uk-app-bg);
             font-size: 12px;
-            color: var(--text-light);
-            margin-top: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--uk-app-text-light);
         }
 
-        .action-bar {
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
+        .ladder tbody tr:last-child td { border-bottom: none; }
+        .ladder tbody tr:hover { background: rgba(37, 99, 235, 0.04); }
+        .cell-actions { text-align: right; width: 140px; }
+
+        .input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--uk-app-border);
+            border-radius: var(--uk-app-radius);
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--uk-app-text);
+            background: var(--uk-app-card-bg);
         }
+
+        .input:focus { outline: none; border-color: var(--uk-app-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .input--year, .input--cit { max-width: 110px; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--uk-app-primary-hover);
+            white-space: nowrap;
+        }
+
+        .muted { color: var(--uk-app-text-light); }
+
+        /* ===== Definition list ===== */
+        .deflist { display: flex; flex-direction: column; gap: 10px; }
+        .deflist__row { display: grid; grid-template-columns: 200px 1fr; gap: 12px; align-items: baseline; }
+        .deflist__row dt { font-size: 13px; color: var(--uk-app-text-light); font-weight: 500; }
+        .deflist__row dd { margin: 0; font-size: 14px; }
+
+        /* ===== Z-AUX: preview (1−T) ===== */
+        .preview {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 24px;
+            border-radius: var(--uk-app-radius-lg);
+            background: linear-gradient(135deg, #eff6ff, #f8fafc);
+            border: 1px solid #bfdbfe;
+        }
+
+        .preview__label { font-size: 13px; color: var(--uk-app-text-light); }
+        .preview__value { font-size: 28px; font-weight: 700; color: var(--uk-app-primary-hover); }
+        .preview__unit { font-size: 12px; font-weight: 500; color: var(--uk-app-text-light); margin-left: 8px; }
+
+        /* ===== Z-ACTION ===== */
+        .z-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: var(--uk-app-card-bg);
+            border-top: 1px solid var(--uk-app-border);
+            position: sticky;
+            bottom: 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .action-hint { font-size: 13px; color: var(--uk-app-text-light); }
+
+        /* ===== Buttons ===== */
+        .actions { display: flex; align-items: center; gap: 12px; }
 
         .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             padding: 10px 20px;
-            border-radius: 6px;
+            border-radius: var(--uk-app-radius);
             font-weight: 500;
+            font-size: 14px;
+            font-family: inherit;
             cursor: pointer;
             border: none;
-            font-size: 14px;
+            transition: all var(--uk-app-transition);
+            white-space: nowrap;
         }
 
-        .btn--primary {
-            background: var(--primary);
-            color: white;
+        .btn--outline { background: transparent; border: 1px solid var(--uk-app-border); color: var(--uk-app-text); }
+        .btn--outline:hover { background: var(--uk-app-bg); border-color: var(--uk-app-text-light); }
+        .btn--primary { background: var(--uk-app-primary); color: #fff; }
+        .btn--primary:hover { background: var(--uk-app-primary-hover); }
+        .btn--ghost { background: transparent; color: var(--uk-app-primary); padding: 6px 12px; }
+        .btn--ghost:hover { background: rgba(37, 99, 235, 0.08); }
+        .btn--danger { color: var(--uk-app-error); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* ===== Feedback ===== */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            padding: 12px 20px;
+            border-radius: var(--uk-app-radius);
+            font-weight: 500;
+            background: var(--uk-app-success);
+            color: #fff;
+            box-shadow: var(--uk-app-shadow-lg);
         }
 
-        .btn--outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
+        .form-error { display: block; margin: 12px 0 0; font-size: 13px; color: var(--uk-app-error); }
+        .hint { font-size: 12px; color: var(--uk-app-text-light); margin: 12px 0 0; }
+
+        @media (max-width: 768px) {
+            .z-cmd { flex-direction: column; align-items: flex-start; }
+            .actions { width: 100%; justify-content: flex-end; }
+            .z-work { padding: 16px; }
+            .section { padding: 16px; }
+            .deflist__row { grid-template-columns: 1fr; }
+            .z-action { flex-direction: column; align-items: stretch; }
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 24px;">Thuế suất mô hình</h1>
+    <!-- ===== Z-CMD ===== -->
+    <header class="z-cmd">
+        <div>
+            <h1 class="z-cmd__title">Tham số thuế mô hình</h1>
+            <p class="z-cmd__subtitle">Thuế suất TNDN dùng cho hệ số (1−T) trong tính WACC</p>
+        </div>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </header>
 
-    <div class="card">
-        <h2 class="card__title">Thuế suất cho phân tích</h2>
-        <div class="form-group">
-            <label class="form-label">Thuế TNDN (%) <span class="required">*</span></label>
-            <input class="form-input" step="0.1" type="number" value="20">
-            <div class="form-hint">Dùng cho WACC: Rd×(1−T) và NPV</div>
-        </div>
-        <div class="form-group">
-            <label class="form-label">Phương pháp VAT</label>
-            <select class="form-select">
-                <option>Truy thu khấu trừ</option>
-                <option>Trực tiếp</option>
-            </select>
-            <div class="form-hint">Tham chiếu cho phân tích</div>
-        </div>
-        <div class="form-group">
-            <label class="form-label">Kỳ kê khai VAT</label>
-            <select class="form-select">
-                <option>Hàng tháng</option>
-                <option>Hàng quý</option>
-            </select>
-            <div class="form-hint">Tham chiếu cho phân tích</div>
-        </div>
-    </div>
+    <!-- ===== Z-WORK ===== -->
+    <main class="z-work">
+        <!-- Section 1: CIT ladder -->
+        <section class="section">
+            <div class="section-head">
+                <h2 class="section__title">Thang thuế suất TNDN theo năm</h2>
+                <button class="btn btn--ghost" type="button">+ Thêm năm</button>
+            </div>
 
-    <div class="action-bar">
-        <button class="btn btn--outline">Hủy</button>
-        <button class="btn btn--primary">Lưu thay đổi</button>
-    </div>
-</div>
+            <table class="ladder">
+                <thead>
+                    <tr>
+                        <th scope="col">Năm</th>
+                        <th scope="col">Thuế suất (%)</th>
+                        <th scope="col">Năm hiện hành</th>
+                        <th scope="col"><span class="muted">—</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input class="input input--year" type="number" value="2024"></td>
+                        <td><input class="input input--cit" type="number" step="0.1" min="0" max="50" value="20"></td>
+                        <td><span class="muted">—</span></td>
+                        <td class="cell-actions"><button class="btn btn--ghost btn--danger" type="button">Xoá năm</button></td>
+                    </tr>
+                    <tr>
+                        <td><input class="input input--year" type="number" value="2025"></td>
+                        <td><input class="input input--cit" type="number" step="0.1" min="0" max="50" value="20"></td>
+                        <td><span class="muted">—</span></td>
+                        <td class="cell-actions"><button class="btn btn--ghost btn--danger" type="button">Xoá năm</button></td>
+                    </tr>
+                    <tr>
+                        <td><input class="input input--year" type="number" value="2026"></td>
+                        <td><input class="input input--cit" type="number" step="0.1" min="0" max="50" value="20"></td>
+                        <td><span class="badge">Năm hiện hành</span></td>
+                        <td class="cell-actions"><button class="btn btn--ghost btn--danger" type="button">Xoá năm</button></td>
+                    </tr>
+                    <tr>
+                        <td><input class="input input--year" type="number" value="2027"></td>
+                        <td><input class="input input--cit" type="number" step="0.1" min="0" max="50" value="20"></td>
+                        <td><span class="muted">—</span></td>
+                        <td class="cell-actions"><button class="btn btn--ghost btn--danger" type="button">Xoá năm</button></td>
+                    </tr>
+                    <tr>
+                        <td><input class="input input--year" type="number" value="2028"></td>
+                        <td><input class="input input--cit" type="number" step="0.1" min="0" max="50" value="20"></td>
+                        <td><span class="muted">—</span></td>
+                        <td class="cell-actions"><button class="btn btn--ghost btn--danger" type="button">Xoá năm</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Biến thể lỗi (BR-SYS102-05 — thang không được thiếu năm): -->
+            <!-- <p class="form-error">Thang thuế suất không được thiếu năm.</p> -->
+        </section>
+
+        <!-- Section 2: VAT reference (read-only) -->
+        <section class="section">
+            <h2 class="section__title">Tham chiếu GTGT</h2>
+            <dl class="deflist">
+                <div class="deflist__row">
+                    <dt>Phương pháp GTGT</dt>
+                    <dd>deduction</dd>
+                </div>
+                <div class="deflist__row">
+                    <dt>Kỳ kê khai GTGT</dt>
+                    <dd>Q</dd>
+                </div>
+            </dl>
+            <p class="hint">Chỉ là tham chiếu — không tham gia công thức WACC.</p>
+        </section>
+
+        <!-- Z-AUX: preview (1−T) -->
+        <section class="preview" aria-live="polite">
+            <span class="preview__label">Hệ số (1−T) của năm hiện hành</span>
+            <span class="preview__value">
+                0.8000
+                <span class="preview__unit">Hệ số sau thuế</span>
+            </span>
+        </section>
+    </main>
+
+    <!-- ===== Z-ACTION ===== -->
+    <footer class="z-action">
+        <p class="action-hint">Thay đổi thuế suất sẽ làm CFN-101 tính lại WACC.</p>
+        <div class="actions">
+            <button class="btn btn--outline" type="button">Hủy</button>
+            <button class="btn btn--primary" type="button">Lưu</button>
+        </div>
+    </footer>
+
+    <!-- ===== Z-AUX: toast SAVED (hiển thị khi state = SAVED) ===== -->
+    <!--
+    <div class="toast">✓ Đã lưu tham số thuế mô hình</div>
+    -->
 </body>
 </html>

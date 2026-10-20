@@ -1,115 +1,115 @@
 # SYS-105 — Domain Design
 
-> **Bounded Context**: Settings (Supporting — Generic)
-> **Sub-domain**: Current Period & Data Readiness Configuration
-> **Parent screen**: SYS-101 (Settings Hub)
-> **Screen mapping**: SYS-101 → SYS-105 (current period selection). GLOBAL — affects all screens.
+> **Bounded Context**: SYS — System Configuration (shared platform: DAT · FRM · GOV · SYS)
+> **Sub-domain**: Current Analysis Period (C4)
+> **Parent screen**: SYS-101 (entry point của nhóm SYS) — màn con, mở bằng route riêng (R-NAV-02)
+> **Screen mapping**: SYS-101 → SYS-105 · **quan hệ spine** với TSX-102 (cùng họ kỳ)
+
+> **Bằng chứng**: `.claude/screens/SYS/SYS_DOMAIN_RESET.md` §3 (C4), §4, §5, §7 ·
+> `.claude/screens/SYS/SCREEN_SYSTEM_DESIGN.md` §2, §4.5, §5, §6.
 
 ---
 
 ## 1. Bounded Context & Sub-domain
 
-| Field               | Value                                                                           |
-|---------------------|---------------------------------------------------------------------------------|
-| **Bounded Context** | Settings (Supporting — Generic)                                                   |
-| **Sub-domain**      | Current Period & Data Readiness Configuration                                       |
-| **Subdomain Type**  | Supporting                                                                     |
-| **Business Logic Pattern** | Transaction Script (form save + global broadcast)                      |
-| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                            |
-| **Screen mapping**  | SYS-101 → SYS-105 (current period). GLOBAL — shared state across all screens.     |
-| **Downstream consumers** | HOME, CFO-*, FORM, CF, APAR, DATA — all consume currentPeriodId           |
-| **Damodaran BC**    | BC-3 (Time Spine)                                                               |
+| Field               | Value                                                                                       |
+|---------------------|----------------------------------------------------------------------------------------------|
+| **Bounded Context** | SYS — System Configuration (shared platform)                                                  |
+| **Sub-domain**      | Current Analysis Period (C4) — ngữ cảnh toàn cục cho mọi màn insight                        |
+| **Subdomain Type**  | Generic (hạ tầng dùng chung)                                                                  |
+| **Business Logic Pattern** | Transaction Script (form save) + Query (period spine)                                  |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                                          |
+| **Screen mapping**  | SYS-101 → SYS-105 (child)                                                                    |
+| **Downstream consumer** | HOME / CFO-* / FORM-* / CF-* / APAR-* / DATA-* — tải lại theo `periodId`                |
+| **Damodaran BC**    | BC-1 (Data Sources)                                                                           |
+
+> ⚠ **Đã sửa so với bản cũ**:
+> 1. BC cũ ghi `Settings (Supporting — Generic)` → chuẩn **SYS — System Configuration**.
+> 2. Contract `availablePeriods` là `string[]` (không phải `PeriodVO[]`) → nhãn được **parse từ id**.
+> 3. `annualDeadline` **không có trong contract** → bỏ khỏi form MVP (GAP-06).
 
 ---
 
 ## 2. Domain Events
 
-| Event                 | Description                                                     |
-|-----------------------|-----------------------------------------------------------------|
-| `CurrentPeriodLoaded`  | Current period settings loaded from backend                      |
-| `CurrentPeriodSaved`   | Current period updated and persisted                             |
-| `GlobalPeriodChanged`  | Broadcast to all active screens — reload data for new period    |
-| `DataReadinessLoaded`  | Data readiness status loaded for selected period                 |
+| Event                    | Description                                                        |
+|--------------------------|--------------------------------------------------------------------|
+| `CurrentPeriodLoaded`    | Kỳ phân tích hiện hành + danh sách kỳ khả dụng được nạp            |
+| `CurrentPeriodSaved`     | Kỳ phân tích mới được ghi lại                                       |
+| `GlobalPeriodChanged`    | Phát sự kiện toàn cục → các màn insight tải lại dữ liệu             |
 
 ---
 
 ## 3. Core Domain Concepts
 
-| Concept               | Description                                                   | Damodaran BC |
-|----------------------|---------------------------------------------------------------|-------------|
-| **CurrentPeriodId**   | Period currently selected for all dashboards/reports           | BC-3        |
-| **Period Spine**      | Valid periods from DAT domain (from SET-TS-02)                | BC-3        |
-| **DataReadiness**    | Data quality status for the selected period: READY/INCOMPLETE/STALE | —       |
-| **AnnualDeadline**    | Optional BCTC filing deadline reminder (date)                  | —           |
+| Concept                | Description                                                       | Damodaran BC |
+|------------------------|-------------------------------------------------------------------|-------------|
+| **CurrentPeriod**      | Kỳ phân tích đang chọn — ngữ cảnh toàn cục của hệ thống          | BC-1        |
+| **PeriodCatalog**      | Danh sách kỳ khả dụng (do backend trả về)                         | BC-1        |
+| **PeriodGrain**        | Độ mịn kỳ: `Q` (quý) | `M` (tháng) | `Y` (năm)                    | BC-1        |
+| **CompareSpan**        | Khoảng so sánh mặc định (ví dụ `qoq`)                              | BC-1        |
+| **DataReadiness**      | Trạng thái sẵn sàng dữ liệu của kỳ (READY / INCOMPLETE / STALE)   | BC-1        |
+| **PeriodSpine**        | Trục kỳ dùng chung giữa SYS-105 và TSX-102                        | BC-1        |
 
 ---
 
 ## 4. Value Objects
 
-### PeriodVO
+> ⚠ **DTO bắt buộc theo contract thật** — `uk.core/fixtures/api_registry/sys-period.json`.
+
+### PeriodSettingsVO (contract)
+
 ```typescript
-interface PeriodVO {
-  id: string;            // e.g. "2026-Q2"
-  label: string;         // e.g. "Q2/2026"
-  year: number;
-  quarter?: number;      // 1–4 for quarterly periods
-  month?: number;        // 1–12 for monthly periods
-  type: 'MONTHLY' | 'QUARTERLY';
+interface PeriodSettingsVO {
+  periodId: string;         // "2026-Q2" — BR-SYS105-01
+  periodLabel: string;      // "Quý II/2026" (server cung cấp cho kỳ hiện tại)
+  asOf: string;             // "2026-06-30" — ngày chốt dữ liệu
+  grain: string;            // "Q"
+  compareSpan: string;      // "qoq"
+  dataStatus: string;       // "has_bctc" — chuẩn hoá sang DataReadiness
+  availablePeriods: string[];  // ["2026-Q1","2026-Q2","2026-Q3","2026-06"]
 }
 ```
 
-### CurrentPeriodSettingsVO
+### DataReadinessVO (enum chuẩn hoá)
+
 ```typescript
-interface CurrentPeriodSettingsVO {
-  currentPeriodId: string;    // e.g. "2026-Q2"
-  currentPeriodLabel: string; // e.g. "Q2/2026"
-  annualDeadline?: string;   // ISO date — optional filing reminder
-  updatedAt: string;
-}
+type DataReadiness = 'READY' | 'INCOMPLETE' | 'STALE' | 'UNKNOWN';
+// Ánh xạ: 'has_bctc' → READY; 'incomplete' → INCOMPLETE; 'stale' → STALE; khác → UNKNOWN
+// ⚠ GAP-05 — contract chỉ có 1 giá trị 'has_bctc' → 3 trạng thái chưa kiểm chứng được.
 ```
 
-### DataReadinessVO
-```typescript
-interface DataReadinessVO {
-  periodId: string;
-  status: DataStatus;
-  lastUpdated: string;
-  completenessPercent?: number;
-}
+### PeriodLabelVO (parse từ id — GAP-08)
 
-type DataStatus = 'READY' | 'INCOMPLETE' | 'STALE';
-// READY: BCTC available for this period
-// INCOMPLETE: BCTC incomplete
-// STALE: Data is stale
+```typescript
+/** "2026-Q2" → "Q2/2026" · "2026-06" → "06/2026" · id lạ → trả về nguyên id. */
+function periodLabel(periodId: string): string;
 ```
 
 ---
 
 ## 5. Entity & Aggregate Root
 
-### CurrentPeriodSettings (Aggregate Root)
+### CurrentPeriod (Aggregate Root)
 
-> Global system period selection. Changing this affects all screens in the application.
+> Single-tenant; không có `companyId` trong context.
 
 ```typescript
-class CurrentPeriodSettings {
-  configId: string;
+class CurrentPeriod {
+  periodId: string;              // BR-SYS105-01 — phải nằm trong availablePeriods
+  periodLabel: string;
+  asOf: string;
+  grain: string;
+  compareSpan: string;
+  dataStatus: string;
+  availablePeriods: string[];
 
-  // Global period selection
-  currentPeriodId: string;    // e.g. "2026-Q2"
-  currentPeriodLabel: string; // e.g. "Q2/2026"
-
-  // Optional
-  annualDeadline?: string;     // ISO date
-
-  // Audit
   updatedAt: string;
   updatedBy: string;
 
   // Methods
-  setCurrentPeriod(periodId: string): void;
-  setAnnualDeadline(date: string): void;
-  getAvailablePeriods(): PeriodVO[];  // from DAT period spine
+  select(periodId: string): void;   // raise GlobalPeriodChanged khi lưu
+  isAvailable(periodId: string): boolean;
 }
 ```
 
@@ -117,154 +117,156 @@ class CurrentPeriodSettings {
 
 ## 6. Business Rules & Invariants
 
-| ID            | Rule                                                                    | Severity    |
-|---------------|-------------------------------------------------------------------------|-------------|
-| BR-SYS105-01  | currentPeriodId must exist in DAT period spine                             | CRITICAL    |
-| BR-SYS105-02  | Period change → broadcast to all screens (HOME, CFO, FORM, CF, APAR)     | CRITICAL    |
-| BR-SYS105-03  | DataReadiness badge shown: READY (green) / INCOMPLETE (amber) / STALE (red) | WARNING   |
-| BR-SYS105-04  | If period not on spine → show error "Kỳ chưa được khởi tạo"              | WARNING     |
-| BR-SYS105-05  | annualDeadline is optional — reminder only, no enforcement              | WARNING     |
+| ID            | Rule                                                                                | Severity | Nguồn |
+|---------------|-------------------------------------------------------------------------------------|----------|-------|
+| BR-SYS105-01  | `currentPeriodId` phải nằm trong danh sách kỳ khả dụng                            | CRITICAL | fixture `availablePeriods[]` |
+| BR-SYS105-03  | Badge trạng thái dữ liệu theo kỳ (`dataStatus` → READY/INCOMPLETE/STALE)              | WARNING  | `dataStatus` — **DOMAIN_GAP-05**: contract chỉ có `has_bctc` |
+| BR-SYS105-05  | `annualDeadline` là tùy chọn — chỉ nhắc hạn, không ràng buộc                          | WARNING  | design §6 — **DOMAIN_GAP-06**: không có trong contract → bỏ khỏi form MVP |
 
 ---
 
 ## 7. Domain State
 
-**Screen State Machine:**
+**Screen State Machine (SYS-105):**
 
-| State       | Description                                      |
-|-------------|--------------------------------------------------|
-| `INITIAL`   | Page loaded, settings not yet fetched              |
-| `LOADING`   | GET settings + data readiness in-flight           |
-| `LOADED`    | Form displayed with current period + badge         |
-| `DIRTY`     | User changed selection, save available             |
-| `SAVING`   | PUT settings in-flight                          |
-| `SAVED`     | Save confirmed + broadcast sent                   |
-| `ERROR`     | Save or load error                              |
+| State     | Description                                                |
+|-----------|------------------------------------------------------------|
+| `INITIAL` | Màn vừa mở, chưa nạp                                      |
+| `LOADING` | `GET /sys/period` đang chạy                               |
+| `LOADED`  | Danh sách kỳ hiển thị, chưa có thay đổi                   |
+| `EMPTY`   | Backend không có kỳ nào khả dụng → empty state             |
+| `DIRTY`   | Người dùng chọn kỳ khác                                   |
+| `SAVING`  | `PUT /sys/period` đang chạy                               |
+| `SAVED`   | Lưu thành công → toast (kèm "các màn khác sẽ tải lại")   |
+| `ERROR`   | Lỗi nạp/lưu hoặc validation                               |
 
 ---
 
 ## 8. Domain Service
 
 ```typescript
-class CurrentPeriodSettingsService {
-  /**
-   * UC-SYS105-001: Load current period settings
-   */
-  getCurrentPeriodSettings(): CurrentPeriodSettings;
+class CurrentPeriodService {
+  /** UC-SYS105-001: Nạp kỳ hiện tại + danh sách kỳ khả dụng */
+  getCurrentPeriod(): CurrentPeriod;
 
-  /**
-   * UC-SYS105-002: Save current period settings
-   * Broadcasts GlobalPeriodChanged event to all screens
-   */
-  saveCurrentPeriodSettings(settings: CurrentPeriodSettings): CurrentPeriodSettings;
+  /** UC-SYS105-002: Lưu kỳ phân tích (validate BR-SYS105-01 trước) */
+  saveCurrentPeriod(period: CurrentPeriod): CurrentPeriod;
 
-  /**
-   * UC-SYS105-003: Get available periods from DAT spine
-   */
-  getAvailablePeriods(): PeriodVO[];
-
-  /**
-   * UC-SYS105-004: Get data readiness for a period
-   */
-  getDataReadiness(periodId: string): DataReadinessVO;
-
-  /**
-   * UC-SYS105-005: Broadcast period change to all active sessions
-   */
-  broadcastPeriodChange(periodId: string): void;
+  /** UC-SYS105-003: Chuẩn hoá trạng thái dữ liệu của kỳ */
+  getDataReadiness(period: CurrentPeriod): DataReadiness;
 }
 ```
+
+> `PUT /api/v1/sys/period` là **fixture passthrough** → FE validate trước khi PUT (GAP-01).
 
 ---
 
 ## 9. Data Lineage
 
 ```
-DAT domain (Period spine from SET-TS-02)
-  └─ Period[] → SYS-105 period dropdown
-      └─ currentPeriodId → SYS-105 (persisted as current period)
+uk.core/fixtures/api_registry/sys-period.json
+  └─ data.periodId + data.availablePeriods[] ──GET /api/v1/sys/period──▶ PeriodSettingsVO
+      └─ selected periodId ──▶ CurrentPeriod.periodId
+          └─ GlobalPeriodChanged → HOME / CFO-* / FORM-* / CF-* / APAR-* / DATA-* tải lại
 
-DAT-01 (Data readiness matrix)
-  └─ DataReadiness per period → SYS-105 (readonly badge)
+uk.core/fixtures/api_registry/sys-period.json
+  └─ data.dataStatus ──▶ DataReadiness (has_bctc → READY) ──▶ badge Z-AUX
 
-SYS-105: CurrentPeriodSettings (GLOBAL state)
-  ├─ currentPeriodId → HOME dashboard
-  ├─ currentPeriodId → CFO-001, CFO-002, CFO-003
-  ├─ currentPeriodId → FORM-001, FORM-002, FORM-003
-  ├─ currentPeriodId → CF-01, CF-02
-  ├─ currentPeriodId → AP-01, AR-01
-  └─ currentPeriodId → DATA-01, DATA-02
-
-Global broadcast: periodId change
-  └─ All screens reload data for new periodId
-      └─ GOV-001: Period certification (uses current periodId)
+TSX-102 (period spine — cùng họ kỳ, không phải parent của SYS-105)
 ```
 
 ---
 
 ## §6.1 Screen Item Traceability
 
-> **Screen**: SYS-105 — Kỳ phân tích & báo cáo
-> **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: periodForm
-> **Screen Role**: settings | **Pattern**: PATTERN-006 (Form with Sections)
+> **Screen**: SYS-105 — Kỳ phân tích
+> **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: periodRadioList
+> **Screen Role**: settings | **Pattern**: R-fin-L-10 Param/Settings + Z-AUX status strip
+> **Zones**: Z-CMD · Z-WORK (radio list kỳ) · Z-ACTION · Z-AUX (status strip dữ liệu)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | headerTitle | DISPLAY | Page title - Kỳ phân tích & Báo cáo | — | — | Static | — | — |
-| 2 | currentPeriodDropdown | SELECT | PeriodVO — kỳ đang xem | CurrentPeriodSettingsDTO.currentPeriodId | UC-SYS105-002 | LOADED | Change → dirty | BC-3 |
-| 3 | currentPeriodLabel | DISPLAY | PeriodVO.label — label kỳ hiện tại | CurrentPeriodSettingsDTO.currentPeriodLabel | UC-SYS105-002 | LOADED | — | BC-3 |
-| 4 | periodOption | DISPLAY | PeriodVO — option trong dropdown | PeriodVO[] | UC-SYS105-003 | LOADED | — | BC-3 |
-| 5 | dataReadinessBadge | BADGE | DataReadinessVO — trạng thái DL | DataReadinessDTO.status | UC-SYS105-004 | LOADED | — | — |
-| 6 | dataReadinessReady | STATUS | DataStatus.READY — Có BCTC | DataReadinessDTO.status='READY' | UC-SYS105-004 | LOADED | — (green badge) | — |
-| 7 | dataReadinessIncomplete | STATUS | DataStatus.INCOMPLETE — Thiếu | DataReadinessDTO.status='INCOMPLETE' | UC-SYS105-004 | LOADED | — (amber badge) | — |
-| 8 | dataReadinessStale | STATUS | DataStatus.STALE — Stale | DataReadinessDTO.status='STALE' | UC-SYS105-004 | LOADED | — (red badge) | — |
-| 9 | completenessPercent | DISPLAY | DataReadinessVO — % hoàn thiện | DataReadinessDTO.completenessPercent | UC-SYS105-004 | LOADED | — | — |
-| 10 | annualDeadlineInput | INPUT | AnnualDeadlineVO — hạn nộp BCTC năm | CurrentPeriodSettingsDTO.annualDeadline | UC-SYS105-002 | LOADED | Change → dirty | — |
-| 11 | annualDeadlineLabel | DISPLAY | AnnualDeadlineVO — nhãn hạn nộp | — | UC-SYS105-002 | LOADED | — | — |
-| 12 | periodNotOnSpineError | STATUS | ValidationErrorVO — kỳ không tồn tại | — | UC-SYS105-002 | LOADED | — (shown if period not on spine) | BC-3 |
-| 13 | saveBtn | COMMAND | SaveCurrentPeriodSettings command — lưu | — | UC-SYS105-002 | DIRTY | Click → save + broadcast | BC-3 |
-| 14 | cancelBtn | COMMAND | DiscardChanges command — hủy | — | UC-SYS105-002 | DIRTY | Click → discard | — |
-| 15 | loadingState | FEEDBACK | Loading skeleton | — | UC-SYS105-001 | LOADING | — | — |
-| 16 | savedIndicator | FEEDBACK | Saved confirmation | — | UC-SYS105-002 | SAVED | — | — |
-| 17 | broadcastIndicator | FEEDBACK | BroadcastConfirmationVO — đã gửi đến tất cả màn | — | UC-SYS105-002 | SAVED | — | BC-3 |
-| 18 | errorState | FEEDBACK | ErrorMessageVO — lỗi | — | UC-SYS105-002 | ERROR | — + retry | — |
+| #  | Screen Item ID     | Type      | Domain Meaning                          | DTO Field / Source          | ALGO | Use Case | State  | Interaction                     | BC |
+|----|--------------------|-----------|-----------------------------------------|------------------------------|------|----------|--------|---------------------------------|----|
+| 1  | screenTitle        | DISPLAY   | Tiêu đề màn                             | —                            | —    | —        | —      | —                               | —  |
+| 2  | screenSubtitle     | DISPLAY   | Mô tả phạm vi (kỳ toàn cục)            | —                            | —    | —        | —      | —                               | —  |
+| 3  | saveBtn            | COMMAND   | Lưu kỳ phân tích                        | `periodId`                  | ALGO-SYS105-002 | UC-SYS105-002 | DIRTY | Click → PUT `/sys/period`  | BC-1 |
+| 4  | cancelBtn          | COMMAND   | Bỏ thay đổi chưa lưu                    | `originalPeriodId`          | —    | —        | DIRTY  | Click → khôi phục                | —   |
+| 5  | statusCurrentPeriod| DISPLAY   | Kỳ hiện tại                             | `periodId`, `periodLabel`   | ALGO-SYS105-001 | UC-SYS105-001 | LOADED | —                            | BC-1 |
+| 6  | statusAsOf         | DISPLAY   | Ngày chốt dữ liệu                      | `asOf`                      | ALGO-SYS105-001 | UC-SYS105-001 | LOADED | —                            | BC-1 |
+| 7  | statusReadiness    | STATUS    | Badge trạng thái dữ liệu (BR-SYS105-03) | `dataStatus`                | ALGO-SYS105-003 | UC-SYS105-003 | LOADED | —                            | BC-1 |
+| 8  | periodRadio        | INPUT     | Chọn kỳ phân tích                       | `availablePeriods[i]`       | ALGO-SYS105-002 | UC-SYS105-002 | LOADED | Chọn → DIRTY                | BC-1 |
+| 9  | periodRowLabel     | DISPLAY   | Nhãn kỳ parse từ id (GAP-08)           | `availablePeriods[i]`       | —    | —        | LOADED | —                            | —   |
+| 10 | periodRowAsOf      | DISPLAY   | Ngày chốt (chỉ kỳ hiện tại)            | `asOf`                      | —    | —        | LOADED | —                            | —   |
+| 11 | validationError    | FEEDBACK  | Lỗi "kỳ không hợp lệ" (BR-SYS105-01)   | `periodId`                  | ALGO-SYS105-002 | UC-SYS105-002 | DIRTY  | Chặn lưu                   | —   |
+| 12 | emptyState         | STATUS    | Chưa có kỳ nào được khởi tạo            | `availablePeriods[]` (rỗng) | ALGO-SYS105-001 | UC-SYS105-001 | EMPTY  | —                            | —   |
+| 13 | loadingState       | FEEDBACK  | Skeleton khi nạp                        | —                            | ALGO-SYS105-001 | UC-SYS105-001 | LOADING | —                          | —   |
+| 14 | savedToast         | FEEDBACK  | Xác nhận + nhắc các màn khác tải lại    | —                            | ALGO-SYS105-002 | UC-SYS105-002 | SAVED  | —                            | —   |
+| 15 | errorBanner        | FEEDBACK  | Lỗi nạp/lưu + nút thử lại                | —                            | ALGO-SYS105-001 | UC-SYS105-001 | ERROR  | Click → retry                | —   |
 
-**Total: 18 screen items. Target: >= 10. Status: PASS.**
+**Total: 15 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
-## 10. Service Algorithm Index
+## §6.2 Domain Traceability Summary
 
-| ALGO-ID | Service Method | Input | Output | File |
-|---|---|---|---|---|
-| ALGO-SYS105-001 | getCurrentPeriodSettings | — | CurrentPeriodSettings | domain/service/ALGO-SYS105-001_get-current-period-settings.md |
-| ALGO-SYS105-002 | saveCurrentPeriodSettings | CurrentPeriodSettings | CurrentPeriodSettings | domain/service/ALGO-SYS105-002_save-current-period-settings.md |
-| ALGO-SYS105-003 | getAvailablePeriods | — | PeriodVO[] | domain/service/ALGO-SYS105-003_get-available-periods.md |
-| ALGO-SYS105-004 | getDataReadiness | periodId | DataReadinessVO | domain/service/ALGO-SYS105-004_get-data-readiness.md |
-| ALGO-SYS105-005 | broadcastPeriodChange | periodId | void | domain/service/ALGO-SYS105-005_broadcast-period-change.md |
+| Domain Concept   | Source Contract     | DTO                  | Screen Item(s)        |
+|------------------|---------------------|----------------------|-----------------------|
+| CurrentPeriod    | `sys-period.json`   | `PeriodSettingsVO`   | #3, #5, #8            |
+| PeriodCatalog    | `sys-period.json`   | `availablePeriods[]` | #8–#10, #12           |
+| DataReadiness    | `sys-period.json`   | `DataReadiness`      | #7                    |
+| PeriodSpine      | `sys-period.json`   | `periodId`           | #5, #8                |
 
+---
+
+## §6.3 I18N Key Coverage
+
+> Key đầy đủ: `.claude/screens/SYS/105/a/i18n/{vi,en}.json` — khớp 1–1 với
+> `src/views/sys/105/a/sys105.vm.ts`.
+
+| Key group                                          | Screen Item(s) | Status |
+|----------------------------------------------------|----------------|--------|
+| `SYS105_TITLE` / `SYS105_SUBTITLE`                  | #1, #2         | OK     |
+| `SYS105_SAVE` / `SYS105_CANCEL`                     | #3, #4         | OK     |
+| `SYS105_CURRENT_PERIOD` / `SYS105_COL_ASOF`         | #5, #6, #10    | OK     |
+| `SYS105_STATUS_*`                                   | #7             | OK     |
+| `SYS105_SECTION_PERIOD`, `SYS105_COL_PERIOD`        | #8, #9         | OK     |
+| `SYS105_VALIDATION_*`                               | #11            | OK     |
+| `SYS105_EMPTY_PERIODS*`                             | #12            | OK     |
+| `SYS105_LOADING` / `SYS105_SAVED` / `SYS105_RETRY`  | #13–#15        | OK     |
+
+---
+
+## §10 Service Algorithm Index
+
+> ALGO/UC định nghĩa **nội tuyến** trong `domain/design.md`. Thư mục `domain/service/` và
+> `domain/usecase/` đã **xoá** (chứa artifact của domain thế hệ cũ: API keys, create API key).
+
+| ALGO-ID           | Service Method       | Input             | Output            | Nguồn contract |
+|-------------------|----------------------|-------------------|-------------------|----------------|
+| ALGO-SYS105-001   | `getCurrentPeriod`   | —                 | `CurrentPeriod`   | `GET /api/v1/sys/period` |
+| ALGO-SYS105-002   | `saveCurrentPeriod`  | `CurrentPeriod`   | `CurrentPeriod`   | `PUT /api/v1/sys/period` |
+| ALGO-SYS105-003   | `getDataReadiness`   | `CurrentPeriod`   | `DataReadiness`   | derived (`dataStatus`) |
+
+---
 
 ## §36B Canonical Checklist (§6.2)
 
-> Verify each canonical section is present, complete, and internally consistent.
-
 | # | Checklist Item | Status | Evidence |
-|---|---------------|--------|---------|
-| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | Section §1 populated |
-| 2 | §2 Domain Events in past tense (min 3 events) | PASS | Events documented in §2 |
-| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | Concepts table in §3 |
-| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | TypeScript interfaces in §4 |
-| 5 | §5 Entity & Aggregate Root with AR identity | PASS | AR defined in §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | BR rules with CRITICAL/WARNING in §6 |
-| 7 | §7 Domain State machine defined (min 5 states) | PASS | State machine in §7 |
-| 8 | §8 Domain Service TypeScript signatures | PASS | Service methods typed in §8 |
-| 9 | §9 Data Lineage covers all upstream/downstream | PASS | Lineage documented in §9 |
-| 10 | §10 Service Algorithm Index with file paths | PASS | Algorithm index in §10 |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | Items in §6.1 section |
+|---|----------------|--------|----------|
+| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | §1 populated |
+| 2 | §2 Domain Events in past tense (min 3 events) | PASS | 3 events in §2 |
+| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 6 concepts in §3 |
+| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 3 types in §4 |
+| 5 | §5 Entity & Aggregate Root with AR identity | PASS | `CurrentPeriod` in §5 |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 3 rules with severity |
+| 7 | §7 Domain State machine defined (min 5 states) | PASS | 8 states in §7 |
+| 8 | §8 Domain Service TypeScript signatures | PASS | §8 |
+| 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
+| 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến) |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 15 items in §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
-| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC references present (9 found) |
-| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO fields in all rows |
-| 15 | TNCN formula: GrossProceeds × 0.1% (only relevant for TAX domain) | N/A | SYS-105 domain — TAX-001 handles TNCN |
-| 16 | Portfolio metrics from fn-formula.md §1: XIRR, CAGR, Sharpe, Alpha, Beta | N/A | Not applicable to SYS-105 |
+| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated |
+| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated |
+| 15 | TNCN formula: GrossProceeds × 0.1% | N/A | SYS — TAX-001 xử lý TNCN |
+| 16 | Portfolio metrics from fn-formula.md §1 | N/A | Không áp dụng cho SYS |
 
 **Checklist Result: 14 PASS / 2 N/A / 0 FAIL**

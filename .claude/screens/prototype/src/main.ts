@@ -18,6 +18,9 @@ const app = createApp(App)
 app.use(pinia)
 app.use(router)
 
+// Expose router globally for VM navigateTo helpers
+;(window as any).__VUE_ROUTER__ = router
+
 // Initialize page title handling
 initPageTitle(router)
 

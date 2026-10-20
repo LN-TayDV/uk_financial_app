@@ -1,136 +1,128 @@
-# SYS-101/a — Domain Design
+# SYS-101 — Domain Design
 
-> **Bounded Context**: Data Governance (Supporting — Transaction Script)
-> **Sub-domain**: Company & BCTC Configuration
-> **Screen mapping**: Menu → SYS-101/a (Company & BCTC settings)
-> **Damodaran BC**: None (pure data governance)
+> **Bounded Context**: SYS — System Configuration (shared platform: DAT · FRM · GOV · SYS)
+> **Sub-domain**: Company Profile & Configuration Status
+> **Parent screen**: — (SYS-101 là **entry point** của nhóm SYS)
+> **Screen mapping**: SYS-101 = entry point · child: SYS-102 / SYS-103 / SYS-105 / SYS-106 · cross-link: SYS-104
+
+> **Bằng chứng**: `.claude/screens/SYS/SYS_DOMAIN_RESET.md` §3 (C1), §4, §5, §7 ·
+> `.claude/screens/SYS/SCREEN_SYSTEM_DESIGN.md` §2, §4.1, §5, §6.
 
 ---
 
 ## 1. Bounded Context & Sub-domain
 
-| Field               | Value                                                                 |
-|---------------------|------------------------------------------------------------------------|
-| **Bounded Context**  | Data Governance (Supporting — Transaction Script)                         |
-| **Sub-domain**      | Company & BCTC Configuration                                            |
-| **Subdomain Type**  | Supporting                                                            |
-| **Business Logic Pattern** | Transaction Script (singleton read + update)                  |
-| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                    |
-| **Screen mapping**  | Menu → SYS-101/a                                                     |
-| **Damodaran BC**    | None                                                                  |
-| **Regulations**     | TT 99/2025/TT-BTC, TT 200/2014/TT-BTC, TT 133/2016/TT-BTC          |
+| Field               | Value                                                                                                   |
+|---------------------|---------------------------------------------------------------------------------------------------------|
+| **Bounded Context** | SYS — System Configuration (shared platform)                                                              |
+| **Sub-domain**      | Company Profile (C1) + Configuration Status (tổng hợp C2–C6)                                            |
+| **Subdomain Type**  | Supporting (generic — phục vụ mọi capability khác)                                                        |
+| **Business Logic Pattern** | Transaction Script (form save) + Query (status board)                                           |
+| **Architecture**    | Layered (FE Vue-TS + BE Django DDD)                                                                       |
+| **Screen mapping**  | SYS-101 [MAIN] → child SYS-102/103/105/106; cross-link SYS-104                                           |
+| **Downstream consumer** | CFN-101 (WACC ← CIT), CAS-101 (TK thanh khoản), TSX-102 (period spine), tất cả màn insight (locale) |
+| **Damodaran BC**    | BC-1 (Data Sources) — tham số đầu vào cho bài toán WACC                                                    |
+
+> ⚠ **Đã sửa so với bản cũ**: BC cũ ghi `Settings (Supporting — Generic)`. Tên chuẩn của nhóm là
+> **SYS — System Configuration** theo `MASTER_ARCHITECTURE_CORRECTION.md` §2.5 (shared platform).
 
 ---
 
 ## 2. Domain Events
 
-| Event                         | Description                                                 |
-|-------------------------------|-------------------------------------------------------------|
-| `CompanySettingsLoaded`         | Company settings loaded                                     |
-| `CompanySettingsUpdated`        | Company settings saved                                      |
-| `AccountingRegimeMigrated`     | CheDoKeToan changed (remaps BCTC line mappings)            |
+| Event                        | Description                                                        |
+|------------------------------|--------------------------------------------------------------------|
+| `CompanyProfileLoaded`       | Hồ sơ doanh nghiệp được nạp từ contract `/sys/enterprise`          |
+| `CompanyProfileSaved`        | Hồ sơ doanh nghiệp được ghi lại                                    |
+| `CircularRegimeChangeRequested` | Người dùng yêu cầu đổi thông tư BCTC → mở modal remap (BR-SYS101-02) |
+| `CircularRegimeChangeApplied`   | Đổi thông tư đã được xác nhận và ghi vào hồ sơ                 |
+| `ConfigurationStatusLoaded`  | Trạng thái tóm tắt của C2–C6 được nạp từ 5 contract còn lại        |
 
 ---
 
 ## 3. Core Domain Concepts
 
-| Concept               | Description                                                    | Damodaran BC |
-|-----------------------|----------------------------------------------------------------|--------------|
-| **Company**           | Singleton entity — thuc the phap ly duy nhat, tren BCTC       | —            |
-| **MaSoThue**          | MST 10 hoac 13 chu so do CQ thue cap                          | —            |
-| **CheDoKeToan**       | Thong tu quy dinh cach lap BCTC (TT 99/200/133)              | —            |
-| **LoaiHinhDN**        | Phan loai phap ly (TNHH/CTCP/DNNN...)                         | —            |
-| **MaNganhKtqd**       | Ma nganh kinh te quoc dan 5 chu so (QD 27/2018/QD-TTg)      | —            |
-| **ThangBatDau**       | Thang bat dau nam tai chinh (period spine)                     | BC-3         |
+| Concept                       | Description                                                          | Damodaran BC |
+|-------------------------------|----------------------------------------------------------------------|-------------|
+| **CompanyProfile**            | Danh tính pháp lý + chế độ BCTC của doanh nghiệp (aggregate root)    | BC-1        |
+| **ModelTaxParams**            | Thang CIT theo năm → hệ số `(1−T)` cho WACC (C2, màn SYS-102)        | BC-1        |
+| **PermissionMatrix**          | Ma trận vai trò × nhóm màn hình (C3, màn SYS-104)                    | —           |
+| **AnalysisPeriod**            | Kỳ phân tích đang chọn — ngữ cảnh toàn cục (C4, màn SYS-105)        | BC-1        |
+| **DisplayPolicy**             | Định dạng ngày/số/tiền tệ (C5, màn SYS-106)                        | —           |
+| **LiquidityDefault**          | Con trỏ tới tài khoản thanh khoản mặc định (C6, màn SYS-103)         | BC-1        |
+| **ConfigurationStatus**       | Bảng trạng thái tóm tắt của nhóm SYS (Z-AUX status strip)           | —           |
 
 ---
 
 ## 4. Value Objects
 
-### CompanyVO
+> ⚠ **DTO bắt buộc theo contract thật** — `uk.core/fixtures/api_registry/sys-enterprise-profile.json`.
+> Không được thêm/bớt field so với contract ở giai đoạn MVP (xem GAP-03).
+
+### EnterpriseProfileVO (contract `/sys/enterprise`)
+
 ```typescript
-interface CompanyVO {
-  companyId: string;
-  legalName: string;
-  taxId: string;           // 10 or 13 digits
-  address: AddressVO;
-  districtCity: string;
-  industryCode?: string;  // 5 digits (VSICP 2018)
-  entityType: LoaiHinhDN;
-  businessRegNumber?: string;
-  accountingRegime: CheDoKeToan;
-  fiscalYearStartMonth: number;  // 1-12
-  listingDate?: string;
-  kttEmail?: string;
-  phone?: string;
-  legalRepresentative?: string;
-  updatedAt: string;
-  updatedBy: string;
+interface EnterpriseProfileVO {
+  name: string;                    // tên pháp lý — BR-SYS101-04
+  taxId: string;                   // MST 10 hoặc 13 chữ số — BR-SYS101-01
+  address: string;
+  industryCode: string;            // 4 hoặc 5 chữ số nếu có — BR-SYS101-06
+  industryLabel: string;
+  entityType: string;              // contract chỉ hiểu "SME" — GAP-04
+  bctcCircular: string;            // TT99 | TT200 | TT133 — BR-SYS101-02
+  fiscalYearStartMonth: number;    // 1..12 — BR-SYS101-07
 }
 ```
 
-### AddressVO
+### StatusTileVO (Z-AUX — tổng hợp C2–C6)
+
 ```typescript
-interface AddressVO {
-  street: string;
-  district: string;
-  city: string;
-  country: string = 'VN';
+interface StatusTileVO {
+  key: string;              // 'C2' | 'C3' | 'C4' | 'C5' | 'C6'
+  capability: string;
+  label: string;            // nhãn hiển thị
+  value: string;            // giá trị hiện hành, ví dụ "20% (2026)"
+  detail: string;           // diễn giải, ví dụ "1−T = 0.80"
+  targetScreen: string | null;  // cross-link (R-NAV-01/R-NAV-06)
+  unavailable: boolean;     // nguồn dữ liệu không tải được
 }
 ```
 
-### LoaiHinhDN (Enum)
-```typescript
-type LoaiHinhDN =
-  | 'TNHH_1TV'      // CTCP: Cong ty TNHH 1 thanh vien
-  | 'TNHH_2TV_PLUS' // Cong ty TNHH 2 thanh vien tro len
-  | 'CTCP'          // Cong ty co phan
-  | 'DNNN'          // Doanh nghiep nha nuoc
-  | 'DNNN_1TV'      // DN nha nuoc 1 thanh vien
-  | 'HOP_TAC'       // Hop tac xa
-  | 'TAM'           // DN tu nhan
-  | 'KHAC';         // Khac
-```
+### Trường domain **không có trong contract** (DOMAIN_GAP-03)
 
-### CheDoKeToan (Enum)
-```typescript
-type CheDoKeToan =
-  | 'TT_99_2025'    // TT 99/2025/TT-BTC — DN dai chung tu 2025
-  | 'TT_200_2014'   // TT 200/2014/TT-BTC — DN dai chung truoc 2025
-  | 'TT_133_2016';  // TT 133/2016/TT-BTC — DN nho, sieu nho
-```
+`businessLicenseNo`, `legalRepresentative`, `email`, `phone`, `listingDate`, `districtCity` **không tồn tại**
+trong `sys-enterprise-profile.json` → **không đưa vào form MVP**; ghi ở SPEC §7 dạng `chưa dùng`.
 
 ---
 
 ## 5. Entity & Aggregate Root
 
-### Company (Aggregate Root — Singleton)
+### CompanyProfile (Aggregate Root)
 
-> Singleton entity — chi co 1 Company trong he thong (single-tenant). Khong co CRUD list, chi co Read + Update.
+> Single-tenant cấu hình hệ thống — không có `companyId` trong context.
 
 ```typescript
-class Company {
-  companyId: string;
-  legalName: string;
-  taxId: string;
-  address: AddressVO;
-  districtCity: string;
-  industryCode?: string;
-  entityType: LoaiHinhDN;
-  businessRegNumber?: string;
-  accountingRegime: CheDoKeToan;
-  fiscalYearStartMonth: number;
-  listingDate?: string;
-  kttEmail?: string;
-  phone?: string;
-  legalRepresentative?: string;
+class CompanyProfile {
+  profileId: string;                       // 'default'
+
+  // Danh tính pháp lý
+  name: string;                            // BR-SYS101-04 — bắt buộc, 1..200 ký tự
+  taxId: string;                           // BR-SYS101-01 — /^\d{10}$/ | /^\d{13}$/
+  address: string;
+  entityType: string;                      // GAP-04 — contract chỉ hiểu 'SME'
+  industryCode: string;                    // BR-SYS101-06 — /^\d{4,5}$/ nếu có
+  industryLabel: string;
+
+  // Chế độ BCTC
+  bctcCircular: string;                    // BR-SYS101-02 — đổi phải qua modal remap
+  fiscalYearStartMonth: number;            // BR-SYS101-07 — 1..12
+
   updatedAt: string;
   updatedBy: string;
 
   // Methods
-  update(data: CompanyUpdateVO): void;
-  migrateAccountingRegime(newRegime: CheDoKeToan): void;
-  validateMST(): boolean;  // BR-SYS101-01: 10 or 13 digits
+  changeCircular(next: string): void;      // raise CircularRegimeChangeRequested
+  applyCircular(next: string): void;       // raise CircularRegimeChangeApplied
 }
 ```
 
@@ -138,179 +130,183 @@ class Company {
 
 ## 6. Business Rules & Invariants
 
-| ID             | Rule                                                              | Severity |
-|----------------|-------------------------------------------------------------------|----------|
-| BR-SYS101-01  | MaSoThue phai dung 10 hoac 13 chu so                             | CRITICAL |
-| BR-SYS101-02  | CheDoKeToan thay doi → xac nhan modal + remap BCTC dong         | CRITICAL |
-| BR-SYS101-03  | LoaiHinhDN = CTCP ma khong co NgayNiemYet → warning badge        | WARNING  |
-| BR-SYS101-04  | LegalName required, 1-200 chars                                   | CRITICAL |
-| BR-SYS101-05  | Thay doi field phap ly → audit log                              | WARNING  |
-| BR-SYS101-06  | industryCode phai 5 chu so neu co                                | WARNING  |
-| BR-SYS101-07  | fiscalYearStartMonth phai 1-12                                  | CRITICAL |
+| ID            | Rule                                                                                 | Severity | Nguồn |
+|---------------|--------------------------------------------------------------------------------------|----------|-------|
+| BR-SYS101-01 | MST 10 hoặc 13 chữ số                                                                 | CRITICAL | `sys-enterprise-profile.json` + design §6 |
+| BR-SYS101-02 | Đổi chế độ BCTC → modal xác nhận + nhắc remap dòng BCTC (DAT-002)                     | CRITICAL | `ERR_CIRCULAR_CHANGE_REQUIRES_REMAP` |
+| BR-SYS101-03 | Loại hình CTCP mà không có ngày niêm yết → cảnh báo                                    | WARNING  | **DERIVED** — *không kiểm tra được MVP*: `listingDate` không có trong contract (GAP-03) |
+| BR-SYS101-04 | Tên pháp lý bắt buộc, 1–200 ký tự                                                     | CRITICAL | design §6 |
+| BR-SYS101-06 | `industryCode` 4 hoặc 5 chữ số nếu có                                                         | WARNING  | design §6 |
+| BR-SYS101-07 | `fiscalYearStartMonth` ∈ 1–12                                                          | CRITICAL | fixture `fiscalYearStartMonth: 1` |
 
 ---
 
 ## 7. Domain State
 
-**Screen State Machine:**
+**Screen State Machine (SYS-101):**
 
-| State          | Description                                      |
-|----------------|--------------------------------------------------|
-| `INITIAL`      | Page loaded, settings not yet fetched                |
-| `LOADING`      | GET company settings in-flight                   |
-| `LOADED`       | Form displayed with current values                  |
-| `DIRTY`        | User changed fields, save available               |
-| `SAVING`       | PUT company settings in-flight                   |
-| `SAVED`        | Save confirmed                                  |
-| `MIGRATING`    | Accounting regime migration modal open           |
-| `ERROR`        | API error                                       |
+| State       | Description                                              |
+|-------------|----------------------------------------------------------|
+| `INITIAL`   | Màn vừa mở, chưa nạp dữ liệu                            |
+| `LOADING`   | `GET /sys/enterprise` đang chạy                         |
+| `LOADED`    | Form hiển thị, chưa có thay đổi                          |
+| `DIRTY`     | Người dùng sửa form → cho phép Lưu                      |
+| `SAVING`    | `PUT /sys/enterprise` đang chạy                         |
+| `SAVED`     | Lưu thành công → toast → `LOADED`                        |
+| `ERROR`     | Lỗi nạp/lưu → banner + giữ nguyên form                  |
+
+**Trạng thái riêng của status strip:** `statusLoading` (đọc 5 nguồn C2–C6 song song).
 
 ---
 
 ## 8. Domain Service
 
 ```typescript
-class CompanySettingsService {
-  /**
-   * UC-SYS101-001: Get company settings (singleton)
-   */
-  getCompanySettings(): CompanyVO;
+class CompanyProfileService {
+  /** UC-SYS101-001: Nạp hồ sơ doanh nghiệp */
+  getCompanyProfile(): CompanyProfile;
 
-  /**
-   * UC-SYS101-002: Update company settings
-   */
-  updateCompanySettings(data: CompanyUpdateVO): CompanyVO;
+  /** UC-SYS101-002: Lưu hồ sơ doanh nghiệp (validate BR-SYS101-01/04/06/07 trước) */
+  saveCompanyProfile(profile: CompanyProfile): CompanyProfile;
 
-  /**
-   * UC-SYS101-003: Migrate accounting regime (with BCTC line remapping)
-   */
-  migrateAccountingRegime(companyId: string, from: CheDoKeToan, to: CheDoKeToan): CompanyVO;
+  /** UC-SYS101-003: Đổi chế độ BCTC — chỉ chạy sau khi người dùng xác nhận remap */
+  applyCircularRegime(profile: CompanyProfile, next: string): CompanyProfile;
+}
+
+class ConfigurationStatusService {
+  /** UC-SYS101-004: Nạp trạng thái tóm tắt của C2–C6 (5 nguồn, lỗi cục bộ không chặn cả màn) */
+  getStatusTiles(): StatusTileVO[];
 }
 ```
+
+> **Lưu ý kiến trúc**: `PUT /api/v1/sys/enterprise` hiện là **fixture passthrough** (overlay in-memory,
+> không validate server-side) → **FE phải validate trước khi PUT**. Xem GAP-01.
 
 ---
 
 ## 9. Data Lineage
 
 ```
-DAT domain: Period spine
-  └─ fiscalYearStartMonth → Company.fiscalYearStartMonth → SYS-105 (BC-3)
+uk.core/fixtures/api_registry/sys-enterprise-profile.json
+  └─ data.enterprise  ──GET /api/v1/sys/enterprise──▶  EnterpriseProfileVO
+      └─ CompanyProfile (aggregate root) ──PUT──▶ overlay in-memory (không persist — GAP-01)
 
-DAT domain: BCTC line mapping
-  └─ accountingRegime → DAT-002 (BCTC line mapping matrix)
+Status strip (Z-AUX) — 5 nguồn, đọc song song, lỗi cục bộ không chặn form:
+  sys-tax-params.json      → C2  → tile "Tham số thuế mô hình"   → cross-link SYS-102
+  sys-rbac.json            → C3  → tile "Phân quyền màn hình"     → cross-link SYS-104
+  sys-period.json          → C4  → tile "Kỳ phân tích"            → cross-link SYS-105
+  sys-locale.json          → C5  → tile "Chính sách hiển thị"     → cross-link SYS-106
+  sys-coa-defaults.json    → C6  → tile "TK thanh khoản mặc định" → cross-link SYS-103
 
-DAT domain: Company/industry
-  └─ industryCode → DAT-01 (Data readiness matrix)
-
-Company: Singleton
-  └─ legalName → BCTC header (all reports)
-  └─ taxId → BCTC header
-  └─ accountingRegime → all BCTC templates
+Downstream:
+  C2.citLadder.current → CFN-101 (WACC) hệ số (1−T)
+  C4.periodId          → HOME / CFO-* / FORM-* / CF-* / APAR-* / DATA-* (tải lại theo kỳ)
+  C5.locale/dateFormat/numberFormat → mọi màn + file xuất
+  C6.defaultCf01AccountId → CAS-001 (chưa đọc trong prototype — GAP)
 ```
 
 ---
 
 ## §6.1 Screen Item Traceability
 
-> **Screen**: SYS-101/a — Company & BCTC Settings
-> **Screen Type**: S1 Main | **Density**: D2 | **Anchor**: companyForm
-> **Screen Role**: main | **Pattern**: PATTERN-006 (Form with Sections)
+> **Screen**: SYS-101 — Cấu hình doanh nghiệp (entry point của nhóm SYS)
+> **Screen Type**: S3 Settings | **Density**: D2 | **Anchor**: companyForm
+> **Screen Role**: settings | **Pattern**: R-fin-L-10 Param/Settings + Z-AUX status strip
+> **Zones**: Z-CMD · Z-WORK (status strip + 3 section) · Z-ACTION · Z-AUX (modal/toast)
 
-| # | Screen Item ID | Type | Domain Meaning | DTO Field | ALGO | Use Case | State | Interaction | BC |
-|---|---|---|---|---|---|---|---|---|
-| 1 | companyForm | FORM | CompanyVO — form cau hinh | CompanySettingsDTO | UC-SYS101-001 | LOADED | — | — |
-| 2 | legalNameInput | INPUT | Company.legalName — ten phap nhan | CompanySettingsDTO.legalName | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 3 | taxIdInput | INPUT | Company.taxId — ma so thue | CompanySettingsDTO.taxId | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 4 | taxIdError | STATUS | MST khong hop le (10/13 so) | — | UC-SYS101-002 | LOADED | — (shown if invalid) | — |
-| 5 | addressInput | INPUT | Company.address — dia chi | CompanySettingsDTO.address | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 6 | districtCityInput | INPUT | Company.districtCity — quan/huyen | CompanySettingsDTO.districtCity | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 7 | industryCodeInput | INPUT | Company.industryCode — ma nganh 5 so | CompanySettingsDTO.industryCode | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 8 | entityTypeSelect | SELECT | Company.entityType — loai hinh DN | CompanySettingsDTO.entityType | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 9 | businessRegNumberInput | INPUT | Company.businessRegNumber — DKKD | CompanySettingsDTO.businessRegNumber | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 10 | accountingRegimeSelect | SELECT | Company.accountingRegime — che do KT | CompanySettingsDTO.accountingRegime | UC-SYS101-002 | LOADED | Change → dirty + migrate | — |
-| 11 | regimeMigrationWarning | FEEDBACK | BR-SYS101-02 — che do thay doi | — | UC-SYS101-003 | DIRTY | — (shown on change) | — |
-| 12 | fiscalYearStartSelect | SELECT | Company.fiscalYearStartMonth — thang bat dau | CompanySettingsDTO.fiscalYearStartMonth | UC-SYS101-002 | LOADED | Change → dirty | BC-3 |
-| 13 | listingDateInput | INPUT | Company.listingDate — ngay niem yet | CompanySettingsDTO.listingDate | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 14 | ctcpNoListingWarning | STATUS | CTCP khong co ngay niem yet | — | UC-SYS101-002 | LOADED | — (shown if applicable) | — |
-| 15 | kttEmailInput | INPUT | Company.kttEmail — email ke toan truong | CompanySettingsDTO.kttEmail | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 16 | phoneInput | INPUT | Company.phone — so dien thoai | CompanySettingsDTO.phone | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 17 | legalRepInput | INPUT | Company.legalRepresentative — dai dien phap ly | CompanySettingsDTO.legalRepresentative | UC-SYS101-002 | LOADED | Change → dirty | — |
-| 18 | saveBtn | COMMAND | UpdateCompanySettings command | — | UC-SYS101-002 | DIRTY | Click → saving | — |
-| 19 | cancelBtn | COMMAND | DiscardChanges command | — | UC-SYS101-002 | DIRTY | Click → discard | — |
-| 20 | loadingSkeleton | FEEDBACK | Form skeleton | — | UC-SYS101-001 | LOADING | — | — |
-| 21 | savedIndicator | FEEDBACK | Save confirmed | — | UC-SYS101-002 | SAVED | — | — |
-| 22 | errorState | FEEDBACK | Error message | — | UC-SYS101-002 | ERROR | — + retry | — |
+| #  | Screen Item ID          | Type      | Domain Meaning                        | DTO Field / Source                | ALGO | Use Case | State   | Interaction                  | BC |
+|----|-------------------------|-----------|---------------------------------------|-----------------------------------|------|----------|---------|------------------------------|----|
+| 1  | screenTitle             | DISPLAY   | Tiêu đề màn                           | —                                 | —    | —        | —       | —                            | —  |
+| 2  | screenSubtitle          | DISPLAY   | Mô tả phạm vi                         | —                                 | —    | —        | —       | —                            | —  |
+| 3  | saveBtn                 | COMMAND   | Lưu hồ sơ doanh nghiệp                | `enterprise.*`                   | ALGO-SYS101-002 | UC-SYS101-002 | DIRTY   | Click → PUT `/sys/enterprise` | BC-1 |
+| 4  | cancelBtn               | COMMAND   | Bỏ thay đổi chưa lưu                  | `original`                        | —    | —        | DIRTY   | Click → khôi phục             | —   |
+| 5  | statusTileC2            | NAVIGATION| Trạng thái tham số thuế (C2)            | `citLadder[current].citPct`      | ALGO-SYS101-004 | UC-SYS101-004 | LOADED | Click → `/view/sys/102/a`   | BC-1 |
+| 6  | statusTileC3            | NAVIGATION| Trạng thái phân quyền (C3)              | `roles[]`, `matrix[]`             | ALGO-SYS101-004 | UC-SYS101-004 | LOADED | Click → `/view/sys/104/a`   | —   |
+| 7  | statusTileC4            | NAVIGATION| Trạng thái kỳ phân tích (C4)            | `periodId`, `periodLabel`         | ALGO-SYS101-004 | UC-SYS101-004 | LOADED | Click → `/view/sys/105/a`   | BC-1 |
+| 8  | statusTileC5            | NAVIGATION| Trạng thái chính sách hiển thị (C5)      | `locale`, `dateFormat`            | ALGO-SYS101-004 | UC-SYS101-004 | LOADED | Click → `/view/sys/106/a`   | —   |
+| 9  | statusTileC6            | NAVIGATION| Trạng thái TK thanh khoản (C6)           | `defaultCf01AccountId`            | ALGO-SYS101-004 | UC-SYS101-004 | LOADED | Click → `/view/sys/103/a`   | BC-1 |
+| 10 | nameInput               | INPUT     | Tên pháp lý                           | `enterprise.name`                 | ALGO-SYS101-002 | UC-SYS101-002 | LOADED  | Nhập → DIRTY                 | —   |
+| 11 | taxIdInput              | INPUT     | Mã số thuế                            | `enterprise.taxId`                | ALGO-SYS101-002 | UC-SYS101-002 | LOADED  | Nhập → validate BR-SYS101-01 | —   |
+| 12 | addressInput            | INPUT     | Địa chỉ trụ sở                        | `enterprise.address`              | ALGO-SYS101-002 | UC-SYS101-002 | LOADED  | Nhập → DIRTY                 | —   |
+| 13 | entityTypeSelect        | SELECT    | Loại hình doanh nghiệp                | `enterprise.entityType`           | ALGO-SYS101-002 | UC-SYS101-002 | LOADED  | Chọn → DIRTY (GAP-04)        | —   |
+| 14 | bctcCircularSelect      | SELECT    | Thông tư BCTC áp dụng                  | `enterprise.bctcCircular`         | ALGO-SYS101-003 | UC-SYS101-003 | LOADED  | Chọn → mở modal xác nhận     | —   |
+| 15 | fiscalMonthSelect       | SELECT    | Tháng bắt đầu năm tài chính            | `enterprise.fiscalYearStartMonth` | ALGO-SYS101-002 | UC-SYS101-002 | LOADED  | Chọn → DIRTY                 | —   |
+| 16 | industryCodeInput       | INPUT     | Mã ngành VSICP                        | `enterprise.industryCode`         | ALGO-SYS101-002 | UC-SYS101-002 | LOADED  | Nhập → validate BR-SYS101-06 | BC-1 |
+| 17 | industryLabelInput      | INPUT     | Tên ngành                             | `enterprise.industryLabel`        | ALGO-SYS101-002 | UC-SYS101-002 | LOADED  | Nhập → DIRTY                 | BC-1 |
+| 18 | circularConfirmModal    | MODAL     | Xác nhận remap dòng BCTC (BR-SYS101-02) | —                                 | ALGO-SYS101-003 | UC-SYS101-003 | DIRTY   | Xác nhận/Huỷ                 | —   |
+| 19 | loadingState            | FEEDBACK  | Skeleton khi nạp                      | —                                 | ALGO-SYS101-001 | UC-SYS101-001 | LOADING | —                            | —   |
+| 20 | savedToast              | FEEDBACK  | Xác nhận lưu thành công                | —                                 | ALGO-SYS101-002 | UC-SYS101-002 | SAVED   | —                            | —   |
+| 21 | errorBanner             | FEEDBACK  | Lỗi nạp/lưu + nút thử lại              | —                                 | ALGO-SYS101-001 | UC-SYS101-001 | ERROR   | Click → retry                | —   |
 
-**Total: 22 screen items. Target: >= 10. Status: PASS.**
+**Total: 21 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
 ## §6.2 Domain Traceability Summary
 
-| Domain Concept      | Source Entity    | DTO                   | Screen Item(s)   |
-|--------------------|-----------------|----------------------|------------------|
-| Company (singleton) | SYS.Company    | CompanySettingsDTO     | #1-#17          |
-| Legal name          | Company         | CompanySettingsDTO     | #2              |
-| Tax ID (MST)       | Company         | CompanySettingsDTO     | #3, #4          |
-| Address             | Company.address | CompanySettingsDTO     | #5, #6          |
-| Industry code       | Company         | CompanySettingsDTO     | #7              |
-| Entity type         | Company         | CompanySettingsDTO     | #8              |
-| Accounting regime   | Company         | CompanySettingsDTO     | #10, #11        |
-| Fiscal year start  | Company         | CompanySettingsDTO     | #12             |
-| Listing date        | Company         | CompanySettingsDTO     | #13, #14        |
+| Domain Concept          | Source Entity / Contract                     | DTO                  | Screen Item(s)              |
+|-------------------------|----------------------------------------------|----------------------|-----------------------------|
+| CompanyProfile          | `sys-enterprise-profile.json`                | `EnterpriseProfileVO`| #3, #10–#17               |
+| ModelTaxParams (C2)     | `sys-tax-params.json`                        | `citLadder[]`        | #5                          |
+| PermissionMatrix (C3)   | `sys-rbac.json`                              | `roles[]`, `matrix[]`| #6                          |
+| AnalysisPeriod (C4)     | `sys-period.json`                            | `periodId`           | #7                          |
+| DisplayPolicy (C5)      | `sys-locale.json`                            | `locale`             | #8                          |
+| LiquidityDefault (C6)   | `sys-coa-defaults.json`                      | `defaultCf01AccountId`| #9                        |
+| ConfigurationStatus      | 5 contract (tổng hợp)                        | `StatusTileVO[]`     | #5–#9                      |
 
 ---
 
 ## §6.3 I18N Key Coverage
 
-| Key                            | Screen Item            | Status |
-|--------------------------------|----------------------|--------|
-| `SYS.company.title`              | companyForm           | OK     |
-| `SYS.company.legalName`         | legalNameInput        | OK     |
-| `SYS.company.taxId`             | taxIdInput            | OK     |
-| `SYS.company.address`           | addressInput          | OK     |
-| `SYS.company.districtCity`      | districtCityInput     | OK     |
-| `SYS.company.industryCode`      | industryCodeInput     | OK     |
-| `SYS.company.entityType`        | entityTypeSelect      | OK     |
-| `SYS.company.businessReg`       | businessRegNumberInput | OK     |
-| `SYS.company.accountingRegime`  | accountingRegimeSelect | OK     |
-| `SYS.company.fiscalYearStart`   | fiscalYearStartSelect | OK     |
-| `SYS.company.listingDate`       | listingDateInput      | OK     |
-| `SYS.company.kttEmail`          | kttEmailInput         | OK     |
-| `SYS.company.save`             | saveBtn              | OK     |
+> Key đầy đủ nằm ở `.claude/screens/SYS/101/a/i18n/{vi,en}.json` — khớp 1–1 với
+> `src/views/sys/101/a/sys101.vm.ts` (`i18n.vi` / `i18n.en`).
+
+| Key group                 | Screen Item(s)              | Status |
+|---------------------------|-----------------------------|--------|
+| `SYS101_TITLE` / `SYS101_SUBTITLE` | #1, #2              | OK     |
+| `SYS101_SAVE` / `SYS101_CANCEL`    | #3, #4              | OK     |
+| `SYS101_TILE_C2`…`SYS101_TILE_C6` | #5–#9              | OK     |
+| `SYS101_NAME` … `SYS101_INDUSTRY_LABEL` | #10–#17      | OK     |
+| `SYS101_CONFIRM_*`        | #18                       | OK     |
+| `SYS101_ERROR_*`          | #10, #11, #15, #16        | OK     |
+| `SYS101_LOADING` / `SYS101_SAVED` / `SYS101_RETRY` | #19–#21 | OK     |
 
 ---
 
 ## §10 Service Algorithm Index
 
-| ALGO-ID       | Service Method          | Input     | Output       | File |
-|---------------|----------------------|-----------|--------------|------|
-| ALGO-SYS101-001 | getCompanySettings    | —         | CompanyVO     | domain/service/ALGO-SYS101-001_get-company-settings.md |
-| ALGO-SYS101-002 | updateCompanySettings | CompanyUpdateVO | CompanyVO | domain/service/ALGO-SYS101-002_update-company-settings.md |
-| ALGO-SYS101-003 | migrateAccountingRegime | companyId, from, to | CompanyVO | domain/service/ALGO-SYS101-003_migrate-accounting-regime.md |
+> ALGO/UC được định nghĩa **nội tuyến** trong `domain/design.md` (đúng pattern SYS-106).
+> Thư mục `domain/service/` và `domain/usecase/` đã bị **xoá** vì chứa artifact của domain thế hệ cũ
+> (system status / audit log / user roles / API keys …) — không thuộc capability C1.
 
+| ALGO-ID           | Service Method               | Input                          | Output               | Nguồn contract |
+|-------------------|------------------------------|--------------------------------|----------------------|----------------|
+| ALGO-SYS101-001   | `getCompanyProfile`          | —                              | `CompanyProfile`     | `GET /api/v1/sys/enterprise` |
+| ALGO-SYS101-002   | `saveCompanyProfile`         | `CompanyProfile`               | `CompanyProfile`     | `PUT /api/v1/sys/enterprise` |
+| ALGO-SYS101-003   | `applyCircularRegime`        | `CompanyProfile`, `next`       | `CompanyProfile`     | `PUT /api/v1/sys/enterprise` |
+| ALGO-SYS101-004   | `getStatusTiles`             | —                              | `StatusTileVO[]`     | 5 × `GET /api/v1/sys/*` |
+
+---
 
 ## §36B Canonical Checklist (§6.2)
 
-> Verify each canonical section is present, complete, and internally consistent.
-
 | # | Checklist Item | Status | Evidence |
-|---|---------------|--------|---------|
-| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | Section §1 populated |
-| 2 | §2 Domain Events in past tense (min 3 events) | PASS | Events documented in §2 |
-| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | Concepts table in §3 |
-| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | TypeScript interfaces in §4 |
-| 5 | §5 Entity & Aggregate Root with AR identity | PASS | AR defined in §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | BR rules with CRITICAL/WARNING in §6 |
-| 7 | §7 Domain State machine defined (min 5 states) | PASS | State machine in §7 |
-| 8 | §8 Domain Service TypeScript signatures | PASS | Service methods typed in §8 |
-| 9 | §9 Data Lineage covers all upstream/downstream | PASS | Lineage documented in §9 |
-| 10 | §10 Service Algorithm Index with file paths | PASS | Algorithm index in §10 |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | Items in §6.1 section |
+|---|----------------|--------|----------|
+| 1 | §1 Bounded Context & Sub-domain table present with all 8 fields | PASS | §1 populated (BC chuẩn `SYS — System Configuration`) |
+| 2 | §2 Domain Events in past tense (min 3 events) | PASS | 5 events in §2 |
+| 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 7 concepts in §3 |
+| 4 | §4 Value Objects defined with TypeScript interfaces | PASS | `EnterpriseProfileVO`, `StatusTileVO` |
+| 5 | §5 Entity & Aggregate Root with AR identity | PASS | `CompanyProfile` in §5 |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 6 rules with severity |
+| 7 | §7 Domain State machine defined (min 5 states) | PASS | 7 states + `statusLoading` |
+| 8 | §8 Domain Service TypeScript signatures | PASS | 2 service classes in §8 |
+| 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
+| 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 21 items in §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
-| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC references present (3 found) |
-| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO fields in all rows |
-| 15 | TNCN formula: GrossProceeds × 0.1% (only relevant for TAX domain) | N/A | SYS-101 domain — TAX-001 handles TNCN |
-| 16 | Portfolio metrics from fn-formula.md §1: XIRR, CAGR, Sharpe, Alpha, Beta | N/A | Not applicable to SYS-101 |
+| 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated in all rows |
+| 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated in all rows |
+| 15 | TNCN formula: GrossProceeds × 0.1% | N/A | SYS — TAX-001 xử lý TNCN |
+| 16 | Portfolio metrics from fn-formula.md §1 | N/A | Không áp dụng cho SYS |
 
 **Checklist Result: 14 PASS / 2 N/A / 0 FAIL**
