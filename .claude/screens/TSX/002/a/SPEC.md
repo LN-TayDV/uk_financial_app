@@ -427,6 +427,11 @@ interface MetricDetailDto {
 > ⚠ `sourceFacts` **có thể rỗng** (demo seed) ⇒ `provenanceStatus = none` + cảnh báo; tuyệt đối
 > không dựng filing/accession giả.
 
+> **8 tab** của workspace (dùng chung 8 màn TSX): Tổng quan · Lịch sử · **Biểu đồ** ·
+> Bảng đầu vào · Ma trận · Công thức · Dữ liệu nguồn · Provenance.
+> Tab "Biểu đồ" dùng **đúng** chuỗi kỳ của tab "Lịch sử" (thiếu dữ liệu ⇒ vẽ khoảng trống,
+> không nội suy `0`); bấm 1 điểm để mở đúng kỳ đó (`change-period`).
+
 > ⚠ **Quy ước thang đo (BR-TSX-043).** `metrics[x].value` **bằng đúng** giá trị khoá phẳng;
 > `metrics[x].scale` là hệ số nhân **khi hiển thị**. Cụ thể:
 > `dupont.roe = 0.185` (phân số, `scale = 100` → 18.50%) còn
