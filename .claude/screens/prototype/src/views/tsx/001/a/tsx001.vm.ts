@@ -43,6 +43,7 @@ import type {
     ZScorePoint,
 } from '@/services/tsxFixtures'
 import {applyRangeFromQuery} from '@/views/tsx/tsxSeries'
+import {openMetricDetail} from '@/views/tsx/tsxMetricDetailState'
 
 // ============ Types ============
 
@@ -75,6 +76,8 @@ export interface MetricRow {
 
 export interface KpiTile {
     key: string
+    /** Mã chỉ tiêu trong registry (`#30` · `#234` · …) — dùng mở Metric Detail Workspace. */
+    metricCode: string
     label: string
     unit: MetricUnit
     scale: number
@@ -158,6 +161,8 @@ export const i18n = {
         TSX001A_TAB_TABLE: 'Bảng',
         TSX001A_TAB_CHART: 'Biểu đồ',
         TSX001A_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
+        TSX001A_DETAIL_OPEN: 'Chi tiết chỉ tiêu',
+        TSX001A_DETAIL_HINT: 'Mở workspace chi tiết (giá trị · lịch sử · đầu vào · công thức · nguồn) của chỉ tiêu này.',
     },
     en: {
         TSX001A_TITLE: 'Multi-period workspace',
@@ -212,6 +217,8 @@ export const i18n = {
         TSX001A_TAB_TABLE: 'Table',
         TSX001A_TAB_CHART: 'Chart',
         TSX001A_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
+        TSX001A_DETAIL_OPEN: 'Metric detail',
+        TSX001A_DETAIL_HINT: 'Open the detail workspace (value · history · inputs · formula · source) of this metric.',
     },
 } as const
 
@@ -387,6 +394,7 @@ export const kpiTiles = computed<KpiTile[]>(() => {
     return [
         {
             key: 'roe',
+            metricCode: '#30',
             label: t('TSX001A_KPI_ROE'),
             unit: '%',
             scale: roe?.scale ?? 1,
@@ -399,6 +407,7 @@ export const kpiTiles = computed<KpiTile[]>(() => {
         },
         {
             key: 'roic',
+            metricCode: '#234',
             label: t('TSX001A_KPI_ROIC'),
             unit: '%',
             scale: roic?.scale ?? 1,
@@ -411,6 +420,7 @@ export const kpiTiles = computed<KpiTile[]>(() => {
         },
         {
             key: 'spread',
+            metricCode: '#233',
             label: t('TSX001A_KPI_SPREAD'),
             unit: '%',
             scale: spread?.scale ?? 1,
@@ -423,6 +433,7 @@ export const kpiTiles = computed<KpiTile[]>(() => {
         },
         {
             key: 'zscore',
+            metricCode: '#257',
             label: t('TSX001A_KPI_ZSCORE'),
             unit: 'score',
             scale: z?.scale ?? 1,
@@ -630,4 +641,16 @@ export function closeExplain(): void {
     explainOpen.value = false
     explainCard.value = null
     explainError.value = null
+}
+
+// ============ Metric Detail Workspace (dùng chung 8 màn TSX) ============
+
+/**
+ * Mở workspace chi tiết cho 1 chỉ tiêu của màn này.
+ *
+ * ⚠ Dùng **chung** state với 7 màn TSX còn lại (`tsxMetricDetailState`) ⇒ cùng một
+ *   con số luôn hiển thị giống nhau ở mọi màn (một hợp đồng, một endpoint).
+ */
+export function openMetricDetailFor(metricCode: string, periodId?: string): Promise<void> {
+    return openMetricDetail(metricCode, periodId ?? latestPeriodId.value ?? undefined)
 }

@@ -10,6 +10,8 @@
     "TSX003_COL_METRIC": "Metric",
     "TSX003_COL_TTM": "TTM (4 quarters)",
     "TSX003_COL_YOY": "YoY",
+    "TSX003_DETAIL_HINT": "Open the detail workspace of the metric at the base period being compared.",
+    "TSX003_DETAIL_OPEN": "Metric detail",
     "TSX003_EMPTY": "No period available to compare",
     "TSX003_ERROR": "Could not load the comparison data",
     "TSX003_FIELD_BASE": "Base period",

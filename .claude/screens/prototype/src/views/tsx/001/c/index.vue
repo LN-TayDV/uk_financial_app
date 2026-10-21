@@ -8,6 +8,14 @@
                     <p class="tsx-shared-subtitle">{{ t('TSX001C_SUBTITLE') }}</p>
                 </div>
                 <div class="tsx-shared-actions">
+                    <button
+                        class="tsx-shared-btn tsx-shared-btn--outline"
+                        type="button"
+                        :title="t('TSX001C_DETAIL_HINT')"
+                        @click="openMetricPicker"
+                    >
+                        {{ t('TSX001C_DETAIL_OPEN') }}
+                    </button>
                     <button class="tsx-shared-btn tsx-shared-btn--outline" type="button" @click="goBack">
                         {{ t('TSX001C_BACK') }}
                     </button>
@@ -214,6 +222,21 @@
                     </button>
                 </div>
             </footer>
+
+            <!-- Metric Detail Workspace — dùng chung 8 màn TSX (chế độ chọn chỉ tiêu) -->
+            <MetricDetailWorkspace
+                :open="detailOpen"
+                :detail="detailData"
+                :definitions="detailDefinitions"
+                :loading="detailState === 'LOADING'"
+                :error="detailError"
+                :active-tab="detailTab"
+                @update:active-tab="onDetailTabChange"
+                @close="closeMetricDetail"
+                @pick="pickMetric"
+                @change-period="changeDetailPeriod"
+                @open-metric="openMetricAt"
+            />
         </div>
     </screen-template>
 </template>
@@ -222,6 +245,20 @@
 import {onMounted, onUnmounted} from 'vue'
 import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import MetricDetailWorkspace from '@/components/tsx/MetricDetailWorkspace.vue'
+import type {TsxDetailTab} from '@/views/tsx/tsxMetricDetail'
+import {
+    changeDetailPeriod,
+    closeMetricDetail,
+    detailData,
+    detailDefinitions,
+    detailError,
+    detailOpen,
+    detailState,
+    detailTab,
+    openMetricAt,
+    pickMetric,
+} from '@/views/tsx/tsxMetricDetailState'
 import {
     availablePeriods,
     canCreate,
@@ -247,6 +284,7 @@ import {
     onCreateJob,
     onFieldChange,
     onRetry,
+    openMetricPicker,
     selectedColumns,
     stopPolling,
     t,
@@ -255,6 +293,10 @@ import {
 } from './tsx001c.vm'
 
 const router = useRouter()
+
+function onDetailTabChange(tab: TsxDetailTab) {
+    detailTab.value = tab
+}
 
 function onFormatChange(event: Event) {
     exportFormat.value = (event.target as HTMLSelectElement).value as 'csv'

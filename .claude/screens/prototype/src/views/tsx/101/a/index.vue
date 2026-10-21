@@ -56,7 +56,16 @@
                                                 @change="toggleMetric(metric.code)"
                                             />
                                         </td>
-                                        <th scope="row">{{ metric.code }}</th>
+                                        <th scope="row">
+                                            <button
+                                                v-if="hasMetricDetail(metric.code)"
+                                                class="tsx101-code tsx101-code--link"
+                                                type="button"
+                                                :title="t('TSX101_DETAIL_HINT')"
+                                                @click="openMetricDetailFor(metric.code)"
+                                            >{{ metric.code }}</button>
+                                            <span v-else class="tsx101-code">{{ metric.code }}</span>
+                                        </th>
                                         <td>{{ metric.name }}</td>
                                         <td>{{ metric.group }}</td>
                                         <td>{{ metric.phase }}</td>
@@ -164,6 +173,21 @@
                     {{ toastMessage }}
                 </div>
             </transition>
+
+            <!-- Metric Detail Workspace — dùng chung 8 màn TSX -->
+            <MetricDetailWorkspace
+                :open="detailOpen"
+                :detail="detailData"
+                :definitions="detailDefinitions"
+                :loading="detailState === 'LOADING'"
+                :error="detailError"
+                :active-tab="detailTab"
+                @update:active-tab="onDetailTabChange"
+                @close="closeMetricDetail"
+                @pick="pickMetric"
+                @change-period="changeDetailPeriod"
+                @open-metric="openMetricAt"
+            />
         </div>
     </screen-template>
 </template>
@@ -171,6 +195,20 @@
 <script lang="ts" setup>
 import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import MetricDetailWorkspace from '@/components/tsx/MetricDetailWorkspace.vue'
+import type {TsxDetailTab} from '@/views/tsx/tsxMetricDetail'
+import {
+    changeDetailPeriod,
+    closeMetricDetail,
+    detailData,
+    detailDefinitions,
+    detailError,
+    detailOpen,
+    detailState,
+    detailTab,
+    openMetricAt,
+    pickMetric,
+} from '@/views/tsx/tsxMetricDetailState'
 import {
     availablePeriods,
     canSave,
@@ -178,6 +216,7 @@ import {
     fromPeriod,
     getStateLabel,
     hasChanges,
+    hasMetricDetail,
     isError,
     isLoading,
     isMetricSelectable,
@@ -190,6 +229,7 @@ import {
     onReset,
     onRetry,
     onSave,
+    openMetricDetailFor,
     selectedCodes,
     selectedCountLabel,
     showToast,
@@ -201,6 +241,10 @@ import {
     toastType,
     toggleMetric,
 } from './tsx101.vm'
+
+function onDetailTabChange(tab: TsxDetailTab) {
+    detailTab.value = tab
+}
 
 function onFromChange(event: Event) {
     fromPeriod.value = (event.target as HTMLSelectElement).value

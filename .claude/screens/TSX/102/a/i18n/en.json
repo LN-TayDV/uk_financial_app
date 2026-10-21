@@ -6,6 +6,8 @@
     "TSX102_COL_CERT": "Certification",
     "TSX102_COL_PERIOD": "Period",
     "TSX102_COL_READINESS": "Readiness",
+    "TSX102_DETAIL_HINT": "The period-spine screen shows no metric value — pick a metric to open the detail workspace.",
+    "TSX102_DETAIL_OPEN": "Metric detail",
     "TSX102_ERROR": "Could not load the period spine",
     "TSX102_ERROR_GRAIN": "Invalid base time grain.",
     "TSX102_ERROR_SAVE": "Could not save the period spine.",

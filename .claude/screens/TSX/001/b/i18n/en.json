@@ -4,6 +4,8 @@
     "TSX001B_ACTION_APPLY": "Apply rate to workspace",
     "TSX001B_ACTION_DISABLED": "Applying a rate is not supported — the backend has no endpoint to write dated rates.",
     "TSX001B_BACK": "Back to multi-period workspace",
+    "TSX001B_DETAIL_HINT": "This screen shows no metric value — pick a metric to open the detail workspace.",
+    "TSX001B_DETAIL_OPEN": "Metric detail",
     "TSX001B_ERROR": "Could not load the FX policy",
     "TSX001B_ERROR_AMOUNT_POSITIVE": "The amount must be greater than 0.",
     "TSX001B_ERROR_AMOUNT_REQUIRED": "Enter the amount to convert.",

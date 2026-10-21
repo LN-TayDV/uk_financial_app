@@ -1,4 +1,4 @@
-﻿# TSX-003a — So sánh kỳ (YoY · TTM · CAGR)
+# TSX-003a — So sánh kỳ (YoY · TTM · CAGR)
 
 |                 |                                          |
 |-----------------|------------------------------------------|
@@ -150,6 +150,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | loadingState | Z-WORK | skeleton | — | XL | LOADING |
 | errorState | Z-WORK | alert | — | L | ERROR |
 | emptyState | Z-WORK | empty | — | M | LOADED + < 2 kỳ |
+| metricDetailWorkspace | Z-DLG (overlay) | panel | ✓ | XL | LOADED · mã có trong registry workspace |
 
 ### 4.5 Binding Sheet
 
@@ -164,6 +165,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | cagrCell | render | `cagrPct(first, base, nQuarters)` | ALGO-TSX003-005 | LOADED | TSX003_REASON_NO_CAGR / _ZERO_BASE |
 | backBtn | click | navigate | — | — | — |
 | retry | click | reload | ALGO-TSX003-001 | LOADING → LOADED | TSX003_RETRY |
+| metricCode (click) | click | `openMetricDetailFor(metricCode, periodId)` → `POST /api/v1/insight/metric-detail` | ALGO-TSX003-006 | mở Metric Detail Workspace (overlay) | TSX003A_DETAIL_HINT |
 
 ### 4.6 Exceptions
 
@@ -176,6 +178,9 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | Giá trị đầu kỳ = 0 | `firstValue = 0` → `(0)^(1/n)` | CAGR = `—` + lý do | BR-TSX-008 |
 | Kỳ thiếu pack | `values[i] === null` | Ô = `—` + lý do "Kỳ không có dữ liệu" | BR-TSX-004 |
 | < 2 kỳ có dữ liệu | `allPeriodIds.length < 2` | Màn hiện empty | — |
+| Mở chi tiết chỉ tiêu nhưng chỉ tiêu không có trong registry | `METRIC_NOT_SUPPORTED` (HTTP 404) | Overlay hiện lỗi; màn đang xem **không** bị ảnh hưởng | BR-TSX-046 |
+| Workspace mở nhưng kỳ không giữ dòng số liệu gốc | `sourceFacts = []` | Tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*; `provenanceStatus = none` — không dựng filing giả | BR-TSX-047 |
+| Workspace hiển thị giá trị thiếu | `status ≠ OK` | Hiện `—` kèm mã lý do ổn định — **không** phải `0` | BR-TSX-048 |
 
 ### 4.7 ALGO Mapping
 
@@ -186,6 +191,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | yoyCell | ALGO-TSX003-003 | So cùng kỳ năm trước (BR-TSX-007) |
 | ttmCell | ALGO-TSX003-004 | Lũy kế 4 quý (BR-TSX-009) |
 | cagrCell | ALGO-TSX003-005 | Tăng trưởng kép toàn chuỗi (BR-TSX-008) |
+| metricCode (mở tại kỳ gốc) | ALGO-TSX003-006 | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -214,6 +220,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | A3 | Đổi kỳ so sánh | filter | — | LOADED | Tính lại Δ% |
 | A4 | Quay lại Workspace đa kỳ | navigation | — | always | `router.push('TSX001A')` |
 | A5 | Thử lại | retry | 5 nguồn | ERROR | LOADING → LOADED |
+| A6 | Mở chi tiết chỉ tiêu | query | `POST /api/v1/insight/metric-detail` | LOADED | Mở Metric Detail Workspace dùng chung 8 màn — BR-TSX-046…048 |
 
 ## §7 API / dữ liệu (DTO definitions)
 
@@ -270,6 +277,15 @@ interface PeriodSpine {
  //   'Giá trị đầu kỳ bằng 0'
 ```
 
+
+> **Metric Detail Workspace (dùng chung 8 màn TSX)** — hợp đồng đầy đủ:
+> `POST /api/v1/insight/metric-detail` body `{orgTaxId, metricCode, periodId}` ⇒ `MetricDetailDto`
+> (`metric` · `value` · `displayValue` · `dataStatus` · `provenanceStatus` · `certStatus` · `source` ·
+> `history` · `comparisons` · `inputs` · `steps` · `sourceFacts` · `matrix` · `dependencies` ·
+> `consistency` · `model` · `warnings`); registry chỉ tiêu: `GET /api/v1/insight/metrics`.
+> Mã lỗi ổn định (HTTP 404): `METRIC_NOT_SUPPORTED` · `NO_DATA` · `PERIOD_NOT_FOUND`.
+> Nhãn nằm ở bundle chung `.claude/screens/TSX/_shared/i18n/{vi,en}.json` (namespace `TSXMD_`) —
+> chi tiết: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §13.
 ## §8 Empty / Error states
 
 | State | Điều kiện | Copy (vi) | Hành vi |
@@ -316,6 +332,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi kỳ c�
 | cagrCell | derived (`cagrPct`) | CompoundGrowthRate | ALGO-TSX003-005 | UC-TSX-004-005 |
 | cellReason | derived | ComparisonReason | ALGO-TSX003-002…005 | UC-TSX-004-002…005 |
 | fieldBase / fieldCompare | `allPeriodIds` | PeriodStatus | ALGO-TSX003-001 | UC-TSX-004-001 |
+| metricDetailWorkspace | `metric-detail.value` · `.comparisons` · `.history` · `.sourceFacts` | MetricDetailWorkspace | ALGO-TSX003-006 | UC-TSX-004-006 |
 
 > Chi tiết: `domain/design.md` §6.1 (26 screen items).
 
@@ -328,7 +345,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi kỳ c�
 | 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 — hierarchy + context + deep-link |
 | 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
 | 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F8) |
-| 6 | §6 Hành động có command thật | PASS | §6 (A1–A5) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A6) |
 | 7 | §7 API/DTO đúng contract | PASS | §7 (5 contract thật) |
 | 8 | §8 Empty/Error states | PASS | §8 |
 | 9 | §9 State machine | PASS | §9 (4 states) |
@@ -357,33 +374,35 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi kỳ c�
 
 ```json
 {
-  "TSX003_TITLE": "So sánh kỳ (YoY · TTM · CAGR)",
-  "TSX003_SUBTITLE": "Đối chiếu chỉ tiêu giữa 2 kỳ, cùng kỳ năm trước, lũy kế 4 quý và tăng trưởng kép",
+  "TSX003_ACTION_HINT": "Nguồn: /api/v1/insight/dupont · roic · zscore (các cột so sánh tính tại UI)",
   "TSX003_BACK": "Quay lại Workspace đa kỳ",
-  "TSX003_LOADING": "Đang tải dữ liệu so sánh…",
-  "TSX003_ERROR": "Không tải được dữ liệu so sánh",
-  "TSX003_RETRY": "Thử lại",
-  "TSX003_FIELD_BASE": "Kỳ cơ sở",
-  "TSX003_FIELD_COMPARE": "Kỳ so sánh",
-  "TSX003_SECTION_TABLE": "Bảng so sánh",
-  "TSX003_COL_METRIC": "Chỉ tiêu",
   "TSX003_COL_BASE": "Kỳ cơ sở",
+  "TSX003_COL_CAGR": "CAGR toàn chuỗi",
   "TSX003_COL_COMPARE": "Kỳ so sánh",
   "TSX003_COL_DELTA": "Δ% cơ sở/so sánh",
-  "TSX003_COL_YOY": "YoY",
+  "TSX003_COL_METRIC": "Chỉ tiêu",
   "TSX003_COL_TTM": "TTM (4 quý)",
-  "TSX003_COL_CAGR": "CAGR toàn chuỗi",
-  "TSX003_REASON_NO_DATA": "Kỳ không có dữ liệu",
-  "TSX003_REASON_NO_YOY": "Không có kỳ cùng kỳ năm trước",
-  "TSX003_REASON_NO_TTM": "TTM chỉ áp dụng cho chỉ tiêu dòng tiền",
-  "TSX003_REASON_TTM_INCOMPLETE": "Chưa đủ 4 quý liên tiếp",
-  "TSX003_REASON_NO_CAGR": "Chưa đủ 2 kỳ để tính CAGR",
-  "TSX003_REASON_ZERO_BASE": "Giá trị đầu kỳ bằng 0",
+  "TSX003_COL_YOY": "YoY",
+  "TSX003_DETAIL_HINT": "Mở workspace chi tiết của chỉ tiêu tại kỳ gốc đang so sánh.",
+  "TSX003_DETAIL_OPEN": "Chi tiết chỉ tiêu",
+  "TSX003_EMPTY": "Chưa có kỳ nào để so sánh",
+  "TSX003_ERROR": "Không tải được dữ liệu so sánh",
+  "TSX003_FIELD_BASE": "Kỳ cơ sở",
+  "TSX003_FIELD_COMPARE": "Kỳ so sánh",
+  "TSX003_LOADING": "Đang tải dữ liệu so sánh…",
+  "TSX003_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
   "TSX003_NOTE": "YoY so kỳ cùng quý năm trước. TTM lũy kế 4 quý tính đến kỳ cơ sở. CAGR tính từ kỳ đầu chuỗi tới kỳ cơ sở.",
   "TSX003_NO_VALUE": "—",
-  "TSX003_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
-  "TSX003_EMPTY": "Chưa có kỳ nào để so sánh",
-  "TSX003_ACTION_HINT": "Nguồn: /api/v1/insight/dupont · roic · zscore (các cột so sánh tính tại UI)"
+  "TSX003_REASON_NO_CAGR": "Chưa đủ 2 kỳ để tính CAGR",
+  "TSX003_REASON_NO_DATA": "Kỳ không có dữ liệu",
+  "TSX003_REASON_NO_TTM": "TTM chỉ áp dụng cho chỉ tiêu dòng tiền",
+  "TSX003_REASON_NO_YOY": "Không có kỳ cùng kỳ năm trước",
+  "TSX003_REASON_TTM_INCOMPLETE": "Chưa đủ 4 quý liên tiếp",
+  "TSX003_REASON_ZERO_BASE": "Giá trị đầu kỳ bằng 0",
+  "TSX003_RETRY": "Thử lại",
+  "TSX003_SECTION_TABLE": "Bảng so sánh",
+  "TSX003_SUBTITLE": "Đối chiếu chỉ tiêu giữa 2 kỳ, cùng kỳ năm trước, lũy kế 4 quý và tăng trưởng kép",
+  "TSX003_TITLE": "So sánh kỳ (YoY · TTM · CAGR)"
 }
 ```
 
@@ -396,6 +415,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi kỳ c�
 | TSX-001a | **parent (hierarchy)** | Workspace đa kỳ — nút [So sánh kỳ] | `parentScreen: 'TSX001A'` |
 | TSX-002a | **cross-link** | Ma trận chỉ tiêu — cùng nguồn 3 pack | `router.push('TSX002A', {from,to})` |
 | TSX-002b | **cross-link** | Biến động theo kỳ — Δ% cùng công thức BR-TSX-006 | `router.push('TSX002B', {from,to})` |
+| 8 màn TSX | **shared (component)** | Metric Detail Workspace — mở từ metricCode (mở tại kỳ gốc), dùng **chung** 1 hợp đồng `metric-detail` | `MetricDetailWorkspace.vue` + `tsxMetricDetailState.ts` |
 
 ### 14.2 Context Contracts
 
@@ -438,3 +458,25 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi kỳ c�
 
 - **Given** mở từ TSX-001a với `?from=2025-Q1&to=2025-Q4`
 - **Then** kỳ cơ sở = `2025-Q4`, kỳ so sánh = `2025-Q1`.
+
+
+#### AC-7: Mở chi tiết chỉ tiêu từ entry point của màn
+
+- **Given** đang ở TSX-003a
+- **When** bấm metricCode (click)
+- **Then** mở Metric Detail Workspace với đúng `(metricCode, periodId)` của entry point;
+  tab "Tổng quan" hiện giá trị + so sánh (kỳ trước · cùng kỳ năm trước) + trạng thái dữ liệu
+  (hợp đồng chung `metric-detail` — dùng chung 8 màn TSX).
+
+#### AC-8: Thiếu dữ liệu trong workspace ≠ 0
+
+- **Given** kỳ thiếu pack dữ liệu
+- **When** mở chi tiết chỉ tiêu của kỳ đó
+- **Then** ô giá trị hiện `—` kèm lý do ổn định, **không** hiện `0`; Δ% hiện `—` khi
+  mẫu số bằng 0 hoặc thiếu dữ liệu (BR-TSX-048).
+
+#### AC-9: Không bịa dữ liệu nguồn
+
+- **Given** kỳ **không** giữ dòng số liệu gốc (`sourceFacts = []`)
+- **Then** tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*, badge provenance = `none`,
+  và **không** hiện accession / filing URL giả (BR-TSX-047).

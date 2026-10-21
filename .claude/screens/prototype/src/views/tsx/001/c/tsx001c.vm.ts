@@ -34,6 +34,7 @@ import {
 } from '@/services/tsxApi'
 import type {JobDto} from '@/services/tsxFixtures'
 import {applyRangeFromQuery} from '@/views/tsx/tsxSeries'
+import {openMetricPicker as openMetricPickerState} from '@/views/tsx/tsxMetricDetailState'
 
 // ============ Types ============
 
@@ -106,6 +107,8 @@ export const i18n = {
         TSX001C_ERROR_FORMAT: 'Định dạng tệp không hợp lệ.',
         TSX001C_SAVED: 'Đã tạo job xuất',
         TSX001C_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
+        TSX001C_DETAIL_OPEN: 'Chi tiết chỉ tiêu',
+        TSX001C_DETAIL_HINT: 'Màn xuất dữ liệu không hiển thị giá trị chỉ tiêu — chọn một chỉ tiêu để mở workspace chi tiết.',
         TSX001C_NO_VALUE: '—',
         TSX001C_DOWNLOAD_READY: 'Đã tải tệp xuất (bản cục bộ).',
     },
@@ -145,6 +148,8 @@ export const i18n = {
         TSX001C_ERROR_FORMAT: 'Invalid file format.',
         TSX001C_SAVED: 'Export job created',
         TSX001C_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
+        TSX001C_DETAIL_OPEN: 'Metric detail',
+        TSX001C_DETAIL_HINT: 'The export screen shows no metric value — pick a metric to open the detail workspace.',
         TSX001C_NO_VALUE: '—',
         TSX001C_DOWNLOAD_READY: 'Exported file downloaded (local copy).',
     },
@@ -341,6 +346,18 @@ export async function loadData(): Promise<void> {
 
 export async function onRetry(): Promise<void> {
     await loadData()
+}
+
+// ============ Metric Detail Workspace (dùng chung 8 màn TSX) ============
+
+/**
+ * Mở workspace ở chế độ **chọn chỉ tiêu**.
+ *
+ * ⚠ TSX-001c là màn *xuất dữ liệu* — không hiển thị giá trị chỉ tiêu nào trên UI ⇒ chỉ mở
+ *   được ở chế độ picker (chọn chỉ tiêu trước, rồi mới xem chi tiết).
+ */
+export function openMetricPicker(): Promise<void> {
+    return openMetricPickerState()
 }
 
 export function stopPolling(): void {

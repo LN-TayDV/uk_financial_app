@@ -191,6 +191,9 @@ interface RateStalenessVO {
 | BR-TSX-021 | Không hiển thị `bid`/`ask`/`spread`/cặp tiền tệ khác — contract không có                        | CRITICAL | `cf-fx-policy.json` (GAP-03) |
 | BR-TSX-022 | Nút "Đặt tỷ giá vào workspace" **luôn disabled** — không có endpoint ghi tỷ giá theo ngày        | MUST     | `uk.core/config/api.py` — chỉ có `GET /cf/fx-policy` |
 | BR-TSX-018 | Không màn TSX nào được ghi trực tiếp vào BCTC hay trạng thái chứng thực                          | CRITICAL | ranh giới ownership §1 |
+| BR-TSX-046 | Mở Metric Detail Workspace phải truyền đúng `(metricCode, periodId)`; chỉ tiêu ngoài registry ⇒ lỗi `METRIC_NOT_SUPPORTED` (404) — **không** che màn đang xem | MUST | `metric_definitions` · `insight_app_service.metricDetail()` |
+| BR-TSX-047 | Workspace **không được bịa dữ liệu nguồn**: `sourceFacts` rỗng ⇒ `provenanceStatus = none` + cảnh báo; không dựng accession / filing URL giả | CRITICAL | `source_fact.py` · `period.provenance_status()` |
+| BR-TSX-048 | Giá trị thiếu trong workspace ≠ `0`: `status ≠ OK` ⇒ hiện `—` + mã lý do; `deltaPct = null` khi thiếu dữ liệu hoặc mẫu số bằng 0 | MUST | `period_compare.py` (`delta_pct`) |
 
 > BR-TSX-018 / 019 / 020 / 021 / 022 là **rule bổ sung** phát sinh từ reset màn TSX-001b
 > (không có trong `TSX_DOMAIN_RESET.md` §5 — file SoT sẽ được cập nhật ở bước SoT sync).
@@ -282,7 +285,8 @@ Không có upstream ghi:
 | 23 | loadingState        | FEEDBACK  | Skeleton khi nạp                                      | —                            | ALGO-TSX001B-001 | UC-TSX-002-001 | LOADING | —                              | —  |
 | 24 | errorState          | FEEDBACK  | Lỗi nạp + nút thử lại                                 | —                            | ALGO-TSX001B-001 | UC-TSX-002-001 | ERROR   | Click → retry                    | —  |
 
-**Total: 24 screen items. Target: >= 10. Status: PASS.**
+| 25 | metricDetailWorkspace | SECTION | Metric Detail Workspace dùng chung (8 tab) — mở từ actionDetailBtn | `POST /api/v1/insight/metric-detail` (`metric-detail.*`) | ALGO-TSX001B-005 | UC-TSX-002-003 | LOADED | Click → mở overlay | BC-1 · BC-5 |
+**Total: 25 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
@@ -298,6 +302,7 @@ Không có upstream ghi:
 | ConversionResult    | derived                          | `ConversionResultVO` | #11, #12, #13, #14        |
 | RateStaleness       | derived                          | `RateStalenessVO`    | #15                       |
 | FxReferenceRow      | `cf/fx-policy.fxMidRate`         | `FxReferenceRow`     | #18                       |
+| MetricDetailWorkspace | `POST /api/v1/insight/metric-detail` | `MetricDetailDto` (chung 8 màn) | #25 |
 
 ---
 
@@ -332,11 +337,13 @@ Không có upstream ghi:
 | ALGO-TSX001B-002 | `convert`              | `FxPolicy`, `ConversionRequest`  | `ConversionResult`    | derived (BR-TSX-013/014/019/020) |
 | ALGO-TSX001B-003 | `validate`             | `ConversionRequest`              | `FieldError[]`        | derived (form rules) |
 | ALGO-TSX001B-004 | `isRateStale`          | `applyDate`, `rateAsOf`          | `boolean`             | derived (BR-TSX-014) |
+| ALGO-TSX001B-005 | `openMetricDetailFor` | `(metricCode, periodId)` | `MetricDetailDto` | `POST /api/v1/insight/metric-detail` (contract chung 8 màn — `TSX_DOMAIN_RESET.md` §13) |
 
 | Use Case ID    | Tên                                | Màn       | Mô tả |
 |----------------|------------------------------------|-----------|-------|
 | UC-TSX-002-001 | Inspect the published FX policy      | TSX-001b  | Nạp `cf/fx-policy` & dựng bảng tham chiếu 1 dòng |
 | UC-TSX-002-002 | Convert an amount using the mid rate | TSX-001b  | Validate form & tính quy đổi VND → USD |
+| UC-TSX-002-003 | Inspect the metric detail workspace | TSX-001b | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -349,12 +356,12 @@ Không có upstream ghi:
 | 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 8 concepts in §3 |
 | 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 6 VO (2 contract + 4 derived) trong §4 |
 | 5 | §5 Entity & Aggregate Root with AR identity | PASS | `FxPolicy` (AR read-only) + `Conversion` trong §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 7 rules với severity |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 10 rules với severity |
 | 7 | §7 Domain State machine defined (min 5 states) | PASS | 4 states + 4 trạng thái phụ |
 | 8 | §8 Domain Service TypeScript signatures | PASS | 1 service class, 4 methods trong §8 |
 | 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
 | 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | 24 items trong §6.1 |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 25 items trong §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
 | 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated ở mọi dòng |
 | 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated ở mọi dòng |

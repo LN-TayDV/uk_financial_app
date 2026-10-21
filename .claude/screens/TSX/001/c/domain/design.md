@@ -203,6 +203,9 @@ interface ExportFileContentVO {
 | BR-TSX-024 | Không hiển thị `downloadUrl` / `fileSize` / `rowCount` — contract không có                              | CRITICAL | `JobDtoVO` (GAP-04) |
 | BR-TSX-025 | Lịch sử xuất lưu **client-side** (`localStorage`), tối đa 20 bản ghi                                    | SHOULD    | DOMAIN_GAP-TSX-01 (không có endpoint saved view) |
 | BR-TSX-018 | Không màn TSX nào được ghi trực tiếp vào BCTC hay trạng thái chứng thực                                | CRITICAL | ranh giới ownership §1 |
+| BR-TSX-046 | Mở Metric Detail Workspace phải truyền đúng `(metricCode, periodId)`; chỉ tiêu ngoài registry ⇒ lỗi `METRIC_NOT_SUPPORTED` (404) — **không** che màn đang xem | MUST | `metric_definitions` · `insight_app_service.metricDetail()` |
+| BR-TSX-047 | Workspace **không được bịa dữ liệu nguồn**: `sourceFacts` rỗng ⇒ `provenanceStatus = none` + cảnh báo; không dựng accession / filing URL giả | CRITICAL | `source_fact.py` · `period.provenance_status()` |
+| BR-TSX-048 | Giá trị thiếu trong workspace ≠ `0`: `status ≠ OK` ⇒ hiện `—` + mã lý do; `deltaPct = null` khi thiếu dữ liệu hoặc mẫu số bằng 0 | MUST | `period_compare.py` (`delta_pct`) |
 
 > BR-TSX-023 / 024 / 025 là **rule bổ sung** phát sinh từ reset màn TSX-001c
 > (sẽ được ghi vào `TSX_DOMAIN_RESET.md` §5 ở bước SoT sync).
@@ -316,7 +319,8 @@ Client-side (không có endpoint):
 | 24 | loadingState     | FEEDBACK  | Skeleton khi nạp                                        | —                                  | ALGO-TSX001C-001 | UC-TSX-003-001 | LOADING | —                                 | —  |
 | 25 | errorState       | FEEDBACK  | Lỗi nạp / lỗi enqueue + nút thử lại                     | —                                  | ALGO-TSX001C-001 | UC-TSX-003-001 | ERROR   | Click → retry                    | —  |
 
-**Total: 25 screen items. Target: >= 10. Status: PASS.**
+| 26 | metricDetailWorkspace | SECTION | Metric Detail Workspace dùng chung (8 tab) — mở từ actionDetailBtn | `POST /api/v1/insight/metric-detail` (`metric-detail.*`) | ALGO-TSX001C-005 | UC-TSX-003-005 | LOADED | Click → mở overlay | BC-1 · BC-5 |
+**Total: 26 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
@@ -333,6 +337,7 @@ Client-side (không có endpoint):
 | MetricExportRow     | `insight/*` (3 pack)                    | `ExportRowVO`          | #22                     |
 | ExportFileContent   | derived (client-side)                   | `ExportFileContentVO`  | #21, #22                |
 | ExportHistory       | `localStorage`                          | `ExportHistoryEntryVO` | #19, #20                |
+| MetricDetailWorkspace | `POST /api/v1/insight/metric-detail` | `MetricDetailDto` (chung 8 màn) | #26 |
 
 ---
 
@@ -368,6 +373,7 @@ Client-side (không có endpoint):
 | ALGO-TSX001C-002 | `enqueueExportJob` · `refreshJob` | `ExportRequest` · `jobId` | `ExportJob`          | `POST /api/v1/jobs/enqueue` + `GET /api/v1/jobs/{job_id}` |
 | ALGO-TSX001C-003 | `validate`             | `ExportRequest`                | `FieldError[]`           | derived (BR-TSX-015/003) |
 | ALGO-TSX001C-004 | `buildExportContent`   | `ExportColumnVO[]`, `ExportRowVO[]` | `ExportFileContent` | derived (client-side, BR-TSX-023) |
+| ALGO-TSX001C-005 | `openMetricDetailFor` | `(metricCode, periodId)` | `MetricDetailDto` | `POST /api/v1/insight/metric-detail` (contract chung 8 màn — `TSX_DOMAIN_RESET.md` §13) |
 
 | Use Case ID    | Tên                                     | Màn       | Mô tả |
 |----------------|-----------------------------------------|-----------|-------|
@@ -375,6 +381,7 @@ Client-side (không có endpoint):
 | UC-TSX-003-002 | Run and track an export job               | TSX-001c  | Enqueue job & poll `status`/`progress` |
 | UC-TSX-003-003 | Configure the export request              | TSX-001c  | Chọn định dạng · cột · dải kỳ & validate |
 | UC-TSX-003-004 | Download the generated export file        | TSX-001c  | Dựng CSV client-side & tải xuống |
+| UC-TSX-003-005 | Inspect the metric detail workspace | TSX-001c | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -387,12 +394,12 @@ Client-side (không có endpoint):
 | 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 8 concepts in §3 |
 | 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 6 VO (2 contract + 4 derived) trong §4 |
 | 5 | §5 Entity & Aggregate Root with AR identity | PASS | `ExportJob` (AR) + `ExportHistory` + `ExportFileContent` trong §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 7 rules với severity |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 10 rules với severity |
 | 7 | §7 Domain State machine defined (min 5 states) | PASS | 7 states + 7 trạng thái phụ |
 | 8 | §8 Domain Service TypeScript signatures | PASS | 2 service class, 6 methods trong §8 |
 | 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
 | 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | 25 items trong §6.1 |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 26 items trong §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
 | 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated ở mọi dòng |
 | 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated ở mọi dòng |

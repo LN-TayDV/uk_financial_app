@@ -1,4 +1,4 @@
-﻿# TSX-101a — Domain Design
+# TSX-101a — Domain Design
 
 > **Bounded Context**: TSX — Time Series Analytics (Core · Analysis Service)
 > **Sub-domain**: Saved View (T5 — lựa chọn chỉ tiêu & dải kỳ mặc định — **client-side**)
@@ -176,6 +176,9 @@ interface MetricSelectabilityVO {
 | BR-TSX-034 | Khôi phục view: mã không còn `active` bị **lọc bỏ**; kỳ không còn trong `availablePeriods` bị thay bằng mặc định | MUST | thiết kế mới từ reset |
 | BR-TSX-035 | View lưu hỏng (JSON sai / thiếu `metricCodes`) → coi như **chưa có** view, dùng mặc định + thông báo | MUST | `readSavedView` trả `null` |
 | BR-TSX-018 | Không màn TSX nào được ghi trực tiếp vào BCTC hay trạng thái chứng thực                              | CRITICAL | ranh giới ownership §1 |
+| BR-TSX-046 | Mở Metric Detail Workspace phải truyền đúng `(metricCode, periodId)`; chỉ tiêu ngoài registry ⇒ lỗi `METRIC_NOT_SUPPORTED` (404) — **không** che màn đang xem | MUST | `metric_definitions` · `insight_app_service.metricDetail()` |
+| BR-TSX-047 | Workspace **không được bịa dữ liệu nguồn**: `sourceFacts` rỗng ⇒ `provenanceStatus = none` + cảnh báo; không dựng accession / filing URL giả | CRITICAL | `source_fact.py` · `period.provenance_status()` |
+| BR-TSX-048 | Giá trị thiếu trong workspace ≠ `0`: `status ≠ OK` ⇒ hiện `—` + mã lý do; `deltaPct = null` khi thiếu dữ liệu hoặc mẫu số bằng 0 | MUST | `period_compare.py` (`delta_pct`) |
 
 > BR-TSX-032…035 là **rule bổ sung** phát sinh từ reset màn TSX-101a
 > (sẽ được ghi vào `TSX_DOMAIN_RESET.md` §5 ở bước SoT sync).
@@ -286,7 +289,8 @@ Downstream:
 | 26 | errorState          | FEEDBACK  | Lỗi nạp + nút thử lại                                   | —                         | ALGO-TSX101-001 | UC-TSX-005-001 | ERROR   | Click → retry | —  |
 | 27 | mockNotice          | FEEDBACK  | Nhãn "dữ liệu mô phỏng theo contract backend" (GAP-06)   | `isTsxApiMock()`          | ALGO-TSX101-001 | UC-TSX-005-001 | LOADED | — | —  |
 
-**Total: 27 screen items. Target: >= 10. Status: PASS.**
+| 28 | metricDetailWorkspace | SECTION | Metric Detail Workspace dùng chung (8 tab) — mở từ metricCode (chỉ mã có trong registry) | `POST /api/v1/insight/metric-detail` (`metric-detail.*`) | ALGO-TSX101-005 | UC-TSX-005-005 | LOADED | Click → mở overlay | BC-1 · BC-5 |
+**Total: 28 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
@@ -302,6 +306,7 @@ Downstream:
 | SavedView                   | client-side (BR-TSX-033)        | `SavedViewVO`         | #19, #20, #22, #23      |
 | LocalPreferenceStore        | `localStorage`                  | `VIEW_STORAGE_KEY`    | #20, #23                |
 | ViewReconciliationPolicy    | derived (BR-TSX-034/035)        | —                    | #4, #15, #16, #21, #22  |
+| MetricDetailWorkspace | `POST /api/v1/insight/metric-detail` | `MetricDetailDto` (chung 8 màn) | #28 |
 
 ---
 
@@ -340,6 +345,7 @@ Downstream:
 | ALGO-TSX101-002  | `applySelection`     | `codes[]`, `from`, `to`              | `FieldError[]`      | derived (BR-TSX-001/002/003/012/032) |
 | ALGO-TSX101-003  | `saveLocalView`      | `SavedViewVO`                        | ghi `localStorage`  | client-side (BR-TSX-033) |
 | ALGO-TSX101-004  | `restoreLocalView` / `clearLocalView` | —                       | `SavedViewVO \| null` | client-side (BR-TSX-034/035) |
+| ALGO-TSX101-005 | `openMetricDetailFor` | `(metricCode, periodId)` | `MetricDetailDto` | `POST /api/v1/insight/metric-detail` (contract chung 8 màn — `TSX_DOMAIN_RESET.md` §13) |
 
 | Use Case ID    | Tên                              | Màn       | Mô tả |
 |----------------|----------------------------------|-----------|-------|
@@ -347,6 +353,7 @@ Downstream:
 | UC-TSX-005-002 | Adjust the metric selection      | TSX-101a  | Chọn/bỏ chọn metric & đổi dải kỳ kèm validate |
 | UC-TSX-005-003 | Store the selection on this machine | TSX-101a | Ghi view client-side + thông báo |
 | UC-TSX-005-004 | Restore or clear the local view  | TSX-101a  | Khôi phục / xoá view & đặt lại mặc định |
+| UC-TSX-005-005 | Inspect the metric detail workspace | TSX-101a | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -359,12 +366,12 @@ Downstream:
 | 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 8 concepts in §3 |
 | 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 6 VO (3 contract + 3 derived/client) trong §4 |
 | 5 | §5 Entity & Aggregate Root with AR identity | PASS | `SavedView` (AR) + `MetricCatalogSelection` trong §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 9 rules với severity |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 12 rules với severity |
 | 7 | §7 Domain State machine defined (min 5 states) | PASS | 7 states + 2 trạng thái phụ |
 | 8 | §8 Domain Service TypeScript signatures | PASS | 2 service class, 6 methods trong §8 |
 | 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
 | 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | 26 items trong §6.1 |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 28 items trong §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
 | 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated ở mọi dòng |
 | 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated ở mọi dòng |

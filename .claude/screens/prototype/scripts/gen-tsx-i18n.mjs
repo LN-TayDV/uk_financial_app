@@ -3,6 +3,10 @@
  *
  * Mục đích: bảo đảm i18n bundle **luôn khớp 1–1** với VM (không viết tay lệch).
  * Chạy:  node scripts/gen-tsx-i18n.mjs
+ *
+ * ⚠ Ngoài 8 bundle theo màn, script còn sinh **bundle dùng chung** `.claude/screens/TSX/_shared/i18n/{vi,en}.json`
+ *   từ `src/views/tsx/tsxMetricDetail.ts` (namespace `TSXMD_`) — dùng cho Metric Detail Workspace
+ *   mà 8 màn TSX cùng nhúng.
  */
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {dirname, join, resolve} from 'node:path'
@@ -72,4 +76,41 @@ for (const screen of SCREENS) {
     }
 
     console.log(`[gen-tsx-i18n] ${screen.id} — ${viKeys.length} keys → ${screen.dir}/i18n`)
+}
+
+// ── Bundle **dùng chung** (namespace `TSXMD_`) ────────────────────────────
+// Metric Detail Workspace nhúng ở 8 màn → nhãn nằm ở module chung, không thuộc màn nào.
+// Bundle riêng ở `_shared/i18n/` để không trộn namespace với bundle từng màn (§36D).
+{
+    const sharedPath = join(vmRoot, 'tsxMetricDetail.ts')
+    const source = readFileSync(sharedPath, 'utf8')
+
+    // eslint-disable-next-line no-new-func
+    const vi = new Function(`return (${extractBlock(source, 'vi')})`)()
+    // eslint-disable-next-line no-new-func
+    const en = new Function(`return (${extractBlock(source, 'en')})`)()
+
+    const viKeys = Object.keys(vi).sort()
+    const enKeys = Object.keys(en).sort()
+    if (viKeys.join('|') !== enKeys.join('|')) {
+        throw new Error('TSX_SHARED: vi/en lệch nhau')
+    }
+    const bad = viKeys.filter(k => !k.startsWith('TSXMD_'))
+    if (bad.length) {
+        throw new Error(`TSX_SHARED: khoá không thuộc namespace TSXMD_: ${bad.join(', ')}`)
+    }
+
+    const outDir = join(outRoot, '_shared', 'i18n')
+    mkdirSync(outDir, {recursive: true})
+
+    for (const [lang, bundle, name] of [
+        ['vi', vi, 'TSX — Shared (Metric Detail Workspace)'],
+        ['en', en, 'TSX — Shared (Metric Detail Workspace)'],
+    ]) {
+        const payload = {screenId: 'TSX_SHARED', screenName: name}
+        for (const key of viKeys) payload[key] = bundle[key]
+        writeFileSync(join(outDir, `${lang}.json`), JSON.stringify(payload, null, 4) + '\n', 'utf8')
+    }
+
+    console.log(`[gen-tsx-i18n] TSX_SHARED — ${viKeys.length} keys → _shared/i18n`)
 }

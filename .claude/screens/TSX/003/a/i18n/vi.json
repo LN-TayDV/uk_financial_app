@@ -10,6 +10,8 @@
     "TSX003_COL_METRIC": "Chỉ tiêu",
     "TSX003_COL_TTM": "TTM (4 quý)",
     "TSX003_COL_YOY": "YoY",
+    "TSX003_DETAIL_HINT": "Mở workspace chi tiết của chỉ tiêu tại kỳ gốc đang so sánh.",
+    "TSX003_DETAIL_OPEN": "Chi tiết chỉ tiêu",
     "TSX003_EMPTY": "Chưa có kỳ nào để so sánh",
     "TSX003_ERROR": "Không tải được dữ liệu so sánh",
     "TSX003_FIELD_BASE": "Kỳ cơ sở",

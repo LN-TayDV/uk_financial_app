@@ -167,6 +167,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | loadingState | Z-WORK | skeleton | — | XL | LOADING |
 | errorState | Z-WORK | alert | — | L | ERROR |
 | emptyState | Z-WORK | empty | — | M | LOADED + 0 kỳ |
+| metricDetailWorkspace | Z-DLG (overlay) | panel | ✓ | XL | LOADED · mã có trong registry workspace |
 
 ### 4.5 Binding Sheet
 
@@ -182,6 +183,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | actionExportBtn | click | navigate | — | — | — |
 | actionFxBtn | click | navigate | — | — | — |
 | retry | click | reload | ALGO-TSX001-001 | LOADING → LOADED | TSX001A_RETRY |
+| kpiDetailBtn / metricTable code (click) | click | `openMetricDetailFor(metricCode, periodId)` → `POST /api/v1/insight/metric-detail` | ALGO-TSX001-005 | mở Metric Detail Workspace (overlay) | TSX001A_DETAIL_HINT |
 
 ### 4.6 Exceptions
 
@@ -192,6 +194,9 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | `insight/*` gắn cờ `stubApp` | backend còn stub | Badge "Số liệu mô phỏng theo contract backend" | DOMAIN_GAP-TSX-06 |
 | Không có pack cho metric khác 3 pack | backend chỉ có 3 pack | Metric chỉ hiện trong danh sách catalog, không có dòng số liệu | DOMAIN_GAP-TSX-07 |
 | `sys/period.availablePeriods` (4 kỳ) ≠ `insight/periods` (8 kỳ) | 2 nguồn lệch nhau | Dải kỳ = **hợp nhất** 2 nguồn | DOMAIN_GAP-TSX-09 |
+| Mở chi tiết chỉ tiêu nhưng chỉ tiêu không có trong registry | `METRIC_NOT_SUPPORTED` (HTTP 404) | Overlay hiện lỗi; màn đang xem **không** bị ảnh hưởng | BR-TSX-046 |
+| Workspace mở nhưng kỳ không giữ dòng số liệu gốc | `sourceFacts = []` | Tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*; `provenanceStatus = none` — không dựng filing giả | BR-TSX-047 |
+| Workspace hiển thị giá trị thiếu | `status ≠ OK` | Hiện `—` kèm mã lý do ổn định — **không** phải `0` | BR-TSX-048 |
 
 ### 4.7 ALGO Mapping
 
@@ -199,7 +204,9 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 |----------------|---------|-------------|
 | KPI row · chart · bảng | ALGO-TSX001-001 | Nạp 6 nguồn & dựng chuỗi chỉ tiêu theo kỳ |
 | fromFilter · toFilter · certifiedOnlyFilter | ALGO-TSX001-002 | Lọc dải kỳ & tính Δ% kỳ trước (BR-TSX-006) |
+| loadData (hợp nhất tập kỳ) | ALGO-TSX001-004 | Hợp nhất `sys/period.availablePeriods` + `insight/periods` (BR-TSX-009) |
 | kpiExplainBtn | ALGO-TSX001-003 | Nạp thẻ Explain cho 1 chỉ tiêu |
+| kpiDetailBtn · metricTable code | ALGO-TSX001-005 | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -240,6 +247,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | A6 | Xuất dữ liệu | navigation | — | LOADED | `router.push('TSX001C', {from,to})` |
 | A7 | Quy đổi đa tiền tệ | navigation | — | LOADED | `router.push('TSX001B', {from,to})` |
 | A8 | Thử lại | retry | 6 nguồn | ERROR | LOADING → LOADED |
+| A9 | Mở chi tiết chỉ tiêu | query | `POST /api/v1/insight/metric-detail` | LOADED | Mở Metric Detail Workspace dùng chung 8 màn — BR-TSX-046…048 |
 
 > Mọi nút đều gắn **command thật** (query hoặc navigation) — không có nút chỉ đổi trạng thái UI.
 
@@ -348,6 +356,15 @@ interface PeriodSpine {
 // periodId     : 'YYYY-Qn' | 'YYYY-MM' | 'YYYY'
 ```
 
+
+> **Metric Detail Workspace (dùng chung 8 màn TSX)** — hợp đồng đầy đủ:
+> `POST /api/v1/insight/metric-detail` body `{orgTaxId, metricCode, periodId}` ⇒ `MetricDetailDto`
+> (`metric` · `value` · `displayValue` · `dataStatus` · `provenanceStatus` · `certStatus` · `source` ·
+> `history` · `comparisons` · `inputs` · `steps` · `sourceFacts` · `matrix` · `dependencies` ·
+> `consistency` · `model` · `warnings`); registry chỉ tiêu: `GET /api/v1/insight/metrics`.
+> Mã lỗi ổn định (HTTP 404): `METRIC_NOT_SUPPORTED` · `NO_DATA` · `PERIOD_NOT_FOUND`.
+> Nhãn nằm ở bundle chung `.claude/screens/TSX/_shared/i18n/{vi,en}.json` (namespace `TSXMD_`) —
+> chi tiết: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §13.
 ## §8 Empty / Error states
 
 | State | Điều kiện | Copy (vi) | Hành vi |
@@ -394,6 +411,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 | certifiedOnlyFilter | `periods[].certStatus` | PeriodStatus | ALGO-TSX001-002 | UC-TSX-001-002 |
 | kpiExplainBtn | `explain` response | ExplainCard | ALGO-TSX001-003 | UC-TSX-001-004 |
 | catalogList | `catalog.metrics` | MetricDefinition | ALGO-TSX001-001 | UC-TSX-001-001 |
+| metricDetailWorkspace | `metric-detail.value` · `.comparisons` · `.history` · `.sourceFacts` | MetricDetailWorkspace | ALGO-TSX001-005 | UC-TSX-001-005 |
 
 > Chi tiết: `domain/design.md` §6.1 (26 screen items).
 
@@ -406,7 +424,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 | 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 — entry point + hierarchy + context |
 | 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
 | 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F16) |
-| 6 | §6 Hành động có command thật | PASS | §6 (A1–A8) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A9) |
 | 7 | §7 API/DTO đúng contract | PASS | §7 (6 contract thật, không có endpoint bịa) |
 | 8 | §8 Empty/Error states | PASS | §8 |
 | 9 | §9 State machine | PASS | §9 (4 states + trạng thái phụ Explain) |
@@ -435,58 +453,60 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 
 ```json
 {
-  "TSX001A_TITLE": "Workspace đa kỳ",
-  "TSX001A_SUBTITLE": "Chuỗi chỉ tiêu theo kỳ: DuPont · ROIC · Spread · EVA · Altman Z",
-  "TSX001A_LOADING": "Đang tải dữ liệu…",
-  "TSX001A_ERROR": "Không tải được chuỗi chỉ tiêu",
-  "TSX001A_RETRY": "Thử lại",
-  "TSX001A_FILTER_FROM": "Từ kỳ",
-  "TSX001A_FILTER_TO": "Đến kỳ",
-  "TSX001A_FILTER_CERTIFIED_ONLY": "Chỉ hiện kỳ đã chứng thực",
-  "TSX001A_ACTION_MATRIX": "Ma trận chỉ tiêu",
   "TSX001A_ACTION_COMPARE": "So sánh kỳ",
   "TSX001A_ACTION_EXPORT": "Xuất dữ liệu",
   "TSX001A_ACTION_FX": "Quy đổi đa tiền tệ",
-  "TSX001A_SECTION_KPI": "Chỉ số chính",
-  "TSX001A_SECTION_CHART": "Diễn biến theo kỳ",
-  "TSX001A_SECTION_TABLE": "Bảng chỉ tiêu theo kỳ",
-  "TSX001A_SECTION_EXPLAIN": "Thẻ giải thích chỉ tiêu",
+  "TSX001A_ACTION_HINT": "Nguồn: /api/v1/insight · /api/v1/formulas/catalog · /api/v1/sys/period",
+  "TSX001A_ACTION_MATRIX": "Ma trận chỉ tiêu",
+  "TSX001A_CATALOG_ACTIVE": "Chỉ tiêu khả dụng",
+  "TSX001A_CATALOG_NONE": "Chưa có chỉ tiêu khả dụng trong catalog",
+  "TSX001A_CERT_DRAFT": "Bản nháp",
+  "TSX001A_CERT_FINAL": "Đã chốt",
+  "TSX001A_CHART_ROE": "ROE (%)",
+  "TSX001A_CHART_ROIC": "ROIC (%)",
+  "TSX001A_CHART_WACC": "WACC (%)",
+  "TSX001A_DETAIL_HINT": "Mở workspace chi tiết (giá trị · lịch sử · đầu vào · công thức · nguồn) của chỉ tiêu này.",
+  "TSX001A_DETAIL_OPEN": "Chi tiết chỉ tiêu",
+  "TSX001A_EMPTY": "Chưa có kỳ dữ liệu trong dải đã chọn",
+  "TSX001A_EMPTY_HINT": "Chọn khoảng kỳ khác hoặc bỏ tắt \"Chỉ hiện kỳ đã chứng thực\".",
+  "TSX001A_ERROR": "Không tải được chuỗi chỉ tiêu",
+  "TSX001A_EXPLAIN_CLOSE": "Đóng thẻ giải thích",
+  "TSX001A_EXPLAIN_ERROR": "Không tải được thẻ giải thích",
+  "TSX001A_EXPLAIN_FORMULA": "Công thức",
+  "TSX001A_EXPLAIN_INPUTS": "Đầu vào",
+  "TSX001A_EXPLAIN_LOADING": "Đang tải thẻ giải thích…",
+  "TSX001A_EXPLAIN_NOTE": "Ghi chú",
+  "TSX001A_EXPLAIN_OPEN": "Xem thẻ giải thích",
+  "TSX001A_EXPLAIN_STUB": "Số liệu mô phỏng theo contract backend",
+  "TSX001A_FILTER_CERTIFIED_ONLY": "Chỉ hiện kỳ đã chứng thực",
+  "TSX001A_FILTER_FROM": "Từ kỳ",
+  "TSX001A_FILTER_TO": "Đến kỳ",
   "TSX001A_KPI_ROE": "ROE",
   "TSX001A_KPI_ROIC": "ROIC",
   "TSX001A_KPI_SPREAD": "Spread ROIC−WACC",
   "TSX001A_KPI_ZSCORE": "Altman Z″",
-  "TSX001A_ROW_PROFIT_MARGIN": "Biên lợi nhuận ròng",
+  "TSX001A_LOADING": "Đang tải dữ liệu…",
+  "TSX001A_MISSING_VALUE": "Kỳ thiếu pack dữ liệu",
+  "TSX001A_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
+  "TSX001A_NO_EXPLAIN": "Chỉ số này chưa có thẻ giải thích trong InsightStore",
+  "TSX001A_NO_VALUE": "—",
+  "TSX001A_RETRY": "Thử lại",
   "TSX001A_ROW_ASSET_TURNOVER": "Vòng quay tài sản",
   "TSX001A_ROW_EQUITY_MULTIPLIER": "Đòn bẩy tài chính",
+  "TSX001A_ROW_EVA": "EVA",
+  "TSX001A_ROW_PROFIT_MARGIN": "Biên lợi nhuận ròng",
   "TSX001A_ROW_ROE": "ROE",
   "TSX001A_ROW_ROIC": "ROIC",
   "TSX001A_ROW_SPREAD": "Spread ROIC−WACC",
-  "TSX001A_ROW_EVA": "EVA",
   "TSX001A_ROW_ZSCORE": "Altman Z″",
-  "TSX001A_CHART_ROE": "ROE (%)",
-  "TSX001A_CHART_ROIC": "ROIC (%)",
-  "TSX001A_CHART_WACC": "WACC (%)",
-  "TSX001A_CERT_DRAFT": "Bản nháp",
-  "TSX001A_CERT_FINAL": "Đã chốt",
-  "TSX001A_EMPTY": "Chưa có kỳ dữ liệu trong dải đã chọn",
-  "TSX001A_EMPTY_HINT": "Chọn khoảng kỳ khác hoặc bỏ tắt \"Chỉ hiện kỳ đã chứng thực\".",
-  "TSX001A_MISSING_VALUE": "Kỳ thiếu pack dữ liệu",
-  "TSX001A_NO_VALUE": "—",
-  "TSX001A_EXPLAIN_OPEN": "Xem thẻ giải thích",
-  "TSX001A_EXPLAIN_CLOSE": "Đóng thẻ giải thích",
-  "TSX001A_EXPLAIN_LOADING": "Đang tải thẻ giải thích…",
-  "TSX001A_EXPLAIN_ERROR": "Không tải được thẻ giải thích",
-  "TSX001A_EXPLAIN_FORMULA": "Công thức",
-  "TSX001A_EXPLAIN_INPUTS": "Đầu vào",
-  "TSX001A_EXPLAIN_NOTE": "Ghi chú",
-  "TSX001A_EXPLAIN_STUB": "Số liệu mô phỏng theo contract backend",
-  "TSX001A_NO_EXPLAIN": "Chỉ số này chưa có thẻ giải thích trong InsightStore",
-  "TSX001A_ACTION_HINT": "Nguồn: /api/v1/insight · /api/v1/formulas/catalog · /api/v1/sys/period",
-  "TSX001A_CATALOG_ACTIVE": "Chỉ tiêu khả dụng",
-  "TSX001A_CATALOG_NONE": "Chưa có chỉ tiêu khả dụng trong catalog",
-  "TSX001A_TAB_TABLE": "Bảng",
+  "TSX001A_SECTION_CHART": "Diễn biến theo kỳ",
+  "TSX001A_SECTION_EXPLAIN": "Thẻ giải thích chỉ tiêu",
+  "TSX001A_SECTION_KPI": "Chỉ số chính",
+  "TSX001A_SECTION_TABLE": "Bảng chỉ tiêu theo kỳ",
+  "TSX001A_SUBTITLE": "Chuỗi chỉ tiêu theo kỳ: DuPont · ROIC · Spread · EVA · Altman Z",
   "TSX001A_TAB_CHART": "Biểu đồ",
-  "TSX001A_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
+  "TSX001A_TAB_TABLE": "Bảng",
+  "TSX001A_TITLE": "Workspace đa kỳ"
 }
 ```
 
@@ -503,6 +523,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 | TSX-101a | **cross-link** | Metric yêu thích & dải kỳ mặc định (sidebar) | `router.push('/view/tsx/101/a')` |
 | TSX-102a | **cross-link** | Period spine & horizon (sidebar) | `router.push('/view/tsx/102/a')` |
 | GOV-001 | **producer** | Kỳ "Đã chốt" / "Nháp" đến từ chứng thực kỳ (T8) | `insight/periods.certStatus` |
+| 8 màn TSX | **shared (component)** | Metric Detail Workspace — mở từ kpiDetailBtn · metricTable code, dùng **chung** 1 hợp đồng `metric-detail` | `MetricDetailWorkspace.vue` + `tsxMetricDetailState.ts` |
 
 ### 14.2 Context Contracts
 
@@ -547,3 +568,25 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 
 - **Given** bật [Chỉ hiện kỳ đã chứng thực]
 - **Then** chỉ còn `2024-Q4` (certStatus = "Đã chốt"); các kỳ "Nháp" bị loại khỏi chuỗi.
+
+
+#### AC-7: Mở chi tiết chỉ tiêu từ entry point của màn
+
+- **Given** đang ở TSX-001a
+- **When** bấm kpiDetailBtn / metricTable code (click)
+- **Then** mở Metric Detail Workspace với đúng `(metricCode, periodId)` của entry point;
+  tab "Tổng quan" hiện giá trị + so sánh (kỳ trước · cùng kỳ năm trước) + trạng thái dữ liệu
+  (hợp đồng chung `metric-detail` — dùng chung 8 màn TSX).
+
+#### AC-8: Thiếu dữ liệu trong workspace ≠ 0
+
+- **Given** kỳ thiếu pack dữ liệu
+- **When** mở chi tiết chỉ tiêu của kỳ đó
+- **Then** ô giá trị hiện `—` kèm lý do ổn định, **không** hiện `0`; Δ% hiện `—` khi
+  mẫu số bằng 0 hoặc thiếu dữ liệu (BR-TSX-048).
+
+#### AC-9: Không bịa dữ liệu nguồn
+
+- **Given** kỳ **không** giữ dòng số liệu gốc (`sourceFacts = []`)
+- **Then** tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*, badge provenance = `none`,
+  và **không** hiện accession / filing URL giả (BR-TSX-047).

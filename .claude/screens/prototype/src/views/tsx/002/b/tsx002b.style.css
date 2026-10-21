@@ -21,4 +21,24 @@
     margin-right: 6px;
 }
 
+/* Mã chỉ tiêu / tên chỉ tiêu bấm được → mở Metric Detail Workspace */
+.tsx002b-code--link,
+.tsx002b-link {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 2px;
+}
+
+.tsx002b-code--link:hover,
+.tsx002b-link:hover {
+    color: var(--tsx-primary);
+}
+
 .tsx002b-label { font-weight: 600; }

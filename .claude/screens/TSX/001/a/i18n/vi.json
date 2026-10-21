@@ -13,6 +13,8 @@
     "TSX001A_CHART_ROE": "ROE (%)",
     "TSX001A_CHART_ROIC": "ROIC (%)",
     "TSX001A_CHART_WACC": "WACC (%)",
+    "TSX001A_DETAIL_HINT": "Mở workspace chi tiết (giá trị · lịch sử · đầu vào · công thức · nguồn) của chỉ tiêu này.",
+    "TSX001A_DETAIL_OPEN": "Chi tiết chỉ tiêu",
     "TSX001A_EMPTY": "Chưa có kỳ dữ liệu trong dải đã chọn",
     "TSX001A_EMPTY_HINT": "Chọn khoảng kỳ khác hoặc bỏ tắt \"Chỉ hiện kỳ đã chứng thực\".",
     "TSX001A_ERROR": "Không tải được chuỗi chỉ tiêu",

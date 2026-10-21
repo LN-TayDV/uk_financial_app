@@ -1,4 +1,14 @@
-"""InsightStore stub — port of Java InsightAppService (contract + math)."""
+"""InsightStore — chuỗi chỉ tiêu theo kỳ (app layer).
+
+Nguyên tắc sau đợt đại tu (2026-10-20)
+------------------------------------
+1. **Phép tính** nằm ở `func.dom.insight.calculators` (pure, có provenance) — service này chỉ
+   lấy dữ liệu, gọi calculator, đóng gói kết quả. Không đặt lại hệ số/ngưỡng ở đây.
+2. **Thiếu dữ liệu không được trả 0.** Mọi chỉ tiêu có `status` + `reason`.
+3. **Mọi kỳ mang provenance** (nguồn, ngày công bố, chuẩn kế toán, đơn vị) và `dataStatus`:
+   `real` (nguồn ngoài đã xác minh) · `fixture` (dữ liệu demo nội bộ) · `partial` · `empty`.
+4. `stubApp` **không** hard-code — nó phản ánh đúng trạng thái dữ liệu đang phục vụ.
+"""
 from __future__ import annotations
 
 import json
@@ -6,15 +16,76 @@ import threading
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 from django.conf import settings
+
+from func.dom.insight.calculators import (
+    DUPONT_PACK,
+    Code,
+    DupontCalculator,
+    LiquidityCalculator,
+    RoicCalculator,
+    ZSCORE_PACK,
+    ZScoreCalculator,
+)
+from func.dom.insight.metric_definitions import (
+    METRIC_DEFINITIONS,
+    MetricDefinition,
+    get_metric_definition,
+    normalize_code,
+)
+from func.dom.insight.metric_detail import (
+    MATRIX_ROW_KIND_METRIC,
+    MatrixCell,
+    MetricComparison,
+    MetricDetail,
+    MetricPoint,
+    build_comparisons,
+    build_consistency,
+    build_dependencies,
+    build_history,
+    build_inputs,
+    build_matrix,
+    build_steps,
+    identity_of,
+    make_consistency_check,
+)
+from func.dom.insight.metric_result import (
+    REASON_MISSING_INPUT,
+    MetricUnit,
+    MetricValue,
+    missing,
+)
+from func.dom.insight.period import (
+    DATA_STATUS_EMPTY,
+    DATA_STATUS_FIXTURE,
+    DATA_STATUS_PARTIAL,
+    DATA_STATUS_REAL,
+    FIXTURE_SOURCE_ID,
+    PROVENANCE_STATUS_NONE,
+    PeriodFact,
+)
+from func.dom.insight.period_compare import period_grain, period_sort_key
+from func.dom.insight.source_fact import facts_from_payload
+from func.dom.insight.statement_map import mapping_rules
 
 DEFAULT_ORG = "0123456789"
 TAX_RATE = 0.20
 WACC_STUB = 0.1115
 APAR_AS_OF = "2026-06-30"
 VN_TZ = timezone(timedelta(hours=7))
+
+#: `FIXTURE_SOURCE_ID` + các hằng `DATA_STATUS_*` được import trực tiếp từ
+#: `func.dom.insight.period` (SSOT của model kỳ) — không định nghĩa lại ở đây.
+
+#: Nhãn tiếng Việt của vùng Altman — giữ tương thích contract cũ (`vung`).
+#: Mã ổn định (`zone`) nằm ở `func.dom.insight.model_provenance`.
+ZONE_LABEL_VI: dict[str, str] = {
+    "SAFE": "An toàn",
+    "GREY": "Cảnh báo",
+    "DISTRESS": "Nguy hiểm",
+}
 
 _lock = threading.RLock()
 _instance: InsightService | None = None
@@ -78,16 +149,6 @@ def _waccInput():
     return WACC_STUB
 
 
-def _div(a: float | None, b: float | None) -> float:
-    if a is None or b is None or b == 0:
-        return 0.0
-    return a / b
-
-
-def _round1(v: float) -> float:
-    return round(v * 10.0) / 10.0
-
-
 def _nowIso() -> str:
     return datetime.now(VN_TZ).isoformat()
 
@@ -103,39 +164,44 @@ def _num(v: Any) -> float | None:
         return None
 
 
-class PeriodFact:
-    def __init__(self, period_id: str, statements: dict[str, float] | None = None):
-        self.period_id = period_id
-        self.statements: dict[str, float] = dict(statements or {})
-        self.cert_status = "DRAFT"
-        self.certified = False
-        self.certified_by: str | None = None
-        self.certified_at: str | None = None
-
-    def get(self, code: str) -> float | None:
-        return self.statements.get(code)
-
-    def hasDupontPack(self) -> bool:
-        return all(k in self.statements for k in ("DT", "LNST", "TS", "VCSH"))
-
-    def hasZPack(self) -> bool:
-        return all(k in self.statements for k in ("WC", "LN_GIU_LAI", "EBIT", "VCSH", "NO", "TS"))
-
-    def certify(self, actor: str, at: str) -> None:
-        self.cert_status = "CERTIFIED"
-        self.certified = True
-        self.certified_by = actor
-        self.certified_at = at
-
-    def reopen(self) -> None:
-        self.cert_status = "REOPENED"
-        self.certified = False
-        self.certified_by = None
-        self.certified_at = None
+def _mv(value: MetricValue) -> float | None:
+    """Giá trị hiển thị dạng số (None khi không tính được)."""
+    return value.value
 
 
 def _labelCert(status: str) -> str:
     return {"CERTIFIED": "Đã chốt", "REOPENED": "Mở lại", "DRAFT": "Nháp"}.get(status, "Nháp")
+
+
+def _flat(mv: MetricValue) -> float | None:
+    """Giá trị dạng số cho contract (null thay vì 0 khi không tính được).
+
+    ⚠ Quy ước đơn vị của contract (xem `tsxFixtures.ts`):
+      - `dupont.roe` / `profitMargin` → **phân số** (0.185 = 18,5%) → `scale=100` khi hiển thị.
+      - `roic.roicPct` / `spreadPct` / `waccPct` → **phần trăm** (8.0 = 8%) → `scale=1`.
+
+    Nhờ vậy `MetricValue.value` **bằng đúng** giá trị của khoá phẳng → UI dùng được
+    cả khoá phẳng lẫn `metrics[...]` mà không phải đoán.
+    """
+    return None if mv is None else mv.value
+
+
+class MetricDetailError(RuntimeError):
+    """Lỗi nghiệp vụ khi dựng "chi tiết chỉ tiêu" — mang mã ổn định cho UI."""
+
+    def __init__(self, message: str, *, code: str, status: int = 404):
+        super().__init__(message)
+        self.code = code
+        self.status = status
+
+
+#: Số internal code tối thiểu cần có để tính lại pack từ raw fact.
+#: Dùng cho **kiểm chứng** (recompute) — thiếu thì báo `INCOMPLETE_RAW_FACTS`, không đoán.
+PACK_REQUIRED_CODES: dict[str, tuple[str, ...]] = {
+    "dupont": DUPONT_PACK,
+    "roic": (Code.EBIT, Code.VCSH, Code.NO_DAI_HAN),
+    "zscore": ZSCORE_PACK,
+}
 
 
 class InsightService:
@@ -146,6 +212,10 @@ class InsightService:
         self.cf_by_org: dict[str, dict[str, Any]] = {}
         self.apar_by_org: dict[str, dict[str, Any]] = {}
         self.covenant_by_org: dict[str, dict[str, Any]] = {}
+        self.dupont_calc = DupontCalculator()
+        self.roic_calc = RoicCalculator(default_tax_rate=TAX_RATE)
+        self.zscore_calc = ZScoreCalculator()
+        self.liquidity_calc = LiquidityCalculator()
         loaded = False
         if self.persist_enabled and self.persist_path and self.persist_path.exists():
             try:
@@ -195,10 +265,12 @@ class InsightService:
         if overwrite is None:
             overwrite = True
         periods = req.get("periods") or []
+        default_source = req.get("source") if isinstance(req.get("source"), dict) else None
         m = self.orgMap(org)
         imported = 0
         skipped = 0
         gaps: list[str] = []
+        imported_sources: list[dict[str, Any]] = []
         for p in periods:
             if not p or not p.get("periodId"):
                 continue
@@ -211,13 +283,23 @@ class InsightService:
                 skipped += 1
                 continue
             stmts = {k: float(v) for k, v in (p.get("statements") or {}).items() if v is not None}
-            fact = PeriodFact(pid, stmts)
+            src = p.get("source") if isinstance(p.get("source"), dict) else default_source
+            raw_facts = facts_from_payload(p.get("facts"))
+            fact = PeriodFact(pid, stmts, src, raw_facts)
             if not fact.hasDupontPack():
                 gaps.append(pid)
             m[pid] = fact
             imported += 1
+            if src and src not in imported_sources:
+                imported_sources.append(src)
         self._persist()
-        return {"imported": imported, "skippedCertified": skipped, "gaps": gaps}
+        return {
+            "imported": imported,
+            "skippedCertified": skipped,
+            "gaps": gaps,
+            "dataStatus": self._orgDataStatus(org),
+            "sources": imported_sources,
+        }
 
     def importDemoPack(self, org_tax_id: str | None = None) -> dict[str, Any]:
         return self.importBulk(
@@ -291,10 +373,12 @@ class InsightService:
         if not facts:
             return {
                 "periodId": None,
+                "missing": True,
                 "currentRatio": None,
                 "quickRatio": None,
                 "cashRatio": None,
                 "tienMatVnd": None,
+                "dataStatus": DATA_STATUS_EMPTY,
                 "stubApp": True,
             }
         return self._toLiquidity(facts[0])
@@ -386,6 +470,7 @@ class InsightService:
                 "ap7DaysVnd": None if apar is None else self._ap7Days(apar),
                 "hasGapPeriod": self._hasGap(org),
                 "dataStale": False,
+                "dataStatus": self._orgDataStatus(org),
                 "stubApp": True,
             }
 
@@ -403,7 +488,7 @@ class InsightService:
             "certStatus": cert_label,
             "roe": row["roe"],
             "tone": tone,
-            "sourceNote": "ROE từ InsightStore stub app (cùng nguồn CFO-01)",
+            "sourceNote": self._sourceNote(current),
             "dataScreenId": "DATA006_A",
             "govScreenId": "GOV001_A",
             "cfoScreenId": "CFO001_A",
@@ -411,7 +496,7 @@ class InsightService:
             "cfDayThapNhatTy": None if cf is None else cf["dayThapNhatTy"],
             "aparPctQuaHan": None if apar is None else apar["pctQuaHan"],
             "zScore": None if z["missing"] or z["z"] is None else z["z"],
-            "zVung": None if z["missing"] else z["vung"],
+            "zVung": None if z["missing"] else z["zone"],
             "dscr": cov["dscr"],
             "dscrHeadroomPct": headroom,
             "primaryDecision": pd,
@@ -425,7 +510,8 @@ class InsightService:
             "ap7DaysVnd": None if apar is None else self._ap7Days(apar),
             "hasGapPeriod": self._hasGap(org),
             "dataStale": False,
-            "stubApp": True,
+            "dataStatus": self._orgDataStatus(org),
+            "stubApp": self._orgDataStatus(org) != DATA_STATUS_REAL,
         }
 
     def explain(self, org_tax_id: str | None, formula_code: str | None, period_id: str | None) -> dict[str, Any]:
@@ -461,157 +547,492 @@ class InsightService:
             "stubApp": True,
         }
 
-    # ── math helpers ─────────────────────────────────────────────────────
-    def _toDupont(self, f: PeriodFact) -> dict[str, Any]:
-        if not f.hasDupontPack():
-            return {
-                "periodId": f.period_id,
-                "missing": True,
-                "profitMargin": None,
-                "assetTurnover": None,
-                "equityMultiplier": None,
-                "roe": None,
-                "certStatus": _labelCert(f.cert_status),
-            }
-        dt, lnst, ts, vcsh = f.get("DT"), f.get("LNST"), f.get("TS"), f.get("VCSH")
-        profit_margin = _div(lnst, dt)
-        asset_turnover = _div(dt, ts)
-        equity_multiplier = _div(ts, vcsh)
-        roe = _evalScalar(
-            30,
-            {
-                "profitMargin": profit_margin,
-                "assetTurnover": asset_turnover,
-                "equityMultiplier": equity_multiplier,
-            },
+    # ── Chi tiết chỉ tiêu (Metric Detail Workspace) ──────────────────────
+    def listMetricDefinitions(self) -> list[dict[str, Any]]:
+        """Danh mục chỉ tiêu mà *Chi tiết chỉ tiêu* hỗ trợ (read-only).
+
+        Nguồn: `func.dom.insight.metric_definitions.METRIC_DEFINITIONS` (SSOT) — không
+        viết lại danh sách ở tầng app.
+        """
+        out: list[dict[str, Any]] = []
+        for code, d in METRIC_DEFINITIONS.items():
+            out.append(
+                {
+                    "code": d.code,
+                    "label": d.label,
+                    "pack": d.pack,
+                    "field": d.field,
+                    "unit": d.unit,
+                    "scale": d.scale,
+                    "displayUnit": d.display_unit,
+                    "modelId": d.model_id,
+                    "description": d.description,
+                    "inputs": [
+                        {"code": i.code, "label": i.label, "role": i.role, "unit": i.unit}
+                        for i in d.inputs
+                    ],
+                    "steps": [
+                        {
+                            "expression": s.expression,
+                            "resultField": s.result_field,
+                            "note": s.note,
+                        }
+                        for s in d.steps
+                    ],
+                    "dependsOn": list(d.depends_on),
+                }
+            )
+        return out
+
+    def metricDetail(
+        self,
+        org_tax_id: str | None,
+        metric_code: str | None,
+        period_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Dựng **một** hợp đồng đầy đủ cho màn *Chi tiết chỉ tiêu*.
+
+        Trả về: giá trị + lịch sử + so sánh (kỳ trước / cùng kỳ năm trước) + dòng đầu
+        vào + bước tính + dữ liệu nguồn (raw fact) + ma trận + đồ thị phụ thuộc +
+        kiểm chứng phép tính + provenance mô hình.
+
+        Nguyên tắc: **không** tự tính lại ở tầng này — mọi phép tính do
+        `func.dom.insight.calculators` thực hiện, mọi so sánh do
+        `func.dom.insight.period_compare` quyết định, mọi cấu trúc do
+        `func.dom.insight.metric_detail` định nghĩa.
+        """
+        org = self.orgKey(org_tax_id)
+        definition = get_metric_definition(metric_code)
+        if definition is None:
+            raise MetricDetailError(
+                f"Chỉ tiêu {metric_code!r} không có định nghĩa trong registry",
+                code="METRIC_NOT_SUPPORTED",
+                status=404,
+            )
+
+        periods = self.orgMap(org)
+        if not periods:
+            raise MetricDetailError(
+                "Chưa có dữ liệu cho đơn vị này",
+                code="NO_DATA",
+                status=404,
+            )
+
+        current = self._resolveDetailPeriod(periods, period_id)
+        pack_values = self._packValues(current)
+        value = self._metricValueFor(definition, pack_values)
+        current_point = self._pointFor(definition, current, pack_values)
+
+        # ── lịch sử (toàn bộ kỳ của đơn vị, sắp xếp theo trục thời gian) ──
+        history: list[MetricPoint] = []
+        points_by_period: dict[str, MetricPoint] = {}
+        for f in sorted(periods.values(), key=lambda x: period_sort_key(x.period_id)):
+            pv = self._packValues(f)
+            point = self._pointFor(definition, f, pv)
+            history.append(point)
+            points_by_period[point.period_id] = point
+
+        comparisons = build_comparisons(current_point, points_by_period)
+
+        # ── dòng đầu vào + dữ liệu nguồn của kỳ đang xem ────────────────
+        facts_by_code = {fact.internal_code: fact for fact in current.facts}
+        inputs = build_inputs(definition, current.statements, facts_by_code)
+        source_facts = tuple(
+            fact.as_dict() for fact in sorted(current.facts, key=lambda x: x.internal_code)
         )
+
+        # ── bước tính (giá trị do Domain tính sẵn) ──────────────────────
+        steps = build_steps(definition, pack_values[definition.pack])
+
+        # ── ma trận (dẫn xuất + nguồn) ──────────────────────────────────
+        columns = [p.period_id for p in history]
+        cell_lookup = self._matrixCells(definition, periods, columns)
+        matrix = build_matrix(definition, columns, cell_lookup)
+
+        # ── kiểm chứng phép tính ────────────────────────────────────────
+        consistency = list(
+            build_consistency(definition.pack, pack_values[definition.pack])
+        )
+        recompute = self._recomputeCheck(definition, current, value)
+        consistency.append(recompute)
+
+        warnings = self._detailWarnings(current, source_facts)
+
+        detail = MetricDetail(
+            identity=identity_of(definition),
+            period_id=current.period_id,
+            value=value,
+            data_status=current.data_status,
+            provenance_status=current.provenance_status,
+            cert_status=_labelCert(current.cert_status),
+            source=dict(current.source),
+            history=build_history(history),
+            comparisons=comparisons,
+            inputs=inputs,
+            steps=steps,
+            source_facts=source_facts,
+            matrix=matrix,
+            dependencies=build_dependencies(definition),
+            consistency=tuple(consistency),
+            model=self._modelProvenance(definition, pack_values),
+            warnings=tuple(warnings),
+        )
+        return detail.as_dict()
+
+    # ── helpers cho metric detail ───────────────────────────────────────
+    @staticmethod
+    def _resolveDetailPeriod(
+        periods: dict[str, PeriodFact], period_id: str | None
+    ) -> PeriodFact:
+        """Chọn kỳ đang xem — mặc định là kỳ **mới nhất theo trục thời gian** có số liệu."""
+        if period_id:
+            f = periods.get(period_id)
+            if f is None:
+                raise MetricDetailError(
+                    f"Không có kỳ {period_id!r}",
+                    code="PERIOD_NOT_FOUND",
+                    status=404,
+                )
+            return f
+        with_data = [f for f in periods.values() if f.statements]
+        if not with_data:
+            raise MetricDetailError(
+                "Chưa có số liệu ở bất kỳ kỳ nào",
+                code="NO_DATA",
+                status=404,
+            )
+        return max(with_data, key=lambda x: period_sort_key(x.period_id))
+
+    def _packValues(self, f: PeriodFact) -> dict[str, dict[str, MetricValue]]:
+        """Giá trị trung gian của **cả 3 pack** cho 1 kỳ (để dựng ma trận + bước tính)."""
+        cert = _labelCert(f.cert_status)
+        d = self.dupont_calc.compute(f.period_id, f.statements, cert)
+        r = self.roic_calc.compute(f.period_id, f.statements, _waccInput(), cert)
+        z = self.zscore_calc.compute(f.period_id, f.statements, cert)
         return {
-            "periodId": f.period_id,
-            "missing": False,
-            "profitMargin": profit_margin,
-            "assetTurnover": asset_turnover,
-            "equityMultiplier": equity_multiplier,
-            "roe": roe,
-            "certStatus": _labelCert(f.cert_status),
+            "dupont": {
+                "profitMargin": d.profit_margin,
+                "assetTurnover": d.asset_turnover,
+                "equityMultiplier": d.equity_multiplier,
+                "roe": d.roe,
+            },
+            "roic": {
+                "nopat": r.nopat,
+                "investedCapital": r.invested_capital,
+                "roicPct": r.roic,
+                "spreadPct": r.spread,
+                "eva": r.eva,
+                "waccPct": r.wacc,
+            },
+            "zscore": {
+                "x1": z.x1,
+                "x2": z.x2,
+                "x3": z.x3,
+                "x4": z.x4,
+                "x5": z.x5,
+                "z": z.z,
+            },
         }
 
-    def _toZscore(self, f: PeriodFact) -> dict[str, Any]:
-        if not f.hasZPack():
-            return {
-                "periodId": f.period_id,
-                "missing": True,
-                "x1": None,
-                "x2": None,
-                "x3": None,
-                "x4": None,
-                "x5": None,
-                "z": None,
-                "vung": None,
-                "certStatus": _labelCert(f.cert_status),
-            }
-        ts, no = f.get("TS"), f.get("NO")
-        x1 = _div(f.get("WC"), ts)
-        x2 = _div(f.get("LN_GIU_LAI"), ts)
-        x3 = _div(f.get("EBIT"), ts)
-        x4 = _div(f.get("VCSH"), no)
-        x5 = None if f.get("DT") is None else _div(f.get("DT"), ts)
-        # BA Z″ 4-var (6.56/3.26/…) ≠ catalog #257 (3.25/0.66). Keep BA; W3/catalog reconcile.
-        z = 6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4
+    @staticmethod
+    def _metricValueFor(
+        definition: MetricDefinition, pack_values: dict[str, dict[str, MetricValue]]
+    ) -> MetricValue:
+        """Giá trị của **một** chỉ tiêu registry tại 1 kỳ (theo pack + khoá phẳng)."""
+        mv = pack_values.get(definition.pack, {}).get(definition.field)
+        if mv is None:
+            return missing(REASON_MISSING_INPUT, MetricUnit.RATIO, scale=definition.scale)
+        return mv
+
+    def _pointFor(
+        self,
+        definition: MetricDefinition,
+        f: PeriodFact,
+        pack_values: dict[str, dict[str, MetricValue]],
+    ) -> MetricPoint:
+        """Một điểm lịch sử của chỉ tiêu tại 1 kỳ."""
+        mv = self._metricValueFor(definition, pack_values)
+        return MetricPoint(
+            period_id=f.period_id,
+            value=mv.value,
+            status=mv.status.value,
+            reason=mv.reason,
+            unit=mv.unit.value,
+            scale=mv.scale,
+            data_status=f.data_status,
+            provenance_status=f.provenance_status,
+            source_id=(f.source or {}).get("sourceId"),
+            cert_status=_labelCert(f.cert_status),
+            grain=period_grain(f.period_id),
+        )
+
+    def _matrixCells(
+        self,
+        definition: MetricDefinition,
+        periods: dict[str, PeriodFact],
+        columns: list[str],
+    ) -> dict[tuple[str, str], MatrixCell]:
+        """Ô ma trận (dòng × kỳ): dòng chỉ tiêu lấy từ pack, dòng nguồn lấy từ statements."""
+        derived_codes = (definition.code,) + tuple(definition.depends_on)
+        source_codes = {spec.code: spec for spec in definition.inputs}
+        lookup: dict[tuple[str, str], MatrixCell] = {}
+        for column in columns:
+            f = periods.get(column)
+            pack_values = self._packValues(f) if f is not None else {}
+            for code in derived_codes:
+                dep = METRIC_DEFINITIONS.get(code)
+                if dep is None:
+                    continue
+                mv = pack_values.get(dep.pack, {}).get(dep.field)
+                lookup[(code, column)] = MatrixCell(
+                    row_code=code,
+                    column_id=column,
+                    value=mv.value if mv is not None else None,
+                    status=mv.status.value if mv is not None else "MISSING_INPUT",
+                    reason=mv.reason if mv is not None else REASON_MISSING_INPUT,
+                    data_status=f.data_status if f is not None else DATA_STATUS_EMPTY,
+                    unit=dep.unit,
+                    scale=dep.scale,
+                    source_id=(f.source or {}).get("sourceId") if f is not None else None,
+                )
+            for code, spec in source_codes.items():
+                raw = f.get(code) if f is not None else None
+                lookup[(code, column)] = MatrixCell(
+                    row_code=code,
+                    column_id=column,
+                    value=raw,
+                    status="OK" if raw is not None else "MISSING_INPUT",
+                    reason=None if raw is not None else REASON_MISSING_INPUT,
+                    data_status=f.data_status if f is not None else DATA_STATUS_EMPTY,
+                    unit=spec.unit,
+                    scale=1.0,
+                    source_id=(f.source or {}).get("sourceId") if f is not None else None,
+                )
+        return lookup
+
+    def _recomputeCheck(
+        self,
+        definition: MetricDefinition,
+        f: PeriodFact,
+        value: MetricValue,
+    ) -> Any:
+        """Tái tính chỉ tiêu từ **raw fact** và so với giá trị đang phục vụ.
+
+        Đây là bằng chứng mạnh nhất: nếu giá trị đã chuẩn hoá bị sửa sai ở tầng nào đó,
+        tái tính từ dòng gốc sẽ lệch ⇒ `FAIL`.
+        """
+        if not f.facts:
+            return make_consistency_check(
+                "recompute-from-raw-facts",
+                "Tái tính từ dòng số liệu gốc",
+                None,
+                value.value,
+                "Kỳ không giữ dòng số liệu gốc — không kiểm chứng được.",
+            )
+        required = {spec.code for spec in definition.inputs}
+        rebuilt: dict[str, float] = {}
+        for fact in f.facts:
+            if fact.internal_code not in required:
+                continue
+            val = fact.effective_value
+            if val is not None:
+                rebuilt[fact.internal_code] = val
+        if not rebuilt or not required.issubset(set(rebuilt)):
+            return make_consistency_check(
+                "recompute-from-raw-facts",
+                "Tái tính từ dòng số liệu gốc",
+                None,
+                value.value,
+                "Kỳ không giữ đủ dòng nguồn gốc để tái tính — không kiểm chứng được.",
+            )
+        pack_values = self._packValues(PeriodFact(f.period_id, rebuilt, f.source))
+        recomputed = self._metricValueFor(definition, pack_values)
+        return make_consistency_check(
+            "recompute-from-raw-facts",
+            "Tái tính từ dòng số liệu gốc",
+            recomputed.value,
+            value.value,
+            "Tái tính độc lập từ raw fact của chính kỳ đó rồi so với giá trị đang phục vụ.",
+        )
+
+    def _modelProvenance(
+        self,
+        definition: MetricDefinition,
+        pack_values: dict[str, dict[str, MetricValue]],
+    ) -> dict[str, Any]:
+        """Provenance mô hình — lấy từ chính calculator (SSOT), không viết lại ở đây."""
+        pack = definition.pack
+        if pack == "dupont":
+            prov = self.dupont_calc.compute("t", {}).provenance
+        elif pack == "roic":
+            prov = self.roic_calc.compute("t", {}, _waccInput()).provenance
+        else:
+            prov = self.zscore_calc.compute("t", {}).provenance
+        out = {
+            "modelId": prov.get("modelId"),
+            "label": prov.get("label"),
+            "formula": prov.get("formula"),
+            "scope": prov.get("scope"),
+            "source": prov.get("source"),
+            "limitations": prov.get("limitations"),
+        }
+        for key in (
+            "balanceConvention",
+            "investedCapitalRule",
+            "taxRule",
+            "investedCapitalMethod",
+            "taxRateSource",
+            "effectiveTaxRate",
+            "waccSource",
+            "coefficients",
+            "safeAbove",
+            "distressBelow",
+            "equityMeasure",
+            "zoneSemantics",
+            "steps",
+        ):
+            if key in prov:
+                out[key] = prov[key]
+        return out
+
+    @staticmethod
+    def _detailWarnings(
+        f: PeriodFact, source_facts: tuple[Mapping[str, Any], ...]
+    ) -> list[str]:
+        """Cảnh báo trung thực — chỉ nêu điều **thực sự** thiếu."""
+        warnings: list[str] = []
+        source = f.source or {}
+        source_id = source.get("sourceId")
+        if f.provenance_status == PROVENANCE_STATUS_NONE:
+            warnings.append(
+                "Kỳ này chỉ còn giá trị đã chuẩn hoá — không giữ dòng số liệu gốc để truy vết."
+            )
+        if source_id and source_id != FIXTURE_SOURCE_ID and not f.has_filing_evidence:
+            warnings.append(
+                "Nguồn ngoài chưa kèm số báo cáo/ngày công bố ⇒ chưa xác minh được nguồn gốc."
+            )
+        if f.data_status == DATA_STATUS_PARTIAL and source_id == FIXTURE_SOURCE_ID:
+            warnings.append("Kỳ thiếu pack chỉ tiêu bắt buộc — giá trị chỉ mang tính bộ phận.")
+        if f.data_status == DATA_STATUS_FIXTURE:
+            warnings.append("Dữ liệu demo/mô phỏng — không dùng để kết luận nghiệp vụ.")
+        if not source_facts and f.statements:
+            warnings.append("Chưa có dòng nguồn gốc cho kỳ này.")
+        return warnings
+
+    # ── math helpers (delegate tới domain calculators) ───────────────────
+    def _toDupont(self, f: PeriodFact, statements: dict[str, float] | None = None) -> dict[str, Any]:
+        res = self.dupont_calc.compute(
+            f.period_id,
+            statements if statements is not None else f.statements,
+            _labelCert(f.cert_status),
+        )
+        out = {
+            "periodId": res.period_id,
+            "missing": res.missing,
+            "profitMargin": _flat(res.profit_margin),
+            "assetTurnover": _flat(res.asset_turnover),
+            "equityMultiplier": _flat(res.equity_multiplier),
+            "roe": _flat(res.roe),
+            "certStatus": res.cert_status,
+            "metrics": {
+                "profitMargin": res.profit_margin.as_dict(),
+                "assetTurnover": res.asset_turnover.as_dict(),
+                "equityMultiplier": res.equity_multiplier.as_dict(),
+                "roe": res.roe.as_dict(),
+            },
+            "provenance": res.provenance,
+            "dataStatus": f.data_status,
+            "source": f.source,
+        }
+        return out
+
+    def _toZscore(self, f: PeriodFact, statements: dict[str, float] | None = None) -> dict[str, Any]:
+        res = self.zscore_calc.compute(
+            f.period_id,
+            statements if statements is not None else f.statements,
+            _labelCert(f.cert_status),
+        )
         return {
-            "periodId": f.period_id,
-            "missing": False,
-            "x1": x1,
-            "x2": x2,
-            "x3": x3,
-            "x4": x4,
-            "x5": x5,
-            "z": z,
-            "vung": "An toàn" if z >= 2.9 else ("Cảnh báo" if z >= 1.1 else "Nguy hiểm"),
-            "certStatus": _labelCert(f.cert_status),
+            "periodId": res.period_id,
+            "missing": res.missing,
+            "x1": _flat(res.x1),
+            "x2": _flat(res.x2),
+            "x3": _flat(res.x3),
+            "x4": _flat(res.x4),
+            "x5": _flat(res.x5),
+            "z": _flat(res.z),
+            # `zone` = mã ổn định để frontend dịch; `vung` = nhãn tiếng Việt (contract cũ).
+            "vung": ZONE_LABEL_VI.get(res.zone),
+            "zone": res.zone,
+            "certStatus": res.cert_status,
+            "metrics": {
+                "x1": res.x1.as_dict(),
+                "x2": res.x2.as_dict(),
+                "x3": res.x3.as_dict(),
+                "x4": res.x4.as_dict(),
+                "x5": res.x5.as_dict(),
+                "z": res.z.as_dict(),
+            },
+            "provenance": res.provenance,
+            "dataStatus": f.data_status,
+            "source": f.source,
         }
 
     def _resolveIc(self, f: PeriodFact) -> float | None:
-        if f.get("IC") is not None:
-            return f.get("IC")
-        vcsh, no = f.get("VCSH"), f.get("NO")
-        if vcsh is None or no is None:
-            return None
-        ic = vcsh + no
-        tien = f.get("TIEN")
-        if tien is not None:
-            ic -= tien
-        return ic if ic > 0 else None
+        """Tương thích ngược — trả về vốn đầu tư theo quy tắc Damodaran (ưu tiên nợ có trả lãi)."""
+        mv, _method = self.roic_calc.resolve_invested_capital(f.statements)
+        return mv.value
 
-    def _toRoic(self, f: PeriodFact) -> dict[str, Any]:
-        ebit = f.get("EBIT")
-        ic = self._resolveIc(f)
+    def _toRoic(self, f: PeriodFact, statements: dict[str, float] | None = None) -> dict[str, Any]:
         wacc = _waccInput()
-        if ebit is None or ic is None or ic == 0:
-            return {
-                "periodId": f.period_id,
-                "missing": True,
-                "nopat": None,
-                "investedCapital": None,
-                "roicPct": None,
-                "spreadPct": None,
-                "eva": None,
-                "waccPct": wacc * 100,
-                "certStatus": _labelCert(f.cert_status),
-            }
-        nopat = _evalScalar(122, {"ebit": ebit, "taxRate": TAX_RATE})
-        roic = (
-            None
-            if nopat is None
-            else _evalScalar(234, {"nopat": nopat, "investedCapital": ic})
+        res = self.roic_calc.compute(
+            f.period_id,
+            statements if statements is not None else f.statements,
+            wacc,
+            _labelCert(f.cert_status),
         )
-        capital_charge = _evalScalar(142, {"wacc": wacc, "investedCapital": ic})
-        eva = (
-            None
-            if nopat is None or capital_charge is None
-            else _evalScalar(141, {"nopat": nopat, "capitalCharge": capital_charge})
-        )
-        if nopat is None or roic is None or eva is None:
-            return {
-                "periodId": f.period_id,
-                "missing": True,
-                "nopat": None,
-                "investedCapital": None,
-                "roicPct": None,
-                "spreadPct": None,
-                "eva": None,
-                "waccPct": wacc * 100,
-                "certStatus": _labelCert(f.cert_status),
-            }
-        spread = roic - wacc
         return {
-            "periodId": f.period_id,
-            "missing": False,
-            "nopat": nopat,
-            "investedCapital": ic,
-            "roicPct": roic * 100,
-            "spreadPct": spread * 100,
-            "eva": eva,
-            "waccPct": wacc * 100,
-            "certStatus": _labelCert(f.cert_status),
+            "periodId": res.period_id,
+            "missing": res.missing,
+            "nopat": _flat(res.nopat),
+            "investedCapital": _flat(res.invested_capital),
+            "roicPct": _flat(res.roic),
+            "spreadPct": _flat(res.spread),
+            "eva": _flat(res.eva),
+            "waccPct": _flat(res.wacc),
+            "certStatus": res.cert_status,
+            "metrics": {
+                "nopat": res.nopat.as_dict(),
+                "investedCapital": res.invested_capital.as_dict(),
+                "roicPct": res.roic.as_dict(),
+                "spreadPct": res.spread.as_dict(),
+                "eva": res.eva.as_dict(),
+                "waccPct": res.wacc.as_dict(),
+            },
+            "provenance": res.provenance,
+            "dataStatus": f.data_status,
+            "source": f.source,
         }
 
     def _toLiquidity(self, f: PeriodFact) -> dict[str, Any]:
-        ts_n, no_n, tien, ar = f.get("TS_NHANH"), f.get("NO_NHANH"), f.get("TIEN"), f.get("AR")
-        current = quick = cash = None
-        if ts_n is not None and no_n and no_n != 0:
-            current = ts_n / no_n
-        if no_n and no_n != 0:
-            if tien is not None and ar is not None:
-                quick = (tien + ar) / no_n
-            if tien is not None:
-                cash = tien / no_n
+        res = self.liquidity_calc.compute(f.period_id, f.statements, _labelCert(f.cert_status))
+        cash = f.get("TIEN")
         return {
-            "periodId": f.period_id,
-            "currentRatio": current,
-            "quickRatio": quick,
-            "cashRatio": cash,
-            "tienMatVnd": None if tien is None else tien,
-            "stubApp": True,
+            "periodId": res.period_id,
+            "missing": res.missing,
+            "currentRatio": _flat(res.current_ratio),
+            "quickRatio": _flat(res.quick_ratio),
+            "cashRatio": _flat(res.cash_ratio),
+            "tienMatVnd": cash,
+            "certStatus": res.cert_status,
+            "metrics": {
+                "currentRatio": res.current_ratio.as_dict(),
+                "quickRatio": res.quick_ratio.as_dict(),
+                "cashRatio": res.cash_ratio.as_dict(),
+            },
+            "provenance": res.provenance,
+            "dataStatus": f.data_status,
+            "stubApp": f.data_status != DATA_STATUS_REAL,
         }
 
     def _toStatus(self, f: PeriodFact) -> dict[str, Any]:
@@ -623,7 +1044,30 @@ class InsightService:
             "dupontReady": f.hasDupontPack(),
             "certifiedBy": f.certified_by,
             "certifiedAt": f.certified_at,
+            "dataStatus": f.data_status,
+            "source": f.source,
         }
+
+    def _orgDataStatus(self, org: str) -> str:
+        facts = list(self.orgMap(org).values())
+        if not facts or all(not f.statements for f in facts):
+            return DATA_STATUS_EMPTY
+        if all(f.data_status == DATA_STATUS_REAL for f in facts if f.statements):
+            return DATA_STATUS_REAL
+        if any(f.data_status == DATA_STATUS_REAL for f in facts):
+            return DATA_STATUS_PARTIAL
+        return DATA_STATUS_FIXTURE
+
+    def _sourceNote(self, f: PeriodFact) -> str:
+        src = f.source or {}
+        if src.get("sourceId") and src["sourceId"] != FIXTURE_SOURCE_ID:
+            parts = [src.get("sourceLabel") or src.get("sourceId")]
+            if src.get("filedAt"):
+                parts.append(f"công bố {src['filedAt']}")
+            if src.get("accountingStandard"):
+                parts.append(src["accountingStandard"])
+            return " · ".join(str(p) for p in parts if p)
+        return "ROE từ InsightStore stub app (cùng nguồn CFO-01)"
 
     def _dscrHeadroom(self, c: dict[str, Any]) -> float:
         if c["dscrMin"] <= 0:
@@ -712,6 +1156,7 @@ class InsightService:
             return False
         return True
 
+    # ── explain cards ─────────────────────────────────────────────────────
     def _explainRoe(self, f: PeriodFact | None) -> dict[str, Any]:
         if f is None or not f.hasDupontPack():
             return {
@@ -737,7 +1182,10 @@ class InsightService:
                 {"code": "ROE", "label": "ROE", "value": d["roe"]},
             ],
             "note": f"Lineage: BCTC → pack Dupont → #30. CERT: {_labelCert(f.cert_status)}",
-            "stubApp": True,
+            "provenance": d["provenance"],
+            "dataStatus": f.data_status,
+            "source": f.source,
+            "stubApp": f.data_status != DATA_STATUS_REAL,
         }
 
     def _explainRoic(self, f: PeriodFact | None) -> dict[str, Any]:
@@ -756,14 +1204,17 @@ class InsightService:
             "formulaCode": "#234",
             "title": "ROIC",
             "decisionLine": f"Tỷ suất sinh lời trên vốn đầu tư — {r['periodId']}",
-            "formula": "ROIC = NOPAT / IC · Tc stub 20% · WACC stub 11,15%",
+            "formula": "ROIC = NOPAT / IC · NOPAT = EBIT×(1−t), t = thuế hiệu dụng nếu có",
             "inputs": [
                 {"code": "NOPAT", "label": "NOPAT", "value": r["nopat"]},
                 {"code": "IC", "label": "Vốn đầu tư", "value": r["investedCapital"]},
                 {"code": "ROIC", "label": "ROIC %", "value": r["roicPct"]},
             ],
             "note": "Quyết định: ROIC có vượt WACC không? Xem #233.",
-            "stubApp": True,
+            "provenance": r["provenance"],
+            "dataStatus": r["dataStatus"],
+            "source": r["source"],
+            "stubApp": r["dataStatus"] != DATA_STATUS_REAL,
         }
 
     def _explainSpread(self, f: PeriodFact | None) -> dict[str, Any]:
@@ -794,7 +1245,10 @@ class InsightService:
                 {"code": "Spread", "label": "điểm %", "value": r["spreadPct"]},
             ],
             "note": note,
-            "stubApp": True,
+            "provenance": r["provenance"],
+            "dataStatus": r["dataStatus"],
+            "source": r["source"],
+            "stubApp": r["dataStatus"] != DATA_STATUS_REAL,
         }
 
     def _explainEva(self, f: PeriodFact | None) -> dict[str, Any]:
@@ -820,8 +1274,11 @@ class InsightService:
                 {"code": "WACC×IC", "label": "Chi phí vốn", "value": wacc_cost},
                 {"code": "EVA", "label": "EVA", "value": r["eva"]},
             ],
-            "note": "Số tiền tuyệt đối sau khi trừ chi phí vốn stub.",
-            "stubApp": True,
+            "note": "Số tiền tuyệt đối sau khi trừ chi phí vốn (WACC là tham số cấu hình).",
+            "provenance": r["provenance"],
+            "dataStatus": r["dataStatus"],
+            "source": r["source"],
+            "stubApp": r["dataStatus"] != DATA_STATUS_REAL,
         }
 
     def _explainLiq(self, f: PeriodFact | None, current: bool) -> dict[str, Any]:
@@ -848,27 +1305,40 @@ class InsightService:
                     {"code": "Current", "label": "lần", "value": liq["currentRatio"]},
                 ],
                 "note": "Ngưỡng HOME: ≥1,5 OK · 1,0–1,5 WARN · <1,0 DANGER",
-                "stubApp": True,
+                "provenance": liq["provenance"],
+                "dataStatus": liq["dataStatus"],
+                "stubApp": liq["stubApp"],
             }
+        quick_method = (liq.get("metrics", {}).get("quickRatio", {}) or {}).get("method")
         return {
             "formulaCode": "#12",
             "title": "Quick ratio",
             "decisionLine": f"Thanh khoản nhanh — {f.period_id}",
-            "formula": "Quick stub = (TIEN + AR) / NO_NHANH",
+            "formula": (
+                "Quick = (TS_NHANH − Hàng tồn kho) / NO_NHANH"
+                if quick_method == "quick-standard"
+                else "Quick = (Tiền + Phải thu) / NO_NHANH"
+            ),
             "inputs": [
                 {"code": "TIEN", "label": "Tiền", "value": f.get("TIEN")},
                 {"code": "AR", "label": "Phải thu", "value": f.get("AR")},
                 {"code": "NO_NHANH", "label": "Nợ NH", "value": f.get("NO_NHANH")},
                 {"code": "Quick", "label": "lần", "value": liq["quickRatio"]},
             ],
-            "note": "Không gắn nhầm với Current #11.",
-            "stubApp": True,
+            "note": (
+                "Biến thể: (Tiền + Phải thu) / Nợ NH — dùng khi thiếu dữ liệu hàng tồn kho."
+                if quick_method == "quick-cash-plus-ar"
+                else "Không gắn nhầm với Current #11."
+            ),
+            "provenance": liq["provenance"],
+            "dataStatus": liq["dataStatus"],
+            "stubApp": liq["stubApp"],
         }
 
     # ── seeds ────────────────────────────────────────────────────────────
     def seedDemo(self, org: str) -> None:
         m = self.orgMap(org)
-        m["2024-Q3"] = PeriodFact("2024-Q3", {})
+        m["2024-Q3"] = PeriodFact("2024-Q3", {}, self._fixtureSource())
         self._putFull(m, "2024-Q4", 140e9, 14e9, 440e9, 185e9, 70e9, 55e9, 22e9, 255e9)
         self._putFull(m, "2025-Q1", 150e9, 16e9, 450e9, 190e9, 68e9, 58e9, 24e9, 260e9)
         self._putFull(m, "2025-Q2", 158e9, 17.2e9, 460e9, 195e9, 65e9, 60e9, 25e9, 265e9)
@@ -885,6 +1355,7 @@ class InsightService:
                 "EBIT": 26e9,
                 "NO": 275e9,
             },
+            self._fixtureSource(),
         )
         self._putFull(m, "2026-Q2", 180e9, 40.7e9, 500e9, 220e9, 55e9, 70e9, 24.5e9, 280e9)
         q2 = m["2026-Q2"]
@@ -900,6 +1371,17 @@ class InsightService:
             }
         )
         m["2024-Q4"].certify("seed", "2026-01-15T10:00:00+07:00")
+
+    @staticmethod
+    def _fixtureSource() -> dict[str, Any]:
+        return {
+            "sourceId": FIXTURE_SOURCE_ID,
+            "sourceLabel": "InsightStore demo seed (dữ liệu mô phỏng — KHÔNG phải dữ liệu thật)",
+            "accountingStandard": "TT99 (giả lập)",
+            "currency": "VND",
+            "periodGrain": "Q",
+            "valueBasis": "seed",
+        }
 
     @staticmethod
     def _putFull(
@@ -931,6 +1413,7 @@ class InsightService:
                 "AR": ts * 0.09,
                 "AP": ts * 0.055,
             },
+            InsightService._fixtureSource(),
         )
 
     @staticmethod
@@ -1079,8 +1562,8 @@ class InsightService:
                  "amountVnd": 18e9, "daysPastDue": 0, "bucketCode": "CURRENT"},
                 {"invoiceId": "INV-AP-2026-188", "partner": "NCC Thép Miền Trung", "dueDate": "2026-05-31",
                  "amountVnd": 12e9, "daysPastDue": 30, "bucketCode": "PD1_30"},
-                {"invoiceId": "INV-AP-2026-165", "partner": "NCC Bao bì ABC", "dueDate": "2026-04-14", "amountVnd": 9e9,
-                 "daysPastDue": 77, "bucketCode": "PD61_90"},
+                {"invoiceId": "INV-AP-2026-165", "partner": "NCC Bao bì ABC", "dueDate": "2026-04-14",
+                 "amountVnd": 9e9, "daysPastDue": 77, "bucketCode": "PD61_90"},
                 {"invoiceId": "INV-AP-2026-140", "partner": "NCC Vận tải Miền Nam", "dueDate": "2026-03-02",
                  "amountVnd": 6e9, "daysPastDue": 120, "bucketCode": "PD90P"},
             ],
@@ -1111,7 +1594,12 @@ class InsightService:
         for org, o in orgs.items():
             m = self.orgMap(org)
             for pid, ps in (o.get("periods") or {}).items():
-                fact = PeriodFact(pid, {k: float(v) for k, v in (ps.get("statements") or {}).items()})
+                fact = PeriodFact(
+                    pid,
+                    {k: float(v) for k, v in (ps.get("statements") or {}).items()},
+                    ps.get("source") or {},
+                    facts_from_payload(ps.get("facts")),
+                )
                 fact.cert_status = ps.get("certStatus") or "DRAFT"
                 fact.certified = bool(ps.get("certified"))
                 fact.certified_by = ps.get("certifiedBy")
@@ -1143,6 +1631,11 @@ class InsightService:
                     "certified": f.certified,
                     "certifiedBy": f.certified_by,
                     "certifiedAt": f.certified_at,
+                    "source": deepcopy(f.source),
+                    # ⚠ Dòng số liệu gốc **phải** được giữ lại — nếu không, provenance
+                    # (tag XBRL, accession, ngày công bố) mất sau mỗi lần restart
+                    # ⇒ tab "Dữ liệu nguồn" sẽ báo sai là không có dòng gốc.
+                    "facts": [fact.as_dict() for fact in f.facts],
                 }
             if org in self.cf_by_org:
                 org_snap["cf"] = deepcopy(self.cf_by_org[org])
@@ -1152,3 +1645,7 @@ class InsightService:
                 org_snap["apar"] = deepcopy(self.apar_by_org[org])
             snap["orgs"][org] = org_snap
         return snap
+
+
+def _round1(v: float) -> float:
+    return round(v * 10.0) / 10.0

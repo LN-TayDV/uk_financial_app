@@ -5,6 +5,8 @@
     "TSX001C_ACTION_DOWNLOAD": "Download (local copy)",
     "TSX001C_ACTION_HINT": "The backend does not produce a file — the file is generated from the data held on this machine.",
     "TSX001C_BACK": "Back to multi-period workspace",
+    "TSX001C_DETAIL_HINT": "The export screen shows no metric value — pick a metric to open the detail workspace.",
+    "TSX001C_DETAIL_OPEN": "Metric detail",
     "TSX001C_DOWNLOAD_READY": "Exported file downloaded (local copy).",
     "TSX001C_ERROR": "Could not load the source data",
     "TSX001C_ERROR_COLUMNS": "Pick at least one data column.",

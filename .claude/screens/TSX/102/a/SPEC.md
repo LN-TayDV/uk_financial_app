@@ -1,4 +1,4 @@
-﻿# TSX-102a — Period spine & kỳ so sánh mặc định
+# TSX-102a — Period spine & kỳ so sánh mặc định
 
 |                 |                                          |
 |-----------------|------------------------------------------|
@@ -180,6 +180,7 @@ FULL SCREEN (R-fin-L-10 Settings)
 | mockNotice | Z-ACTION | text | — | M | hiển thị khi API đang ở chế độ mock (GAP-06) |
 | loadingState | Z-WORK | skeleton | — | XL | LOADING |
 | errorState | Z-WORK | alert | — | L | ERROR **và** chưa có spine |
+| metricDetailWorkspace | Z-DLG (overlay) | panel | ✓ | XL | LOADED · mở ở chế độ chọn chỉ tiêu |
 
 ### 4.5 Binding Sheet
 
@@ -191,6 +192,7 @@ FULL SCREEN (R-fin-L-10 Settings)
 | actionSaveBtn | click | `updatePeriodSpine({grain, compareSpan})` | ALGO-TSX102-003 | DIRTY → SAVING → SAVED | TSX102_SAVED |
 | actionCancelBtn | click | khôi phục từ spine đã nạp | ALGO-TSX102-004 | DIRTY → LOADED | — |
 | retry | click | reload | ALGO-TSX102-001 | LOADING → LOADED | TSX102_RETRY |
+| actionDetailBtn (click) | click | `openMetricPicker()` → `GET /api/v1/insight/metrics` (registry) → `POST /api/v1/insight/metric-detail` | ALGO-TSX102-005 | mở Metric Detail Workspace (chế độ chọn chỉ tiêu) | TSX102A_DETAIL_HINT |
 
 ### 4.6 Exceptions
 
@@ -202,6 +204,9 @@ FULL SCREEN (R-fin-L-10 Settings)
 | 2 danh sách kỳ lệch | GAP-09 (spine 4 kỳ vs insight 8 kỳ) | Cảnh báo trong section "Các kỳ hiện có" | Màn phân tích dùng hợp nhất 2 nguồn |
 | `dataStatus` không phân biệt trạng thái | GAP-08 (chỉ `has_bctc`) | Dùng `insight/periods.readiness` làm nguồn trạng thái | Không hiển thị badge READY/INCOMPLETE từ `dataStatus` |
 | Ghi đè trường của SYS-105 | GAP-02 (2 writer) | Bằng chứng cho thấy chỉ 2 field được ghi | Body `PUT` không chứa `periodId`/`periodLabel` |
+| Mở chi tiết chỉ tiêu nhưng chỉ tiêu không có trong registry | `METRIC_NOT_SUPPORTED` (HTTP 404) | Overlay hiện lỗi; màn đang xem **không** bị ảnh hưởng | BR-TSX-046 |
+| Workspace mở nhưng kỳ không giữ dòng số liệu gốc | `sourceFacts = []` | Tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*; `provenanceStatus = none` — không dựng filing giả | BR-TSX-047 |
+| Workspace hiển thị giá trị thiếu | `status ≠ OK` | Hiện `—` kèm mã lý do ổn định — **không** phải `0` | BR-TSX-048 |
 
 ### 4.7 ALGO Mapping
 
@@ -212,6 +217,7 @@ FULL SCREEN (R-fin-L-10 Settings)
 | actionSaveBtn | ALGO-TSX102-003 | Ghi 2 trường của TSX-102 (BR-TSX-010) |
 | actionCancelBtn | ALGO-TSX102-004 | Khôi phục giá trị từ spine đã nạp |
 | availableTable · spineMismatchWarning | ALGO-TSX102-001 | Dựng bảng kỳ & phát hiện sai lệch (GAP-09) |
+| actionDetailBtn | ALGO-TSX102-005 | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -240,6 +246,7 @@ FULL SCREEN (R-fin-L-10 Settings)
 | A4 | Lưu | command | `PUT /api/v1/sys/period` body `{grain, compareSpan}` | `canSave` | SAVING → SAVED |
 | A5 | Hủy | command | đọc lại giá trị từ spine đã nạp | `hasChanges` | → LOADED |
 | A6 | Thử lại | retry | A1 | ERROR | LOADING → LOADED |
+| A7 | Mở chi tiết chỉ tiêu | query | `POST /api/v1/insight/metric-detail` | LOADED | Mở Metric Detail Workspace (chế độ chọn chỉ tiêu) — BR-TSX-046…048 |
 
 > A4 là **command thật** — nhưng chỉ ghi **2 trường** (BR-TSX-010). `periodId`/`periodLabel`
 > của SYS-105 **không** nằm trong body `PUT`.
@@ -291,6 +298,15 @@ type Grain = 'M' | 'Q' | 'Y';             // BR-TSX-011
 type CompareSpan = 'qoq' | 'yoy' | 'none'; // BR-TSX-011
 ```
 
+
+> **Metric Detail Workspace (dùng chung 8 màn TSX)** — hợp đồng đầy đủ:
+> `POST /api/v1/insight/metric-detail` body `{orgTaxId, metricCode, periodId}` ⇒ `MetricDetailDto`
+> (`metric` · `value` · `displayValue` · `dataStatus` · `provenanceStatus` · `certStatus` · `source` ·
+> `history` · `comparisons` · `inputs` · `steps` · `sourceFacts` · `matrix` · `dependencies` ·
+> `consistency` · `model` · `warnings`); registry chỉ tiêu: `GET /api/v1/insight/metrics`.
+> Mã lỗi ổn định (HTTP 404): `METRIC_NOT_SUPPORTED` · `NO_DATA` · `PERIOD_NOT_FOUND`.
+> Nhãn nằm ở bundle chung `.claude/screens/TSX/_shared/i18n/{vi,en}.json` (namespace `TSXMD_`) —
+> chi tiết: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §13.
 ## §8 Empty / Error states
 
 | State | Điều kiện | Copy (vi) | Hành vi |
@@ -345,6 +361,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 | spineMismatchWarning | `availablePeriods` vs `periods[]` | PeriodSpineReconciliation | ALGO-TSX102-001 | UC-TSX-006-001 |
 | actionSaveBtn | `UpdatePeriodSpineRequest` | PeriodSpine | ALGO-TSX102-003 | UC-TSX-006-003 |
 | actionCancelBtn | `spine` | PeriodSpine | ALGO-TSX102-004 | UC-TSX-006-004 |
+| metricDetailWorkspace | `metric-detail.value` · `.comparisons` · `.history` · `.sourceFacts` | MetricDetailWorkspace | ALGO-TSX102-005 | UC-TSX-006-005 |
 
 > Chi tiết: `domain/design.md` §6.1 (26 screen items).
 
@@ -386,37 +403,39 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 
 ```json
 {
-  "TSX102_TITLE": "Period spine & horizon",
-  "TSX102_SUBTITLE": "Định nghĩa đơn vị thời gian gốc và kỳ so sánh mặc định cho nhóm phân tích",
-  "TSX102_LOADING": "Đang tải period spine…",
+  "TSX102_ACTION_CANCEL": "Hủy",
+  "TSX102_ACTION_SAVE": "Lưu",
+  "TSX102_COL_CERT": "Chứng thực",
+  "TSX102_COL_PERIOD": "Kỳ",
+  "TSX102_COL_READINESS": "Mức sẵn sàng",
+  "TSX102_DETAIL_HINT": "Màn định nghĩa spine kỳ không hiển thị giá trị chỉ tiêu — chọn một chỉ tiêu để mở workspace chi tiết.",
+  "TSX102_DETAIL_OPEN": "Chi tiết chỉ tiêu",
   "TSX102_ERROR": "Không tải được period spine",
-  "TSX102_RETRY": "Thử lại",
-  "TSX102_SECTION_HORIZON": "Đơn vị thời gian & kỳ so sánh",
-  "TSX102_SECTION_CURRENT": "Kỳ hiện hành (thuộc SYS-105)",
-  "TSX102_SECTION_AVAILABLE": "Các kỳ hiện có",
-  "TSX102_SECTION_OWNERSHIP": "Phạm vi sở hữu dữ liệu",
-  "TSX102_FIELD_GRAIN": "Đơn vị thời gian gốc",
+  "TSX102_ERROR_GRAIN": "Đơn vị thời gian gốc không hợp lệ.",
+  "TSX102_ERROR_SAVE": "Không lưu được period spine.",
+  "TSX102_ERROR_SPAN": "Kỳ so sánh mặc định không hợp lệ.",
   "TSX102_FIELD_COMPARE_SPAN": "Kỳ so sánh mặc định",
+  "TSX102_FIELD_GRAIN": "Đơn vị thời gian gốc",
   "TSX102_GRAIN_M": "Tháng",
   "TSX102_GRAIN_Q": "Quý",
   "TSX102_GRAIN_Y": "Năm",
-  "TSX102_SPAN_QOQ": "Quý so quý trước (QoQ)",
-  "TSX102_SPAN_YOY": "Cùng kỳ năm trước (YoY)",
-  "TSX102_SPAN_NONE": "Không so sánh",
-  "TSX102_COL_PERIOD": "Kỳ",
-  "TSX102_COL_READINESS": "Mức sẵn sàng",
-  "TSX102_COL_CERT": "Chứng thực",
+  "TSX102_LOADING": "Đang tải period spine…",
+  "TSX102_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
+  "TSX102_NO_VALUE": "—",
   "TSX102_OWNERSHIP_NOTE": "Màn này chỉ ghi 2 trường: đơn vị thời gian gốc và kỳ so sánh mặc định. Kỳ hiện hành do SYS-105 quản lý nên không sửa được ở đây.",
   "TSX102_OWNERSHIP_WARN": "Hai màn dùng chung một tài nguyên — khi lưu, chỉ 2 trường của TSX-102 được ghi, các trường của SYS-105 được giữ nguyên.",
-  "TSX102_SPINE_MISMATCH": "Danh sách kỳ của period spine khác danh sách kỳ có dữ liệu chỉ tiêu — màn phân tích dùng hợp nhất hai nguồn.",
-  "TSX102_ACTION_SAVE": "Lưu",
-  "TSX102_ACTION_CANCEL": "Hủy",
+  "TSX102_RETRY": "Thử lại",
   "TSX102_SAVED": "Đã lưu đơn vị thời gian gốc và kỳ so sánh",
-  "TSX102_ERROR_GRAIN": "Đơn vị thời gian gốc không hợp lệ.",
-  "TSX102_ERROR_SPAN": "Kỳ so sánh mặc định không hợp lệ.",
-  "TSX102_ERROR_SAVE": "Không lưu được period spine.",
-  "TSX102_NO_VALUE": "—",
-  "TSX102_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
+  "TSX102_SECTION_AVAILABLE": "Các kỳ hiện có",
+  "TSX102_SECTION_CURRENT": "Kỳ hiện hành (thuộc SYS-105)",
+  "TSX102_SECTION_HORIZON": "Đơn vị thời gian & kỳ so sánh",
+  "TSX102_SECTION_OWNERSHIP": "Phạm vi sở hữu dữ liệu",
+  "TSX102_SPAN_NONE": "Không so sánh",
+  "TSX102_SPAN_QOQ": "Quý so quý trước (QoQ)",
+  "TSX102_SPAN_YOY": "Cùng kỳ năm trước (YoY)",
+  "TSX102_SPINE_MISMATCH": "Danh sách kỳ của period spine khác danh sách kỳ có dữ liệu chỉ tiêu — màn phân tích dùng hợp nhất hai nguồn.",
+  "TSX102_SUBTITLE": "Định nghĩa đơn vị thời gian gốc và kỳ so sánh mặc định cho nhóm phân tích",
+  "TSX102_TITLE": "Period spine & horizon"
 }
 ```
 
@@ -429,6 +448,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 | SYS-105 | **co-owner (shared resource)** | Cùng ghi `GET/PUT /api/v1/sys/period` — SYS-105 ghi `periodId`/`periodLabel`, TSX-102 ghi `grain`/`compareSpan` | `PUT` body chỉ có 2 field (BR-TSX-010) |
 | TSX-001a | **consumer** | Áp dụng `grain` / `compareSpan` khi dựng trục kỳ & kỳ so sánh | đọc `GET /api/v1/sys/period` |
 | INS | **producer** | Trạng thái sẵn sàng & chứng thực của từng kỳ | `POST /api/v1/insight/periods` |
+| 8 màn TSX | **shared (component)** | Metric Detail Workspace — mở từ actionDetailBtn, dùng **chung** 1 hợp đồng `metric-detail` | `MetricDetailWorkspace.vue` + `tsxMetricDetailState.ts` |
 
 ### 14.2 Context Contracts
 
@@ -473,3 +493,25 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 - **Given** server trả `grain = "W"` (không hợp lệ)
 - **When** nạp dữ liệu
 - **Then** `grain` hiển thị `Q` (mặc định) và màn không lỗi.
+
+
+#### AC-7: Mở chi tiết chỉ tiêu từ entry point của màn
+
+- **Given** đang ở TSX-102a
+- **When** bấm actionDetailBtn (click)
+- **Then** mở Metric Detail Workspace với đúng `(metricCode, periodId)` của entry point;
+  tab "Tổng quan" hiện giá trị + so sánh (kỳ trước · cùng kỳ năm trước) + trạng thái dữ liệu
+  (hợp đồng chung `metric-detail` — dùng chung 8 màn TSX).
+
+#### AC-8: Thiếu dữ liệu trong workspace ≠ 0
+
+- **Given** kỳ thiếu pack dữ liệu
+- **When** mở chi tiết chỉ tiêu của kỳ đó
+- **Then** ô giá trị hiện `—` kèm lý do ổn định, **không** hiện `0`; Δ% hiện `—` khi
+  mẫu số bằng 0 hoặc thiếu dữ liệu (BR-TSX-048).
+
+#### AC-9: Không bịa dữ liệu nguồn
+
+- **Given** kỳ **không** giữ dòng số liệu gốc (`sourceFacts = []`)
+- **Then** tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*, badge provenance = `none`,
+  và **không** hiện accession / filing URL giả (BR-TSX-047).

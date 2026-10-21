@@ -10,6 +10,8 @@
     "TSX101_COL_PHASE": "Phase",
     "TSX101_COL_STATUS": "Trạng thái",
     "TSX101_COUNT": "Đã chọn {count}/{max} chỉ tiêu",
+    "TSX101_DETAIL_HINT": "Mở workspace chi tiết của chỉ tiêu này tại kỳ cuối của dải mặc định.",
+    "TSX101_DETAIL_OPEN": "Chi tiết chỉ tiêu",
     "TSX101_ERROR": "Không tải được catalog chỉ tiêu",
     "TSX101_ERROR_EMPTY": "Chọn ít nhất một chỉ tiêu.",
     "TSX101_ERROR_FORMAT": "Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định.",

@@ -3,6 +3,8 @@
     "screenName": "TSX-002b — Period-over-period variance",
     "TSX002B_ACTION_HINT": "Source: /api/v1/insight/dupont · roic · zscore (variance computed in the UI)",
     "TSX002B_BACK": "Back to metric matrix",
+    "TSX002B_DETAIL_HINT": "Open the detail workspace of the metric for the period in view.",
+    "TSX002B_DETAIL_OPEN": "Metric detail",
     "TSX002B_EMPTY": "No period in the selected range",
     "TSX002B_ERROR": "Could not load the variance data",
     "TSX002B_FILTER_FROM": "From period",

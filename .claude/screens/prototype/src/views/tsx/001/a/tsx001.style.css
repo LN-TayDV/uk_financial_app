@@ -143,6 +143,21 @@
     margin-right: 6px;
 }
 
+/* Mã chỉ tiêu bấm được → mở Metric Detail Workspace */
+.tsx001-metric-code--link {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 2px;
+}
+
+.tsx001-metric-code--link:hover {
+    color: var(--tsx-primary);
+}
+
 .tsx001-metric-label { font-weight: 600; }
 
 .tsx001-metric-list__item {

@@ -50,6 +50,7 @@
 | **CertBadge**          | Nhãn trạng thái chứng thực hiển thị trên header cột kỳ                | BC-3         |
 | **HeatLegend**         | Chú giải 4 mức tô + ghi chú "chuẩn hoá trong từng dòng"               | BC-5         |
 | **PeriodSpine**        | Trục thời gian dùng chung (grain · compareSpan · availablePeriods)      | BC-3         |
+| **MetricDetailWorkspace** | Toàn bộ bối cảnh của 1 chỉ tiêu ở 1 kỳ (lịch sử · đầu vào · công thức · nguồn) — dùng chung 8 màn | BC-1 · BC-5 |
 
 > ⚠ **HeatLevel là khái niệm mới phát sinh từ reset.** Trước đây màn này vẽ heatmap dùng chung
 > một thang đo cho **mọi** dòng — sai về mặt nghiệp vụ vì `%`, `×`, `VND`, `điểm` không so sánh được.
@@ -177,7 +178,17 @@ interface HeatLegendVO {
 | BR-TSX-026 | Mức tô heatmap **chỉ** chuẩn hoá trong từng dòng — không so sánh chéo khác đơn vị                | MUST     | thiết kế (mới từ reset) |
 | BR-TSX-027 | Dòng có `max === min` → mọi ô cùng mức trung bình cao (2) — không phân biệt được                   | MUST     | thiết kế (mới từ reset) |
 | BR-TSX-009 | Dải kỳ = **hợp nhất** `sys/period.availablePeriods` (4 kỳ) + `insight/periods` (8 kỳ)             | MUST     | DOMAIN_GAP-TSX-09 |
+| BR-TSX-039 | Mỗi kỳ mang `dataStatus` (`real`/`fixture`/`partial`/`empty`); UI **phải** công bố trạng thái này (badge theo cột + banner tổng thể) | MUST     | `insight_app_service.py` (`dataStatus`) |
+| BR-TSX-040 | Kỳ có `dataStatus = real` **phải** công bố nguồn (nguồn · ngày công bố · chuẩn kế toán · đơn vị); nguồn đọc từ `GET /api/v1/insight/sources` | MUST     | `sources/sec_edgar.py` · `list_sources()` |
+| BR-TSX-041 | Mỗi pack hiển thị **provenance**: `modelId` · công thức · tài liệu gốc · phạm vi · giới hạn         | MUST     | `model_provenance.py` (`DUPONT_3STEP` · `ROIC_DAMODARAN_2007` · `ALTMAN_Z_DOUBLE_PRIME_1995`) |
+| BR-TSX-042 | Chỉ tiêu không tính được phải có `status ≠ OK` + **mã lý do ổn định**; UI hiện `—` kèm lý do cụ thể (không dùng `0`, không dùng lý do chung chung) | MUST     | `metric_result.py` (`MetricStatus` · `reason`) |
+| BR-TSX-043 | `metrics[x].value` **bằng đúng** giá trị khoá phẳng; `scale` là hệ số nhân khi hiển thị (`dupont.roe` = phân số `scale 100`; `roic.roicPct` = phần trăm `scale 1`) | MUST     | `metric_result.py` (docstring quy ước) |
+| BR-TSX-044 | `periodId` grain năm (`YYYY-FY`) phải sắp xếp theo **ngày kết thúc năm** (`YYYY-12-31`), không so sánh chuỗi thô | MUST     | `tsxApi.ts` (`periodSortKey`) |
+| BR-TSX-045 | Vùng Altman trả về bằng **mã ổn định** `SAFE`/`GREY`/`DISTRESS`/`UNDEFINED`; nhãn tiếng Việt chỉ do UI dịch | MUST     | `calculators.py` (`zone`) |
 | BR-TSX-018 | Không màn TSX nào được ghi trực tiếp vào BCTC hay trạng thái chứng thực                            | CRITICAL | ranh giới ownership §1 |
+| BR-TSX-046 | Mở Metric Detail Workspace phải truyền đúng `(metricCode, periodId)`; chỉ tiêu ngoài registry ⇒ lỗi `METRIC_NOT_SUPPORTED` (404) và **không** che màn đang xem | MUST | `metric_definitions.py` · `insight_app_service.metricDetail()` |
+| BR-TSX-047 | Workspace **không** được bịa dữ liệu nguồn: `sourceFacts` rỗng ⇒ `provenanceStatus = none` + cảnh báo; không dựng accession / filing URL giả | MUST | `source_fact.py` · `period.provenance_status()` |
+| BR-TSX-048 | Giá trị thiếu trong workspace ≠ `0`: `status ≠ OK` ⇒ hiện `—` + mã lý do; `deltaPct` = `null` khi thiếu dữ liệu hoặc mẫu số bằng 0 | MUST | `period_compare.py` (`delta_pct`) |
 
 > BR-TSX-026 / 027 là **rule bổ sung** phát sinh từ reset màn TSX-002a
 > (sẽ được ghi vào `TSX_DOMAIN_RESET.md` §5 ở bước SoT sync).
@@ -219,6 +230,16 @@ class HeatNormalisationService {
   /** Chặn giá trị theo `comparePeriodIds` — không dùng so sánh lexicographic thuần */
   sortPeriodIds(periodIds: string[]): string[];
 }
+
+/** UC-TSX-002-004 — mở Metric Detail Workspace dùng chung 8 màn TSX.
+ *  Hợp đồng & quy tắc: `TSX_DOMAIN_RESET.md` §13 · `func.dom.insight.metric_detail`. */
+class MetricDetailQuery {
+  /** Mở workspace cho 1 chỉ tiêu tại 1 kỳ (BR-TSX-046) */
+  openMetricDetailFor(metricCode: string, periodId: string | null): Promise<MetricDetailDto>;
+
+  /** Đổi kỳ đang xem trong workspace — giữ nguyên chỉ tiêu */
+  changeDetailPeriod(metricCode: string, periodId: string | null): Promise<MetricDetailDto>;
+}
 ```
 
 ## 9. Data Lineage
@@ -238,6 +259,13 @@ src/views/tsx/tsxSeries.ts
   ├─ buildTsxMetricRows → dựng MetricRow[] (values · latest · deltaPct)
   └─ applyRangeFromQuery→ đọc ?from=&to= cho deep-link
 
+uk.fn/fn.ctx/func/app/insight/insight_app_service.py
+  └─ metricDetail ──POST /api/v1/insight/metric-detail──▶ MetricDetailDto
+     (value · history · comparisons · inputs · steps · sourceFacts · matrix · dependencies · consistency · model · warnings)
+
+src/components/tsx/MetricDetailWorkspace.vue  +  src/views/tsx/tsxMetricDetailState.ts
+  └─ overlay dùng chung 8 màn TSX — state singleton, component chỉ hiển thị
+
 Downstream:
   MetricMatrix → TSX-002b (biến động) · TSX-003a (so sánh kỳ) · TSX-001a (bảng phẳng)
   certStatus   → GOV-001 (đóng/mở lại kỳ — TSX chỉ ĐỌC, BR-TSX-018)
@@ -248,7 +276,7 @@ Downstream:
 > **Screen**: TSX-002a — Ma trận chỉ tiêu × kỳ
 > **Screen Type**: S1 Analysis | **Density**: D2 | **Anchor**: matrix
 > **Screen Role**: analysis | **Pattern**: R-fin-L-12 Dashboard / Matrix
-> **Zones**: Z-CMD · Z-WORK (ma trận + chú giải) · Z-ACTION
+> **Zones**: Z-CMD · Z-WORK (ma trận + chú giải) · Z-ACTION · Z-DLG (overlay workspace)
 
 | #  | Screen Item ID   | Type      | Domain Meaning                                        | DTO Field / Source            | ALGO | Use Case | State  | Interaction                       | BC |
 |----|------------------|-----------|--------------------------------------------------------|--------------------------------|------|----------|--------|-----------------------------------|----|
@@ -275,8 +303,16 @@ Downstream:
 | 21 | matrixScroll     | LAYOUT    | Vùng cuộn ngang khi nhiều kỳ                         | —                              | —    | —        | LOADED | Cuộn ngang | —  |
 | 22 | rowDefinitionSet | DISPLAY   | Tập 8 định nghĩa dòng (đơn vị + scale)               | `TSX_ROW_DEFS`                 | ALGO-TSX002A-001 | UC-TSX-002-001 | LOADED | — | BC-5 |
 | 23 | periodSpineNote  | DISPLAY   | Grain & compareSpan của trục kỳ (SYS-105)            | `spine.grain` · `spine.compareSpan` | ALGO-TSX002A-001 | UC-TSX-002-001 | LOADED | — | BC-3 |
+| 24 | dataStatusSection| SECTION   | Banner công bố trạng thái dữ liệu của dải kỳ          | `overallDataStatus`            | ALGO-TSX002A-005 | UC-TSX-002-003 | LOADED | — | BC-1 |
+| 25 | matrixDataStatusBadge | DISPLAY | Badge trạng thái dữ liệu theo từng cột kỳ (BR-TSX-039) | `periods[].dataStatus`   | ALGO-TSX002A-005 | UC-TSX-002-003 | LOADED | — | BC-1 |
+| 26 | matrixModelLabel | DISPLAY   | Nhãn mô hình tính của dòng (BR-TSX-041)                | `provenance.label`             | ALGO-TSX002A-005 | UC-TSX-002-003 | LOADED | — | BC-5 |
+| 27 | provenanceSection| SECTION   | 3 thẻ provenance: mô hình · công thức · tài liệu gốc · phạm vi · giới hạn | `provenance` | ALGO-TSX002A-005 | UC-TSX-002-003 | LOADED | — | BC-5 |
+| 28 | periodSourceRow  | DISPLAY   | Nguồn của kỳ: nguồn · ngày công bố · chuẩn kế toán · đơn vị (BR-TSX-040) | `periods[].source` | ALGO-TSX002A-005 | UC-TSX-002-003 | LOADED | — | BC-1 |
+| 29 | matrixCellTooltip | DISPLAY   | Lý do ô không có giá trị (BR-TSX-042) hoặc vùng Altman (BR-TSX-045) | `metrics[x].reason` · `zone` | ALGO-TSX002A-005 | UC-TSX-002-003 | LOADED | Hover → tooltip | BC-5 |
+| 30 | sourceCatalogRow | DISPLAY   | Danh mục nguồn ngoài: nguồn · chuẩn · đơn vị · tham số bắt buộc · giới hạn | `GET /api/v1/insight/sources` | ALGO-TSX002A-005 | UC-TSX-002-003 | LOADED | — | BC-1 |
+| 31 | metricDetailWorkspace | SECTION  | Metric Detail Workspace dùng chung (8 tab) — mở từ ô ma trận | `POST /api/v1/insight/metric-detail` (`metric-detail.*`) | ALGO-TSX002A-006 | UC-TSX-002-004 | LOADED | Click ô ma trận → mở overlay | BC-1 · BC-5 |
 
-**Total: 23 screen items. Target: >= 10. Status: PASS.**
+**Total: 31 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
@@ -292,6 +328,12 @@ Downstream:
 | PeriodStatus        | `insight/periods`                    | `InsightPeriodStatusVO`  | #3, #4, #9, #20        |
 | CertBadge           | `periods[].certStatus`               | derived                  | #9                     |
 | PeriodSpine         | `sys/period`                         | `PeriodSpineVO`          | #3, #4, #23            |
+| DataStatus          | `periods[].dataStatus`               | `DataStatus`             | #24, #25               |
+| ModelProvenance     | `provenance` (3 pack)                | `ModelProvenanceVO`      | #26, #27               |
+| SourceDescriptor    | `periods[].source` · `GET /insight/sources` | `TsxSourceRef`     | #28, #30               |
+| MetricStatus/Reason | `metrics[x].status` · `metrics[x].reason` | `MetricDetail`    | #29                    |
+| AltmanZone          | `zscore[].zone`                      | `AltmanZone`             | #29                    |
+| MetricDetailWorkspace | `POST /api/v1/insight/metric-detail` | `MetricDetailDto` (chung 8 màn) | #31 |
 
 ---
 
@@ -299,7 +341,10 @@ Downstream:
 
 > Key đầy đủ nằm ở `.claude/screens/TSX/002/a/i18n/{vi,en}.json` — **sinh từ**
 > `src/views/tsx/002/a/tsx002.vm.ts` (`export const i18n`) bằng script
-> `src/../scripts/gen-tsx-i18n.mjs`, khớp 1–1 vi/en (23 key).
+> `src/../scripts/gen-tsx-i18n.mjs`, khớp 1–1 vi/en (69 key).
+> Nhãn của **Metric Detail Workspace** nằm ở bundle chung
+> `.claude/screens/TSX/_shared/i18n/{vi,en}.json` (namespace `TSXMD_`, 99 key) —
+> **không** nhân bản vào §13 từng màn (quy tắc §13 canonical).
 
 | Key group                                              | Screen Item(s)          | Status |
 |--------------------------------------------------------|-------------------------|--------|
@@ -313,6 +358,15 @@ Downstream:
 | `TSX002A_ACTION_VARIANCE` / `TSX002A_ACTION_HINT`       | #6, #17                 | OK     |
 | `TSX002A_LOADING` / `TSX002A_ERROR` / `TSX002A_RETRY`  | #18, #19                | OK     |
 | `TSX002A_MOCK_NOTICE`                                        | #17                  | OK     |
+| `TSX002A_SECTION_DATA_STATUS` / `TSX002A_DATA_{REAL,FIXTURE,PARTIAL,EMPTY}` | #24, #25 | OK |
+| `TSX002A_DATA_NOTICE_{REAL,FIXTURE,PARTIAL,EMPTY}`           | #24                  | OK     |
+| `TSX002A_SECTION_PROVENANCE` / `TSX002A_PROV_{MODEL,FORMULA,SOURCE,SCOPE,LIMITATIONS}` | #27 | OK |
+| `TSX002A_PACK_{DUPONT,ROIC,ZSCORE}`                          | #26, #27             | OK     |
+| `TSX002A_SECTION_SOURCE_OF_PERIOD` / `TSX002A_SOURCE_{ENTITY,FILED_AT,STANDARD,CURRENCY,PERIOD_END}` | #28 | OK |
+| `TSX002A_REASON_*` (11 mã lý do)                             | #29                  | OK     |
+| `TSX002A_ZONE_{SAFE,GREY,DISTRESS,UNDEFINED}`                | #29                  | OK     |
+| `TSX002A_SECTION_SOURCE_CATALOG` / `TSX002A_SOURCE_CATALOG_{PARAMS,LIMITATIONS,LICENSE,MAPPED}` | #30 | OK |
+| `TSX002A_DETAIL_OPEN` / `TSX002A_DETAIL_HINT`                        | #31                 | OK     |
 
 ---
 
@@ -326,11 +380,15 @@ Downstream:
 | ALGO-TSX002A-002 | `buildMatrix`           | `MetricRow[]`, `periodIds`         | `MetricMatrix`   | derived (BR-TSX-026/027) |
 | ALGO-TSX002A-003 | `normaliseRow`          | `(number \| null)[]`                | `MatrixCellVO[]` | derived (BR-TSX-026) |
 | ALGO-TSX002A-004 | `sortPeriodIds`         | `string[]`                         | `string[]`       | `comparePeriodIds` (không lexicographic) |
+| ALGO-TSX002A-005 | `buildProvenanceView`   | `provenance[]` · `periods[]`       | `{packProvenance, periodSources, dataStatusMap, reasons}` | `GET /api/v1/insight/sources` + `metrics[]` trong `insight/*` |
+| ALGO-TSX002A-006 | `openMetricDetailFor`  | `(metricCode, periodId)`            | `MetricDetailDto`   | `POST /api/v1/insight/metric-detail` (contract chung 8 màn — `TSX_DOMAIN_RESET.md` §13) |
 
 | Use Case ID    | Tên                                | Màn       | Mô tả |
 |----------------|------------------------------------|-----------|-------|
 | UC-TSX-002-001 | Prepare the metric matrix source      | TSX-002a  | Nạp 5 nguồn & hợp nhất tập kỳ |
 | UC-TSX-002-002 | Read the heat-normalised matrix      | TSX-002a  | Chuẩn hoá mức tô theo dòng & định dạng theo thang đo |
+| UC-TSX-002-003 | Inspect data status, model provenance and period source | TSX-002a | Công bố trạng thái dữ liệu, công thức, nguồn & lý do ô rỗng (BR-TSX-039…045) |
+| UC-TSX-002-004 | Inspect the metric detail workspace   | TSX-002a  | Mở Metric Detail Workspace dùng chung từ ô ma trận — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -343,12 +401,12 @@ Downstream:
 | 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 8 concepts in §3 |
 | 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 6 VO (2 contract + 4 derived) trong §4 |
 | 5 | §5 Entity & Aggregate Root with AR identity | PASS | `MetricMatrix` (AR read-only) + `MetricRowDefinition` trong §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 8 rules với severity |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 18 rules với severity (BR-TSX-001…005, 009, 018, 026, 027, **039–048**) |
 | 7 | §7 Domain State machine defined (min 5 states) | PASS | 4 states + 2 trạng thái phụ |
 | 8 | §8 Domain Service TypeScript signatures | PASS | 2 service class, 3 methods trong §8 |
 | 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
 | 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | 23 items trong §6.1 |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 31 items trong §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
 | 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated ở mọi dòng |
 | 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated ở mọi dòng |

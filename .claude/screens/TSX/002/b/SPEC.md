@@ -1,4 +1,4 @@
-﻿# TSX-002b — Biến động theo kỳ (Period-over-period variance)
+# TSX-002b — Biến động theo kỳ (Period-over-period variance)
 
 |                 |                                          |
 |-----------------|------------------------------------------|
@@ -146,6 +146,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | loadingState | Z-WORK | skeleton | — | XL | LOADING |
 | errorState | Z-WORK | alert | — | L | ERROR |
 | emptyState | Z-WORK | empty | — | M | LOADED + 0 kỳ |
+| metricDetailWorkspace | Z-DLG (overlay) | panel | ✓ | XL | LOADED · mã có trong registry workspace |
 
 ### 4.5 Binding Sheet
 
@@ -157,6 +158,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | highlightTable | render | sort `|Δ%|` desc · slice(0, 3) | ALGO-TSX002B-003 | LOADED | TSX002B_HIGHLIGHT_EMPTY |
 | backBtn | click | navigate | — | — | — |
 | retry | click | reload | ALGO-TSX002B-001 | LOADING → LOADED | TSX002B_RETRY |
+| metricCode / metricLabel (click) | click | `openMetricDetailFor(metricCode, periodId)` → `POST /api/v1/insight/metric-detail` | ALGO-TSX002B-004 | mở Metric Detail Workspace (overlay) | TSX002B_DETAIL_HINT |
 
 ### 4.6 Exceptions
 
@@ -167,6 +169,9 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | Kỳ trước thiếu pack | `v_{t−1} = null` | Δ% = `null` → `—` | BR-TSX-006 + BR-TSX-004 |
 | Không đủ dữ liệu | không ô nào có Δ% | "Chưa đủ dữ liệu để tính biến động nổi bật." | ẩn bảng nổi bật |
 | Δ% âm & dương | khác đơn vị | Xếp hạng theo `|Δ%|` — có thể trộn `%`, `×`, `VND` | Ghi rõ "3 biến động lớn nhất theo trị tuyệt đối" |
+| Mở chi tiết chỉ tiêu nhưng chỉ tiêu không có trong registry | `METRIC_NOT_SUPPORTED` (HTTP 404) | Overlay hiện lỗi; màn đang xem **không** bị ảnh hưởng | BR-TSX-046 |
+| Workspace mở nhưng kỳ không giữ dòng số liệu gốc | `sourceFacts = []` | Tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*; `provenanceStatus = none` — không dựng filing giả | BR-TSX-047 |
+| Workspace hiển thị giá trị thiếu | `status ≠ OK` | Hiện `—` kèm mã lý do ổn định — **không** phải `0` | BR-TSX-048 |
 
 ### 4.7 ALGO Mapping
 
@@ -175,6 +180,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | varianceSection · fromFilter · toFilter | ALGO-TSX002B-001 | Nạp 5 nguồn & dựng chuỗi kỳ |
 | varianceCell · methodHint | ALGO-TSX002B-002 | Tính Δ% kỳ so kỳ trước (BR-TSX-006) |
 | highlightTable | ALGO-TSX002B-003 | Xếp hạng 3 biến động lớn nhất theo trị tuyệt đối |
+| metricCode · metricLabel nổi bật | ALGO-TSX002B-004 | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -202,6 +208,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | A2 | Lọc dải kỳ | filter | — (lọc client-side trên tập đã nạp) | LOADED | Đổi tập cột kỳ |
 | A3 | Quay lại Ma trận chỉ tiêu | navigation | — | always | `router.push('TSX002A', {from,to})` |
 | A4 | Thử lại | retry | 5 nguồn | ERROR | LOADING → LOADED |
+| A5 | Mở chi tiết chỉ tiêu | query | `POST /api/v1/insight/metric-detail` | LOADED | Mở Metric Detail Workspace dùng chung 8 màn — BR-TSX-046…048 |
 
 ## §7 API / dữ liệu (DTO definitions)
 
@@ -252,6 +259,15 @@ interface PeriodSpine {
 // deltaClass : 'is-up' | 'is-down' | 'is-flat'
 ```
 
+
+> **Metric Detail Workspace (dùng chung 8 màn TSX)** — hợp đồng đầy đủ:
+> `POST /api/v1/insight/metric-detail` body `{orgTaxId, metricCode, periodId}` ⇒ `MetricDetailDto`
+> (`metric` · `value` · `displayValue` · `dataStatus` · `provenanceStatus` · `certStatus` · `source` ·
+> `history` · `comparisons` · `inputs` · `steps` · `sourceFacts` · `matrix` · `dependencies` ·
+> `consistency` · `model` · `warnings`); registry chỉ tiêu: `GET /api/v1/insight/metrics`.
+> Mã lỗi ổn định (HTTP 404): `METRIC_NOT_SUPPORTED` · `NO_DATA` · `PERIOD_NOT_FOUND`.
+> Nhãn nằm ở bundle chung `.claude/screens/TSX/_shared/i18n/{vi,en}.json` (namespace `TSXMD_`) —
+> chi tiết: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §13.
 ## §8 Empty / Error states
 
 | State | Điều kiện | Copy (vi) | Hành vi |
@@ -293,6 +309,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 | fromFilter / toFilter | `availablePeriods` | PeriodSpine · PeriodStatus | ALGO-TSX002B-001 | UC-TSX-003-001 |
 | highlightTable | derived (`|Δ%|` desc) | VarianceHighlight | ALGO-TSX002B-003 | UC-TSX-003-003 |
 | methodHint | — | VarianceFormula | ALGO-TSX002B-002 | UC-TSX-003-002 |
+| metricDetailWorkspace | `metric-detail.value` · `.comparisons` · `.history` · `.sourceFacts` | MetricDetailWorkspace | ALGO-TSX002B-004 | UC-TSX-003-004 |
 
 > Chi tiết: `domain/design.md` §6.1 (22 screen items).
 
@@ -305,7 +322,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 | 3 | §3 Điều kiện vào / Deep-link (3 loại quan hệ) | PASS | §3.2 — hierarchy + context + deep-link |
 | 4 | §4 Layout đủ 7 subsection | PASS | §4.1–§4.7 |
 | 5 | §5 Trường & control có nguồn | PASS | §5 (F1–F7) |
-| 6 | §6 Hành động có command thật | PASS | §6 (A1–A4) |
+| 6 | §6 Hành động có command thật | PASS | §6 (A1–A5) |
 | 7 | §7 API/DTO đúng contract | PASS | §7 (5 contract thật) |
 | 8 | §8 Empty/Error states | PASS | §8 |
 | 9 | §9 State machine | PASS | §9 (4 states) |
@@ -334,27 +351,29 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 
 ```json
 {
-  "TSX002B_TITLE": "Biến động theo kỳ",
-  "TSX002B_SUBTITLE": "Mức thay đổi % của từng chỉ tiêu so với kỳ liền trước",
+  "TSX002B_ACTION_HINT": "Nguồn: /api/v1/insight/dupont · roic · zscore (biến động tính tại UI)",
   "TSX002B_BACK": "Quay lại Ma trận chỉ tiêu",
-  "TSX002B_LOADING": "Đang tải biến động…",
+  "TSX002B_DETAIL_HINT": "Mở workspace chi tiết của chỉ tiêu tại kỳ đang xem.",
+  "TSX002B_DETAIL_OPEN": "Chi tiết chỉ tiêu",
+  "TSX002B_EMPTY": "Chưa có kỳ nào trong dải đã chọn",
   "TSX002B_ERROR": "Không tải được dữ liệu biến động",
-  "TSX002B_RETRY": "Thử lại",
   "TSX002B_FILTER_FROM": "Từ kỳ",
   "TSX002B_FILTER_TO": "Đến kỳ",
-  "TSX002B_SECTION_VARIANCE": "Bảng biến động",
-  "TSX002B_SECTION_HIGHLIGHT": "Biến động nổi bật",
+  "TSX002B_HIGHLIGHT_DELTA": "Biến động",
   "TSX002B_HIGHLIGHT_EMPTY": "Chưa đủ dữ liệu để tính biến động nổi bật.",
-  "TSX002B_HIGHLIGHT_RANK": "Hạng",
   "TSX002B_HIGHLIGHT_METRIC": "Chỉ tiêu",
   "TSX002B_HIGHLIGHT_PERIOD": "Kỳ",
-  "TSX002B_HIGHLIGHT_DELTA": "Biến động",
+  "TSX002B_HIGHLIGHT_RANK": "Hạng",
+  "TSX002B_LOADING": "Đang tải biến động…",
   "TSX002B_METHOD": "Công thức: Δ% kỳ t = (v_t − v_{t−1}) ÷ |v_{t−1}|. Mẫu số bằng 0 hoặc thiếu dữ liệu thì không tính.",
   "TSX002B_MISSING": "Kỳ thiếu pack dữ liệu",
-  "TSX002B_NO_VALUE": "—",
   "TSX002B_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
-  "TSX002B_EMPTY": "Chưa có kỳ nào trong dải đã chọn",
-  "TSX002B_ACTION_HINT": "Nguồn: /api/v1/insight/dupont · roic · zscore (biến động tính tại UI)"
+  "TSX002B_NO_VALUE": "—",
+  "TSX002B_RETRY": "Thử lại",
+  "TSX002B_SECTION_HIGHLIGHT": "Biến động nổi bật",
+  "TSX002B_SECTION_VARIANCE": "Bảng biến động",
+  "TSX002B_SUBTITLE": "Mức thay đổi % của từng chỉ tiêu so với kỳ liền trước",
+  "TSX002B_TITLE": "Biến động theo kỳ"
 }
 ```
 
@@ -367,6 +386,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 | TSX-002a | **parent (hierarchy)** | Ma trận chỉ tiêu — nút [Xem biến động theo kỳ] | `parentScreen: 'TSX002A'` |
 | TSX-003a | **cross-link** | So sánh kỳ (YoY · TTM · CAGR) — cùng nguồn 3 pack | `router.push('TSX003A', {from,to})` |
 | TSX-001a | **grandparent (hierarchy)** | Workspace đa kỳ — entry point của nhóm | `router.push('TSX001A')` |
+| 8 màn TSX | **shared (component)** | Metric Detail Workspace — mở từ metricCode · metricLabel nổi bật, dùng **chung** 1 hợp đồng `metric-detail` | `MetricDetailWorkspace.vue` + `tsxMetricDetailState.ts` |
 
 ### 14.2 Context Contracts
 
@@ -410,3 +430,25 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (đổi bộ l�
 - **Given** đang ở TSX-002b với dải `2025-Q1 → 2025-Q4`
 - **When** bấm [Quay lại Ma trận chỉ tiêu]
 - **Then** TSX-002a nhận `?from=2025-Q1&to=2025-Q4`.
+
+
+#### AC-7: Mở chi tiết chỉ tiêu từ entry point của màn
+
+- **Given** đang ở TSX-002b
+- **When** bấm metricCode / metricLabel (click)
+- **Then** mở Metric Detail Workspace với đúng `(metricCode, periodId)` của entry point;
+  tab "Tổng quan" hiện giá trị + so sánh (kỳ trước · cùng kỳ năm trước) + trạng thái dữ liệu
+  (hợp đồng chung `metric-detail` — dùng chung 8 màn TSX).
+
+#### AC-8: Thiếu dữ liệu trong workspace ≠ 0
+
+- **Given** kỳ thiếu pack dữ liệu
+- **When** mở chi tiết chỉ tiêu của kỳ đó
+- **Then** ô giá trị hiện `—` kèm lý do ổn định, **không** hiện `0`; Δ% hiện `—` khi
+  mẫu số bằng 0 hoặc thiếu dữ liệu (BR-TSX-048).
+
+#### AC-9: Không bịa dữ liệu nguồn
+
+- **Given** kỳ **không** giữ dòng số liệu gốc (`sourceFacts = []`)
+- **Then** tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*, badge provenance = `none`,
+  và **không** hiện accession / filing URL giả (BR-TSX-047).

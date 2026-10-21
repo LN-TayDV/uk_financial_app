@@ -74,6 +74,12 @@
 > ⚠ **T8 — TSX chỉ ĐỌC `certStatus`.** Lệnh `certify`/`reopen` thuộc `POST /api/v1/insight/certify|reopen`
 > nhưng **chủ sở hữu nghiệp vụ là GOV-001** (đóng kỳ) → TSX không đưa nút chứng thực vào màn.
 
+| **T9** | Nguồn dữ liệu ngoài (nạp BCTC từ nguồn) | TSX-002a (đọc danh mục nguồn) | **INS** (`GET /api/v1/insight/sources` + `POST /api/v1/insight/bctc/import` với khối `source`) | `func.app.insight.sources.registry` · `list_sources()` · `build_source_payload()` — xem §12 |
+
+> ⚠ **T9 — mở rộng payload, không tạo API riêng.** `POST /api/v1/insight/bctc/import` vốn đã tồn tại
+> (nhận `{periods:[…]}`); nay nhận thêm khối `source` → server tự tải dữ liệu, chuẩn hoá về internal
+> code rồi import qua **đúng** `importBulk`. Không tạo `/api/v1/tsx/*`.
+
 ---
 
 ## §4. Entity / VO / Aggregate Root — system of record
@@ -90,6 +96,10 @@
 | `FxRate` (pair · value · asOf) | TSX-001b | `cf/fx-policy` | CF |
 | `SavedView` (metrics · range · grain) | TSX-101a | **user preference client-side** (`localStorage['finora.tsx.views']`) | **KHÔNG có** → DOMAIN_GAP-TSX-01 |
 | `ExportJob` (id · status · progress) | TSX-001c | `jobs/enqueue` + `jobs/{id}` | JOBS |
+| `PeriodFact` (kỳ · statements · source · dataStatus) | TSX-002a | `insight/periods` · `insight/dupont·roic·zscore` | INS (`func.dom.insight.period`) |
+| `MetricValue` (value · status · reason · unit · scale · method) | TSX-002a, TSX-002b, TSX-003a | `metrics[...]` trong 3 pack | INS (`func.dom.insight.metric_result`) |
+| `ModelProvenance` (modelId · formula · source · scope · limitations) | TSX-002a | `provenance` trong 3 pack | INS (`func.dom.insight.model_provenance`) |
+| `SourceDescriptor` (sourceId · taxonomy · standard · requiredParams · limitations) | TSX-002a | `GET /api/v1/insight/sources` | INS (`func.app.insight.sources.registry`) |
 
 ---
 
@@ -143,6 +153,24 @@
 | BR-TSX-036 | Giá trị `grain` / `compareSpan` từ server không hợp lệ → **fallback** `'Q'` / `'qoq'`, không lỗi | MUST | thiết kế (mới từ reset) | 102a |
 | BR-TSX-037 | Bảng trạng thái kỳ lấy từ `insight/periods` — **không** dùng `dataStatus` (chỉ có `has_bctc`) | MUST | DOMAIN_GAP-TSX-08 | 102a |
 | BR-TSX-038 | Phát hiện sai lệch giữa `availablePeriods` và tập kỳ của `insight/periods` → **cảnh báo** bắt buộc | MUST | DOMAIN_GAP-TSX-09 | 102a |
+
+### 5.2 BR phát sinh từ luồng dữ liệu thật (2026-10-20 · vertical slice TSX-002a)
+
+> Các rule này sinh ra khi nối **nguồn ngoài thật** (SEC EDGAR XBRL) vào chuỗi
+> `nguồn → domain → app → API → UI`. Chúng áp dụng cho **mọi** màn đọc chỉ tiêu.
+
+| Mã | Quy tắc | Mức | Nguồn | Màn |
+|----|---------|-----|-------|-----|
+| BR-TSX-039 | Mỗi kỳ phải mang `dataStatus`: `real` (nguồn ngoài đã xác minh) · `fixture` (demo nội bộ) · `partial` (có số nhưng thiếu pack) · `empty` (chưa có số) | MUST | `func.dom.insight.period.DATA_STATUS_*` | 002a |
+| BR-TSX-040 | Màn phải **công bố** `dataStatus` và nguồn của kỳ (nguồn, ngày công bố, chuẩn kế toán, đơn vị tiền tệ) — không được hiển thị số mà giấu nguồn | MUST | BR-TSX-039 + `TsxSourceRef` | 002a |
+| BR-TSX-041 | Mỗi pack phải công bố **provenance mô hình**: modelId · công thức · tài liệu gốc · phạm vi áp dụng · giới hạn diễn giải | MUST | `func.dom.insight.model_provenance` | 002a |
+| BR-TSX-042 | Chỉ tiêu không tính được phải trả `status` + `reason` (mã ổn định) — UI dịch theo mã, **không** nhúng chuỗi tự do | MUST | `func.dom.insight.metric_result` | 002a, 002b, 003a |
+| BR-TSX-043 | Quy ước thang đo: `metrics[x].value` **bằng đúng** giá trị khoá phẳng; `metrics[x].scale` là hệ số nhân **khi hiển thị**. UI không được tự đoán quy ước của từng pack | CRITICAL | `metric_result.MetricValue` + `tsxSeries.TSX_ROW_DEFS` | 002a, 002b, 003a |
+| BR-TSX-044 | Kỳ có grain `YYYY-FY` (năm tài chính) phải sắp xếp ở **cuối năm**; kỳ `YYYY-MM` phải giữ đúng tháng — không gộp mọi tháng trong năm về `01` | MUST | `tsxApi.periodSortKey` | 002a, 002b, 003a, 001a |
+| BR-TSX-045 | Vùng Altman phải trả **mã ổn định** (`SAFE`/`GREY`/`DISTRESS`/`UNDEFINED`) để frontend dịch; nhãn tiếng Việt (`vung`) giữ để tương thích contract cũ | MUST | `_toZscore` + `ZONE_LABEL_VI` | 002a |
+| BR-TSX-046 | Mở Metric Detail Workspace phải truyền đúng `(metricCode, periodId)`; chỉ tiêu ngoài registry ⇒ lỗi `METRIC_NOT_SUPPORTED` (404) — **không** che màn đang xem | MUST | `metric_definitions` + `insight_app_service.metricDetail()` | 001a, 001b, 001c, 002a, 002b, 003a, 101a, 102a |
+| BR-TSX-047 | Workspace **không được bịa dữ liệu nguồn**: `sourceFacts` rỗng ⇒ `provenanceStatus = "none"` + cảnh báo; không dựng accession / filing URL giả | CRITICAL | `func.dom.insight.source_fact` + `period.provenance_status()` | 001a, 002a, 002b, 003a, 101a |
+| BR-TSX-048 | Giá trị thiếu trong workspace ≠ `0`: `status ≠ OK` ⇒ hiện `—` + mã lý do; `deltaPct = null` khi thiếu dữ liệu hoặc mẫu số bằng 0 | MUST | `func.dom.insight.period_compare.delta_pct` | 001a, 002a, 002b, 003a, 101a |
 
 ---
 
@@ -222,6 +250,8 @@
 | **DOMAIN_GAP-TSX-07** | Không có endpoint `metric series` tổng quát — chỉ có 3 pack cố định (DuPont · ROIC · Z) | Trung bình | Metric picker chỉ cho chọn 3 pack có backend (BR-TSX-001) + các metric `active` nhưng ghi rõ "chưa có pack dữ liệu" | Thêm `POST /api/v1/insight/series` |
 | **DOMAIN_GAP-TSX-08** | `sys/period.dataStatus` chỉ có giá trị `has_bctc` — không phân biệt READY/INCOMPLETE/STALE | Thấp | Dùng `readiness` của `insight/periods` (Trống/Đủ/Thiếu) làm nguồn trạng thái chính (BR-TSX-037) | Bổ sung enum đầy đủ ở backend |
 | **DOMAIN_GAP-TSX-09** | `sys/period.availablePeriods` chỉ có **4** kỳ (`2026-Q1`, `2026-Q2`, `2026-Q3`, `2026-06`) trong khi `insight/periods` có **8** kỳ (`2024-Q3`…`2026-Q2`) | Trung bình | TSX-102a hiện cảnh báo sai lệch (BR-TSX-038); màn phân tích dùng **hợp nhất** 2 nguồn để lọc kỳ | Đồng bộ `availablePeriods` với tập kỳ có dữ liệu |
+| **DOMAIN_GAP-TSX-10** | **Catalog `#257` không phải Altman Z″.** `form-metric-catalog.json` khai `#257` là *Altman Z-Score (Emerging Market)* — đó là **EM Score** (3.25 / 0.66 / 6.72 / 1.05 · X4 = **giá trị thị trường** của vốn chủ), **khác** Z″ (3.25 / 6.56 / 3.26 / 6.72 / 1.05 · X4 = **sổ sách**). Backend đang tính **Z″** ⇒ mã hiển thị `#257` **không** khớp công thức catalog | Cao | Màn 002a đổi nhãn dòng thành **"Altman Z″"** (đúng công thức đang dùng) và hiển thị `modelId = ALTMAN_Z_DOUBLE_PRIME_1995` trong panel provenance; **không** dùng số `#257` làm nhãn mô hình | Sửa catalog `#257` thành *Altman Z″ (1995)* **hoặc** tách mã riêng cho EM Score; đồng thời thêm biến thể EM Score (cần giá trị thị trường của vốn chủ) nếu nghiệp vụ cần |
+| **DOMAIN_GAP-TSX-11** | **Chưa có màn TSX nào nạp nguồn ngoài từ UI.** Backend đã có `GET /insight/sources` + `POST /insight/bctc/import` (khối `source`), nhưng nạp dữ liệu thật là thao tác **ghi** (import BCTC) → thuộc **DATA/GOV**, không thuộc TSX (consumer) | Trung bình | TSX-002a **đọc** danh mục nguồn (`GET /insight/sources`) và hiển thị provenance; việc **gọi import** để ở tầng DATA (màn nạp dữ liệu) | Thêm màn "Nạp dữ liệu nguồn" ở nhóm DATA, hoặc công bố rõ trong IA rằng nạp nguồn là thao tác ngoài TSX |
 
 ---
 
@@ -266,13 +296,17 @@
 - [x] SoT cấp nhóm + SoT screen system
 - [x] SPEC 14 section cho 8/8 màn
 - [x] `domain/design.md` + `entity/design.md` cho 8/8 màn (ALGO/UC nội tuyến — đã xoá `domain/service/` + `domain/usecase/` legacy)
-- [x] i18n vi/en parity 1–1 sinh từ VM (52 · 32 · 37 · 23 · 21 · 27 · 34 · 31 key)
+- [x] i18n vi/en parity 1–1 sinh từ VM (54 · 34 · 39 · **69** · 23 · 29 · 36 · 33 key) + bundle chung `TSXMD_` (99 key)
 - [x] HTML mock khớp layout (8/8)
 - [x] Prototype: VM + view + css + test cho 8/8 màn
 - [x] `vue-tsc --noEmit` pass
-- [x] `vitest run` pass — **58 file / 1010 test**
+- [x] `vitest run` pass — **61 file / 1055 test**
 - [x] `vite build` pass
 - [x] `validate_spec_structure.py` pass — **8/8 SPEC OVERALL PASS**
+- [x] **Vertical slice dữ liệu thật** (TSX-002a): nguồn ngoài → domain → app → API → UI (xem §12)
+- [x] **Metric Detail Workspace** dùng chung 8 màn TSX (xem §13)
+- [x] Workspace có **8 tab** (thêm tab "Biểu đồ" — cùng chuỗi kỳ với tab "Lịch sử", bấm 1 điểm để mở kỳ)
+- [x] Tài liệu workspace đồng bộ 8/8 màn: SPEC §4.4–4.7 · §6 · §7 · §10 · §14 + `domain/design.md` + `entity/design.md`
 - [ ] **Backend đóng DOMAIN_GAP-TSX-01/02/03/04** — điều kiện để gọi là "đã implement" thật
 
 ### 11.1 Kết quả verify (2026-10-20)
@@ -280,13 +314,262 @@
 | Hạng mục | Lệnh | Kết quả |
 |----------|------|---------|
 | Type check | `npm run type-check` (`vue-tsc --noEmit`) | PASS — 0 error |
-| Unit test | `npx vitest run --reporter=basic` | PASS — 58 file / 1010 test |
-| Build | `npm run build` (`vue-tsc && vite build`) | PASS — built in ~4.7s |
+| Unit test | `npx vitest run --reporter=basic` | PASS — 61 file / 1055 test |
+| Build | `npm run build` (`vue-tsc && vite build`) | PASS — built in ~4.3s |
 | SPEC validator | `python .claude/skills/uk-design/scripts/validate_spec_structure.py <SPEC.md>` | PASS — 8/8 |
 | i18n parity | so `i18n.vi` trong VM ↔ `i18n/{vi,en}.json` | PASS — 0 thiếu / 0 thừa / vi≡en |
-| Mock notice (GAP-06) | `isTsxApiMock()` → `*_MOCK_NOTICE` trong VM + view + HTML mock | PASS — 8/8 màn (52 · 32 · 37 · 23 · 21 · 27 · 34 · 31 key) |
+| Mock notice (GAP-06) | `isTsxApiMock()` → `*_MOCK_NOTICE` trong VM + view + HTML mock | PASS — 8/8 màn (54 · 34 · 39 · **69** · 23 · 29 · 36 · 33 key) |
 | SPEC §13 ↔ bundle | so JSON trong `SPEC.md §13` ↔ `i18n/{vi,en}.json` | PASS — 8/8, 0 thiếu / 0 thừa |
+| HTML mock ↔ i18n | `data-i18n` trong `tsx-*.html` ⊂ bundle vi/en | PASS — 8/8, 0 thiếu (002a: 59 key) |
+| HTML tag balance | cân bằng thẻ mở/đóng trong 8 mock | PASS — 8/8 |
+| Tài liệu 8 màn (idempotent) | `node scripts/patch-tsx-workspace-docs.cjs --check` | PASS — 24/24 file SKIP (đã có marker) |
+| Backend test | `pytest uk.core/tests/test_insight_real_data.py uk.core/tests/test_insight_metric_detail.py -q` | PASS — **57 test** (24 + 33) |
+| Registry `GET /insight/metrics` | `test_api_metrics_*` (3 test mới) | PASS — 8 mã registry khớp SSOT domain |
 
 > ⚠ Validator in **warning** §13 ("expected prefix 'TSX001A_'" / "'TSX003_'") — đây là thông báo
 > nhắc quy tắc canonical, **không phải lỗi**: prefix đang dùng khớp đúng quy tắc
 > (sibling group → `TSX001A_`; singleton group → `TSX003_` · `TSX101_` · `TSX102_`).
+
+---
+
+## §12. Vertical slice dữ liệu thật (TSX-002a) — 2026-10-20
+
+> Mục tiêu: chứng minh **một luồng E2E** từ dữ liệu thật của doanh nghiệp thật tới màn hình,
+> kèm provenance công khai — thay cho prototype dựa trên số tự chế.
+
+### 12.1 Nguồn thật đã dùng
+
+| Hạng mục | Giá trị |
+|----------|---------|
+| Nguồn | **SEC EDGAR — XBRL company facts** (`https://data.sec.gov/api/xbrl/companyfacts/CIK{cik10}.json`) |
+| Doanh nghiệp | **Alphabet Inc.** — CIK `0001652044` |
+| Chuẩn kế toán | **US GAAP** (taxonomy `us-gaap`) · đơn vị **USD** |
+| Kỳ | **năm tài chính** → `periodId = YYYY-FY` (grain `Y`) |
+| Bộ dữ liệu dùng trong test | `uk.core/tests/fixtures/sec_edgar_companyfacts_sample.json` — 17 tag · FY2023–FY2025 · **chỉ 10-K** |
+
+> ⚠ **Phạm vi:** số liệu **US GAAP của Alphabet** — dùng để chứng minh luồng và kiểm chứng
+> công thức, **không** phải số liệu của doanh nghiệp Việt Nam và **không** phải TT99.
+> Mô hình Altman Z″ ước lượng cho **thị trường mới nổi / phi sản xuất** ⇒ áp dụng cho Alphabet
+> là **ngoài phạm vi ước lượng gốc** — điều này được công bố trong `limitations` của provenance
+> và hiển thị trên màn.
+
+### 12.2 Chuỗi dữ liệu
+
+```
+SEC EDGAR (JSON XBRL)
+  └─ func.app.insight.sources.sec_edgar      → chuẩn hoá về internal code (TT99) + provenance kỳ
+      └─ func.dom.insight.statement_map      → schema ánh xạ (mã nội bộ ↔ tag XBRL)
+          └─ POST /api/v1/insight/bctc/import (khối `source`)
+              └─ InsightService.importBulk   → PeriodFact (kỳ + statements + source + dataStatus)
+                  └─ func.dom.insight.calculators  → DuPont · ROIC/EVA · Z″ (pure, kèm provenance)
+                      └─ func.app.insight.insight_app_service → pack phẳng + metrics[] + provenance
+                          └─ GET /api/v1/insight/sources     → danh mục nguồn + tham số + giới hạn
+                              └─ prototype TSX-002a          → ma trận + panel provenance + dataStatus
+```
+
+### 12.3 Quy ước thang đo (đã chốt — BR-TSX-043)
+
+| Khoá phẳng | Giá trị (bộ mô phỏng) | `unit` | `scale` (khi hiển thị) |
+|-------------|------------------------|--------|-----------------------|
+| `dupont.profitMargin` | 0.2261 (**phân số**) | `ratio` | **100** → 22.61% |
+| `dupont.roe` | 0.1850 (**phân số**) | `ratio` | **100** → 18.50% |
+| `dupont.assetTurnover` · `equityMultiplier` | 0.36 · 2.27 (hệ số) | `ratio` | 1 |
+| `roic.roicPct` · `spreadPct` · `waccPct` | 14.27 (**phần trăm**) | `percent` | 1 |
+| `roic.nopat` · `investedCapital` · `eva` | VND | `money` | 1 |
+| `zscore.z` | 5.65 (điểm) | `score` | 1 |
+
+> Giá trị cột 2 lấy từ **bộ mô phỏng** (fixture) để mô tả quy ước; giá trị **thật** của
+> Alphabet FY2024 nằm ở §12.5 (Z″ = 10.5156, ROIC = 29.9565%, ROE = 30.7976%).
+
+> `metrics[x].value` **bằng đúng** giá trị khoá phẳng → UI dùng được cả hai, không phải đoán.
+> `metrics[x].scale` là nơi **duy nhất** ghi "nhân 100 khi hiển thị".
+
+### 12.4 Mô hình + provenance (đăng ký ở `func.dom.insight.model_provenance`)
+
+| Mã dòng | `modelId` | Công thức | Tài liệu gốc | Giới hạn đã công bố |
+|---------|-----------|-----------|--------------|--------------------|
+| `#30` | `DUPONT_3STEP` | ROE = Biên LN ròng × Vòng quay TS × Đòn bẩy | Subramanyam 11th ed. · Robinson 3rd ed. | Cấu trúc phân tích (không phải chuẩn kế toán) · vốn chủ ≤ 0 ⇒ **không áp dụng** |
+| `#234` `#233` `#141` | `ROIC_DAMODARAN_2007` | ROIC = EBIT×(1−t)/IC · EVA = NOPAT − WACC×IC | A. Damodaran (2007), NYU Stern | IC **cuối kỳ** (Damodaran dùng đầu kỳ) · WACC là **tham số cấu hình** |
+| `#257` | `ALTMAN_Z_DOUBLE_PRIME_1995` | Z = 3.25 + 6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4 | Altman & Hartzell (1995) · Altman & Hotchkiss (2019) · Altman (2017) | Ước lượng cho **thị trường mới nổi/phi sản xuất** · vùng xám **không** phải xác suất phá sản — xem **DOMAIN_GAP-TSX-10** |
+
+### 12.5 Kiểm chứng bằng số thật (Alphabet FY2024)
+
+| Chỉ tiêu | Số từ 10-K | Kết quả tính | Khớp |
+|-----------|-------------|--------------|------|
+| Doanh thu (`DT`) | 350.018.000.000 | — | — |
+| LN sau thuế (`LNST`) | 100.118.000.000 | — | — |
+| Tổng tài sản (`TS`) | 450.256.000.000 | — | — |
+| Vốn chủ (`VCSH`) | 325.084.000.000 | — | — |
+| Biên LN ròng (#30.1) | 100.118 / 350.018 | 0.28604 (28.60%) | ✓ |
+| Vòng quay TS (#30.2) | 350.018 / 450.256 | 0.77738 (lần) | ✓ |
+| Đòn bẩy (#30.3) | 450.256 / 325.084 | 1.38505 (lần) | ✓ |
+| ROE (#30) | 100.118 / 325.084 | 0.30798 (30.80%) | ✓ |
+| NOPAT (EBIT × (1−t)) | EBIT 112.390.000.000 · t = THUE/PBT = 0.16440 | 93.913.633.685 | ✓ |
+| IC (VCSH + nợ có trả lãi − tiền) | 325.084 + 10.883 + 0.999 − 23.466 | 313.500.000.000 | ✓ |
+| ROIC (#234) | 93.914 / 313.500 | 29.9565% | ✓ |
+| Spread (#233) | 29.9565% − 11.15% | 18.8065% | ✓ |
+| EVA (#141) | 93.914 − 0.1115 × 313.500 | 58.958.383.685 | ✓ |
+| Z″ (#257) | X1 0.16566 · X2 0.54432 · X3 0.24961 · X4 2.59710 | Z = 10.5156 → **An toàn** | ✓ |
+
+> Bộ test: `uk.core/tests/test_insight_real_data.py` (24 test) — gồm kiểm chứng **API E2E**
+> (`POST /bctc/import` với khối `source` → `dataStatus = real`, `stubApp = false`).
+
+### 12.6 Kết quả verify của đợt này
+
+| Hạng mục | Lệnh | Kết quả |
+|----------|------|---------|
+| Backend test | `pytest tests/test_insight_real_data.py tests/test_insight_parity.py tests/test_formula_insight_eva_w25.py -q` | PASS — **28 test** |
+| Type check | `npm run type-check` (`vue-tsc --noEmit`) | PASS — 0 error |
+| Unit test (TSX) | `npx vitest run src/views/tsx src/services/tsxApi.test.ts` | PASS — **9 file / 163 test** |
+| Unit test (toàn prototype) | `npx vitest run --reporter=basic` | PASS — **59 file / 1026 test** |
+| Build | `npm run build` | PASS — built in ~4.8s |
+| SPEC validator | `validate_spec_structure.py` (8 SPEC TSX) | PASS — 8/8 `OVERALL: PASS` |
+| i18n parity | so `i18n.vi` ↔ `i18n/{vi,en}.json` ↔ `SPEC.md §13` | PASS — 002a: 67 key, 0 thiếu / 0 thừa; 75 màn: 0 mismatch |
+| SPEC §13 ↔ bundle | `check-spec13.cjs` | PASS — 8/8 |
+| HTML mock ↔ i18n + tag balance | `check-tsx-html-i18n.mjs` · `check-html.mjs` | PASS — 8/8 |
+
+> ⚠ **Giới hạn trung thực:** nguồn thật đã chứng minh cho **luồng TSX-002a**. 7 màn còn lại vẫn
+> đọc chuỗi chỉ tiêu từ **cùng** contract `insight/*` (nên tự động hưởng `metrics[]` · `provenance` ·
+> `dataStatus`), nhưng **chưa** có màn nào tự nạp nguồn ngoài trên UI — việc đó thuộc
+> **DOMAIN_GAP-TSX-11** (xem §8, đề xuất bổ sung).
+
+---
+
+## §13. Metric Detail Workspace — màn *Chi tiết chỉ tiêu* dùng chung 8 màn TSX (2026-10-20)
+
+### 13.1 Vấn đề gốc & quyết định
+
+Cả 8 màn TSX đều nhìn vào **cùng một** chỉ tiêu nhưng mỗi màn chỉ thấy một phần:
+
+| Màn | Thấy gì | Không thấy gì |
+|-----|---------|---------------|
+| TSX-001a | giá trị KPI + bảng theo kỳ | đầu vào · công thức · nguồn · lịch sử |
+| TSX-002a | ma trận chỉ tiêu × kỳ | lịch sử · kiểm chứng · dòng số liệu gốc |
+| TSX-002b | Δ% kỳ so kỳ | giá trị tuyệt đối · công thức |
+| TSX-003a | so sánh 2 kỳ | chuỗi lịch sử · nguồn |
+
+⇒ Nếu mỗi màn tự dựng, cùng một con số sẽ **hiện khác nhau** giữa các màn (một màn gọi
+`/dupont`, màn khác gọi `/roic`, màn thứ ba tự tính lại Δ%).
+
+**Quyết định:** **một** endpoint · **một** hợp đồng · **một** component dùng chung.
+
+| Hạng mục | Giá trị |
+|----------|---------|
+| Endpoint (UI → backend) | `POST /api/v1/insight/metric-detail` — body `{orgTaxId, metricCode, periodId}` |
+| Endpoint (registry) | `GET /api/v1/insight/metrics` — danh sách chỉ tiêu hỗ trợ workspace |
+| Hợp đồng | `func.dom.insight.metric_detail.MetricDetail.as_dict()` → `MetricDetailDto` (TS) |
+| Domain thuần | `func.dom.insight.metric_detail` · `func.dom.insight.period_compare` · `func.dom.insight.metric_definitions` |
+| Component (FE) | `src/components/tsx/MetricDetailWorkspace.vue` (+ `tsxMetricDetail.style.css`) |
+| State (FE) | `src/views/tsx/tsxMetricDetailState.ts` — **singleton** cho cả nhóm TSX |
+| Logic + i18n (FE) | `src/views/tsx/tsxMetricDetail.ts` — namespace `TSXMD_` (99 key) |
+| Bundle i18n chung | `.claude/screens/TSX/_shared/i18n/{vi,en}.json` (`screenId = TSX_SHARED`) |
+
+### 13.2 Cấu trúc payload `metric-detail`
+
+```
+metric          {code, label, pack, field, unit, scale, displayUnit, modelId, description}
+periodId        kỳ đang xem
+value           {value, status, reason, unit, scale, method}
+displayValue    value × scale (null khi không tính được)
+dataStatus      real | fixture | partial | empty
+provenanceStatus verified | partial | none
+certStatus      trạng thái chứng thực của kỳ
+source          {sourceId, sourceLabel, filedAt, accessionNumbers, accountingStandard, currency, …}
+history[]       chuỗi kỳ (value, status, reason, unit, scale, dataStatus, grain, …)
+comparisons[]   {PREVIOUS, YOY} — value, delta, deltaPct, status, reason
+inputs[]        dòng đầu vào (code, label, role, unit, value, sourceTag, accession, derived)
+steps[]         bước tính (expression, value, unit, scale) — giá trị do Domain tính sẵn
+sourceFacts[]   dòng số liệu GỐC (tag, unit, value, accession, filed, filingUrl, derived)
+matrix          {columns[], rows[], cells[]} — chỉ tiêu × kỳ
+dependencies    {dependsOn[], dependents[]}
+consistency[]   {checkId, label, status: PASS|FAIL|SKIPPED, expected, actual}
+model           {modelId, label, formula, source, scope, limitations}
+warnings[]      cảnh báo (VD: kỳ không giữ dòng số liệu gốc)
+```
+
+Mã lỗi ổn định (HTTP 404, body `{code, message}`): `METRIC_NOT_SUPPORTED` · `NO_DATA` · `PERIOD_NOT_FOUND`.
+
+### 13.3 Quy tắc bất di bất dịch (đã kiểm chứng bằng test)
+
+| # | Quy tắc | Thực thi ở đâu |
+|---|---------|----------------|
+| 1 | **Thiếu dữ liệu ≠ 0** — mọi ô mang `status` + `reason` (mã ổn định) | `metric_detail.py` + `metric_result.py` |
+| 2 | **Không bịa dữ liệu nguồn** — `sourceFacts` rỗng ⇒ `provenanceStatus = none` + cảnh báo | `_detailWarnings` + `provenance_status` |
+| 3 | **`dataStatus = real`** chỉ khi có bằng chứng filing (`accessionNumbers` / `accession` / `facts[].accession`) | `func.dom.insight.period.has_filing_evidence` |
+| 4 | **So sánh chỉ trong cùng grain** (`Y`/`Q`/`M`) — khác grain ⇒ `NOT_COMPARABLE` | `func.dom.insight.period_compare.same_grain` |
+| 5 | **`deltaPct = (v_t − v_{t−1}) / |v_{t−1}| × 100`** — mẫu số 0 / thiếu ⇒ `null` | `period_compare.delta_pct` |
+| 6 | **Công thức không tính lại ở UI** — `steps`/`consistency` do Domain tính sẵn | `build_steps` · `build_consistency` |
+| 7 | **Đồ thị phụ thuộc là DAG** — `#30 → #30.1/#30.2/#30.3` · `#233 → #234` · `#141 → #234` | `metric_definitions.has_dependency_cycle` |
+| 8 | **Scale do Domain quyết định** — `ratio`+`scale=100` ⇒ `%`; `ratio`+`scale=1` ⇒ `×`; `percent` ⇒ `%` | `func.dom.insight.metric_definitions` |
+
+> ⚠ Quy tắc 8 là điểm dễ sai nhất: `dupont.roe` là **phân số** (hiển thị 30.80%) còn
+> `dupont.assetTurnover` là **hệ số lần** (0.78×) — cùng `unit = ratio` nhưng `scale` khác nhau.
+
+### 13.4 Tích hợp 8 màn — entry point & chế độ
+
+Quy tắc: màn **có** danh tính chỉ tiêu trong ngữ cảnh (dòng / ô / KPI) ⇒ mở thẳng chỉ tiêu
+(`metric`); màn **không** hiển thị giá trị chỉ tiêu nào ⇒ mở ở chế độ **chọn chỉ tiêu** (`picker`).
+
+| Màn | Entry point | Chế độ |
+|-----|-------------|--------|
+| TSX-001a | nút *Chi tiết chỉ tiêu* trên từng KPI + bấm mã chỉ tiêu trong bảng | `metric` |
+| TSX-001b | nút *Chi tiết chỉ tiêu* ở Z-CMD (màn quy đổi tiền tệ — không có giá trị chỉ tiêu) | `picker` |
+| TSX-001c | nút *Chi tiết chỉ tiêu* ở Z-CMD (màn xuất dữ liệu — không có giá trị chỉ tiêu) | `picker` |
+| TSX-002a | bấm **ô ma trận** (chỉ tiêu × kỳ) | `metric` |
+| TSX-002b | bấm mã chỉ tiêu trong bảng biến động / tên chỉ tiêu trong bảng nổi bật | `metric` |
+| TSX-003a | bấm mã chỉ tiêu trong bảng so sánh (mở tại kỳ gốc) | `metric` |
+| TSX-101a | bấm mã chỉ tiêu trong catalog (**chỉ** chỉ tiêu có trong registry workspace) | `metric` |
+| TSX-102a | nút *Chi tiết chỉ tiêu* ở Z-CMD (màn định nghĩa spine kỳ) | `picker` |
+
+> ⚠ TSX-101a: catalog chỉ tiêu **rộng hơn** registry workspace (`#1` · `#88` · `#530` chưa có
+> workspace) ⇒ nút chỉ hiện cho mã có thật trong `GET /insight/metrics` (nạp qua
+> `detailCodes`), tránh mở ra lỗi `METRIC_NOT_SUPPORTED`.
+
+### 13.5 Frontend — cấu trúc & ràng buộc
+
+- **Component chỉ hiển thị** — không gọi API, không tính toán. Mọi I/O nằm trong
+  `useMetricDetailWorkspace()` (`src/views/tsx/tsxMetricDetail.ts`).
+- **State là singleton** cho cả nhóm TSX (`tsxMetricDetailState.ts`) ⇒ cùng một chỉ tiêu
+  mở ở màn nào cũng thấy **cùng** trạng thái, **cùng** số liệu.
+- **Overlay** dùng `position: fixed` (không Teleport, không `ModalHost`) — `ModalHost.vue` giới
+  hạn 560px, không đủ cho bảng đầu vào + ma trận.
+- **i18n**: namespace `TSXMD_` nằm ở **bundle chung** `_shared/i18n/{vi,en}.json`
+  (`screenId = TSX_SHARED`) — **không** đưa `TSXMD_` vào §13 của từng màn (quy tắc §13 canonical).
+  Mỗi màn chỉ thêm 2 khoá riêng (`TSXxxx_DETAIL_OPEN` · `TSXxxx_DETAIL_HINT`).
+- **8 tab**: Tổng quan · Lịch sử · Biểu đồ · Bảng đầu vào · Ma trận · Công thức · Dữ liệu nguồn · Provenance.
+
+### 13.6 Kết quả verify của đợt này
+
+| Hạng mục | Lệnh | Kết quả |
+|----------|------|---------|
+| Backend test | `pytest uk.core/tests/test_insight_real_data.py uk.core/tests/test_insight_metric_detail.py -q` | PASS — **57 test** (24 + 33) |
+| Type check + build | `npm run build` (`vue-tsc --noEmit` + `vite build`) | PASS — 0 error, built in ~4.3s |
+| Unit test (component) | `npx vitest run src/components/tsx/MetricDetailWorkspace.test.ts` | PASS — **24 test** (8 tab + chart + lịch sử bấm được + ô ma trận + sort/lọc dữ liệu nguồn) |
+| Unit test (toàn prototype) | `npx vitest run` | PASS — **61 file / 1055 test** |
+| i18n generator | `node scripts/gen-tsx-i18n.mjs` | PASS — 8 bundle màn + **1 bundle chung (99 key `TSXMD_`)** |
+| SPEC §13 ↔ bundle | `node scripts/sync-tsx-spec13.cjs --check` | PASS — 8/8 màn khớp (54/34/39/69/23/29/36/33) |
+| SPEC structure | `python .claude/skills/uk-design/scripts/validate_spec_structure.py <SPEC.md>` | PASS — 8/8 SPEC |
+| HTML mock ↔ i18n + thẻ | `node scripts/check-tsx-html-i18n.cjs` | PASS — 8/8 mock (i18n hợp lệ, thẻ cân bằng) |
+| Tài liệu 8 màn | `node scripts/patch-tsx-workspace-docs.cjs` | PASS — SPEC + domain/design.md + entity/design.md của 7 màn còn lại (002a làm thủ công) |
+| Tài liệu 8 màn (chạy lại) | `node scripts/patch-tsx-workspace-docs.cjs --check` | PASS — 24/24 file SKIP ⇒ idempotent, không ghi trùng |
+
+### 13.7 Bảng trạng thái theo năng lực (VERIFIED · PARTIAL · BLOCKED)
+
+| # | Năng lực | Trạng thái | Bằng chứng | Còn thiếu |
+|---|----------|-----------|-----------|----------|
+| 1 | **Vertical slice dữ liệu thật** (SEC → domain → app → API → UI) | **VERIFIED** | `test_insight_real_data.py` (24 test) + `test_insight_metric_detail.py` (33 test) = **57 PASS** | — |
+| 2 | **Hợp đồng `metric-detail` dùng chung** cho 8 màn | **VERIFIED** | 1 endpoint + 1 registry; `MetricDetailDto` khớp `MetricDetail.as_dict()`; SPEC §10 của 8/8 màn | — |
+| 3 | **Workspace 8 tab** (Tổng quan · Lịch sử · **Biểu đồ** · Đầu vào · Ma trận · Công thức · Nguồn · Provenance) | **VERIFIED** | 24 test component; mock 002a có đủ 8 tab; i18n `TSXMD_` 99 key vi≡en | — |
+| 4 | **Thiếu dữ liệu ≠ 0** + mã lý do ổn định | **VERIFIED** | BR-TSX-048 + `period_compare.delta_pct` (`null` khi mẫu số 0) | — |
+| 5 | **Không bịa dữ liệu nguồn** (`provenanceStatus = none` khi `sourceFacts` rỗng) | **VERIFIED** | BR-TSX-047 + test `sourceFacts == []` ⇒ `provenanceStatus = none` + warning | — |
+| 6 | **`dataStatus = real` chỉ khi có bằng chứng filing** | **VERIFIED** | `has_filing_evidence` (accession) — test E2E import BCTC | — |
+| 7 | **Registry chỉ tiêu** (`GET /insight/metrics`) | **VERIFIED** | 3 test registry; 8 mã khớp SSOT domain | — |
+| 8 | **Tài liệu 8 màn đồng bộ workspace** (SPEC §4.4–4.7 · §6 · §7 · §10 · §14 + domain + entity) | **VERIFIED** | `patch-tsx-workspace-docs.cjs --check` ⇒ 24/24 SKIP; validator 8/8 PASS | — |
+| 9 | **Nạp nguồn ngoài từ UI** (import BCTC trên màn TSX) | **PARTIAL** | Đọc `GET /insight/sources` + `POST /insight/bctc/import` **chỉ** trong test backend | Màn nạp dữ liệu thuộc tầng DATA (DOMAIN_GAP-TSX-11) |
+| 10 | **Mở workspace từ dữ liệu thật trên màn khác TSX-002a** | **PARTIAL** | 7 màn còn lại đọc cùng contract `insight/*` (tự hưởng `metrics[]` · `provenance` · `dataStatus`) | Chưa màn nào tự nạp nguồn ngoài trên UI (GAP-11) |
+| 11 | **Backend đóng DOMAIN_GAP-TSX-01/02/03/04** | **BLOCKED** | Xử lý tạm thời client-side đã ghi ở §8 | Cần quyết định ở tầng backend (saved view · tách `sys/period` · bảng tỷ giá · handler export) |
+| 12 | **Cập nhật catalog `#257` (Altman Z″ vs EM Score)** | **PARTIAL** | Màn 002a hiện nhãn "Altman Z″" + `modelId = ALTMAN_Z_DOUBLE_PRIME_1995` | Catalog backend chưa sửa ⇒ mã `#257` vẫn lệch (GAP-10) |
+
+> ⚠ `validate-specs.cjs` (STEP-3 v3) **không** áp dụng cho nhóm TSX: nó đòi khoá i18n dạng
+> `{PREFIX}_{N}` + `§4.5/§4.6` — quy ước của CAS002_19. Validator chuẩn của dự án cho SPEC
+> 14 section là `.claude/skills/uk-design/scripts/validate_spec_structure.py` (PASS 8/8).

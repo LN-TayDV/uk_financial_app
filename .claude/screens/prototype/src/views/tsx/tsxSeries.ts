@@ -5,17 +5,38 @@
  *   `POST /api/v1/insight/dupont` · `POST /api/v1/insight/roic` · `POST /api/v1/insight/zscore`
  *
  * ⚠ **Thang đo không thống nhất giữa các pack** — đây là điểm bẫy thật của nhóm TSX:
- *   - `dupont.roe`         → **phân số** (0.0929)      [công thức #30 trả thẳng tích]
- *   - `dupont.profitMargin`→ **phân số** (0.1114)
- *   - `dupont.assetTurnover` / `equityMultiplier` → **hệ số lần**
- *   - `roic.roicPct` / `spreadPct` → **phần trăm** (backend đã nhân 100)
- *   - `zscore.z`           → số thập phân
+ *   - `dupont.roe`         → **phân số** (0.0929)      [`scale` = 100 khi hiển thị]
+ *   - `dupont.profitMargin`→ **phân số** (0.1114)      [`scale` = 100 khi hiển thị]
+ *   - `dupont.assetTurnover` / `equityMultiplier` → **hệ số lần** [`scale` = 1]
+ *   - `roic.roicPct` / `spreadPct` / `waccPct` → **phần trăm** (8.0) [`scale` = 1]
+ *   - `zscore.z`           → số thập phân (điểm)       [`scale` = 1]
  *   → Mỗi dòng mang `scale` riêng; UI **phải** nhân `scale` trước khi hiển thị.
+ *
+ * ⚠ **Thiếu dữ liệu ≠ 0**: mỗi ô mang `status` + `reason` (mã ổn định) từ
+ *   `metrics[...]` của backend — UI hiển thị `—` + lý do, **không** hiển thị `0`.
  */
 
-import type {DupontPoint, RoicPoint, ZScorePoint} from '@/services/tsxFixtures'
+import type {
+    DupontPoint,
+    RoicPoint,
+    TsxDataStatus,
+    TsxMetricDetail,
+    TsxModelProvenance,
+    ZScorePoint,
+} from '@/services/tsxFixtures'
 
 export type TsxUnit = '%' | 'x' | 'money' | 'score'
+
+/** Một ô của ma trận — kèm trạng thái và lý do khi không có giá trị. */
+export interface TsxMetricCell {
+    value: number | null
+    /** 'OK' | 'NOT_APPLICABLE' | 'MISSING_INPUT' | 'ZERO_DENOMINATOR' — null nếu backend không gửi. */
+    status: string | null
+    /** Mã lý do ổn định (UI dịch theo mã). */
+    reason: string | null
+    /** Trạng thái dữ liệu của kỳ: real · fixture · partial · empty. */
+    dataStatus: TsxDataStatus | null
+}
 
 export interface TsxMetricRow {
     /** Mã chỉ tiêu theo catalog formula (#30 · #234 · …). */
@@ -27,12 +48,18 @@ export interface TsxMetricRow {
     scale: number
     /** Giá trị theo `periodIds` — `null` = kỳ thiếu pack. */
     values: (number | null)[]
+    /** Ô đầy đủ (giá trị + trạng thái + lý do + trạng thái dữ liệu). */
+    cells: TsxMetricCell[]
     /** Giá trị cuối cùng có dữ liệu. */
     latest: number | null
     /** Δ% so kỳ trước — `null` khi mẫu số = 0 hoặc kỳ trước thiếu. */
     deltaPct: number | null
     /** Mã công thức để mở thẻ Explain (T4) — rỗng nếu chưa có thẻ. */
     explainCode: string
+    /** Pack chứa dòng này (dùng để tra provenance). */
+    pack: TsxRowSource
+    /** Provenance của mô hình (công thức · nguồn · phạm vi · giới hạn). */
+    provenance: TsxModelProvenance | null
 }
 
 export type TsxRowSource = 'dupont' | 'roic' | 'zscore'
@@ -67,22 +94,50 @@ export interface BuildSeriesInput {
     labels: Record<string, string>
 }
 
-function toMap(rows: {periodId: string}[], field: string): Map<string, number | null> {
-    const map = new Map<string, number | null>()
+type TsxSourcePoint = {
+    periodId: string
+    missing?: boolean
+    dataStatus?: TsxDataStatus
+    metrics?: Record<string, TsxMetricDetail>
+    provenance?: TsxModelProvenance
+}
+
+function toMap(rows: TsxSourcePoint[], field: string): Map<string, TsxMetricCell> {
+    const map = new Map<string, TsxMetricCell>()
     for (const row of rows) {
-        const raw = (row as unknown as Record<string, unknown>)[field]
-        map.set(row.periodId, typeof raw === 'number' ? raw : null)
+        const flat = (row as unknown as Record<string, unknown>)[field]
+        const value = typeof flat === 'number' ? flat : null
+        const detail = row.metrics?.[field]
+        map.set(row.periodId, {
+            value,
+            // Không có `metrics` (backend cũ) → suy ra từ giá trị phẳng.
+            status: detail?.status ?? (value === null ? 'MISSING_INPUT' : 'OK'),
+            reason: detail?.reason ?? (value === null ? 'PACK_INCOMPLETE' : null),
+            dataStatus: row.dataStatus ?? null,
+        })
     }
     return map
+}
+
+/** Provenance của pack — lấy từ kỳ đầu tiên có provenance. */
+function provenanceOf(rows: TsxSourcePoint[]): TsxModelProvenance | null {
+    for (const row of rows) {
+        if (row.provenance) return row.provenance
+    }
+    return null
 }
 
 /** Dựng ma trận chỉ tiêu × kỳ. */
 export function buildTsxMetricRows(input: BuildSeriesInput): TsxMetricRow[] {
     return TSX_ROW_DEFS.map(def => {
-        const sourceRows: {periodId: string}[] =
+        const sourceRows: TsxSourcePoint[] =
             def.source === 'dupont' ? input.dupont : def.source === 'roic' ? input.roic : input.zscore
         const map = toMap(sourceRows, def.field)
-        const values = input.periodIds.map(id => map.get(id) ?? null)
+        const cells = input.periodIds.map(id => {
+            const cell = map.get(id)
+            return cell ?? {value: null, status: null, reason: null, dataStatus: null}
+        })
+        const values = cells.map(c => c.value)
 
         let latest: number | null = null
         for (let i = values.length - 1; i >= 0; i--) {
@@ -107,9 +162,12 @@ export function buildTsxMetricRows(input: BuildSeriesInput): TsxMetricRow[] {
             unit: def.unit,
             scale: def.scale,
             values,
+            cells,
             latest,
             deltaPct,
             explainCode: def.explainCode,
+            pack: def.source,
+            provenance: provenanceOf(sourceRows),
         }
     })
 }
@@ -133,8 +191,63 @@ export function cagrPct(start: number | null, end: number | null, periods: numbe
 export function yoyPeriodId(periodId: string): string | null {
     const quarter = /^(\d{4})-Q([1-4])$/.exec(periodId)
     if (quarter) return `${Number(quarter[1]) - 1}-Q${quarter[2]}`
-    const month = /^(\d{4})-(\d{2})$/.exec(periodId)
+    const month = /^(\d{4})-M?(\d{2})$/.exec(periodId)
     if (month) return `${Number(month[1]) - 1}-${month[2]}`
+    const fiscal = /^(\d{4})-FY$/.exec(periodId)
+    if (fiscal) return `${Number(fiscal[1]) - 1}-FY`
+    const year = /^(\d{4})$/.exec(periodId)
+    if (year) return String(Number(year[1]) - 1)
+    return null
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// Grain kỳ — nền tảng cho mọi phép so sánh
+// ═══════════════════════════════════════════════════════════════════════
+
+/**
+ * Grain của 1 kỳ: `Y` (năm) · `Q` (quý) · `M` (tháng) · `UNKNOWN`.
+ *
+ * ⚠ So sánh chỉ hợp lệ **trong cùng grain** (BR-TSX-044): `2024-FY` (năm tài chính)
+ *   không phải cùng grain với `2024-Q3` hay `2024-06`.
+ *   Backend cũng áp dụng đúng quy tắc này (`func.dom.insight.period_compare`).
+ */
+export type TsxPeriodGrain = 'Y' | 'Q' | 'M' | 'UNKNOWN'
+
+export function periodGrainOf(periodId: string): TsxPeriodGrain {
+    if (/^\d{4}(-FY)?$/.test(periodId)) return 'Y'
+    if (/^\d{4}-Q[1-4]$/.test(periodId)) return 'Q'
+    if (/^\d{4}-M?\d{2}$/.test(periodId)) return 'M'
+    return 'UNKNOWN'
+}
+
+/** Hai kỳ có cùng grain không — điều kiện bắt buộc để so sánh. */
+export function sameGrain(a: string, b: string): boolean {
+    const ga = periodGrainOf(a)
+    return ga !== 'UNKNOWN' && ga === periodGrainOf(b)
+}
+
+/**
+ * Kỳ liền kề **trước** cùng grain.
+ *
+ * - `2024-FY` → `2023-FY` · `2024-Q3` → `2024-Q2` · `2024-Q1` → `2023-Q4`
+ * - `2024-06` → `2024-05` · `2024-01` → `2023-12`
+ */
+export function previousPeriodId(periodId: string): string | null {
+    const fiscal = /^(\d{4})-FY$/.exec(periodId)
+    if (fiscal) return `${Number(fiscal[1]) - 1}-FY`
+    const quarter = /^(\d{4})-Q([1-4])$/.exec(periodId)
+    if (quarter) {
+        const year = Number(quarter[1])
+        const q = Number(quarter[2])
+        return q === 1 ? `${year - 1}-Q4` : `${year}-Q${q - 1}`
+    }
+    const month = /^(\d{4})-(M?)(\d{2})$/.exec(periodId)
+    if (month) {
+        const year = Number(month[1])
+        const prefix = month[2]
+        const m = Number(month[3])
+        return m === 1 ? `${year - 1}-${prefix}12` : `${year}-${prefix}${String(m - 1).padStart(2, '0')}`
+    }
     const year = /^(\d{4})$/.exec(periodId)
     if (year) return String(Number(year[1]) - 1)
     return null

@@ -20,6 +20,25 @@
     color: var(--tsx-text-light);
 }
 
+/* Ô ma trận bấm được → mở Metric Detail Workspace cho (chỉ tiêu · kỳ) */
+.tsx002-cell__open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: inherit;
+    text-align: inherit;
+    cursor: pointer;
+}
+
+.tsx002-cell__open:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 .tsx002-code {
     font-family: 'Noto Sans Mono', monospace;
     font-size: 11px;
@@ -63,3 +82,68 @@
 .tsx002-legend__swatch.is-level-1 { background: #dbeafe; }
 .tsx002-legend__swatch.is-level-2 { background: #93c5fd; }
 .tsx002-legend__swatch.is-level-3 { background: #3b82f6; }
+
+/* ── Trạng thái dữ liệu ───────────────────────────────────────────── */
+.tsx002-status .tsx-shared-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tsx002-data-badge {
+    margin-top: 4px;
+}
+
+/* ── Nhãn mô hình cạnh tên dòng ───────────────────────────────────── */
+.tsx002-model {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--tsx-text-light);
+    margin-top: 2px;
+}
+
+/* ── Panel provenance ─────────────────────────────────────────────── */
+.tsx002-prov-card {
+    border: 1px solid var(--tsx-border);
+    border-radius: var(--tsx-radius);
+    padding: 12px 14px;
+    background: var(--tsx-bg);
+}
+
+.tsx002-prov-formula {
+    font-family: 'Noto Sans Mono', monospace;
+    font-size: 11px;
+    text-align: right;
+    max-width: 60%;
+    overflow-wrap: anywhere;
+}
+
+.tsx002-prov-text {
+    font-weight: 400 !important;
+    text-align: right;
+    max-width: 72%;
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+}
+
+/* ── Danh sách nguồn theo kỳ ──────────────────────────────────────── */
+.tsx002-source-row {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 12px;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--tsx-border);
+}
+
+.tsx002-source-row .tsx002-period {
+    display: inline-block;
+    min-width: 72px;
+    font-weight: 600;
+}
+
+.tsx002-source-text {
+    color: var(--tsx-text-light);
+}

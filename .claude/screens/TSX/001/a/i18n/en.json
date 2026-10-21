@@ -13,6 +13,8 @@
     "TSX001A_CHART_ROE": "ROE (%)",
     "TSX001A_CHART_ROIC": "ROIC (%)",
     "TSX001A_CHART_WACC": "WACC (%)",
+    "TSX001A_DETAIL_HINT": "Open the detail workspace (value · history · inputs · formula · source) of this metric.",
+    "TSX001A_DETAIL_OPEN": "Metric detail",
     "TSX001A_EMPTY": "No period data in the selected range",
     "TSX001A_EMPTY_HINT": "Pick another range or turn off \"Certified periods only\".",
     "TSX001A_ERROR": "Could not load the metric series",

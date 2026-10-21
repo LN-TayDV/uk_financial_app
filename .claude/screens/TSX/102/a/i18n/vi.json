@@ -6,6 +6,8 @@
     "TSX102_COL_CERT": "Chứng thực",
     "TSX102_COL_PERIOD": "Kỳ",
     "TSX102_COL_READINESS": "Mức sẵn sàng",
+    "TSX102_DETAIL_HINT": "Màn định nghĩa spine kỳ không hiển thị giá trị chỉ tiêu — chọn một chỉ tiêu để mở workspace chi tiết.",
+    "TSX102_DETAIL_OPEN": "Chi tiết chỉ tiêu",
     "TSX102_ERROR": "Không tải được period spine",
     "TSX102_ERROR_GRAIN": "Đơn vị thời gian gốc không hợp lệ.",
     "TSX102_ERROR_SAVE": "Không lưu được period spine.",

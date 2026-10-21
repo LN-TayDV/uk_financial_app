@@ -79,7 +79,12 @@
                                 <tbody>
                                     <tr v-for="row in varianceRows" :key="row.code">
                                         <th scope="row">
-                                            <span class="tsx002b-code">{{ row.code }}</span>
+                                            <button
+                                                class="tsx002b-code tsx002b-code--link"
+                                                type="button"
+                                                :title="t('TSX002B_DETAIL_HINT')"
+                                                @click="openMetricDetailFor(row.code)"
+                                            >{{ row.code }}</button>
                                             <span class="tsx002b-label">{{ row.label }}</span>
                                         </th>
                                         <td
@@ -121,7 +126,14 @@
                                 <tbody>
                                     <tr v-for="(item, index) in highlights" :key="`${item.code}-${item.periodId}`">
                                         <th scope="row">{{ index + 1 }}</th>
-                                        <td>{{ item.label }}</td>
+                                        <td>
+                                            <button
+                                                class="tsx002b-link"
+                                                type="button"
+                                                :title="t('TSX002B_DETAIL_HINT')"
+                                                @click="openMetricDetailFor(item.code, item.periodId)"
+                                            >{{ item.label }}</button>
+                                        </td>
                                         <td>{{ item.periodId }}</td>
                                         <td :class="deltaClass(item.deltaPct)">{{ fmtDelta(item.deltaPct) }}</td>
                                     </tr>
@@ -140,6 +152,21 @@
                     {{ t('TSX002B_BACK') }}
                 </button>
             </footer>
+
+            <!-- Metric Detail Workspace — dùng chung 8 màn TSX -->
+            <MetricDetailWorkspace
+                :open="detailOpen"
+                :detail="detailData"
+                :definitions="detailDefinitions"
+                :loading="detailState === 'LOADING'"
+                :error="detailError"
+                :active-tab="detailTab"
+                @update:active-tab="onDetailTabChange"
+                @close="closeMetricDetail"
+                @pick="pickMetric"
+                @change-period="changeDetailPeriod"
+                @open-metric="openMetricAt"
+            />
         </div>
     </screen-template>
 </template>
@@ -148,6 +175,20 @@
 import {onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import MetricDetailWorkspace from '@/components/tsx/MetricDetailWorkspace.vue'
+import type {TsxDetailTab} from '@/views/tsx/tsxMetricDetail'
+import {
+    changeDetailPeriod,
+    closeMetricDetail,
+    detailData,
+    detailDefinitions,
+    detailError,
+    detailOpen,
+    detailState,
+    detailTab,
+    openMetricAt,
+    pickMetric,
+} from '@/views/tsx/tsxMetricDetailState'
 import {
     availablePeriods,
     deltaClass,
@@ -161,6 +202,7 @@ import {
     isMock,
     loadData,
     onRetry,
+    openMetricDetailFor,
     orderedPeriodIds,
     t,
     toPeriod,
@@ -168,6 +210,10 @@ import {
 } from './tsx002b.vm'
 
 const router = useRouter()
+
+function onDetailTabChange(tab: TsxDetailTab) {
+    detailTab.value = tab
+}
 
 function onFromChange(event: Event) {
     fromPeriod.value = (event.target as HTMLSelectElement).value

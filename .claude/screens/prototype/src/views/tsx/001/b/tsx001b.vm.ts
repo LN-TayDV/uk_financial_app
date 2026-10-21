@@ -20,6 +20,7 @@ import {currentLang} from '@/composables/useLanguage'
 import {computed, ref} from 'vue'
 import {getFxPolicy, isTsxApiMock} from '@/services/tsxApi'
 import type {FxPolicy} from '@/services/tsxFixtures'
+import {openMetricPicker as openMetricPickerState} from '@/views/tsx/tsxMetricDetailState'
 
 // ============ Types ============
 
@@ -74,6 +75,8 @@ export const i18n = {
         TSX001B_ERROR_DATE_FORMAT: 'Ngày áp dụng phải có dạng YYYY-MM-DD.',
         TSX001B_NO_VALUE: '—',
         TSX001B_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
+        TSX001B_DETAIL_OPEN: 'Chi tiết chỉ tiêu',
+        TSX001B_DETAIL_HINT: 'Màn này không hiển thị giá trị chỉ tiêu — chọn một chỉ tiêu để mở workspace chi tiết.',
     },
     en: {
         TSX001B_TITLE: 'Multi-currency conversion',
@@ -108,6 +111,8 @@ export const i18n = {
         TSX001B_ERROR_DATE_FORMAT: 'The effective date must use the YYYY-MM-DD format.',
         TSX001B_NO_VALUE: '—',
         TSX001B_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
+        TSX001B_DETAIL_OPEN: 'Metric detail',
+        TSX001B_DETAIL_HINT: 'This screen shows no metric value — pick a metric to open the detail workspace.',
     },
 } as const
 
@@ -251,4 +256,16 @@ export function onFieldChange(): void {
 
 export async function onRetry(): Promise<void> {
     await loadData()
+}
+
+// ============ Metric Detail Workspace (dùng chung 8 màn TSX) ============
+
+/**
+ * Mở workspace ở chế độ **chọn chỉ tiêu**.
+ *
+ * ⚠ TSX-001b là màn *quy đổi tiền tệ* — không hiển thị giá trị chỉ tiêu nào, nên chỉ mở
+ *   được ở chế độ picker (chọn chỉ tiêu trước, rồi mới xem chi tiết).
+ */
+export function openMetricPicker(): Promise<void> {
+    return openMetricPickerState()
 }

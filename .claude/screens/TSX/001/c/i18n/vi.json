@@ -5,6 +5,8 @@
     "TSX001C_ACTION_DOWNLOAD": "Tải xuống (bản cục bộ)",
     "TSX001C_ACTION_HINT": "Backend chưa sinh tệp — tệp được tạo từ dữ liệu đang có trên máy này.",
     "TSX001C_BACK": "Quay lại Workspace đa kỳ",
+    "TSX001C_DETAIL_HINT": "Màn xuất dữ liệu không hiển thị giá trị chỉ tiêu — chọn một chỉ tiêu để mở workspace chi tiết.",
+    "TSX001C_DETAIL_OPEN": "Chi tiết chỉ tiêu",
     "TSX001C_DOWNLOAD_READY": "Đã tải tệp xuất (bản cục bộ).",
     "TSX001C_ERROR": "Không tải được dữ liệu nguồn",
     "TSX001C_ERROR_COLUMNS": "Chọn ít nhất một cột dữ liệu.",

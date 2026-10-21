@@ -4,6 +4,8 @@
     "TSX001B_ACTION_APPLY": "Đặt tỷ giá vào workspace",
     "TSX001B_ACTION_DISABLED": "Chưa hỗ trợ đặt tỷ giá — backend chưa có endpoint ghi tỷ giá theo ngày.",
     "TSX001B_BACK": "Quay lại Workspace đa kỳ",
+    "TSX001B_DETAIL_HINT": "Màn này không hiển thị giá trị chỉ tiêu — chọn một chỉ tiêu để mở workspace chi tiết.",
+    "TSX001B_DETAIL_OPEN": "Chi tiết chỉ tiêu",
     "TSX001B_ERROR": "Không tải được chính sách tỷ giá",
     "TSX001B_ERROR_AMOUNT_POSITIVE": "Số tiền phải lớn hơn 0.",
     "TSX001B_ERROR_AMOUNT_REQUIRED": "Nhập số tiền cần quy đổi.",

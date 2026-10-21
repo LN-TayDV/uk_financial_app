@@ -178,6 +178,9 @@ interface VarianceFormulaVO {
 | BR-TSX-028 | Δ% tính trên giá trị **native** (chưa scale) — kết quả không đổi vì `scale` là hằng số dương theo dòng | MUST     | thiết kế (mới từ reset) |
 | BR-TSX-029 | Xếp hạng "biến động nổi bật" theo **trị tuyệt đối** `|Δ%|` giảm dần, tối đa 3 bản ghi            | MUST     | thiết kế (mới từ reset) |
 | BR-TSX-018 | Không màn TSX nào được ghi trực tiếp vào BCTC hay trạng thái chứng thực                              | CRITICAL | ranh giới ownership §1 |
+| BR-TSX-046 | Mở Metric Detail Workspace phải truyền đúng `(metricCode, periodId)`; chỉ tiêu ngoài registry ⇒ lỗi `METRIC_NOT_SUPPORTED` (404) — **không** che màn đang xem | MUST | `metric_definitions` · `insight_app_service.metricDetail()` |
+| BR-TSX-047 | Workspace **không được bịa dữ liệu nguồn**: `sourceFacts` rỗng ⇒ `provenanceStatus = none` + cảnh báo; không dựng accession / filing URL giả | CRITICAL | `source_fact.py` · `period.provenance_status()` |
+| BR-TSX-048 | Giá trị thiếu trong workspace ≠ `0`: `status ≠ OK` ⇒ hiện `—` + mã lý do; `deltaPct = null` khi thiếu dữ liệu hoặc mẫu số bằng 0 | MUST | `period_compare.py` (`delta_pct`) |
 
 > BR-TSX-028 / 029 là **rule bổ sung** phát sinh từ reset màn TSX-002b
 > (sẽ được ghi vào `TSX_DOMAIN_RESET.md` §5 ở bước SoT sync).
@@ -271,7 +274,8 @@ Downstream:
 | 21 | rowDefinitionSet   | DISPLAY   | Tập 8 định nghĩa dòng dùng chung                      | `TSX_ROW_DEFS`             | ALGO-TSX002B-001 | UC-TSX-003-001 | LOADED | — | BC-5 |
 | 22 | varianceScroll     | LAYOUT    | Vùng cuộn ngang khi nhiều kỳ                            | —                          | —    | —        | LOADED | Cuộn ngang | —  |
 
-**Total: 22 screen items. Target: >= 10. Status: PASS.**
+| 23 | metricDetailWorkspace | SECTION | Metric Detail Workspace dùng chung (8 tab) — mở từ metricCode · metricLabel nổi bật | `POST /api/v1/insight/metric-detail` (`metric-detail.*`) | ALGO-TSX002B-004 | UC-TSX-003-004 | LOADED | Click → mở overlay | BC-1 · BC-5 |
+**Total: 23 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
@@ -287,6 +291,7 @@ Downstream:
 | DeltaDirection      | derived                            | `DeltaDirection`     | #10                    |
 | PeriodStatus        | `insight/periods`                   | `InsightPeriodStatusVO` | #3, #4, #19          |
 | PeriodSpine         | `sys/period`                        | `PeriodSpineVO`      | #3, #4                 |
+| MetricDetailWorkspace | `POST /api/v1/insight/metric-detail` | `MetricDetailDto` (chung 8 màn) | #23 |
 
 ---
 
@@ -320,12 +325,14 @@ Downstream:
 | ALGO-TSX002B-001 | `loadVarianceSource` | —                              | `{spine, statuses, rows}` | `GET /api/v1/sys/period` + `POST /api/v1/insight/{periods,dupont,roic,zscore}` |
 | ALGO-TSX002B-002 | `computeVariance`    | `MetricRow[]`, `periodIds`     | `VarianceMatrix`    | derived (BR-TSX-006) · `deltaPctBetween` |
 | ALGO-TSX002B-003 | `rankNotable`       | `VarianceMatrix`               | `NotableVarianceVO[]` | derived (BR-TSX-029) |
+| ALGO-TSX002B-004 | `openMetricDetailFor` | `(metricCode, periodId)` | `MetricDetailDto` | `POST /api/v1/insight/metric-detail` (contract chung 8 màn — `TSX_DOMAIN_RESET.md` §13) |
 
 | Use Case ID    | Tên                                | Màn       | Mô tả |
 |----------------|------------------------------------|-----------|-------|
 | UC-TSX-003-001 | Prepare the variance source dataset   | TSX-002b  | Nạp 5 nguồn & dựng chuỗi kỳ |
 | UC-TSX-003-002 | Compute period-over-period variance   | TSX-002b  | Tính Δ% kỳ so kỳ trước |
 | UC-TSX-003-003 | Rank the notable variances            | TSX-002b  | Xếp hạng 3 biến động lớn nhất theo trị tuyệt đối |
+| UC-TSX-003-004 | Inspect the metric detail workspace | TSX-002b | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -338,12 +345,12 @@ Downstream:
 | 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 8 concepts in §3 |
 | 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 7 VO (2 contract + 5 derived) trong §4 |
 | 5 | §5 Entity & Aggregate Root with AR identity | PASS | `VarianceMatrix` (AR read-only) + `VarianceRow` trong §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 7 rules với severity |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 10 rules với severity |
 | 7 | §7 Domain State machine defined (min 5 states) | PASS | 4 states + 2 trạng thái phụ |
 | 8 | §8 Domain Service TypeScript signatures | PASS | 2 service class, 3 methods trong §8 |
 | 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
 | 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | 22 items trong §6.1 |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 23 items trong §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
 | 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated ở mọi dòng |
 | 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated ở mọi dòng |

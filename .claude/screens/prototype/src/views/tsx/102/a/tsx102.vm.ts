@@ -27,6 +27,7 @@ import {
     updatePeriodSpine,
 } from '@/services/tsxApi'
 import type {InsightPeriodStatus, PeriodSpine} from '@/services/tsxFixtures'
+import {openMetricPicker as openMetricPickerState} from '@/views/tsx/tsxMetricDetailState'
 
 // ============ Types ============
 
@@ -80,6 +81,8 @@ export const i18n = {
         TSX102_ERROR_SPAN: 'Kỳ so sánh mặc định không hợp lệ.',
         TSX102_ERROR_SAVE: 'Không lưu được period spine.',
         TSX102_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
+        TSX102_DETAIL_OPEN: 'Chi tiết chỉ tiêu',
+        TSX102_DETAIL_HINT: 'Màn định nghĩa spine kỳ không hiển thị giá trị chỉ tiêu — chọn một chỉ tiêu để mở workspace chi tiết.',
         TSX102_NO_VALUE: '—',
     },
     en: {
@@ -113,6 +116,8 @@ export const i18n = {
         TSX102_ERROR_SPAN: 'Invalid default comparison span.',
         TSX102_ERROR_SAVE: 'Could not save the period spine.',
         TSX102_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
+        TSX102_DETAIL_OPEN: 'Metric detail',
+        TSX102_DETAIL_HINT: 'The period-spine screen shows no metric value — pick a metric to open the detail workspace.',
         TSX102_NO_VALUE: '—',
     },
 } as const
@@ -268,4 +273,16 @@ export function onCancel(): void {
 
 export async function onRetry(): Promise<void> {
     await loadData()
+}
+
+// ============ Metric Detail Workspace (dùng chung 8 màn TSX) ============
+
+/**
+ * Mở workspace ở chế độ **chọn chỉ tiêu** tại kỳ hiện tại của spine.
+ *
+ * ⚠ TSX-102a là màn *period spine & horizon* — không hiển thị giá trị chỉ tiêu nào ⇒ chỉ mở
+ *   được ở chế độ picker (chọn chỉ tiêu trước, rồi mới xem chi tiết).
+ */
+export function openMetricPicker(): Promise<void> {
+    return openMetricPickerState(spine.value?.periodId)
 }

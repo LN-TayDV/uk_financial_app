@@ -19,10 +19,12 @@ import {computed, ref} from 'vue'
 import {
     comparePeriodIds,
     getMetricCatalog,
+    getMetricDefinitions,
     getPeriodSpine,
     isTsxApiMock,
 } from '@/services/tsxApi'
 import type {MetricDef, MetricCatalog, PeriodSpine} from '@/services/tsxFixtures'
+import {openMetricDetail} from '@/views/tsx/tsxMetricDetailState'
 
 // ============ Types ============
 
@@ -80,6 +82,8 @@ export const i18n = {
         TSX101_ERROR_FORMAT: 'Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định.',
         TSX101_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
         TSX101_NO_VALUE: '—',
+        TSX101_DETAIL_OPEN: 'Chi tiết chỉ tiêu',
+        TSX101_DETAIL_HINT: 'Mở workspace chi tiết của chỉ tiêu này tại kỳ cuối của dải mặc định.',
     },
     en: {
         TSX101_TITLE: 'Favourite metrics & default range',
@@ -116,6 +120,8 @@ export const i18n = {
         TSX101_ERROR_FORMAT: 'The locally stored data was malformed — it has been reset to defaults.',
         TSX101_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
         TSX101_NO_VALUE: '—',
+        TSX101_DETAIL_OPEN: 'Metric detail',
+        TSX101_DETAIL_HINT: 'Open the detail workspace of this metric at the last period of the default range.',
     },
 } as const
 
@@ -140,6 +146,13 @@ export const fieldErrors = ref<FieldError[]>([])
 
 export const catalog = ref<MetricCatalog | null>(null)
 export const spine = ref<PeriodSpine | null>(null)
+
+/**
+ * Mã chỉ tiêu **có** workspace chi tiết (registry `GET /insight/metrics`).
+ * ⚠ Catalog chỉ tiêu rộng hơn registry workspace (VD: `#1` · `#88` · `#530` chưa có
+ *   workspace) ⇒ chỉ mở được cho chỉ tiêu thực sự có trong registry.
+ */
+export const detailCodes = ref<string[]>([])
 
 export const selectedCodes = ref<string[]>([])
 export const fromPeriod = ref('')
@@ -273,9 +286,14 @@ export async function loadData(): Promise<void> {
     saveError.value = null
 
     try {
-        const [catalogRes, spineRes] = await Promise.all([getMetricCatalog(), getPeriodSpine()])
+        const [catalogRes, spineRes, definitionsRes] = await Promise.all([
+            getMetricCatalog(),
+            getPeriodSpine(),
+            getMetricDefinitions(),
+        ])
         catalog.value = catalogRes
         spine.value = spineRes
+        detailCodes.value = definitionsRes.map(d => d.code)
 
         const available = availablePeriods.value
         const saved = readSavedView()
@@ -388,4 +406,21 @@ export async function onReset(): Promise<void> {
 
 export async function onRetry(): Promise<void> {
     await loadData()
+}
+
+// ============ Metric Detail Workspace (dùng chung 8 màn TSX) ============
+
+/** Chỉ tiêu có workspace chi tiết hay không. */
+export function hasMetricDetail(code: string): boolean {
+    return detailCodes.value.includes(code)
+}
+
+/**
+ * Mở workspace chi tiết cho 1 chỉ tiêu của màn này (tại kỳ cuối của dải mặc định).
+ *
+ * ⚠ Dùng **chung** state với 7 màn TSX còn lại (`tsxMetricDetailState`) ⇒ cùng một
+ *   con số luôn hiển thị giống nhau ở mọi màn (một hợp đồng, một endpoint).
+ */
+export function openMetricDetailFor(metricCode: string, periodId?: string): Promise<void> {
+    return openMetricDetail(metricCode, periodId || toPeriod.value || undefined)
 }

@@ -75,6 +75,43 @@ Không đồng bộ giữa các thiết bị; UI nói rõ ("Lưu trên máy này
 
 ---
 
+### MetricDetailVO — **contract dùng chung 8 màn TSX** (`POST /api/v1/insight/metric-detail`)
+
+> Nguồn chuẩn: `uk.fn/fn.ctx/func/dom/insight/metric_detail.py` (`MetricDetail.as_dict()`)
+> · mô tả đầy đủ: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §13.2
+> · bản chi tiết đầy đủ: `.claude/screens/TSX/002/a/entity/design.md`.
+
+| Field | Type | Validation | Description | Source |
+|-------|------|-----------|-------------|--------|
+| metric | `{code, label, pack, field, unit, scale, displayUnit, modelId, description}` | required | Định danh chỉ tiêu | `metric_definitions` |
+| periodId | string | required | Kỳ đang xem | `period` |
+| value | `{value, status, reason, unit, scale, method}` | `status ≠ OK` ⇒ `reason` bắt buộc | Giá trị + trạng thái + lý do | `metric_result` |
+| displayValue | number \| null | `= value.value × value.scale` | Giá trị đã nhân thang đo | derived |
+| dataStatus | `'real'` \| `'fixture'` \| `'partial'` \| `'empty'` | required | Trạng thái dữ liệu của kỳ | `period.data_status` |
+| provenanceStatus | `'verified'` \| `'partial'` \| `'none'` | required | Mức độ truy vết được (BR-TSX-047) | `period.provenance_status` |
+| certStatus | string | required | Trạng thái chứng thực của kỳ | `insight/periods.certStatus` |
+| source | TsxSourceRefVO \| null | required | Nguồn của kỳ | `insight/periods.source` |
+| history | `{periodId, value, status, reason, unit, scale, dataStatus, grain}[]` | required | Chuỗi lịch sử cùng grain | `metric_detail.build_history` |
+| comparisons | `{kind: 'PREVIOUS' \| 'YOY', value, delta, deltaPct, status, reason}[]` | `deltaPct = null` khi mẫu số 0/thiếu | So sánh cùng grain | `period_compare` |
+| inputs | `{code, label, role, unit, value, sourceTag, accession, derived}[]` | required | Dòng đầu vào | `metric_definitions` |
+| steps | `{expression, value, unit, scale}[]` | required | Bước tính — **Domain tính sẵn**, UI không tính lại | `metric_detail.build_steps` |
+| sourceFacts | `{tag, unit, value, accession, filed, filingUrl, derived}[]` | **có thể rỗng** | Dòng số liệu GỐC | `source_fact` |
+| matrix | `{columns[], rows[], cells[]}` | required | Chỉ tiêu × kỳ rút gọn | `metric_detail.build_matrix` |
+| dependencies | `{dependsOn[], dependents[]}` | DAG — không vòng | Quan hệ phụ thuộc | `metric_definitions.dependency_graph` |
+| consistency | `{checkId, label, status: 'PASS'\|'FAIL'\|'SKIPPED', expected, actual}[]` | required | Kiểm chứng nội tại | `metric_detail.build_consistency` |
+| model | ModelProvenanceVO | required | Mô hình · công thức · tài liệu gốc · giới hạn | `model_provenance` |
+| warnings | string[] | required | Cảnh báo (VD: kỳ không giữ dòng số liệu gốc) | `insight_app_service._detailWarnings` |
+
+**Invariants**
+- `value.status ≠ OK` ⇒ `displayValue = null` và bắt buộc có `reason` mã ổn định (BR-TSX-048).
+- `sourceFacts` rỗng ⇒ `provenanceStatus = "none"` + có `warning`; **không** dựng accession/URL giả (BR-TSX-047).
+- `dataStatus = "real"` **chỉ** khi có bằng chứng filing (`accessionNumbers` / `accession` / `facts[].accession`).
+- So sánh chỉ trong **cùng grain**; khác grain ⇒ `status = NOT_COMPARABLE`.
+- `deltaPct = (v_t − v_{t−1}) / |v_{t−1}| × 100`; mẫu số 0 hoặc thiếu ⇒ `null`.
+- `steps[].value` và `consistency[].actual` do Domain tính — UI chỉ hiển thị.
+
+---
+
 ## Entity (Aggregate Root — client-side)
 
 ### SavedView
@@ -118,6 +155,7 @@ Không đồng bộ giữa các thiết bị; UI nói rõ ("Lưu trên máy này
 | DTO | Fields | Usage |
 |---|---|---|
 | `MetricCatalogRequest` | `{}` | `POST /api/v1/formulas/catalog` |
+| `MetricDetailRequest` | `orgTaxId: string \| null`, `metricCode: string`, `periodId: string \| null` | `POST /api/v1/insight/metric-detail` (workspace dùng chung) |
 
 > ⚠ Màn này **không** có request DTO ghi — lệnh lưu là **client-side** (`localStorage`).
 
@@ -128,6 +166,8 @@ Không đồng bộ giữa các thiết bị; UI nói rõ ("Lưu trên máy này
 | `MetricCatalogVO` | `totalSlots, activeCount, metrics[], links` | `POST /api/v1/formulas/catalog` |
 | `PeriodSpineVO` | `periodId, periodLabel, asOf, grain, compareSpan, dataStatus, availablePeriods[]` | `GET /api/v1/sys/period` |
 | `SavedViewVO` | `metricCodes[], from, to, savedAt` | client-side — `localStorage['finora.tsx.views']` |
+| `MetricDetailDto` | `metric, periodId, value, displayValue, dataStatus, provenanceStatus, certStatus, source, history, comparisons, inputs, steps, sourceFacts, matrix, dependencies, consistency, model, warnings` | `POST /api/v1/insight/metric-detail` |
+| `MetricDefinitionDto[]` | `code, label, pack, field, unit, scale, displayUnit, modelId, description` | `GET /api/v1/insight/metrics` (registry workspace) |
 
 ---
 

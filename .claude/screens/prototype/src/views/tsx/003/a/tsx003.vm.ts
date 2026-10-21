@@ -40,6 +40,7 @@ import {
     yoyPeriodId,
     type TsxMetricRow,
 } from '@/views/tsx/tsxSeries'
+import {openMetricDetail} from '@/views/tsx/tsxMetricDetailState'
 
 // ============ Types ============
 
@@ -92,6 +93,8 @@ export const i18n = {
         TSX003_REASON_ZERO_BASE: 'Giá trị đầu kỳ bằng 0',
         TSX003_NOTE: 'YoY so kỳ cùng quý năm trước. TTM lũy kế 4 quý tính đến kỳ cơ sở. CAGR tính từ kỳ đầu chuỗi tới kỳ cơ sở.',
         TSX003_MOCK_NOTICE: 'Dữ liệu mô phỏng theo contract backend (fixture).',
+        TSX003_DETAIL_OPEN: 'Chi tiết chỉ tiêu',
+        TSX003_DETAIL_HINT: 'Mở workspace chi tiết của chỉ tiêu tại kỳ gốc đang so sánh.',
         TSX003_NO_VALUE: '—',
         TSX003_EMPTY: 'Chưa có kỳ nào để so sánh',
         TSX003_ACTION_HINT: 'Nguồn: /api/v1/insight/dupont · roic · zscore (các cột so sánh tính tại UI)',
@@ -121,6 +124,8 @@ export const i18n = {
         TSX003_REASON_ZERO_BASE: 'Opening value is zero',
         TSX003_NOTE: 'YoY compares against the same quarter of the previous year. TTM totals the 4 quarters ending at the base period. CAGR runs from the first period of the series to the base period.',
         TSX003_MOCK_NOTICE: 'Simulated data following the backend contract (fixture).',
+        TSX003_DETAIL_OPEN: 'Metric detail',
+        TSX003_DETAIL_HINT: 'Open the detail workspace of the metric at the base period being compared.',
         TSX003_NO_VALUE: '—',
         TSX003_EMPTY: 'No period available to compare',
         TSX003_ACTION_HINT: 'Source: /api/v1/insight/dupont · roic · zscore (comparison columns computed in the UI)',
@@ -344,4 +349,16 @@ export async function loadData(): Promise<void> {
 
 export async function onRetry(): Promise<void> {
     await loadData()
+}
+
+// ============ Metric Detail Workspace (dùng chung 8 màn TSX) ============
+
+/**
+ * Mở workspace chi tiết cho 1 chỉ tiêu của màn này (tại kỳ gốc đang so sánh).
+ *
+ * ⚠ Dùng **chung** state với 7 màn TSX còn lại (`tsxMetricDetailState`) ⇒ cùng một
+ *   con số luôn hiển thị giống nhau ở mọi màn (một hợp đồng, một endpoint).
+ */
+export function openMetricDetailFor(metricCode: string, periodId?: string): Promise<void> {
+    return openMetricDetail(metricCode, periodId || basePeriod.value || undefined)
 }

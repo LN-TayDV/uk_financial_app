@@ -27,6 +27,7 @@ import {
 } from '@/services/tsxApi'
 import type {DupontPoint, InsightPeriodStatus, PeriodSpine, RoicPoint, ZScorePoint} from '@/services/tsxFixtures'
 import {buildTsxMetricRows, applyRangeFromQuery, deltaPctBetween, type TsxMetricRow} from '@/views/tsx/tsxSeries'
+import {openMetricDetail} from '@/views/tsx/tsxMetricDetailState'
 
 // ============ Types ============
 
@@ -79,6 +80,8 @@ export const i18n = {
         TSX002B_NO_VALUE: '—',
         TSX002B_EMPTY: 'Chưa có kỳ nào trong dải đã chọn',
         TSX002B_ACTION_HINT: 'Nguồn: /api/v1/insight/dupont · roic · zscore (biến động tính tại UI)',
+        TSX002B_DETAIL_OPEN: 'Chi tiết chỉ tiêu',
+        TSX002B_DETAIL_HINT: 'Mở workspace chi tiết của chỉ tiêu tại kỳ đang xem.',
     },
     en: {
         TSX002B_TITLE: 'Period-over-period variance',
@@ -102,6 +105,8 @@ export const i18n = {
         TSX002B_NO_VALUE: '—',
         TSX002B_EMPTY: 'No period in the selected range',
         TSX002B_ACTION_HINT: 'Source: /api/v1/insight/dupont · roic · zscore (variance computed in the UI)',
+        TSX002B_DETAIL_OPEN: 'Metric detail',
+        TSX002B_DETAIL_HINT: 'Open the detail workspace of the metric for the period in view.',
     },
 } as const
 
@@ -262,4 +267,17 @@ export async function loadData(): Promise<void> {
 
 export async function onRetry(): Promise<void> {
     await loadData()
+}
+
+// ============ Metric Detail Workspace (dùng chung 8 màn TSX) ============
+
+/**
+ * Mở workspace chi tiết cho 1 chỉ tiêu của màn này.
+ *
+ * ⚠ Dùng **chung** state với 7 màn TSX còn lại (`tsxMetricDetailState`) ⇒ cùng một
+ *   con số luôn hiển thị giống nhau ở mọi màn (một hợp đồng, một endpoint).
+ */
+export function openMetricDetailFor(metricCode: string, periodId?: string): Promise<void> {
+    const period = periodId || orderedPeriodIds.value[orderedPeriodIds.value.length - 1]
+    return openMetricDetail(metricCode, period || undefined)
 }

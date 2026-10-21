@@ -8,6 +8,14 @@
                     <p class="tsx-shared-subtitle">{{ t('TSX001B_SUBTITLE') }}</p>
                 </div>
                 <div class="tsx-shared-actions">
+                    <button
+                        class="tsx-shared-btn tsx-shared-btn--outline"
+                        type="button"
+                        :title="t('TSX001B_DETAIL_HINT')"
+                        @click="openMetricPicker"
+                    >
+                        {{ t('TSX001B_DETAIL_OPEN') }}
+                    </button>
                     <button class="tsx-shared-btn tsx-shared-btn--outline" type="button" @click="goBack">
                         {{ t('TSX001B_BACK') }}
                     </button>
@@ -164,6 +172,21 @@
                     {{ t('TSX001B_ACTION_APPLY') }}
                 </button>
             </footer>
+
+            <!-- Metric Detail Workspace — dùng chung 8 màn TSX (chế độ chọn chỉ tiêu) -->
+            <MetricDetailWorkspace
+                :open="detailOpen"
+                :detail="detailData"
+                :definitions="detailDefinitions"
+                :loading="detailState === 'LOADING'"
+                :error="detailError"
+                :active-tab="detailTab"
+                @update:active-tab="onDetailTabChange"
+                @close="closeMetricDetail"
+                @pick="pickMetric"
+                @change-period="changeDetailPeriod"
+                @open-metric="openMetricAt"
+            />
         </div>
     </screen-template>
 </template>
@@ -172,6 +195,20 @@
 import {onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import MetricDetailWorkspace from '@/components/tsx/MetricDetailWorkspace.vue'
+import type {TsxDetailTab} from '@/views/tsx/tsxMetricDetail'
+import {
+    changeDetailPeriod,
+    closeMetricDetail,
+    detailData,
+    detailDefinitions,
+    detailError,
+    detailOpen,
+    detailState,
+    detailTab,
+    openMetricAt,
+    pickMetric,
+} from '@/views/tsx/tsxMetricDetailState'
 import {
     SUPPORTED_PAIRS,
     amountVnd,
@@ -191,6 +228,7 @@ import {
     midRate,
     onFieldChange,
     onRetry,
+    openMetricPicker,
     policy,
     referenceRows,
     t,
@@ -198,6 +236,10 @@ import {
 } from './tsx001b.vm'
 
 const router = useRouter()
+
+function onDetailTabChange(tab: TsxDetailTab) {
+    detailTab.value = tab
+}
 
 function onAmountInput(event: Event) {
     const raw = (event.target as HTMLInputElement).value

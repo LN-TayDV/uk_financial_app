@@ -142,6 +142,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | actionApplyBtn | Z-ACTION | [PRI] | ✓ | S | **luôn disabled** |
 | loadingState | Z-WORK | skeleton | — | XL | LOADING |
 | errorState | Z-WORK | alert | — | L | ERROR |
+| metricDetailWorkspace | Z-DLG (overlay) | panel | ✓ | XL | LOADED · mở ở chế độ chọn chỉ tiêu |
 
 ### 4.5 Binding Sheet
 
@@ -154,6 +155,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | backBtn | click | navigate | — | — | — |
 | actionApplyBtn | click | — (disabled) | — | — | — |
 | retry | click | `getFxPolicy()` | ALGO-TSX001B-001 | LOADING → LOADED | TSX001B_RETRY |
+| actionDetailBtn (click) | click | `openMetricPicker()` → `GET /api/v1/insight/metrics` (registry) → `POST /api/v1/insight/metric-detail` | ALGO-TSX001B-005 | mở Metric Detail Workspace (chế độ chọn chỉ tiêu) | TSX001B_DETAIL_HINT |
 
 ### 4.6 Exceptions
 
@@ -164,6 +166,9 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | Chỉ 1 tỷ giá tại 1 ngày | không có bảng tỷ giá | `applyDate` chỉ là tham chiếu | Warn "chưa có bảng tỷ giá theo ngày" |
 | `applyDate > asOf` | người dùng chọn ngày sau ngày tỷ giá | Cảnh báo tỷ giá có thể chưa cập nhật | BR-TSX-014 |
 | `fxMidRate.value ≤ 0` | dữ liệu lỗi | `convertedUsd = null` → hiện `—` | Không chia cho 0 |
+| Mở chi tiết chỉ tiêu nhưng chỉ tiêu không có trong registry | `METRIC_NOT_SUPPORTED` (HTTP 404) | Overlay hiện lỗi; màn đang xem **không** bị ảnh hưởng | BR-TSX-046 |
+| Workspace mở nhưng kỳ không giữ dòng số liệu gốc | `sourceFacts = []` | Tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*; `provenanceStatus = none` — không dựng filing giả | BR-TSX-047 |
+| Workspace hiển thị giá trị thiếu | `status ≠ OK` | Hiện `—` kèm mã lý do ổn định — **không** phải `0` | BR-TSX-048 |
 
 ### 4.7 ALGO Mapping
 
@@ -171,6 +176,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 |----------------|---------|-------------|
 | formSection · referenceTable | ALGO-TSX001B-001 | Nạp `cf/fx-policy` & dựng bảng tham chiếu |
 | fieldAmount · fieldPair · fieldApplyDate · resultSection | ALGO-TSX001B-002 | Validate form & tính quy đổi VND → USD |
+| actionDetailBtn | ALGO-TSX001B-005 | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -205,6 +211,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | A5 | Quay lại Workspace đa kỳ | navigation | — | always | `router.push('TSX001A')` |
 | A6 | Thử lại | retry | `GET /api/v1/cf/fx-policy` | ERROR | LOADING → LOADED |
 | A7 | Đặt tỷ giá vào workspace | — | **không có endpoint** | **disabled** | Không thực hiện |
+| A8 | Mở chi tiết chỉ tiêu | query | `POST /api/v1/insight/metric-detail` | LOADED | Mở Metric Detail Workspace (chế độ chọn chỉ tiêu) — BR-TSX-046…048 |
 
 > A7 **không phải** command giả — nút bị disable **vĩnh viễn** và có hint giải thích lý do
 > (không có endpoint ghi tỷ giá theo ngày). Đây là ngoại lệ đã được ghi nhận trong
@@ -264,6 +271,15 @@ interface FxPolicy {
 // SUPPORTED_PAIRS       : ['VND/USD']  — chỉ 1, hard-code theo contract
 ```
 
+
+> **Metric Detail Workspace (dùng chung 8 màn TSX)** — hợp đồng đầy đủ:
+> `POST /api/v1/insight/metric-detail` body `{orgTaxId, metricCode, periodId}` ⇒ `MetricDetailDto`
+> (`metric` · `value` · `displayValue` · `dataStatus` · `provenanceStatus` · `certStatus` · `source` ·
+> `history` · `comparisons` · `inputs` · `steps` · `sourceFacts` · `matrix` · `dependencies` ·
+> `consistency` · `model` · `warnings`); registry chỉ tiêu: `GET /api/v1/insight/metrics`.
+> Mã lỗi ổn định (HTTP 404): `METRIC_NOT_SUPPORTED` · `NO_DATA` · `PERIOD_NOT_FOUND`.
+> Nhãn nằm ở bundle chung `.claude/screens/TSX/_shared/i18n/{vi,en}.json` (namespace `TSXMD_`) —
+> chi tiết: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §13.
 ## §8 Empty / Error states
 
 | State | Điều kiện | Copy (vi) | Hành vi |
@@ -322,6 +338,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (nhập/đổi 
 | referenceTable | `fxMidRate.*` | FxReferenceRow | ALGO-TSX001B-001 | UC-TSX-002-001 |
 | warnStale | `fxMidRate.asOf` | RateStaleness | ALGO-TSX001B-002 | UC-TSX-002-002 |
 | actionApplyBtn | — | — (không có endpoint) | — | — |
+| metricDetailWorkspace | `metric-detail.value` · `.comparisons` · `.history` · `.sourceFacts` | MetricDetailWorkspace | ALGO-TSX001B-005 | UC-TSX-002-003 |
 
 > Chi tiết: `domain/design.md` §6.1 (24 screen items).
 
@@ -363,38 +380,40 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (nhập/đổi 
 
 ```json
 {
-  "TSX001B_TITLE": "Quy đổi đa tiền tệ",
-  "TSX001B_SUBTITLE": "Quy đổi VND sang USD theo tỷ giá trung tâm do NHNN công bố",
-  "TSX001B_BACK": "Quay lại Workspace đa kỳ",
-  "TSX001B_LOADING": "Đang tải tỷ giá…",
-  "TSX001B_ERROR": "Không tải được chính sách tỷ giá",
-  "TSX001B_RETRY": "Thử lại",
-  "TSX001B_SECTION_FORM": "Thông tin quy đổi",
-  "TSX001B_SECTION_RESULT": "Kết quả quy đổi",
-  "TSX001B_SECTION_REFERENCE": "Tỷ giá tham chiếu",
-  "TSX001B_FIELD_AMOUNT": "Số tiền VND",
-  "TSX001B_FIELD_PAIR": "Cặp tiền tệ",
-  "TSX001B_FIELD_APPLY_DATE": "Ngày áp dụng",
-  "TSX001B_RESULT_AMOUNT_VND": "Số tiền VND",
-  "TSX001B_RESULT_AMOUNT_USD": "Quy đổi được (USD)",
-  "TSX001B_RESULT_RATE": "Tỷ giá áp dụng",
-  "TSX001B_RESULT_ASOF": "Ngày của tỷ giá",
-  "TSX001B_TABLE_PAIR": "Cặp tiền tệ",
-  "TSX001B_TABLE_MID": "Tỷ giá trung tâm",
-  "TSX001B_TABLE_ASOF": "Hiệu lực từ",
-  "TSX001B_TABLE_QUALITY": "Chất lượng nguồn",
-  "TSX001B_TABLE_SOURCE": "Nguồn",
-  "TSX001B_WARN_STALE": "Tỷ giá có thể chưa cập nhật cho ngày đã chọn.",
-  "TSX001B_WARN_ONLY_PAIR": "Hiện backend chỉ công bố 1 cặp USD/VND — các cặp khác chưa được hỗ trợ.",
-  "TSX001B_WARN_NO_SERIES": "Chưa có bảng tỷ giá theo ngày trên backend, nên màn này chỉ dùng 1 tỷ giá tại thời điểm gần nhất.",
   "TSX001B_ACTION_APPLY": "Đặt tỷ giá vào workspace",
   "TSX001B_ACTION_DISABLED": "Chưa hỗ trợ đặt tỷ giá — backend chưa có endpoint ghi tỷ giá theo ngày.",
-  "TSX001B_ERROR_AMOUNT_REQUIRED": "Nhập số tiền cần quy đổi.",
+  "TSX001B_BACK": "Quay lại Workspace đa kỳ",
+  "TSX001B_DETAIL_HINT": "Màn này không hiển thị giá trị chỉ tiêu — chọn một chỉ tiêu để mở workspace chi tiết.",
+  "TSX001B_DETAIL_OPEN": "Chi tiết chỉ tiêu",
+  "TSX001B_ERROR": "Không tải được chính sách tỷ giá",
   "TSX001B_ERROR_AMOUNT_POSITIVE": "Số tiền phải lớn hơn 0.",
-  "TSX001B_ERROR_DATE_REQUIRED": "Chọn ngày áp dụng.",
+  "TSX001B_ERROR_AMOUNT_REQUIRED": "Nhập số tiền cần quy đổi.",
   "TSX001B_ERROR_DATE_FORMAT": "Ngày áp dụng phải có dạng YYYY-MM-DD.",
+  "TSX001B_ERROR_DATE_REQUIRED": "Chọn ngày áp dụng.",
+  "TSX001B_FIELD_AMOUNT": "Số tiền VND",
+  "TSX001B_FIELD_APPLY_DATE": "Ngày áp dụng",
+  "TSX001B_FIELD_PAIR": "Cặp tiền tệ",
+  "TSX001B_LOADING": "Đang tải tỷ giá…",
+  "TSX001B_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
   "TSX001B_NO_VALUE": "—",
-  "TSX001B_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
+  "TSX001B_RESULT_AMOUNT_USD": "Quy đổi được (USD)",
+  "TSX001B_RESULT_AMOUNT_VND": "Số tiền VND",
+  "TSX001B_RESULT_ASOF": "Ngày của tỷ giá",
+  "TSX001B_RESULT_RATE": "Tỷ giá áp dụng",
+  "TSX001B_RETRY": "Thử lại",
+  "TSX001B_SECTION_FORM": "Thông tin quy đổi",
+  "TSX001B_SECTION_REFERENCE": "Tỷ giá tham chiếu",
+  "TSX001B_SECTION_RESULT": "Kết quả quy đổi",
+  "TSX001B_SUBTITLE": "Quy đổi VND sang USD theo tỷ giá trung tâm do NHNN công bố",
+  "TSX001B_TABLE_ASOF": "Hiệu lực từ",
+  "TSX001B_TABLE_MID": "Tỷ giá trung tâm",
+  "TSX001B_TABLE_PAIR": "Cặp tiền tệ",
+  "TSX001B_TABLE_QUALITY": "Chất lượng nguồn",
+  "TSX001B_TABLE_SOURCE": "Nguồn",
+  "TSX001B_TITLE": "Quy đổi đa tiền tệ",
+  "TSX001B_WARN_NO_SERIES": "Chưa có bảng tỷ giá theo ngày trên backend, nên màn này chỉ dùng 1 tỷ giá tại thời điểm gần nhất.",
+  "TSX001B_WARN_ONLY_PAIR": "Hiện backend chỉ công bố 1 cặp USD/VND — các cặp khác chưa được hỗ trợ.",
+  "TSX001B_WARN_STALE": "Tỷ giá có thể chưa cập nhật cho ngày đã chọn."
 }
 ```
 
@@ -407,6 +426,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (nhập/đổi 
 | TSX-001a | **parent (hierarchy)** | Workspace đa kỳ — nút [Quy đổi đa tiền tệ] | `parentScreen: 'TSX001A'` |
 | TSX-002a | **cross-link** | Ma trận chỉ tiêu dùng cùng dải kỳ | `router.push('TSX002A', {from,to})` |
 | CF / Treasury | **producer** | `fx-policy` (tỷ giá + chính sách hedge) | `GET /api/v1/cf/fx-policy` |
+| 8 màn TSX | **shared (component)** | Metric Detail Workspace — mở từ actionDetailBtn, dùng **chung** 1 hợp đồng `metric-detail` | `MetricDetailWorkspace.vue` + `tsxMetricDetailState.ts` |
 
 ### 14.2 Context Contracts
 
@@ -452,3 +472,25 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ⇄ (nhập/đổi 
 - **Given** mở từ TSX-001a với `?from=2025-Q1&to=2025-Q4`
 - **When** bấm [Quay lại Workspace đa kỳ]
 - **Then** TSX-001a khôi phục dải `2025-Q1 → 2025-Q4`.
+
+
+#### AC-7: Mở chi tiết chỉ tiêu từ entry point của màn
+
+- **Given** đang ở TSX-001b
+- **When** bấm actionDetailBtn (click)
+- **Then** mở Metric Detail Workspace với đúng `(metricCode, periodId)` của entry point;
+  tab "Tổng quan" hiện giá trị + so sánh (kỳ trước · cùng kỳ năm trước) + trạng thái dữ liệu
+  (hợp đồng chung `metric-detail` — dùng chung 8 màn TSX).
+
+#### AC-8: Thiếu dữ liệu trong workspace ≠ 0
+
+- **Given** kỳ thiếu pack dữ liệu
+- **When** mở chi tiết chỉ tiêu của kỳ đó
+- **Then** ô giá trị hiện `—` kèm lý do ổn định, **không** hiện `0`; Δ% hiện `—` khi
+  mẫu số bằng 0 hoặc thiếu dữ liệu (BR-TSX-048).
+
+#### AC-9: Không bịa dữ liệu nguồn
+
+- **Given** kỳ **không** giữ dòng số liệu gốc (`sourceFacts = []`)
+- **Then** tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*, badge provenance = `none`,
+  và **không** hiện accession / filing URL giả (BR-TSX-047).

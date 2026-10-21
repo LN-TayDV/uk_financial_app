@@ -24,17 +24,24 @@ import {
     MOCK_INSIGHT_DUPONT,
     MOCK_INSIGHT_PERIODS,
     MOCK_INSIGHT_ROIC,
+    MOCK_INSIGHT_SOURCES,
     MOCK_INSIGHT_ZSCORE,
     MOCK_METRIC_CATALOG,
+    MOCK_METRIC_DEFINITIONS_LIST,
     MOCK_PERIOD_SPINE,
+    buildMockMetricDetail,
     type DupontPoint,
     type ExplainCard,
     type FxPolicy,
+    type InsightImportResult,
     type InsightPeriodStatus,
     type JobDto,
     type MetricCatalog,
+    type MetricDefinitionDto,
+    type MetricDetailDto,
     type PeriodSpine,
     type RoicPoint,
+    type TsxSourceDescriptor,
     type ZScorePoint,
 } from '@/services/tsxFixtures'
 
@@ -169,8 +176,93 @@ export function getExplain(params: {
 }
 
 // ═══════════════════════════════════════════════════════════════
+// T2b — Nguồn dữ liệu ngoài (GET /api/v1/insight/sources)
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Danh mục nguồn dữ liệu ngoài mà backend hỗ trợ (kèm provenance + tham số bắt buộc).
+ * Nguồn: `func.app.insight.sources.registry.list_sources()`.
+ */
+export function getInsightSources(): Promise<TsxSourceDescriptor[]> {
+    return request<TsxSourceDescriptor[]>(
+        `${TSX_API_ROOTS.insight}/sources`,
+        'GET',
+        undefined,
+        () => MOCK_INSIGHT_SOURCES,
+    )
+}
+
+/**
+ * Nạp dữ liệu thật từ nguồn ngoài — **mở rộng** endpoint `POST /api/v1/insight/bctc/import`
+ * bằng khối `source` (không tạo API riêng cho từng nhà cung cấp).
+ *
+ * Backend: tải dữ liệu → chuẩn hoá về internal code → import qua `importBulk` → trả về
+ * `dataStatus` (`real` khi nguồn ngoài thành công) + `warnings` + `unmappedCodes`.
+ */
+export function importInsightFromSource(params: {
+    orgTaxId?: string
+    source: {
+        sourceId: string
+        cik?: string
+        maxPeriods?: number
+        restated?: boolean
+    }
+}): Promise<InsightImportResult> {
+    return request<InsightImportResult>(
+        `${TSX_API_ROOTS.insight}/bctc/import`,
+        'POST',
+        {
+            orgTaxId: params.orgTaxId ?? null,
+            source: params.source,
+        },
+        () => buildMockImportResult(params.source),
+    )
+}
+
+function buildMockImportResult(source: {sourceId: string; cik?: string}): InsightImportResult {
+    return {
+        imported: 3,
+        skippedCertified: 0,
+        gaps: [],
+        // ⚠ Chế độ mock **không** tải dữ liệu thật → dữ liệu đang phục vụ vẫn là fixture.
+        dataStatus: 'fixture',
+        sources: [],
+        entityName: 'Alphabet Inc.',
+        entityRef: source.cik ?? '0001652044',
+        warnings: ['[mock] Chế độ mock không tải dữ liệu thật từ nguồn ngoài.'],
+        unmappedCodes: [],
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════
 // T1 — Catalog chỉ tiêu (POST /api/v1/formulas/catalog)
 // ═══════════════════════════════════════════════════════════════
+
+export function getMetricDetail(params: {
+    orgTaxId?: string
+    metricCode: string
+    periodId?: string
+}): Promise<MetricDetailDto> {
+    return request<MetricDetailDto>(
+        `${TSX_API_ROOTS.insight}/metric-detail`,
+        'POST',
+        {
+            orgTaxId: params.orgTaxId ?? null,
+            metricCode: params.metricCode,
+            periodId: params.periodId ?? null,
+        },
+        () => buildMockMetricDetail(params.metricCode, params.periodId),
+    )
+}
+
+export function getMetricDefinitions(): Promise<MetricDefinitionDto[]> {
+    return request<MetricDefinitionDto[]>(
+        `${TSX_API_ROOTS.insight}/metrics`,
+        'GET',
+        undefined,
+        () => MOCK_METRIC_DEFINITIONS_LIST,
+    )
+}
 
 export function getMetricCatalog(): Promise<MetricCatalog> {
     return request<MetricCatalog>(
@@ -266,21 +358,28 @@ export function inRange(periodId: string, from?: string, to?: string): boolean {
  *
  * ⚠ KHÔNG dùng so sánh lexicographic thuần: `2026-Q1` > `2026-06` vì 'Q' > '0',
  *   trong khi về mặt thời gian 2026-Q1 (tháng 1–3) lại **trước** 2026-06.
- *   Grain hỗn hợp (Q / MM / Y) là điểm mấu chốt của nhóm TSX.
+ *   Grain hỗn hợp (Q / MM / FY / Y) là điểm mấu chốt của nhóm TSX.
+ *
+ * Quy ước vị trí:
+ *   - `YYYY-Qn`  → tháng đầu của quý (01 · 04 · 07 · 10)
+ *   - `YYYY-MM`  → tháng đó (tháng phải giữ nguyên, nếu không mọi tháng trong năm trùng nhau)
+ *   - `YYYY-FY`  → **cuối năm** (12) — năm tài chính là kỳ bao trùm cả năm
+ *   - `YYYY`     → cuối năm (12)
  */
 export function periodSortKey(periodId: string): string {
-    const match = /^(\d{4})-(Q[1-4]|M\d{2}|\d{2}|\d{4})$/.exec(periodId)
+    const match = /^(\d{4})(?:-(Q[1-4]|M\d{2}|FY|\d{2}|\d{4}))?$/.exec(periodId)
     if (!match) return periodId
     const year = match[1]
     const grain = match[2]
+    if (!grain) return `${year}-12`
+    if (grain === 'FY') return `${year}-12`
     if (grain.startsWith('Q')) {
         const quarter = Number(grain[1])
         return `${year}-${String((quarter - 1) * 3 + 1).padStart(2, '0')}`
     }
-    if (grain.startsWith('M')) {
-        return `${year}-${grain.slice(1)}`
-    }
-    return `${year}-01`
+    if (grain.startsWith('M')) return `${year}-${grain.slice(1)}`
+    if (grain.length === 2) return `${year}-${grain}`
+    return `${year}-12`
 }
 
 /** So sánh 2 `periodId` theo trục thời gian. */

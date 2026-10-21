@@ -10,6 +10,8 @@
     "TSX101_COL_PHASE": "Phase",
     "TSX101_COL_STATUS": "Status",
     "TSX101_COUNT": "{count}/{max} metrics selected",
+    "TSX101_DETAIL_HINT": "Open the detail workspace of this metric at the last period of the default range.",
+    "TSX101_DETAIL_OPEN": "Metric detail",
     "TSX101_ERROR": "Could not load the metric catalog",
     "TSX101_ERROR_EMPTY": "Select at least one metric.",
     "TSX101_ERROR_FORMAT": "The locally stored data was malformed — it has been reset to defaults.",

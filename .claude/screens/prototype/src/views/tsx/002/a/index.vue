@@ -65,6 +65,22 @@
                 </div>
 
                 <div v-else class="tsx-shared-content">
+                    <!-- Trạng thái dữ liệu: thật / mô phỏng / thiếu pack -->
+                    <section class="tsx-shared-section tsx-shared-card tsx002-status" aria-labelledby="tsx002-status-heading">
+                        <h2 id="tsx002-status-heading" class="tsx-shared-section-title">
+                            {{ t('TSX002A_SECTION_DATA_STATUS') }}
+                        </h2>
+                        <p class="tsx-shared-hint">
+                            <span
+                                class="tsx-shared-badge"
+                                :class="dataStatusBadgeClass(overallDataStatus)"
+                            >
+                                {{ dataStatusLabel(overallDataStatus) }}
+                            </span>
+                            {{ dataStatusNotice }}
+                        </p>
+                    </section>
+
                     <section class="tsx-shared-section tsx-shared-card" aria-labelledby="tsx002-matrix-heading">
                         <h2 id="tsx002-matrix-heading" class="tsx-shared-section-title">
                             {{ t('TSX002A_SECTION_MATRIX') }}
@@ -84,6 +100,12 @@
                                             >
                                                 {{ certLabel(certStatusByPeriod.get(p) ?? '') }}
                                             </span>
+                                            <span
+                                                class="tsx-shared-badge tsx-shared-badge--inline tsx002-data-badge"
+                                                :class="dataStatusBadgeClass(dataStatusByPeriod.get(p) ?? null)"
+                                            >
+                                                {{ dataStatusLabel(dataStatusByPeriod.get(p) ?? null) }}
+                                            </span>
                                         </th>
                                     </tr>
                                 </thead>
@@ -92,15 +114,23 @@
                                         <th scope="row">
                                             <span class="tsx002-code">{{ row.code }}</span>
                                             <span class="tsx002-label">{{ row.label }}</span>
+                                            <span v-if="row.modelLabel" class="tsx002-model">{{ row.modelLabel }}</span>
                                         </th>
                                         <td
                                             v-for="(cell, idx) in row.cells"
                                             :key="`${row.code}-${orderedPeriodIds[idx]}`"
                                             class="tsx002-cell"
                                             :class="[`is-level-${cell.level}`, cell.missing ? 'is-missing' : '']"
-                                            :title="cell.missing ? t('TSX002A_MISSING') : undefined"
+                                            :title="cellTitle(row.code, cell, orderedPeriodIds[idx])"
                                         >
-                                            {{ fmtValue(cell.value, row.unit, scaleOf(row.code)) }}
+                                            <button
+                                                class="tsx002-cell__open"
+                                                type="button"
+                                                :title="t('TSX002A_DETAIL_HINT')"
+                                                @click="openMetricDetailFor(row.code, orderedPeriodIds[idx])"
+                                            >
+                                                {{ fmtValue(cell.value, row.unit, scaleOf(row.code)) }}
+                                            </button>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -132,6 +162,116 @@
                         </ul>
                         <p class="tsx-shared-hint">{{ t('TSX002A_LEGEND_NOTE') }}</p>
                     </section>
+
+                    <!-- Provenance: công thức · nguồn · phạm vi · giới hạn -->
+                    <section class="tsx-shared-section tsx-shared-card" aria-labelledby="tsx002-prov-heading">
+                        <h2 id="tsx002-prov-heading" class="tsx-shared-section-title">
+                            {{ t('TSX002A_SECTION_PROVENANCE') }}
+                        </h2>
+                        <div class="tsx-shared-grid-2">
+                            <article
+                                v-for="pack in packProvenance"
+                                :key="pack.pack"
+                                class="tsx002-prov-card"
+                            >
+                                <h3 class="tsx-shared-subsection-title">{{ pack.packLabel }}</h3>
+                                <dl class="tsx-shared-deflist">
+                                    <div class="tsx-shared-deflist__row">
+                                        <dt>{{ t('TSX002A_PROV_MODEL') }}</dt>
+                                        <dd>{{ pack.label ?? '—' }}</dd>
+                                    </div>
+                                    <div class="tsx-shared-deflist__row">
+                                        <dt>{{ t('TSX002A_PROV_FORMULA') }}</dt>
+                                        <dd class="tsx002-prov-formula">{{ pack.formula ?? '—' }}</dd>
+                                    </div>
+                                    <div class="tsx-shared-deflist__row">
+                                        <dt>{{ t('TSX002A_PROV_SOURCE') }}</dt>
+                                        <dd class="tsx002-prov-text">{{ pack.source ?? '—' }}</dd>
+                                    </div>
+                                    <div class="tsx-shared-deflist__row">
+                                        <dt>{{ t('TSX002A_PROV_SCOPE') }}</dt>
+                                        <dd class="tsx002-prov-text">{{ pack.scope ?? '—' }}</dd>
+                                    </div>
+                                    <div class="tsx-shared-deflist__row">
+                                        <dt>{{ t('TSX002A_PROV_LIMITATIONS') }}</dt>
+                                        <dd class="tsx002-prov-text">{{ pack.limitations ?? '—' }}</dd>
+                                    </div>
+                                </dl>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- Nguồn dữ liệu của từng kỳ -->
+                    <section class="tsx-shared-section tsx-shared-card" aria-labelledby="tsx002-source-heading">
+                        <h2 id="tsx002-source-heading" class="tsx-shared-section-title">
+                            {{ t('TSX002A_SOURCE_OF_PERIOD') }}
+                        </h2>
+                        <ul class="tsx-shared-list">
+                            <li v-for="src in periodSources" :key="src.periodId" class="tsx002-source-row">
+                                <span class="tsx002-period">{{ src.periodId }}</span>
+                                <span class="tsx002-source-text">
+                                    {{ src.sourceLabel ?? '—' }}
+                                    <template v-if="src.entityName"> · {{ src.entityName }}</template>
+                                    <template v-if="src.accountingStandard">
+                                        · {{ t('TSX002A_SOURCE_STANDARD') }}: {{ src.accountingStandard }}
+                                    </template>
+                                    <template v-if="src.currency">
+                                        · {{ t('TSX002A_SOURCE_CURRENCY') }}: {{ src.currency }}
+                                    </template>
+                                    <template v-if="src.filedAt">
+                                        · {{ t('TSX002A_SOURCE_FILED_AT') }}: {{ src.filedAt }}
+                                    </template>
+                                    <template v-if="src.periodEnd">
+                                        · {{ t('TSX002A_SOURCE_PERIOD_END') }}: {{ src.periodEnd }}
+                                    </template>
+                                </span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Danh mục nguồn ngoài (GET /api/v1/insight/sources) -->
+                    <section
+                        v-if="sourceCatalogView.length"
+                        class="tsx-shared-section tsx-shared-card"
+                        aria-labelledby="tsx002-source-catalog-heading"
+                    >
+                        <h2 id="tsx002-source-catalog-heading" class="tsx-shared-section-title">
+                            {{ t('TSX002A_SECTION_SOURCE_CATALOG') }}
+                        </h2>
+                        <ul class="tsx-shared-list">
+                            <li v-for="cat in sourceCatalogView" :key="cat.sourceId" class="tsx002-source-row">
+                                <span class="tsx002-period">{{ cat.sourceId }}</span>
+                                <span class="tsx002-source-text">
+                                    {{ cat.label }}
+                                    <template v-if="cat.accountingStandard">
+                                        · {{ t('TSX002A_SOURCE_STANDARD') }}: {{ cat.accountingStandard }}
+                                    </template>
+                                    <template v-if="cat.currency">
+                                        · {{ t('TSX002A_SOURCE_CURRENCY') }}: {{ cat.currency }}
+                                    </template>
+                                    <template v-if="cat.periodGrain">
+                                        · {{ cat.periodGrain }}
+                                    </template>
+                                    <template v-if="cat.mappedCodeCount">
+                                        · {{ t('TSX002A_SOURCE_CATALOG_MAPPED') }}: {{ cat.mappedCodeCount }}
+                                    </template>
+                                    <template v-if="cat.requiredParams.length">
+                                        · {{ t('TSX002A_SOURCE_CATALOG_PARAMS') }}:
+                                        {{ cat.requiredParams.map(p => p.name).join(', ') }}
+                                    </template>
+                                    <template v-if="cat.sourceReference">
+                                        · {{ cat.sourceReference }}
+                                    </template>
+                                    <template v-if="cat.licenseNote">
+                                        · {{ t('TSX002A_SOURCE_CATALOG_LICENSE') }}: {{ cat.licenseNote }}
+                                    </template>
+                                    <template v-if="cat.limitations">
+                                        · {{ t('TSX002A_SOURCE_CATALOG_LIMITATIONS') }}: {{ cat.limitations }}
+                                    </template>
+                                </span>
+                            </li>
+                        </ul>
+                    </section>
                 </div>
             </main>
 
@@ -143,6 +283,21 @@
                     {{ t('TSX002A_BACK') }}
                 </button>
             </footer>
+
+            <!-- Metric Detail Workspace — dùng chung 8 màn TSX (mở theo ô ma trận) -->
+            <MetricDetailWorkspace
+                :open="detailOpen"
+                :detail="detailData"
+                :definitions="detailDefinitions"
+                :loading="detailState === 'LOADING'"
+                :error="detailError"
+                :active-tab="detailTab"
+                @update:active-tab="onDetailTabChange"
+                @close="closeMetricDetail"
+                @pick="pickMetric"
+                @change-period="changeDetailPeriod"
+                @open-metric="openMetricAt"
+            />
         </div>
     </screen-template>
 </template>
@@ -151,10 +306,28 @@
 import {onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import MetricDetailWorkspace from '@/components/tsx/MetricDetailWorkspace.vue'
+import type {TsxDetailTab} from '@/views/tsx/tsxMetricDetail'
+import {
+    changeDetailPeriod,
+    closeMetricDetail,
+    detailData,
+    detailDefinitions,
+    detailError,
+    detailOpen,
+    detailState,
+    detailTab,
+    openMetricAt,
+    pickMetric,
+} from '@/views/tsx/tsxMetricDetailState'
 import {
     availablePeriods,
+    cellTitle,
     certLabel,
     certStatusByPeriod,
+    dataStatusByPeriod,
+    dataStatusLabel,
+    dataStatusNotice,
     fmtValue,
     fromPeriod,
     getStateLabel,
@@ -165,7 +338,12 @@ import {
     loadData,
     matrixRows,
     onRetry,
+    openMetricDetailFor,
     orderedPeriodIds,
+    overallDataStatus,
+    packProvenance,
+    periodSources,
+    sourceCatalogView,
     t,
     toPeriod,
 } from './tsx002.vm'
@@ -173,8 +351,24 @@ import {TSX_ROW_DEFS} from '@/views/tsx/tsxSeries'
 
 const router = useRouter()
 
+function onDetailTabChange(tab: TsxDetailTab) {
+    detailTab.value = tab
+}
+
 function scaleOf(code: string): number {
     return TSX_ROW_DEFS.find(d => d.code === code)?.scale ?? 1
+}
+
+/** Lớp badge theo trạng thái dữ liệu — `real` = xanh, `fixture` = cảnh báo, `partial`/`empty` = xám. */
+function dataStatusBadgeClass(status: string | null): string {
+    switch (status) {
+        case 'real':
+            return 'tsx-shared-badge--ok'
+        case 'fixture':
+            return 'tsx-shared-badge--warn'
+        default:
+            return ''
+    }
 }
 
 function onFromChange(event: Event) {

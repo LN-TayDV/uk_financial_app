@@ -86,7 +86,12 @@
                                 <tbody>
                                     <tr v-for="row in comparisonRows" :key="row.code">
                                         <th scope="row">
-                                            <span class="tsx003-code">{{ row.code }}</span>
+                                            <button
+                                                class="tsx003-code tsx003-code--link"
+                                                type="button"
+                                                :title="t('TSX003_DETAIL_HINT')"
+                                                @click="openMetricDetailFor(row.code, basePeriod)"
+                                            >{{ row.code }}</button>
                                             <span class="tsx003-label">{{ row.label }}</span>
                                         </th>
                                         <td :title="row.base.reason">
@@ -119,6 +124,21 @@
                     {{ t('TSX003_BACK') }}
                 </button>
             </footer>
+
+            <!-- Metric Detail Workspace — dùng chung 8 màn TSX -->
+            <MetricDetailWorkspace
+                :open="detailOpen"
+                :detail="detailData"
+                :definitions="detailDefinitions"
+                :loading="detailState === 'LOADING'"
+                :error="detailError"
+                :active-tab="detailTab"
+                @update:active-tab="onDetailTabChange"
+                @close="closeMetricDetail"
+                @pick="pickMetric"
+                @change-period="changeDetailPeriod"
+                @open-metric="openMetricAt"
+            />
         </div>
     </screen-template>
 </template>
@@ -127,6 +147,20 @@
 import {onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import MetricDetailWorkspace from '@/components/tsx/MetricDetailWorkspace.vue'
+import type {TsxDetailTab} from '@/views/tsx/tsxMetricDetail'
+import {
+    changeDetailPeriod,
+    closeMetricDetail,
+    detailData,
+    detailDefinitions,
+    detailError,
+    detailOpen,
+    detailState,
+    detailTab,
+    openMetricAt,
+    pickMetric,
+} from '@/views/tsx/tsxMetricDetailState'
 import {
     allPeriodIds,
     basePeriod,
@@ -141,10 +175,15 @@ import {
     isMock,
     loadData,
     onRetry,
+    openMetricDetailFor,
     t,
 } from './tsx003.vm'
 
 const router = useRouter()
+
+function onDetailTabChange(tab: TsxDetailTab) {
+    detailTab.value = tab
+}
 
 function onBaseChange(event: Event) {
     basePeriod.value = (event.target as HTMLSelectElement).value

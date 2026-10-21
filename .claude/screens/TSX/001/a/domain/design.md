@@ -325,7 +325,8 @@ Downstream:
 | 25 | errorState              | FEEDBACK  | Lỗi nạp + nút thử lại                 | —                                 | ALGO-TSX001-001 | UC-TSX-001-001 | ERROR   | Click → retry | —  |
 | 26 | emptyState              | FEEDBACK  | Không có kỳ trong dải đã chọn         | `visiblePeriods.length === 0`     | ALGO-TSX001-002 | UC-TSX-001-002 | LOADED | — | —  |
 
-**Total: 26 screen items. Target: >= 10. Status: PASS.**
+| 27 | metricDetailWorkspace | SECTION | Metric Detail Workspace dùng chung (8 tab) — mở từ kpiDetailBtn · metricTable code | `POST /api/v1/insight/metric-detail` (`metric-detail.*`) | ALGO-TSX001-005 | UC-TSX-001-005 | LOADED | Click → mở overlay | BC-1 · BC-5 |
+**Total: 27 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
@@ -340,6 +341,7 @@ Downstream:
 | PeriodSpine         | `sys/period`                            | `PeriodSpineVO`        | #3, #4                |
 | ExplainCard         | `insight/explain`                       | `ExplainCardVO`        | #16, #18, #19         |
 | CertBadge           | `insight/periods.certStatus`            | derived                | #15                   |
+| MetricDetailWorkspace | `POST /api/v1/insight/metric-detail` | `MetricDetailDto` (chung 8 màn) | #27 |
 
 ---
 
@@ -380,6 +382,7 @@ Downstream:
 | ALGO-TSX001-002  | `filterRange`                           | `MetricSeries`, `from`, `to`, `certifiedOnly` | `MetricSeries`  | derived (BR-TSX-003/005/006) |
 | ALGO-TSX001-003  | `getExplainCard`                        | `formulaCode`, `periodId?`             | `ExplainCard`         | `POST /api/v1/insight/explain` |
 | ALGO-TSX001-004  | `mergeAvailablePeriods`                 | `PeriodSpine`, `InsightPeriodStatus[]` | `string[]`            | `GET /api/v1/sys/period` + `POST /api/v1/insight/periods` |
+| ALGO-TSX001-005 | `openMetricDetailFor` | `(metricCode, periodId)` | `MetricDetailDto` | `POST /api/v1/insight/metric-detail` (contract chung 8 màn — `TSX_DOMAIN_RESET.md` §13) |
 
 | Use Case ID      | Tên                                        | Màn     | Mô tả |
 |------------------|--------------------------------------------|---------|-------|
@@ -387,6 +390,7 @@ Downstream:
 | UC-TSX-001-002   | Filter the analysis period range            | TSX-001a | Lọc dải kỳ + bộ lọc chứng thực |
 | UC-TSX-001-003   | Inspect an available metric                 | TSX-001a | Xem danh sách chỉ tiêu `active` trong catalog |
 | UC-TSX-001-004   | Open the explain card of a metric           | TSX-001a | Mở thẻ Explain cho 1 chỉ tiêu |
+| UC-TSX-001-005 | Inspect the metric detail workspace | TSX-001a | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -404,7 +408,7 @@ Downstream:
 | 8 | §8 Domain Service TypeScript signatures | PASS | 2 service classes trong §8 |
 | 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
 | 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | 26 items trong §6.1 |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 27 items trong §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
 | 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated ở mọi dòng |
 | 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated ở mọi dòng |

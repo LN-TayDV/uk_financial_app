@@ -1,4 +1,4 @@
-﻿# TSX-101a — Metric yêu thích & dải kỳ mặc định
+# TSX-101a — Metric yêu thích & dải kỳ mặc định
 
 |                 |                                          |
 |-----------------|------------------------------------------|
@@ -158,6 +158,7 @@ FULL SCREEN (R-fin-L-10 Settings)
 | mockNotice | Z-ACTION | text | — | M | hiển thị khi API đang ở chế độ mock (GAP-06) |
 | loadingState | Z-WORK | skeleton | — | XL | LOADING |
 | errorState | Z-WORK | alert | — | L | ERROR **và** chưa có catalog |
+| metricDetailWorkspace | Z-DLG (overlay) | panel | ✓ | XL | LOADED · mã có trong registry workspace |
 
 ### 4.5 Binding Sheet
 
@@ -170,6 +171,7 @@ FULL SCREEN (R-fin-L-10 Settings)
 | actionCancelBtn | click | khôi phục từ view đã lưu | ALGO-TSX101-004 | DIRTY → LOADED | — |
 | actionResetBtn | click | `clearSavedView()` + đặt lại mặc định | ALGO-TSX101-004 | * → LOADED | TSX101_RESET_DONE |
 | retry | click | reload | ALGO-TSX101-001 | LOADING → LOADED | TSX101_RETRY |
+| metricCode (click) | click | `openMetricDetailFor(metricCode, periodId)` → `POST /api/v1/insight/metric-detail` | ALGO-TSX101-005 | mở Metric Detail Workspace (overlay) | TSX101A_DETAIL_HINT |
 
 ### 4.6 Exceptions
 
@@ -181,6 +183,9 @@ FULL SCREEN (R-fin-L-10 Settings)
 | Metric đã lưu không còn `active` | catalog thay đổi sau khi lưu | Bị lọc bỏ khi khôi phục | Đồng bộ với `BR-TSX-001` |
 | Chọn > 8 metric | giới hạn thiết kế (BR-TSX-012) | Chặn ngay khi toggle + hiện lỗi | Nút [Lưu] disabled |
 | Dải kỳ đảo | `from > to` | Lỗi "Dải kỳ không hợp lệ…" | Nút [Lưu] disabled |
+| Mở chi tiết chỉ tiêu nhưng chỉ tiêu không có trong registry | `METRIC_NOT_SUPPORTED` (HTTP 404) | Overlay hiện lỗi; màn đang xem **không** bị ảnh hưởng | BR-TSX-046 |
+| Workspace mở nhưng kỳ không giữ dòng số liệu gốc | `sourceFacts = []` | Tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*; `provenanceStatus = none` — không dựng filing giả | BR-TSX-047 |
+| Workspace hiển thị giá trị thiếu | `status ≠ OK` | Hiện `—` kèm mã lý do ổn định — **không** phải `0` | BR-TSX-048 |
 
 ### 4.7 ALGO Mapping
 
@@ -190,6 +195,7 @@ FULL SCREEN (R-fin-L-10 Settings)
 | metricsCheckbox · fieldFrom · fieldTo | ALGO-TSX101-002 | Chọn metric & dải kỳ + validate |
 | actionSaveBtn | ALGO-TSX101-003 | Ghi view lên máy (`localStorage`) |
 | actionCancelBtn · actionResetBtn | ALGO-TSX101-004 | Khôi phục / xoá view & đặt lại mặc định |
+| metricCode (chỉ mã có trong registry) | ALGO-TSX101-005 | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -219,6 +225,7 @@ FULL SCREEN (R-fin-L-10 Settings)
 | A5 | Hủy | command (client-side) | đọc lại `localStorage` | `hasChanges` | → LOADED |
 | A6 | Đặt lại | command (client-side) | `localStorage.removeItem` | always | → LOADED + toast |
 | A7 | Thử lại | retry | A1 | ERROR | LOADING → LOADED |
+| A8 | Mở chi tiết chỉ tiêu | query | `POST /api/v1/insight/metric-detail` | LOADED | Mở Metric Detail Workspace dùng chung 8 màn — BR-TSX-046…048 |
 
 > A4/A5/A6 là **client-side** — không phải command API. Được nêu rõ trong section "Nơi lưu".
 
@@ -281,6 +288,15 @@ interface SavedView {
 // lưu tại localStorage['finora.tsx.views']
 ```
 
+
+> **Metric Detail Workspace (dùng chung 8 màn TSX)** — hợp đồng đầy đủ:
+> `POST /api/v1/insight/metric-detail` body `{orgTaxId, metricCode, periodId}` ⇒ `MetricDetailDto`
+> (`metric` · `value` · `displayValue` · `dataStatus` · `provenanceStatus` · `certStatus` · `source` ·
+> `history` · `comparisons` · `inputs` · `steps` · `sourceFacts` · `matrix` · `dependencies` ·
+> `consistency` · `model` · `warnings`); registry chỉ tiêu: `GET /api/v1/insight/metrics`.
+> Mã lỗi ổn định (HTTP 404): `METRIC_NOT_SUPPORTED` · `NO_DATA` · `PERIOD_NOT_FOUND`.
+> Nhãn nằm ở bundle chung `.claude/screens/TSX/_shared/i18n/{vi,en}.json` (namespace `TSXMD_`) —
+> chi tiết: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §13.
 ## §8 Empty / Error states
 
 | State | Điều kiện | Copy (vi) | Hành vi |
@@ -334,6 +350,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 | actionSaveBtn | `SavedView` | SavedView | ALGO-TSX101-003 | UC-TSX-005-003 |
 | actionCancelBtn | `SavedView` | SavedView | ALGO-TSX101-004 | UC-TSX-005-004 |
 | actionResetBtn | — | LocalPreferenceStore | ALGO-TSX101-004 | UC-TSX-005-004 |
+| metricDetailWorkspace | `metric-detail.value` · `.comparisons` · `.history` · `.sourceFacts` | MetricDetailWorkspace | ALGO-TSX101-005 | UC-TSX-005-005 |
 
 > Chi tiết: `domain/design.md` §6.1 (27 screen items).
 
@@ -375,40 +392,42 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 
 ```json
 {
-  "TSX101_TITLE": "Metric yêu thích & dải kỳ mặc định",
-  "TSX101_SUBTITLE": "Chọn chỉ tiêu và khoảng kỳ mặc định cho Workspace đa kỳ",
-  "TSX101_LOADING": "Đang tải catalog chỉ tiêu…",
+  "TSX101_ACTION_CANCEL": "Hủy",
+  "TSX101_ACTION_RESET": "Đặt lại",
+  "TSX101_ACTION_SAVE": "Lưu",
+  "TSX101_COL_CODE": "Mã",
+  "TSX101_COL_GROUP": "Nhóm",
+  "TSX101_COL_NAME": "Tên chỉ tiêu",
+  "TSX101_COL_PHASE": "Phase",
+  "TSX101_COL_STATUS": "Trạng thái",
+  "TSX101_COUNT": "Đã chọn {count}/{max} chỉ tiêu",
+  "TSX101_DETAIL_HINT": "Mở workspace chi tiết của chỉ tiêu này tại kỳ cuối của dải mặc định.",
+  "TSX101_DETAIL_OPEN": "Chi tiết chỉ tiêu",
   "TSX101_ERROR": "Không tải được catalog chỉ tiêu",
+  "TSX101_ERROR_EMPTY": "Chọn ít nhất một chỉ tiêu.",
+  "TSX101_ERROR_FORMAT": "Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định.",
+  "TSX101_ERROR_MAX": "Chỉ chọn tối đa {max} chỉ tiêu.",
+  "TSX101_ERROR_RANGE": "Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc.",
+  "TSX101_FIELD_FROM": "Từ kỳ",
+  "TSX101_FIELD_TO": "Đến kỳ",
+  "TSX101_LOADING": "Đang tải catalog chỉ tiêu…",
+  "TSX101_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
+  "TSX101_NO_VALUE": "—",
+  "TSX101_RESET_DONE": "Đã đặt lại về mặc định",
   "TSX101_RETRY": "Thử lại",
+  "TSX101_SAVED": "Đã lưu lựa chọn trên máy này",
   "TSX101_SECTION_METRICS": "Chỉ tiêu khả dụng",
   "TSX101_SECTION_RANGE": "Dải kỳ mặc định",
   "TSX101_SECTION_STORAGE": "Nơi lưu",
-  "TSX101_FIELD_FROM": "Từ kỳ",
-  "TSX101_FIELD_TO": "Đến kỳ",
-  "TSX101_COL_CODE": "Mã",
-  "TSX101_COL_NAME": "Tên chỉ tiêu",
-  "TSX101_COL_GROUP": "Nhóm",
-  "TSX101_COL_PHASE": "Phase",
-  "TSX101_COL_STATUS": "Trạng thái",
   "TSX101_STATUS_ACTIVE": "Đang dùng",
-  "TSX101_STATUS_FROZEN": "Đã khoá",
   "TSX101_STATUS_DRAFT": "Bản nháp",
-  "TSX101_STATUS_REASON_FROZEN": "Chỉ tiêu đã khoá — không dùng được cho phân tích.",
+  "TSX101_STATUS_FROZEN": "Đã khoá",
   "TSX101_STATUS_REASON_DRAFT": "Chỉ tiêu còn bản nháp — chưa dùng được cho phân tích.",
-  "TSX101_STORAGE_NOTE": "Lưu trên máy này (không có máy chủ lưu view).",
+  "TSX101_STATUS_REASON_FROZEN": "Chỉ tiêu đã khoá — không dùng được cho phân tích.",
   "TSX101_STORAGE_KEY": "Khoá lưu trên máy: finora.tsx.views",
-  "TSX101_COUNT": "Đã chọn {count}/{max} chỉ tiêu",
-  "TSX101_ACTION_SAVE": "Lưu",
-  "TSX101_ACTION_CANCEL": "Hủy",
-  "TSX101_ACTION_RESET": "Đặt lại",
-  "TSX101_SAVED": "Đã lưu lựa chọn trên máy này",
-  "TSX101_RESET_DONE": "Đã đặt lại về mặc định",
-  "TSX101_ERROR_MAX": "Chỉ chọn tối đa {max} chỉ tiêu.",
-  "TSX101_ERROR_EMPTY": "Chọn ít nhất một chỉ tiêu.",
-  "TSX101_ERROR_RANGE": "Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc.",
-  "TSX101_ERROR_FORMAT": "Dữ liệu lưu trên máy bị lỗi — đã đặt lại về mặc định.",
-  "TSX101_NO_VALUE": "—",
-  "TSX101_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture)."
+  "TSX101_STORAGE_NOTE": "Lưu trên máy này (không có máy chủ lưu view).",
+  "TSX101_SUBTITLE": "Chọn chỉ tiêu và khoảng kỳ mặc định cho Workspace đa kỳ",
+  "TSX101_TITLE": "Metric yêu thích & dải kỳ mặc định"
 }
 ```
 
@@ -421,6 +440,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 | FRM | **producer** | Formula catalog (định nghĩa & trạng thái chỉ tiêu) | `POST /api/v1/formulas/catalog` |
 | SYS | **producer** | Period spine (dải kỳ khả dụng) | `GET /api/v1/sys/period` |
 | TSX-001a | **consumer** | Áp dụng tập chỉ tiêu & dải kỳ mặc định khi mở Workspace đa kỳ | đọc `localStorage['finora.tsx.views']` |
+| 8 màn TSX | **shared (component)** | Metric Detail Workspace — mở từ metricCode (chỉ mã có trong registry), dùng **chung** 1 hợp đồng `metric-detail` | `MetricDetailWorkspace.vue` + `tsxMetricDetailState.ts` |
 
 ### 14.2 Context Contracts
 
@@ -466,3 +486,25 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 - **Given** đã đổi lựa chọn (state `DIRTY`)
 - **When** bấm [Hủy]
 - **Then** tập chỉ tiêu & dải kỳ trở về giá trị đã lưu, state → `LOADED`.
+
+
+#### AC-7: Mở chi tiết chỉ tiêu từ entry point của màn
+
+- **Given** đang ở TSX-101a
+- **When** bấm metricCode (click)
+- **Then** mở Metric Detail Workspace với đúng `(metricCode, periodId)` của entry point;
+  tab "Tổng quan" hiện giá trị + so sánh (kỳ trước · cùng kỳ năm trước) + trạng thái dữ liệu
+  (hợp đồng chung `metric-detail` — dùng chung 8 màn TSX).
+
+#### AC-8: Thiếu dữ liệu trong workspace ≠ 0
+
+- **Given** kỳ thiếu pack dữ liệu
+- **When** mở chi tiết chỉ tiêu của kỳ đó
+- **Then** ô giá trị hiện `—` kèm lý do ổn định, **không** hiện `0`; Δ% hiện `—` khi
+  mẫu số bằng 0 hoặc thiếu dữ liệu (BR-TSX-048).
+
+#### AC-9: Không bịa dữ liệu nguồn
+
+- **Given** kỳ **không** giữ dòng số liệu gốc (`sourceFacts = []`)
+- **Then** tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*, badge provenance = `none`,
+  và **không** hiện accession / filing URL giả (BR-TSX-047).

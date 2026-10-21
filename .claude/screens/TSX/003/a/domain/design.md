@@ -194,6 +194,9 @@ interface PeriodSpineVO {
 | BR-TSX-030 | Ô không tính được **luôn** phải có `reason` — tooltip hiển thị lý do; **không** điền `0`      | MUST     | thiết kế (mới từ reset) |
 | BR-TSX-031 | Màn so sánh dùng **toàn bộ** chuỗi kỳ có dữ liệu (không lọc theo dải) — YoY/TTM/CAGR cần kỳ ngoài dải đang xem | MUST | thiết kế (mới từ reset) |
 | BR-TSX-018 | Không màn TSX nào được ghi trực tiếp vào BCTC hay trạng thái chứng thực                              | CRITICAL | ranh giới ownership §1 |
+| BR-TSX-046 | Mở Metric Detail Workspace phải truyền đúng `(metricCode, periodId)`; chỉ tiêu ngoài registry ⇒ lỗi `METRIC_NOT_SUPPORTED` (404) — **không** che màn đang xem | MUST | `metric_definitions` · `insight_app_service.metricDetail()` |
+| BR-TSX-047 | Workspace **không được bịa dữ liệu nguồn**: `sourceFacts` rỗng ⇒ `provenanceStatus = none` + cảnh báo; không dựng accession / filing URL giả | CRITICAL | `source_fact.py` · `period.provenance_status()` |
+| BR-TSX-048 | Giá trị thiếu trong workspace ≠ `0`: `status ≠ OK` ⇒ hiện `—` + mã lý do; `deltaPct = null` khi thiếu dữ liệu hoặc mẫu số bằng 0 | MUST | `period_compare.py` (`delta_pct`) |
 
 > BR-TSX-030 / 031 là **rule bổ sung** phát sinh từ reset màn TSX-003a
 > (sẽ được ghi vào `TSX_DOMAIN_RESET.md` §5 ở bước SoT sync).
@@ -305,7 +308,8 @@ Downstream:
 | 25 | certStatusNote      | DISPLAY   | Trạng thái chứng thực của kỳ (đọc từ `insight/periods`)  | `periods[].certStatus`   | ALGO-TSX003-001 | UC-TSX-004-001 | LOADED | — | BC-3 |
 | 26 | comparisonScroll    | LAYOUT    | Vùng cuộn ngang khi bảng rộng                            | —                         | —    | —        | LOADED | Cuộn ngang | —  |
 
-**Total: 26 screen items. Target: >= 10. Status: PASS.**
+| 27 | metricDetailWorkspace | SECTION | Metric Detail Workspace dùng chung (8 tab) — mở từ metricCode (mở tại kỳ gốc) | `POST /api/v1/insight/metric-detail` (`metric-detail.*`) | ALGO-TSX003-006 | UC-TSX-004-006 | LOADED | Click → mở overlay | BC-1 · BC-5 |
+**Total: 27 screen items. Target: >= 10. Status: PASS.**
 
 ---
 
@@ -323,6 +327,7 @@ Downstream:
 | CompoundGrowthRate      | derived (BR-TSX-008)                | `ComparisonCellVO`      | #14                     |
 | PeriodStatus            | `insight/periods`                   | `InsightPeriodStatusVO` | #3, #4, #20, #25        |
 | PeriodSpine             | `sys/period`                        | `PeriodSpineVO`         | #3, #4, #22             |
+| MetricDetailWorkspace | `POST /api/v1/insight/metric-detail` | `MetricDetailDto` (chung 8 màn) | #27 |
 
 ---
 
@@ -362,6 +367,7 @@ Downstream:
 | ALGO-TSX003-003  | `yoy`                 | `MetricRow`, `baseId`                | `ComparisonCellVO`  | derived (BR-TSX-007) · `yoyPeriodId` |
 | ALGO-TSX003-004  | `ttm`                 | `MetricRow`, `baseId`                | `ComparisonCellVO`  | derived (BR-TSX-009) |
 | ALGO-TSX003-005  | `cagr`                | `MetricRow`, `baseId`                | `ComparisonCellVO`  | derived (BR-TSX-008) · `cagrPct` · `quarterDistance` |
+| ALGO-TSX003-006 | `openMetricDetailFor` | `(metricCode, periodId)` | `MetricDetailDto` | `POST /api/v1/insight/metric-detail` (contract chung 8 màn — `TSX_DOMAIN_RESET.md` §13) |
 
 | Use Case ID    | Tên                              | Màn       | Mô tả |
 |----------------|----------------------------------|-----------|-------|
@@ -370,6 +376,7 @@ Downstream:
 | UC-TSX-004-003 | Compare with the same period a year earlier | TSX-003a | Tính YoY |
 | UC-TSX-004-004 | Compute the trailing four-quarter total | TSX-003a | Tính TTM cho chỉ tiêu dòng tiền |
 | UC-TSX-004-005 | Compute compound growth over the series | TSX-003a | Tính CAGR |
+| UC-TSX-004-006 | Inspect the metric detail workspace | TSX-003a | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -382,12 +389,12 @@ Downstream:
 | 3 | §3 Core Domain Concepts table (min 5 concepts) | PASS | 9 concepts in §3 |
 | 4 | §4 Value Objects defined with TypeScript interfaces | PASS | 7 VO (2 contract + 5 derived) trong §4 |
 | 5 | §5 Entity & Aggregate Root with AR identity | PASS | `ComparisonMatrix` (AR read-only) + `ComparisonRow` trong §5 |
-| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 8 rules với severity |
+| 6 | §6 Business Rules with severity (min 3 rules) | PASS | 11 rules với severity |
 | 7 | §7 Domain State machine defined (min 5 states) | PASS | 4 states + 2 trạng thái phụ |
 | 8 | §8 Domain Service TypeScript signatures | PASS | 2 service class, 6 methods trong §8 |
 | 9 | §9 Data Lineage covers all upstream/downstream | PASS | §9 |
 | 10 | §10 Service Algorithm Index with file paths | PASS | §10 (nội tuyến — ghi rõ nguồn contract) |
-| 11 | §6.1 Screen Item Traceability present with min items | PASS | 26 items trong §6.1 |
+| 11 | §6.1 Screen Item Traceability present with min items | PASS | 27 items trong §6.1 |
 | 12 | §36B Checklist itself present in file | PASS | This section |
 | 13 | Domain Source column in §6.1 filled (not empty) | PASS | BC column populated ở mọi dòng |
 | 14 | DTO Field column in §6.1 filled (not empty) | PASS | DTO field populated ở mọi dòng |

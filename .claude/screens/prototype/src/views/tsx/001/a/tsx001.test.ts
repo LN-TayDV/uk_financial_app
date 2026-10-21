@@ -29,6 +29,7 @@ import {
     toPeriod,
     validateRange,
 } from './tsx001.vm'
+import {MOCK_INSIGHT_ROIC} from '@/services/tsxFixtures'
 import {resetTsxApiOverlay} from '@/services/tsxApi'
 
 vi.mock('@/composables/useLanguage', () => ({
@@ -212,8 +213,11 @@ describe('TSX001 ViewModel — Workspace đa kỳ (T1/T2/T3/T4/T8)', () => {
         it('should compute delta % against the previous period', async () => {
             await setupLoadedState()
 
+            // Mock bám sát backend thật → lấy giá trị từ fixture thay vì hard-code.
+            const latest = MOCK_INSIGHT_ROIC[MOCK_INSIGHT_ROIC.length - 1].roicPct as number
+            const previous = MOCK_INSIGHT_ROIC[MOCK_INSIGHT_ROIC.length - 2].roicPct as number
             const roic = metricRows.value.find(r => r.code === '#234')
-            const expected = ((14.27 - 4.61) / Math.abs(4.61)) * 100
+            const expected = ((latest - previous) / Math.abs(previous)) * 100
             expect(roic?.deltaPct).toBeCloseTo(expected, 6)
         })
 
@@ -248,8 +252,9 @@ describe('TSX001 ViewModel — Workspace đa kỳ (T1/T2/T3/T4/T8)', () => {
 
             const roe = chartSeries.value.find(s => s.key === 'roe')
             const roic = chartSeries.value.find(s => s.key === 'roic')
+            const latestRoic = MOCK_INSIGHT_ROIC[MOCK_INSIGHT_ROIC.length - 1].roicPct as number
             expect(roe?.values[roe?.values.length - 1]).toBeCloseTo(18.5, 6)
-            expect(roic?.values[roic?.values.length - 1]).toBeCloseTo(14.27, 6)
+            expect(roic?.values[roic?.values.length - 1]).toBeCloseTo(latestRoic, 6)
         })
     })
 

@@ -7,6 +7,16 @@
                     <h1 class="tsx-shared-title">{{ t('TSX102_TITLE') }}</h1>
                     <p class="tsx-shared-subtitle">{{ t('TSX102_SUBTITLE') }}</p>
                 </div>
+                <div class="tsx-shared-actions">
+                    <button
+                        class="tsx-shared-btn tsx-shared-btn--outline"
+                        type="button"
+                        :title="t('TSX102_DETAIL_HINT')"
+                        @click="openMetricPicker"
+                    >
+                        {{ t('TSX102_DETAIL_OPEN') }}
+                    </button>
+                </div>
             </header>
 
             <!-- Z-WORK -->
@@ -159,6 +169,21 @@
                     </button>
                 </div>
             </footer>
+
+            <!-- Metric Detail Workspace — dùng chung 8 màn TSX (chế độ chọn chỉ tiêu) -->
+            <MetricDetailWorkspace
+                :open="detailOpen"
+                :detail="detailData"
+                :definitions="detailDefinitions"
+                :loading="detailState === 'LOADING'"
+                :error="detailError"
+                :active-tab="detailTab"
+                @update:active-tab="onDetailTabChange"
+                @close="closeMetricDetail"
+                @pick="pickMetric"
+                @change-period="changeDetailPeriod"
+                @open-metric="openMetricAt"
+            />
         </div>
     </screen-template>
 </template>
@@ -166,6 +191,20 @@
 <script lang="ts" setup>
 import {onMounted} from 'vue'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import MetricDetailWorkspace from '@/components/tsx/MetricDetailWorkspace.vue'
+import type {TsxDetailTab} from '@/views/tsx/tsxMetricDetail'
+import {
+    changeDetailPeriod,
+    closeMetricDetail,
+    detailData,
+    detailDefinitions,
+    detailError,
+    detailOpen,
+    detailState,
+    detailTab,
+    openMetricAt,
+    pickMetric,
+} from '@/views/tsx/tsxMetricDetailState'
 import {
     canSave,
     compareSpan,
@@ -183,10 +222,15 @@ import {
     onFieldChange,
     onRetry,
     onSave,
+    openMetricPicker,
     spine,
     spinePeriodRows,
     t,
 } from './tsx102.vm'
+
+function onDetailTabChange(tab: TsxDetailTab) {
+    detailTab.value = tab
+}
 
 function onGrainChange(event: Event) {
     grain.value = (event.target as HTMLSelectElement).value as 'M' | 'Q' | 'Y'

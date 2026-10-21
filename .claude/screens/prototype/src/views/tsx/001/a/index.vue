@@ -111,6 +111,14 @@
                                 >
                                     {{ t('TSX001A_EXPLAIN_OPEN') }}
                                 </button>
+                                <button
+                                    class="tsx-shared-btn tsx-shared-btn--ghost tsx-shared-btn--sm"
+                                    type="button"
+                                    :title="t('TSX001A_DETAIL_HINT')"
+                                    @click="openMetricDetailFor(tile.metricCode, tile.periodId ?? undefined)"
+                                >
+                                    {{ t('TSX001A_DETAIL_OPEN') }}
+                                </button>
                             </article>
                         </div>
                     </section>
@@ -228,11 +236,16 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="row in metricRows" :key="row.code">
-                                        <th scope="row">
-                                            <span class="tsx001-metric-code">{{ row.code }}</span>
-                                            <span class="tsx001-metric-label">{{ row.label }}</span>
-                                        </th>
+                                        <tr v-for="row in metricRows" :key="row.code">
+                                            <th scope="row">
+                                                <button
+                                                    class="tsx001-metric-code tsx001-metric-code--link"
+                                                    type="button"
+                                                    :title="t('TSX001A_DETAIL_HINT')"
+                                                    @click="openMetricDetailFor(row.code)"
+                                                >{{ row.code }}</button>
+                                                <span class="tsx001-metric-label">{{ row.label }}</span>
+                                            </th>
                                         <td
                                             v-for="(value, idx) in row.values"
                                             :key="`${row.code}-${orderedPeriodIds[idx]}`"
@@ -269,6 +282,21 @@
                     {{ t('TSX001A_ACTION_FX') }}
                 </button>
             </footer>
+
+            <!-- Metric Detail Workspace — dùng chung 8 màn TSX -->
+            <MetricDetailWorkspace
+                :open="detailOpen"
+                :detail="detailData"
+                :definitions="detailDefinitions"
+                :loading="detailState === 'LOADING'"
+                :error="detailError"
+                :active-tab="detailTab"
+                @update:active-tab="onDetailTabChange"
+                @close="closeMetricDetail"
+                @pick="pickMetric"
+                @change-period="changeDetailPeriod"
+                @open-metric="openMetricAt"
+            />
         </div>
     </screen-template>
 </template>
@@ -277,6 +305,20 @@
 import {onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 import ScreenTemplate from '@/views/screens/ScreenTemplate.vue'
+import MetricDetailWorkspace from '@/components/tsx/MetricDetailWorkspace.vue'
+import type {TsxDetailTab} from '@/views/tsx/tsxMetricDetail'
+import {
+    changeDetailPeriod,
+    closeMetricDetail,
+    detailData,
+    detailDefinitions,
+    detailError,
+    detailOpen,
+    detailState,
+    detailTab,
+    openMetricAt,
+    pickMetric,
+} from '@/views/tsx/tsxMetricDetailState'
 import {
     CHART_HEIGHT,
     CHART_WIDTH,
@@ -305,12 +347,17 @@ import {
     onFilterChange,
     onRetry,
     openExplain,
+    openMetricDetailFor,
     orderedPeriodIds,
     t,
     toPeriod,
 } from './tsx001.vm'
 
 const router = useRouter()
+
+function onDetailTabChange(tab: TsxDetailTab) {
+    detailTab.value = tab
+}
 
 function onFromChange(event: Event) {
     fromPeriod.value = (event.target as HTMLSelectElement).value

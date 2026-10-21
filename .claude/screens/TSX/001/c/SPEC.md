@@ -1,4 +1,4 @@
-﻿# TSX-001c — Xuất dữ liệu (Data export)
+# TSX-001c — Xuất dữ liệu (Data export)
 
 |                 |                                          |
 |-----------------|------------------------------------------|
@@ -152,6 +152,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | actionCreateBtn | Z-ACTION | [PRI] | ✓ | S | `canCreate` (form hợp lệ, không đang SAVING) |
 | loadingState | Z-WORK | skeleton | — | XL | LOADING |
 | errorState | Z-WORK | alert | — | L | ERROR **và** chưa có dữ liệu |
+| metricDetailWorkspace | Z-DLG (overlay) | panel | ✓ | XL | LOADED · mở ở chế độ chọn chỉ tiêu |
 
 ### 4.5 Binding Sheet
 
@@ -166,6 +167,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | actionDownloadBtn | click | `buildExportContent()` + Blob download | ALGO-TSX001C-004 | SAVED (không đổi state) | TSX001C_DOWNLOAD_READY |
 | backBtn | click | navigate | — | — | — |
 | retry | click | reload | ALGO-TSX001C-001 | LOADING → LOADED | TSX001C_RETRY |
+| actionDetailBtn (click) | click | `openMetricPicker()` → `GET /api/v1/insight/metrics` (registry) → `POST /api/v1/insight/metric-detail` | ALGO-TSX001C-005 | mở Metric Detail Workspace (chế độ chọn chỉ tiêu) | TSX001C_DETAIL_HINT |
 
 ### 4.6 Exceptions
 
@@ -177,6 +179,9 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | `localStorage` bị chặn | private mode / policy | Lịch sử không lưu được, **không** làm hỏng luồng chính | `try/catch` im lặng |
 | Không có dòng dữ liệu | `exportRows.length === 0` | `canDownload = false` | Nút tải disabled |
 | Chỉ 1 định dạng | contract không có định dạng khác | Select có 1 option `csv` | `validateForm` chặn format khác |
+| Mở chi tiết chỉ tiêu nhưng chỉ tiêu không có trong registry | `METRIC_NOT_SUPPORTED` (HTTP 404) | Overlay hiện lỗi; màn đang xem **không** bị ảnh hưởng | BR-TSX-046 |
+| Workspace mở nhưng kỳ không giữ dòng số liệu gốc | `sourceFacts = []` | Tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*; `provenanceStatus = none` — không dựng filing giả | BR-TSX-047 |
+| Workspace hiển thị giá trị thiếu | `status ≠ OK` | Hiện `—` kèm mã lý do ổn định — **không** phải `0` | BR-TSX-048 |
 
 ### 4.7 ALGO Mapping
 
@@ -186,6 +191,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | jobSection · actionCreateBtn · actionDownloadBtn | ALGO-TSX001C-002 | Tạo job & theo dõi `status`/`progress` |
 | fieldColumns · fieldFrom · fieldTo | ALGO-TSX001C-003 | Validate cấu hình xuất |
 | actionDownloadBtn | ALGO-TSX001C-004 | Dựng nội dung CSV client-side |
+| actionDetailBtn | ALGO-TSX001C-005 | Mở Metric Detail Workspace dùng chung — 1 hợp đồng `metric-detail`, 8 tab (BR-TSX-046…048) |
 
 ---
 
@@ -220,6 +226,7 @@ FULL SCREEN (R-fin-L-12 Dashboard / Matrix)
 | A4 | Tải tệp (bản cục bộ) | client-side | — (không có endpoint tải file) | `status = DONE` **và** có dữ liệu | Tải file `.csv` từ Blob |
 | A5 | Quay lại Workspace đa kỳ | navigation | — | always | `router.push('TSX001A')` |
 | A6 | Thử lại | retry | 5 nguồn | ERROR | LOADING → LOADED |
+| A7 | Mở chi tiết chỉ tiêu | query | `POST /api/v1/insight/metric-detail` | LOADED | Mở Metric Detail Workspace (chế độ chọn chỉ tiêu) — BR-TSX-046…048 |
 
 > A4 là **client-side** — không phải command API. Được ghi rõ trong nhãn nút
 > [Tải xuống (bản cục bộ)] và hint Z-ACTION (BR-TSX-016, GAP-04).
@@ -286,6 +293,15 @@ interface PeriodSpine { periodId: string; periodLabel: string; asOf: string; gra
 // exportColumns: 'roe' | 'roic' | 'spread' | 'eva' | 'zscore'
 ```
 
+
+> **Metric Detail Workspace (dùng chung 8 màn TSX)** — hợp đồng đầy đủ:
+> `POST /api/v1/insight/metric-detail` body `{orgTaxId, metricCode, periodId}` ⇒ `MetricDetailDto`
+> (`metric` · `value` · `displayValue` · `dataStatus` · `provenanceStatus` · `certStatus` · `source` ·
+> `history` · `comparisons` · `inputs` · `steps` · `sourceFacts` · `matrix` · `dependencies` ·
+> `consistency` · `model` · `warnings`); registry chỉ tiêu: `GET /api/v1/insight/metrics`.
+> Mã lỗi ổn định (HTTP 404): `METRIC_NOT_SUPPORTED` · `NO_DATA` · `PERIOD_NOT_FOUND`.
+> Nhãn nằm ở bundle chung `.claude/screens/TSX/_shared/i18n/{vi,en}.json` (namespace `TSXMD_`) —
+> chi tiết: `.claude/screens/TSX/TSX_DOMAIN_RESET.md` §13.
 ## §8 Empty / Error states
 
 | State | Điều kiện | Copy (vi) | Hành vi |
@@ -344,6 +360,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 | historyTable | `history[]` (localStorage) | ExportHistory | ALGO-TSX001C-001 | UC-TSX-003-001 |
 | actionCreateBtn | `POST /jobs/enqueue` response | ExportJob | ALGO-TSX001C-002 | UC-TSX-003-002 |
 | actionDownloadBtn | `exportRows` (derived) | ExportFileContent | ALGO-TSX001C-004 | UC-TSX-003-004 |
+| metricDetailWorkspace | `metric-detail.value` · `.comparisons` · `.history` · `.sourceFacts` | MetricDetailWorkspace | ALGO-TSX001C-005 | UC-TSX-003-005 |
 
 > Chi tiết: `domain/design.md` §6.1 (25 screen items).
 
@@ -385,43 +402,45 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 
 ```json
 {
-  "TSX001C_TITLE": "Xuất dữ liệu",
-  "TSX001C_SUBTITLE": "Tạo job xuất chuỗi chỉ tiêu theo kỳ và tải về bản cục bộ",
-  "TSX001C_BACK": "Quay lại Workspace đa kỳ",
-  "TSX001C_LOADING": "Đang tải dữ liệu nguồn…",
-  "TSX001C_ERROR": "Không tải được dữ liệu nguồn",
-  "TSX001C_RETRY": "Thử lại",
-  "TSX001C_SECTION_FORM": "Cấu hình xuất",
-  "TSX001C_SECTION_JOB": "Trạng thái job",
-  "TSX001C_SECTION_HISTORY": "Lịch sử xuất",
-  "TSX001C_FIELD_FORMAT": "Định dạng tệp",
-  "TSX001C_FIELD_COLUMNS": "Cột dữ liệu",
-  "TSX001C_FIELD_FROM": "Từ kỳ",
-  "TSX001C_FIELD_TO": "Đến kỳ",
-  "TSX001C_FORMAT_CSV": "CSV",
-  "TSX001C_JOB_ID": "Mã job",
-  "TSX001C_JOB_STATUS": "Trạng thái",
-  "TSX001C_JOB_PROGRESS": "Tiến độ",
-  "TSX001C_JOB_CREATED": "Tạo lúc",
-  "TSX001C_JOB_ERROR": "Lỗi job",
-  "TSX001C_JOB_POLLING": "Đang theo dõi job…",
-  "TSX001C_JOB_DONE": "Job đã hoàn tất",
-  "TSX001C_JOB_FAILED": "Job thất bại",
   "TSX001C_ACTION_CREATE": "Tạo job xuất",
   "TSX001C_ACTION_DOWNLOAD": "Tải xuống (bản cục bộ)",
   "TSX001C_ACTION_HINT": "Backend chưa sinh tệp — tệp được tạo từ dữ liệu đang có trên máy này.",
-  "TSX001C_HISTORY_JOB": "Mã job",
-  "TSX001C_HISTORY_STATUS": "Trạng thái",
-  "TSX001C_HISTORY_RANGE": "Khoảng kỳ",
+  "TSX001C_BACK": "Quay lại Workspace đa kỳ",
+  "TSX001C_DETAIL_HINT": "Màn xuất dữ liệu không hiển thị giá trị chỉ tiêu — chọn một chỉ tiêu để mở workspace chi tiết.",
+  "TSX001C_DETAIL_OPEN": "Chi tiết chỉ tiêu",
+  "TSX001C_DOWNLOAD_READY": "Đã tải tệp xuất (bản cục bộ).",
+  "TSX001C_ERROR": "Không tải được dữ liệu nguồn",
+  "TSX001C_ERROR_COLUMNS": "Chọn ít nhất một cột dữ liệu.",
+  "TSX001C_ERROR_FORMAT": "Định dạng tệp không hợp lệ.",
+  "TSX001C_ERROR_RANGE": "Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc.",
+  "TSX001C_FIELD_COLUMNS": "Cột dữ liệu",
+  "TSX001C_FIELD_FORMAT": "Định dạng tệp",
+  "TSX001C_FIELD_FROM": "Từ kỳ",
+  "TSX001C_FIELD_TO": "Đến kỳ",
+  "TSX001C_FORMAT_CSV": "CSV",
   "TSX001C_HISTORY_CREATED": "Tạo lúc",
   "TSX001C_HISTORY_EMPTY": "Chưa có job xuất nào trên máy này.",
-  "TSX001C_ERROR_COLUMNS": "Chọn ít nhất một cột dữ liệu.",
-  "TSX001C_ERROR_RANGE": "Dải kỳ không hợp lệ — kỳ bắt đầu phải trước kỳ kết thúc.",
-  "TSX001C_ERROR_FORMAT": "Định dạng tệp không hợp lệ.",
-  "TSX001C_SAVED": "Đã tạo job xuất",
-  "TSX001C_NO_VALUE": "—",
+  "TSX001C_HISTORY_JOB": "Mã job",
+  "TSX001C_HISTORY_RANGE": "Khoảng kỳ",
+  "TSX001C_HISTORY_STATUS": "Trạng thái",
+  "TSX001C_JOB_CREATED": "Tạo lúc",
+  "TSX001C_JOB_DONE": "Job đã hoàn tất",
+  "TSX001C_JOB_ERROR": "Lỗi job",
+  "TSX001C_JOB_FAILED": "Job thất bại",
+  "TSX001C_JOB_ID": "Mã job",
+  "TSX001C_JOB_POLLING": "Đang theo dõi job…",
+  "TSX001C_JOB_PROGRESS": "Tiến độ",
+  "TSX001C_JOB_STATUS": "Trạng thái",
+  "TSX001C_LOADING": "Đang tải dữ liệu nguồn…",
   "TSX001C_MOCK_NOTICE": "Dữ liệu mô phỏng theo contract backend (fixture).",
-  "TSX001C_DOWNLOAD_READY": "Đã tải tệp xuất (bản cục bộ)."
+  "TSX001C_NO_VALUE": "—",
+  "TSX001C_RETRY": "Thử lại",
+  "TSX001C_SAVED": "Đã tạo job xuất",
+  "TSX001C_SECTION_FORM": "Cấu hình xuất",
+  "TSX001C_SECTION_HISTORY": "Lịch sử xuất",
+  "TSX001C_SECTION_JOB": "Trạng thái job",
+  "TSX001C_SUBTITLE": "Tạo job xuất chuỗi chỉ tiêu theo kỳ và tải về bản cục bộ",
+  "TSX001C_TITLE": "Xuất dữ liệu"
 }
 ```
 
@@ -434,6 +453,7 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 | TSX-001a | **parent (hierarchy)** | Workspace đa kỳ — nút [Xuất dữ liệu] | `parentScreen: 'TSX001A'` |
 | TSX-002a | **cross-link** | Cùng nguồn 3 pack `insight/*` — bảng xuất & ma trận cùng thang đo | `router.push('TSX002A', {from,to})` |
 | SYS (Jobs) | **producer** | Job router tạo & theo dõi job | `POST /api/v1/jobs/enqueue` · `GET /api/v1/jobs/{job_id}` |
+| 8 màn TSX | **shared (component)** | Metric Detail Workspace — mở từ actionDetailBtn, dùng **chung** 1 hợp đồng `metric-detail` | `MetricDetailWorkspace.vue` + `tsxMetricDetailState.ts` |
 
 ### 14.2 Context Contracts
 
@@ -479,3 +499,25 @@ INITIAL ──load──▶ LOADING ──ok──▶ LOADED ──edit──▶
 - **Given** đã tạo ≥ 1 job
 - **Then** bảng lịch sử hiện mã job, trạng thái, khoảng kỳ, thời điểm tạo — lưu ở `localStorage`
   khoá `finora.tsx.exportHistory` (tối đa 20 bản ghi).
+
+
+#### AC-7: Mở chi tiết chỉ tiêu từ entry point của màn
+
+- **Given** đang ở TSX-001c
+- **When** bấm actionDetailBtn (click)
+- **Then** mở Metric Detail Workspace với đúng `(metricCode, periodId)` của entry point;
+  tab "Tổng quan" hiện giá trị + so sánh (kỳ trước · cùng kỳ năm trước) + trạng thái dữ liệu
+  (hợp đồng chung `metric-detail` — dùng chung 8 màn TSX).
+
+#### AC-8: Thiếu dữ liệu trong workspace ≠ 0
+
+- **Given** kỳ thiếu pack dữ liệu
+- **When** mở chi tiết chỉ tiêu của kỳ đó
+- **Then** ô giá trị hiện `—` kèm lý do ổn định, **không** hiện `0`; Δ% hiện `—` khi
+  mẫu số bằng 0 hoặc thiếu dữ liệu (BR-TSX-048).
+
+#### AC-9: Không bịa dữ liệu nguồn
+
+- **Given** kỳ **không** giữ dòng số liệu gốc (`sourceFacts = []`)
+- **Then** tab "Dữ liệu nguồn" nói rõ *không có dòng số liệu gốc*, badge provenance = `none`,
+  và **không** hiện accession / filing URL giả (BR-TSX-047).

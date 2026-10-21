@@ -3,6 +3,8 @@
     "screenName": "TSX-002b — Biến động theo kỳ",
     "TSX002B_ACTION_HINT": "Nguồn: /api/v1/insight/dupont · roic · zscore (biến động tính tại UI)",
     "TSX002B_BACK": "Quay lại Ma trận chỉ tiêu",
+    "TSX002B_DETAIL_HINT": "Mở workspace chi tiết của chỉ tiêu tại kỳ đang xem.",
+    "TSX002B_DETAIL_OPEN": "Chi tiết chỉ tiêu",
     "TSX002B_EMPTY": "Chưa có kỳ nào trong dải đã chọn",
     "TSX002B_ERROR": "Không tải được dữ liệu biến động",
     "TSX002B_FILTER_FROM": "Từ kỳ",

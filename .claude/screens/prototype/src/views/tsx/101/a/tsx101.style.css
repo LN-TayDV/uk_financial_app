@@ -9,3 +9,25 @@
     gap: 14px;
     flex-wrap: wrap;
 }
+
+/* Mã chỉ tiêu bấm được → mở Metric Detail Workspace */
+.tsx101-code {
+    font-family: 'Noto Sans Mono', monospace;
+    font-size: 12px;
+}
+
+.tsx101-code--link {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 2px;
+}
+
+.tsx101-code--link:hover {
+    color: var(--tsx-primary);
+}
